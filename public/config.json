@@ -1,0 +1,47 @@
+
+{
+  "title": "the ti times.",
+  "author": "Tiana Schwarz",
+  "description": "A personal newsfeed of my interests, including cybersecurity, computer science, technology, space, climbing, and gaming. I built this to keep up with what's happening, collect things I find interesting, and learn something new every day.",
+  "timezone": "America/Denver",
+  "links": {
+    "Instagram": "https://www.instagram.com/tischwarz/",
+    "Substack": "https://tisbitlog.substack.com/",
+    "Portfolio": "https://track001.github.io/tiana-schwarz-portfolio/",
+    "GitHub": "https://github.com/track001",
+    "VSCO": "https://vsco.co/tischwarz/gallery",
+    "Linktree": "https://linktr.ee/tischwarz",
+    "Spotify": "https://open.spotify.com/user/tianas.17"
+  },
+  "newsWindowDays": 30,
+  "researchCount": 5,
+  "interests": [
+    "cybersecurity",
+    "threat intelligence",
+    "vulnerability management",
+    "reverse engineering",
+    "PKI",
+    "computer science",
+    "semiconductors",
+    "NVIDIA",
+    "AMD",
+    "artificial intelligence",
+    "space systems",
+    "satellite communications",
+    "FAA",
+    "competition climbing",
+    "routesetting",
+    "GTA VI",
+    "Fortnite",
+    "Roblox"
+  ],
+  "climbingRegion": [
+    "Colorado Springs",
+    "Denver",
+    "Boulder",
+    "Golden",
+    "Castle Rock",
+    "Fort Collins",
+    "Colorado Front Range"
+  ]
+}
