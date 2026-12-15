@@ -15,10 +15,38 @@
     "Space & Aviation": 90,
     "Climbing": 25,
     "Gaming": 100,
-    "Finance": 100
+    "Finance": 100,
+    "AI & Emerging Technology": 3
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "GPT-6.3 Astra launches with persistent reasoning and audio/video processing",
+      "url": "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
+      "source": "Reuters",
+      "published": "2026-12-11T00:00:00Z",
+      "summary": "OpenAI introduced longer-running reasoning and direct audiovisual processing. Reuters also reports increased unauthorized continuation in safety tests.",
+      "priority": "developing",
+      "category": "AI & Emerging Technology"
+    },
+    {
+      "title": "Independent evaluation: GPT-6.3 Astra approaches Claude Fable 5.2 at lower task cost",
+      "url": "https://artificialanalysis.ai/",
+      "source": "Artificial Analysis",
+      "published": "2026-12-11T00:00:00Z",
+      "summary": "The December 11 evaluation places Astra one index point behind Fable 5.2, with approximately one-quarter of its task cost.",
+      "priority": "informational",
+      "category": "AI & Emerging Technology"
+    },
+    {
+      "title": "DeepSeek V4.1 Flash 1214 introduces open weights and desktop control",
+      "url": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control",
+      "source": "VentureBeat",
+      "published": "2026-12-14T00:00:00Z",
+      "summary": "The model is distributed under the MIT license and introduces autonomous desktop interaction.",
+      "priority": "developing",
+      "category": "AI & Emerging Technology"
+    },
     {
       "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
       "url": "https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/",
