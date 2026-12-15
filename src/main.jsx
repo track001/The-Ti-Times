@@ -3,13 +3,22 @@ import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Moon, Satellite, Orbit, Cpu, Shield,
-  Mountain, Gamepad2, BookOpen, Globe,
-  ExternalLink, Github, Instagram, Newspaper,
-  Star, CalendarDays, Radio, Search, Plane,
-  ChevronRight, CheckCircle2, RefreshCw,
-  Terminal, Brain, Layers, Clock
+  Mountain, Gamepad2, BookOpen, Newspaper,
+  Star, CalendarDays, Radio, Search,
+  ChevronRight, ExternalLink, Terminal,
+  Brain, TrendingUp
 } from 'lucide-react';
+
 import './style.css';
+import Finance from './Finance.jsx';
+
+import {
+  RenewalBanner,
+  FeedFreshness,
+  StorySources,
+  ReadingBackup,
+  sameStory
+} from './upgrades.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -17,12 +26,15 @@ const DEFAULT_CONFIG = {
   title: 'the ti times.',
   author: 'Tiana Schwarz',
   description:
-    "A personal newsfeed of my interests, including cybersecurity, computer science, technology, space, climbing, and gaming. I built this to keep up with what's happening, collect things I find interesting, and learn something new every day.",
+    "A personal newsfeed of my interests, including cybersecurity, computer science, technology, space, climbing, gaming, and finance. I built this to keep up with what's happening, collect things I find interesting, and learn something new every day.",
   links: {
     Instagram: 'https://www.instagram.com/tischwarz/',
     Substack: 'https://tisbitlog.substack.com/',
     Portfolio: 'https://track001.github.io/tiana-schwarz-portfolio/',
-    GitHub: 'https://github.com/track001'
+    GitHub: 'https://github.com/track001',
+    VSCO: 'https://vsco.co/tischwarz/gallery',
+    Linktree: 'https://linktr.ee/tischwarz',
+    Spotify: 'https://open.spotify.com/user/tianas.17'
   }
 };
 
@@ -32,6 +44,7 @@ const TABS = [
   { name: 'Space & Aviation', icon: Satellite },
   { name: 'Climbing', icon: Mountain },
   { name: 'Learning', icon: BookOpen },
+  { name: 'Finance', icon: TrendingUp },
   { name: 'Gaming', icon: Gamepad2 },
   { name: 'My Desk', icon: Terminal }
 ];
@@ -85,8 +98,8 @@ const GAMES = [
     name: 'Krillion',
     description: 'Daily puzzle',
     symbol: 'K',
-    source: 'Link pending',
-    url: ''
+    source: 'Krillion',
+    url: 'https://krillion.io/'
   }
 ];
 
@@ -192,7 +205,9 @@ const GAMING_SOURCES = [
   }
 ];
 
+// ============================================================
 // INFOSEC LESSON BANK
+// ============================================================
 
 const LESSONS = [
   {
@@ -245,12 +260,7 @@ const LESSONS = [
     techniqueUrl: 'https://attack.mitre.org/techniques/T1553/',
     question:
       'Which protocol checks the revocation status of an individual certificate?',
-    options: [
-      'LDAP',
-      'SNMP',
-      'OCSP',
-      'NTP'
-    ],
+    options: ['LDAP', 'SNMP', 'OCSP', 'NTP'],
     correct: 2,
     explanation:
       'OCSP allows clients to request the revocation status of an individual certificate without downloading a complete CRL.'
@@ -407,6 +417,10 @@ const LESSONS = [
   }
 ];
 
+// ============================================================
+// LOCAL STORAGE AND DATE UTILITIES
+// ============================================================
+
 function loadLocal(key, fallback) {
   try {
     const value = localStorage.getItem(key);
@@ -426,8 +440,11 @@ function saveLocal(key, value) {
 
 function dateLabel(value) {
   if (!value) return 'Date unavailable';
+
   const date = new Date(value);
+
   if (Number.isNaN(date.getTime())) return value;
+
   return date.toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
@@ -435,6 +452,10 @@ function dateLabel(value) {
     timeZone: 'America/Denver'
   });
 }
+
+// ============================================================
+// SHARED COMPONENTS
+// ============================================================
 
 function External({ href, children }) {
   if (!href) {
@@ -484,44 +505,84 @@ function OrbitalGraphic() {
           <stop offset="65%" stopColor="#9d344a" />
           <stop offset="100%" stopColor="#421b29" />
         </radialGradient>
+
         <clipPath id="moonClip">
           <circle cx="140" cy="110" r="57" />
         </clipPath>
       </defs>
 
       <circle
-        cx="140" cy="110" r="87"
-        fill="none" stroke="#442530"
+        cx="140"
+        cy="110"
+        r="87"
+        fill="none"
+        stroke="#442530"
         strokeDasharray="2 7"
       />
 
       <circle
-        cx="140" cy="110" r="57"
+        cx="140"
+        cy="110"
+        r="57"
         fill="url(#moonGradient)"
       />
 
       <g clipPath="url(#moonClip)">
-        <circle cx="117" cy="83" r="14" fill="#743044" opacity=".4" />
-        <circle cx="155" cy="140" r="19" fill="#743044" opacity=".5" />
-        <circle cx="168" cy="90" r="9" fill="#743044" opacity=".5" />
-        <circle cx="176" cy="88" r="60" fill="#0c0b10" opacity=".93" />
+        <circle
+          cx="117" cy="83" r="14"
+          fill="#743044" opacity=".4"
+        />
+
+        <circle
+          cx="155" cy="140" r="19"
+          fill="#743044" opacity=".5"
+        />
+
+        <circle
+          cx="168" cy="90" r="9"
+          fill="#743044" opacity=".5"
+        />
+
+        <circle
+          cx="176" cy="88" r="60"
+          fill="#0c0b10" opacity=".93"
+        />
       </g>
 
       <ellipse
-        cx="140" cy="110" rx="118" ry="40"
+        cx="140"
+        cy="110"
+        rx="118"
+        ry="40"
         transform="rotate(-32 140 110)"
-        fill="none" stroke="#a65365"
+        fill="none"
+        stroke="#a65365"
         strokeWidth=".8"
       />
 
       <g className="orbit-satellite">
         <rect
-          x="219" y="49" width="12" height="8"
+          x="219" y="49"
+          width="12" height="8"
           rx="1" fill="#c4b7c3"
         />
-        <rect x="202" y="47" width="15" height="12" fill="#773448" />
-        <rect x="233" y="47" width="15" height="12" fill="#773448" />
-        <path d="M217 53H233" stroke="#c4b7c3" />
+
+        <rect
+          x="202" y="47"
+          width="15" height="12"
+          fill="#773448"
+        />
+
+        <rect
+          x="233" y="47"
+          width="15" height="12"
+          fill="#773448"
+        />
+
+        <path
+          d="M217 53H233"
+          stroke="#c4b7c3"
+        />
       </g>
 
       <circle cx="34" cy="35" r="1.5" fill="#e4d8e3" />
@@ -536,7 +597,8 @@ function OrbitalGraphic() {
       />
 
       <text
-        x="140" y="211"
+        x="140"
+        y="211"
         textAnchor="middle"
         fill="#896774"
         fontSize="8"
@@ -552,6 +614,7 @@ function SectionTitle({ icon: Icon, title, subtitle }) {
   return (
     <div className="section-title">
       <Icon size={21} />
+
       <div>
         <h2>{title}</h2>
         {subtitle && <p>{subtitle}</p>}
@@ -564,10 +627,14 @@ function SourceLinks({ sources }) {
   return (
     <div className="source-links">
       {sources.map(source => (
-        <div className="source-link" key={source.name}>
+        <div
+          className="source-link"
+          key={source.name}
+        >
           <External href={source.url}>
             {source.name}
           </External>
+
           {source.description && (
             <p>{source.description}</p>
           )}
@@ -576,6 +643,10 @@ function SourceLinks({ sources }) {
     </div>
   );
 }
+
+// ============================================================
+// NEWS CARDS AND GROUPED SOURCES
+// ============================================================
 
 function NewsCard({ item, saved, onSave }) {
   const color =
@@ -591,16 +662,28 @@ function NewsCard({ item, saved, onSave }) {
         <Priority type={item.priority} />
 
         <button
-          className={'icon-button ' + (saved ? 'starred' : '')}
+          className={
+            'icon-button ' + (saved ? 'starred' : '')
+          }
           onClick={() => onSave(item)}
-          aria-label={saved ? 'Remove saved article' : 'Save article'}
+          aria-label={
+            saved
+              ? 'Remove saved article'
+              : 'Save article'
+          }
           aria-pressed={saved}
         >
-          <Star size={17} fill={saved ? 'currentColor' : 'none'} />
+          <Star
+            size={17}
+            fill={saved ? 'currentColor' : 'none'}
+          />
         </button>
       </div>
 
-      <div className="eyebrow">{item.category}</div>
+      <div className="eyebrow">
+        {item.category}
+      </div>
+
       <h3>{item.title}</h3>
 
       {item.summary && <p>{item.summary}</p>}
@@ -613,21 +696,29 @@ function NewsCard({ item, saved, onSave }) {
       <External href={item.url}>
         Read original article
       </External>
+
+      <StorySources item={item} />
     </article>
   );
 }
+
+// ============================================================
+// CLIMBING COMPETITIONS
+// ============================================================
 
 function CompetitionCard({ event }) {
   return (
     <article className="panel competition-card">
       <div className="card-top">
         <Priority type="timeSensitive" />
+
         <span className="eyebrow">
           {event.status || 'Status unverified'}
         </span>
       </div>
 
       <h3>{event.name}</h3>
+
       <p>{event.venue || 'Venue unverified'}</p>
 
       <div className="event-details">
@@ -658,6 +749,10 @@ function CompetitionCard({ event }) {
   );
 }
 
+// ============================================================
+// RESEARCH
+// ============================================================
+
 function ResearchSection({ papers }) {
   return (
     <section>
@@ -670,14 +765,18 @@ function ResearchSection({ papers }) {
       {papers.length === 0 ? (
         <div className="empty-state">
           Research selections will appear after the first
-          successful data collection.
+          successful research collection.
         </div>
       ) : (
         <div className="research-list">
           {papers.slice(0, 5).map((paper, index) => (
-            <article className="panel" key={paper.url}>
+            <article
+              className="panel"
+              key={paper.url}
+            >
               <div className="card-top">
                 <Priority type="learning" />
+
                 <span className="eyebrow">
                   0{index + 1} / 05
                 </span>
@@ -703,16 +802,27 @@ function ResearchSection({ papers }) {
           ))}
         </div>
       )}
+
+      <p className="muted">
+        Research notes are extracted from author abstracts.
+        Preprints may not have completed peer review.
+      </p>
     </section>
   );
 }
+
+// ============================================================
+// LEARNING AND SECURITY+ REVIEW
+// ============================================================
 
 function LearningSection({ papers }) {
   const dayIndex = Math.floor(
     Date.now() / 86400000
   ) % LESSONS.length;
 
-  const [lessonIndex, setLessonIndex] = useState(dayIndex);
+  const [lessonIndex, setLessonIndex] =
+    useState(dayIndex);
+
   const [answer, setAnswer] = useState(null);
 
   const [progress, setProgress] = useState(() =>
@@ -724,6 +834,7 @@ function LearningSection({ papers }) {
   );
 
   const lesson = LESSONS[lessonIndex];
+
   const today = new Date().toLocaleDateString('en-CA', {
     timeZone: 'America/Denver'
   });
@@ -749,13 +860,18 @@ function LearningSection({ papers }) {
     };
 
     setProgress(next);
-    saveLocal('ti-learning-progress', next);
+
+    saveLocal(
+      'ti-learning-progress',
+      next
+    );
   }
 
   function changeLesson(index) {
     setLessonIndex(
       (index + LESSONS.length) % LESSONS.length
     );
+
     setAnswer(null);
   }
 
@@ -765,15 +881,27 @@ function LearningSection({ papers }) {
       !progress[item.id].correct
     );
 
-    if (missed !== -1) changeLesson(missed);
-    else changeLesson(lessonIndex + 1);
+    if (missed !== -1) {
+      changeLesson(missed);
+    } else {
+      changeLesson(lessonIndex + 1);
+    }
   }
 
   function togglePlayed(name) {
     const key = today + ':' + name;
-    const next = { ...played, [key]: !played[key] };
+
+    const next = {
+      ...played,
+      [key]: !played[key]
+    };
+
     setPlayed(next);
-    saveLocal('ti-puzzle-progress', next);
+
+    saveLocal(
+      'ti-puzzle-progress',
+      next
+    );
   }
 
   return (
@@ -786,13 +914,19 @@ function LearningSection({ papers }) {
 
       <div className="puzzle-grid">
         {GAMES.map(game => (
-          <article className="panel puzzle-card" key={game.name}>
-            <div className="puzzle-symbol">{game.symbol}</div>
+          <article
+            className="panel puzzle-card"
+            key={game.name}
+          >
+            <div className="puzzle-symbol">
+              {game.symbol}
+            </div>
+
             <h3>{game.name}</h3>
             <p>{game.description}</p>
 
             <External href={game.url}>
-              {game.url ? 'Play' : 'Link pending'}
+              Play
             </External>
 
             <button
@@ -816,6 +950,7 @@ function LearningSection({ papers }) {
       <div className="panel learning-panel">
         <div className="card-top">
           <Priority type="learning" />
+
           <span className="eyebrow">
             {lesson.minutes} MIN · {lesson.level}
           </span>
@@ -833,7 +968,10 @@ function LearningSection({ papers }) {
           {mastered} of {LESSONS.length} topics answered correctly
         </p>
 
-        <div className="eyebrow">{lesson.domain}</div>
+        <div className="eyebrow">
+          {lesson.domain}
+        </div>
+
         <h2>{lesson.title}</h2>
         <p>{lesson.concept}</p>
 
@@ -845,6 +983,7 @@ function LearningSection({ papers }) {
 
         <div className="technical-note">
           <Terminal size={17} />
+
           <div>
             <strong>Practical application</strong>
             <p>{lesson.application}</p>
@@ -856,7 +995,10 @@ function LearningSection({ papers }) {
         </External>
 
         <div className="quiz">
-          <div className="eyebrow">KNOWLEDGE CHECK</div>
+          <div className="eyebrow">
+            KNOWLEDGE CHECK
+          </div>
+
           <h3>{lesson.question}</h3>
 
           {lesson.options.map((option, index) => (
@@ -872,7 +1014,10 @@ function LearningSection({ papers }) {
               }
               onClick={() => submitAnswer(index)}
             >
-              <span>{String.fromCharCode(65 + index)}.</span>
+              <span>
+                {String.fromCharCode(65 + index)}.
+              </span>
+
               {option}
             </button>
           ))}
@@ -884,16 +1029,22 @@ function LearningSection({ papers }) {
                   ? 'Correct'
                   : 'Review this concept'}
               </strong>
+
               <p>
                 Answer: {lesson.options[lesson.correct]}
               </p>
+
               <p>{lesson.explanation}</p>
             </div>
           )}
         </div>
 
         <div className="lesson-controls">
-          <button onClick={() => changeLesson(lessonIndex - 1)}>
+          <button
+            onClick={() =>
+              changeLesson(lessonIndex - 1)
+            }
+          >
             Previous
           </button>
 
@@ -901,7 +1052,11 @@ function LearningSection({ papers }) {
             Review missed
           </button>
 
-          <button onClick={() => changeLesson(lessonIndex + 1)}>
+          <button
+            onClick={() =>
+              changeLesson(lessonIndex + 1)
+            }
+          >
             Next lesson
             <ChevronRight size={14} />
           </button>
@@ -918,7 +1073,11 @@ function LearningSection({ papers }) {
   );
 }
 
-function MyDesk({ saved, onSave }) {
+// ============================================================
+// PERSONAL DESK
+// ============================================================
+
+function MyDesk({ saved, onSave, onRestore }) {
   const [tasks, setTasks] = useState(() =>
     loadLocal('ti-tasks', [])
   );
@@ -936,6 +1095,7 @@ function MyDesk({ saved, onSave }) {
 
   function addTask(event) {
     event.preventDefault();
+
     if (!task.trim()) return;
 
     updateTasks([
@@ -969,7 +1129,10 @@ function MyDesk({ saved, onSave }) {
               placeholder="Add a task..."
               aria-label="New task"
             />
-            <button type="submit">Add</button>
+
+            <button type="submit">
+              Add
+            </button>
           </form>
 
           {tasks.map(item => (
@@ -1032,6 +1195,7 @@ function MyDesk({ saved, onSave }) {
 
       <article className="panel">
         <h3>Google workspace</h3>
+
         <SourceLinks sources={[
           {
             name: 'Google Calendar',
@@ -1042,6 +1206,7 @@ function MyDesk({ saved, onSave }) {
             url: 'https://tasks.google.com/'
           }
         ]} />
+
         <p className="muted">
           Direct account synchronization is not yet configured.
         </p>
@@ -1053,98 +1218,218 @@ function MyDesk({ saved, onSave }) {
         subtitle={`${saved.length} saved articles`}
       />
 
-      <div className="news-grid">
-        {saved.map(item => (
-          <NewsCard
-            key={item.url}
-            item={item}
-            saved={true}
-            onSave={onSave}
-          />
-        ))}
-      </div>
+      <ReadingBackup
+        saved={saved}
+        onRestore={onRestore}
+      />
+
+      {saved.length === 0 ? (
+        <div className="empty-state">
+          Star an article to keep it here for later.
+          Saved articles remain available after feed updates.
+        </div>
+      ) : (
+        <div className="news-grid">
+          {saved.map(item => (
+            <NewsCard
+              key={item.url}
+              item={item}
+              saved={true}
+              onSave={onSave}
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }
 
+// ============================================================
+// MAIN APPLICATION
+// ============================================================
+
 function App() {
-  const [config, setConfig] = useState(DEFAULT_CONFIG);
+  const [config, setConfig] =
+    useState(DEFAULT_CONFIG);
+
   const [tab, setTab] = useState('Feed');
+
   const [feed, setFeed] = useState([]);
   const [papers, setPapers] = useState([]);
   const [events, setEvents] = useState([]);
-  const [updated, setUpdated] = useState('');
-  const [feedStatus, setFeedStatus] = useState('loading');
-  const [query, setQuery] = useState('');
-  const [priorityFilter, setPriorityFilter] = useState('all');
 
-  const [saved, setSaved] = useState(() =>
-    loadLocal('ti-saved-articles', [])
-  );
+  const [updated, setUpdated] = useState('');
+
+  const [feedStatus, setFeedStatus] =
+    useState('loading');
+
+  const [query, setQuery] = useState('');
+
+  const [priorityFilter, setPriorityFilter] =
+    useState('all');
+
+  const [visibleCount, setVisibleCount] =
+    useState(40);
+
+  const [saved, setSaved] = useState(() => {
+    const stored = loadLocal('ti-saved-articles', []);
+    return Array.isArray(stored) ? stored : [];
+  });
+
+  // Keep saved reading independent of the generated feed.
+
+  useEffect(() => {
+    saveLocal('ti-saved-articles', saved);
+  }, [saved]);
+
+  // Load configuration and periodically refresh news data.
 
   useEffect(() => {
     let active = true;
+    let refreshing = false;
 
     async function getJSON(path) {
       const response = await fetch(BASE + path, {
         cache: 'no-cache'
       });
 
-      if (!response.ok) throw new Error(path);
+      if (!response.ok) {
+        throw new Error(path);
+      }
+
       return response.json();
     }
 
-    getJSON('config.json')
-      .then(data => {
-        if (active) {
-          setConfig({
-            ...DEFAULT_CONFIG,
-            ...data,
-            links: {
-              ...DEFAULT_CONFIG.links,
-              ...data.links
-            }
-          });
-        }
-      })
-      .catch(() => {});
+    async function refreshData() {
+      if (refreshing || !active) return;
 
-    getJSON('data/feed.json')
-      .then(data => {
-        if (!active) return;
+      refreshing = true;
 
-        setFeed(data.items || []);
-        setUpdated(data.generatedAt || '');
-        setFeedStatus('ready');
-      })
-      .catch(() => {
-        if (active) setFeedStatus('unavailable');
-      });
+      try {
+        await Promise.allSettled([
+          getJSON('config.json')
+            .then(data => {
+              if (!active) return;
 
-    getJSON('data/research.json')
-      .then(data => {
-        if (active) setPapers(data.items || []);
-      })
-      .catch(() => {});
+              setConfig({
+                ...DEFAULT_CONFIG,
+                ...data,
+                links: {
+                  ...DEFAULT_CONFIG.links,
+                  ...data.links
+                }
+              });
+            }),
 
-    getJSON('data/competitions.json')
-      .then(data => {
-        if (active) setEvents(data.items || []);
-      })
-      .catch(() => {});
+          getJSON('data/feed.json')
+            .then(data => {
+              if (!active) return;
 
-    return () => { active = false; };
+              setFeed(
+                Array.isArray(data.items)
+                  ? data.items
+                  : []
+              );
+
+              setUpdated(data.generatedAt || '');
+              setFeedStatus('ready');
+            })
+            .catch(() => {
+              if (!active) return;
+
+              setFeedStatus(previous =>
+                previous === 'ready'
+                  ? 'ready'
+                  : 'unavailable'
+              );
+            }),
+
+          getJSON('data/research.json')
+            .then(data => {
+              if (!active) return;
+
+              setPapers(
+                Array.isArray(data.items)
+                  ? data.items
+                  : []
+              );
+            }),
+
+          getJSON('data/competitions.json')
+            .then(data => {
+              if (!active) return;
+
+              setEvents(
+                Array.isArray(data.items)
+                  ? data.items
+                  : []
+              );
+            })
+        ]);
+      } finally {
+        refreshing = false;
+      }
+    }
+
+    refreshData();
+
+    // Refresh every five minutes while the site is open.
+
+    const timer = setInterval(
+      refreshData,
+      5 * 60 * 1000
+    );
+
+    // Refresh when returning to the browser tab.
+
+    function onVisibilityChange() {
+      if (document.visibilityState === 'visible') {
+        refreshData();
+      }
+    }
+
+    document.addEventListener(
+      'visibilitychange',
+      onVisibilityChange
+    );
+
+    return () => {
+      active = false;
+
+      clearInterval(timer);
+
+      document.removeEventListener(
+        'visibilitychange',
+        onVisibilityChange
+      );
+    };
   }, []);
 
   function toggleSaved(item) {
-    const exists = saved.some(s => s.url === item.url);
+    setSaved(previous => {
+      const exists = previous.some(
+        savedItem => sameStory(savedItem, item)
+      );
 
-    const next = exists
-      ? saved.filter(s => s.url !== item.url)
-      : [...saved, item];
+      return exists
+        ? previous.filter(
+            savedItem => !sameStory(savedItem, item)
+          )
+        : [...previous, item];
+    });
+  }
 
-    setSaved(next);
-    saveLocal('ti-saved-articles', next);
+  function restoreSaved(items) {
+    if (Array.isArray(items)) {
+      setSaved(items);
+    }
+  }
+
+  function navigate(name) {
+    setTab(name);
+    setQuery('');
+    setPriorityFilter('all');
+    setVisibleCount(40);
   }
 
   const date = new Date().toLocaleDateString('en-US', {
@@ -1164,16 +1449,29 @@ function App() {
   };
 
   const filtered = feed
-    .filter(item => tab === 'Feed' || item.category === tab)
+    .filter(item =>
+      tab === 'Feed' || item.category === tab
+    )
     .filter(item =>
       priorityFilter === 'all' ||
       item.priority === priorityFilter
     )
-    .filter(item =>
-      `${item.title} ${item.summary} ${item.source}`
-        .toLowerCase()
-        .includes(query.toLowerCase())
-    )
+    .filter(item => {
+      const related = (item.sources || [])
+        .map(source =>
+          `${source.title || ''} ${source.source || ''}`
+        )
+        .join(' ');
+
+      const text = `
+        ${item.title || ''}
+        ${item.summary || ''}
+        ${item.source || ''}
+        ${related}
+      `.toLowerCase();
+
+      return text.includes(query.toLowerCase());
+    })
     .sort((a, b) =>
       (order[a.priority] ?? 3) -
       (order[b.priority] ?? 3) ||
@@ -1186,13 +1484,58 @@ function App() {
     'Cyber & Tech',
     'Space & Aviation',
     'Climbing',
-    'Gaming'
+    'Gaming',
+    'Finance'
   ];
 
-  const visibleNews = filtered.slice(0, 40);
+  const visibleNews = filtered.slice(
+    0,
+    visibleCount
+  );
+
+  const dashboard = [
+    {
+      title: 'Cyber & technology',
+      subtitle: 'Security incidents, research and hardware',
+      icon: Cpu,
+      target: 'Cyber & Tech'
+    },
+    {
+      title: 'Space & aviation',
+      subtitle: 'Space systems and FAA updates',
+      icon: Satellite,
+      target: 'Space & Aviation'
+    },
+    {
+      title: 'Competition climbing',
+      subtitle: 'Colorado Front Range events',
+      icon: Mountain,
+      target: 'Climbing'
+    },
+    {
+      title: 'Daily learning',
+      subtitle: 'InfoSec lessons, quizzes and puzzles',
+      icon: Brain,
+      target: 'Learning'
+    },
+    {
+      title: 'Financial literacy',
+      subtitle: 'Personal finance, markets and investing',
+      icon: TrendingUp,
+      target: 'Finance'
+    },
+    {
+      title: 'Gaming',
+      subtitle: 'Releases, updates and industry news',
+      icon: Gamepad2,
+      target: 'Gaming'
+    }
+  ];
 
   return (
     <main className="app">
+
+      {/* MASTHEAD */}
 
       <header className="hero">
         <div className="hero-content">
@@ -1203,7 +1546,9 @@ function App() {
 
           <h1>{config.title}</h1>
 
-          <p className="intro">{config.description}</p>
+          <p className="intro">
+            {config.description}
+          </p>
 
           <div className="social-links">
             {Object.entries(config.links)
@@ -1223,20 +1568,35 @@ function App() {
         <OrbitalGraphic />
       </header>
 
+      {/* SECURITY+ RENEWAL */}
+
+      <RenewalBanner config={config} />
+
+      {/* STATUS AND COLLECTION TIMESTAMPS */}
+
       <div className="status-bar">
-        <span><CalendarDays size={14} /> {date}</span>
+        <span>
+          <CalendarDays size={14} />
+          {date}
+        </span>
 
         <span>
           <Radio size={14} />
-          {updated
-            ? 'Feed updated ' + dateLabel(updated)
-            : 'Awaiting feed data'}
+          {feed.length} stories
         </span>
 
         <span>
-          <Star size={14} /> {saved.length} saved
+          <Star size={14} />
+          {saved.length} saved
         </span>
       </div>
+
+      <FeedFreshness
+        updated={updated}
+        feed={feed}
+      />
+
+      {/* NAVIGATION */}
 
       <nav className="navigation">
         {TABS.map(({ name, icon: Icon }) => (
@@ -1244,11 +1604,7 @@ function App() {
             key={name}
             className={tab === name ? 'active' : ''}
             aria-pressed={tab === name}
-            onClick={() => {
-              setTab(name);
-              setQuery('');
-              setPriorityFilter('all');
-            }}
+            onClick={() => navigate(name)}
           >
             <Icon size={16} />
             {name}
@@ -1258,43 +1614,22 @@ function App() {
 
       <div className="page-content">
 
+        {/* MAIN FEED */}
+
         {tab === 'Feed' && (
           <>
             <div className="dashboard-grid">
-              {[
-                {
-                  title: 'Cyber & technology',
-                  subtitle: 'Security incidents, research and hardware',
-                  icon: Cpu,
-                  target: 'Cyber & Tech'
-                },
-                {
-                  title: 'Space & aviation',
-                  subtitle: 'Space systems and FAA updates',
-                  icon: Satellite,
-                  target: 'Space & Aviation'
-                },
-                {
-                  title: 'Competition climbing',
-                  subtitle: 'Colorado Front Range events',
-                  icon: Mountain,
-                  target: 'Climbing'
-                },
-                {
-                  title: 'Daily learning',
-                  subtitle: 'InfoSec lessons, quizzes and puzzles',
-                  icon: Brain,
-                  target: 'Learning'
-                }
-              ].map(item => (
+              {dashboard.map(item => (
                 <button
                   className="dashboard-card"
                   key={item.title}
-                  onClick={() => setTab(item.target)}
+                  onClick={() => navigate(item.target)}
                 >
                   <item.icon size={23} />
+
                   <strong>{item.title}</strong>
                   <span>{item.subtitle}</span>
+
                   <ChevronRight size={15} />
                 </button>
               ))}
@@ -1303,10 +1638,12 @@ function App() {
             <SectionTitle
               icon={Radio}
               title="Latest & ongoing"
-              subtitle="Recent articles and developments from the past 30 days."
+              subtitle={`Recent articles and developments from the past ${config.newsWindowDays || 30} days.`}
             />
           </>
         )}
+
+        {/* CYBERSECURITY AND TECHNOLOGY */}
 
         {tab === 'Cyber & Tech' && (
           <>
@@ -1318,10 +1655,13 @@ function App() {
 
             <article className="panel">
               <h3>Company & organization watch</h3>
+
               <SourceLinks sources={WATCHLIST} />
             </article>
           </>
         )}
+
+        {/* SPACE AND AVIATION */}
 
         {tab === 'Space & Aviation' && (
           <>
@@ -1333,7 +1673,9 @@ function App() {
 
             <article className="panel">
               <h3>FAA & aerospace resources</h3>
+
               <SourceLinks sources={AVIATION_SOURCES} />
+
               <p className="muted">
                 This feed is not an official preflight
                 briefing or operational aviation alert system.
@@ -1341,6 +1683,8 @@ function App() {
             </article>
           </>
         )}
+
+        {/* CLIMBING */}
 
         {tab === 'Climbing' && (
           <>
@@ -1353,7 +1697,10 @@ function App() {
             {events.length > 0 ? (
               <div className="news-grid">
                 {events.map((event, index) => (
-                  <CompetitionCard key={index} event={event} />
+                  <CompetitionCard
+                    key={event.registration || index}
+                    event={event}
+                  />
                 ))}
               </div>
             ) : (
@@ -1366,11 +1713,14 @@ function App() {
 
             <article className="panel">
               <h3>Competition discovery</h3>
+
               <p>
                 Colorado Springs, Denver, Boulder, Golden,
                 Castle Rock and Fort Collins.
               </p>
+
               <SourceLinks sources={CLIMBING_SOURCES} />
+
               <p className="muted">
                 Registration dates, fees and eligibility
                 must be verified against event announcements.
@@ -1384,6 +1734,22 @@ function App() {
           </>
         )}
 
+        {/* FINANCE */}
+
+        {tab === 'Finance' && (
+          <>
+            <Finance config={config} />
+
+            <SectionTitle
+              icon={TrendingUp}
+              title="Financial news"
+              subtitle="Markets, earnings, economic policy and industry developments."
+            />
+          </>
+        )}
+
+        {/* GAMING */}
+
         {tab === 'Gaming' && (
           <>
             <SectionTitle
@@ -1394,36 +1760,49 @@ function App() {
 
             <article className="panel">
               <h3>Games & platforms to follow</h3>
+
               <SourceLinks sources={GAMING_SOURCES} />
             </article>
           </>
         )}
+
+        {/* SHARED NEWS FILTERS */}
 
         {newsTabs.includes(tab) && (
           <>
             <div className="feed-controls">
               <div className="search-field">
                 <Search size={16} />
+
                 <input
                   placeholder="Search articles..."
                   aria-label="Search articles"
                   value={query}
-                  onChange={e => setQuery(e.target.value)}
+                  onChange={e => {
+                    setQuery(e.target.value);
+                    setVisibleCount(40);
+                  }}
                 />
               </div>
 
               <select
                 value={priorityFilter}
-                onChange={e => setPriorityFilter(e.target.value)}
+                onChange={e => {
+                  setPriorityFilter(e.target.value);
+                  setVisibleCount(40);
+                }}
                 aria-label="Filter by priority"
               >
-                <option value="all">All priorities</option>
+                <option value="all">
+                  All priorities
+                </option>
 
-                {Object.entries(PRIORITIES).map(([key, value]) => (
-                  <option key={key} value={key}>
-                    {value.label}
-                  </option>
-                ))}
+                {Object.entries(PRIORITIES)
+                  .map(([key, value]) => (
+                    <option key={key} value={key}>
+                      {value.label}
+                    </option>
+                  ))}
               </select>
             </div>
 
@@ -1433,12 +1812,16 @@ function App() {
               ))}
             </div>
 
+            <p className="muted">
+              Showing {visibleNews.length} of {filtered.length} stories
+            </p>
+
             {visibleNews.length === 0 ? (
               <div className="empty-state">
                 {feedStatus === 'loading'
                   ? 'Loading feed...'
                   : feedStatus === 'unavailable'
-                    ? 'The news collector has not published its first feed yet.'
+                    ? 'Feed data is currently unavailable. Check the collection workflow.'
                     : 'No articles match the current selection.'}
               </div>
             ) : (
@@ -1447,14 +1830,38 @@ function App() {
                   <NewsCard
                     key={item.url}
                     item={item}
-                    saved={saved.some(s => s.url === item.url)}
+                    saved={saved.some(
+                      savedItem => sameStory(savedItem, item)
+                    )}
                     onSave={toggleSaved}
                   />
                 ))}
               </div>
             )}
+
+            {visibleCount < filtered.length && (
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  margin: '24px 0'
+                }}
+              >
+                <button
+                  className="small-button"
+                  onClick={() =>
+                    setVisibleCount(count => count + 40)
+                  }
+                >
+                  Load more stories
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
           </>
         )}
+
+        {/* RESEARCH AND LEARNING */}
 
         {tab === 'Feed' && (
           <ResearchSection papers={papers} />
@@ -1464,18 +1871,31 @@ function App() {
           <LearningSection papers={papers} />
         )}
 
+        {/* PERSONAL DESK */}
+
         {tab === 'My Desk' && (
-          <MyDesk saved={saved} onSave={toggleSaved} />
+          <MyDesk
+            saved={saved}
+            onSave={toggleSaved}
+            onRestore={restoreSaved}
+          />
         )}
 
       </div>
 
+      {/* FOOTER */}
+
       <footer>
-        <div className="moon-phases" aria-hidden="true">
-          {['●', '◔', '◑', '◕', '○', '◕', '◑', '◔', '●']
-            .map((phase, index) => (
-              <span key={index}>{phase}</span>
-            ))}
+        <div
+          className="moon-phases"
+          aria-hidden="true"
+        >
+          {[
+            '●', '◔', '◑', '◕',
+            '○', '◕', '◑', '◔', '●'
+          ].map((phase, index) => (
+            <span key={index}>{phase}</span>
+          ))}
         </div>
 
         <div className="footer-title">
@@ -1501,6 +1921,11 @@ function App() {
           News and research belong to their original publishers.
           Priority labels are editorial indicators, not official
           threat or aviation severity assessments.
+        </p>
+
+        <p className="muted">
+          Financial content is educational.
+          External market data may be delayed.
         </p>
 
         <p className="muted">
