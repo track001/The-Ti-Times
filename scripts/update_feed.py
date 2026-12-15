@@ -190,6 +190,10 @@ DISCOVERY_FEEDS = [
             "when:30d"
         )
     ),
+    ("Elite climbing ascents", "Climbing", google_news_feed("(site:8a.nu OR site:gripped.com OR site:climbing.com OR site:ukclimbing.com) (V18 OR V17 OR V16 OR \"9A\" OR \"8C+\" OR \"9c\" OR \"first ascent\" OR flash) when:30d")),
+    ("Competition highlights", "Climbing", google_news_feed("(site:usaclimbing.org OR site:worldclimbing.com OR site:8a.nu OR site:gripped.com) (championship OR \"world cup\" OR finals OR record) when:30d")),
+    ("Climbing culture", "Climbing", google_news_feed("(\"Reel Rock\" OR \"Impact Driver\" OR ClimbingNoise OR \"South Platte\" OR \"Front Range\") (climbing OR bouldering) when:30d")),
+    ("Routesetting news", "Climbing", google_news_feed("(routesetting OR \"route setting\" OR routesetter OR \"hold shaping\" OR \"climbing holds\") (clinic OR technique OR competition OR design OR safety OR interview OR workshop) -hiring -jobs when:90d")),
     (
         "Colorado climbing discovery",
         "Climbing",
@@ -775,6 +779,13 @@ def update_news():
         combined[normalized_url] = item
 
     raw_articles = list(combined.values())
+
+    def climbing_job(item):
+        title = item.get("title", "")
+        url = item.get("url", "")
+        return bool(re.search(r"\b(job board|job posting|job listing|now hiring|we are hiring|is hiring|hiring alert|help wanted|apply now|career opportunity|employment opportunity)\b|/jobs?/|/job-listings?/|/classifieds/", title+" "+url, re.I))
+
+    raw_articles = [a for a in raw_articles if a.get("category") != "Climbing" or not climbing_job(a)]
 
     # Second pass: consolidate different articles
     # reporting the same event.
