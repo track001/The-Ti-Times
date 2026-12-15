@@ -37,6 +37,7 @@ except Exception:
 
 WINDOW = int(CONFIG.get("newsWindowDays", 30))
 CUTOFF = NOW - dt.timedelta(days=WINDOW)
+DOD_CUTOFF = NOW - dt.timedelta(days=365)
 
 
 # ============================================================
@@ -173,11 +174,13 @@ def google_news_feed(query):
 
 
 DISCOVERY_FEEDS = [
-    ("Peterson and local Space Force", "DoD · Space & Cyber", google_news_feed("(\"Peterson Space Force Base\" OR \"Space Base Delta 1\" OR \"Schriever Space Force Base\") when:30d")),
-    ("Space command", "DoD · Space & Cyber", google_news_feed("(\"USSPACECOM\" OR \"U.S. Space Command\" OR \"Combined Forces Command\" OR \"Combined Force Space Component Command\" OR \"Combined Joint Force Space Component Command\") when:30d")),
-    ("Defensive space cyber", "DoD · Space & Cyber", google_news_feed("(\"Space Force\" OR \"Space Command\") (cybersecurity OR \"defensive cyber\" OR \"mission assurance\" OR \"mission defense\") when:30d")),
-    ("DoD cyber policy", "DoD · Space & Cyber", google_news_feed("(\"Department of Defense\" OR \"DoD\" OR \"DISA\") (\"zero trust\" OR \"cybersecurity\" OR \"RMF\" OR \"STIG\") when:30d")),
-    ("Public defense acquisitions", "DoD · Space & Cyber", google_news_feed("(\"Space Force\" OR \"Space Command\") (contract OR acquisition OR award) (cyber OR cybersecurity OR \"mission assurance\") when:30d")),
+    ('Combat Forces Command public news', 'DoD · Space & Cyber', google_news_feed('site:ussf-cfc.spaceforce.mil when:365d')),
+    ('Official space cyber news', 'DoD · Space & Cyber', google_news_feed('(site:spaceforce.mil OR site:spacecom.mil) (cyber OR resilience OR mission assurance) when:365d')),
+    ("Peterson and local Space Force", "DoD · Space & Cyber", google_news_feed("(\"Peterson Space Force Base\" OR \"Space Base Delta 1\" OR \"Schriever Space Force Base\") when:365d")),
+    ("Space command", "DoD · Space & Cyber", google_news_feed("(\"USSPACECOM\" OR \"U.S. Space Command\" OR \"Combined Forces Command\" OR \"Combined Force Space Component Command\" OR \"Combined Joint Force Space Component Command\") when:365d")),
+    ("Defensive space cyber", "DoD · Space & Cyber", google_news_feed("(\"Space Force\" OR \"Space Command\") (cybersecurity OR \"defensive cyber\" OR \"mission assurance\" OR \"mission defense\") when:365d")),
+    ("DoD cyber policy", "DoD · Space & Cyber", google_news_feed("(\"Department of Defense\" OR \"DoD\" OR \"DISA\") (\"zero trust\" OR \"cybersecurity\" OR \"RMF\" OR \"STIG\") when:365d")),
+    ("Public defense acquisitions", "DoD · Space & Cyber", google_news_feed("(\"Space Force\" OR \"Space Command\") (contract OR acquisition OR award) (cyber OR cybersecurity OR \"mission assurance\") when:365d")),
 
     (
         "FAA news discovery",
@@ -611,7 +614,7 @@ def collect_feed(feed):
             if not published:
                 continue
 
-            if published < CUTOFF:
+            if published < (DOD_CUTOFF if category == 'DoD · Space & Cyber' else CUTOFF):
                 continue
 
             if published > NOW + dt.timedelta(days=1):
@@ -751,7 +754,7 @@ def update_news():
             item.get("published")
         )
 
-        if not date or date < CUTOFF:
+        if not date or date < (DOD_CUTOFF if item.get('category') == 'DoD · Space & Cyber' else CUTOFF):
             continue
 
         if date > NOW + dt.timedelta(days=1):
