@@ -38,9 +38,11 @@ const DEFAULT_CONFIG = {
   }
 };
 
+function AISnapshot({articles=[]}){const lanes=[['Breakthroughs','#87adce',/release|research|model|reasoning|multimodal/i],['Risks & alerts','#cf9290',/vulnerab|risk|safety|injection|advisory|attack/i],['Leadership & benchmarks','#e8bc69',/benchmark|ranking|evaluation|leaderboard/i],['Barriers & priorities','#83b58b',/cost|compute|energy|hallucination|reliability|regulation|data center/i]];return <section className="panel" style={{border:'1px solid #87adce66',padding:20,margin:'16px 0'}}><h2>AI industry snapshot</h2><p>Latest collected evidence by topic. No single benchmark establishes overall industry leadership.</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{lanes.map(([name,color,pattern])=>{const picks=articles.filter(a=>a.lane?a.lane===name:pattern.test(a.title||'')).sort((a,b)=>(Date.parse(b.date||b.published)||0)-(Date.parse(a.date||a.published)||0)).slice(0,3);return <article key={name} style={{border:'1px solid '+color+'55',borderTop:'3px solid '+color,borderRadius:10,padding:14}}><h3 style={{color}}>{name}</h3>{picks.length?picks.map(a=><p key={a.url}><a href={a.url} target="_blank" rel="noreferrer">{a.title}</a><br/><small>{a.source} · {a.date||a.published||'Date unavailable'}</small></p>):<p>No matching evidence collected yet.</p>}</article>})}</div><h3>Compare current capabilities</h3><p>Compare reasoning, coding, multimodal performance, latency, price and safety separately. Check evaluation dates and methods.</p><div style={{display:'flex',flexWrap:'wrap',gap:14}}>{[['Artificial Analysis','https://artificialanalysis.ai/'],['Arena','https://lmarena.ai/'],['METR','https://metr.org/'],['Epoch AI','https://epoch.ai/'],['NIST AI Risk Management','https://www.nist.gov/itl/ai-risk-management-framework'],['OWASP GenAI Security','https://genai.owasp.org/']].map(([n,u])=><a key={n} href={u} target="_blank" rel="noreferrer">{n}</a>)}</div></section>}
 const TABS = [
   { name: 'Feed', icon: Newspaper },
   { name: 'Cyber & Tech', icon: Cpu },
+  { name: 'AI & Emerging Technology', icon: Cpu },
   { name: 'DoD · Space & Cyber', icon: Shield },
   { name: 'Space & Aviation', icon: Satellite },
   { name: 'Climbing', icon: Mountain },
@@ -1513,6 +1515,7 @@ function App() {
   const newsTabs = [
     'Feed',
     'Cyber & Tech',
+    'AI & Emerging Technology',
     'DoD · Space & Cyber',
     'Space & Aviation',
     'Climbing',
@@ -1678,6 +1681,7 @@ function App() {
 
         {/* CYBERSECURITY AND TECHNOLOGY */}
 
+        {tab === 'AI & Emerging Technology' && <AISnapshot articles={feed.filter(a=>a.category==='AI & Emerging Technology')}/>}
         {tab === 'Cyber & Tech' && (
           <>
             <SectionTitle
