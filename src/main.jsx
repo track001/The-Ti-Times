@@ -1,385 +1,411 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
+import {
+  Moon, Satellite, Orbit, Cpu, Shield,
+  Mountain, Gamepad2, BookOpen, Globe,
+  ExternalLink, Github, Instagram, Newspaper,
+  Star, CalendarDays, Radio, Search, Plane,
+  ChevronRight, CheckCircle2, RefreshCw,
+  Terminal, Brain, Layers, Clock
+} from 'lucide-react';
 import './style.css';
 
-// PUBLICATION SETTINGS
+const BASE = import.meta.env.BASE_URL;
 
-const publication = {
-  name: 'The Ti Times',
+const DEFAULT_CONFIG = {
+  title: 'the ti times.',
   author: 'Tiana Schwarz',
-  location: 'Colorado Springs, CO',
-  established: 2026,
-  subtitle: 'A personal collection of news, research, and interests.',
-  timezone: 'America/Denver'
+  description:
+    "A personal newsfeed of my interests, including cybersecurity, computer science, technology, space, climbing, and gaming. I built this to keep up with what's happening, collect things I find interesting, and learn something new every day.",
+  links: {
+    Instagram: 'https://www.instagram.com/tischwarz/',
+    Substack: 'https://tisbitlog.substack.com/',
+    Portfolio: 'https://track001.github.io/tiana-schwarz-portfolio/',
+    GitHub: 'https://github.com/track001'
+  }
 };
 
-// PERSONAL LINKS
-// Add your public profile URLs when available.
+const TABS = [
+  { name: 'Feed', icon: Newspaper },
+  { name: 'Cyber & Tech', icon: Cpu },
+  { name: 'Space & Aviation', icon: Satellite },
+  { name: 'Climbing', icon: Mountain },
+  { name: 'Learning', icon: BookOpen },
+  { name: 'Gaming', icon: Gamepad2 },
+  { name: 'My Desk', icon: Terminal }
+];
 
-const socialLinks = [
+const PRIORITIES = {
+  critical: {
+    label: 'Critical',
+    color: '#f05c6e'
+  },
+  timeSensitive: {
+    label: 'Time-sensitive',
+    color: '#e9a15c'
+  },
+  developing: {
+    label: 'Developing',
+    color: '#d4bc76'
+  },
+  informational: {
+    label: 'Informational',
+    color: '#8baacb'
+  },
+  learning: {
+    label: 'Learning',
+    color: '#86b69a'
+  }
+};
+
+const GAMES = [
   {
-    name: 'Instagram',
-    url: 'https://www.instagram.com/tischwarz/'
+    name: 'Queens',
+    description: 'Spatial reasoning',
+    symbol: '♛',
+    source: 'LinkedIn',
+    url: 'https://www.linkedin.com/games/queens/'
   },
   {
-    name: 'Substack',
-    url: ''
+    name: 'Wordle',
+    description: 'Vocabulary and deduction',
+    symbol: 'W',
+    source: 'The New York Times',
+    url: 'https://www.nytimes.com/games/wordle/index.html'
   },
   {
-    name: 'VSCO',
-    url: ''
+    name: 'Travle',
+    description: 'Geography and route finding',
+    symbol: '◎',
+    source: 'Travle',
+    url: 'https://travle.earth/'
   },
   {
-    name: 'GitHub',
-    url: 'https://github.com/track001'
-  },
-  {
-    name: 'Portfolio',
-    url: 'https://track001.github.io/tiana-schwarz-portfolio/'
-  },
-  {
-    name: 'Linktree',
+    name: 'Krillion',
+    description: 'Daily puzzle',
+    symbol: 'K',
+    source: 'Link pending',
     url: ''
   }
 ];
 
-// NEWSPAPER SECTIONS
-
-const sections = [
-  'Front Page',
-  'Cybersecurity',
-  'Space & Defense',
-  'Technology',
-  'Computer Science',
-  'Climbing',
-  'Following',
-  'Study Desk',
-  'My Desk'
-];
-
-// READING DIRECTORY
-// These are topic descriptions, not live news articles.
-// Automated news collection will replace this directory
-// with dated articles and ongoing story updates.
-
-const stories = [
+const CLIMBING_SOURCES = [
   {
-    category: 'Cybersecurity',
-    title: 'Cyberattacks & Security Incidents',
-    description:
-      'Recent and ongoing breaches, ransomware campaigns, state-sponsored activity, incident investigations and their broader implications.',
-    source: 'The Record',
-    url: 'https://therecord.media/'
+    name: 'ClimbingNoise',
+    description: 'Competition discovery and registration.',
+    url: 'https://www.google.com/search?q=ClimbingNoise+climbing+competitions+Colorado'
   },
   {
-    category: 'Cybersecurity',
-    title: 'Vulnerabilities & Active Exploitation',
-    description:
-      'Newly disclosed CVEs, actively exploited vulnerabilities, security advisories and available mitigations.',
-    source: 'CISA',
-    url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'
+    name: 'Springs Climbing Center',
+    description: 'Battle of Brawn and Colorado Springs competitions.',
+    url: 'https://www.google.com/search?q=Springs+Climbing+Center+competition+registration'
   },
   {
-    category: 'Cybersecurity',
-    title: 'Threat Intelligence & Security Research',
-    description:
-      'Threat actor activity, malware analysis, attack techniques, reverse engineering and defensive security research.',
-    source: 'MITRE ATT&CK',
-    url: 'https://attack.mitre.org/'
+    name: 'Movement',
+    description: 'Denver, Boulder and Front Range events.',
+    url: 'https://movementgyms.com/'
   },
   {
-    category: 'Space & Defense',
-    title: 'Space Systems & Operations',
-    description:
-      'Satellite communications, orbital operations, space domain awareness and developments in commercial and military space systems.',
-    source: 'SpaceNews',
-    url: 'https://spacenews.com/'
+    name: 'The Spot',
+    description: 'Bouldering competitions and community events.',
+    url: 'https://www.thespotgym.com/'
   },
   {
-    category: 'Space & Defense',
-    title: 'Defense Technology',
-    description:
-      'Publicly reported developments in defense engineering, communications infrastructure, cybersecurity and emerging capabilities.',
-    source: 'Defense News',
-    url: 'https://www.defensenews.com/'
-  },
-  {
-    category: 'Space & Defense',
-    title: 'Space Exploration & Research',
-    description:
-      'Scientific missions, launch activity, aerospace engineering and research beyond Earth.',
-    source: 'NASA',
-    url: 'https://www.nasa.gov/news/'
-  },
-  {
-    category: 'Technology',
-    title: 'Semiconductors & Computing',
-    description:
-      'GPU architectures, semiconductor manufacturing, processor design, data centers and high-performance computing.',
-    source: 'IEEE Spectrum',
-    url: 'https://spectrum.ieee.org/'
-  },
-  {
-    category: 'Technology',
-    title: 'NVIDIA & AI Infrastructure',
-    description:
-      'GPU development, CUDA, accelerator architectures, enterprise computing and the infrastructure supporting artificial intelligence.',
-    source: 'NVIDIA',
-    url: 'https://blogs.nvidia.com/'
-  },
-  {
-    category: 'Technology',
-    title: 'Artificial Intelligence',
-    description:
-      'Model releases, technical research, practical applications, limitations and developments across the AI industry.',
-    source: 'arXiv',
-    url: 'https://arxiv.org/list/cs.AI/recent'
-  },
-  {
-    category: 'Technology',
-    title: 'Consumer & Enterprise Technology',
-    description:
-      'Hardware releases, operating systems, cloud computing, product development and major technology companies.',
-    source: 'Ars Technica',
-    url: 'https://arstechnica.com/'
-  },
-  {
-    category: 'Computer Science',
-    title: 'Software Engineering',
-    description:
-      'Programming languages, software architecture, development tools, automation and open-source projects.',
-    source: 'Hacker News',
-    url: 'https://news.ycombinator.com/'
-  },
-  {
-    category: 'Computer Science',
-    title: 'Computer Science Research',
-    description:
-      'Research in algorithms, distributed systems, networking, computer architecture and theoretical computer science.',
-    source: 'arXiv',
-    url: 'https://arxiv.org/list/cs/recent'
-  },
-  {
-    category: 'Computer Science',
-    title: 'Open Source',
-    description:
-      'Interesting repositories, developer tools, independent projects and emerging software.',
-    source: 'GitHub Trending',
-    url: 'https://github.com/trending'
-  },
-  {
-    category: 'Climbing',
-    title: 'Competition Climbing',
-    description:
-      'International competitions, athlete performances, competition formats and developments in competitive climbing.',
-    source: 'IFSC',
-    url: 'https://www.ifsc-climbing.org/'
-  },
-  {
-    category: 'Climbing',
-    title: 'USA Climbing',
-    description:
-      'Domestic competitions, youth climbing, collegiate climbing, national events and organizational updates.',
-    source: 'USA Climbing',
+    name: 'USA Climbing',
+    description: 'Sanctioned events and competition calendars.',
     url: 'https://usaclimbing.org/'
   },
   {
-    category: 'Climbing',
-    title: 'Routesetting, Training & Climbing Research',
-    description:
-      'Movement, training methodology, injury prevention, routesetting practices and developments in climbing equipment and technology.',
-    source: 'Climbing',
-    url: 'https://www.climbing.com/'
+    name: 'Instagram Event Search',
+    description: 'Publicly indexed Colorado climbing announcements.',
+    url: 'https://www.google.com/search?q=site%3Ainstagram.com+Colorado+bouldering+competition+registration'
   }
 ];
 
-// ONGOING DEVELOPMENTS
-// Official sources for companies and subjects to follow.
+const WATCHLIST = [
+  { name: 'NVIDIA', url: 'https://blogs.nvidia.com/' },
+  { name: 'AMD', url: 'https://www.amd.com/en/newsroom.html' },
+  { name: 'Intel', url: 'https://newsroom.intel.com/' },
+  { name: 'TSMC', url: 'https://pr.tsmc.com/english' },
+  { name: 'ASML', url: 'https://www.asml.com/en/news' },
+  { name: 'Microsoft', url: 'https://blogs.microsoft.com/' },
+  { name: 'Google', url: 'https://blog.google/' },
+  { name: 'Apple', url: 'https://www.apple.com/newsroom/' },
+  { name: 'OpenAI', url: 'https://openai.com/news/' },
+  { name: 'Anthropic', url: 'https://www.anthropic.com/news' },
+  { name: 'CISA', url: 'https://www.cisa.gov/news-events' },
+  { name: 'MITRE', url: 'https://attack.mitre.org/' }
+];
 
-const following = [
+const AVIATION_SOURCES = [
   {
-    name: 'NVIDIA',
-    industry: 'Semiconductors',
-    description: 'GPU architectures, CUDA and AI infrastructure.',
-    url: 'https://blogs.nvidia.com/'
+    name: 'FAA Newsroom',
+    url: 'https://www.faa.gov/newsroom'
   },
   {
-    name: 'AMD',
-    industry: 'Semiconductors',
-    description: 'CPU and GPU architectures, accelerators and enterprise computing.',
-    url: 'https://www.amd.com/en/newsroom.html'
+    name: 'FAA Safety Alerts',
+    url: 'https://www.faa.gov/aircraft/safety/alerts'
   },
   {
-    name: 'Intel',
-    industry: 'Semiconductors',
-    description: 'Processor development, fabrication and semiconductor manufacturing.',
-    url: 'https://newsroom.intel.com/'
+    name: 'National Airspace Status',
+    url: 'https://nasstatus.faa.gov/'
   },
   {
-    name: 'TSMC',
-    industry: 'Semiconductor Manufacturing',
-    description: 'Fabrication processes, advanced packaging and global chip production.',
-    url: 'https://pr.tsmc.com/english'
-  },
-  {
-    name: 'ASML',
-    industry: 'Semiconductor Manufacturing',
-    description: 'Lithography systems and semiconductor manufacturing technology.',
-    url: 'https://www.asml.com/en/news'
-  },
-  {
-    name: 'Microsoft',
-    industry: 'Software & Cloud',
-    description: 'Azure, Windows, enterprise security and software development.',
-    url: 'https://blogs.microsoft.com/'
-  },
-  {
-    name: 'Google',
-    industry: 'Software & AI',
-    description: 'Cloud infrastructure, research, AI and computing.',
-    url: 'https://blog.google/'
-  },
-  {
-    name: 'Apple',
-    industry: 'Consumer Technology',
-    description: 'Apple Silicon, hardware, operating systems and privacy.',
-    url: 'https://www.apple.com/newsroom/'
-  },
-  {
-    name: 'OpenAI',
-    industry: 'Artificial Intelligence',
-    description: 'Model development, AI research and applications.',
-    url: 'https://openai.com/news/'
-  },
-  {
-    name: 'Anthropic',
-    industry: 'Artificial Intelligence',
-    description: 'Language models, interpretability and AI safety research.',
-    url: 'https://www.anthropic.com/news'
-  },
-  {
-    name: 'SpaceX',
-    industry: 'Aerospace',
-    description: 'Launch systems, satellite communications and spacecraft development.',
-    url: 'https://www.spacex.com/updates/'
-  },
-  {
-    name: 'CISA',
-    industry: 'Cybersecurity',
-    description: 'Security advisories, exploited vulnerabilities and infrastructure security.',
-    url: 'https://www.cisa.gov/news-events'
-  },
-  {
-    name: 'MITRE',
-    industry: 'Cybersecurity Research',
-    description: 'Adversary techniques, threat modeling and defensive frameworks.',
-    url: 'https://attack.mitre.org/'
+    name: 'FAA NOTAM Search',
+    url: 'https://notams.aim.faa.gov/notamSearch/'
   },
   {
     name: 'NASA',
-    industry: 'Space Research',
-    description: 'Scientific missions, aerospace research and space exploration.',
     url: 'https://www.nasa.gov/news/'
+  },
+  {
+    name: 'SpaceNews',
+    url: 'https://spacenews.com/'
   }
 ];
 
-// CERTIFICATION QUESTION BANK
-
-const questions = [
+const GAMING_SOURCES = [
   {
-    certification: 'Security+',
-    domain: 'Identity and Access Management',
+    name: 'GTA VI',
+    url: 'https://www.rockstargames.com/VI'
+  },
+  {
+    name: 'Fortnite',
+    url: 'https://www.fortnite.com/news'
+  },
+  {
+    name: 'Roblox',
+    url: 'https://corp.roblox.com/newsroom'
+  },
+  {
+    name: 'Steam',
+    url: 'https://store.steampowered.com/charts/'
+  },
+  {
+    name: 'PlayStation',
+    url: 'https://blog.playstation.com/'
+  },
+  {
+    name: 'Xbox',
+    url: 'https://news.xbox.com/'
+  }
+];
+
+// INFOSEC LESSON BANK
+
+const LESSONS = [
+  {
+    id: 'kerberos',
+    title: 'Kerberos Authentication',
+    domain: 'Identity & Access Management',
+    minutes: 5,
+    level: 'Intermediate',
+    concept:
+      'Kerberos is a ticket-based authentication protocol. It allows users and services to authenticate through a trusted Key Distribution Center.',
+    bullets: [
+      'The Authentication Service issues a Ticket Granting Ticket (TGT).',
+      'The Ticket Granting Service issues tickets for individual services.',
+      'Tickets have limited lifetimes and rely on synchronized system clocks.',
+      'A service validates its ticket without requiring the user to send a password directly.'
+    ],
+    application:
+      'Investigate abnormal service ticket requests, unexpected service account activity, and weak encryption configurations.',
+    technique: 'Kerberoasting — T1558.003',
+    techniqueUrl: 'https://attack.mitre.org/techniques/T1558/003/',
     question:
-      'Which principle ensures that a user receives only the permissions necessary to perform their assigned duties?',
+      'An analyst observes unusual volumes of Kerberos service ticket requests targeting service accounts. Which technique should be investigated?',
     options: [
-      'Defense in depth',
-      'Least privilege',
-      'Separation of duties',
-      'Implicit trust'
+      'Pass the Hash',
+      'Kerberoasting',
+      'ARP spoofing',
+      'DNS cache poisoning'
     ],
     correct: 1,
     explanation:
-      'Least privilege limits users, applications and processes to the minimum permissions required to perform authorized functions.'
+      'Kerberoasting targets service tickets associated with service accounts. Abnormal ticket requests are an investigative indicator, not proof of compromise.'
   },
   {
-    certification: 'Security+',
-    domain: 'Cryptography and PKI',
+    id: 'pki',
+    title: 'PKI & Certificate Revocation',
+    domain: 'Cryptography',
+    minutes: 5,
+    level: 'Intermediate',
+    concept:
+      'Public Key Infrastructure establishes trust through digital certificates, certificate authorities, public keys, and validation policies.',
+    bullets: [
+      'A root CA establishes the trust anchor.',
+      'Intermediate CAs issue certificates while protecting the root.',
+      'CRLs publish lists of revoked certificates.',
+      'OCSP provides certificate-specific revocation status.'
+    ],
+    application:
+      'When investigating TLS failures, inspect the certificate chain, validity period, subject alternative names, trust store, and revocation status.',
+    technique: 'Subvert Trust Controls — T1553',
+    techniqueUrl: 'https://attack.mitre.org/techniques/T1553/',
     question:
-      'Which mechanism allows a client to check the revocation status of a digital certificate without downloading an entire certificate revocation list?',
+      'Which protocol checks the revocation status of an individual certificate?',
     options: [
-      'OCSP',
-      'AES',
       'LDAP',
-      'Diffie-Hellman'
+      'SNMP',
+      'OCSP',
+      'NTP'
+    ],
+    correct: 2,
+    explanation:
+      'OCSP allows clients to request the revocation status of an individual certificate without downloading a complete CRL.'
+  },
+  {
+    id: 'network',
+    title: 'Network Traffic Analysis',
+    domain: 'Security Operations',
+    minutes: 6,
+    level: 'Intermediate',
+    concept:
+      'Packet captures and network flow records provide complementary visibility into communication patterns and potential malicious activity.',
+    bullets: [
+      'PCAP may contain packet headers and captured payloads.',
+      'Flow records summarize conversations between endpoints.',
+      'Encrypted traffic can still reveal timing, volume and destination metadata.',
+      'A baseline helps distinguish normal behavior from anomalies.'
+    ],
+    application:
+      'Correlate network observations with endpoint logs, DNS activity, authentication events and known business processes before drawing conclusions.',
+    technique: 'Application Layer Protocol — T1071',
+    techniqueUrl: 'https://attack.mitre.org/techniques/T1071/',
+    question:
+      'A host communicates with an unfamiliar external server every 60 seconds. What is the best initial interpretation?',
+    options: [
+      'Confirmed data exfiltration',
+      'Confirmed ransomware',
+      'Possible beaconing requiring investigation',
+      'Proof that the firewall failed'
+    ],
+    correct: 2,
+    explanation:
+      'Periodic connections can indicate command-and-control beaconing, but legitimate applications also communicate periodically. Additional evidence is necessary.'
+  },
+  {
+    id: 'vulnerabilities',
+    title: 'CVSS, EPSS & CISA KEV',
+    domain: 'Vulnerability Management',
+    minutes: 5,
+    level: 'Intermediate',
+    concept:
+      'Vulnerability severity, exploitation probability, and confirmed exploitation are different measurements that should inform remediation priorities.',
+    bullets: [
+      'CVSS describes technical severity.',
+      'EPSS estimates the probability of exploitation in the next 30 days.',
+      'CISA KEV identifies vulnerabilities with evidence of exploitation in the wild.',
+      'Asset exposure and mission impact provide organizational context.'
+    ],
+    application:
+      'Prioritize remediation using exploitation evidence, affected assets, network exposure, compensating controls and business impact.',
+    technique: 'Exploit Public-Facing Application — T1190',
+    techniqueUrl: 'https://attack.mitre.org/techniques/T1190/',
+    question:
+      'Which resource specifically identifies vulnerabilities known to have been exploited in the wild?',
+    options: [
+      'CISA KEV',
+      'CVSS base score',
+      'A software inventory',
+      'A certificate revocation list'
     ],
     correct: 0,
     explanation:
-      'The Online Certificate Status Protocol allows clients to request the revocation status of individual certificates.'
+      'The CISA Known Exploited Vulnerabilities catalog documents vulnerabilities for which exploitation in the wild has been established.'
   },
   {
-    certification: 'CISSP',
-    domain: 'Security and Risk Management',
+    id: 'logging',
+    title: 'Detection Engineering & SIEM',
+    domain: 'Security Operations',
+    minutes: 5,
+    level: 'Intermediate',
+    concept:
+      'Detection engineering translates observed adversary behavior into repeatable, testable detection logic.',
+    bullets: [
+      'Define the behavior that needs to be detected.',
+      'Identify required telemetry and logging prerequisites.',
+      'Test detection logic against benign and suspicious activity.',
+      'Measure false positives and investigate coverage gaps.'
+    ],
+    application:
+      'A detection rule is only as useful as the telemetry available to support it. Verify logging coverage before assuming an absence of malicious activity.',
+    technique: 'Command and Scripting Interpreter — T1059',
+    techniqueUrl: 'https://attack.mitre.org/techniques/T1059/',
     question:
-      'An organization purchases cybersecurity insurance to reduce the financial impact of a potential breach. Which risk treatment is being applied?',
+      'A detection rule produces no alerts, but the required endpoint logs are disabled. What can be concluded?',
+    options: [
+      'No adversary activity occurred',
+      'The detection is fully effective',
+      'The system is secure',
+      'Detection coverage cannot be established'
+    ],
+    correct: 3,
+    explanation:
+      'An absence of alerts does not demonstrate an absence of malicious activity when the necessary telemetry is unavailable.'
+  },
+  {
+    id: 'risk',
+    title: 'Risk, Controls & Mission Impact',
+    domain: 'Security and Risk Management',
+    minutes: 5,
+    level: 'Intermediate',
+    concept:
+      'Risk management evaluates how threats and vulnerabilities may affect organizational objectives and determines appropriate responses.',
+    bullets: [
+      'Preventive controls reduce the likelihood of an event.',
+      'Detective controls identify potentially unwanted activity.',
+      'Corrective controls support remediation and recovery.',
+      'Residual risk remains after controls are implemented.'
+    ],
+    application:
+      'When documenting a security finding, connect the technical weakness to affected assets, operational consequences and practical mitigation options.',
+    technique: 'NIST Risk Management Framework',
+    techniqueUrl: 'https://csrc.nist.gov/projects/risk-management',
+    question:
+      'An organization purchases insurance to reduce the financial consequences of a cybersecurity incident. Which risk treatment is this?',
     options: [
       'Risk avoidance',
-      'Risk acceptance',
       'Risk transfer',
-      'Risk mitigation'
-    ],
-    correct: 2,
-    explanation:
-      'Risk transfer shifts some financial consequences of a risk to another party. Insurance does not eliminate the underlying security risk.'
-  },
-  {
-    certification: 'Security+',
-    domain: 'Security Operations',
-    question:
-      'Which technology aggregates security logs from multiple systems and correlates events to identify potential threats?',
-    options: [
-      'NAT',
-      'SIEM',
-      'DNSSEC',
-      'RAID'
+      'Risk elimination',
+      'Risk acceptance'
     ],
     correct: 1,
     explanation:
-      'Security Information and Event Management platforms aggregate, normalize and correlate security events across multiple sources.'
+      'Insurance transfers certain financial consequences to another party. It does not remove the underlying cybersecurity risk.'
   },
   {
-    certification: 'CISSP',
-    domain: 'Security Architecture and Engineering',
+    id: 'zero-trust',
+    title: 'Zero Trust Architecture',
+    domain: 'Security Architecture',
+    minutes: 5,
+    level: 'Intermediate',
+    concept:
+      'Zero trust removes implicit trust based solely on network location or asset ownership. Access decisions are evaluated using identity, device and contextual information.',
+    bullets: [
+      'Authenticate and authorize access to individual resources.',
+      'Apply least privilege to users and workloads.',
+      'Evaluate device health and contextual signals.',
+      'Continuously monitor access and security posture.'
+    ],
+    application:
+      'Evaluate whether access policies actually restrict resource access rather than simply placing users behind a trusted network boundary.',
+    technique: 'NIST SP 800-207',
+    techniqueUrl: 'https://csrc.nist.gov/pubs/sp/800/207/final',
     question:
-      'Which security model is primarily concerned with preserving confidentiality?',
+      'Which principle is most consistent with zero trust?',
     options: [
-      'Biba',
-      'Clark-Wilson',
-      'Bell-LaPadula',
-      'Brewer-Nash'
+      'Trust all internal network traffic',
+      'Authorize access based only on IP address',
+      'Evaluate identity and context before granting resource access',
+      'Disable authentication for managed devices'
     ],
     correct: 2,
     explanation:
-      'Bell-LaPadula protects confidentiality through information flow restrictions commonly summarized as no read up and no write down.'
-  },
-  {
-    certification: 'Security+',
-    domain: 'Threats and Vulnerabilities',
-    question:
-      'An attacker obtains valid credentials and uses them to access additional systems within a compromised network. What is this activity called?',
-    options: [
-      'Lateral movement',
-      'Data masking',
-      'Network segmentation',
-      'Sandboxing'
-    ],
-    correct: 0,
-    explanation:
-      'Lateral movement describes techniques used to access and control additional systems within an environment after initial compromise.'
+      'Zero trust requires explicit authorization based on relevant identity, device and contextual information rather than implicit network trust.'
   }
 ];
-
-// LOCAL STORAGE HELPERS
 
 function loadLocal(key, fallback) {
   try {
@@ -394,73 +420,525 @@ function saveLocal(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // The application remains usable if storage is unavailable.
+    // Storage may be unavailable in private browsing.
   }
 }
 
-// REUSABLE ARTICLE COMPONENT
+function dateLabel(value) {
+  if (!value) return 'Date unavailable';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'America/Denver'
+  });
+}
 
-function StoryCard({ story }) {
+function External({ href, children }) {
+  if (!href) {
+    return <span className="muted">{children}</span>;
+  }
+
   return (
-    <article>
-      <small>{story.category}</small>
-      <h2>{story.title}</h2>
-      <p>{story.description}</p>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+      <ExternalLink size={12} />
+    </a>
+  );
+}
 
-      <a
-        href={story.url}
-        target="_blank"
-        rel="noopener noreferrer"
+function Priority({ type = 'informational' }) {
+  const priority =
+    PRIORITIES[type] || PRIORITIES.informational;
+
+  return (
+    <span
+      className="priority"
+      style={{ color: priority.color }}
+    >
+      <span
+        className="priority-dot"
+        style={{ background: priority.color }}
+      />
+      {priority.label}
+    </span>
+  );
+}
+
+function OrbitalGraphic() {
+  return (
+    <svg
+      className="orbital-graphic"
+      viewBox="0 0 280 220"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="moonGradient">
+          <stop offset="0%" stopColor="#d56b78" />
+          <stop offset="65%" stopColor="#9d344a" />
+          <stop offset="100%" stopColor="#421b29" />
+        </radialGradient>
+        <clipPath id="moonClip">
+          <circle cx="140" cy="110" r="57" />
+        </clipPath>
+      </defs>
+
+      <circle
+        cx="140" cy="110" r="87"
+        fill="none" stroke="#442530"
+        strokeDasharray="2 7"
+      />
+
+      <circle
+        cx="140" cy="110" r="57"
+        fill="url(#moonGradient)"
+      />
+
+      <g clipPath="url(#moonClip)">
+        <circle cx="117" cy="83" r="14" fill="#743044" opacity=".4" />
+        <circle cx="155" cy="140" r="19" fill="#743044" opacity=".5" />
+        <circle cx="168" cy="90" r="9" fill="#743044" opacity=".5" />
+        <circle cx="176" cy="88" r="60" fill="#0c0b10" opacity=".93" />
+      </g>
+
+      <ellipse
+        cx="140" cy="110" rx="118" ry="40"
+        transform="rotate(-32 140 110)"
+        fill="none" stroke="#a65365"
+        strokeWidth=".8"
+      />
+
+      <g className="orbit-satellite">
+        <rect
+          x="219" y="49" width="12" height="8"
+          rx="1" fill="#c4b7c3"
+        />
+        <rect x="202" y="47" width="15" height="12" fill="#773448" />
+        <rect x="233" y="47" width="15" height="12" fill="#773448" />
+        <path d="M217 53H233" stroke="#c4b7c3" />
+      </g>
+
+      <circle cx="34" cy="35" r="1.5" fill="#e4d8e3" />
+      <circle cx="243" cy="172" r="1.3" fill="#e4d8e3" />
+      <circle cx="60" cy="181" r="1" fill="#e4d8e3" />
+      <circle cx="201" cy="17" r="1" fill="#e4d8e3" />
+      <circle cx="255" cy="95" r="1" fill="#e4d8e3" />
+
+      <path
+        d="M30 100h10m-5-5v10"
+        stroke="#a65365"
+      />
+
+      <text
+        x="140" y="211"
+        textAnchor="middle"
+        fill="#896774"
+        fontSize="8"
+        letterSpacing="3"
       >
-        {story.source} ↗
-      </a>
+        PERSONAL NEWSFEED
+      </text>
+    </svg>
+  );
+}
+
+function SectionTitle({ icon: Icon, title, subtitle }) {
+  return (
+    <div className="section-title">
+      <Icon size={21} />
+      <div>
+        <h2>{title}</h2>
+        {subtitle && <p>{subtitle}</p>}
+      </div>
+    </div>
+  );
+}
+
+function SourceLinks({ sources }) {
+  return (
+    <div className="source-links">
+      {sources.map(source => (
+        <div className="source-link" key={source.name}>
+          <External href={source.url}>
+            {source.name}
+          </External>
+          {source.description && (
+            <p>{source.description}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function NewsCard({ item, saved, onSave }) {
+  const color =
+    PRIORITIES[item.priority]?.color ||
+    PRIORITIES.informational.color;
+
+  return (
+    <article
+      className="news-card"
+      style={{ '--priority-color': color }}
+    >
+      <div className="card-top">
+        <Priority type={item.priority} />
+
+        <button
+          className={'icon-button ' + (saved ? 'starred' : '')}
+          onClick={() => onSave(item)}
+          aria-label={saved ? 'Remove saved article' : 'Save article'}
+          aria-pressed={saved}
+        >
+          <Star size={17} fill={saved ? 'currentColor' : 'none'} />
+        </button>
+      </div>
+
+      <div className="eyebrow">{item.category}</div>
+      <h3>{item.title}</h3>
+
+      {item.summary && <p>{item.summary}</p>}
+
+      <div className="article-meta">
+        <span>{item.source}</span>
+        <span>{dateLabel(item.published)}</span>
+      </div>
+
+      <External href={item.url}>
+        Read original article
+      </External>
     </article>
   );
 }
 
-// MAIN APPLICATION
+function CompetitionCard({ event }) {
+  return (
+    <article className="panel competition-card">
+      <div className="card-top">
+        <Priority type="timeSensitive" />
+        <span className="eyebrow">
+          {event.status || 'Status unverified'}
+        </span>
+      </div>
 
-function App() {
-  const [section, setSection] = useState('Front Page');
+      <h3>{event.name}</h3>
+      <p>{event.venue || 'Venue unverified'}</p>
 
-  const [questionIndex, setQuestionIndex] = useState(0);
+      <div className="event-details">
+        <span>Date</span>
+        <strong>{event.date || 'TBA'}</strong>
+
+        <span>Location</span>
+        <strong>{event.location || 'Unverified'}</strong>
+
+        <span>Entry fee</span>
+        <strong>{event.fee || 'Not published'}</strong>
+
+        <span>Format</span>
+        <strong>{event.format || 'Unverified'}</strong>
+
+        <span>Deadline</span>
+        <strong>{event.deadline || 'Not published'}</strong>
+      </div>
+
+      <External href={event.registration}>
+        Registration
+      </External>
+
+      <External href={event.source}>
+        Event announcement
+      </External>
+    </article>
+  );
+}
+
+function ResearchSection({ papers }) {
+  return (
+    <section>
+      <SectionTitle
+        icon={Brain}
+        title="Research selections"
+        subtitle="Five relevant papers, selected by topic and recency."
+      />
+
+      {papers.length === 0 ? (
+        <div className="empty-state">
+          Research selections will appear after the first
+          successful data collection.
+        </div>
+      ) : (
+        <div className="research-list">
+          {papers.slice(0, 5).map((paper, index) => (
+            <article className="panel" key={paper.url}>
+              <div className="card-top">
+                <Priority type="learning" />
+                <span className="eyebrow">
+                  0{index + 1} / 05
+                </span>
+              </div>
+
+              <h3>{paper.title}</h3>
+
+              <div className="article-meta">
+                <span>{paper.source || 'arXiv'}</span>
+                <span>{dateLabel(paper.published)}</span>
+              </div>
+
+              <ul className="research-bullets">
+                {(paper.bullets || []).map((bullet, i) => (
+                  <li key={i}>{bullet}</li>
+                ))}
+              </ul>
+
+              <External href={paper.url}>
+                Read paper
+              </External>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function LearningSection({ papers }) {
+  const dayIndex = Math.floor(
+    Date.now() / 86400000
+  ) % LESSONS.length;
+
+  const [lessonIndex, setLessonIndex] = useState(dayIndex);
   const [answer, setAnswer] = useState(null);
 
+  const [progress, setProgress] = useState(() =>
+    loadLocal('ti-learning-progress', {})
+  );
+
+  const [played, setPlayed] = useState(() =>
+    loadLocal('ti-puzzle-progress', {})
+  );
+
+  const lesson = LESSONS[lessonIndex];
+  const today = new Date().toLocaleDateString('en-CA', {
+    timeZone: 'America/Denver'
+  });
+
+  const mastered = Object.values(progress)
+    .filter(item => item.correct).length;
+
+  function submitAnswer(index) {
+    setAnswer(index);
+
+    const previous = progress[lesson.id] || {
+      attempts: 0,
+      correct: false
+    };
+
+    const next = {
+      ...progress,
+      [lesson.id]: {
+        attempts: previous.attempts + 1,
+        correct: index === lesson.correct,
+        lastReviewed: today
+      }
+    };
+
+    setProgress(next);
+    saveLocal('ti-learning-progress', next);
+  }
+
+  function changeLesson(index) {
+    setLessonIndex(
+      (index + LESSONS.length) % LESSONS.length
+    );
+    setAnswer(null);
+  }
+
+  function reviewMissed() {
+    const missed = LESSONS.findIndex(item =>
+      progress[item.id] &&
+      !progress[item.id].correct
+    );
+
+    if (missed !== -1) changeLesson(missed);
+    else changeLesson(lessonIndex + 1);
+  }
+
+  function togglePlayed(name) {
+    const key = today + ':' + name;
+    const next = { ...played, [key]: !played[key] };
+    setPlayed(next);
+    saveLocal('ti-puzzle-progress', next);
+  }
+
+  return (
+    <>
+      <SectionTitle
+        icon={Brain}
+        title="Daily learning"
+        subtitle="Puzzles, practical InfoSec and certification review."
+      />
+
+      <div className="puzzle-grid">
+        {GAMES.map(game => (
+          <article className="panel puzzle-card" key={game.name}>
+            <div className="puzzle-symbol">{game.symbol}</div>
+            <h3>{game.name}</h3>
+            <p>{game.description}</p>
+
+            <External href={game.url}>
+              {game.url ? 'Play' : 'Link pending'}
+            </External>
+
+            <button
+              className="small-button"
+              onClick={() => togglePlayed(game.name)}
+            >
+              {played[today + ':' + game.name]
+                ? '✓ Completed'
+                : 'Mark complete'}
+            </button>
+          </article>
+        ))}
+      </div>
+
+      <SectionTitle
+        icon={Shield}
+        title="InfoSec lab"
+        subtitle="Security+ review with practical engineering context."
+      />
+
+      <div className="panel learning-panel">
+        <div className="card-top">
+          <Priority type="learning" />
+          <span className="eyebrow">
+            {lesson.minutes} MIN · {lesson.level}
+          </span>
+        </div>
+
+        <div className="progress-track">
+          <div
+            style={{
+              width: `${mastered / LESSONS.length * 100}%`
+            }}
+          />
+        </div>
+
+        <p className="muted">
+          {mastered} of {LESSONS.length} topics answered correctly
+        </p>
+
+        <div className="eyebrow">{lesson.domain}</div>
+        <h2>{lesson.title}</h2>
+        <p>{lesson.concept}</p>
+
+        <ul className="research-bullets">
+          {lesson.bullets.map(bullet => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+
+        <div className="technical-note">
+          <Terminal size={17} />
+          <div>
+            <strong>Practical application</strong>
+            <p>{lesson.application}</p>
+          </div>
+        </div>
+
+        <External href={lesson.techniqueUrl}>
+          {lesson.technique}
+        </External>
+
+        <div className="quiz">
+          <div className="eyebrow">KNOWLEDGE CHECK</div>
+          <h3>{lesson.question}</h3>
+
+          {lesson.options.map((option, index) => (
+            <button
+              key={option}
+              className={
+                'quiz-option ' +
+                (answer === index
+                  ? index === lesson.correct
+                    ? 'correct'
+                    : 'incorrect'
+                  : '')
+              }
+              onClick={() => submitAnswer(index)}
+            >
+              <span>{String.fromCharCode(65 + index)}.</span>
+              {option}
+            </button>
+          ))}
+
+          {answer !== null && (
+            <div className="feedback">
+              <strong>
+                {answer === lesson.correct
+                  ? 'Correct'
+                  : 'Review this concept'}
+              </strong>
+              <p>
+                Answer: {lesson.options[lesson.correct]}
+              </p>
+              <p>{lesson.explanation}</p>
+            </div>
+          )}
+        </div>
+
+        <div className="lesson-controls">
+          <button onClick={() => changeLesson(lessonIndex - 1)}>
+            Previous
+          </button>
+
+          <button onClick={reviewMissed}>
+            Review missed
+          </button>
+
+          <button onClick={() => changeLesson(lessonIndex + 1)}>
+            Next lesson
+            <ChevronRight size={14} />
+          </button>
+        </div>
+
+        <p className="muted">
+          Independent practice material. Not official
+          CompTIA or ISC2 exam questions.
+        </p>
+      </div>
+
+      <ResearchSection papers={papers} />
+    </>
+  );
+}
+
+function MyDesk({ saved, onSave }) {
   const [tasks, setTasks] = useState(() =>
     loadLocal('ti-tasks', [])
   );
-
-  const [task, setTask] = useState('');
 
   const [notes, setNotes] = useState(() =>
     loadLocal('ti-notes', '')
   );
 
-  const [savedSources, setSavedSources] = useState(() =>
-    loadLocal('ti-saved-sources', [])
-  );
+  const [task, setTask] = useState('');
 
-  const date = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: publication.timezone
-  });
-
-  const question = questions[questionIndex];
-
-  function saveTasks(next) {
+  function updateTasks(next) {
     setTasks(next);
     saveLocal('ti-tasks', next);
   }
 
-  function addTask(e) {
-    e.preventDefault();
-
+  function addTask(event) {
+    event.preventDefault();
     if (!task.trim()) return;
 
-    saveTasks([
+    updateTasks([
       ...tasks,
       {
         id: Date.now(),
@@ -472,343 +950,17 @@ function App() {
     setTask('');
   }
 
-  function toggleSource(name) {
-    const next = savedSources.includes(name)
-      ? savedSources.filter(item => item !== name)
-      : [...savedSources, name];
-
-    setSavedSources(next);
-    saveLocal('ti-saved-sources', next);
-  }
-
-  function nextQuestion() {
-    setQuestionIndex(
-      (questionIndex + 1) % questions.length
-    );
-
-    setAnswer(null);
-  }
-
-  function previousQuestion() {
-    setQuestionIndex(
-      (questionIndex - 1 + questions.length)
-      % questions.length
-    );
-
-    setAnswer(null);
-  }
-
-  const completedTasks = tasks.filter(t => t.done).length;
-
-  const featuredStories = [
-    stories[0],
-    stories[1],
-    stories[3],
-    stories[6],
-    stories[7],
-    stories[10],
-    stories[11],
-    stories[13]
-  ];
-
-  const displayedStories =
-    section === 'Front Page'
-      ? featuredStories
-      : stories.filter(story => story.category === section);
-
-  const orderedSources = [...following].sort(
-    (a, b) =>
-      Number(savedSources.includes(b.name)) -
-      Number(savedSources.includes(a.name))
-  );
-
   return (
-    <main className="newspaper">
+    <>
+      <SectionTitle
+        icon={Terminal}
+        title="My desk"
+        subtitle="Tasks, notes and saved reading."
+      />
 
-      {/* MASTHEAD */}
-
-      <div className="edition">
-        <span>EST. {publication.established}</span>
-        <span>{publication.location.toUpperCase()}</span>
-        <span>VOL. 1 · 2026</span>
-      </div>
-
-      <header>
-        <h1>{publication.name}</h1>
-
-        {publication.subtitle && (
-          <p className="motto">
-            {publication.subtitle}
-          </p>
-        )}
-
-        <p className="byline">
-          By {publication.author}
-        </p>
-
-        <div
-          className="social-links"
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-            gap: '20px',
-            margin: '15px 0'
-          }}
-        >
-          {socialLinks
-            .filter(link => link.url)
-            .map(link => (
-              <a
-                key={link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {link.name} ↗
-              </a>
-            ))}
-        </div>
-
-        <div className="date">
-          {date}
-        </div>
-      </header>
-
-      {/* NAVIGATION */}
-
-      <nav aria-label="Newspaper sections">
-        {sections.map(item => (
-          <button
-            key={item}
-            className={section === item ? 'active' : ''}
-            aria-pressed={section === item}
-            onClick={() => setSection(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </nav>
-
-      <div className="section-heading">
-        <h2>{section}</h2>
-        <span>NEWS, RESEARCH & NOTES</span>
-      </div>
-
-      {/* FRONT PAGE */}
-
-      {section === 'Front Page' && (
-        <>
-          <div className="lead">
-            <small>ABOUT THIS PROJECT</small>
-
-            <h2>Notes from Ti</h2>
-
-            <p>
-              I started this project to keep up with
-              things I find interesting, both in and
-              outside of work. I wanted somewhere to
-              collect what I was reading, revisit topics
-              I wanted to understand better, and keep
-              track of developments over time.
-            </p>
-
-            <p>
-              The focus is primarily cybersecurity,
-              computer science, space, technology,
-              and climbing. Not everything here will
-              be recent news, and that is intentional.
-            </p>
-
-            <small>
-              Currently in development. Live news
-              collection is not yet enabled.
-            </small>
-          </div>
-
-          <div className="section-heading">
-            <h2>Developments & Reading</h2>
-            <span>TOPICS AND SOURCES</span>
-          </div>
-        </>
-      )}
-
-      {/* ARTICLE DIRECTORY */}
-
-      {displayedStories.length > 0 && (
-        <div className="stories">
-          {displayedStories.map(story => (
-            <StoryCard
-              key={story.title}
-              story={story}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* FOLLOWING */}
-
-      {section === 'Following' && (
-        <>
-          <div className="lead">
-            <h2>Companies & Organizations</h2>
-
-            <p>
-              Companies, organizations and research
-              groups I want to keep up with over time.
-              Star a source to keep it at the top of
-              this page.
-            </p>
-
-            <small>
-              {savedSources.length} starred sources
-              · Saved on this device
-            </small>
-          </div>
-
-          <div className="stories">
-            {orderedSources.map(source => (
-              <article key={source.name}>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: '10px'
-                  }}
-                >
-                  <small>{source.industry}</small>
-
-                  <button
-                    onClick={() => toggleSource(source.name)}
-                    aria-label={
-                      savedSources.includes(source.name)
-                        ? `Unstar ${source.name}`
-                        : `Star ${source.name}`
-                    }
-                    aria-pressed={
-                      savedSources.includes(source.name)
-                    }
-                    style={{
-                      fontSize: '20px',
-                      padding: '4px 10px',
-                      border: 'none'
-                    }}
-                  >
-                    {savedSources.includes(source.name)
-                      ? '★'
-                      : '☆'}
-                  </button>
-                </div>
-
-                <h2>{source.name}</h2>
-
-                <p>{source.description}</p>
-
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Official updates ↗
-                </a>
-              </article>
-            ))}
-          </div>
-        </>
-      )}
-
-      {/* STUDY DESK */}
-
-      {section === 'Study Desk' && (
-        <article className="desk">
-
-          <small>
-            {question.certification} · {question.domain}
-          </small>
-
-          <h2>Certification Practice</h2>
-
-          <p>
-            Question {questionIndex + 1} of {questions.length}
-          </p>
-
-          <h3 style={{ lineHeight: '1.8' }}>
-            {question.question}
-          </h3>
-
-          {question.options.map((option, i) => (
-            <button
-              key={option}
-              className={
-                'option ' +
-                (answer === i ? 'selected' : '')
-              }
-              onClick={() => setAnswer(i)}
-            >
-              {String.fromCharCode(65 + i)}. {option}
-            </button>
-          ))}
-
-          {answer !== null && (
-            <div
-              className="feedback"
-              role="status"
-            >
-              <h3>
-                {answer === question.correct
-                  ? 'Correct'
-                  : 'Incorrect'}
-              </h3>
-
-              <p>
-                <strong>Answer: </strong>
-                {question.options[question.correct]}
-              </p>
-
-              <p>{question.explanation}</p>
-            </div>
-          )}
-
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              gap: '10px',
-              marginTop: '25px'
-            }}
-          >
-            <button onClick={previousQuestion}>
-              ← Previous
-            </button>
-
-            <button onClick={nextQuestion}>
-              Next →
-            </button>
-          </div>
-
-          <p>
-            <small>
-              Independent practice questions.
-              Not official CompTIA or ISC2 exam content.
-            </small>
-          </p>
-        </article>
-      )}
-
-      {/* MY DESK */}
-
-      {section === 'My Desk' && (
-        <article className="desk">
-
-          <small>PERSONAL ORGANIZATION</small>
-
-          <h2>Tasks</h2>
-
-          <p>
-            {completedTasks} of {tasks.length} completed
-          </p>
+      <div className="desk-grid">
+        <article className="panel">
+          <h3>Tasks</h3>
 
           <form onSubmit={addTask}>
             <input
@@ -817,52 +969,35 @@ function App() {
               placeholder="Add a task..."
               aria-label="New task"
             />
-
-            <button type="submit">
-              Add
-            </button>
+            <button type="submit">Add</button>
           </form>
 
-          {tasks.length === 0 && (
-            <p>No tasks added.</p>
-          )}
-
-          {tasks.map(t => (
-            <div className="task" key={t.id}>
-
+          {tasks.map(item => (
+            <div className="task" key={item.id}>
               <label>
                 <input
                   type="checkbox"
-                  checked={t.done}
+                  checked={item.done}
                   onChange={() =>
-                    saveTasks(
-                      tasks.map(x =>
-                        x.id === t.id
-                          ? { ...x, done: !x.done }
-                          : x
-                      )
-                    )
+                    updateTasks(tasks.map(t =>
+                      t.id === item.id
+                        ? { ...t, done: !t.done }
+                        : t
+                    ))
                   }
                 />
 
-                <span
-                  style={{
-                    textDecoration: t.done
-                      ? 'line-through'
-                      : 'none',
-                    opacity: t.done ? 0.6 : 1
-                  }}
-                >
-                  {t.text}
+                <span className={item.done ? 'done' : ''}>
+                  {item.text}
                 </span>
               </label>
 
               <button
-                aria-label={`Delete ${t.text}`}
+                aria-label={'Delete ' + item.text}
                 onClick={() =>
-                  saveTasks(
-                    tasks.filter(x => x.id !== t.id)
-                  )
+                  updateTasks(tasks.filter(t =>
+                    t.id !== item.id
+                  ))
                 }
               >
                 ×
@@ -870,126 +1005,511 @@ function App() {
             </div>
           ))}
 
-          <div style={{ marginTop: '40px' }}>
+          <div className="article-meta">
+            {tasks.filter(t => t.done).length}
+            {' / '}{tasks.length} completed
+          </div>
+        </article>
 
-            <h2>Personal Notes</h2>
+        <article className="panel">
+          <h3>Notes</h3>
 
-            <textarea
-              value={notes}
-              onChange={e => {
-                setNotes(e.target.value);
-                saveLocal('ti-notes', e.target.value);
-              }}
-              placeholder="Things to remember, look into, or come back to..."
-              aria-label="Personal notes"
-              style={{
-                width: '100%',
-                minHeight: '180px',
-                padding: '15px',
-                border: '1px solid #bdb7aa',
-                background: 'transparent',
-                color: 'inherit',
-                font: 'inherit',
-                fontSize: '14px',
-                lineHeight: '1.8',
-                resize: 'vertical'
-              }}
+          <textarea
+            value={notes}
+            placeholder="Things to look into..."
+            aria-label="Personal notes"
+            onChange={e => {
+              setNotes(e.target.value);
+              saveLocal('ti-notes', e.target.value);
+            }}
+          />
+
+          <p className="muted">
+            Saved locally in this browser.
+          </p>
+        </article>
+      </div>
+
+      <article className="panel">
+        <h3>Google workspace</h3>
+        <SourceLinks sources={[
+          {
+            name: 'Google Calendar',
+            url: 'https://calendar.google.com/'
+          },
+          {
+            name: 'Google Tasks',
+            url: 'https://tasks.google.com/'
+          }
+        ]} />
+        <p className="muted">
+          Direct account synchronization is not yet configured.
+        </p>
+      </article>
+
+      <SectionTitle
+        icon={Star}
+        title="Saved reading"
+        subtitle={`${saved.length} saved articles`}
+      />
+
+      <div className="news-grid">
+        {saved.map(item => (
+          <NewsCard
+            key={item.url}
+            item={item}
+            saved={true}
+            onSave={onSave}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
+function App() {
+  const [config, setConfig] = useState(DEFAULT_CONFIG);
+  const [tab, setTab] = useState('Feed');
+  const [feed, setFeed] = useState([]);
+  const [papers, setPapers] = useState([]);
+  const [events, setEvents] = useState([]);
+  const [updated, setUpdated] = useState('');
+  const [feedStatus, setFeedStatus] = useState('loading');
+  const [query, setQuery] = useState('');
+  const [priorityFilter, setPriorityFilter] = useState('all');
+
+  const [saved, setSaved] = useState(() =>
+    loadLocal('ti-saved-articles', [])
+  );
+
+  useEffect(() => {
+    let active = true;
+
+    async function getJSON(path) {
+      const response = await fetch(BASE + path, {
+        cache: 'no-cache'
+      });
+
+      if (!response.ok) throw new Error(path);
+      return response.json();
+    }
+
+    getJSON('config.json')
+      .then(data => {
+        if (active) {
+          setConfig({
+            ...DEFAULT_CONFIG,
+            ...data,
+            links: {
+              ...DEFAULT_CONFIG.links,
+              ...data.links
+            }
+          });
+        }
+      })
+      .catch(() => {});
+
+    getJSON('data/feed.json')
+      .then(data => {
+        if (!active) return;
+
+        setFeed(data.items || []);
+        setUpdated(data.generatedAt || '');
+        setFeedStatus('ready');
+      })
+      .catch(() => {
+        if (active) setFeedStatus('unavailable');
+      });
+
+    getJSON('data/research.json')
+      .then(data => {
+        if (active) setPapers(data.items || []);
+      })
+      .catch(() => {});
+
+    getJSON('data/competitions.json')
+      .then(data => {
+        if (active) setEvents(data.items || []);
+      })
+      .catch(() => {});
+
+    return () => { active = false; };
+  }, []);
+
+  function toggleSaved(item) {
+    const exists = saved.some(s => s.url === item.url);
+
+    const next = exists
+      ? saved.filter(s => s.url !== item.url)
+      : [...saved, item];
+
+    setSaved(next);
+    saveLocal('ti-saved-articles', next);
+  }
+
+  const date = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'America/Denver'
+  });
+
+  const order = {
+    critical: 0,
+    timeSensitive: 1,
+    developing: 2,
+    informational: 3,
+    learning: 4
+  };
+
+  const filtered = feed
+    .filter(item => tab === 'Feed' || item.category === tab)
+    .filter(item =>
+      priorityFilter === 'all' ||
+      item.priority === priorityFilter
+    )
+    .filter(item =>
+      `${item.title} ${item.summary} ${item.source}`
+        .toLowerCase()
+        .includes(query.toLowerCase())
+    )
+    .sort((a, b) =>
+      (order[a.priority] ?? 3) -
+      (order[b.priority] ?? 3) ||
+      (Date.parse(b.published) || 0) -
+      (Date.parse(a.published) || 0)
+    );
+
+  const newsTabs = [
+    'Feed',
+    'Cyber & Tech',
+    'Space & Aviation',
+    'Climbing',
+    'Gaming'
+  ];
+
+  const visibleNews = filtered.slice(0, 40);
+
+  return (
+    <main className="app">
+
+      <header className="hero">
+        <div className="hero-content">
+          <div className="eyebrow masthead-label">
+            <Moon size={14} />
+            PERSONAL PROJECT / EST. 2026
+          </div>
+
+          <h1>{config.title}</h1>
+
+          <p className="intro">{config.description}</p>
+
+          <div className="social-links">
+            {Object.entries(config.links)
+              .filter(([, url]) => url)
+              .map(([name, url]) => (
+                <External key={name} href={url}>
+                  {name}
+                </External>
+              ))}
+          </div>
+
+          <div className="author">
+            by {config.author}
+          </div>
+        </div>
+
+        <OrbitalGraphic />
+      </header>
+
+      <div className="status-bar">
+        <span><CalendarDays size={14} /> {date}</span>
+
+        <span>
+          <Radio size={14} />
+          {updated
+            ? 'Feed updated ' + dateLabel(updated)
+            : 'Awaiting feed data'}
+        </span>
+
+        <span>
+          <Star size={14} /> {saved.length} saved
+        </span>
+      </div>
+
+      <nav className="navigation">
+        {TABS.map(({ name, icon: Icon }) => (
+          <button
+            key={name}
+            className={tab === name ? 'active' : ''}
+            aria-pressed={tab === name}
+            onClick={() => {
+              setTab(name);
+              setQuery('');
+              setPriorityFilter('all');
+            }}
+          >
+            <Icon size={16} />
+            {name}
+          </button>
+        ))}
+      </nav>
+
+      <div className="page-content">
+
+        {tab === 'Feed' && (
+          <>
+            <div className="dashboard-grid">
+              {[
+                {
+                  title: 'Cyber & technology',
+                  subtitle: 'Security incidents, research and hardware',
+                  icon: Cpu,
+                  target: 'Cyber & Tech'
+                },
+                {
+                  title: 'Space & aviation',
+                  subtitle: 'Space systems and FAA updates',
+                  icon: Satellite,
+                  target: 'Space & Aviation'
+                },
+                {
+                  title: 'Competition climbing',
+                  subtitle: 'Colorado Front Range events',
+                  icon: Mountain,
+                  target: 'Climbing'
+                },
+                {
+                  title: 'Daily learning',
+                  subtitle: 'InfoSec lessons, quizzes and puzzles',
+                  icon: Brain,
+                  target: 'Learning'
+                }
+              ].map(item => (
+                <button
+                  className="dashboard-card"
+                  key={item.title}
+                  onClick={() => setTab(item.target)}
+                >
+                  <item.icon size={23} />
+                  <strong>{item.title}</strong>
+                  <span>{item.subtitle}</span>
+                  <ChevronRight size={15} />
+                </button>
+              ))}
+            </div>
+
+            <SectionTitle
+              icon={Radio}
+              title="Latest & ongoing"
+              subtitle="Recent articles and developments from the past 30 days."
+            />
+          </>
+        )}
+
+        {tab === 'Cyber & Tech' && (
+          <>
+            <SectionTitle
+              icon={Shield}
+              title="Cybersecurity & technology"
+              subtitle="Security advisories, incidents, computing and engineering."
             />
 
-            <small>
-              Notes and tasks are saved locally
-              in this browser.
-            </small>
-          </div>
+            <article className="panel">
+              <h3>Company & organization watch</h3>
+              <SourceLinks sources={WATCHLIST} />
+            </article>
+          </>
+        )}
 
-          <div style={{ marginTop: '40px' }}>
+        {tab === 'Space & Aviation' && (
+          <>
+            <SectionTitle
+              icon={Satellite}
+              title="Space & aviation"
+              subtitle="Space systems, aerospace and public aviation updates."
+            />
 
-            <h2>Calendar</h2>
+            <article className="panel">
+              <h3>FAA & aerospace resources</h3>
+              <SourceLinks sources={AVIATION_SOURCES} />
+              <p className="muted">
+                This feed is not an official preflight
+                briefing or operational aviation alert system.
+              </p>
+            </article>
+          </>
+        )}
 
-            <p>
-              Direct Google Calendar and Google Tasks
-              integration is planned.
-            </p>
+        {tab === 'Climbing' && (
+          <>
+            <SectionTitle
+              icon={Mountain}
+              title="Front Range competitions"
+              subtitle="Open and community climbing competitions in Colorado."
+            />
 
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '20px'
-              }}
-            >
-              <a
-                href="https://calendar.google.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+            {events.length > 0 ? (
+              <div className="news-grid">
+                {events.map((event, index) => (
+                  <CompetitionCard key={index} event={event} />
+                ))}
+              </div>
+            ) : (
+              <div className="empty-state">
+                No verified competition listings have been
+                added yet. Check the discovery sources below
+                for upcoming registration announcements.
+              </div>
+            )}
+
+            <article className="panel">
+              <h3>Competition discovery</h3>
+              <p>
+                Colorado Springs, Denver, Boulder, Golden,
+                Castle Rock and Fort Collins.
+              </p>
+              <SourceLinks sources={CLIMBING_SOURCES} />
+              <p className="muted">
+                Registration dates, fees and eligibility
+                must be verified against event announcements.
+              </p>
+            </article>
+
+            <SectionTitle
+              icon={Mountain}
+              title="Climbing news"
+            />
+          </>
+        )}
+
+        {tab === 'Gaming' && (
+          <>
+            <SectionTitle
+              icon={Gamepad2}
+              title="Gaming updates"
+              subtitle="Releases, major updates, events and industry news."
+            />
+
+            <article className="panel">
+              <h3>Games & platforms to follow</h3>
+              <SourceLinks sources={GAMING_SOURCES} />
+            </article>
+          </>
+        )}
+
+        {newsTabs.includes(tab) && (
+          <>
+            <div className="feed-controls">
+              <div className="search-field">
+                <Search size={16} />
+                <input
+                  placeholder="Search articles..."
+                  aria-label="Search articles"
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                />
+              </div>
+
+              <select
+                value={priorityFilter}
+                onChange={e => setPriorityFilter(e.target.value)}
+                aria-label="Filter by priority"
               >
-                Google Calendar ↗
-              </a>
+                <option value="all">All priorities</option>
 
-              <a
-                href="https://tasks.google.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Google Tasks ↗
-              </a>
+                {Object.entries(PRIORITIES).map(([key, value]) => (
+                  <option key={key} value={key}>
+                    {value.label}
+                  </option>
+                ))}
+              </select>
             </div>
-          </div>
 
-        </article>
-      )}
+            <div className="priority-legend">
+              {Object.keys(PRIORITIES).map(key => (
+                <Priority key={key} type={key} />
+              ))}
+            </div>
 
-      {/* FOOTER */}
+            {visibleNews.length === 0 ? (
+              <div className="empty-state">
+                {feedStatus === 'loading'
+                  ? 'Loading feed...'
+                  : feedStatus === 'unavailable'
+                    ? 'The news collector has not published its first feed yet.'
+                    : 'No articles match the current selection.'}
+              </div>
+            ) : (
+              <div className="news-grid">
+                {visibleNews.map(item => (
+                  <NewsCard
+                    key={item.url}
+                    item={item}
+                    saved={saved.some(s => s.url === item.url)}
+                    onSave={toggleSaved}
+                  />
+                ))}
+              </div>
+            )}
+          </>
+        )}
+
+        {tab === 'Feed' && (
+          <ResearchSection papers={papers} />
+        )}
+
+        {tab === 'Learning' && (
+          <LearningSection papers={papers} />
+        )}
+
+        {tab === 'My Desk' && (
+          <MyDesk saved={saved} onSave={toggleSaved} />
+        )}
+
+      </div>
 
       <footer>
-
-        <p style={{ fontSize: '11px' }}>
-          THE TI TIMES · {publication.author.toUpperCase()}
-          {' · '}{publication.established}
-        </p>
-
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-            gap: '20px'
-          }}
-        >
-          {socialLinks
-            .filter(link => link.url)
-            .map(link => (
-              <a
-                key={link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {link.name}
-              </a>
+        <div className="moon-phases" aria-hidden="true">
+          {['●', '◔', '◑', '◕', '○', '◕', '◑', '◔', '●']
+            .map((phase, index) => (
+              <span key={index}>{phase}</span>
             ))}
         </div>
 
-        <p
-          style={{
-            fontSize: '10px',
-            opacity: 0.7,
-            marginTop: '20px'
-          }}
-        >
-          An independent personal project.
-          Inspired by{' '}
-          <a
-            href="https://newspaper.karenx.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ fontSize: '10px' }}
-          >
-            The Morning Newspaper
-          </a>
-          {' '}by Karen X. Cheng.
+        <div className="footer-title">
+          <Orbit size={17} />
+          {config.title}
+        </div>
+
+        <p>
+          {config.author} · Independent personal project
         </p>
 
+        <div className="social-links">
+          {Object.entries(config.links)
+            .filter(([, url]) => url)
+            .map(([name, url]) => (
+              <External key={name} href={url}>
+                {name}
+              </External>
+            ))}
+        </div>
+
+        <p className="muted">
+          News and research belong to their original publishers.
+          Priority labels are editorial indicators, not official
+          threat or aviation severity assessments.
+        </p>
+
+        <p className="muted">
+          Originally inspired by{' '}
+          <External href="https://newspaper.karenx.com/">
+            The Morning Newspaper
+          </External>
+          {' '}by Karen X. Cheng.
+        </p>
       </footer>
 
     </main>
