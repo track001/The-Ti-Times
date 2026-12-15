@@ -1,11 +1,824 @@
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
 /* ============================================================
    THE TI TIMES
-   Certification, finance and reading tools
+   Original orbital theme and feature extensions
    ============================================================ */
 
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #e4dfe5;
+  background: #0b0a0f;
+  font-synthesis: none;
+  color-scheme: dark;
 
-/* SECURITY+ RENEWAL TRACKER */
+  --background: #0b0a0f;
+  --surface: #141219;
+  --surface-hover: #1c1821;
+  --border: #302631;
+  --red: #b84b60;
+  --red-light: #d98999;
+  --muted: #a19aa8;
+  --mono: 'DM Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgba(117, 29, 51, .12),
+      transparent 40%
+    ),
+    #0b0a0f;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--red-light);
+  outline-offset: 3px;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red-light);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+a:hover {
+  color: #f0bdc7;
+  text-decoration: underline;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 24px;
+  letter-spacing: -.6px;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+p {
+  color: #bdb5c1;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* ============================================================
+   APPLICATION AND MASTHEAD
+   ============================================================ */
+
+.app {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 30px 42px;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 260px;
+  padding: 30px 0 38px;
+  gap: 30px;
+}
+
+.hero-content {
+  max-width: 790px;
+  min-width: 0;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 100px);
+  letter-spacing: -.075em;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 18px 0 20px;
+  color: #e9e2e8;
+  text-transform: none;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--red-light);
+}
+
+.masthead-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.intro {
+  max-width: 680px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #bdb4c0;
+}
+
+.author {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #8e7889;
+  margin-top: 15px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.social-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* ============================================================
+   ORIGINAL ORBITAL MOON GRAPHIC
+   ============================================================ */
+
+.orbital-graphic {
+  width: 270px;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 22px #6e263533);
+}
+
+.orbit-satellite {
+  transform-origin: 140px 110px;
+  animation: satellite-orbit 30s linear infinite;
+}
+
+@keyframes satellite-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   STATUS BAR AND NAVIGATION
+   ============================================================ */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.status-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-bar svg {
+  color: var(--red);
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #d8cfd9;
+  background: #19151e;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-size: 13px;
+  transition:
+    background .18s,
+    border-color .18s,
+    color .18s;
+}
+
+button:hover {
+  background: #2b1b28;
+  border-color: #854256;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.navigation button {
+  background: transparent;
+  border-color: transparent;
+  color: #a99ead;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.navigation button.active {
+  background: #351c2a;
+  color: #f0c2ce;
+  border-color: #713549;
+}
+
+.page-content {
+  padding-top: 28px;
+  min-height: 500px;
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 35px;
+}
+
+.dashboard-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 20px;
+  min-height: 150px;
+  min-width: 0;
+  background:
+    linear-gradient(145deg, #1b141e, #131117);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.dashboard-card > svg:first-child {
+  color: var(--red-light);
+  margin-bottom: 9px;
+}
+
+.dashboard-card strong {
+  font-size: 15px;
+  color: #e2d7e3;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-card span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-card > svg:last-child {
+  position: absolute;
+  right: 13px;
+  top: 18px;
+  color: #795064;
+}
+
+/* ============================================================
+   SECTION HEADINGS
+   ============================================================ */
+
+.section-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 32px 0 20px;
+}
+
+.section-title > svg {
+  margin-top: 4px;
+  color: var(--red-light);
+  flex-shrink: 0;
+}
+
+.section-title h2 {
+  margin: 0 0 4px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.section-title p {
+  font-size: 12px;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ============================================================
+   NEWS CARDS AND PRIORITY LABELS
+   ============================================================ */
+
+.panel,
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 23px;
+  min-width: 0;
+}
+
+.panel {
+  margin-bottom: 18px;
+}
+
+.panel h3,
+.news-card h3 {
+  margin: 12px 0;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.news-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-left: 3px solid var(--priority-color);
+}
+
+.news-card:hover {
+  background: #18151e;
+}
+
+.news-card p {
+  flex: 1;
+  font-size: 13px;
+}
+
+.news-card h3 {
+  overflow-wrap: anywhere;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.priority-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 9px currentColor;
+  flex-shrink: 0;
+}
+
+.priority-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 5px 0 20px;
+}
+
+.icon-button {
+  border: none;
+  background: transparent;
+  padding: 5px;
+  color: #8c7b8b;
+}
+
+.icon-button.starred {
+  color: #d4bc76;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #9c8fa1;
+  font-family: var(--mono);
+  font-size: 10px;
+  margin: 12px 0 15px;
+}
+
+/* ============================================================
+   SEARCH AND FILTERS
+   ============================================================ */
+
+.feed-controls {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0 12px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  background: #141219;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0 12px;
+  color: #9c8194;
+}
+
+.search-field input {
+  border: none;
+  background: transparent;
+  width: 100%;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select {
+  background: #100e15;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: #e5dce5;
+  padding: 12px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.search-field input {
+  background: transparent;
+  border: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #817686;
+}
+
+.empty-state {
+  border: 1px dashed #473544;
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   EXTERNAL RESOURCES
+   ============================================================ */
+
+.source-links {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(180px, 1fr)
+  );
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.source-link {
+  padding: 12px;
+  border: 1px solid #302631;
+  border-radius: 7px;
+  background: #100e15;
+}
+
+.source-link p {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   RESEARCH
+   ============================================================ */
+
+.research-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+}
+
+.research-bullets {
+  color: #c5bbc8;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.research-bullets li {
+  margin: 8px 0;
+}
+
+.research-bullets li::marker {
+  color: var(--red-light);
+}
+
+/* ============================================================
+   CLIMBING COMPETITIONS
+   ============================================================ */
+
+.event-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.event-details span {
+  color: var(--muted);
+}
+
+.event-details strong {
+  font-weight: 500;
+  text-align: right;
+}
+
+.competition-card > a {
+  display: flex;
+  margin-top: 10px;
+}
+
+/* ============================================================
+   DAILY PUZZLES
+   ============================================================ */
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.puzzle-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.puzzle-card h3 {
+  text-transform: capitalize;
+}
+
+.puzzle-symbol {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  background: #2b1b2a;
+  border: 1px solid #633448;
+  border-radius: 15px;
+  font-size: 34px;
+  color: #d99aaf;
+  font-family: var(--mono);
+}
+
+.puzzle-card p {
+  font-size: 12px;
+  flex: 1;
+}
+
+.small-button {
+  margin-top: 15px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+/* ============================================================
+   INFOSEC AND FINANCE LEARNING LABS
+   ============================================================ */
+
+.learning-panel {
+  max-width: 950px;
+}
+
+.learning-panel > h2 {
+  text-transform: capitalize;
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: #302631;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-track > div {
+  height: 100%;
+  background: #86b69a;
+  transition: width .3s;
+}
+
+.technical-note {
+  display: flex;
+  gap: 12px;
+  background: #101815;
+  border: 1px solid #2b4338;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.technical-note svg {
+  color: #86b69a;
+  flex-shrink: 0;
+}
+
+.technical-note strong {
+  color: #9ac5ab;
+  font-size: 13px;
+}
+
+.technical-note p {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.quiz {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.quiz-option {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  margin: 9px 0;
+  padding: 15px;
+  line-height: 1.6;
+}
+
+.quiz-option span {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.quiz-option.correct {
+  border-color: #5a9474;
+  background: #192c23;
+}
+
+.quiz-option.incorrect {
+  border-color: #b84b60;
+  background: #301b24;
+}
+
+.feedback {
+  padding: 18px;
+  margin-top: 18px;
+  border-left: 3px solid var(--red);
+  background: #19141d;
+}
+
+.feedback p {
+  margin: 8px 0;
+}
+
+.lesson-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   PERSONAL DESK
+   ============================================================ */
+
+.desk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+form input {
+  flex: 1;
+}
+
+textarea {
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.task label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--red);
+}
+
+.task button {
+  padding: 5px 10px;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: .5;
+}
+
+/* ============================================================
+   SECURITY+ CERTIFICATION TRACKER
+   ============================================================ */
 
 .renewal-banner {
   display: flex;
@@ -48,10 +861,13 @@
   margin-bottom: 6px;
 }
 
+.renewal-content > strong,
 .renewal-content h2,
 .renewal-content h3 {
+  display: block;
   margin: 4px 0 8px;
   font-size: 1.1rem;
+  text-transform: capitalize;
 }
 
 .renewal-content p {
@@ -94,29 +910,31 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  min-width: 105px;
-  padding: 12px;
+  gap: 7px;
+  min-width: 150px;
+  padding: 12px 20px;
   border-left: 1px solid #54303e;
   text-align: center;
 }
 
 .renewal-days strong {
   display: block;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--mono);
   font-size: 2.5rem;
   font-weight: 500;
   line-height: 1.2;
   color: #e18a9b;
+  text-shadow: 0 0 18px #b84b6044;
 }
 
 .renewal-days span,
 .renewal-days small {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 1.4px;
-  color: #a58a9b;
-  margin-top: 5px;
+  letter-spacing: 1.2px;
+  color: #b99aaa;
 }
 
 .renewal-banner.warning {
@@ -145,7 +963,6 @@
   border-color: #a53d52;
 }
 
-
 /* ============================================================
    FEED COLLECTION STATUS
    ============================================================ */
@@ -154,30 +971,24 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 22px;
+  gap: 12px 24px;
   padding: 12px 16px;
   margin: 10px 0 18px;
   background: #121017;
   border: 1px solid #30232e;
   border-radius: 8px;
   color: #a89aa9;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--mono);
   font-size: 0.68rem;
   line-height: 1.7;
 }
 
-.feed-freshness > div {
-  display: flex;
+.feed-freshness > div,
+.feed-freshness > span {
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-}
-
-.feed-freshness span {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 
 .feed-freshness svg {
@@ -195,6 +1006,7 @@
   align-items: center;
   gap: 5px;
   color: #c47789;
+  font-size: inherit;
   text-decoration: none;
 }
 
@@ -209,7 +1021,6 @@
   padding: 4px 8px;
   border-radius: 4px;
 }
-
 
 /* ============================================================
    GROUPED NEWS ARTICLE SOURCES
@@ -229,7 +1040,7 @@
 .story-sources summary {
   cursor: pointer;
   color: #ce8294;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--mono);
   font-size: 0.7rem;
   line-height: 1.6;
   transition: color 0.2s ease;
@@ -282,10 +1093,9 @@
   display: block;
   margin-top: 3px;
   color: #8f7c8c;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--mono);
   font-size: 0.65rem;
 }
-
 
 /* ============================================================
    FINANCE SECTION
@@ -314,11 +1124,14 @@
   margin-bottom: 12px;
 }
 
+.finance-section .panel > h3 {
+  text-transform: capitalize;
+}
+
 .finance-section .panel > .muted {
   margin-top: 14px;
   line-height: 1.6;
 }
-
 
 /* FINANCIAL RESOURCE TILES */
 
@@ -353,6 +1166,7 @@
   background: #211722;
   border-color: #a65365;
   transform: translateY(-2px);
+  text-decoration: none;
 }
 
 .finance-tile strong {
@@ -371,7 +1185,6 @@
   color: #c47789;
   flex-shrink: 0;
 }
-
 
 /* MARKET WATCHLIST */
 
@@ -394,7 +1207,7 @@
   border: 1px solid #3b2937;
   border-radius: 6px;
   color: #d18a9b;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--mono);
   font-size: 0.78rem;
   font-weight: 500;
   text-decoration: none;
@@ -412,7 +1225,6 @@
 .ticker-grid a svg {
   flex-shrink: 0;
 }
-
 
 /* FINANCIAL LITERACY LESSONS */
 
@@ -457,7 +1269,6 @@
   gap: 10px;
 }
 
-
 /* ============================================================
    SAVED READING BACKUP AND RESTORE
    ============================================================ */
@@ -472,6 +1283,7 @@
 
 .reading-backup h3 {
   margin: 0;
+  text-transform: capitalize;
 }
 
 .reading-backup p {
@@ -500,7 +1312,7 @@
   border-radius: 6px;
   background: #211722;
   color: #d7b4c5;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--mono);
   font-size: 0.72rem;
   cursor: pointer;
   transition:
@@ -539,52 +1351,126 @@
   outline-offset: 3px;
 }
 
-
 /* ============================================================
-   ADDITIONAL NAVIGATION AND DASHBOARD SUPPORT
+   FOOTER
    ============================================================ */
 
-.navigation {
-  flex-wrap: wrap;
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  margin-top: 65px;
+  padding: 35px 0 20px;
 }
 
-.navigation button {
-  white-space: nowrap;
+.moon-phases {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 21px;
+  color: #a75a71;
+  margin-bottom: 25px;
 }
 
-.dashboard-grid {
-  grid-template-columns:
-    repeat(auto-fit, minmax(180px, 1fr));
+.footer-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 20px;
+  color: #c9a1b3;
 }
 
-.dashboard-card {
-  min-width: 0;
+footer .social-links {
+  justify-content: center;
+  margin: 20px 0;
 }
 
-.dashboard-card strong,
-.dashboard-card span {
-  overflow-wrap: anywhere;
+footer p {
+  font-size: 12px;
+  margin: 10px auto;
+  max-width: 650px;
 }
-
 
 /* ============================================================
-   KEYBOARD ACCESSIBILITY
+   RESPONSIVE TABLET LAYOUT
    ============================================================ */
 
-.finance-tile:focus-visible,
-.ticker-grid a:focus-visible,
-.story-sources summary:focus-visible,
-.backup-controls button:focus-visible {
-  outline: 2px solid #d7798a;
-  outline-offset: 3px;
+@media (max-width: 1000px) {
+
+  .dashboard-grid,
+  .puzzle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .orbital-graphic {
+    width: 210px;
+  }
+
 }
 
-
 /* ============================================================
-   RESPONSIVE LAYOUT
+   RESPONSIVE MOBILE LAYOUT
    ============================================================ */
 
 @media (max-width: 650px) {
+
+  .app {
+    padding: 15px 18px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 20px 0 30px;
+  }
+
+  .hero h1 {
+    font-size: 53px;
+  }
+
+  .orbital-graphic {
+    display: none;
+  }
+
+  .status-bar {
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .navigation {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .navigation button {
+    flex-shrink: 0;
+  }
+
+  .news-grid,
+  .desk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    min-height: 145px;
+    padding: 15px;
+  }
+
+  .dashboard-card strong {
+    font-size: 13px;
+  }
+
+  .panel,
+  .news-card {
+    padding: 17px;
+  }
+
+  .feed-controls {
+    flex-direction: column;
+  }
+
+  .moon-phases {
+    gap: 10px;
+  }
 
   .renewal-banner {
     flex-wrap: wrap;
@@ -621,11 +1507,6 @@
     font-size: 1.9rem;
   }
 
-  .renewal-days span,
-  .renewal-days small {
-    margin-top: 0;
-  }
-
   .feed-freshness {
     flex-direction: column;
     align-items: flex-start;
@@ -659,11 +1540,6 @@
     flex: 1;
   }
 
-  .dashboard-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
 }
 
 @media (max-width: 360px) {
@@ -672,7 +1548,8 @@
     grid-template-columns: 1fr;
   }
 
-  .ticker-grid {
+  .ticker-grid,
+  .puzzle-grid {
     grid-template-columns:
       repeat(2, minmax(0, 1fr));
   }
@@ -681,18 +1558,23 @@
     grid-template-columns: 1fr;
   }
 
+  .hero h1 {
+    font-size: 44px;
+  }
+
 }
 
-
-/* REDUCED MOTION PREFERENCE */
+/* ============================================================
+   ACCESSIBILITY AND REDUCED MOTION
+   ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .finance-tile,
-  .ticker-grid a,
-  .renewal-content .progress-track > div,
-  .finance-section .progress-track > div {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
   .finance-tile:hover {
@@ -701,4 +1583,4 @@
 
 }
 
-/* END OF TI TIMES FEATURE EXTENSION */
+/* END OF THE TI TIMES STYLESHEET */
