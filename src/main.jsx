@@ -1539,7 +1539,7 @@ function App() {
   );
 
   const dashboard = [
-    { title: 'DoD · Space & Cyber', subtitle: 'Space Force, defense cyber and mission assurance', icon: Shield, target: 'DoD · Space & Cyber' },
+    { title: 'DoD · Space & Cyber', subtitle: 'Space Force, defense cyber, and mission assurance', icon: Shield, target: 'DoD · Space & Cyber' },
     {
       title: 'Cyber & technology',
       subtitle: 'Security incidents, research and hardware',
@@ -1802,7 +1802,7 @@ function App() {
               icon={Mountain}
               title="Climbing news"
             />
-            <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"12px 0"}}>{["Elite ascents","Competition highlights","Front Range events","Routesetting"].map(t=><button key={t} aria-pressed={climbTopic===t} style={{border:"1px solid "+(climbTopic===t?"#e8bc69":"#8886"),color:climbTopic===t?"#e8bc69":undefined,padding:"8px 12px",borderRadius:8}} onClick={()=>{setClimbTopic(t);setVisibleCount(40)}}>{t}</button>)}</div><ClimbingReference topic={climbTopic}/>{climbTopic==="Routesetting"&&<section className="panel"><h3>Professional routesetting</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{[['Clinics & certification','#e8bc69',[['USA Climbing clinic schedule','https://usaclimbing.org/community/routesetters/routesetting-clinics/'],['USAC development resources','https://usaclimbing.org/community/routesetters/routesetting-resources/'],['Commercial and paid clinics','https://www.google.com/search?q=commercial+routesetting+clinic+workshop+climbing+gym']]],['Movement & setting education','#83b58b',[['Bold Climbing','https://www.google.com/search?q=Bold+Climbing+routesetting'],['Impact Routesetting','https://www.google.com/search?q=Impact+Routesetting'],['Thread Climbing','https://www.google.com/search?q=Thread+Climbing+routesetting'],['World Cup setting','https://www.google.com/search?q=IFSC+World+Climbing+routesetting']]],['Hold identification & materials','#87adce',[['My Climbing Hold Atlas','https://track001.github.io/climbing-hold-atlas/'],['Hold brand catalogs','https://www.google.com/search?q=climbing+hold+brand+catalog+shapes'],['New hold lines and materials','https://www.google.com/search?q=climbing+holds+new+shapes+polyurethane+fiberglass+recycled']]]].map(([name,color,links])=><article key={name} style={{border:'1px solid '+color+'66',borderTop:'3px solid '+color,padding:14,borderRadius:10}}><h4 style={{color}}>{name}</h4>{links.map(([n,u])=><p key={n}><a href={u} target="_blank" rel="noreferrer">{n}</a></p>)}</article>)}</div><h4>Hold identification checklist</h4><p>Compare manufacturer logo, molded identifiers, profile, texture, attachment type and catalog photos. Distinguish PU, polyester, fiberglass shells and wooden volumes using manufacturer specifications rather than appearance alone.</p><p className="muted">Clinic discovery links are not confirmed registration listings. Check dates, fees, prerequisites and availability with the organizer.</p></section>}
+            <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"12px 0"}}>{["Elite ascents","Competition highlights","Front Range events","Routesetting"].map(t=><button key={t} aria-pressed={climbTopic===t} style={{border:"1px solid "+(climbTopic===t?"#e8bc69":"#8886"),color:climbTopic===t?"#e8bc69":undefined,padding:"8px 12px",borderRadius:8}} onClick={()=>{setClimbTopic(t);setVisibleCount(40)}}>{t}</button>)}</div><ClimbingReference topic={climbTopic}/>{climbTopic==="Routesetting"&&<section className="panel"><h3>Professional routesetting</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{[['Clinics & certification','#e8bc69',[['USA Climbing clinic schedule','https://usaclimbing.org/community/routesetters/routesetting-clinics/'],['USAC development resources','https://usaclimbing.org/community/routesetters/routesetting-resources/'],['Commercial and paid clinics','https://www.google.com/search?q=commercial+routesetting+clinic+workshop+climbing+gym']]],['Movement & setting education','#83b58b',[['Bold Climbing','https://www.google.com/search?q=Bold+Climbing+routesetting'],['Impact Routesetting','https://www.google.com/search?q=Impact+Routesetting'],['Thread Climbing','https://www.google.com/search?q=Thread+Climbing+routesetting'],['World Cup setting','https://www.google.com/search?q=IFSC+World+Climbing+routesetting']]],['Hold identification & materials','#87adce',[['My Climbing Hold Atlas','https://track001.github.io/climbing-hold-atlas/'],['Hold brand catalogs','https://www.google.com/search?q=climbing+hold+brand+catalog+shapes'],['New hold lines and materials','https://www.google.com/search?q=climbing+holds+new+shapes+polyurethane+fiberglass+recycled']]]].map(([name,color,links])=><article key={name} style={{border:'1px solid '+color+'66',borderTop:'3px solid '+color,padding:14,borderRadius:10}}><h4 style={{color}}>{name}</h4>{links.map(([n,u])=><p key={n}><a href={u} target="_blank" rel="noreferrer">{n}</a></p>)}</article>)}</div><h4>Hold identification checklist</h4><p>Compare manufacturer logo, molded identifiers, profile, texture, attachment type, and catalog photos. Distinguish PU, polyester, fiberglass shells, and wooden volumes using manufacturer specifications rather than appearance alone.</p><p className="muted">Clinic discovery links are not confirmed registration listings. Check dates, fees, prerequisites and availability with the organizer.</p></section>}
           </>
         )}
 
@@ -1815,7 +1815,7 @@ function App() {
             <SectionTitle
               icon={TrendingUp}
               title="Financial news"
-              subtitle="Markets, earnings, economic policy and industry developments."
+              subtitle="Markets, earnings, economic policy, and industry developments."
             />
           </>
         )}
@@ -1827,7 +1827,7 @@ function App() {
             <SectionTitle
               icon={Gamepad2}
               title="Gaming updates"
-              subtitle="Releases, major updates, events and industry news."
+              subtitle="Releases, major updates, events, and industry news."
             />
 
             <article className="panel">
