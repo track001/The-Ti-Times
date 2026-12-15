@@ -11,6 +11,13 @@ import xml.etree.ElementTree as ET
 
 from html.parser import HTMLParser
 from pathlib import Path
+from story_tools import cluster_articles, expand_stories
+
+
+# ============================================================
+# THE TI TIMES
+# Automated news, research and financial information collector
+# ============================================================
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +39,14 @@ WINDOW = int(CONFIG.get("newsWindowDays", 30))
 CUTOFF = NOW - dt.timedelta(days=WINDOW)
 
 
+# ============================================================
+# PRIMARY NEWS SOURCES
+# ============================================================
+
+
 FEEDS = [
+    # Cybersecurity and technology
+
     (
         "The Hacker News",
         "Cyber & Tech",
@@ -78,6 +92,9 @@ FEEDS = [
         "Cyber & Tech",
         "https://security.googleblog.com/feeds/posts/default"
     ),
+
+    # Space and aviation
+
     (
         "NASA",
         "Space & Aviation",
@@ -93,6 +110,9 @@ FEEDS = [
         "Space & Aviation",
         "https://www.space.com/feeds/all"
     ),
+
+    # Climbing
+
     (
         "Climbing",
         "Climbing",
@@ -103,6 +123,9 @@ FEEDS = [
         "Climbing",
         "https://rockandice.com/feed/"
     ),
+
+    # Gaming
+
     (
         "PC Gamer",
         "Gaming",
@@ -117,12 +140,31 @@ FEEDS = [
         "Xbox Wire",
         "Gaming",
         "https://news.xbox.com/en-us/feed/"
+    ),
+
+    # Finance and economics
+
+    (
+        "Federal Reserve",
+        "Finance",
+        "https://www.federalreserve.gov/feeds/press_all.xml"
+    ),
+    (
+        "SEC press releases",
+        "Finance",
+        "https://www.sec.gov/news/pressreleases.rss"
     )
 ]
 
 
+# ============================================================
+# GOOGLE NEWS DISCOVERY
+# ============================================================
+
+
 def google_news_feed(query):
     encoded = urllib.parse.quote(query)
+
     return (
         "https://news.google.com/rss/search?q="
         + encoded
@@ -143,8 +185,8 @@ DISCOVERY_FEEDS = [
         "Colorado climbing discovery",
         "Climbing",
         google_news_feed(
-            'Colorado climbing competition '
-            'registration when:30d'
+            "Colorado climbing competition "
+            "registration when:30d"
         )
     ),
     (
@@ -152,7 +194,7 @@ DISCOVERY_FEEDS = [
         "Climbing",
         google_news_feed(
             '(Denver OR Boulder OR "Colorado Springs" '
-            'OR "Fort Collins") '
+            'OR "Fort Collins" OR Golden OR "Castle Rock") '
             'bouldering competition when:30d'
         )
     ),
@@ -160,14 +202,21 @@ DISCOVERY_FEEDS = [
         "ClimbingNoise discovery",
         "Climbing",
         google_news_feed(
-            'ClimbingNoise competition Colorado when:30d'
+            "ClimbingNoise competition Colorado when:30d"
+        )
+    ),
+    (
+        "Battle of Brawn discovery",
+        "Climbing",
+        google_news_feed(
+            '"Battle of Brawn" climbing competition when:30d'
         )
     ),
     (
         "GTA VI discovery",
         "Gaming",
         google_news_feed(
-            '"GTA 6" OR "GTA VI" when:30d'
+            '("GTA 6" OR "GTA VI") when:30d'
         )
     ),
     (
@@ -188,10 +237,67 @@ DISCOVERY_FEEDS = [
         "Semiconductor industry discovery",
         "Cyber & Tech",
         google_news_feed(
-            "NVIDIA AMD Intel TSMC ASML when:30d"
+            "(NVIDIA OR AMD OR Intel OR TSMC OR ASML) "
+            "when:30d"
+        )
+    ),
+
+    # Financial markets
+
+    (
+        "Stock market discovery",
+        "Finance",
+        google_news_feed(
+            '("S&P 500" OR Nasdaq OR "stock market") '
+            'when:7d'
+        )
+    ),
+    (
+        "Federal Reserve discovery",
+        "Finance",
+        google_news_feed(
+            '("Federal Reserve" OR inflation OR CPI) '
+            'when:14d'
+        )
+    ),
+    (
+        "Technology earnings discovery",
+        "Finance",
+        google_news_feed(
+            "(NVIDIA OR AMD OR Microsoft OR TSMC OR ASML) "
+            "(earnings OR revenue OR guidance) when:14d"
+        )
+    ),
+    (
+        "Financial literacy discovery",
+        "Finance",
+        google_news_feed(
+            '("financial literacy" OR "index funds" '
+            'OR "retirement investing") when:30d'
+        )
+    ),
+    (
+        "Economic trends discovery",
+        "Finance",
+        google_news_feed(
+            '("US economy" OR "interest rates" '
+            'OR "jobs report") when:14d'
+        )
+    ),
+    (
+        "Market volatility discovery",
+        "Finance",
+        google_news_feed(
+            '("market volatility" OR "market outlook") '
+            'when:7d'
         )
     )
 ]
+
+
+# ============================================================
+# HTML AND TEXT PROCESSING
+# ============================================================
 
 
 class TextExtractor(HTMLParser):
@@ -219,12 +325,27 @@ def clean_text(value):
     return re.sub(r"\s+", " ", result).strip()
 
 
+def shorten(value, limit=280):
+    if len(value) <= limit:
+        return value
+
+    return value[:limit].rsplit(" ", 1)[0] + "..."
+
+
+# ============================================================
+# NETWORK REQUESTS
+# ============================================================
+
+
 def fetch(url):
     request = urllib.request.Request(
         url,
         headers={
             "User-Agent":
-                "TheTiTimes/2.0 personal RSS reader"
+                "TheTiTimes/3.0 personal RSS reader",
+            "Accept":
+                "application/rss+xml, application/atom+xml, "
+                "application/xml, text/xml, */*"
         }
     )
 
@@ -235,6 +356,11 @@ def fetch(url):
         return response.read(5_000_000)
 
 
+# ============================================================
+# DATE PROCESSING
+# ============================================================
+
+
 def parse_date(value):
     if not value:
         return None
@@ -243,7 +369,9 @@ def parse_date(value):
         date = email.utils.parsedate_to_datetime(value)
 
         if date.tzinfo is None:
-            date = date.replace(tzinfo=dt.timezone.utc)
+            date = date.replace(
+                tzinfo=dt.timezone.utc
+            )
 
         return date.astimezone(dt.timezone.utc)
 
@@ -256,7 +384,9 @@ def parse_date(value):
         )
 
         if date.tzinfo is None:
-            date = date.replace(tzinfo=dt.timezone.utc)
+            date = date.replace(
+                tzinfo=dt.timezone.utc
+            )
 
         return date.astimezone(dt.timezone.utc)
 
@@ -264,17 +394,23 @@ def parse_date(value):
         return None
 
 
+# ============================================================
+# EDITORIAL PRIORITY CLASSIFICATION
+# ============================================================
+
+
 def priority_for(title, summary, category):
     text = (title + " " + summary).lower()
 
-    # Preliminary editorial labels.
-    # These are not official severity determinations.
+    # These are preliminary editorial classifications.
+    # They are not official severity determinations.
 
     if category == "Cyber & Tech":
         if any(term in text for term in [
             "actively exploited",
             "exploited in the wild",
-            "known exploited vulnerabilities"
+            "known exploited vulnerabilities",
+            "active exploitation"
         ]):
             return "critical"
 
@@ -287,6 +423,30 @@ def priority_for(title, summary, category):
     ]):
         return "timeSensitive"
 
+    if category == "Finance":
+        if any(term in text for term in [
+            "rate decision",
+            "rate cut",
+            "rate hike",
+            "earnings report",
+            "earnings results",
+            "inflation report",
+            "jobs report",
+            "market selloff",
+            "market sell-off",
+            "revenue guidance"
+        ]):
+            return "developing"
+
+        if any(term in text for term in [
+            "financial literacy",
+            "investing basics",
+            "compound interest",
+            "beginner investing",
+            "retirement planning"
+        ]):
+            return "learning"
+
     if any(term in text for term in [
         "investigation",
         "data breach",
@@ -296,19 +456,29 @@ def priority_for(title, summary, category):
         "vulnerability",
         "release date",
         "launch",
-        "announces"
+        "announces",
+        "takedown",
+        "disruption"
     ]):
         return "developing"
 
     return "informational"
 
 
+# ============================================================
+# URL VALIDATION AND NORMALIZATION
+# ============================================================
+
+
 def valid_url(url):
     try:
         parsed = urllib.parse.urlparse(url)
-        return parsed.scheme in ("https", "http") and bool(
-            parsed.netloc
+
+        return (
+            parsed.scheme in ("https", "http")
+            and bool(parsed.netloc)
         )
+
     except Exception:
         return False
 
@@ -321,22 +491,36 @@ def canonical_url(url):
         keep_blank_values=True
     )
 
+    tracking_parameters = {
+        "fbclid",
+        "gclid",
+        "mc_cid",
+        "mc_eid",
+        "igshid",
+        "ref_src"
+    }
+
     params = [
         (key, value)
         for key, value in params
         if not key.lower().startswith("utm_")
-        and key.lower() not in (
-            "fbclid", "gclid"
-        )
+        and key.lower() not in tracking_parameters
     ]
 
+    params.sort()
+
     return urllib.parse.urlunsplit((
-        parsed.scheme,
-        parsed.netloc,
+        parsed.scheme.lower(),
+        parsed.netloc.lower(),
         parsed.path,
         urllib.parse.urlencode(params),
         ""
     ))
+
+
+# ============================================================
+# RSS AND ATOM COLLECTION
+# ============================================================
 
 
 def collect_feed(feed):
@@ -371,24 +555,30 @@ def collect_feed(feed):
                 link = ""
 
                 for node in item.findall("a:link", atom):
-                    if node.get("rel", "alternate") == "alternate":
+                    if node.get(
+                        "rel", "alternate"
+                    ) == "alternate":
                         link = node.get("href", "")
                         break
 
                 entries.append({
                     "title": item.findtext(
-                        "a:title", namespaces=atom
+                        "a:title",
+                        namespaces=atom
                     ),
                     "url": link,
                     "summary": item.findtext(
-                        "a:summary", namespaces=atom
+                        "a:summary",
+                        namespaces=atom
                     ),
                     "published": (
                         item.findtext(
-                            "a:published", namespaces=atom
+                            "a:published",
+                            namespaces=atom
                         )
                         or item.findtext(
-                            "a:updated", namespaces=atom
+                            "a:updated",
+                            namespaces=atom
                         )
                     ),
                     "source": source
@@ -399,6 +589,11 @@ def collect_feed(feed):
             summary = clean_text(entry.get("summary"))
             link = (entry.get("url") or "").strip()
 
+            publisher = (
+                clean_text(entry.get("source"))
+                or source
+            )
+
             if not title or not valid_url(link):
                 continue
 
@@ -406,7 +601,7 @@ def collect_feed(feed):
                 entry.get("published")
             )
 
-            # Do not assign today's date to undated news.
+            # Do not assign artificial publication dates.
             if not published:
                 continue
 
@@ -416,36 +611,49 @@ def collect_feed(feed):
             if published > NOW + dt.timedelta(days=1):
                 continue
 
-            # Use short publisher-provided excerpts,
-            # not complete articles.
-            if len(summary) > 280:
-                summary = (
-                    summary[:280].rsplit(" ", 1)[0]
-                    + "..."
-                )
+            # Google News frequently appends the publisher
+            # to the headline. Remove the redundant suffix
+            # to improve topic matching.
+
+            suffix = " - " + publisher
+
+            if (
+                "news.google.com" in link
+                and title.endswith(suffix)
+            ):
+                title = title[:-len(suffix)].strip()
+
+            # Use short publisher-provided excerpts.
+            summary = shorten(summary, 280)
 
             items.append({
                 "title": title,
                 "url": canonical_url(link),
                 "summary": summary,
-                "source": (
-                    clean_text(entry.get("source"))
-                    or source
-                ),
+                "source": publisher,
                 "category": category,
                 "published": published.isoformat(),
                 "priority": priority_for(
-                    title, summary, category
+                    title,
+                    summary,
+                    category
                 )
             })
 
-        print(f"OK: {source}: {len(items)} articles")
+        print(
+            f"OK: {source}: {len(items)} articles"
+        )
 
         return True, items
 
     except Exception as error:
         print(f"FAILED: {source}: {error}")
         return False, []
+
+
+# ============================================================
+# JSON STORAGE
+# ============================================================
 
 
 def read_json(path):
@@ -458,7 +666,11 @@ def read_json(path):
 
 
 def write_json(path, data):
-    path.write_text(
+    temporary = path.with_suffix(
+        path.suffix + ".tmp"
+    )
+
+    temporary.write_text(
         json.dumps(
             data,
             indent=2,
@@ -467,21 +679,45 @@ def write_json(path, data):
         encoding="utf-8"
     )
 
+    temporary.replace(path)
+
+
+# ============================================================
+# NEWS COLLECTION AND TOPIC CLUSTERING
+# ============================================================
+
 
 def update_news():
     results = []
     successes = 0
+    failed_sources = []
+
+    all_feeds = FEEDS + DISCOVERY_FEEDS
+
+    print(
+        f"Collecting from {len(all_feeds)} news sources."
+    )
 
     with concurrent.futures.ThreadPoolExecutor(
         max_workers=6
     ) as executor:
 
-        for success, items in executor.map(
+        outcomes = executor.map(
             collect_feed,
-            FEEDS + DISCOVERY_FEEDS
+            all_feeds
+        )
+
+        for feed, outcome in zip(
+            all_feeds,
+            outcomes
         ):
+            success, items = outcome
+
             successes += int(success)
             results.extend(items)
+
+            if not success:
+                failed_sources.append(feed[0])
 
     path = DATA / "feed.json"
 
@@ -490,15 +726,29 @@ def update_news():
             "No usable new articles. "
             "Preserving previous feed."
         )
+
         return False
 
-    existing = read_json(path).get("items", [])
+    # Expand previously grouped stories so that their
+    # individual source articles can be matched again.
+
+    existing = expand_stories(
+        read_json(path).get("items", [])
+    )
+
     combined = {}
 
+    # First pass: remove duplicate article URLs.
+
     for item in existing + results:
-        date = parse_date(item.get("published"))
+        date = parse_date(
+            item.get("published")
+        )
 
         if not date or date < CUTOFF:
+            continue
+
+        if date > NOW + dt.timedelta(days=1):
             continue
 
         url = item.get("url", "")
@@ -506,41 +756,151 @@ def update_news():
         if not valid_url(url):
             continue
 
-        combined[canonical_url(url)] = item
+        normalized_url = canonical_url(url)
 
-    articles = sorted(
-        combined.values(),
+        item = {
+            **item,
+            "url": normalized_url
+        }
+
+        combined[normalized_url] = item
+
+    raw_articles = list(combined.values())
+
+    # Second pass: consolidate different articles
+    # reporting the same event.
+
+    articles = cluster_articles(raw_articles)
+
+    articles.sort(
         key=lambda item: (
-            parse_date(item["published"]) or CUTOFF
+            parse_date(item["published"])
+            or CUTOFF
         ),
         reverse=True
     )
 
     # Preserve representation across categories.
+
     selected = []
 
-    for category in [
+    categories = [
         "Cyber & Tech",
         "Space & Aviation",
         "Climbing",
-        "Gaming"
-    ]:
+        "Gaming",
+        "Finance"
+    ]
+
+    category_counts = {}
+
+    for category in categories:
         category_items = [
             item for item in articles
             if item["category"] == category
         ]
 
-        selected.extend(category_items[:100])
+        limited = category_items[:100]
+
+        selected.extend(limited)
+
+        category_counts[category] = len(limited)
+
+    selected.sort(
+        key=lambda item: (
+            parse_date(item["published"])
+            or CUTOFF
+        ),
+        reverse=True
+    )
+
+    grouped_count = sum(
+        1 for item in selected
+        if item.get("sourceCount", 1) > 1
+    )
 
     write_json(path, {
-        "generatedAt": NOW.isoformat(),
+        "generatedAt": dt.datetime.now(
+            dt.timezone.utc
+        ).isoformat(),
+
+        "collectionStartedAt": NOW.isoformat(),
+
+        "latestArticleAt": (
+            selected[0]["published"]
+            if selected else None
+        ),
+
         "successfulSources": successes,
-        "totalSources": len(FEEDS + DISCOVERY_FEEDS),
+
+        "totalSources": len(all_feeds),
+
+        "failedSources": failed_sources,
+
+        "rawArticleCount": len(raw_articles),
+
+        "clusteredStoryCount": len(articles),
+
+        "storyCount": len(selected),
+
+        "groupedStories": grouped_count,
+
+        "duplicatesConsolidated": (
+            len(raw_articles) - len(articles)
+        ),
+
+        "categoryCounts": category_counts,
+
+        "retentionDays": WINDOW,
+
         "items": selected
     })
 
-    print(f"Published {len(selected)} articles.")
+    print("")
+    print("NEWS COLLECTION SUMMARY")
+    print("-----------------------")
+
+    print(
+        f"Successful sources: "
+        f"{successes}/{len(all_feeds)}"
+    )
+
+    print(
+        f"Raw unique articles: {len(raw_articles)}"
+    )
+
+    print(
+        f"Consolidated stories: {len(articles)}"
+    )
+
+    print(
+        f"Duplicates consolidated: "
+        f"{len(raw_articles) - len(articles)}"
+    )
+
+    print(
+        f"Published stories: {len(selected)}"
+    )
+
+    print(
+        f"Published multi-source stories: {grouped_count}"
+    )
+
+    for category, count in category_counts.items():
+        print(f"{category}: {count}")
+
+    if failed_sources:
+        print(
+            "Unavailable sources: "
+            + ", ".join(failed_sources)
+        )
+
     return True
+
+
+# ============================================================
+# RESEARCH ABSTRACT PROCESSING
+# ============================================================
 
 
 def research_bullets(abstract):
@@ -555,8 +915,8 @@ def research_bullets(abstract):
         if len(sentence.strip()) > 35
     ]
 
-    # Extractive notes from the author's abstract.
-    # Not AI-generated findings or independent conclusions.
+    # Extractive notes from author abstracts.
+    # These are not AI-generated findings.
 
     if len(sentences) >= 3:
         chosen = [
@@ -567,7 +927,17 @@ def research_bullets(abstract):
     else:
         chosen = sentences
 
-    return list(dict.fromkeys(chosen))[:3]
+    return [
+        shorten(sentence, 400)
+        for sentence in list(
+            dict.fromkeys(chosen)
+        )[:3]
+    ]
+
+
+# ============================================================
+# RESEARCH COLLECTION
+# ============================================================
 
 
 def update_research():
@@ -593,7 +963,9 @@ def update_research():
 
     try:
         root = ET.fromstring(fetch(url))
+
         papers = []
+        seen = set()
 
         interests = [
             "cybersecurity",
@@ -611,8 +983,21 @@ def update_research():
             "privacy",
             "post-quantum",
             "detection",
-            "artificial intelligence"
+            "artificial intelligence",
+            "reverse engineering",
+            "public key infrastructure"
         ]
+
+        configured_interests = CONFIG.get(
+            "interests", []
+        )
+
+        interests = list(dict.fromkeys(
+            interests + [
+                str(term).lower()
+                for term in configured_interests
+            ]
+        ))
 
         for entry in root.findall("a:entry", atom):
             title = clean_text(
@@ -650,21 +1035,56 @@ def update_research():
             if published < CUTOFF:
                 continue
 
-            text = (title + " " + abstract).lower()
+            if published > NOW + dt.timedelta(days=1):
+                continue
+
+            # Remove version suffixes for duplicate matching.
+
+            paper_id = re.sub(
+                r"v\d+$",
+                "",
+                urllib.parse.urlsplit(link).path
+            )
+
+            if paper_id in seen:
+                continue
+
+            seen.add(paper_id)
+
+            title_lower = title.lower()
+            abstract_lower = abstract.lower()
+
+            # Give title matches additional weight.
 
             relevance = sum(
-                1 for term in interests
-                if term in text
+                3 if term in title_lower
+                else 1 if term in abstract_lower
+                else 0
+                for term in interests
             )
 
             if relevance == 0:
                 continue
+
+            authors = [
+                clean_text(
+                    author.findtext(
+                        "a:name",
+                        namespaces=atom
+                    )
+                )
+                for author in entry.findall(
+                    "a:author",
+                    atom
+                )
+            ]
 
             papers.append({
                 "title": title,
                 "url": link,
                 "source": "arXiv preprint",
                 "published": published.isoformat(),
+                "authors": authors,
                 "bullets": research_bullets(abstract),
                 "score": relevance
             })
@@ -687,11 +1107,19 @@ def update_research():
             write_json(
                 DATA / "research.json",
                 {
-                    "generatedAt": NOW.isoformat(),
+                    "generatedAt": dt.datetime.now(
+                        dt.timezone.utc
+                    ).isoformat(),
+
                     "selectionMethod":
-                        "Keyword relevance and recency",
+                        "Weighted keyword relevance and recency",
+
                     "summaryMethod":
-                        "Extracts from author abstracts",
+                        "Short extracts from author abstracts",
+
+                    "peerReviewStatus":
+                        "Preprints; peer review not verified",
+
                     "items": selected
                 }
             )
@@ -699,37 +1127,111 @@ def update_research():
             print(
                 f"Published {len(selected)} research papers."
             )
+
         else:
-            print("No research matches. Preserving prior data.")
+            print(
+                "No research matches. "
+                "Preserving prior data."
+            )
 
     except Exception as error:
-        print(f"Research collection failed: {error}")
+        print(
+            f"Research collection failed: {error}"
+        )
+
+
+# ============================================================
+# CLIMBING COMPETITION RECORDS
+# ============================================================
 
 
 def update_competitions():
-    # Verified event listings are maintained separately.
-    # News discovery must not invent fees, dates,
-    # eligibility, or registration URLs.
+    # Verified competition listings are maintained separately.
+    #
+    # Discovery articles are collected automatically through
+    # the climbing news feeds.
+    #
+    # Registration fees, dates, eligibility and registration
+    # URLs must be verified before becoming structured records.
 
     path = DATA / "competitions.json"
 
     if not path.exists():
         write_json(path, {
-            "generatedAt": NOW.isoformat(),
+            "generatedAt": dt.datetime.now(
+                dt.timezone.utc
+            ).isoformat(),
+
+            "region": CONFIG.get(
+                "climbingRegion",
+                ["Colorado Front Range"]
+            ),
+
             "items": []
         })
 
+    existing = read_json(path)
+    count = len(existing.get("items", []))
+
     print(
-        "Competition discovery is available in the "
-        "climbing news feed. Verified listings are preserved."
+        f"Preserved {count} verified competition records."
+    )
+
+    print(
+        "Additional competition discovery is available "
+        "in the climbing news feed."
     )
 
 
-if __name__ == "__main__":
+# ============================================================
+# MAIN EXECUTION
+# ============================================================
+
+
+def main():
+    print("")
+    print("========================================")
+    print("THE TI TIMES | AUTOMATED COLLECTION")
+    print("========================================")
+    print(f"Started: {NOW.isoformat()}")
+    print(f"Retention window: {WINDOW} days")
+    print("")
+
     success = update_news()
+
+    print("")
+    print("Collecting research selections...")
     update_research()
+
+    print("")
+    print("Checking competition records...")
     update_competitions()
 
+    print("")
+    print("========================================")
+
     if not success:
-        print("News collection did not produce usable updates.")
+        print(
+            "News collection did not produce usable updates."
+        )
+
+        print(
+            "Previous published news data has been preserved."
+        )
+
         raise SystemExit(1)
+
+    print("Collection completed successfully.")
+
+    print(
+        "Finished: "
+        + dt.datetime.now(
+            dt.timezone.utc
+        ).isoformat()
+    )
+
+    print("========================================")
+
+
+if __name__ == "__main__":
+    main()
