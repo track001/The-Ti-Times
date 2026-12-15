@@ -38,6 +38,10 @@ except Exception:
 WINDOW = int(CONFIG.get("newsWindowDays", 30))
 CUTOFF = NOW - dt.timedelta(days=WINDOW)
 DOD_CUTOFF = NOW - dt.timedelta(days=365)
+SETTING_CUTOFF = NOW - dt.timedelta(days=180)
+
+def setting_topic(title):
+    return bool(re.search(r"routesett|route setting|hold shaping|climbing holds|climbing macros|climbing volumes|hold brands|flathold|secret holds|kilter grips|crux forged|teknik handholds", title or "", re.I))
 
 
 # ============================================================
@@ -193,6 +197,11 @@ DISCOVERY_FEEDS = [
     ("Elite climbing ascents", "Climbing", google_news_feed("(site:8a.nu OR site:gripped.com OR site:climbing.com OR site:ukclimbing.com) (V18 OR V17 OR V16 OR \"9A\" OR \"8C+\" OR \"9c\" OR \"first ascent\" OR flash) when:30d")),
     ("Competition highlights", "Climbing", google_news_feed("(site:usaclimbing.org OR site:worldclimbing.com OR site:8a.nu OR site:gripped.com) (championship OR \"world cup\" OR finals OR record) when:30d")),
     ("Climbing culture", "Climbing", google_news_feed("(\"Reel Rock\" OR \"Impact Driver\" OR ClimbingNoise OR \"South Platte\" OR \"Front Range\") (climbing OR bouldering) when:30d")),
+    ("Routesetting education", "Climbing", google_news_feed("(routesetting OR \"route setting\") (\"USA Climbing\" OR \"Bold Climbing\" OR \"Impact Routesetting\" OR \"Thread Climbing\") when:180d")),
+    ("Commercial setting clinics", "Climbing", google_news_feed("(routesetting OR \"route setting\" OR routesetter) (clinic OR workshop OR course OR masterclass OR training) (gym OR climbing OR bouldering) -hiring -jobs when:180d")),
+    ("Competition setting", "Climbing", google_news_feed("(IFSC OR \"World Climbing\" OR \"World Cup\" OR \"USA Climbing\") (routesetting OR routesetter OR \"route setting\") when:180d")),
+    ("Hold innovation", "Climbing", google_news_feed("(\"climbing holds\" OR \"hold shaping\" OR \"climbing macros\" OR \"climbing volumes\") (polyurethane OR fiberglass OR polyester OR recycled OR texture OR \"new shapes\" OR launch OR design) when:180d")),
+    ("Hold brands", "Climbing", google_news_feed("(\"Secret Holds\" OR \"Flat Holds\" OR \"Crux Forged\" OR \"Escape Climbing\" OR \"Kilter Grips\" OR \"ArtLine\" OR \"Cheeta Holds\" OR \"Teknik Handholds\" OR \"Flathold\" OR \"Rock Candy Holds\") (holds OR routesetting OR shapes OR macros) when:180d")),
     ("Routesetting news", "Climbing", google_news_feed("(routesetting OR \"route setting\" OR routesetter OR \"hold shaping\" OR \"climbing holds\") (clinic OR technique OR competition OR design OR safety OR interview OR workshop) -hiring -jobs when:90d")),
     ("AI Breakthroughs", "AI & Emerging Technology", google_news_feed("(site:openai.com OR site:anthropic.com OR site:deepmind.google OR site:ai.meta.com OR site:mistral.ai OR site:arxiv.org) (AI OR model OR reasoning OR multimodal) (release OR research OR benchmark OR capability) when:30d")),
     ("AI Risks & alerts", "AI & Emerging Technology", google_news_feed("(site:cisa.gov OR site:nist.gov OR site:owasp.org OR site:aisi.gov.uk OR site:anthropic.com) (AI OR LLM) (vulnerability OR prompt injection OR safety OR advisory OR evaluation) when:30d")),
@@ -622,7 +631,7 @@ def collect_feed(feed):
             if not published:
                 continue
 
-            if published < (DOD_CUTOFF if category == 'DoD · Space & Cyber' else CUTOFF):
+            if published < (DOD_CUTOFF if category == 'DoD · Space & Cyber' else SETTING_CUTOFF if category == 'Climbing' else CUTOFF):
                 continue
 
             if published > NOW + dt.timedelta(days=1):
@@ -762,7 +771,7 @@ def update_news():
             item.get("published")
         )
 
-        if not date or date < (DOD_CUTOFF if item.get('category') == 'DoD · Space & Cyber' else CUTOFF):
+        if not date or date < (DOD_CUTOFF if item.get('category') == 'DoD · Space & Cyber' else SETTING_CUTOFF if item.get('category') == 'Climbing' and setting_topic(item.get('title')) else CUTOFF):
             continue
 
         if date > NOW + dt.timedelta(days=1):
