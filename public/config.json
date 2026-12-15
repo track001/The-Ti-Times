@@ -2,7 +2,7 @@
 {
   "title": "the ti times.",
   "author": "Tiana Schwarz",
-  "description": "A personal newsfeed of my interests, including cybersecurity, computer science, technology, space, climbing, and gaming. I built this to keep up with what's happening, collect things I find interesting, and learn something new every day.",
+  "description": "A personal newsfeed of my interests, including cybersecurity, computer science, technology, space, climbing, gaming, and finance. I built this to keep up with what's happening, collect things I find interesting, and learn something new every day.",
   "timezone": "America/Denver",
   "links": {
     "Instagram": "https://www.instagram.com/tischwarz/",
@@ -15,6 +15,22 @@
   },
   "newsWindowDays": 30,
   "researchCount": 5,
+  "certification": {
+    "name": "CompTIA Security+",
+    "issued": "2024-05-29",
+    "expires": "2027-05-29",
+    "renewalMethod": "CertMaster CE"
+  },
+  "financeWatchlist": [
+    "NVDA",
+    "AMD",
+    "MSFT",
+    "AAPL",
+    "GOOGL",
+    "TSM",
+    "ASML",
+    "INTC"
+  ],
   "interests": [
     "cybersecurity",
     "threat intelligence",
@@ -33,7 +49,14 @@
     "routesetting",
     "GTA VI",
     "Fortnite",
-    "Roblox"
+    "Roblox",
+    "financial literacy",
+    "stock market",
+    "investing fundamentals",
+    "Federal Reserve",
+    "inflation",
+    "economic trends",
+    "corporate earnings"
   ],
   "climbingRegion": [
     "Colorado Springs",
