@@ -109,6 +109,24 @@ def cve_ids(article):
     ))
 
 
+def climbing_key(article):
+    title = normalized(article.get("title", ""))
+    for key, patterns in [
+        ("ondra-huga-chaga", ("adam ondra", "huga chaga")),
+        ("woods-sword", ("daniel woods", "sword of damocles")),
+        ("herson-sang-froid", ("herson", "sang froid")),
+        ("roberts-nth-degree", ("aidan roberts", "nth degree")),
+        ("pilz-omen-nomen", ("jessica pilz", "omen nomen")),
+    ]:
+        if all(p in title for p in patterns): return key
+    return None
+
+def climbing_title(article):
+    title = article.get("title", "")
+    title = re.sub(r"^UKC (News|Forums)\s*[-–:]\s*", "", title, flags=re.I)
+    title = re.sub(r"\s*[-–]\s*(Gripped(?: Climbing Magazine)?|UKClimbing|Vertical-Life \| Climbing|Climbing Magazine)$", "", title, flags=re.I)
+    return normalized(title)
+
 def same_topic(first, second):
     if first.get("url") == second.get("url"):
         return True
@@ -121,6 +139,12 @@ def same_topic(first, second):
 
     if not first_date or not second_date:
         return False
+
+    if first.get('category') == 'Climbing' and abs(first_date-second_date) <= 14*86400:
+        a,b=climbing_title(first),climbing_title(second)
+        if a and a==b: return True
+        key=climbing_key(first)
+        if key and key==climbing_key(second): return True
 
     # Avoid grouping unrelated developments weeks apart.
     if abs(first_date - second_date) > 48 * 3600:
@@ -245,6 +269,7 @@ def cluster_articles(items):
         representative = max(
             group,
             key=lambda item: (
+                "forums" not in item.get("title","").lower(),
                 "news.google.com" not in item["url"],
                 len(item.get("summary", "")),
                 timestamp(item.get("published", ""))
