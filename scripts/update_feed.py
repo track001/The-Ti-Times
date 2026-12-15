@@ -194,6 +194,10 @@ DISCOVERY_FEEDS = [
     ("Competition highlights", "Climbing", google_news_feed("(site:usaclimbing.org OR site:worldclimbing.com OR site:8a.nu OR site:gripped.com) (championship OR \"world cup\" OR finals OR record) when:30d")),
     ("Climbing culture", "Climbing", google_news_feed("(\"Reel Rock\" OR \"Impact Driver\" OR ClimbingNoise OR \"South Platte\" OR \"Front Range\") (climbing OR bouldering) when:30d")),
     ("Routesetting news", "Climbing", google_news_feed("(routesetting OR \"route setting\" OR routesetter OR \"hold shaping\" OR \"climbing holds\") (clinic OR technique OR competition OR design OR safety OR interview OR workshop) -hiring -jobs when:90d")),
+    ("AI Breakthroughs", "AI & Emerging Technology", google_news_feed("(site:openai.com OR site:anthropic.com OR site:deepmind.google OR site:ai.meta.com OR site:mistral.ai OR site:arxiv.org) (AI OR model OR reasoning OR multimodal) (release OR research OR benchmark OR capability) when:30d")),
+    ("AI Risks & alerts", "AI & Emerging Technology", google_news_feed("(site:cisa.gov OR site:nist.gov OR site:owasp.org OR site:aisi.gov.uk OR site:anthropic.com) (AI OR LLM) (vulnerability OR prompt injection OR safety OR advisory OR evaluation) when:30d")),
+    ("AI Leadership & benchmarks", "AI & Emerging Technology", google_news_feed("(site:artificialanalysis.ai OR site:lmarena.ai OR site:epoch.ai OR site:metr.org) (model OR benchmark OR evaluation OR ranking) when:30d")),
+    ("AI Barriers & priorities", "AI & Emerging Technology", google_news_feed("(AI OR LLM) (inference cost OR compute OR hallucination OR energy OR reliability OR regulation OR data center) (site:ieee.org OR site:arxiv.org OR site:epoch.ai OR site:reuters.com) when:30d")),
     (
         "Colorado climbing discovery",
         "Climbing",
@@ -418,7 +422,7 @@ def priority_for(title, summary, category):
     # These are preliminary editorial classifications.
     # They are not official severity determinations.
 
-    if category in ("Cyber & Tech", "DoD · Space & Cyber"):
+    if category in ("Cyber & Tech", "DoD · Space & Cyber", "AI & Emerging Technology"):
         if any(term in text for term in [
             "actively exploited",
             "exploited in the wild",
@@ -805,6 +809,7 @@ def update_news():
     selected = []
 
     categories = [
+        "AI & Emerging Technology",
         "Cyber & Tech",
         "DoD · Space & Cyber",
         "Space & Aviation",
