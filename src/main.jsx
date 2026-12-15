@@ -41,6 +41,7 @@ const DEFAULT_CONFIG = {
 const TABS = [
   { name: 'Feed', icon: Newspaper },
   { name: 'Cyber & Tech', icon: Cpu },
+  { name: 'DoD · Space & Cyber', icon: Shield },
   { name: 'Space & Aviation', icon: Satellite },
   { name: 'Climbing', icon: Mountain },
   { name: 'Learning', icon: BookOpen },
@@ -1487,6 +1488,7 @@ function App() {
   const newsTabs = [
     'Feed',
     'Cyber & Tech',
+    'DoD · Space & Cyber',
     'Space & Aviation',
     'Climbing',
     'Gaming',
@@ -1499,6 +1501,7 @@ function App() {
   );
 
   const dashboard = [
+    { title: 'DoD · Space & Cyber', subtitle: 'Space Force, defense cyber and mission assurance', icon: Shield, target: 'DoD · Space & Cyber' },
     {
       title: 'Cyber & technology',
       subtitle: 'Security incidents, research and hardware',
@@ -1662,6 +1665,29 @@ function App() {
               <h3>Company & organization watch</h3>
 
               <SourceLinks sources={WATCHLIST} />
+            </article>
+          </>
+        )}
+
+        {tab === 'DoD · Space & Cyber' && (
+          <>
+            <SectionTitle icon={Shield} title="DoD · Space & Cyber" subtitle="Public defense news, space mission assurance and defensive cybersecurity." />
+            <article className="panel">
+              <div className="eyebrow">PUBLIC SOURCES / PROFESSIONAL READING</div>
+              <h3>Mission assurance watch</h3>
+              <p>Peterson SFB, Space Force and combatant command developments; defensive cyber, risk management, security engineering and public acquisition announcements.</p>
+              <SourceLinks sources={[
+                {name:'Peterson & Schriever SFB',url:'https://www.petersonschriever.spaceforce.mil/',description:'Installation and Space Base Delta news.'},
+                {name:'U.S. Space Command',url:'https://www.spacecom.mil/',description:'Public command announcements.'},
+                {name:'U.S. Space Force',url:'https://www.spaceforce.mil/News/',description:'Service news and organizational developments.'},
+                {name:'U.S. Cyber Command',url:'https://www.cybercom.mil/',description:'Public defensive cyber developments.'},
+                {name:'DISA',url:'https://www.disa.mil/',description:'Defense IT and cybersecurity policy.'},
+                {name:'DoD Cyber Exchange',url:'https://public.cyber.mil/',description:'Public STIGs, RMF and security guidance.'},
+                {name:'CISA KEV',url:'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',description:'Known exploited vulnerabilities for defensive prioritization.'},
+                {name:'Defense contract announcements',url:'https://www.defense.gov/News/Contracts/',description:'Publicly announced awards and acquisitions.'},
+                {name:'SAM.gov',url:'https://sam.gov/',description:'Public federal contracting opportunities.'}
+              ]}/>
+              <p className="muted">Public-source awareness only. Not an official operational briefing or contract status tracker. No internal mission, personnel or contract information is collected.</p>
             </article>
           </>
         )}
