@@ -1468,10 +1468,21 @@ function App() {
     learning: 4
   };
 
+  const [climbTopic,setClimbTopic] = useState('All');
+  const climbingTopic = item => {
+    const t = item.title || '';
+    if (/routesett|route setting|hold shaping|climbing holds/i.test(t)) return 'Routesetting';
+    if (/first ascent|V1[5-8]|8C\+|9A|9c|9b\+|hardest|flash/i.test(t)) return 'Elite ascents';
+    if (/Colorado|South Platte|Front Range|Boulder|Denver|Fort Collins/i.test(t)) return 'Colorado community';
+    if (/world cup|championship|finals|competition|olympic/i.test(t)) return 'Competition highlights';
+    return 'Culture & industry';
+  };
   const filtered = feed
     .filter(item =>
       tab === 'Feed' || item.category === tab
     )
+    .filter(item => item.category !== 'Climbing' || !/\b(job board|job posting|job listing|now hiring|is hiring|we are hiring|apply now|help wanted)\b|\/jobs?\//i.test((item.title||'')+' '+(item.url||'')))
+    .filter(item => tab !== 'Climbing' || climbTopic === 'All' || climbingTopic(item) === climbTopic)
     .filter(item =>
       priorityFilter === 'all' ||
       item.priority === priorityFilter
@@ -1777,6 +1788,7 @@ function App() {
               icon={Mountain}
               title="Climbing news"
             />
+            <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"12px 0"}}>{["All","Elite ascents","Competition highlights","Routesetting","Colorado community","Culture & industry"].map(t=><button key={t} aria-pressed={climbTopic===t} style={{border:"1px solid "+(climbTopic===t?"#e8bc69":"#8886"),color:climbTopic===t?"#e8bc69":undefined,padding:"8px 12px",borderRadius:8}} onClick={()=>setClimbTopic(t)}>{t}</button>)}</div>{climbTopic==="Routesetting"&&<article className="panel"><h3>Professional routesetting</h3><p>Setting technique, movement design, hold shaping, competition setting, safety and continuing education.</p><SourceLinks sources={[{name:"USA Climbing",url:"https://usaclimbing.org/",description:"Routesetting education and competition resources."},{name:"Climbing Business Journal",url:"https://climbingbusinessjournal.com/",description:"Industry and routesetting editorial coverage."}]}/></article>}
           </>
         )}
 
