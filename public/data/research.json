@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-15T06:59:43.988068+00:00",
+  "selectionMethod": "Keyword relevance and recency",
+  "summaryMethod": "Extracts from author abstracts",
+  "items": [
+    {
+      "title": "Operational UAV Wildfire Monitoring System over Cellular Networks: Deployment, Evaluation, and Evolution",
+      "url": "http://arxiv.org/abs/2612.22019v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-14T11:25:43+00:00",
+      "bullets": [
+        "Wildfire monitoring for public protection and disaster relief (PPDR) combines aerial sensing, wireless transport, artificial intelligence (AI), event geolocation, and operator interaction in a single operational workflow.",
+        "Independent engineering evaluations characterize multi-UAV communication, incident-critical stream prioritization, centralized application response, and the potential of local processing.",
+        "The paper therefore links an existing PPDR service, supporting engineering evidence, and a future KPI/KVI validation path while keeping established results separate from ongoing project work."
+      ],
+      "score": 3
+    },
+    {
+      "title": "Benchmarking Hybrid Signatures: Resource Costs, Security Applicability, and Deployment Trade-offs",
+      "url": "http://arxiv.org/abs/2612.21855v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-14T09:49:46+00:00",
+      "bullets": [
+        "A sufficiently powerful quantum computer would undermine the assumptions behind widely deployed RSA and elliptic-curve signatures, motivating a transition to post-quantum authentication.",
+        "We measure CPU time and encoded lengths and compare the requirements of five deployment cases with the guarantees of the tested constructions.",
+        "The case analysis shows how the security requirements change when a deployment authorizes a distinct signed object, shares a component key, or retains a legacy verification path."
+      ],
+      "score": 3
+    },
+    {
+      "title": "A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase",
+      "url": "http://arxiv.org/abs/2612.22059v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-14T11:52:35+00:00",
+      "bullets": [
+        "An agentic AI system accumulates credentials, tool bindings, memory, learned policy state and peer trust, any of which can outlive the agent and be reused by an adversary after declared retirement.",
+        "Third, we state a conditional composition theorem for the evidence chain.",
+        "The framework supports phase-scoped assurance claims, not a claim that an agent is secure."
+      ],
+      "score": 2
+    },
+    {
+      "title": "RainScout: Rain-Aware Satellite Selection for LEO Networks",
+      "url": "http://arxiv.org/abs/2612.22020v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-14T11:26:12+00:00",
+      "bullets": [
+        "A low Earth orbit (LEO) terminal can avoid a rain outage if it finds a usable satellite before its serving link fails.",
+        "Under joint Gaussianity, when all mean margins are at the decoding threshold, the sign of a measurement innovation gives the same selection gain as its exact value.",
+        "Under a common limit per slot, RainScout delivers more service with fewer readings."
+      ],
+      "score": 2
+    },
+    {
+      "title": "Possibilities and Challenges for Artificial Intelligence in Military Applications",
+      "url": "http://arxiv.org/abs/2612.21976v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-14T11:00:11+00:00",
+      "bullets": [
+        "Recent developments in artificial intelligence (AI) have resulted in a breakthrough for many classical AI-applications, such as computer vision, natural language processing, robotics, and data mining.",
+        "However, despite the possibilities for AI in military applications, there are many challenges to consider.",
+        "This paper present results from ongoing projects to identity possibilities for AI in military applications, as well as how to address these challenges."
+      ],
+      "score": 2
+    }
+  ]
+}
