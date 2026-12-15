@@ -1,65 +1,91 @@
 {
-  "generatedAt": "2026-12-15T06:59:43.988068+00:00",
-  "selectionMethod": "Keyword relevance and recency",
-  "summaryMethod": "Extracts from author abstracts",
+  "generatedAt": "2026-12-15T16:24:31.087798+00:00",
+  "selectionMethod": "Weighted keyword relevance and recency",
+  "summaryMethod": "Short extracts from author abstracts",
+  "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Operational UAV Wildfire Monitoring System over Cellular Networks: Deployment, Evaluation, and Evolution",
-      "url": "http://arxiv.org/abs/2612.22019v1",
+      "title": "Under the Streetlight: Comparing Security Research Attention with Exploitation Records",
+      "url": "http://arxiv.org/abs/2612.22662v1",
       "source": "arXiv preprint",
-      "published": "2026-12-14T11:25:43+00:00",
+      "published": "2026-12-14T16:46:28+00:00",
+      "authors": [
+        "Sidnei Barbieri",
+        "Ágney Lopes Roth Ferraz"
+      ],
       "bullets": [
-        "Wildfire monitoring for public protection and disaster relief (PPDR) combines aerial sensing, wireless transport, artificial intelligence (AI), event geolocation, and operator interaction in a single operational workflow.",
-        "Independent engineering evaluations characterize multi-UAV communication, incident-critical stream prioritization, centralized application response, and the potential of local processing.",
-        "The paper therefore links an existing PPDR service, supporting engineering evidence, and a future KPI/KVI validation path while keeping established results separate from ongoing project work."
+        "Switching exploitation records reverses the apparent gap between research attention and observed exploitation for network edge appliances.",
+        "We ask how many original labels must change if detection probabilities can vary twofold across surfaces.",
+        "A team choosing a testbed should therefore select a record that represents its users and audit rare categories before attributing the gap to research priorities."
+      ],
+      "score": 6
+    },
+    {
+      "title": "Optimal Authentication Against Budgeted Attacks",
+      "url": "http://arxiv.org/abs/2612.22537v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-14T15:46:02+00:00",
+      "authors": [
+        "Marwa Mouallem",
+        "Ittai Abraham",
+        "Ittay Eyal"
+      ],
+      "bullets": [
+        "Authentication is the basis for securing access to systems and resources.",
+        "A mechanism's security level is the minimum cost of an attack that causes impersonation or lockout.",
+        "Thus, with only estimates and no knowledge of the attacker's budget, designers can construct approximately optimal mechanisms."
+      ],
+      "score": 5
+    },
+    {
+      "title": "SUSTAIN-ATT&CK: Multimodal Technique Attribution under Restricted Log Access",
+      "url": "http://arxiv.org/abs/2612.22565v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-14T15:56:24+00:00",
+      "authors": [
+        "Yang Chen",
+        "Rasheed Hussain",
+        "Dimitra Simeonidou"
+      ],
+      "bullets": [
+        "Privacy policies can restrict access to logs needed to identify adversarial techniques in large-scale edge-cloud systems that enable future networks, including 6G.",
+        "CTI supplies threat knowledge about techniques and their relationships to guide prediction refinement.",
+        "The results show that SUSTAIN-ATT&CK achieves combined precision and recall scores of 54.88% on CAM-LDS and 56.94% on testbed experimentation even when approximately 75% of private log records are withheld."
+      ],
+      "score": 4
+    },
+    {
+      "title": "EmuSpMM: Emulating FP64 Sparse Matrix-Matrix Multiplication on AI-Centric Accelerators",
+      "url": "http://arxiv.org/abs/2612.22735v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-14T17:23:45+00:00",
+      "authors": [
+        "Jingwei Sun",
+        "Junqing Lin",
+        "Mingge Lu",
+        "Guangzhong Sun"
+      ],
+      "bullets": [
+        "Modern AI-centric accelerators shrink or omit native FP64 pipelines in favor of low-precision matrix engines, creating a hardware gap for double-precision sparse matrix-matrix multiplication (FP64 SpMM).",
+        "Our dual-level Roofline model captures both L2 and DRAM bandwidth limits and yields an O(1) heuristic that routes compute-bound matrices to emulation and memory-bound ones to native FP64 when available.",
+        "On Huawei Ascend 910B3, where native FP64 SpMM is absent, EmuSpMM enables accurate FP64 SpMM via fused Cube-Vector pipelining."
       ],
       "score": 3
     },
     {
-      "title": "Benchmarking Hybrid Signatures: Resource Costs, Security Applicability, and Deployment Trade-offs",
-      "url": "http://arxiv.org/abs/2612.21855v1",
+      "title": "Automated discovery of quantum-enhanced telescopes",
+      "url": "http://arxiv.org/abs/2612.22914v1",
       "source": "arXiv preprint",
-      "published": "2026-12-14T09:49:46+00:00",
-      "bullets": [
-        "A sufficiently powerful quantum computer would undermine the assumptions behind widely deployed RSA and elliptic-curve signatures, motivating a transition to post-quantum authentication.",
-        "We measure CPU time and encoded lengths and compare the requirements of five deployment cases with the guarantees of the tested constructions.",
-        "The case analysis shows how the security requirements change when a deployment authorizes a distinct signed object, shares a component key, or retains a legacy verification path."
+      "published": "2026-12-14T18:52:28+00:00",
+      "authors": [
+        "Sören Arlt",
+        "Mario Krenn",
+        "Xuemei Gu"
       ],
-      "score": 3
-    },
-    {
-      "title": "A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase",
-      "url": "http://arxiv.org/abs/2612.22059v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-14T11:52:35+00:00",
       "bullets": [
-        "An agentic AI system accumulates credentials, tool bindings, memory, learned policy state and peer trust, any of which can outlive the agent and be reused by an adversary after declared retirement.",
-        "Third, we state a conditional composition theorem for the evidence chain.",
-        "The framework supports phase-scoped assurance claims, not a claim that an agent is secure."
-      ],
-      "score": 2
-    },
-    {
-      "title": "RainScout: Rain-Aware Satellite Selection for LEO Networks",
-      "url": "http://arxiv.org/abs/2612.22020v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-14T11:26:12+00:00",
-      "bullets": [
-        "A low Earth orbit (LEO) terminal can avoid a rain outage if it finds a usable satellite before its serving link fails.",
-        "Under joint Gaussianity, when all mean margins are at the decoding threshold, the sign of a measurement innovation gives the same selection gain as its exact value.",
-        "Under a common limit per slot, RainScout delivers more service with fewer readings."
-      ],
-      "score": 2
-    },
-    {
-      "title": "Possibilities and Challenges for Artificial Intelligence in Military Applications",
-      "url": "http://arxiv.org/abs/2612.21976v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-14T11:00:11+00:00",
-      "bullets": [
-        "Recent developments in artificial intelligence (AI) have resulted in a breakthrough for many classical AI-applications, such as computer vision, natural language processing, robotics, and data mining.",
-        "However, despite the possibilities for AI in military applications, there are many challenges to consider.",
-        "This paper present results from ongoing projects to identity possibilities for AI in military applications, as well as how to address these challenges."
+        "Long-baseline interferometry collects light from spatially separated telescopes to achieve higher resolution than possible with a single telescope.",
+        "When two telescopes share a single path-entangled auxiliary photon, passive local measurements can access at most half of the available phase information.",
+        "Our results also illustrate how automated experiment design can lead to physically interpretable mechanisms for quantum-enhanced stellar interferometry."
       ],
       "score": 2
     }
