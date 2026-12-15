@@ -173,6 +173,12 @@ def google_news_feed(query):
 
 
 DISCOVERY_FEEDS = [
+    ("Peterson and local Space Force", "DoD · Space & Cyber", google_news_feed("(\"Peterson Space Force Base\" OR \"Space Base Delta 1\" OR \"Schriever Space Force Base\") when:30d")),
+    ("Space command", "DoD · Space & Cyber", google_news_feed("(\"USSPACECOM\" OR \"U.S. Space Command\" OR \"Combined Forces Command\" OR \"Combined Force Space Component Command\" OR \"Combined Joint Force Space Component Command\") when:30d")),
+    ("Defensive space cyber", "DoD · Space & Cyber", google_news_feed("(\"Space Force\" OR \"Space Command\") (cybersecurity OR \"defensive cyber\" OR \"mission assurance\" OR \"mission defense\") when:30d")),
+    ("DoD cyber policy", "DoD · Space & Cyber", google_news_feed("(\"Department of Defense\" OR \"DoD\" OR \"DISA\") (\"zero trust\" OR \"cybersecurity\" OR \"RMF\" OR \"STIG\") when:30d")),
+    ("Public defense acquisitions", "DoD · Space & Cyber", google_news_feed("(\"Space Force\" OR \"Space Command\") (contract OR acquisition OR award) (cyber OR cybersecurity OR \"mission assurance\") when:30d")),
+
     (
         "FAA news discovery",
         "Space & Aviation",
@@ -405,7 +411,7 @@ def priority_for(title, summary, category):
     # These are preliminary editorial classifications.
     # They are not official severity determinations.
 
-    if category == "Cyber & Tech":
+    if category in ("Cyber & Tech", "DoD · Space & Cyber"):
         if any(term in text for term in [
             "actively exploited",
             "exploited in the wild",
@@ -786,6 +792,7 @@ def update_news():
 
     categories = [
         "Cyber & Tech",
+        "DoD · Space & Cyber",
         "Space & Aviation",
         "Climbing",
         "Gaming",
