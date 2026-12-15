@@ -1,0 +1,310 @@
+
+import React, { useState, useEffect } from 'react';
+import {
+  Shield, Clock, Download, Upload, ExternalLink
+} from 'lucide-react';
+
+const TIMEZONE = 'America/Denver';
+
+export function timestamp(value) {
+  if (!value) return 'Unavailable';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return 'Unavailable';
+  }
+
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: TIMEZONE,
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short'
+  }).format(date);
+}
+
+function localDay() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIMEZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+
+  const get = type =>
+    parts.find(part => part.type === type)?.value;
+
+  return Date.UTC(
+    Number(get('year')),
+    Number(get('month')) - 1,
+    Number(get('day'))
+  );
+}
+
+export function RenewalBanner({ config }) {
+  const certification = config?.certification || {};
+  const expiry = certification.expires || '2027-05-29';
+  const issued = certification.issued || '2024-05-29';
+
+  const [today, setToday] = useState(localDay);
+
+  useEffect(() => {
+    const timer = setInterval(
+      () => setToday(localDay()), 60000
+    );
+    return () => clearInterval(timer);
+  }, []);
+
+  const end = Date.parse(expiry + 'T00:00:00Z');
+  const start = Date.parse(issued + 'T00:00:00Z');
+
+  const remaining = Math.ceil(
+    (end - today) / 86400000
+  );
+
+  const elapsed = Math.min(
+    100,
+    Math.max(0, (today - start) / (end - start) * 100)
+  );
+
+  const urgency = remaining <= 30
+    ? 'critical'
+    : remaining <= 90
+      ? 'warning'
+      : 'normal';
+
+  return (
+    <div className={'renewal-banner ' + urgency}>
+      <div className="renewal-icon">
+        <Shield size={27} />
+      </div>
+
+      <div className="renewal-content">
+        <div className="eyebrow">
+          CERTIFICATION TRACKER
+        </div>
+
+        <strong>CompTIA Security+ renewal</strong>
+
+        <p>
+          Due May 29, 2027 · CertMaster CE
+        </p>
+
+        <div className="progress-track">
+          <div style={{ width: `${elapsed}%` }} />
+        </div>
+
+        <a
+          href="https://www.comptia.org/continuing-education"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Renewal resources <ExternalLink size={12} />
+        </a>
+      </div>
+
+      <div className="renewal-days">
+        <strong>{Math.abs(remaining)}</strong>
+        <span>
+          {remaining < 0
+            ? 'days overdue'
+            : remaining === 0
+              ? 'due today'
+              : 'days remaining'}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function FeedFreshness({ updated, feed }) {
+  const latest = (feed || []).reduce((max, item) => {
+    const value = Date.parse(item.published);
+    return Number.isFinite(value)
+      ? Math.max(max, value)
+      : max;
+  }, 0);
+
+  const collected = Date.parse(updated);
+  const stale = Number.isFinite(collected) &&
+    Date.now() - collected > 6 * 3600000;
+
+  return (
+    <div className="feed-freshness">
+      <span>
+        <Clock size={14} />
+        Last collected: {timestamp(updated)}
+      </span>
+
+      <span>
+        Latest article:
+        {' '}{latest ? timestamp(latest) : 'Unavailable'}
+      </span>
+
+      {stale && (
+        <span className="stale-warning">
+          Collection overdue
+        </span>
+      )}
+
+      <a
+        href="https://github.com/track001/The-Ti-Times/actions/workflows/update.yml"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Workflow history
+      </a>
+    </div>
+  );
+}
+
+export function storyURLs(item) {
+  return [
+    item.url,
+    ...(item.sources || []).map(source => source.url)
+  ].filter(Boolean);
+}
+
+export function sameStory(a, b) {
+  const urls = new Set(storyURLs(a));
+
+  return storyURLs(b).some(url => urls.has(url));
+}
+
+export function StorySources({ item }) {
+  const sources = item.sources || [];
+
+  if (sources.length < 2) return null;
+
+  return (
+    <div className="story-sources">
+      <details>
+        <summary>
+          {sources.length} articles covering this story
+        </summary>
+
+        {sources.map(source => (
+          <a
+            key={source.url}
+            href={source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <strong>{source.source}</strong>
+            <span>{source.title}</span>
+          </a>
+        ))}
+      </details>
+    </div>
+  );
+}
+
+export function ReadingBackup({ saved, onRestore }) {
+  const [message, setMessage] = useState('');
+
+  function exportReading() {
+    const blob = new Blob(
+      [JSON.stringify(saved, null, 2)],
+      { type: 'application/json' }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'ti-times-saved-reading.json';
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function importReading(event) {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    try {
+      const incoming = JSON.parse(await file.text());
+
+      if (!Array.isArray(incoming)) {
+        throw new Error('Invalid format');
+      }
+
+      const valid = incoming.filter(item =>
+        item &&
+        typeof item.title === 'string' &&
+        typeof item.url === 'string' &&
+        /^https?:\/\//i.test(item.url)
+      ).map(item => ({
+        title: item.title,
+        url: item.url,
+        source: String(item.source || 'Imported article'),
+        summary: String(item.summary || ''),
+        published: String(item.published || ''),
+        category: String(item.category || ''),
+        priority: String(item.priority || 'informational'),
+        sources: Array.isArray(item.sources)
+          ? item.sources.filter(source =>
+              source &&
+              typeof source.url === 'string' &&
+              /^https?:\/\//i.test(source.url)
+            ).map(source => ({
+              url: source.url,
+              title: String(source.title || ''),
+              source: String(source.source || '')
+            }))
+          : []
+      }));
+
+      const merged = [...saved];
+
+      for (const item of valid) {
+        if (!merged.some(existing =>
+          sameStory(existing, item)
+        )) {
+          merged.push(item);
+        }
+      }
+
+      onRestore(merged);
+
+      setMessage(
+        `${merged.length - saved.length} articles imported.`
+      );
+    } catch {
+      setMessage('Unable to import this backup file.');
+    }
+
+    event.target.value = '';
+  }
+
+  return (
+    <div className="panel reading-backup">
+      <h3>Reading list backup</h3>
+
+      <p>
+        Saved articles persist through feed updates.
+        Export a copy to transfer them to another browser.
+      </p>
+
+      <div className="backup-controls">
+        <button onClick={exportReading}>
+          <Download size={15} /> Export saved articles
+        </button>
+
+        <label className="import-button">
+          <Upload size={15} /> Import backup
+          <input
+            type="file"
+            accept=".json,application/json"
+            onChange={importReading}
+          />
+        </label>
+      </div>
+
+      {message && <p role="status">{message}</p>}
+    </div>
+  );
+}
