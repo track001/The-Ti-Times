@@ -209,6 +209,7 @@ const GAMING_SOURCES = [
 // INFOSEC LESSON BANK
 // ============================================================
 
+const LESSON_WHY = {kerberos:'Ticket abuse can expose service-account credentials; distinguish authentication evidence from proof of compromise.',pki:'Certificate validation protects trust in encrypted communications; distinguish revocation from expiration.',network:'Traffic patterns support incident triage, but corroboration prevents false positives.',vulnerabilities:'Severity alone is not remediation priority. Combine exploitation evidence with asset exposure and mission impact.',logging:'Missing telemetry creates blind spots even when detection rules are correctly configured.',risk:'Technical findings become actionable when tied to operational consequences and residual risk.', 'zero-trust':'Explicit resource-level authorization limits implicit trust and helps contain lateral movement.'};
 const LESSONS = [
   {
     id: 'kerberos',
@@ -789,12 +790,15 @@ function ResearchSection({ papers }) {
                 <span>{dateLabel(paper.published)}</span>
               </div>
 
+              <strong>TL;DR · Author abstract highlights</strong>
+              {paper.summary && <p>{paper.summary}</p>}
               <ul className="research-bullets">
                 {(paper.bullets || []).map((bullet, i) => (
                   <li key={i}>{bullet}</li>
                 ))}
               </ul>
 
+              <p className="muted">Why it matters: {paper.whyItMatters || 'Review the reported result above in the context of the stated problem; broader practical impact has not been independently assessed.'}</p>
               <External href={paper.url}>
                 Read paper
               </External>
@@ -973,7 +977,8 @@ function LearningSection({ papers }) {
         </div>
 
         <h2>{lesson.title}</h2>
-        <p>{lesson.concept}</p>
+        <strong>Concept summary</strong><p>{lesson.concept}</p>
+        <strong>TL;DR · Key takeaways</strong>
 
         <ul className="research-bullets">
           {lesson.bullets.map(bullet => (
@@ -985,7 +990,7 @@ function LearningSection({ papers }) {
           <Terminal size={17} />
 
           <div>
-            <strong>Practical application</strong>
+            <strong>Why it matters · Security+ and engineering</strong><p>{LESSON_WHY[lesson.id]}</p><strong>Practical application</strong>
             <p>{lesson.application}</p>
           </div>
         </div>
