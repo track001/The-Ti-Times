@@ -194,6 +194,9 @@ DISCOVERY_FEEDS = [
             "when:30d"
         )
     ),
+    ("Gripped outdoor climbing", "Climbing", "https://gripped.com/feed/"),
+    ("UKClimbing news", "Climbing", "https://www.ukclimbing.com/news/rss.php"),
+    ("Outdoor climbing discovery", "Climbing", google_news_feed("(site:8a.nu OR site:gripped.com OR site:climbing.com OR site:ukclimbing.com) (V14 OR V15 OR V16 OR V17 OR V18 OR 5.14 OR 5.15 OR trad OR repeat OR send OR ascent) when:30d")),
     ("Elite climbing ascents", "Climbing", google_news_feed("(site:8a.nu OR site:gripped.com OR site:climbing.com OR site:ukclimbing.com) (V18 OR V17 OR V16 OR \"9A\" OR \"8C+\" OR \"9c\" OR \"first ascent\" OR flash) when:30d")),
     ("Competition highlights", "Climbing", google_news_feed("(site:usaclimbing.org OR site:worldclimbing.com OR site:8a.nu OR site:gripped.com) (championship OR \"world cup\" OR finals OR record) when:30d")),
     ("Climbing culture", "Climbing", google_news_feed("(\"Reel Rock\" OR \"Impact Driver\" OR ClimbingNoise OR \"South Platte\" OR \"Front Range\") (climbing OR bouldering) when:30d")),
