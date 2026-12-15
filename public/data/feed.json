@@ -13,7 +13,7 @@
   "categoryCounts": {
     "Cyber & Tech": 100,
     "Space & Aviation": 90,
-    "Climbing": 66,
+    "Climbing": 52,
     "Gaming": 100,
     "Finance": 100,
     "AI & Emerging Technology": 3
@@ -27,7 +27,28 @@
       "published": "2026-12-15T15:21:12.000Z",
       "category": "Climbing",
       "priority": "informational",
-      "summary": "In December 2006, Mike Doyle made the first ascent of Lucifer 5.14c at Kentucky’s Red River Gorge. In December 2006, Mike Doyle made the first ascent of Lucifer 5.14c at Kentucky’s Red River Gorge. Since then, it’s become one of the area’s classic test-piece lines. It’s become one of the area’s classic test-piece lines."
+      "summary": "In December 2006, Mike Doyle made the first ascent of Lucifer 5.14c at Kentucky’s Red River Gorge. In December 2006, Mike Doyle made the first ascent of Lucifer 5.14c at Kentucky’s Red River Gorge. Since then, it’s become one of the area’s classic test-piece lines. It’s become one of the area’s classic test-piece lines.",
+      "sources": [
+        {
+          "title": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG",
+          "url": "https://gripped.com/news/mike-doyles-first-ascent-of-lucifer-5-14c-in-rrg/",
+          "source": "Gripped",
+          "summary": "In December 2006, Mike Doyle made the first ascent of Lucifer 5.14c at Kentucky’s Red River Gorge. In December 2006, Mike Doyle made the first ascent of Lucifer 5.14c at Kentucky’s Red River Gorge. Since then, it’s become one of the area’s classic test-piece lines. It’s become one of the area’s classic test-piece lines.",
+          "published": "2026-12-15T15:21:12.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG - Gripped Climbing Magazine",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBEY2otZGtlLUxMWDlHYS1QT3RRNTdxczRLS2RJWW1DaEN4dWFHZ0hjVTZQTTFEeG1aNVlVRlV1SmQ3NEhseWh1eDJZbXhXWEtmdmkwUlNxWXdVOXBlVEhKYzlPOFJRSl9zLVhhM3JmX2tBaUN4bDV6Z2Y0d2IyU0E?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "published": "2026-12-15T15:23:30.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "Daniel Woods Climbing Sword of Damocles V16",
@@ -36,7 +57,37 @@
       "published": "2026-12-15T14:51:22.000Z",
       "category": "Climbing",
       "priority": "informational",
-      "summary": "New footage of Woods’ send has just been released and can be viewed below. The approach to Sword of Damocles involves a 1500-foot descent from the parking lot that sits at an elevation of around 1 The 37-year-old has climbed over 40 boulder problems V15 or harder. The boulder is incredibly overhanging – Woods says it is 57 degrees. He described the intro as board-style, eventually giving The 37-year-old has climbed over 40 boulder problems V15 or harder. The boulder is incredibly overhanging – Woods says it is 57 degrees"
+      "summary": "New footage of Woods’ send has just been released and can be viewed below. The approach to Sword of Damocles involves a 1500-foot descent from the parking lot that sits at an elevation of around 1 The 37-year-old has climbed over 40 boulder problems V15 or harder. The boulder is incredibly overhanging – Woods says it is 57 degrees. He described the intro as board-style, eventually giving The 37-year-old has climbed over 40 boulder problems V15 or harder. The boulder is incredibly overhanging – Woods says it is 57 degrees",
+      "sources": [
+        {
+          "title": "Daniel Woods Climbing Sword of Damocles V16",
+          "url": "https://gripped.com/news/daniel-woods-climbing-sword-of-damocles-v16/",
+          "source": "Gripped",
+          "summary": "New footage of Woods’ send has just been released and can be viewed below. The approach to Sword of Damocles involves a 1500-foot descent from the parking lot that sits at an elevation of around 1 The 37-year-old has climbed over 40 boulder problems V15 or harder. The boulder is incredibly overhanging – Woods says it is 57 degrees. He described the intro as board-style, eventually giving The 37-year-old has climbed over 40 boulder problems V15 or harder. The boulder is incredibly overhanging – Woods says it is 57 degrees",
+          "published": "2026-12-15T14:51:22.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Daniel Woods does Sword of Damocles (8C+) - Vertical-Life | Climbing",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5wMnNiU1NMTkFYWUc5eW1oMlZLZkItRnJKdkRCbGtiVzI4TGtWdEdLc2h2OUdZTXBSMEg5a0pvZnY5WEhzSERKTTM3bDhCMWkxOWVLTEV6cVlmcEdzRWMwN0laVzY0RldMTnVhS3VB?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "",
+          "published": "2026-12-11T09:04:04.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Daniel Woods Climbing Sword of Damocles V16 - Gripped Climbing Magazine",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ONDNjUW9mOW1BeWJGTjlFUmRmQWp6NXNTemtqVzRYdlFKS1ZUUEQwWWswNHhlVnRCcVBJdkNIbERlb2l0aUJHTzFWOXpldWk5UTBoeWVmYmVELW9YVjVmNEFxM2hVZVFRTHFnLXE2a3VUcjc4UHJuTQ?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "published": "2026-12-15T15:04:03.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 3
     },
     {
       "title": "Connor Herson Climbs New 5.14c Trad Route Sang Froid",
@@ -45,7 +96,37 @@
       "published": "2026-12-15T12:53:11.000Z",
       "category": "Climbing",
       "priority": "informational",
-      "summary": "Connor Herson has made the first ascent of Sang Froid, a 40-metre trad route in the Ailefroide valley of the French Alps at 5.14c R. After completing a pinkpoint with the pro already in place, Herson made a redpoint attempt, placing all the gear himself. He fell at the upper crux but returned several days later for the send."
+      "summary": "Connor Herson has made the first ascent of Sang Froid, a 40-metre trad route in the Ailefroide valley of the French Alps at 5.14c R. After completing a pinkpoint with the pro already in place, Herson made a redpoint attempt, placing all the gear himself. He fell at the upper crux but returned several days later for the send.",
+      "sources": [
+        {
+          "title": "Connor Herson Climbs New 5.14c Trad Route Sang Froid",
+          "url": "https://gripped.com/news/connor-herson-climbs-new-5-14c-trad-route-sang-froid/",
+          "source": "Gripped",
+          "summary": "Connor Herson has made the first ascent of Sang Froid, a 40-metre trad route in the Ailefroide valley of the French Alps at 5.14c R. After completing a pinkpoint with the pro already in place, Herson made a redpoint attempt, placing all the gear himself. He fell at the upper crux but returned several days later for the send.",
+          "published": "2026-12-15T12:53:11.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
+          "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/",
+          "source": "Rock and Ice",
+          "summary": "James Pearson had all but given up on the line before Herson showed him the way. The post Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France appeared first on Climbing .",
+          "published": "2026-12-15T01:20:35+00:00",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Herson and Pearson establish Sang Froid (8c+ R) trad - Vertical-Life | Climbing",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1NaVZsdk1NRlA5dDFhYmlnV3gyVTY1VVVmRnZiX3BCdDZSbXY1X2xaRVpkZFJueUNJbWx2RHZtQ0RUYmhsVFkwbEQ5V2l6TTl2bzlwMUxONEFHODhlNzhnMGxDUThFTVBNZi1wWS0xeHc2R3VmSWxWbnhWOXk?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "",
+          "published": "2026-12-15T11:41:51.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 3
     },
     {
       "title": "Adam Ondra Addresses Leaf Blower Controversy",
@@ -54,7 +135,28 @@
       "published": "2026-12-13T22:35:41.000Z",
       "category": "Climbing",
       "priority": "informational",
-      "summary": "On November 8, Adam Ondra made the first ascent of… In an attempt to dry some holds enough to allow… Ondra’s full statement can be…"
+      "summary": "On November 8, Adam Ondra made the first ascent of… In an attempt to dry some holds enough to allow… Ondra’s full statement can be…",
+      "sources": [
+        {
+          "title": "Adam Ondra Addresses Leaf Blower Controversy",
+          "url": "https://gripped.com/news/adam-ondra-addresses-leaf-blower-controversy/",
+          "source": "Gripped",
+          "summary": "On November 8, Adam Ondra made the first ascent of… In an attempt to dry some holds enough to allow… Ondra’s full statement can be…",
+          "published": "2026-12-13T22:35:41.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Adam Ondra Addresses Leaf Blower Controversy - Gripped Climbing Magazine",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1nRzhGT0hrMThZYUFBYTFpcDNCVEo2ckFXSkQ1OVlxRXlBaFNWc25fUThpWkM0UjlIbkd4NDhhMHV5Y2VfdEpzR2RrZ3F0ZmVRdk9VcllUVGxtT09nNjlRbm1kNDZwakdjVDZGX1FzeVhzVFpqeDdHUUVn?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "published": "2026-12-14T09:03:52.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "Jorge Díaz-Rullo Climbing P.I.G. V15",
@@ -63,7 +165,28 @@
       "published": "2026-12-13T21:07:50.000Z",
       "category": "Climbing",
       "priority": "informational",
-      "summary": "New footage of Jorge Daz-Rullo’s second ascent of P.I.G. has just been released and can be viewed below. Jorge Daz-Rullo made the second ascent of Stefano Ghisolfi’s P.I.G. V15 (8C) in September this year. Jorge Daz-Rullo made the second ascent of Stefano Ghisolfi’s P.I.G. V15 (8C) in September this year. It was Daz-Rull"
+      "summary": "New footage of Jorge Daz-Rullo’s second ascent of P.I.G. has just been released and can be viewed below. Jorge Daz-Rullo made the second ascent of Stefano Ghisolfi’s P.I.G. V15 (8C) in September this year. Jorge Daz-Rullo made the second ascent of Stefano Ghisolfi’s P.I.G. V15 (8C) in September this year. It was Daz-Rull",
+      "sources": [
+        {
+          "title": "Jorge Díaz-Rullo Climbing P.I.G. V15",
+          "url": "https://gripped.com/news/jorge-diaz-rullo-climbing-p-i-g-v15/",
+          "source": "Gripped",
+          "summary": "New footage of Jorge Daz-Rullo’s second ascent of P.I.G. has just been released and can be viewed below. Jorge Daz-Rullo made the second ascent of Stefano Ghisolfi’s P.I.G. V15 (8C) in September this year. Jorge Daz-Rullo made the second ascent of Stefano Ghisolfi’s P.I.G. V15 (8C) in September this year. It was Daz-Rull",
+          "published": "2026-12-13T21:07:50.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Jorge Díaz-Rullo Climbing P.I.G. V15 - Gripped Climbing Magazine",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE96STJNZkNLcnZycDI5cDBheEQzRGdYSW56cG5QZ09NWFFqOGEweG5tWHBwcDJSVlE1ZEZCWDljbWNWWGlmQVdzelpsbk9DeGNMd29TMVlhUFlmNmZEd2w5M1NGLWRjZDYxWkJxWEt3?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "published": "2026-12-14T09:03:52.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "Yanik Chassain, 16, Climbs 5.14c Trad in Switzerland",
@@ -81,7 +204,37 @@
       "published": "2026-12-10T18:08:09.000Z",
       "category": "Climbing",
       "priority": "informational",
-      "summary": "A new video of her one-day send has just been released on YouTube, which you can view below. Pilz, a decorated comp climber, usually spends more time in competition than on rock. But the latter half of A new video of her one-day send has just been released on YouTube, which you can view below. Pilz, a decorated comp climber, usually spends more time in competition than on rock this year."
+      "summary": "A new video of her one-day send has just been released on YouTube, which you can view below. Pilz, a decorated comp climber, usually spends more time in competition than on rock. But the latter half of A new video of her one-day send has just been released on YouTube, which you can view below. Pilz, a decorated comp climber, usually spends more time in competition than on rock this year.",
+      "sources": [
+        {
+          "title": "Jessica Pilz Climbing 5.14d in Three Goes",
+          "url": "https://gripped.com/news/jessica-pilz-climbing-5-14d-in-three-goes/",
+          "source": "Gripped",
+          "summary": "A new video of her one-day send has just been released on YouTube, which you can view below. Pilz, a decorated comp climber, usually spends more time in competition than on rock. But the latter half of A new video of her one-day send has just been released on YouTube, which you can view below. Pilz, a decorated comp climber, usually spends more time in competition than on rock this year.",
+          "published": "2026-12-10T18:08:09.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Jessica Pilz climbs Omen Nomen (9a) - Vertical-Life | Climbing",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9nbkFObG1VNXItREVCWnhRUHJjSGFvc1NFOU45VXhrVnN5cTJQV2c4QWZCTzBiM1dHYnI2cE5uaVZvajNnM29RcEZQMi1EeGRhczlTdmhuSU5sUHBIN2ZSVUptUWlEdTA?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "",
+          "published": "2026-11-26T08:00:00.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Jessica Pilz Climbing 5.14d in Three Goes - Gripped Climbing Magazine",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84MGZ2YVY0MlZGVldWbzdkR2NGM21tUHMycjVsS1lqZHVnQWNxb2tJSWVhSGFjd0dnOHdJUW0wTHBNaU1sakEyWjI5WjBjNlJhLTE0eTV5VnJaQlR1dHhMcFpYcnR0TXVGZmRxLW9ZcnRTbEVTQnc?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "published": "2026-12-10T21:03:52.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 3
     },
     {
       "title": "Watching Connor Herson Send My 5.14+ Trad Project Was The Kick I Needed to Climb It Too - Climbing Magazine",
@@ -93,28 +246,10 @@
       "summary": ""
     },
     {
-      "title": "Adam Ondra Addresses Leaf Blower Controversy - Gripped Climbing Magazine",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1nRzhGT0hrMThZYUFBYTFpcDNCVEo2ckFXSkQ1OVlxRXlBaFNWc25fUThpWkM0UjlIbkd4NDhhMHV5Y2VfdEpzR2RrZ3F0ZmVRdk9VcllUVGxtT09nNjlRbm1kNDZwakdjVDZGX1FzeVhzVFpqeDdHUUVn?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "published": "2026-12-14T09:03:52.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
       "title": "Michaela Kiersch does Juneru (8C) - Vertical-Life | Climbing",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9sRnhMb0xFTmUwZ3BLaFJVcTVxVnVtWFhQaGljSGZ3NEU0WWNUaUNkUGktdDFDMDhZTHZ5X3hRbUp6TDF4Um5MQ05fSTBMRDd2Q3JPcExual9XbHI2ZWxaWGd4RW1vU2JLU29UdC1rQXNSUQ?oc=5",
       "source": "Vertical-Life | Climbing",
       "published": "2026-12-13T18:39:33.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "Jorge Díaz-Rullo Climbing P.I.G. V15 - Gripped Climbing Magazine",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE96STJNZkNLcnZycDI5cDBheEQzRGdYSW56cG5QZ09NWFFqOGEweG5tWHBwcDJSVlE1ZEZCWDljbWNWWGlmQVdzelpsbk9DeGNMd29TMVlhUFlmNmZEd2w5M1NGLWRjZDYxWkJxWEt3?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "published": "2026-12-14T09:03:52.000Z",
       "category": "Climbing",
       "priority": "informational",
       "summary": ""
@@ -138,22 +273,52 @@
       "summary": ""
     },
     {
-      "title": "Jessica Pilz Climbing 5.14d in Three Goes - Gripped Climbing Magazine",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84MGZ2YVY0MlZGVldWbzdkR2NGM21tUHMycjVsS1lqZHVnQWNxb2tJSWVhSGFjd0dnOHdJUW0wTHBNaU1sakEyWjI5WjBjNlJhLTE0eTV5VnJaQlR1dHhMcFpYcnR0TXVGZmRxLW9ZcnRTbEVTQnc?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "published": "2026-12-10T21:03:52.000Z",
+      "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
+      "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/",
+      "source": "Rock and Ice",
+      "summary": "The British climber puts down two monumental projects, ‘Mistillery’ and ‘The Nth Degree,’ just 10 days apart in Yosemite. The post Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18 appeared first on Climbing .",
       "category": "Climbing",
+      "published": "2026-12-08T17:20:08+00:00",
       "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "Aidan Roberts Makes the First Ascent of The Nth Degree V18 in Yosemite - Gripped Climbing Magazine",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcHg5bXg4VjlQdnBFRzQtdEd2VlJvZld3WkJXeGJNeVB3VU12N1I1TktzOUZYSFFKVlBhNlVrOXFWT0RDbjVocHVzSHF5LXVuV21OU3I5QmJ2ZTNXSHlmSUZ1bW1PZS10U1dNNWpHSVBLT0lVUWFWYUdtQ0xMOUhVN2RCWnhVTlJUb1FCWjI5czJ1ZTUxeHhKTV9ka28?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "published": "2026-12-10T11:57:26.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
+      "sources": [
+        {
+          "title": "Aidan Roberts Makes the First Ascent of The Nth Degree V18 in Yosemite - Gripped Climbing Magazine",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcHg5bXg4VjlQdnBFRzQtdEd2VlJvZld3WkJXeGJNeVB3VU12N1I1TktzOUZYSFFKVlBhNlVrOXFWT0RDbjVocHVzSHF5LXVuV21OU3I5QmJ2ZTNXSHlmSUZ1bW1PZS10U1dNNWpHSVBLT0lVUWFWYUdtQ0xMOUhVN2RCWnhVTlJUb1FCWjI5czJ1ZTUxeHhKTV9ka28?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "published": "2026-12-10T11:57:26.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
+          "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/",
+          "source": "Rock and Ice",
+          "summary": "The British climber puts down two monumental projects, ‘Mistillery’ and ‘The Nth Degree,’ just 10 days apart in Yosemite. The post Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18 appeared first on Climbing .",
+          "published": "2026-12-08T17:20:08+00:00",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "Aidan Roberts proposes 9A+ for The Nth Degree - Vertical-Life | Climbing",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GbVJnc2NtUjNvWGtkZnJQUVZoWHlLWU9YRlZYdmNXVWhVRV9qcjJqcjJKMTl1MWM2d0F1TWtfM3U1b0dFQV9vT3Rxd0lEcGE1QlJfLTJnampaYmpuU3NUcEwyNkhDSlNzOUc4cjRSckI4OXVNa0E?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "",
+          "published": "2026-12-08T08:00:00.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "UKC News - Aidan Roberts establishes potential 9A+ boulder problem in Yosemite - UKClimbing",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMGhiYkRyY1laUjFfREU2MzhaZWZvOVJFTEVldklvRDdWdjdwV0RSZUlORW0xcWR5WW9ZN3FjcktKelUyR21mVmtScVppTVNUTVBhaGRwdkhoTnlqdU93cjhyVzIwRF9feThVczY0ZmN1TGM2enhXM1l4OTh3eWV2ejBDRkhaYTFEd09hWTQ4Nm1jVlFmU2JpUUJrNnpBd05PWUVIeHlWRFo1UGtSUXhHTHZ5dw?oc=5",
+          "source": "UKClimbing",
+          "summary": "",
+          "published": "2026-11-25T08:00:00.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 4
     },
     {
       "title": "Big Multi-Pitch First Ascents Throughout Africa - Gripped Climbing Magazine",
@@ -189,40 +354,43 @@
       "published": "2026-12-07T16:19:27.000Z",
       "category": "Climbing",
       "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG - Gripped Climbing Magazine",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBEY2otZGtlLUxMWDlHYS1QT3RRNTdxczRLS2RJWW1DaEN4dWFHZ0hjVTZQTTFEeG1aNVlVRlV1SmQ3NEhseWh1eDJZbXhXWEtmdmkwUlNxWXdVOXBlVEhKYzlPOFJRSl9zLVhhM3JmX2tBaUN4bDV6Z2Y0d2IyU0E?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "published": "2026-12-15T15:23:30.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
+      "summary": "",
+      "sources": [
+        {
+          "title": "Adam Ondra Sends New 5.15c with Huga Chaga - Gripped Climbing Magazine",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4td3gyNlFYaVpWRHItN3RPQ3FYem56MTh5eG8ycG1YM0ozV2psV3E3TDZyN001X2tLY29pdkNkaVVlTHAwYVdDMGdjOEtQcDlreXVlbXBTT3dVcS1tNFZFTmJnY2lRSFhKaVZhZUUtVFczeTduSWJz?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "published": "2026-12-07T16:19:27.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "UKC News - FRI NIGHT VID: Adam Ondra Makes the First Ascent of Huga Chaga (9b+) - UKClimbing",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObC1uYUNuSGRfbkxWT0c4aEs2dTRVQXdlal90NmVqWWJ0dHREcEpxXzloVnF1bl96dXVLUGdBaFdhRmp3SFFhaWdObTlJUm9hOUo3VDJOOWd4MHBYZDFrUlViVGFMMlQ3WmU5ZFJiT0ZNUDNrbzA4YXJheElmUWY1b183bzdCRzdiYUN2c0pMTE9jN3pMbjl3bThwY21kUQ?oc=5",
+          "source": "UKClimbing",
+          "summary": "",
+          "published": "2026-12-11T23:33:08.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        },
+        {
+          "title": "UKC Forums - FRI NIGHT VID: Adam Ondra Makes the First Ascent of Huga Chaga (9b+) - UKClimbing",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQU0UzNGNaUFp5V3pTYjl3QVU4YWw5MHVHTzYxeVkwVGFJUWhXVFN2aW9lODBpcW1ZNF93bFE4MWlSZHpXdEFiOHlJdWk5VjNjQnd3NmJUVkR1ekZIRF8tRjIzdU40ZjAxOEg4Qi1rWGdjQUt5VHBPVjlxRzFhM3J3ZWlld3FqUi1uSlFpZHE2SHpIMHZUaTVZczJoRFA?oc=5",
+          "source": "UKClimbing",
+          "summary": "",
+          "published": "2026-12-11T17:03:34.000Z",
+          "category": "Climbing",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 3
     },
     {
       "title": "Eli Perry ticks Sosa (8C+) - Vertical-Life | Climbing",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1Cb295Ti0tZnJNcmJOYzgxcUNlY1dUZ3BiSDgwN2JVMlotMjNmVzlpcGQ0dW9fNm1KWmRSOXFaMDV0M29ua0hna28tbFhWazZLSWw1ekdpQzJHZw?oc=5",
       "source": "Vertical-Life | Climbing",
       "published": "2026-12-11T08:00:00.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "UKC Forums - FRI NIGHT VID: Adam Ondra Makes the First Ascent of Huga Chaga (9b+) - UKClimbing",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQU0UzNGNaUFp5V3pTYjl3QVU4YWw5MHVHTzYxeVkwVGFJUWhXVFN2aW9lODBpcW1ZNF93bFE4MWlSZHpXdEFiOHlJdWk5VjNjQnd3NmJUVkR1ekZIRF8tRjIzdU40ZjAxOEg4Qi1rWGdjQUt5VHBPVjlxRzFhM3J3ZWlld3FqUi1uSlFpZHE2SHpIMHZUaTVZczJoRFA?oc=5",
-      "source": "UKClimbing",
-      "published": "2026-12-11T17:03:34.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "Herson and Pearson establish Sang Froid (8c+ R) trad - Vertical-Life | Climbing",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1NaVZsdk1NRlA5dDFhYmlnV3gyVTY1VVVmRnZiX3BCdDZSbXY1X2xaRVpkZFJueUNJbWx2RHZtQ0RUYmhsVFkwbEQ5V2l6TTl2bzlwMUxONEFHODhlNzhnMGxDUThFTVBNZi1wWS0xeHc2R3VmSWxWbnhWOXk?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "published": "2026-12-15T11:41:51.000Z",
       "category": "Climbing",
       "priority": "informational",
       "summary": ""
@@ -246,28 +414,10 @@
       "summary": ""
     },
     {
-      "title": "UKC News - FRI NIGHT VID: Adam Ondra Makes the First Ascent of Huga Chaga (9b+) - UKClimbing",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObC1uYUNuSGRfbkxWT0c4aEs2dTRVQXdlal90NmVqWWJ0dHREcEpxXzloVnF1bl96dXVLUGdBaFdhRmp3SFFhaWdObTlJUm9hOUo3VDJOOWd4MHBYZDFrUlViVGFMMlQ3WmU5ZFJiT0ZNUDNrbzA4YXJheElmUWY1b183bzdCRzdiYUN2c0pMTE9jN3pMbjl3bThwY21kUQ?oc=5",
-      "source": "UKClimbing",
-      "published": "2026-12-11T23:33:08.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
       "title": "Jenya Kazbekova does Scorched Earth (9a) - Vertical-Life | Climbing",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JTVNieWI3MEVETC1TcjVDRGJEaEJ5RVdhQUl6ZzJzNFBLMjF3cVMzN2dwQTllU3dhQ3ZONERtWHlnMTVoNDZGM3JiS0xZMGI4QVJRaG5RXzh2YlFwQmwtZzBjUzV0c2xxV3VMUTRB?oc=5",
       "source": "Vertical-Life | Climbing",
       "published": "2026-12-06T08:00:00.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "Daniel Woods Climbing Sword of Damocles V16 - Gripped Climbing Magazine",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ONDNjUW9mOW1BeWJGTjlFUmRmQWp6NXNTemtqVzRYdlFKS1ZUUEQwWWswNHhlVnRCcVBJdkNIbERlb2l0aUJHTzFWOXpldWk5UTBoeWVmYmVELW9YVjVmNEFxM2hVZVFRTHFnLXE2a3VUcjc4UHJuTQ?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "published": "2026-12-15T15:04:03.000Z",
       "category": "Climbing",
       "priority": "informational",
       "summary": ""
@@ -331,42 +481,6 @@
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAzTmkwM3hkODRqMk1meDlzT3I4aUZmQU1jLUNObU5naF9LbHVCa0daZG5Gc1BjcnBDOUNqNUlfWXR0bGpXa0gxWHJDOUFwY2dyMzN6U3ppV3lsMDBuWDNMRHhnR1Jhc0FTMGkwU0tB?oc=5",
       "source": "Vertical-Life | Climbing",
       "published": "2026-12-01T08:00:00.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "UKC News - Aidan Roberts establishes potential 9A+ boulder problem in Yosemite - UKClimbing",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMGhiYkRyY1laUjFfREU2MzhaZWZvOVJFTEVldklvRDdWdjdwV0RSZUlORW0xcWR5WW9ZN3FjcktKelUyR21mVmtScVppTVNUTVBhaGRwdkhoTnlqdU93cjhyVzIwRF9feThVczY0ZmN1TGM2enhXM1l4OTh3eWV2ejBDRkhaYTFEd09hWTQ4Nm1jVlFmU2JpUUJrNnpBd05PWUVIeHlWRFo1UGtSUXhHTHZ5dw?oc=5",
-      "source": "UKClimbing",
-      "published": "2026-11-25T08:00:00.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "Jessica Pilz climbs Omen Nomen (9a) - Vertical-Life | Climbing",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9nbkFObG1VNXItREVCWnhRUHJjSGFvc1NFOU45VXhrVnN5cTJQV2c4QWZCTzBiM1dHYnI2cE5uaVZvajNnM29RcEZQMi1EeGRhczlTdmhuSU5sUHBIN2ZSVUptUWlEdTA?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "published": "2026-11-26T08:00:00.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "Daniel Woods does Sword of Damocles (8C+) - Vertical-Life | Climbing",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5wMnNiU1NMTkFYWUc5eW1oMlZLZkItRnJKdkRCbGtiVzI4TGtWdEdLc2h2OUdZTXBSMEg5a0pvZnY5WEhzSERKTTM3bDhCMWkxOWVLTEV6cVlmcEdzRWMwN0laVzY0RldMTnVhS3VB?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "published": "2026-12-11T09:04:04.000Z",
-      "category": "Climbing",
-      "priority": "informational",
-      "summary": ""
-    },
-    {
-      "title": "Aidan Roberts proposes 9A+ for The Nth Degree - Vertical-Life | Climbing",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GbVJnc2NtUjNvWGtkZnJQUVZoWHlLWU9YRlZYdmNXVWhVRV9qcjJqcjJKMTl1MWM2d0F1TWtfM3U1b0dFQV9vT3Rxd0lEcGE1QlJfLTJnampaYmpuU3NUcEwyNkhDSlNzOUc4cjRSckI4OXVNa0E?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "published": "2026-12-08T08:00:00.000Z",
       "category": "Climbing",
       "priority": "informational",
       "summary": ""
@@ -1554,27 +1668,6 @@
           "summary": "Stand Out Codes (December 2026) IGN",
           "category": "Gaming",
           "published": "2026-12-15T02:15:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
-      "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/",
-      "source": "Rock and Ice",
-      "summary": "James Pearson had all but given up on the line before Herson showed him the way. The post Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France appeared first on Climbing .",
-      "category": "Climbing",
-      "published": "2026-12-15T01:20:35+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
-          "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/",
-          "source": "Rock and Ice",
-          "summary": "James Pearson had all but given up on the line before Herson showed him the way. The post Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France appeared first on Climbing .",
-          "category": "Climbing",
-          "published": "2026-12-15T01:20:35+00:00",
           "priority": "informational"
         }
       ],
@@ -7773,27 +7866,6 @@
           "summary": "Through extensive testing on three continents, these are the 9 best pairs for ice climbing, mixed climbing, crack climbing, belaying, and rappelling. The post The 9 Best Gloves for Every Type of Climbing (Updated for 2027) appeared first on Climbing .",
           "category": "Climbing",
           "published": "2026-12-08T20:30:10+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
-      "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/",
-      "source": "Rock and Ice",
-      "summary": "The British climber puts down two monumental projects, ‘Mistillery’ and ‘The Nth Degree,’ just 10 days apart in Yosemite. The post Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18 appeared first on Climbing .",
-      "category": "Climbing",
-      "published": "2026-12-08T17:20:08+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
-          "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/",
-          "source": "Rock and Ice",
-          "summary": "The British climber puts down two monumental projects, ‘Mistillery’ and ‘The Nth Degree,’ just 10 days apart in Yosemite. The post Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18 appeared first on Climbing .",
-          "category": "Climbing",
-          "published": "2026-12-08T17:20:08+00:00",
           "priority": "informational"
         }
       ],
