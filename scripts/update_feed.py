@@ -904,35 +904,15 @@ def update_news():
 
 
 def research_bullets(abstract):
-    sentences = re.split(
-        r"(?<=[.!?])\s+",
-        abstract
-    )
-
-    sentences = [
-        sentence.strip()
-        for sentence in sentences
-        if len(sentence.strip()) > 35
-    ]
-
-    # Extractive notes from author abstracts.
-    # These are not AI-generated findings.
-
-    if len(sentences) >= 3:
-        chosen = [
-            sentences[0],
-            sentences[len(sentences) // 2],
-            sentences[-1]
-        ]
-    else:
-        chosen = sentences
-
-    return [
-        shorten(sentence, 400)
-        for sentence in list(
-            dict.fromkeys(chosen)
-        )[:3]
-    ]
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", abstract) if len(s.strip()) > 35]
+    if len(sentences) < 3:
+        return []
+    method = next((s for s in sentences if re.search(r"\b(propose|introduce|develop|method|approach|algorithm|framework)\b", s, re.I)), None)
+    result = next((s for s in reversed(sentences) if s != method and re.search(r"\b(results|show|demonstrate|achieve|improve|reduce|outperform)\b", s, re.I)), None)
+    context = next((s for s in sentences if s not in (method, result)), None)
+    if not all((context, method, result)):
+        return []
+    return [label + ": " + shorten(s, 240) for label, s in [("Problem / context", context), ("Method", method), ("Author-reported result", result)]]
 
 
 # ============================================================
@@ -1079,13 +1059,19 @@ def update_research():
                 )
             ]
 
+            bullets = research_bullets(abstract)
+            if len(bullets) != 3:
+                continue
+
             papers.append({
                 "title": title,
                 "url": link,
                 "source": "arXiv preprint",
                 "published": published.isoformat(),
                 "authors": authors,
-                "bullets": research_bullets(abstract),
+                "bullets": bullets,
+                "summary": shorten(abstract, 360),
+                "summaryType": "Extractive abstract highlights",
                 "score": relevance
             })
 
