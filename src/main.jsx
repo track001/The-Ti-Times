@@ -1470,14 +1470,14 @@ function App() {
     learning: 4
   };
 
-  const [climbTopic,setClimbTopic] = useState('All');
+  const [climbTopic,setClimbTopic] = useState('Elite ascents');
   const climbingTopic = item => {
     const t = item.title || '';
-    if (/routesett|route setting|hold shaping|climbing holds/i.test(t)) return 'Routesetting';
+    if (/routesett|route setting|hold shaping|climbing holds|climbing macros|climbing volumes|flathold|secret holds|kilter grips|crux forged|teknik handholds/i.test(t)) return 'Routesetting';
     if (/first ascent|V1[5-8]|8C\+|9A|9c|9b\+|hardest|flash/i.test(t)) return 'Elite ascents';
-    if (/Colorado|South Platte|Front Range|Boulder|Denver|Fort Collins/i.test(t)) return 'Colorado community';
+    if (/Colorado|South Platte|Front Range|Boulder|Denver|Fort Collins/i.test(t)) return 'Front Range events';
     if (/world cup|championship|finals|competition|olympic/i.test(t)) return 'Competition highlights';
-    return 'Culture & industry';
+    return null;
   };
   const filtered = feed
     .filter(item =>
@@ -1792,7 +1792,7 @@ function App() {
               icon={Mountain}
               title="Climbing news"
             />
-            <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"12px 0"}}>{["All","Elite ascents","Competition highlights","Routesetting","Colorado community","Culture & industry"].map(t=><button key={t} aria-pressed={climbTopic===t} style={{border:"1px solid "+(climbTopic===t?"#e8bc69":"#8886"),color:climbTopic===t?"#e8bc69":undefined,padding:"8px 12px",borderRadius:8}} onClick={()=>setClimbTopic(t)}>{t}</button>)}</div>{climbTopic==="Routesetting"&&<article className="panel"><h3>Professional routesetting</h3><p>Setting technique, movement design, hold shaping, competition setting, safety and continuing education.</p><SourceLinks sources={[{name:"USA Climbing",url:"https://usaclimbing.org/",description:"Routesetting education and competition resources."},{name:"Climbing Business Journal",url:"https://climbingbusinessjournal.com/",description:"Industry and routesetting editorial coverage."}]}/></article>}
+            <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"12px 0"}}>{["Elite ascents","Competition highlights","Front Range events","Routesetting"].map(t=><button key={t} aria-pressed={climbTopic===t} style={{border:"1px solid "+(climbTopic===t?"#e8bc69":"#8886"),color:climbTopic===t?"#e8bc69":undefined,padding:"8px 12px",borderRadius:8}} onClick={()=>{setClimbTopic(t);setVisibleCount(40)}}>{t}</button>)}</div>{climbTopic==="Routesetting"&&<section className="panel"><h3>Professional routesetting</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{[['Clinics & certification','#e8bc69',[['USA Climbing clinic schedule','https://usaclimbing.org/community/routesetters/routesetting-clinics/'],['USAC development resources','https://usaclimbing.org/community/routesetters/routesetting-resources/'],['Commercial and paid clinics','https://www.google.com/search?q=commercial+routesetting+clinic+workshop+climbing+gym']]],['Movement & setting education','#83b58b',[['Bold Climbing','https://www.google.com/search?q=Bold+Climbing+routesetting'],['Impact Routesetting','https://www.google.com/search?q=Impact+Routesetting'],['Thread Climbing','https://www.google.com/search?q=Thread+Climbing+routesetting'],['World Cup setting','https://www.google.com/search?q=IFSC+World+Climbing+routesetting']]],['Hold identification & materials','#87adce',[['My Climbing Hold Atlas','https://track001.github.io/climbing-hold-atlas/'],['Hold brand catalogs','https://www.google.com/search?q=climbing+hold+brand+catalog+shapes'],['New hold lines and materials','https://www.google.com/search?q=climbing+holds+new+shapes+polyurethane+fiberglass+recycled']]]].map(([name,color,links])=><article key={name} style={{border:'1px solid '+color+'66',borderTop:'3px solid '+color,padding:14,borderRadius:10}}><h4 style={{color}}>{name}</h4>{links.map(([n,u])=><p key={n}><a href={u} target="_blank" rel="noreferrer">{n}</a></p>)}</article>)}</div><h4>Hold identification checklist</h4><p>Compare manufacturer logo, molded identifiers, profile, texture, attachment type and catalog photos. Distinguish PU, polyester, fiberglass shells and wooden volumes using manufacturer specifications rather than appearance alone.</p><p className="muted">Clinic discovery links are not confirmed registration listings. Check dates, fees, prerequisites and availability with the organizer.</p></section>}
           </>
         )}
 
