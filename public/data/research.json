@@ -1,92 +1,111 @@
 {
-  "generatedAt": "2026-12-15T16:24:31.087798+00:00",
+  "generatedAt": "2026-12-16T08:32:19.865470+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Under the Streetlight: Comparing Security Research Attention with Exploitation Records",
-      "url": "http://arxiv.org/abs/2612.22662v1",
+      "title": "TOPSPIN: A Domain-Specific Choreographic Language for Performance Analysis of Distributed Systems",
+      "url": "http://arxiv.org/abs/2612.24808v1",
       "source": "arXiv preprint",
-      "published": "2026-12-14T16:46:28+00:00",
+      "published": "2026-12-15T16:27:37+00:00",
       "authors": [
-        "Sidnei Barbieri",
-        "Ágney Lopes Roth Ferraz"
+        "Steven Baldasty",
+        "Ernest Hyun",
+        "Quinn Grier",
+        "Will Yang",
+        "Christian Skalka",
+        "Joseph P. Near"
       ],
       "bullets": [
-        "Switching exploitation records reverses the apparent gap between research attention and observed exploitation for network edge appliances.",
-        "We ask how many original labels must change if detection probabilities can vary twofold across surfaces.",
-        "A team choosing a testbed should therefore select a record that represents its users and audit rare categories before attributing the gap to research priorities."
+        "Problem / context: Analyzing performance properties in distributed systems is challenging, because probabilistic behavior and asynchronous concurrency is common.",
+        "Method: We develop an analysis pipeline that extracts relevant behavior as a probabilistic term, from which we compute a full distribution describing the system's behavior using one of three probabilistic inference backends: exact inference, Monte...",
+        "Author-reported result: Our results suggest that TOPSPIN is capable of checking important performance properties for many practical distributed systems."
       ],
-      "score": 6
-    },
-    {
-      "title": "Optimal Authentication Against Budgeted Attacks",
-      "url": "http://arxiv.org/abs/2612.22537v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-14T15:46:02+00:00",
-      "authors": [
-        "Marwa Mouallem",
-        "Ittai Abraham",
-        "Ittay Eyal"
-      ],
-      "bullets": [
-        "Authentication is the basis for securing access to systems and resources.",
-        "A mechanism's security level is the minimum cost of an attack that causes impersonation or lockout.",
-        "Thus, with only estimates and no knowledge of the attacker's budget, designers can construct approximately optimal mechanisms."
-      ],
-      "score": 5
-    },
-    {
-      "title": "SUSTAIN-ATT&CK: Multimodal Technique Attribution under Restricted Log Access",
-      "url": "http://arxiv.org/abs/2612.22565v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-14T15:56:24+00:00",
-      "authors": [
-        "Yang Chen",
-        "Rasheed Hussain",
-        "Dimitra Simeonidou"
-      ],
-      "bullets": [
-        "Privacy policies can restrict access to logs needed to identify adversarial techniques in large-scale edge-cloud systems that enable future networks, including 6G.",
-        "CTI supplies threat knowledge about techniques and their relationships to guide prediction refinement.",
-        "The results show that SUSTAIN-ATT&CK achieves combined precision and recall scores of 54.88% on CAM-LDS and 56.94% on testbed experimentation even when approximately 75% of private log records are withheld."
-      ],
+      "summary": "Analyzing performance properties in distributed systems is challenging, because probabilistic behavior and asynchronous concurrency is common. Existing approaches for modeling and analyzing these systems target narrow classes of properties, give approximate rather than sound guarantees, or do not scale to realistic systems. We present TOPSPIN, a...",
+      "summaryType": "Extractive abstract highlights",
       "score": 4
     },
     {
-      "title": "EmuSpMM: Emulating FP64 Sparse Matrix-Matrix Multiplication on AI-Centric Accelerators",
-      "url": "http://arxiv.org/abs/2612.22735v1",
+      "title": "Purification-Aware Entanglement Distribution in Multi-Connected Wireless Quantum Networks",
+      "url": "http://arxiv.org/abs/2612.25149v1",
       "source": "arXiv preprint",
-      "published": "2026-12-14T17:23:45+00:00",
+      "published": "2026-12-15T18:59:54+00:00",
       "authors": [
-        "Jingwei Sun",
-        "Junqing Lin",
-        "Mingge Lu",
-        "Guangzhong Sun"
+        "Kavini Thenuwara",
+        "Shiva Kazemi Taskooh",
+        "Ekram Hossain"
       ],
       "bullets": [
-        "Modern AI-centric accelerators shrink or omit native FP64 pipelines in favor of low-precision matrix engines, creating a hardware gap for double-precision sparse matrix-matrix multiplication (FP64 SpMM).",
-        "Our dual-level Roofline model captures both L2 and DRAM bandwidth limits and yields an O(1) heuristic that routes compute-bound matrices to emulation and memory-bound ones to native FP64 when available.",
-        "On Huawei Ascend 910B3, where native FP64 SpMM is absent, EmuSpMM enables accurate FP64 SpMM via fused Cube-Vector pipelining."
+        "Problem / context: Entanglement distribution over wireless free-space optical (FSO) links is limited by photon-delivery losses, finite entanglement-generation and quantum-memory resources, and stringent fidelity requirements.",
+        "Method: Specifically, we develop a purification-aware model that captures memory dephasing, flying-qubit depolarization, multi-round Deutsch-Ekert-Jozsa-Macchiavello-Popescu-Sanpera (DEJMPS) purification, and inter-round decoherence, and formulate...",
+        "Author-reported result: We show that the minimum feasible number of purification rounds is optimal for each eligible link and can be determined independently, reducing the remaining design to an NP-hard joint association and rate-allocation problem."
       ],
+      "summary": "Entanglement distribution over wireless free-space optical (FSO) links is limited by photon-delivery losses, finite entanglement-generation and quantum-memory resources, and stringent fidelity requirements. Multi-connectivity can increase the delivered entanglement rate by allowing a quantum user (QU) to receive entanglement from multiple quantum base...",
+      "summaryType": "Extractive abstract highlights",
       "score": 3
     },
     {
-      "title": "Automated discovery of quantum-enhanced telescopes",
-      "url": "http://arxiv.org/abs/2612.22914v1",
+      "title": "Pattern Storage and Retrieval in CA3-Inspired Spiking Neural Networks at Reduced Scales",
+      "url": "http://arxiv.org/abs/2612.25084v1",
       "source": "arXiv preprint",
-      "published": "2026-12-14T18:52:28+00:00",
+      "published": "2026-12-15T18:42:20+00:00",
       "authors": [
-        "Sören Arlt",
-        "Mario Krenn",
-        "Xuemei Gu"
+        "Ribka Tiruneh",
+        "Joseph A. Kilgore",
+        "Gina C. Adam"
       ],
       "bullets": [
-        "Long-baseline interferometry collects light from spatially separated telescopes to achieve higher resolution than possible with a single telescope.",
-        "When two telescopes share a single path-entangled auxiliary photon, passive local measurements can access at most half of the available phase information.",
-        "Our results also illustrate how automated experiment design can lead to physically interpretable mechanisms for quantum-enhanced stellar interferometry."
+        "Problem / context: Understanding which features of biological neural circuits are needed for stable memory storage and pattern completion can guide the design of adaptive and energy-efficient artificial neural networks.",
+        "Method: We propose a joint optimization of resting activity, firing rates and memory, and use it to tune the network parameters.",
+        "Author-reported result: These results indicate that core CA3-like associative-memory properties can persist under strong structural and activity constraints and motivate compact, biologically grounded approaches to neuromorphic memory."
       ],
+      "summary": "Understanding which features of biological neural circuits are needed for stable memory storage and pattern completion can guide the design of adaptive and energy-efficient artificial neural networks. The hippocampal CA3 region is believed to support associative memory through recurrent excitation, inhibitory regulation, and synaptic plasticity. Although...",
+      "summaryType": "Extractive abstract highlights",
+      "score": 3
+    },
+    {
+      "title": "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention",
+      "url": "http://arxiv.org/abs/2612.24820v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-15T16:32:40+00:00",
+      "authors": [
+        "Guiyi Wu",
+        "Zhuzi Cheng",
+        "Siyuan Xu"
+      ],
+      "bullets": [
+        "Problem / context: Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on monotonic accumulation or time-varying...",
+        "Method: Motivated by this, we propose ReSET (Resetting Sequential Evidence Testing), a lightweight causal monitor that tracks ordered action-chunk evolution using only binary episode-level supervision.",
+        "Author-reported result: Experiments across seven cohorts spanning three VLAs and three benchmarks show that one ReSET model per fold outperforms strong monitoring baselines in timeliness and stability, while triggering timely RUA takeover that substantially..."
+      ],
+      "summary": "Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on monotonic accumulation or time-varying conformal bands that drift or destabilize across unseen tasks. In contrast, sequential change-point detection naturally...",
+      "summaryType": "Extractive abstract highlights",
+      "score": 3
+    },
+    {
+      "title": "FIWARE-Based Internet of Robotic Things (IoRT) Platform for Secure, Scalable, and Remote Clinical Monitoring of Neurodegenerative Patients",
+      "url": "http://arxiv.org/abs/2612.24852v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-15T16:42:57+00:00",
+      "authors": [
+        "Ivana Ragusa",
+        "Pasquale Vitale",
+        "Lorenzo Rettori",
+        "Laura Fiorini",
+        "Antonio Ferritto",
+        "Stefania D'Agostini",
+        "Manuele Bonaccorsi",
+        "Erika Rovini",
+        "Filippo Cavallo"
+      ],
+      "bullets": [
+        "Problem / context: The increasing prevalence of neurodegenerative diseases and the aging population demand innovative solutions for continuous patient monitoring and remote healthcare.",
+        "Method: The proposed architecture integrates wearable sensors, telepresence robotics, and gesture recognition technologies within a modular, scalable, and privacy-preserving framework.",
+        "Author-reported result: Results demonstrate the platform's ability to support real-time monitoring with low latency and high reliability; however, performance degradation was observed under extreme workloads, indicating the need for further optimization."
+      ],
+      "summary": "The increasing prevalence of neurodegenerative diseases and the aging population demand innovative solutions for continuous patient monitoring and remote healthcare. This paper presents a FIWARE-based Internet of Robotic Things (IoRT) platform designed to enhance real-time patient monitoring, system interoperability, and data security. The proposed...",
+      "summaryType": "Extractive abstract highlights",
       "score": 2
     }
   ]
