@@ -1,0 +1,15 @@
+/* A single lightweight navigation row with a keyboard, touch and pointer accessible disclosure. */
+.navigation.compact-navigation{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:visible;position:relative;z-index:12;padding:13px 0;min-width:0}
+.compact-nav-primary{display:flex;flex:1 1 auto;gap:7px;min-width:0;align-items:center}
+.navigation.compact-navigation button{padding:8px 11px;font-size:12px;gap:6px;white-space:nowrap;min-width:0;text-transform:none}
+.compact-navigation button svg{flex-shrink:0}
+.compact-nav-more{position:relative;flex:0 1 auto;min-width:0;margin-left:auto}
+.compact-nav-trigger{max-width:100%}
+.compact-nav-trigger-label{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compact-nav-popover{position:absolute;right:0;top:100%;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(720px,calc(100vw - 84px));padding:15px;background:#1a1622f9;border:1px solid #e6b0bc57;border-radius:12px;box-shadow:0 12px 35px #100b15a0;box-sizing:border-box}
+.compact-nav-popover h3{font-size:11px;color:#baaebf;font-weight:600;margin:2px 0 8px}
+.compact-nav-group{display:grid;gap:6px}
+.navigation.compact-navigation .compact-nav-group button{justify-content:flex-start;max-width:100%;white-space:normal;text-align:left;font-size:12px;line-height:1.25}
+.navigation.compact-navigation button:focus-visible{outline:2px solid var(--tab-accent);outline-offset:2px}
+@media(min-width:1150px) and (max-width:1250px){.navigation.compact-navigation button{padding:8px}.compact-nav-trigger-label{max-width:125px}}
+@media(max-width:719px){.navigation.compact-navigation{gap:6px}.compact-nav-primary{gap:5px}.navigation.compact-navigation button{padding:8px;font-size:12px;gap:4px}.compact-nav-primary button svg{display:none}.compact-nav-trigger-label{max-width:clamp(55px,22vw,145px)}.compact-nav-popover{width:min(420px,calc(100vw - 28px));grid-template-columns:1fr;gap:12px;max-height:65vh;overflow:auto;overscroll-behavior:contain}.compact-nav-group{grid-template-columns:1fr 1fr}.compact-nav-popover h3{margin:0 0 6px}}

@@ -1,4 +1,6 @@
 import FlightTracker from './FlightTracker.jsx';
+import ADHD from './ADHD.jsx';
+import CompactNavigation from './CompactNavigation.jsx';
 import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
@@ -73,6 +75,7 @@ const TABS = [
   { name: 'Space & Aviation', icon: Satellite },
   { name: 'Climbing', icon: Mountain },
   { name: 'Learning', icon: BookOpen },
+  { name: 'ADHD', icon: Brain },
   { name: 'Finance', icon: TrendingUp },
   { name: 'Entertainment', icon: Gamepad2 },
   { name: 'Art Gallery', icon: BookOpen },
@@ -1422,25 +1425,13 @@ function App() {
 
       {/* NAVIGATION */}
 
-      <nav className="navigation">
-        {TABS.filter(t=>t.name!=='My Desk').map(({ name, icon: Icon }) => (
-          <button
-            key={name}
-            className={tab === name ? 'active' : ''}
-            style={{'--tab-accent':({'Feed':'#e6b0bc','Current Events':'#f2ad84','DoD · Space & Cyber':'#e0ad80','Cyber & Tech':'#a5c9df','AI & Emerging Technology':'#b8b5e7','Space & Aviation':'#8fb9dc','Climbing':'#a5c6a0','Entertainment':'#edb0cc','Art Gallery':'#d7bd90','Finance':'#b7cc9a','Learning':'#b8b5e7','Career':'#e7b8a3','Systems Engineering':'#a3c7d5','Technical Overview':'#a3c7d5'})[name]||'#e6b0bc'}}
-            aria-pressed={tab === name}
-            onClick={() => navigate(name)}
-          >
-            <Icon size={16} />
-            {name}
-          </button>
-        ))}
-      </nav>
+      <CompactNavigation tabs={TABS} active={tab} navigate={navigate}/>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content">
-        {!['My Desk','Current Events','Flight Tracker'].includes(tab)&&<TabGuide tab={tab}/>}
+        {!['My Desk','Current Events','Flight Tracker','ADHD'].includes(tab)&&<TabGuide tab={tab}/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Flight Tracker' && <FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/>}
+        {tab === 'ADHD' && <ADHD saved={saved} onSave={toggleSaved}/>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} openDesk={()=>navigate('My Desk')}/>}
         {(tab==='My Desk')&&<><DeskSync/><details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details></>}
