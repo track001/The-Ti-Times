@@ -1,6 +1,7 @@
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync from './DeskSync.jsx';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
+import {DailyVerse,SavedVerses} from './DailyVerse.jsx';
 import {CareerBoard,JobCard,CareerStyles,SavedJobs,rankJobs} from './CareerBoard.jsx';
 import {ArtGallery,CuratedArt} from './ArtGallery.jsx';
 
@@ -1110,6 +1111,11 @@ function App() {
   useEffect(()=>{saveLocal('ti-curated-art',curated)},[curated]);
   function toggleArt(art){if(!requireAccount())return;setCurated(old=>old.some(x=>x.id===art.id)?old.filter(x=>x.id!==art.id):[...old,art])}
 
+  const [savedVerses,setSavedVerses]=useState(()=>{const stored=loadLocal('ti-saved-verses',[]);return Array.isArray(stored)?stored:[]});
+  useEffect(()=>saveLocal('ti-saved-verses',savedVerses),[savedVerses]);
+  function toggleVerse(verse){if(!requireAccount())return false;setSavedVerses(old=>old.some(x=>x.id===verse.id)?old.filter(x=>x.id!==verse.id):[{...verse,note:'',savedAt:new Date().toISOString()},...old]);return true;}
+  function updateVerseNote(id,note){if(!requireAccount())return false;setSavedVerses(old=>old.map(v=>v.id===id?{...v,note}:v));return true;}
+
   // Keep saved reading independent of the generated feed.
 
   useEffect(() => {
@@ -1421,6 +1427,7 @@ function App() {
         </div>
         <div style={{marginTop:8}}><FeedFreshness updated={updated} feed={feed}/></div>
       </section>
+      {tab === 'Feed' && <DailyVerse saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote}/>}
       {tab === 'Feed' && <RenewalBanner config={config} />}
 
       {/* NAVIGATION */}
@@ -1707,7 +1714,7 @@ function App() {
         {/* PERSONAL DESK */}
 
         {tab === 'My Desk' && (
-          <><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')}/><MyDesk
+          <><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')}/><MyDesk
             saved={saved}
             onSave={toggleSaved}
                       /></>
