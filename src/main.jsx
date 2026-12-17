@@ -579,7 +579,7 @@ function NewsCard({ item, saved, onSave, deskTopic }) {
       style={{ '--priority-color': color,'--insight-accent':insight.accent }}
     >
       <div className="card-top">
-        {item.manual?<span className="muted" style={{fontSize:12}}>Personal bookmark</span>:<Priority type={item.priority} />}
+        {item.manual?<span className="muted" style={{fontSize:12}}>{deskTopic==='Recipes'?'Saved recipe':'Personal bookmark'}</span>:<Priority type={item.priority} />}
 
         <button
           className={
@@ -608,7 +608,7 @@ function NewsCard({ item, saved, onSave, deskTopic }) {
         <span>{item.manual?'Saved '+dateLabel(item.savedAt):dateLabel(item.published)}</span>
       </div>
 
-      {item.manual?<><p>{item.summary&&displayProse(item.summary)}</p><External href={item.url}>Read original article</External></>:<><InsightPreview insight={insight}/><InsightDetails item={item} insight={insight}><StorySources item={item}/></InsightDetails></>}
+      {item.manual?<><p>{item.summary&&displayProse(item.summary)}</p><External href={item.url}>{deskTopic==='Recipes'?'Open recipe':'Read original article'}</External></>:<><InsightPreview insight={insight}/><InsightDetails item={item} insight={insight}><StorySources item={item}/></InsightDetails></>}
       {saved&&item.note&&<p><strong>Note:</strong> {item.note}</p>}
     </article>
   );
@@ -978,10 +978,11 @@ function MyDesk({ saved, onSave }) {
   const [topic,setTopic]=useState('');
   const [range,setRange]=useState('all');
   const [sort,setSort]=useState('newest');
-  const topics=[...new Set(['Substack',...saved.map(savedReadingTopic)])].sort((a,b)=>a.localeCompare(b));
+  const topics=[...new Set(['Substack','Recipes',...saved.map(savedReadingTopic)])].sort((a,b)=>a.localeCompare(b));
   const substackCount=saved.filter(item=>savedReadingTopic(item)==='Substack').length;
+  const recipeCount=saved.filter(item=>savedReadingTopic(item)==='Recipes').length;
   const selectedTopic=topics.includes(topic)?topic:'';
-  const timestamp=item=>Date.parse(item.published||item.date||'');
+  const timestamp=item=>Date.parse(item.published||item.date||(item.recipe?item.savedAt:'')||'');
   const visible=saved.filter(item=>{
     if(selectedTopic&&savedReadingTopic(item)!==selectedTopic)return false;
     const time=timestamp(item);
@@ -996,14 +997,14 @@ function MyDesk({ saved, onSave }) {
   });
   return <>
     <SectionTitle icon={Star} title="Saved reading" subtitle={visible.length+' of '+saved.length+' saved articles'}/>
-    {saved.length>0&&<div aria-label="Saved reading collections" style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:12}}>{[['','All reading',saved.length],['Substack','Substack',substackCount]].map(([value,label,count])=><button key={label} aria-pressed={selectedTopic===value} onClick={()=>{setTopic(value);setRange('all')}} style={{borderColor:selectedTopic===value?'#e9a8b8':undefined,color:selectedTopic===value?'#e9a8b8':undefined,boxShadow:selectedTopic===value?'0 0 12px #e9a8b844':undefined}}>{label} · {count}</button>)}</div>}
+    {saved.length>0&&<div aria-label="Saved reading collections" style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:12}}>{[['','All reading',saved.length],['Substack','Substack',substackCount],['Recipes','Recipes',recipeCount]].map(([value,label,count])=><button key={label} aria-pressed={selectedTopic===value} onClick={()=>{setTopic(value);setRange('all')}} style={{borderColor:selectedTopic===value?'#e9a8b8':undefined,color:selectedTopic===value?'#e9a8b8':undefined,boxShadow:selectedTopic===value?'0 0 12px #e9a8b844':undefined}}>{label} · {count}</button>)}</div>}
     {saved.length>0&&<div className="panel" style={{display:'flex',flexWrap:'wrap',gap:12,alignItems:'end',padding:14,marginBottom:16}}>
       <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Topic<select value={selectedTopic} onChange={e=>setTopic(e.target.value)}><option value="">All topics</option>{topics.map(t=><option key={t} value={t}>{t}</option>)}</select></label>
-      <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Publication date<select value={range} onChange={e=>setRange(e.target.value)}><option value="all">All dates</option><option value="7">Past 7 days</option><option value="30">Past 30 days</option><option value="90">Past 90 days</option><option value="365">Past year</option><option value="unknown">Date unavailable</option></select></label>
+      <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Article / saved recipe date<select value={range} onChange={e=>setRange(e.target.value)}><option value="all">All dates</option><option value="7">Past 7 days</option><option value="30">Past 30 days</option><option value="90">Past 90 days</option><option value="365">Past year</option><option value="unknown">Date unavailable</option></select></label>
       <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Sort by<select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
       <button onClick={()=>{setTopic('');setRange('all');setSort('newest')}}>Reset filters</button>
     </div>}
-    {saved.length===0?<div className="empty-state">Star an article or paste its link above to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">{selectedTopic==='Substack'&&substackCount===0?'Paste a Substack link or star a newsletter article to start this collection.':'No saved articles match these filters.'}</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} deskTopic={savedReadingTopic(item)} saved={true} onSave={onSave}/>)}</div>}
+    {saved.length===0?<div className="empty-state">Star an article or paste its link above to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">{selectedTopic==='Substack'&&substackCount===0?'Paste a Substack link or star a newsletter article to start this collection.':selectedTopic==='Recipes'&&recipeCount===0?'Star a dish from this week’s kitchen to start your recipe collection.':'No saved articles match these filters.'}</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} deskTopic={savedReadingTopic(item)} saved={true} onSave={onSave}/>)}</div>}
   </>;
 }
 
@@ -1698,7 +1699,7 @@ function App() {
         {/* PERSONAL DESK */}
 
         {tab === 'My Desk' && (
-          <><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))} accent="#e9a8b8"/>}/><MyDesk
+          <><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
             saved={saved}
             onSave={toggleSaved}
                       /></>

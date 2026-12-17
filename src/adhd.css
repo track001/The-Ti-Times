@@ -61,3 +61,26 @@
 .adhd-source-link a{text-decoration:none}
 @media(max-width:850px){.adhd-coffee .adhd-reads-grid{grid-template-columns:1fr 1fr}.adhd-coffee .adhd-lead-read{grid-column:1/-1}}
 @media(max-width:560px){.adhd-coffee .adhd-reads-grid{grid-template-columns:1fr}}
+
+/* Quiet weekly kitchen and a bounded catalog, even when more interests are added. */
+.adhd-week{color:#b9cbb8;font-size:12px;white-space:nowrap;padding-top:4px}
+.adhd-recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.adhd-recipe{background:linear-gradient(145deg,#a4b5950b,#ffffff04);border-color:#a9bda437;display:grid;align-content:start;gap:5px}
+.adhd-recipe:hover{border-color:#b0c4a58c;box-shadow:0 0 15px #b4ccbb22}
+.adhd-recipe .adhd-heading{margin-bottom:1px}
+.adhd-recipe .adhd-recipe-title{font-size:20px;line-height:1.25;color:#d6dfc8;font-family:Georgia,serif;font-weight:500;margin:0}
+.adhd-recipe p{margin:3px 0;line-height:1.55}
+.adhd-recipe p strong{color:#e2cfdc;font-weight:550}
+.adhd-recipe .adhd-source-link{padding-top:4px}
+.adhd-catalog-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+.adhd-catalog-heading h4{margin:0}
+.adhd-catalog-heading label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;max-width:100%}
+.adhd-catalog-heading select{max-width:100%;min-height:36px}
+.adhd-filter-label{color:#bdb2c0;font-size:11px}
+.adhd-catalog-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;color:#bdb2c0}
+.adhd-catalog-pages>div{display:flex;gap:6px}
+.adhd-catalog-pages button{font-size:12px;min-height:34px;padding:5px 11px}
+.adhd-product-art.art-shirt,.adhd-product-art.art-shoes,.adhd-product-art.art-bag,.adhd-product-art.art-briefcase{background:linear-gradient(135deg,#c6a7b347,#b8adc342);color:#f0d2dd}
+.adhd-product-art.art-tech,.adhd-product-art.art-cube{background:linear-gradient(135deg,#8da9c341,#b4a0bc43);color:#ccddef}
+.adhd-product-art.art-cookware,.adhd-product-art.art-bowl,.adhd-product-art.art-glass,.adhd-product-art.art-home,.adhd-product-art.art-paw{background:linear-gradient(135deg,#cead8e39,#a7c4ad35);color:#ead8b7}
+@media(max-width:620px){.adhd-recipe-grid{grid-template-columns:1fr}.adhd-catalog-heading label{width:100%}.adhd-catalog-heading select{flex:1}}

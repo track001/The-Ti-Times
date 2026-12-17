@@ -51,16 +51,74 @@ export function dailyReads(date,data,now=Date.now()){
  const peer={...list[modulo(day,list.length)],archived:!fresh.length};
  return [readingRecord(lead,'resource'),readingRecord(skills,'resource'),readingRecord(peer,'community')];
 }
+// A finite fictional catalog. Prices are invented for the simulated experience.
 export const CATALOG=[
  {id:'chalk-bag',name:'Canvas chalk bag',category:'Climbing',price:2800,icon:'mountain'},
  {id:'hold-set',name:'Mini climbing hold set',category:'Climbing',price:6400,icon:'mountain'},
- {id:'art-print',name:'Impressionist art print',category:'Art',price:2400,icon:'palette'},
+ {id:'art-print',name:'Impressionist art print',category:'Art & stationery',price:2400,icon:'palette'},
  {id:'notebook',name:'Linen-bound notebook',category:'Art & stationery',price:1800,icon:'book'},
  {id:'nail-kit',name:'Milky blush gel manicure set',category:'Personal care',price:3200,icon:'sparkles'},
  {id:'packing-cubes',name:'Sage travel packing cubes',category:'Travel',price:2600,icon:'luggage'},
- {id:'keyboard',name:'Low-profile mechanical keyboard',category:'Tech',price:8900,icon:'keyboard'},
- {id:'desk-lamp',name:'Warm brass desk lamp',category:'Home & design',price:4500,icon:'lamp'}
+ {id:'keyboard',name:'Low-profile mechanical keyboard',category:'Fun technology',price:8900,icon:'keyboard'},
+ {id:'desk-lamp',name:'Warm brass desk lamp',category:'Home & lighting',price:4500,icon:'lamp'},
+ {id:'climb-brush',name:'Wood-handled climbing brush',category:'Climbing',price:1400,icon:'mountain'},
+ {id:'chalk-bucket',name:'Soft corduroy chalk bucket',category:'Climbing',price:3600,icon:'mountain'},
+ {id:'climb-pants',name:'Relaxed technical climbing pants',category:'Climbing',price:7800,icon:'shirt'},
+ {id:'finger-trainer',name:'Compact portable fingerboard',category:'Climbing',price:3800,icon:'mountain'},
+ {id:'haori',name:'Japanese-inspired linen haori jacket',category:'Japanese & Korean fashion',price:8600,icon:'shirt'},
+ {id:'seoul-cardigan',name:'Soft Seoul-inspired knit cardigan',category:'Japanese & Korean fashion',price:5400,icon:'shirt'},
+ {id:'pleated-skirt',name:'Flowing pleated midi skirt',category:'Japanese & Korean fashion',price:4800,icon:'shirt'},
+ {id:'linen-blouse',name:'Japanese-inspired linen blouse',category:'Japanese & Korean fashion',price:4900,icon:'shirt'},
+ {id:'cropped-jacket',name:'Minimal cropped wool-blend jacket',category:'Japanese & Korean fashion',price:9800,icon:'shirt'},
+ {id:'work-blazer',name:'Tailored charcoal blazer',category:'Professional wear',price:11000,icon:'briefcase'},
+ {id:'pleat-trouser',name:'High-waisted wide-leg work trousers',category:'Professional wear',price:6800,icon:'shirt'},
+ {id:'work-blouse',name:'Ivory satin work blouse',category:'Professional wear',price:5600,icon:'shirt'},
+ {id:'work-cardigan',name:'Structured fine-knit work cardigan',category:'Professional wear',price:7400,icon:'shirt'},
+ {id:'mary-jane',name:'Black patent Mary Jane flats',category:'Shoes & bags',price:7200,icon:'shoes'},
+ {id:'mary-jane-brown',name:'Chocolate suede Mary Jane shoes',category:'Shoes & bags',price:7800,icon:'shoes'},
+ {id:'shoulder-bag',name:'Oxblood shoulder bag',category:'Shoes & bags',price:8800,icon:'bag'},
+ {id:'work-tote',name:'Structured everyday work tote',category:'Shoes & bags',price:9200,icon:'bag'},
+ {id:'canvas-mini',name:'Mini canvas crossbody bag',category:'Shoes & bags',price:3400,icon:'bag'},
+ {id:'macro-pad',name:'Programmable USB-C macro pad',category:'Fun technology',price:4400,icon:'keyboard'},
+ {id:'eink-display',name:'Mini e-ink desk display',category:'Fun technology',price:7900,icon:'tech'},
+ {id:'label-printer',name:'Pocket thermal label printer',category:'Fun technology',price:3900,icon:'tech'},
+ {id:'controller-kit',name:'Microcontroller prototyping kit',category:'Fun technology',price:5800,icon:'tech'},
+ {id:'microscope',name:'Pocket digital microscope',category:'Fun technology',price:5600,icon:'tech'},
+ {id:'cube-3',name:'Magnetic 3×3 speedcube',category:'Cubing & puzzles',price:2900,icon:'cube'},
+ {id:'cube-2',name:'Pastel 2×2 speedcube',category:'Cubing & puzzles',price:1700,icon:'cube'},
+ {id:'mirror-cube',name:'Rose-gold mirror cube',category:'Cubing & puzzles',price:2200,icon:'cube'},
+ {id:'cube-mat',name:'Speedcubing timer mat',category:'Cubing & puzzles',price:2500,icon:'cube'},
+ {id:'oyster-kit',name:'Culinary oyster mushroom grow kit',category:'Mushrooms',price:2800,icon:'leaf'},
+ {id:'shiitake-sampler',name:'Dried culinary mushroom sampler',category:'Mushrooms',price:1800,icon:'leaf'},
+ {id:'mushroom-bowl',name:'Hand-painted mushroom motif bowl',category:'Mushrooms',price:2600,icon:'bowl'},
+ {id:'mushroom-print',name:'Vintage botanical mushroom print',category:'Mushrooms',price:2000,icon:'palette'},
+ {id:'dutch-oven',name:'Cream enamel Dutch oven',category:'Cookware & kitchen',price:9800,icon:'cookware'},
+ {id:'stainless-pan',name:'Stainless steel sauté pan',category:'Cookware & kitchen',price:8200,icon:'cookware'},
+ {id:'tamago-pan',name:'Rectangular tamagoyaki pan',category:'Cookware & kitchen',price:3400,icon:'cookware'},
+ {id:'ceramic-rice-bowls',name:'Hand-glazed ceramic rice bowls',category:'Cookware & kitchen',price:3200,icon:'bowl'},
+ {id:'wood-utensils',name:'Walnut cooking utensil set',category:'Cookware & kitchen',price:2400,icon:'cookware'},
+ {id:'ribbed-glasses',name:'Amber ribbed drinking glasses',category:'Glassware & cups',price:3200,icon:'glass'},
+ {id:'tea-glass',name:'Double-wall glass tea cups',category:'Glassware & cups',price:2400,icon:'glass'},
+ {id:'matcha-bowl',name:'Ceramic matcha cup',category:'Glassware & cups',price:2200,icon:'bowl'},
+ {id:'wavy-glass',name:'Wavy soda-lime glass tumbler',category:'Glassware & cups',price:1600,icon:'glass'},
+ {id:'knit-blanket',name:'Cream chunky-knit blanket',category:'Home & lighting',price:5800,icon:'home'},
+ {id:'velvet-pillow',name:'Sage velvet throw pillow',category:'Home & lighting',price:2800,icon:'home'},
+ {id:'mushroom-lamp',name:'Amber mushroom table lamp',category:'Home & lighting',price:5600,icon:'lamp'},
+ {id:'paper-lantern',name:'Warm paper lantern floor lamp',category:'Home & lighting',price:7400,icon:'lamp'},
+ {id:'watercolor-set',name:'Watercolor travel palette',category:'Art & stationery',price:3400,icon:'palette'},
+ {id:'frame-set',name:'Small walnut art frames',category:'Art & stationery',price:3600,icon:'palette'},
+ {id:'howie-treats',name:'Dog training treats',category:'Howie & pets',price:1200,icon:'paw'},
+ {id:'snuffle-mat',name:'Soft fabric snuffle mat',category:'Howie & pets',price:2600,icon:'paw'},
+ {id:'dog-blanket',name:'Cozy little dog blanket',category:'Howie & pets',price:2200,icon:'paw'}
 ];
+const FEATURED=['chalk-bag','haori','work-blazer','mary-jane','eink-display','cube-3','oyster-kit','dutch-oven','ribbed-glasses','mushroom-lamp','art-print','howie-treats'];
+export const SHOP_CATEGORIES=[...new Set(CATALOG.map(x=>x.category))].sort((a,b)=>a.localeCompare(b));
+export const SHOP_PAGE_SIZE=8;
+export function shopItems(category='All interests'){
+ if(category!=='All interests')return CATALOG.filter(x=>x.category===category);
+ const featured=FEATURED.map(id=>CATALOG.find(x=>x.id===id)).filter(Boolean);
+ return [...featured,...CATALOG.filter(x=>!FEATURED.includes(x.id))];
+}
 export const REASONS=['Useful for something coming up','Replacing something','A gift','Novelty or curiosity','Stress or a difficult day','Just browsing','Not sure yet'];
 export const REVIEWS=['Still interested','Could wait','No longer want it'];
 export const money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format((Number(cents)||0)/100);

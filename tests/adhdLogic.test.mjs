@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CATALOG,initialShop,pretendOrder,subtotal,normalizeShop,reviewOrder,shopSummary,dailyReads,validCommunity} from '../src/adhdLogic.js';
+import {CATALOG,SHOP_CATEGORIES,SHOP_PAGE_SIZE,shopItems,initialShop,pretendOrder,subtotal,normalizeShop,reviewOrder,shopSummary,dailyReads,validCommunity} from '../src/adhdLogic.js';
+import {RECIPE_PAIRS,weeklyRecipes,recipeBookmark} from "../src/weeklyRecipes.js";
 const now=Date.parse('2026-12-17T16:00:00Z');
 test('exactly three daily articles with two trusted resources and one labelled archived discussion',()=>{
  const reads=dailyReads('2026-12-17',null,now);
@@ -42,4 +43,30 @@ test('a full rotation always includes a paired-condition insight and an everyday
   assert.equal(new Set(reads.map(x=>x.url)).size,3);topics.add(reads[0].topic);
  }
  assert.ok(topics.size>=8);
+});
+
+test('expanded catalog covers requested interests with distinct non-purchasable items and bounded pages',()=>{
+ assert.ok(CATALOG.length>=50);
+ assert.equal(new Set(CATALOG.map(x=>x.id)).size,CATALOG.length);
+ assert.equal(CATALOG.some(x=>x.url||x.retailer),false);
+ assert.equal(shopItems().length,CATALOG.length);
+ assert.equal(SHOP_PAGE_SIZE,8);
+ for(const category of SHOP_CATEGORIES){
+  const items=shopItems(category);assert.ok(items.length>0);assert.ok(items.every(x=>x.category===category));
+ }
+ for(const category of ['Climbing','Japanese & Korean fashion','Professional wear','Shoes & bags','Fun technology','Cubing & puzzles','Mushrooms','Cookware & kitchen','Glassware & cups','Home & lighting','Art & stationery','Howie & pets'])assert.ok(SHOP_CATEGORIES.includes(category),category);
+});
+test('weekly kitchen shows two unique linked recipes and changes on Monday',()=>{
+ const thursday=weeklyRecipes('2026-12-17'),sunday=weeklyRecipes('2026-12-20'),monday=weeklyRecipes('2026-12-21');
+ assert.equal(thursday.weekStart,'2026-12-14');
+ assert.deepEqual(thursday.recipes,sunday.recipes);
+ assert.equal(monday.weekStart,'2026-12-21');
+ assert.notDeepEqual(thursday.recipes,monday.recipes);
+ assert.equal(RECIPE_PAIRS.flat().length,12);
+ assert.equal(new Set(RECIPE_PAIRS.flat().map(r=>r.url)).size,12);
+ for(const pair of RECIPE_PAIRS){assert.equal(pair.length,2);for(const recipe of pair){assert.ok(recipe.url.startsWith('https://'));assert.ok(recipe.ingredients.length>2&&recipe.time&&recipe.serves&&recipe.serveWith);}}
+});
+test('saved recipe uses the existing account reading collection format',()=>{
+ const recipe=weeklyRecipes('2026-12-17').recipes[0],item=recipeBookmark(recipe,new Date(now));
+ assert.equal(item.category,'Recipes');assert.equal(item.kind,'article');assert.equal(item.url,recipe.url);assert.equal(item.manual,true);assert.equal(item.savedAt,new Date(now).toISOString());assert.ok(item.summary.includes(recipe.time));
 });
