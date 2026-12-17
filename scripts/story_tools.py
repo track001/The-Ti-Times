@@ -204,6 +204,7 @@ def source_snapshot(article):
         "title": article.get("title", ""),
         "url": article.get("url", ""),
         "source": article.get("source", ""),
+        **({"feedSource": article["feedSource"]} if article.get("feedSource") else {}),
         "summary": article.get("summary", ""),
         "category": article.get("category", ""),
         "published": article.get("published", ""),

@@ -9,8 +9,8 @@
   ],
   "rawArticleCount": 1216,
   "clusteredStoryCount": 1154,
-  "storyCount": 67,
-  "groupedStories": 12,
+  "storyCount": 66,
+  "groupedStories": 9,
   "duplicatesConsolidated": 62,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
@@ -18,7 +18,7 @@
     "DoD · Space & Cyber": 3,
     "Space & Aviation": 5,
     "Climbing": 20,
-    "Entertainment": 10,
+    "Entertainment": 9,
     "Finance": 5
   },
   "retentionDays": 30,
@@ -339,55 +339,29 @@
       "sourceCount": 1
     },
     {
-      "title": "‘Avengers: Doomsday’ Becomes Lowest Rated Marvel MCU Movie On Rotten Tomatoes",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZUtCQk9EMjBWMk1VVFRPTGpIbnF6X2l2d1RobnFzbmpiRzgyWHBIMDJxUjNOZzIwbnRQTWdzUmR3T3ZpYy1rRGFjanNGY2NRcVcxeTFvSTVEbzRCM0JYQjdhOFhRVEVBSGo5cFlLei1BSFVLNk1CNjhSdm15U2JPNFVGMFRsNkgxQzljWUtUa200VHV4eXZvY0ZOc3R5eGRyVy05bTloUkNjd0FzMlp0ZHNvaTJFN054UmxydVduZ1FOS3NYdlVr?oc=5",
-      "source": "Forbes",
-      "summary": "‘Avengers: Doomsday’ Becomes Lowest Rated Marvel MCU Movie On Rotten Tomatoes Forbes",
+      "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
+      "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
+      "source": "Epic Games / Fortnite",
       "category": "Entertainment",
-      "published": "2026-12-17T00:43:14+00:00",
+      "published": "2026-12-17",
+      "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
       "priority": "informational",
+      "feedSource": "Gaming developer news",
       "sources": [
         {
-          "title": "‘Avengers: Doomsday’ Becomes Lowest Rated Marvel MCU Movie On Rotten Tomatoes",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZUtCQk9EMjBWMk1VVFRPTGpIbnF6X2l2d1RobnFzbmpiRzgyWHBIMDJxUjNOZzIwbnRQTWdzUmR3T3ZpYy1rRGFjanNGY2NRcVcxeTFvSTVEbzRCM0JYQjdhOFhRVEVBSGo5cFlLei1BSFVLNk1CNjhSdm15U2JPNFVGMFRsNkgxQzljWUtUa200VHV4eXZvY0ZOc3R5eGRyVy05bTloUkNjd0FzMlp0ZHNvaTJFN054UmxydVduZ1FOS3NYdlVr?oc=5",
-          "source": "Forbes",
-          "summary": "‘Avengers: Doomsday’ Becomes Lowest Rated Marvel MCU Movie On Rotten Tomatoes Forbes",
+          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
+          "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
+          "source": "Epic Games / Fortnite",
           "category": "Entertainment",
-          "published": "2026-12-17T00:43:14+00:00",
-          "priority": "informational"
+          "published": "2026-12-17",
+          "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
+          "priority": "informational",
+          "feedSource": "Gaming developer news"
         }
       ],
-      "sourceCount": 1
-    },
-    {
-      "title": "In brief: 'How to Train Your Dragon 2' release date moved up and more",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUzJGbFhvaWNwX1pYNHczRGdrUko1NWF6ZUhkMWFsTGZjNzY0d2RwN3ZDVzNtTGQybjNaWGZDazlhVUgwdzJROU03dmw4dk1ZdWM0Q2E5VzVYbmFtcGVJbEZSaE9pVDAweW5wNFJtWC1GN0d1WDR4WWoxSHV3VE9UY2ZBN2M3RU5VNk0zcC01VjE4R3FNZHc?oc=5",
-      "source": "ABC Audio Digital Syndication",
-      "summary": "In brief: 'How to Train Your Dragon 2' release date moved up and more ABC Audio Digital Syndication",
-      "category": "Entertainment",
-      "published": "2026-12-16T23:06:20+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Live-Action 'How to Train Your Dragon 2' Release Date Moved Up Almost a Month",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQd1FYWmdtYzM5ZXFEZHZuUERHbGprb29oQ2RQMG10Nnp0UXUyNVFjbUs0VmxycmhfcDVjajNiY0g0UVViWUR0TGwwSjBWdnVOSTFDRTZaeWZrSzNKX1hsSXBiV1NZNmNLOC1peXFlTUpabzczQ0ZOXzg2b0k2Y1h5MWxKQmo5bU9RWGxwd3ptWWk?oc=5",
-          "source": "WDW News Today",
-          "summary": "Live-Action 'How to Train Your Dragon 2' Release Date Moved Up Almost a Month WDW News Today",
-          "category": "Entertainment",
-          "published": "2026-12-16T23:06:20+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "In brief: 'How to Train Your Dragon 2' release date moved up and more",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUzJGbFhvaWNwX1pYNHczRGdrUko1NWF6ZUhkMWFsTGZjNzY0d2RwN3ZDVzNtTGQybjNaWGZDazlhVUgwdzJROU03dmw4dk1ZdWM0Q2E5VzVYbmFtcGVJbEZSaE9pVDAweW5wNFJtWC1GN0d1WDR4WWoxSHV3VE9UY2ZBN2M3RU5VNk0zcC01VjE4R3FNZHc?oc=5",
-          "source": "ABC Audio Digital Syndication",
-          "summary": "In brief: 'How to Train Your Dragon 2' release date moved up and more ABC Audio Digital Syndication",
-          "category": "Entertainment",
-          "published": "2026-12-15T14:51:27+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 2
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "fortnite"
     },
     {
       "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
@@ -579,27 +553,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Avengers: Doomsday review – This is the worst film in Marvel history",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLUZOdUFiclFHYW1RTExxOVVacHhzbDRldWRQeHVJSkFsdnpDQkRyd0h2STczT09vYXM3RHlBX1VNV25pT2lLSXpKY0w4OFJqcEtFMWJUMWlWTU5XSmhGZVFrTXpuaVl1OHVSZUtsRk1sM3h1WllTc1psUl9MWndaeHFIem4xRG1nUVB6YnZYVDRlSm1ZNnd6a2dIY3hoempkZW9B?oc=5",
-      "source": "The Independent",
-      "summary": "Avengers: Doomsday review – This is the worst film in Marvel history The Independent",
-      "category": "Entertainment",
-      "published": "2026-12-16T13:12:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Avengers: Doomsday review – This is the worst film in Marvel history",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLUZOdUFiclFHYW1RTExxOVVacHhzbDRldWRQeHVJSkFsdnpDQkRyd0h2STczT09vYXM3RHlBX1VNV25pT2lLSXpKY0w4OFJqcEtFMWJUMWlWTU5XSmhGZVFrTXpuaVl1OHVSZUtsRk1sM3h1WllTc1psUl9MWndaeHFIem4xRG1nUVB6YnZYVDRlSm1ZNnd6a2dIY3hoempkZW9B?oc=5",
-          "source": "The Independent",
-          "summary": "Avengers: Doomsday review – This is the worst film in Marvel history The Independent",
-          "category": "Entertainment",
-          "published": "2026-12-16T13:12:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "All-LED Bouldering Gym Opening in Berlin",
       "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
       "source": "Climbing Business Journal",
@@ -735,25 +688,29 @@
       "sourceCount": 1
     },
     {
-      "title": "‘Avengers: Doomsday’ Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You’ll Wish the Superheroes Let Him",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUEhJS3F5SHo1Wk9VQVl6T3ZmX01IYmQ1Z0RweVQwYWdUdHNnelVDQXNOUGRYbF9BTzFlQ1dVVklyNXhSWHNEd2IwNlVjSkQwZmVBVmZGSExCTm4tb3QxMWxsYkQzTm53aldyWHdadUd6M0RsdXhpeU5sc3dlUlQ2TklaRVN4UElCZnkxTXlB?oc=5",
-      "source": "IndieWire",
-      "summary": "‘Avengers: Doomsday’ Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You’ll Wish the Superheroes Let Him IndieWire",
+      "title": "Inside Roblox Reality’s First Player Preview",
+      "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
+      "source": "Roblox",
       "category": "Entertainment",
-      "published": "2026-12-15T23:00:00+00:00",
+      "published": "2026-12-16",
+      "summary": "Roblox announced a limited U.S. player preview of its experimental technology for photorealistic visuals in live multiplayer experiences.",
       "priority": "informational",
+      "feedSource": "Gaming developer news",
       "sources": [
         {
-          "title": "‘Avengers: Doomsday’ Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You’ll Wish the Superheroes Let Him",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUEhJS3F5SHo1Wk9VQVl6T3ZmX01IYmQ1Z0RweVQwYWdUdHNnelVDQXNOUGRYbF9BTzFlQ1dVVklyNXhSWHNEd2IwNlVjSkQwZmVBVmZGSExCTm4tb3QxMWxsYkQzTm53aldyWHdadUd6M0RsdXhpeU5sc3dlUlQ2TklaRVN4UElCZnkxTXlB?oc=5",
-          "source": "IndieWire",
-          "summary": "‘Avengers: Doomsday’ Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You’ll Wish the Superheroes Let Him IndieWire",
+          "title": "Inside Roblox Reality’s First Player Preview",
+          "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
+          "source": "Roblox",
           "category": "Entertainment",
-          "published": "2026-12-15T23:00:00+00:00",
-          "priority": "informational"
+          "published": "2026-12-16",
+          "summary": "Roblox announced a limited U.S. player preview of its experimental technology for photorealistic visuals in live multiplayer experiences.",
+          "priority": "informational",
+          "feedSource": "Gaming developer news"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "roblox"
     },
     {
       "title": "Daniel Woods Climbing Sword of Damocles V16",
@@ -813,7 +770,9 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
     },
     {
       "title": "Text Arena: LLM Rankings & AI Model Benchmarks",
@@ -1017,28 +976,9 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 4
-    },
-    {
-      "title": "Marvel Pays Tribute To Patrick Stewart Ahead Of ‘Avengers: Doomsday’ Movie Release",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX1dTazZmcjg5ZVpEQ1JBSldPXzVQZTl6UW00cEpGN1NkWlRiODVTdzBOa2JBazdSLXYwUU9IbThLV3o4T1ZjWFZuY3g4eG1EZjVFdWZwMmRuVEtST1JoMktBd3NuT0sxdFRsOFE3dkp3UTdvOEtqVEVtZzVGYlZHWUZuTlM0azEzWHQydFhMX0Q5dDI3VUZzdDJJRlAzbDNaR3B6S1Vn?oc=5",
-      "source": "Deadline",
-      "summary": "Marvel Pays Tribute To Patrick Stewart Ahead Of ‘Avengers: Doomsday’ Movie Release Deadline",
-      "category": "Entertainment",
-      "published": "2026-12-15T05:07:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Marvel Pays Tribute To Patrick Stewart Ahead Of ‘Avengers: Doomsday’ Movie Release",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX1dTazZmcjg5ZVpEQ1JBSldPXzVQZTl6UW00cEpGN1NkWlRiODVTdzBOa2JBazdSLXYwUU9IbThLV3o4T1ZjWFZuY3g4eG1EZjVFdWZwMmRuVEtST1JoMktBd3NuT0sxdFRsOFE3dkp3UTdvOEtqVEVtZzVGYlZHWUZuTlM0azEzWHQydFhMX0Q5dDI3VUZzdDJJRlAzbDNaR3B6S1Vn?oc=5",
-          "source": "Deadline",
-          "summary": "Marvel Pays Tribute To Patrick Stewart Ahead Of ‘Avengers: Doomsday’ Movie Release Deadline",
-          "category": "Entertainment",
-          "published": "2026-12-15T05:07:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
+      "sourceCount": 4,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "how-to-train-your-dragon"
     },
     {
       "title": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags",
@@ -1161,7 +1101,9 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "you-can-see-everything"
     },
     {
       "title": "Jorge Díaz-Rullo Climbing P.I.G. V15",
@@ -1192,6 +1134,31 @@
         }
       ],
       "sourceCount": 2
+    },
+    {
+      "title": "‘Zero A.D.’ ends Hunger Games’ three-week box office lead",
+      "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
+      "source": "Associated Press",
+      "category": "Entertainment",
+      "published": "2026-12-13T17:57:40+00:00",
+      "summary": "The AP reported that Zero A.D. displaced Sunrise on the Reaping at the domestic box office after the Hunger Games prequel led for three weeks.",
+      "priority": "informational",
+      "feedSource": "Major movies film discovery",
+      "sources": [
+        {
+          "title": "‘Zero A.D.’ ends Hunger Games’ three-week box office lead",
+          "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
+          "source": "Associated Press",
+          "category": "Entertainment",
+          "published": "2026-12-13T17:57:40+00:00",
+          "summary": "The AP reported that Zero A.D. displaced Sunrise on the Reaping at the domestic box office after the Hunger Games prequel led for three weeks.",
+          "priority": "informational",
+          "feedSource": "Major movies film discovery"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "hunger-games"
     },
     {
       "title": "Leo Houlding on Big Wall Epics and Family Adventures | Gripped, The Climbing Podcast",
@@ -1296,34 +1263,29 @@
       "sourceCount": 2
     },
     {
-      "title": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmVKeGxnend4ZHo1cEVqdnFBS3FqWEg1akhFdUpZS1dmMWMtUGhvTkpkY0JSUkxsODd5VXNvcUZoR0RtLXJJbmVrdTJrb3BsSVFUQW5SNVd4UkFLMm9XdFU5SVF3RlpmUjBBRzZ0b2szdXFFN05SNHZhYmZac3NDbEJvTE1GRXpKd3BicTZ3T0VSUG5fSU84ZHpnUXJyOEVPbzVMM19YaTR0dw?oc=5",
-      "source": "FirstShowing.net",
-      "summary": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel FirstShowing.net",
+      "title": "Spyro: A Realm Beyond gets its first gameplay trailer",
+      "url": "https://www.windowscentral.com/gaming/spyro-a-realm-beyond-the-game-awards-2026",
+      "source": "Windows Central",
       "category": "Entertainment",
-      "published": "2026-12-11T12:18:39+00:00",
+      "published": "2026-12-11T09:26:43+00:00",
+      "summary": "The new gameplay trailer showed free flight and a new setting; the announced release is April 2, 2027, on consoles and PC.",
       "priority": "informational",
+      "feedSource": "Gaming releases and expansions",
       "sources": [
         {
-          "title": "First look at live-action sequel 'How to Train Your Dragon 2' released",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPU3lFVkRfOWNWbGJhc3NsUzZJWEpqUGl1WGR2MVpFTnE2VExoWEdLdkV1cFRJRWlaWVBybGVteHI5VDg2Z1RRd3VRcmpPQjJMQTF0RTAzMGdCTFZIbjUwN2JWeGY2WjRrcXk2ODNFeGM1eWdoaXBZQW5ZeFBYU2lERG41T3RIajBBT1Nwcnc2aXZ2MzJfNTI5THRNa2djdm5sQWlGZ1QtQ2FzSmtSWHI3eU04Q0ctc1ZVak5HMVZ3NFdRY2o4N1g0MFN2OGZjcnM2NTM3SW1NbTZjSFJqamVFSg?oc=5",
-          "source": "cbs19.tv",
-          "summary": "First look at live-action sequel 'How to Train Your Dragon 2' released cbs19.tv",
+          "title": "Spyro: A Realm Beyond gets its first gameplay trailer",
+          "url": "https://www.windowscentral.com/gaming/spyro-a-realm-beyond-the-game-awards-2026",
+          "source": "Windows Central",
           "category": "Entertainment",
-          "published": "2026-12-11T12:18:39+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmVKeGxnend4ZHo1cEVqdnFBS3FqWEg1akhFdUpZS1dmMWMtUGhvTkpkY0JSUkxsODd5VXNvcUZoR0RtLXJJbmVrdTJrb3BsSVFUQW5SNVd4UkFLMm9XdFU5SVF3RlpmUjBBRzZ0b2szdXFFN05SNHZhYmZac3NDbEJvTE1GRXpKd3BicTZ3T0VSUG5fSU84ZHpnUXJyOEVPbzVMM19YaTR0dw?oc=5",
-          "source": "FirstShowing.net",
-          "summary": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel FirstShowing.net",
-          "category": "Entertainment",
-          "published": "2026-12-10T16:58:19+00:00",
-          "priority": "informational"
+          "published": "2026-12-11T09:26:43+00:00",
+          "summary": "The new gameplay trailer showed free flight and a new setting; the announced release is April 2, 2027, on consoles and PC.",
+          "priority": "informational",
+          "feedSource": "Gaming releases and expansions"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "spyro"
     },
     {
       "title": "“Reel Rock 20:” How Climbing Films Can Foster Land Stewardship Education",
@@ -1392,36 +1354,6 @@
           "summary": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 14 The University of Alabama in Huntsville (UAH)",
           "category": "DoD · Space & Cyber",
           "published": "2026-12-10T19:23:17+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
-    },
-    {
-      "title": "Live-Action How to Train Your Dragon 2 Movie Gets First Trailer, Reveals Cate Blanchett as Hiccup's Mother",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUkd4UG8xd25ORkR2UnZ2RTBIUFR6Q19CbkZFd3NIRVBpdjF2QzRCS0x4Njh3bnZxNHJid09VZnFRZjFHMzVZQ2lhMTI5UlN4VlVsV3pKM2dSdDBIUkNwNjlVeE0zNkgybVRURkJDSThUM3poNXNGQV9VZ1QtVzdFOHJib0JYTUg1RmQ2U3RSZDJuZFdPT3NWM0NTRHZzY3hSOVo5N2s1VWlBSGxzTUwweERYQlB2UC1fb1pqUmwyVWJzOS1iLVJ4UWpjTmc3dw?oc=5",
-      "source": "IGN",
-      "summary": "Live-Action How to Train Your Dragon 2 Movie Gets First Trailer, Reveals Cate Blanchett as Hiccup's Mother IGN",
-      "category": "Entertainment",
-      "published": "2026-12-10T16:59:34+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Live-Action How to Train Your Dragon 2 Movie Gets First Trailer, Reveals Cate Blanchett as Hiccup's Mother",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUkd4UG8xd25ORkR2UnZ2RTBIUFR6Q19CbkZFd3NIRVBpdjF2QzRCS0x4Njh3bnZxNHJid09VZnFRZjFHMzVZQ2lhMTI5UlN4VlVsV3pKM2dSdDBIUkNwNjlVeE0zNkgybVRURkJDSThUM3poNXNGQV9VZ1QtVzdFOHJib0JYTUg1RmQ2U3RSZDJuZFdPT3NWM0NTRHZzY3hSOVo5N2s1VWlBSGxzTUwweERYQlB2UC1fb1pqUmwyVWJzOS1iLVJ4UWpjTmc3dw?oc=5",
-          "source": "IGN",
-          "summary": "Live-Action How to Train Your Dragon 2 Movie Gets First Trailer, Reveals Cate Blanchett as Hiccup's Mother IGN",
-          "category": "Entertainment",
-          "published": "2026-12-10T16:59:34+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Live-Action HOW TO TRAIN YOUR DRAGON 2 Trailer: Cate Blanchett Arrives",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdDdGSzZpUmlsMlRFZjFkcnBOdlpNMklKVUxwNGtaXzFfOGtPY0QxbmtOWFRTRGN2bjJySHc3d3Q4U0NEMlRzQ1JnVXk2a3I2ZXBsNUxaY1ljdVlxUDFlNHJxS1pldks4eUxxeTdtaVB6RF9XcElfbmlmV2dybUstQUpkYm1ySmNBaERNYUFST3JSd21v?oc=5",
-          "source": "Nerdist",
-          "summary": "Live-Action HOW TO TRAIN YOUR DRAGON 2 Trailer: Cate Blanchett Arrives Nerdist",
-          "category": "Entertainment",
-          "published": "2026-12-10T16:48:19+00:00",
           "priority": "informational"
         }
       ],
@@ -1512,6 +1444,31 @@
       "sourceCount": 1
     },
     {
+      "title": "A New Era of BioShock Begins Now",
+      "url": "https://newsroom.2k.com/news/a-new-era-of-bioshock-begins-now",
+      "source": "2K Newsroom",
+      "category": "Entertainment",
+      "published": "2026-12-10",
+      "summary": "2K revealed a remake of the first BioShock, targeting early 2028, and an entirely new entry, BioShock Memento Mori, still in development.",
+      "priority": "informational",
+      "feedSource": "Gaming official studio announcements",
+      "sources": [
+        {
+          "title": "A New Era of BioShock Begins Now",
+          "url": "https://newsroom.2k.com/news/a-new-era-of-bioshock-begins-now",
+          "source": "2K Newsroom",
+          "category": "Entertainment",
+          "published": "2026-12-10",
+          "summary": "2K revealed a remake of the first BioShock, targeting early 2028, and an entirely new entry, BioShock Memento Mori, still in development.",
+          "priority": "informational",
+          "feedSource": "Gaming official studio announcements"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "bioshock"
+    },
+    {
       "title": "Cybersecurity Assessor Sues DOD to Restore CMMC Phase 2",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPM2cwdm9QUTVfVHczQnpTMk1XRDhjTmN1dXVCcXlRa3J4TWI3QlVhN1JQSFN5RFpMRDNZM3lZeC01VGR6Z0FkOUpUY1RUZEpOaXBzNnFQdW5la2lkV3d6RHg5QU1DR3BUZXdjQlByOGU1Wm0xNnpFZThKWEphYzVIUE94S1NjOEM0OEJ4VF9XQ0lfSFNj?oc=5",
       "source": "MeriTalk",
@@ -1573,6 +1530,36 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "CircoLoco Records Presents Vice City Dreamin’",
+      "url": "https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin",
+      "source": "Rockstar Games",
+      "category": "Entertainment",
+      "published": "2026-12-04",
+      "summary": "Rockstar announced a March 2027 album of music featured on GTA VI’s CircoLoco Records Radio. This is a soundtrack release, not a confirmed PC or online launch.",
+      "priority": "informational",
+      "feedSource": "Gaming developer news",
+      "sources": [
+        {
+          "title": "CircoLoco Records Presents Vice City Dreamin’",
+          "url": "https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin",
+          "source": "Rockstar Games",
+          "category": "Entertainment",
+          "published": "2026-12-04",
+          "summary": "Rockstar announced a March 2027 album of music featured on GTA VI’s CircoLoco Records Radio. This is a soundtrack release, not a confirmed PC or online launch.",
+          "priority": "informational",
+          "feedSource": "Gaming developer news"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "gta"
     }
-  ]
+  ],
+  "editorialRefresh": {
+    "category": "Entertainment",
+    "date": "2026-12-17",
+    "note": "Balanced selection from the last automated feed plus dated, source-verified gaming and film announcements. Collection metrics refer to the last automated run."
+  }
 }

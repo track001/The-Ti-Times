@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from story_tools import cluster_articles, expand_stories
+from entertainment_tools import select_entertainment
 
 
 # ============================================================
@@ -272,7 +273,12 @@ DISCOVERY_FEEDS = [
     ("How to Train Your Dragon film discovery", "Entertainment", google_news_feed("(\"How to Train Your Dragon\" OR HTTYD) (movie OR film OR sequel OR trailer OR release) when:30d")),
     ("Hunger Games film discovery", "Entertainment", google_news_feed("\"Hunger Games\" (movie OR film OR trailer OR casting OR release) when:30d")),
     ("Avengers film discovery", "Entertainment", google_news_feed("(Avengers OR \"Marvel Studios\") (movie OR film OR trailer OR release OR casting) when:30d")),
-    ("Major movies film discovery", "Entertainment", google_news_feed("(site:variety.com OR site:deadline.com OR site:hollywoodreporter.com) (\"release date\" OR \"official trailer\" OR \"movie premiere\" OR \"sequel announced\") when:14d")),
+    ("Major movies film discovery", "Entertainment", google_news_feed('(site:variety.com OR site:deadline.com OR site:hollywoodreporter.com OR site:apnews.com) ("release date" OR "official trailer" OR "movie premiere" OR "sequel announced" OR "box office") -Avengers -HTTYD when:14d')),
+    ("Gaming official announcements", "Entertainment", google_news_feed('(site:news.xbox.com OR site:blog.playstation.com OR site:nintendo.com) (announcement OR launch OR "new game" OR trailer OR expansion OR "release date") when:14d')),
+    ("Gaming developer news", "Entertainment", google_news_feed('(site:rockstargames.com/newswire OR site:fortnite.com/news OR site:about.roblox.com/newsroom) when:14d')),
+    ("Gaming releases and expansions", "Entertainment", google_news_feed('(site:pcgamer.com OR site:gamespot.com OR site:eurogamer.net OR site:gematsu.com OR site:ign.com) ("release date" OR launch OR expansion OR DLC OR announcement OR "major update" OR gameplay) -review -guide when:14d')),
+    ("Gaming official studio announcements", "Entertainment", google_news_feed('(site:newsroom.2k.com OR site:minecraft.net OR site:ea.com OR site:ubisoft.com OR site:teamcherry.com.au) (release OR announcement OR update OR expansion OR trailer OR reveal) when:14d')),
+    ("Film and television premieres", "Entertainment", google_news_feed('(site:variety.com OR site:deadline.com OR site:hollywoodreporter.com OR site:entertainmentweekly.com) ("season premiere" OR "series renewed" OR "official trailer" OR "release date") -Avengers when:14d')),
     (
         "Semiconductor industry discovery",
         "Cyber & Tech",
@@ -671,6 +677,7 @@ def collect_feed(feed):
                 "url": canonical_url(link),
                 "summary": summary,
                 "source": publisher,
+                **({"feedSource": source} if category == "Entertainment" else {}),
                 "category": category,
                 "published": published.isoformat(),
                 "priority": priority_for(
@@ -729,15 +736,14 @@ def write_json(path, data):
 
 
 def briefing_pick(items, category, limit=5):
+    if category == 'Entertainment':
+        return select_entertainment(items, limit=limit, now=NOW)
     import re
     from datetime import datetime, timezone
     from email.utils import parsedate_to_datetime
     routine = r'\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|weekly update|minor update|driver update)\b'
     impact = r'\b(exploited|zero.day|breach|ransomware|critical|emergency|outage|recall|contract award|awarded|launch|mission|breakthrough|first ascent|world record|championship|major release|regulation|sanction|deadline|vulnerability|exploit|acquisition|benchmark|research|study|demonstrat\w*|architecture|prototype)\b'
     topics = r'\b(space force|usspacecom|satellite|ground system|missile defense|cybersecurity|cisa|nist|pki|cryptograph\w*|network security|reverse engineering|malware|rmf|systems engineering|threat intelligence|climbing|bouldering|federal reserve|inflation|artificial intelligence|llm)\b'
-    if category == "Entertainment":
-        impact = r"\b(launch|release date|trailer|premiere|sequel|casting|delay|delayed|release|announced|announcement|box office|acquisition|shutdown|new game|major update)\b"
-        topics = r'\b(hunger games|avengers|how to train your dragon|httyd|you can see everything|gta (6|vi)|fortnite|roblox|marvel|movie|film|cinema|game)\b'
     ranked=[]
     seen=[]
     for a in items:

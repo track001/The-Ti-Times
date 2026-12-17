@@ -8,6 +8,9 @@ on:
     paths:
       - 'scripts/career_feed.py'
       - 'scripts/update_feed.py'
+      - 'scripts/entertainment_tools.py'
+      - 'scripts/story_tools.py'
+      - 'tests/test_entertainment_tools.py'
       - '.github/workflows/update.yml'
 
   schedule:
@@ -40,7 +43,7 @@ jobs:
       - name: Validate Python scripts
         run: |
           python -m py_compile scripts/update_feed.py
-          python -m py_compile scripts/story_tools.py
+          python -m py_compile scripts/story_tools.py scripts/entertainment_tools.py
           python scripts/story_tools.py
           python -m unittest discover -s tests
 
