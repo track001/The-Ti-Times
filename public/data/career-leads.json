@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "updated": "2026-12-17",
-  "collectionNote": "Dated seed research from individual employer and indexed postings, not guaranteed open. Automated expanded collection runs morning and evening.",
+  "collectionNote": "Dated research from individual employer or indexed postings; verify original requisitions. Automated collection operates twice daily.",
   "jobs": [
     {
       "title": "Route Setter",
@@ -11,7 +11,7 @@
       "url": "https://climbingbusinessjournal.com/job/route-setter-15/",
       "about": "Commercial setting in both rope and bouldering areas, with forerunning and competition event support.",
       "track": "Climbing industry",
-      "source": "Climbing Business Journal · individual posting",
+      "source": "Climbing Business Journal \u00b7 individual posting",
       "checked": "2026-12-17",
       "salary": "$24.50/hour",
       "workplace": "On-site",
@@ -32,15 +32,15 @@
     },
     {
       "title": "Route Setter (Professional)",
-      "company": "Übergrippen Indoor Climbing Crag",
+      "company": "\u00dcbergrippen Indoor Climbing Crag",
       "state": "CO",
       "location": "Denver & Castle Rock, CO",
       "url": "https://climbingbusinessjournal.com/job/route-setter-professional/",
       "about": "Experienced commercial setting team role split between Denver and Castle Rock.",
       "track": "Climbing industry",
-      "source": "Climbing Business Journal · individual posting",
+      "source": "Climbing Business Journal \u00b7 individual posting",
       "checked": "2026-12-17",
-      "salary": "$21.75–$24.50/hr",
+      "salary": "$21.75\u2013$24.50/hr",
       "experience": [
         "2+ years and about 2,000 commercial setting hours typically required"
       ],
@@ -64,13 +64,13 @@
       "url": "https://climbcityrock.com/about-us",
       "about": "Current part-time youth coaching opening for early climbing skills, classroom management and curriculum.",
       "track": "Climbing industry",
-      "source": "Employer careers · hiring section",
+      "source": "Employer careers \u00b7 hiring section",
       "checked": "2026-12-17",
       "salary": "$18.50/hr",
       "workplace": "Part-time",
       "requirements": [
         "Youth coaching communication",
-        "Availability Monday–Thursday, daytime"
+        "Availability Monday\u2013Thursday, daytime"
       ],
       "requiredYears": null,
       "score": 85,
@@ -82,11 +82,11 @@
       "title": "Configuration Analyst",
       "company": "SAIC",
       "state": "CO",
-      "location": "Colorado Springs, CO · Hybrid",
+      "location": "Colorado Springs, CO \u00b7 Hybrid",
       "url": "https://jobs.saic.com/jobs/18563338-configuration-analyst",
       "about": "Space Force radar sustainment program. Maintain technical baselines, contractual deliverables and versioned engineering documentation; coordinate review and acceptance.",
       "experience": [
-        "Bachelor’s degree + 2 years"
+        "Bachelor\u2019s degree + 2 years"
       ],
       "skills": [
         "Technical writing",
@@ -96,7 +96,7 @@
       ],
       "verified": "2026-12-17",
       "source": "Employer careers page",
-      "salary": "$60,001–$100,000",
+      "salary": "$60,001\u2013$100,000",
       "clearance": [
         "Active Secret"
       ],
@@ -125,11 +125,11 @@
       "title": "Cyber PKI/Post Quantum Cryptography Analyst",
       "company": "Deloitte",
       "state": "IL",
-      "location": "Chicago, IL · Seattle, WA · Denver, CO (multiple offices)",
+      "location": "Chicago, IL \u00b7 Seattle, WA \u00b7 Denver, CO (multiple offices)",
       "url": "https://rolesweep.com/jobs/c337943eac7c54d63940acb31acbff82-cyber-pki-post-quantum-cryptography-analyst",
-      "about": "Support cryptography inventory, migration planning, certificate management and technical assessment reports. Relocation or local commute required; travel is 25–50%.",
+      "about": "Support cryptography inventory, migration planning, certificate management and technical assessment reports. Relocation or local commute required; travel is 25\u201350%.",
       "track": "Cybersecurity / InfoSec",
-      "source": "RoleSweep · public indexed listing; open employer application",
+      "source": "RoleSweep \u00b7 public indexed listing; open employer application",
       "checked": "2026-12-17",
       "states": [
         "IL",
@@ -138,9 +138,9 @@
       ],
       "leadType": "indexed",
       "workplace": "On-site",
-      "salary": "$68,000 – $133,900",
+      "salary": "$68,000 \u2013 $133,900",
       "experience": [
-        "0–2+ years cybersecurity experience"
+        "0\u20132+ years cybersecurity experience"
       ],
       "requiredYears": 0,
       "skills": [
@@ -153,7 +153,7 @@
       ],
       "deadline": "2027-05-31",
       "requirements": [
-        "Relevant STEM bachelor’s degree",
+        "Relevant STEM bachelor\u2019s degree",
         "Cybersecurity or encryption fundamentals",
         "Commutable to assigned office, substantial travel"
       ],
@@ -181,7 +181,7 @@
       "source": "Employer careers page",
       "checked": "2026-12-17",
       "workplace": "On-site",
-      "salary": "$91,800 – $124,200",
+      "salary": "$91,800 \u2013 $124,200",
       "experience": [
         "2+ years related engineering experience"
       ],
@@ -198,7 +198,7 @@
       "posted": "2026-10-31",
       "deadline": "2026-12-31",
       "requirements": [
-        "STEM bachelor’s degree",
+        "STEM bachelor\u2019s degree",
         "Related system engineering, requirements, integration, or test experience",
         "Active Secret clearance"
       ],
@@ -218,7 +218,7 @@
       "state": "WA",
       "location": "Seattle, WA",
       "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4692858",
-      "salary": "$25–$32/hour",
+      "salary": "$25\u2013$32/hour",
       "about": "Commercial routesetting role; posting asks for two or more years setting, three or more years climbing and V6 proficiency.",
       "clearance": [],
       "experience": [
@@ -237,10 +237,10 @@
       "matchedSkills": []
     },
     {
-      "title": "Product Data Configuration Management Specialist – Engineering",
+      "title": "Product Data Configuration Management Specialist \u2013 Engineering",
       "company": "Boeing",
       "state": "WA",
-      "location": "Tukwila, WA · On-site",
+      "location": "Tukwila, WA \u00b7 On-site",
       "url": "https://jobs.boeing.com/en/job/tukwila/product-data-configuration-management-specialist-engineering/185/104487687200",
       "about": "Maintain engineering system baselines, change histories, and traceable program documentation for the P-8 program.",
       "experience": [
@@ -286,10 +286,10 @@
       "url": "https://www.indeed.com/viewjob?jk=c3bbd27278065efa",
       "about": "Entry-level analyst position supporting secure software delivery, research, documented controls and evidence collection.",
       "track": "Cybersecurity / InfoSec",
-      "source": "Indeed · indexed posting",
+      "source": "Indeed \u00b7 indexed posting",
       "checked": "2026-12-17",
       "leadType": "indexed",
-      "salary": "$68,000 – $133,900",
+      "salary": "$68,000 \u2013 $133,900",
       "skills": [
         "Technical writing",
         "Cyber risk",
@@ -311,7 +311,7 @@
       "title": "Associate Software Test Engineer",
       "company": "Boeing",
       "state": "WA",
-      "location": "Kent, WA · On-site",
+      "location": "Kent, WA \u00b7 On-site",
       "url": "https://jobs.boeing.com/en/job/kent/associate-software-test-engineer/185/104487687152",
       "about": "Test mission systems software, document defects and procedures, and support integration and verification in laboratory environments.",
       "experience": [
@@ -325,7 +325,7 @@
       ],
       "verified": "2026-12-17",
       "source": "Employer careers page",
-      "salary": "$90,950–$123,050",
+      "salary": "$90,950\u2013$123,050",
       "clearance": [
         "Ability to obtain Secret after starting"
       ],
@@ -335,7 +335,7 @@
       "deadline": "2026-12-19",
       "companyAbout": "Aerospace and defense manufacturer.",
       "requirements": [
-        "Bachelor’s degree",
+        "Bachelor\u2019s degree",
         "Software integration, test, verification and closed-system/lab experience",
         "Technical assessment required"
       ],
@@ -355,7 +355,7 @@
       "title": "P-8 Mission Systems Integration and Test Engineer (Associate level)",
       "company": "Boeing",
       "state": "WA",
-      "location": "Tukwila, WA · On-site",
+      "location": "Tukwila, WA \u00b7 On-site",
       "url": "https://jobs.boeing.com/en/job/tukwila/p8-mission-systems-production-support-integration-and-test-engineer-associate-experienced-or-senior/185/104366587760",
       "about": "Support aircraft mission-computing hardware and software integration, troubleshooting and production acceptance testing.",
       "experience": [
@@ -377,7 +377,7 @@
       "posted": "2026-12-08",
       "companyAbout": "Aerospace and defense manufacturer.",
       "requirements": [
-        "Relevant STEM bachelor’s degree including Computer Science",
+        "Relevant STEM bachelor\u2019s degree including Computer Science",
         "2+ years related experience for associate level",
         "Preferred: electronics, RF test, and lab instrumentation experience"
       ],
@@ -404,7 +404,7 @@
         "Active TS with SCI eligibility or TS/SCI"
       ],
       "experience": [
-        "Bachelor’s + 4 years relevant experience",
+        "Bachelor\u2019s + 4 years relevant experience",
         "3 years hardware/software integration",
         "2 years cloud deployment"
       ],
@@ -434,11 +434,11 @@
       "url": "https://notify.careers/postings/54f3421c-e6f9-479c-be37-62922885cf5e",
       "about": "Documentation for product releases, change tracking, standards, templates and structured product knowledge.",
       "track": "Technical documentation",
-      "source": "Notify Careers · indexed listing",
+      "source": "Notify Careers \u00b7 indexed listing",
       "checked": "2026-12-17",
       "leadType": "indexed",
       "workplace": "Hybrid",
-      "salary": "$62,623.97 – $85,000",
+      "salary": "$62,623.97 \u2013 $85,000",
       "posted": "2026-11-30",
       "skills": [
         "Technical writing",
@@ -462,12 +462,12 @@
       "url": "https://www.career.com/job/maximatek/cyber-security-analyst/j202611190912369444991",
       "about": "Entry-level security monitoring, incident review, vulnerability management, access controls and documentation.",
       "track": "Cybersecurity / InfoSec",
-      "source": "Career.com · indexed posting",
+      "source": "Career.com \u00b7 indexed posting",
       "checked": "2026-12-17",
       "leadType": "indexed",
       "workplace": "On-site",
       "experience": [
-        "0–3 years"
+        "0\u20133 years"
       ],
       "requiredYears": 0,
       "skills": [
@@ -490,13 +490,13 @@
       "title": "Cyber Defense Analyst",
       "company": "Motorola Solutions",
       "state": "IL",
-      "location": "Chicago, IL · Hybrid",
+      "location": "Chicago, IL \u00b7 Hybrid",
       "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565",
-      "salary": "$106,808–$131,800",
-      "about": "Cyber defense role. Listed qualifications include a bachelor’s degree plus 36 months of experience, or a master’s degree plus 12 months. Verify posting availability and full requirements.",
+      "salary": "$106,808\u2013$131,800",
+      "about": "Cyber defense role. Listed qualifications include a bachelor\u2019s degree plus 36 months of experience, or a master\u2019s degree plus 12 months. Verify posting availability and full requirements.",
       "clearance": [],
       "experience": [
-        "3 years with bachelor’s"
+        "3 years with bachelor\u2019s"
       ],
       "skills": [
         "Cybersecurity"
@@ -505,11 +505,11 @@
       "verified": "2026-12-17",
       "leadType": "indexed",
       "track": "Cybersecurity / InfoSec",
-      "source": "Employer careers · Workday (indexed)",
+      "source": "Employer careers \u00b7 Workday (indexed)",
       "requiredYears": 3,
       "companyAbout": "Public safety and critical communications technology.",
       "requirements": [
-        "Bachelor’s + 36 months of experience or master’s + 12 months",
+        "Bachelor\u2019s + 36 months of experience or master\u2019s + 12 months",
         "Enterprise network defense and monitoring"
       ],
       "reviewNote": "Verify how relevant cyber and internship experience are counted; this is near the 3-year boundary.",
@@ -536,7 +536,7 @@
       "verified": "2026-12-17",
       "leadType": "indexed",
       "track": "Software / Front-end",
-      "source": "Employer careers · Workday (indexed)",
+      "source": "Employer careers \u00b7 Workday (indexed)",
       "requiredYears": 0,
       "companyAbout": "Public safety and critical communications technology.",
       "requirements": [
@@ -556,11 +556,11 @@
       "title": "Associate Instructional Designer and Technical Writer",
       "company": "Teaching Strategies",
       "state": "REMOTE",
-      "location": "United States · Fully remote",
+      "location": "United States \u00b7 Fully remote",
       "url": "https://teaching-strategies.pinpointhq.com/en/postings/13d9a498-c385-4b05-aa80-0d51b608d452",
       "about": "Create user help, walkthroughs and instructional resources for educational software; improve the product support portal.",
       "experience": [
-        "1–3 years relevant experience; substantial projects may count"
+        "1\u20133 years relevant experience; substantial projects may count"
       ],
       "skills": [
         "Technical writing",
@@ -568,7 +568,7 @@
         "HTML/CSS"
       ],
       "verified": "2026-12-17",
-      "source": "Employer careers · Pinpoint; requirements cross-checked against indexed listing",
+      "source": "Employer careers \u00b7 Pinpoint; requirements cross-checked against indexed listing",
       "salary": "",
       "clearance": [],
       "requiredYears": 1,
@@ -594,11 +594,11 @@
       "title": "Cybersecurity Analyst",
       "company": "Amentum",
       "state": "REMOTE",
-      "location": "United States · Fully remote",
+      "location": "United States \u00b7 Fully remote",
       "url": "https://www.amentumcareers.com/jobs/cybersecurity-analyst-remote-united-states-eedeb109-defc-4d56-bad5-7719d91645ce",
       "about": "Incident-management and enterprise security operations role involving investigation, detection improvements, documentation and automation.",
       "experience": [
-        "Bachelor’s + typically 2–3 years relevant experience"
+        "Bachelor\u2019s + typically 2\u20133 years relevant experience"
       ],
       "skills": [
         "Security+",
@@ -612,7 +612,7 @@
       ],
       "verified": "2026-12-17",
       "source": "Employer careers page",
-      "salary": "$68,000–$80,000",
+      "salary": "$68,000\u2013$80,000",
       "clearance": [
         "None required"
       ],
@@ -640,72 +640,329 @@
       ]
     },
     {
-      "title": "Cybersecurity Analyst – PII Compliance",
-      "company": "The Home Depot",
-      "state": "REMOTE",
-      "location": "Remote · based in Atlanta, GA (confirm residence rules)",
-      "url": "https://careers.homedepot.com/job/24281645/cybersecurity-analyst-pii-compliance-remote-remote/",
-      "about": "Support security compliance, audit preparation and technical control assessment; review evidence with engineering teams.",
+      "title": "Technical Writer",
+      "company": "SAIC",
+      "location": "Colorado Springs, CO",
+      "url": "https://clearedcolorado.com/jobs/technical-writer-8",
+      "about": "Technical publication development and sustainment documentation for defense systems.",
       "experience": [
-        "0–2 years"
+        "Bachelor\u2019s and 2+ years of experience"
       ],
-      "skills": [
-        "Cyber risk",
-        "NIST",
-        "Test & evaluation",
-        "Technical writing"
-      ],
-      "verified": "2026-12-17",
-      "source": "Employer careers page",
-      "salary": "$80,000–$120,000",
-      "clearance": [],
-      "requiredYears": 0,
-      "workplace": "Remote · location eligibility to verify",
-      "posted": "2026-12-01",
-      "companyAbout": "Retailer with an enterprise technology and security organization.",
       "requirements": [
-        "Bachelor’s degree or equivalent field experience",
-        "Technical evidence and control assessment experience is preferred",
-        "US work authorization"
+        "Technical writing and editing",
+        "Air Force technical order standards TO 00-5-1 / 00-5-3 / 00-5-15",
+        "Adobe FrameMaker and PDF editing"
       ],
-      "reviewNote": "Employer says remote jobs may require proximity to an office; verify Colorado residence eligibility.",
-      "track": "Cybersecurity / InfoSec",
-      "score": 90,
-      "fitBand": "recommended",
-      "fitCautions": [],
-      "matchedSkills": [
-        "Cyber risk",
-        "NIST",
-        "Test & evaluation",
-        "Technical writing"
-      ]
+      "salary": "",
+      "clearance": [
+        "Active Secret"
+      ],
+      "source": "Individual indexed posting \u00b7 verify employer",
+      "checked": "2026-12-17",
+      "skills": [],
+      "workplace": "",
+      "posted": "2026-12-09",
+      "reviewNote": "Strong documentation alignment; verify technical-order and FrameMaker requirements and open status.",
+      "leadType": "indexed"
     },
     {
-      "title": "SOC Support Specialist – Pacific Time Zone",
-      "company": "Huntress Labs",
-      "state": "REMOTE",
-      "location": "Remote, US · Pacific time zone residence required",
-      "url": "https://job-boards.greenhouse.io/huntress/jobs/8230131003",
-      "about": "Entry-level incident communication, cybersecurity troubleshooting, partner support and structured escalation.",
-      "track": "Cybersecurity / InfoSec",
-      "source": "Employer careers · Greenhouse",
-      "checked": "2026-12-17",
-      "workplace": "Remote · Pacific time zone only",
-      "salary": "$50,000 – $65,000",
-      "skills": [
-        "SIEM",
-        "Technical writing",
-        "Cyber risk"
+      "title": "Technical Writer / Editor",
+      "company": "NexOne",
+      "location": "Colorado Springs, CO",
+      "url": "https://nexone.applicantpro.com/jobs/4301674.html",
+      "about": "Technical documentation, editing, document control and CDRL delivery for defense work.",
+      "experience": [
+        "Bachelor\u2019s in English or related field and 2+ years, or 4 years without degree"
       ],
-      "reviewNote": "Location restriction: applicants must reside in the Pacific time zone; relocation may be necessary.",
-      "requiredYears": null,
-      "score": 75,
-      "fitBand": "verify",
-      "fitCautions": [],
-      "matchedSkills": [
-        "Technical writing",
-        "Cyber risk"
-      ]
+      "requirements": [
+        "Technical writing / editing",
+        "Configuration management and CDRLs",
+        "Microsoft Word, Adobe Acrobat or Nitro; SharePoint preferred"
+      ],
+      "salary": "$65,000\u201390,000/yr",
+      "clearance": [
+        "Secret or ability to obtain"
+      ],
+      "source": "Individual indexed posting \u00b7 verify employer",
+      "checked": "2026-12-17",
+      "skills": [],
+      "workplace": "",
+      "posted": "2026-12-09",
+      "reviewNote": "Indexed listing; verify the original requisition is open and whether a CS degree meets the related-field requirement.",
+      "leadType": "indexed"
+    },
+    {
+      "title": "Information Systems Security Officer (ISSO)",
+      "company": "Accenture Federal Services",
+      "location": "Colorado Springs, CO",
+      "url": "https://job-boards.greenhouse.io/accenturefederalservices/jobs/4735765006",
+      "about": "Support information systems security, NIST RMF, authorization and ongoing monitoring.",
+      "experience": [],
+      "requirements": [
+        "RMF and NIST controls",
+        "Authorization to operate and security assessment",
+        "Vulnerability scanning, POA&M and continuous monitoring",
+        "Security+ preferred"
+      ],
+      "salary": "$91,700\u2013178,700/yr",
+      "clearance": [
+        "Secret or higher"
+      ],
+      "source": "Employer careers \u00b7 individual posting",
+      "checked": "2026-12-17",
+      "skills": [],
+      "workplace": "",
+      "posted": "",
+      "reviewNote": "Strong RMF and security documentation overlap; confirm required years and exact clearance."
+    },
+    {
+      "title": "Junior Cybersecurity Analyst (RMF / Vulnerability / Cloud)",
+      "company": "Systems Security Engineering Group",
+      "location": "Colorado Springs, CO",
+      "url": "https://www.indeed.com/viewjob?jk=6dc1414e51332f18",
+      "about": "Hybrid junior defense cybersecurity work supporting RMF and vulnerability management in a cloud environment.",
+      "experience": [
+        "1\u20133 years of relevant experience"
+      ],
+      "requirements": [
+        "RMF and vulnerability scanning",
+        "Cybersecurity certification",
+        "AWS GovCloud, Kubernetes and GitLab CI/CD familiarity"
+      ],
+      "salary": "$84,507\u2013101,772/yr",
+      "clearance": [
+        "Classified DoD clearance"
+      ],
+      "source": "Individual indexed posting \u00b7 verify employer",
+      "checked": "2026-12-17",
+      "skills": [],
+      "workplace": "Hybrid",
+      "posted": "",
+      "reviewNote": "Direct RMF alignment; cloud and container tooling are development areas. Verify mandatory versus preferred skills.",
+      "leadType": "indexed"
+    },
+    {
+      "title": "Cyber Incident Analyst Responder \u2013 Regional CNDA (26-518) AHT",
+      "company": "Northrop Grumman",
+      "location": "Colorado Springs, CO",
+      "url": "https://clearedcolorado.com/jobs/cyber-incident-analyst-responder-regional-cnda-26-518-aht",
+      "about": "Cyber incident response and defense mission monitoring.",
+      "experience": [
+        "Bachelor\u2019s degree and 2 years of experience, or master\u2019s and 0 years"
+      ],
+      "requirements": [
+        "Cyber incident response and incident monitoring",
+        "Review specific certification and shift requirements"
+      ],
+      "salary": "$78,000\u2013117,000/yr",
+      "clearance": [
+        "Active Secret"
+      ],
+      "source": "Individual indexed posting \u00b7 verify employer",
+      "checked": "2026-12-17",
+      "skills": [],
+      "workplace": "",
+      "posted": "2026-12-10",
+      "reviewNote": "Cyber analysis and reporting overlap; confirm operational incident-response experience, shift and certifications.",
+      "leadType": "indexed"
+    },
+    {
+      "title": "Systems Engineer Associate",
+      "company": "SAIC",
+      "location": "Colorado Springs, CO",
+      "url": "https://clearedcolorado.com/jobs/systems-engineer-associate-4",
+      "about": "Associate systems engineering supporting legacy systems documentation, requirements and analysis.",
+      "experience": [],
+      "requirements": [
+        "STEM bachelor\u2019s degree",
+        "Requirements analysis and system documentation",
+        "MATLAB / STK and Agile; networking/cloud desired"
+      ],
+      "salary": "$60,001\u2013100,000/yr",
+      "clearance": [
+        "Active Secret"
+      ],
+      "source": "Individual indexed posting \u00b7 verify employer",
+      "checked": "2026-12-17",
+      "skills": [],
+      "workplace": "",
+      "posted": "2026-12-01",
+      "reviewNote": "Good transition from defense test and documentation; verify tools and exact experience threshold.",
+      "leadType": "indexed"
+    },
+    {
+      "title": "Test Engineer",
+      "company": "I2X Technologies",
+      "location": "Colorado Springs, CO",
+      "url": "https://careers-i2xisys.icims.com/jobs/16350/test-engineer/job?in_iframe=1",
+      "about": "Satellite ground-system testing, test plans and integration supporting mission systems.",
+      "experience": [
+        "2 years of relevant experience"
+      ],
+      "requirements": [
+        "Systems test and ground-system integration",
+        "C#, Java or C++",
+        "RHEL/Solaris and Git or ClearCase",
+        "GPS and ground systems knowledge"
+      ],
+      "salary": "$75,000\u201395,000/yr",
+      "clearance": [
+        "TS with SCI eligibility"
+      ],
+      "source": "Employer careers \u00b7 individual posting",
+      "checked": "2026-12-17",
+      "skills": [],
+      "workplace": "",
+      "posted": "",
+      "reviewNote": "Strong test and mission-system overlap; confirm satellite domain and access requirements."
+    },
+    {
+      "title": "Systems Engineer",
+      "company": "I2X Technologies",
+      "location": "Colorado Springs, CO",
+      "url": "https://careers-i2xisys.icims.com/jobs/16349/systems-engineer/job?in_iframe=1",
+      "about": "Systems engineering lifecycle support for ground and space mission systems.",
+      "experience": [
+        "2 years of relevant experience"
+      ],
+      "requirements": [
+        "Systems requirements and lifecycle engineering",
+        "DOORS requirements management",
+        "MBSE and Cameo"
+      ],
+      "salary": "$75,000\u201395,000/yr",
+      "clearance": [
+        "TS with SCI eligibility"
+      ],
+      "source": "Employer careers \u00b7 individual posting",
+      "checked": "2026-12-17",
+      "skills": [],
+      "workplace": "",
+      "posted": "",
+      "reviewNote": "Transition role; DOORS and Cameo are significant gaps to verify before applying."
+    },
+    {
+      "title": "Junior Software Engineer",
+      "company": "CSC Generation / One Kings Lane",
+      "location": "Remote \u00b7 United States or Canada",
+      "workplace": "Remote",
+      "url": "https://jobs.lever.co/cscgeneration-2/61ba3ce6-b92b-45b4-932d-0c66e5e19185",
+      "about": "Build user-facing storefront features in React and TypeScript, with Node services, small pull requests, code review and progressively greater ownership.",
+      "experience": [
+        "0\u20133 years professional work, or coursework, internships, personal projects or bootcamp"
+      ],
+      "requirements": [
+        "React and component-based UI",
+        "JavaScript or TypeScript; personal projects accepted",
+        "HTML/CSS and responsive layouts",
+        "Node, HTTP and REST API exposure",
+        "Basic testing and debugging"
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "HTML/CSS",
+        "Git"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "checked": "2026-12-17",
+      "reviewNote": "A strong development-transition lead: explicitly accepts personal projects in lieu of professional experience. Verify US residency and interview travel requirements."
+    },
+    {
+      "title": "SIGINT Systems Engineer - Junior",
+      "company": "GRVTY",
+      "location": "Denver, CO; Sterling, VA",
+      "url": "https://job-boards.greenhouse.io/grvty/jobs/4540683009",
+      "about": "Mission ground systems integration, requirements, acceptance criteria, test plans, design documentation and user training.",
+      "experience": [
+        ""
+      ],
+      "requirements": [
+        "Bachelor\u2019s degree",
+        "Systems engineering fundamentals: requirements, verification and integration",
+        "Jira and Confluence",
+        "Technical documentation"
+      ],
+      "salary": "$114,400\u2013145,600/yr",
+      "clearance": [
+        "Active TS/SCI and ability to obtain CI polygraph"
+      ],
+      "workplace": "On-site",
+      "source": "Employer careers \u00b7 individual posting",
+      "checked": "2026-12-17",
+      "preferredExperience": [
+        "2+ years relevant experience preferred"
+      ],
+      "reviewNote": "Especially relevant systems transition, but verify the mandatory access and CI polygraph requirement."
+    },
+    {
+      "title": "Security Analyst, Information Systems",
+      "company": "National Jewish Health",
+      "location": "Denver, CO",
+      "url": "https://www.indeed.com/viewjob?jk=46fd4e9fe68d20d2",
+      "about": "Security audits, policies, training, access controls and healthcare security compliance.",
+      "experience": [
+        "Minimum 3 years recent related experience"
+      ],
+      "requirements": [
+        "Bachelor\u2019s in CS, information systems or related field",
+        "Security audit and risk mitigation",
+        "DLP, firewalls, identity and systems logs",
+        "CISSP preferred"
+      ],
+      "salary": "$77,573\u2013102,590/yr",
+      "clearance": [],
+      "workplace": "",
+      "source": "Individual indexed posting \u00b7 verify employer",
+      "checked": "2026-12-17",
+      "preferredExperience": [],
+      "reviewNote": "Three-year minimum; confirm related defense security work counts and assess healthcare-specific systems.",
+      "leadType": "indexed"
+    },
+    {
+      "title": "Application Security Analyst - ISO",
+      "company": "Data Theorem",
+      "location": "Denver, CO",
+      "url": "https://www.indeed.com/viewjob?jk=5e8e502984509c3a",
+      "about": "Assist customer application security programs, investigate security issues, and develop analysis skills with guidance.",
+      "experience": [],
+      "requirements": [
+        "Application security and analysis",
+        "Customer-facing communication",
+        "Assess API, mobile and cloud security findings"
+      ],
+      "salary": "$60,000\u201380,000/yr",
+      "clearance": [],
+      "workplace": "On-site",
+      "source": "Individual indexed posting \u00b7 verify employer",
+      "checked": "2026-12-17",
+      "preferredExperience": [],
+      "reviewNote": "An entry-oriented security transition; confirm mandatory application security tools and experience.",
+      "leadType": "indexed"
+    },
+    {
+      "title": "Security Operations Analyst II",
+      "company": "AlphaSense",
+      "location": "Remote \u00b7 United States or Canada",
+      "url": "https://job-boards.greenhouse.io/alphasense/jobs/8983429002",
+      "about": "SOC tier 1\u20132 alert triage, MITRE ATT&CK, incident case documentation and cloud/identity monitoring.",
+      "experience": [
+        "2\u20134+ years hands-on SOC or security operations with direct alert triage"
+      ],
+      "requirements": [
+        "SIEM and EDR investigation",
+        "Incident response and alert triage",
+        "Cloud audit and IAM monitoring",
+        "Security+ preferred"
+      ],
+      "salary": "$93,000\u2013110,000/yr",
+      "clearance": [],
+      "workplace": "Remote",
+      "source": "Employer careers \u00b7 individual posting",
+      "checked": "2026-12-17",
+      "preferredExperience": [],
+      "reviewNote": "Verify direct SOC triage experience and ability to work Pacific hours; relevant analysis skills but not an automatic fit."
     }
   ]
 }

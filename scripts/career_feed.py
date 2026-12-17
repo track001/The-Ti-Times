@@ -8,16 +8,18 @@ from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 
 REGIONS={
- 'CO':r'Colorado Springs|Colorado\b|\bCO\b|Denver|Boulder|Centennial|Littleton|Aurora|Broomfield|Longmont|Fort Collins|Loveland|Castle Rock|Englewood|Louisville|Schriever|Peterson|Fort Carson',
- 'WA':r'\bWA\b|Washington State|Seattle|Bellevue|Redmond|Everett|Kent\b|Renton|Tacoma|Kitsap|Keyport|Bremerton|Silverdale|Bothell|Puget Sound|Tukwila',
- 'IL':r'\bIL\b|Illinois|Chicago|Schaumburg|Rolling Meadows|Arlington Heights|Naperville|Downers Grove|Elk Grove|Des Plaines|Lake Forest|Lombard'
+ 'COS':r'\b(?:Colorado Springs|Manitou Springs|Monument|Fountain|Falcon|Peyton|Black Forest|Woodland Park|Security-Widefield|Fort Carson|Peterson|Schriever|Air Force Academy|USAFA)\b',
+ 'DEN':r'\b(?:Denver|Boulder|Centennial|Littleton|Aurora|Broomfield|Longmont|Golden|Castle Rock|Englewood|Louisville|Westminster|Lafayette|Brighton|Highlands Ranch|Lakewood|Arvada|Thornton|Parker|Wheat Ridge|Commerce City|Northglenn|Dacono|Erie)\b',
+ 'WA':r'\b(?:Seattle|Bellevue|Redmond|Everett|Kent|Renton|Tacoma|Kitsap|Keyport|Bremerton|Silverdale|Bothell|Puget Sound|Tukwila|Woodinville|Kirkland|Issaquah|Sammamish|Auburn|Federal Way|Mercer Island|Snohomish)\b',
+ 'IL':r'\b(?:Chicago|Schaumburg|Rolling Meadows|Arlington Heights|Naperville|Downers Grove|Elk Grove|Des Plaines|Lake Forest|Lombard|Northbrook|Evanston|Skokie|Oak Brook|Aurora|Elgin|Lisle|Rosemont|Bolingbrook|Hoffman Estates|Deerfield|Bannockburn|Buffalo Grove)\b',
 }
+REGION_STATE={'COS':'CO','DEN':'CO','WA':'WA','IL':'IL'}
 TRACKS=[
  ('Climbing industry',r'routesett|route sett|climbing coach|climbing gym|climbing instructor|bouldering coach'),
  ('Technical documentation',r'technical writ|technical document|technical editor|documentation specialist|technical publication|instructional designer|configuration (?:data |and data |& data )?(?:management |control )?analyst|configuration management specialist|technical author|technical illustrator'),
  ('Cybersecurity / InfoSec',r'cyber|infosec|information security|information assurance|\bisse\b|\bisso\b|\brmf\b|security analyst|security engineer|incident response|soc analyst|soc support|vulnerability|security compliance|\bgrc\b|security controls'),
- ('Systems / Test',r'systems? engineer|systems? integration|test engineer|mission analyst|integration engineer|verification|quality assurance|configuration management|systems? analyst|software test|software quality|requirements analyst|test analyst|mission assurance'),
- ('Software / Front-end',r'software|front.end|web dev|application dev|programmer|computer scientist|full.stack|ui developer'),
+ ('Systems / Test',r'systems? engineer|systems? integration|test engineer|mission analyst|integration engineer|verification|quality assurance|configuration management|systems? analyst|software test|software quality|requirements analyst|test analyst|mission assurance|test and evaluation|integration and test'),
+ ('Software / Front-end',r'software|front[ -]?end|web dev|application dev|programmer|computer scientist|full.stack|ui developer'),
  ('IT / Infrastructure',r'network engineer|network analyst|system administrator|systems administrator|it specialist|it support|desktop support|infrastructure engineer|help desk|technical support')
 ]
 SKILLS={
@@ -34,12 +36,15 @@ SKILLS={
 ALIGNED={'RMF','STIG','ACAS','SCAP','Security+','NIST','Cyber risk','Technical writing','SOPs','CDRLs','Requirements traceability','Test & evaluation','Python','PowerShell','SQL','Linux','Windows','React','TypeScript','JavaScript','HTML/CSS','Git','DoD'}
 SENIOR=r'\b(senior|sr\.?|principal|staff|lead|manager|director|chief|vice president|architect|executive|head of)\b'
 EARLY=r'\b(entry.level|junior|jr\.?|associate|early career|new grad|level [12]|engineer i|analyst i|specialist i|developer i)\b'
-YEAR=r'\b(\d{1,2})(?:\s*[-–—]\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)(?:\b|\')'
+YEAR=r'\b(\d{1,2})(?:\s*(?:[-–—]|to)\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)(?:\b|\')'
 BOARDS=[('andurilindustries','Anduril'),('palantir','Palantir'),('rocketlab','Rocket Lab'),('trueanomaly','True Anomaly'),('redwire','Redwire'),('sierraware','Sierra Space'),('shieldai','Shield AI'),('ispace','ispace'),('lunaroutpost','Lunar Outpost'),('bluestaq','Bluestaq'),('canonical','Canonical'),('elastic','Elastic'),('cloudflare','Cloudflare'),('grafanalabs','Grafana Labs'),('hashicorp','HashiCorp'),('datadog','Datadog'),('huntress','Huntress'),('tenable','Tenable'),('lts','LTS'),('fivetran','Fivetran'),('relativity','Relativity'),('carbonblack','Carbon Black'),('sentinelone','SentinelOne'),('crowdstrike','CrowdStrike')]
 WORKDAY=[('ngc','wd1','Northrop_Grumman_External_Site','Northrop Grumman'),('motorolasolutions','wd5','Careers','Motorola Solutions'),('leidos','wd5','External','Leidos'),('parsons','wd5','Search','Parsons'),('boeing','wd1','EXTERNAL_CAREERS','Boeing'),('blueorigin','wd5','BlueOrigin','Blue Origin'),('caci','wd1','External','CACI'),('gdit','wd5','External_Career_Site','GDIT'),('bentleysystems','wd5','External','Bentley Systems'),('rtx','wd5','RTX','RTX'),('l3harris','wd5','L3Harris','L3Harris')]
 LEVER=[('truezerotech','True Zero Technologies'),('reversinglabs','ReversingLabs'),('sophos','Sophos'),('vanta','Vanta'),('cgsfederal','Contact Government Services'),('TrilogyFederal','Trilogy Federal')]
 ASHBY=[('openai','OpenAI'),('ramp','Ramp'),('notion','Notion'),('drata','Drata'),('vanta','Vanta'),('chainguard','Chainguard'),('tailscale','Tailscale')]
-CITIES=['Colorado Springs','Denver','Seattle','Keyport','Chicago','Schaumburg','Remote']
+CITIES=['Colorado Springs','Denver','Seattle','Bellevue','Keyport','Chicago','Schaumburg','Remote']
+BOARDS += [('accenturefederalservices','Accenture Federal Services'),('trace3','Trace3'),('grvty','GRVTY'),('alphasense','AlphaSense'),('raft','Raft'),('darkwolfsolutions','Dark Wolf Solutions')]
+LEVER += [('cscgeneration-2','CSC Generation')]
+WORKDAY += [('kbr','wd5','KBR_Careers','KBR')]
 
 def date_today(): return datetime.datetime.now(ZoneInfo('America/Denver')).date()
 def get(url,payload=None,as_json=True,headers=None):
@@ -54,16 +59,58 @@ def lines(s):
     s=html.unescape(str(s or ''))
     s=re.sub(r'<(?:br\s*/?|/p|/div|/li|/h[1-6]|/ul|/ol|/tr)\s*>','\n',s,flags=re.I)
     return [clean(x) for x in re.split(r'\n|[•▪]',s) if clean(x)]
-def region(loc,mode=''):
-    loc=str(loc or '');mode=str(mode or '')
-    if re.search(r'\b(?:remote|home.based|work from home|virtual)\b',loc+' '+mode,re.I) and not re.search(r'\b(?:hybrid|no remote|non.remote|not remote|on.site|onsite|remote sensing)\b',loc+' '+mode,re.I):
-        # A remote region is restricted to US-compatible listings, and not explicitly foreign.
-        if not re.search(r'\b(?:Canada|UK|United Kingdom|Europe|EMEA|India|Germany|Australia|APAC|Philippines|Brazil|Mexico|France|Poland)\b',loc,re.I):
-            return 'REMOTE'
-    # Exclude clearly out-of-metro cities from state-abbreviation matches.
-    if re.search(r'\b(Peoria|Springfield|Champaign|Urbana|Rockford|Decatur|Carbondale|Spokane|Yakima|Walla Walla|Tri.Cities|Richland|Kennewick|Pasco|Grand Junction|Durango|Pueblo)\b',loc,re.I) and not re.search(r'Chicago|Seattle|Colorado Springs|Denver',loc,re.I):return None
-    return next((k for k,v in REGIONS.items() if re.search(v,loc,re.I)),None)
-def track(title): return next((k for k,v in TRACKS if re.search(v,title,re.I)),None)
+def regions_for(loc,mode=''):
+    loc=str(loc or '');mode=str(mode or '');joined=loc+' '+mode
+    if re.search(r'\bremote\b|work from home|home.based|telecommut|fully virtual',joined,re.I) and not re.search(r'\bhybrid\b|no remote|not remote|non.remote|on.site|onsite|remote sensing',joined,re.I):
+        if re.search(r'\b(?:Canada|UK|United Kingdom|Europe|EMEA|India|Germany|Australia|APAC|Philippines|Brazil|Mexico|France|Poland)\b',loc,re.I) and not re.search(r'United States|\bUSA?\b|North America|Worldwide',loc,re.I):return []
+        if re.search(r'\b(?:residence required|must reside|based in Atlanta|Pacific time zone residence required|Colorado excluded|not available in Colorado)\b',loc,re.I):return []
+        return ['REMOTE']
+    found=set()
+    for part in re.split(r';|\s+\|\s+|\s+·\s+|\s+or\s+|\n',loc):
+        if re.search(r'Washington\s*,?\s*(?:D\.?\s*C\.?|District of Columbia)|\bDistrict of Columbia\b',part,re.I):continue
+        explicit=[k for k,pat in [('CO',r'\bColorado\b|\bCO\b'),('WA',r'\bWashington(?: State)?\b|\bWA\b'),('IL',r'\bIllinois\b|\bIL\b')] if re.search(pat,part,re.I)]
+        if not explicit and re.search(r',\s*(?:CA|TX|OR|OH|KY|UT|AZ|VA|GA|NY|MA|FL|AL|MD|NV|MI|IN|WI|NJ|Canada|UK)\b',part,re.I):continue
+        for key,pat in REGIONS.items():
+            if explicit and REGION_STATE[key] not in explicit:continue
+            if not explicit and re.fullmatch(r'\s*Aurora\s*',part,re.I):continue
+            if re.search(pat,part,re.I):found.add(key)
+    return [k for k in REGIONS if k in found]
+def region(loc,mode=''):return next(iter(regions_for(loc,mode)),None)
+EXCLUDE_TITLE=r'\b(?:recruiter|recruiting|talent acquisition|sourcer|sales|account executive|business development|security guard|security officer|physical security|internship|intern|co.op|candidate pool|talent community|university talent|mechanical engineer|electrical engineer|civil engineer|RF engineer|embedded|firmware|radar|sensor fusion|(?:target )?tracking|space imaging|battlespace awareness|scientific software|real.time systems|mainframe|commvault|litigation|eDiscovery|discovery (?:IT|business)|autonomy|flight software|rust|quantitative|machine learning|computer vision|perception engineer|data scientist|site reliability|DevOps engineer)\b'
+def track(title,description=''):
+    t=title or ''
+    if re.search(EXCLUDE_TITLE,t,re.I) and not re.search(r'information (?:systems? )?security officer|\bisso\b|cybersecurity',t,re.I):return None
+    if re.search(r'\b(?:soc|siem)\b|cyber|infosec|information security|information assurance|\bisse\b|\bisso\b|\brmf\b|\bgrc\b|security controls|vulnerability|incident (?:response|analyst)|security compliance|security analyst|security operations analyst|security engineer',t,re.I):return 'Cybersecurity / InfoSec'
+    if re.search(r'network engineer|network analyst|systems? administrator|it specialist|it support|desktop support|infrastructure engineer|help desk|technical support',t,re.I):return 'IT / Infrastructure'
+    return next((k for k,v in TRACKS if re.search(v,t,re.I)),None)
+SKILLS.update({
+ 'Mission analysis':r'mission analysis|mission assurance|mission analyst',
+ 'Configuration management':r'configuration management|configuration control|configuration analyst|baseline management',
+ 'Vulnerability management':r'vulnerability management|vulnerability scanning|vulnerability assessment',
+ 'POA&M':r'\bpoa\s*&\s*m\b|plan of action and milestones',
+ 'Security+':r'security\s*\+|\biat (?:level )?ii\b',
+ 'DOORS':r'\bdoors\b','Cameo':r'\bcameo\b','Kubernetes':r'\bkubernetes\b|\bk8s\b','CI/CD':r'ci\s*/\s*cd|continuous integration',
+ 'FrameMaker':r'framemaker','Technical orders':r'technical orders?|\bto 00-5',
+ 'Java / C#':r'\bjava\b|c#','Splunk':r'\bsplunk\b',
+ 'MATLAB / STK':r'\bmatlab\b|\bstk\b',
+ 'Incident response':r'incident response|incident handling|incident responder',
+})
+PROJECT={'React','TypeScript','JavaScript','HTML/CSS'}
+PROFESSIONAL=(ALIGNED-PROJECT)|{'Mission analysis','Configuration management','Vulnerability management','POA&M'}
+PATHS={
+ 'Cybersecurity / InfoSec':('Direct experience','Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.'),
+ 'Technical documentation':('Direct experience','Lead with technical documentation, procedural guides, CDRLs, requirements traceability and stakeholder review.'),
+ 'Systems / Test':('Systems transition','Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.'),
+ 'Software / Front-end':('Development transition','Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.'),
+ 'IT / Infrastructure':('Adjacent pathway','Lead with Windows/Linux, troubleshooting, security configuration and scripting.'),
+}
+# National occupational wage percentiles, not an offer, local estimate or clearance premium.
+PAY_REFERENCE={
+ 'Technical documentation':('Technical Writers','$57k–71k/yr','27-3042.00'),
+ 'Cybersecurity / InfoSec':('Information Security Analysts','$75k–98k/yr','15-1212.00'),
+ 'Software / Front-end':('Web Developers','$48k–64k/yr','15-1254.00'),
+ 'IT / Infrastructure':('Computer User Support Specialists','$41k–49k/yr','15-1232.00'),
+}
 def experience_data(description):
     required=[];preferred=[];mode='required'
     for line in lines(description):
@@ -72,6 +119,7 @@ def experience_data(description):
         parts=re.split(r'(?<=[.;])\s+|\s+[|]\s+',line)
         for part in parts:
             if not re.search(YEAR,part,re.I): continue
+            if re.search(r'years (?:ago|of (?:company|history|innovation|excellence|service to)|in business)|for (?:over|more than) \d+ years|graduat.{0,45}(?:within|past|last)',part,re.I):continue
             dest=preferred if mode=='preferred' or re.search(r'\b(preferred|desired|a plus|nice to have)\b',part,re.I) else required
             dest.append(part[:300])
     return list(dict.fromkeys(required))[:12],list(dict.fromkeys(preferred))[:8]
@@ -80,6 +128,8 @@ def required_years(requirements):
     for s in requirements:
         # For degree alternatives, select the bachelor's clause rather than the master's lower threshold.
         clauses=re.split(r'\s+(?:OR|or)\s+|\s*;\s*',s)
+        if re.search(r'bachelor',s,re.I) and re.search(r'without (?:a )?degree',s,re.I):
+            clauses=[re.split(r',?\s+or\s+\d+\s*years?\s+without',s,flags=re.I)[0]]
         bs=[c for c in clauses if re.search(r"bachelor|\bB\.?S\.?\b",c,re.I) and re.search(YEAR,c,re.I)]
         if bs: search=bs[0]
         elif len(clauses)>1 and re.search(r'\b(?:master|doctoral|degree|education)\b',s,re.I): search=clauses[0]
@@ -88,43 +138,53 @@ def required_years(requirements):
         if vals: estimates.append(max(vals))
     return max(estimates,default=None)
 def evaluate(job):
-    t=job.get('title',''); cat=job.get('track') or track(t)
+    t=job.get('title','');cat=job.get('track') if job.get('track')=='Climbing industry' else track(t)
     req=job.get('requiredYears')
-    if not isinstance(req,int): req=required_years(job.get('experience',[]))
-    skills=job.get('skills',[]); matches=[s for s in skills if s in ALIGNED]
-    cl=' '.join(job.get('clearance',[]))
-    early=bool(re.search(EARLY,t,re.I)); senior=bool(re.search(SENIOR,t,re.I)) and not early
-    score={'Cybersecurity / InfoSec':72,'Technical documentation':73,'Systems / Test':65,'Software / Front-end':59,'IT / Infrastructure':53}.get(cat,45)
-    score+=min(16,len(matches)*3)+(8 if early else 0)+(6 if req is not None and req<=2 else 0)
-    if re.search(r'front.end|web developer|ui developer',t,re.I): score+=7
-    if job.get('state')=='CO' and re.search(r'Colorado Springs|Peterson|Schriever',job.get('location',''),re.I): score+=3
-    if re.search(r'\bsecret\b',cl,re.I) and not re.search(r'top secret|ts/sci',cl,re.I): score+=4
-    flags=[]
-    if senior: flags.append('Senior or leadership role')
-    if req is not None and req>=5: flags.append('Experience requirement '+str(req)+'+ years')
-    elif req is not None and req>=3 and cat=='Software / Front-end': flags.append('3+ years of professional development experience')
-    elif req is not None and req>=4: flags.append('4+ years of relevant experience')
-    if 'polygraph' in cl.lower() and not re.search(r'polygraph\s*(?:not required|none)',cl,re.I): flags.append('Verify polygraph requirement')
-    if re.search(r'(?:within|past|last)\s+(?:the\s+)?(?:12 months|one year|1 year|24 months|two years|2 years).{0,60}(?:graduat|degree)|(?:graduat|degree).{0,80}(?:within|past|last)\s+(?:the\s+)?(?:12 months|one year|1 year|24 months|two years|2 years)',job.get('about','')+' '+' '.join(job.get('requirements',[])),re.I):
-        flags.append('Recent-graduate eligibility window; confirm before applying')
-    if re.search(r'(?:pursuing|currently enrolled).{0,65}(?:recently completed|recent graduate)|(?:recently completed|recent graduate).{0,80}(?:degree|bachelor|master)',job.get('about','')+' '+' '.join(job.get('requirements',[])),re.I):
-        flags.append('Recent-graduate eligibility window; confirm before applying')
-    if job.get('fitCaution'): flags.append(job['fitCaution'])
-    if flags: band='stretch';score=min(score,64)
-    elif job.get('leadType') in ('directory','indexed') or re.search(r'active.*(?:ts/sci|top secret)|(?:ts/sci|top secret).*required',cl,re.I) or (req is None and not early): band='verify';score=min(score,75)
-    elif score>=73: band='recommended';score=min(score,96)
-    else: band='verify';score=min(score,74)
-    if cat=='Software / Front-end' and band!='stretch' and not early and req is None: band='verify';score=min(score,65)
+    if not isinstance(req,int):req=required_years(job.get('experience',[]))
+    if req is None: req=required_years([v for v in job.get('requirements',[]) if re.search(r'\b(?:years?|yrs?)\b',v,re.I) and not re.search(r'preferred|desired|nice to have',v,re.I)])
+    text=' '.join([t,job.get('about',''),*job.get('requirements',[]),*job.get('experience',[])])
+    skills=list(dict.fromkeys([*job.get('skills',[]),*[k for k,v in SKILLS.items() if re.search(v,text,re.I)]]))
+    pro=[k for k in skills if k in PROFESSIONAL];project=[k for k in skills if k in PROJECT];growth=[k for k in skills if k not in PROFESSIONAL|PROJECT]
+    cl=' '.join(job.get('clearance',[]));early=bool(re.search(EARLY,t,re.I))
+    places=regions_for(job.get('location',''),job.get('workplace',''))
+    flags=[];checks=[]
+    score={'Technical documentation':82,'Cybersecurity / InfoSec':81,'Systems / Test':72,'Software / Front-end':61,'IT / Infrastructure':57}.get(cat,45)
+    score+=min(24,len(pro)*3)+min(12,len(project)*3)+(7 if early else 0)+(6 if req is not None and req<=2 else 0)
+    if cat=='Systems / Test' and re.search(r'test|verification|requirements|mission analyst',t,re.I):score+=9
+    if cat=='Software / Front-end':
+        if not early and not project and req is None:flags.append('Specialized development outside the target transition')
+        if re.search(r'front[ -]?end|web developer|ui developer|application developer',t,re.I):score+=10
+        if not project and not early:score-=10;checks.append('Confirm entry-level development requirements and relevant stack')
+        if re.search(r'personal projects|portfolio|coursework',text,re.I) and early:score+=10
+        if req==2:checks.append('Two years requested; confirm projects can count toward professional development experience')
+    if re.search(r'\b(?:senior|sr\.?|principal|staff|lead|manager|director|chief|architect|engineer iii|engineer iv|level [345])\b',t,re.I) and not early:flags.append('Senior or leadership role')
+    if req is not None and (req>=5 or (cat=='Software / Front-end' and req>=3)):flags.append(str(req)+'+ years of required experience')
+    elif req is not None and req>=4:flags.append('4+ years of relevant experience')
+    elif req==3:checks.append('Confirm three-year minimum and which related experience counts')
+    if re.search(r'polygraph',cl,re.I) and not re.search(r'polygraph\s*(?:not required|none)',cl,re.I):flags.append('Verify polygraph requirement')
+    if re.search(r'(?:(?:graduat|degree|school).{0,80}(?:within|past|last)|(?:within|past|last).{0,20}(?:12 months|24 months|one year|1 year|two years|2 years).{0,60}(?:graduat|degree))|currently enrolled|currently pursuing',text,re.I):flags.append('Recent-graduate eligibility window or enrollment requirement; confirm before applying')
+    if cat=='Software / Front-end' and (re.search(r'\b(?:backend|back.end|platform engineer|distributed systems|data engineer|cloud engineer|sre|devops)\b',t,re.I) and not early):flags.append('Specialized development outside the target transition')
+    if cat=='Systems / Test' and re.search(r'\b(?:mechanical|structural|electrical|RF|antenna|hardware design)\b',t,re.I):flags.append('Specialized engineering outside target experience')
+    if job.get('fitCaution'):checks.append(job['fitCaution'])
+    if cat=='Cybersecurity / InfoSec' and re.search(r'(?i)hands.on (?:SOC|security operations)|direct alert triage',text):
+        checks.append('Verify hands-on alert triage and SOC tooling requirements');score-=9
+    if cl:checks.append('Confirm clearance, access and eligibility with the employer')
+    if req is None:checks.append('Minimum years not extracted; review mandatory qualifications')
+    if cat=='Cybersecurity / InfoSec' and re.search(r'cryptography|penetration|offensive|cloud security|application security|infrastructure security',t,re.I):
+        score-=13;checks.append('Specialist cybersecurity skills may exceed current experience; verify hands-on requirements')
+    if cat in ('Systems / Test','Software / Front-end') and growth:checks.append('Confirm required versus preferred new tools')
+    band='stretch' if flags else 'verify' if job.get('leadType') in ('directory','indexed') or re.search(r'\b(?:ts(?:/sci)?|top secret)\b',cl,re.I) or req is None or (cat=='Software / Front-end' and req==2) or req==3 or any('hands-on alert triage' in x for x in checks) or (cat=='Systems / Test' and any(k in growth for k in ('MBSE','DOORS','Cameo','MATLAB / STK'))) or score<76 else 'recommended'
     if cat=='Climbing industry':
-        band='watch';score=55
-        if re.search(r'routesett|route sett',t,re.I):score+=28
-        elif re.search(r'coach|instructor|youth|team',t,re.I):score+=20
-        if job.get('salary'):score+=5
-        if re.search(r'Colorado Springs',job.get('location',''),re.I):score+=5
-        score=min(96,score)
-    return dict(job,track=cat,requiredYears=req,score=score,fitBand=band,fitCautions=flags,matchedSkills=matches[:8])
+        band='watch';score=55+(28 if re.search(r'routesett|route sett',t,re.I) else 20 if re.search(r'coach|instructor|youth|team',t,re.I) else 0)+(5 if job.get('salary') else 0)
+        flags=[];checks=[]
+    pathway,focus=PATHS.get(cat,('Industry watch',''))
+    ref=PAY_REFERENCE.get(cat)
+    if cat=='Software / Front-end' and not re.search(r'front[ -]?end|web|ui developer',t,re.I):ref=('Software Developers','$82k–105k/yr','15-1252.00')
+    if cat=='IT / Infrastructure' and not re.search(r'support|help desk',t,re.I):ref=None
+    pay=dict(occupation=ref[0],range=ref[1],url='https://www.mynextmove.org/profile/wages/'+ref[2],note='U.S. 10th–25th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer.') if ref and not job.get('salary') else None
+    return dict(job,track=cat,state=places[0] if places else None,states=places,requiredYears=req,skills=skills,score=min(96,score),profileScore=score,fitBand=band,fitCautions=list(dict.fromkeys(flags+checks)),matchedSkills=pro[:8],professionalMatches=pro[:10],projectMatches=project,growthSkills=growth[:10],pathway=pathway,applicationFocus=focus,payReference=pay)
 def make(title,company,loc,url,description,source,mode='',posted='',deadline='',category=None):
-    state=region(loc,mode);cat=category or track(title)
+    state=region(loc,mode);cat=category or track(title,description)
     if not state or not cat or not title or not company or not str(url).startswith('https://'): return None
     if re.search(r'\b(internship|intern|director|chief|vice president|executive)\b',title,re.I): return None
     desc=clean(description)
@@ -134,7 +194,7 @@ def make(title,company,loc,url,description,source,mode='',posted='',deadline='',
     skills=[s for s,p in SKILLS.items() if re.search(p,desc,re.I)]
     salary=re.search(r'\$[\d,]+(?:\.\d{1,2})?\s*(?:[-–—]|to)\s*\$?\s*[\d,]+(?:\.\d{1,2})?(?:\s*(?:per hour|/hr|hourly|annually))?|\$[\d,]+(?:\.\d{1,2})?\s*(?:/hr|per hour|hourly|/hour|per year|annually)',desc,re.I)
     detail_lines=[l[:280] for l in lines(description) if re.search(r'\b(?:required|minimum|bachelor|certification|experience|clearance|qualifications)\b',l,re.I)][:10]
-    states=list(dict.fromkeys(r for part in str(loc).split(';') if (r:=region(part,mode)))) or [state]
+    states=regions_for(loc,mode)
     return evaluate(dict(title=title,company=company,state=state,states=states,location=loc,workplace=mode or ('Remote' if state=='REMOTE' else ''),url=url,track=cat,about=desc[:650],salary=salary.group() if salary else '',clearance=clear,experience=required,preferredExperience=preferred,requirements=detail_lines,skills=skills,source=source,posted=posted,deadline=deadline,checked=date_today().isoformat()))
 def greenhouse(spec):
     slug,company=spec; rows=get('https://boards-api.greenhouse.io/v1/boards/'+slug+'/jobs?content=true')['jobs']
@@ -190,28 +250,51 @@ def job_schema(page):
                 if isinstance(x,dict) and (x.get('@type')=='JobPosting' or isinstance(x.get('@type'),list) and 'JobPosting' in x['@type']):return x
         except (ValueError,AttributeError,TypeError):pass
     return {}
+CLOSED_PATTERN=r'job (?:posting |you are trying to apply for )?(?:is no longer active|is no longer available|has been filled|is closed)|no longer accepting applications|position (?:has been filled|is no longer available|is no longer open)|job you are looking for (?:is no longer available|has expired)|this job has expired'
+def visible_html(page):return re.sub(r'<(script|style|noscript|svg)\b[^>]*>.*?</\1\s*>',' ',page,flags=re.I|re.S)
+def posting_from_page(company,link,title,page):
+    visible=visible_html(page)
+    if re.search(CLOSED_PATTERN,clean(visible),re.I):return None
+    d=job_schema(page)
+    if d:
+        loc,mode=schema_location(d)
+        return make(d.get('title',title),company,loc,link,d.get('description',''),'Employer careers · structured posting',mode,posted=str(d.get('datePosted',''))[:10],deadline=str(d.get('validThrough',''))[:10])
+    # Safe fallback for known static employer detail pages. Never promote directory results.
+    host=urllib.parse.urlsplit(link).netloc.lower()
+    if host not in ('jobs.l3harris.com','www.caci.jobs','jobs.saic.com','careers.leidos.com','careers-i2xisys.icims.com','nexone.applicantpro.com'):return None
+    rows=lines(visible);normal=lambda x:re.sub(r'[^a-z0-9]+',' ',x.lower()).strip()
+    wanted=normal(title)
+    headings=[i for i,x in enumerate(rows) if wanted and (wanted==normal(x) or wanted in normal(x) and len(x)<len(title)+80)]
+    if not headings:return None
+    i=headings[0];near=' '.join(rows[max(0,i-5):i+14])
+    places=[]
+    for key,pattern in REGIONS.items():
+        m=re.search(pattern,near,re.I)
+        if m and re.search(r'\b(?:'+REGION_STATE[key]+r'|'+{'CO':'Colorado','WA':'Washington','IL':'Illinois'}[REGION_STATE[key]]+r')\b',near,re.I):places.append(m.group()+', '+REGION_STATE[key])
+    if not places:return None
+    body='\n'.join(rows[i:]);content=clean(body)
+    if not re.search(r'qualifications|requirements|what we are looking for',content,re.I) or not re.search(r'apply now|apply for this position|submit application|apply today|apply on|apply online|apply for job',content,re.I):return None
+    mode='Hybrid' if re.search(r'hybrid work|hybrid schedule|potential for remote work: hybrid',content,re.I) else 'On-site' if re.search(r'potential for remote work: on-site|on.site',near,re.I) else ''
+    return make(title,company,'; '.join(places),link,body,'Employer careers · public job posting',mode)
 def employer_page(spec):
     company,url=spec;page=get(url,as_json=False);parser=Links();parser.feed(page);out=[];seen=set()
     for href,title in parser.links:
         link=urllib.parse.urljoin(url,href)
-        if not track(title) or link in seen or not re.search(r'/jobs/\d+[\-/]|/job/\w|/jobs/[\w-]+-[0-9a-f]{8}-',link): continue
+        if not track(title) or link in seen or not re.search(r'/jobs/\d+(?:[./\-/?]|$)|/job/\w|/jobs/[\w-]+-[0-9a-f]{8}-|/[0-9A-Fa-f]{32}/job/',link):continue
         if urllib.parse.urlsplit(link).netloc!=urllib.parse.urlsplit(url).netloc:continue
         if re.search(SENIOR,title,re.I) and not re.search(EARLY,title,re.I):continue
         seen.add(link)
-        if len(seen)>12:break
-        try:
-            page=get(link,as_json=False)
-            if re.search(r'this job posting is no longer active|no longer accepting applications|this position has been filled',clean(page),re.I):continue
-            d=job_schema(page)
-            if not d:continue
-            locations=d.get('jobLocation',[]);locations=locations if isinstance(locations,list) else [locations]
-            loc='; '.join(', '.join(str(a.get(k,'')) for k in ('addressLocality','addressRegion','addressCountry') if a.get(k)) for x in locations if isinstance(x,dict) for a in [x.get('address',{})] if isinstance(a,dict))
-            mode='Remote' if d.get('jobLocationType')=='TELECOMMUTE' else ''
-            if mode and not loc:
-                loc='United States · remote' if 'United States' in str(d.get('applicantLocationRequirements','')) or 'US' in str(d.get('applicantLocationRequirements','')) else 'Remote · location restrictions not stated'
-            out.append(make(d.get('title',title),company,loc,link,d.get('description',''),'Employer careers · structured posting',mode,posted=str(d.get('datePosted',''))[:10],deadline=str(d.get('validThrough',''))[:10]))
+        if len(seen)>18:break
+        try:out.append(posting_from_page(company,link,title,get(link,as_json=False)))
         except Exception as e:print(company,'detail',type(e).__name__)
     return out
+def refresh_seed(spec):
+    company,url,title=spec
+    page=get(url,as_json=False)
+    if re.search(CLOSED_PATTERN,clean(visible_html(page)),re.I):return [{'url':url,'closed':True}]
+    # Only employer pages qualify for a refreshed verification timestamp. Indexed ones expire as dated research.
+    item=posting_from_page(company,url,title,page)
+    return [item] if item else []
 # Public postings only: never log into job boards or infer jobs from generic directories.
 # Restricted providers remain reachable through the targeted search links in Career.
 GYM_BOARDS=[
@@ -375,18 +458,18 @@ def job_order(j,today=None):
     order={'recommended':0,'verify':1,'stretch':2,'watch':3}
     try: urgency=max(0,8-(datetime.date.fromisoformat(j.get('deadline','')[:10])-today).days)
     except (ValueError,TypeError):urgency=0
-    return (order.get(j.get('fitBand'),3),{'directory':2,'indexed':1}.get(j.get('leadType'),0),-j['score']-.5*urgency,j['title'].lower())
+    return (order.get(j.get('fitBand'),3),-j.get('profileScore',j['score'])+4*(j.get('leadType')=='indexed')-.5*urgency,j['title'].lower())
 def select(jobs):
     unique={};urls=set()
     for row in jobs:
         if row.get('leadType')=='directory':continue
         j=evaluate(row);k=j['company'].lower(),re.sub(r'[^a-z0-9]+',' ',j['title'].lower()).strip(),j['state']
-        if not j['track']:continue
+        if not j['track'] or not j['state']:continue
         if j['track']!='Climbing industry':
             req=j.get('requiredYears')
             # Hard mismatches do not consume one of ten slots: senior leadership,
             # a new-grad cohort window, or substantial required professional tenure.
-            if any('Senior or leadership' in f or 'Recent-graduate eligibility' in f for f in j.get('fitCautions',[])):continue
+            if any('Senior or leadership' in f or 'Recent-graduate eligibility' in f or 'outside target experience' in f or 'outside the target transition' in f for f in j.get('fitCautions',[])):continue
             if isinstance(req,int) and (req>=5 or (j['track']=='Software / Front-end' and req>=3)):continue
         if k not in unique or job_order(j)<job_order(unique[k]):unique[k]=j
     result=[]
@@ -401,25 +484,28 @@ def main():
     now=datetime.datetime.now(ZoneInfo('America/Denver'));today=now.date()
     dest=Path('public/data/careers.json');seed=Path('public/data/career-leads.json')
     old=json.loads(dest.read_text()) if dest.exists() else {}
-    pages=[('SAIC','https://jobs.saic.com/search/jobs/in/'+city) for city in ('colorado-springs','seattle','chicago')]
-    pages += [('Leidos','https://careers.leidos.com/search/cfm15/'+city+'/jobs') for city in ('colorado-springs','seattle','keyport','chicago')]
-    pages += [('KBR','https://kbr.wd5.myworkdayjobs.com/kbr_careers'),('Peraton','https://careers-peraton.icims.com/jobs/search'),('BAE Systems','https://jobs.baesystems.com/global/en/search-results')]
+    pages=[('SAIC','https://jobs.saic.com/search/jobs/in/'+city) for city in ('colorado-springs','denver','seattle','chicago')]
+    pages += [('Leidos','https://careers.leidos.com/search/cfm15/'+city+'/jobs') for city in ('colorado-springs','denver','seattle','keyport','chicago')]
+    pages += [('I2X Technologies','https://careers-i2xisys.icims.com/jobs/search'),('NexOne','https://nexone.applicantpro.com/jobs/'),('CACI','https://www.caci.jobs/locations/colorado/jobs/'),('L3Harris','https://jobs.l3harris.com/search/?q=Colorado+Springs'),('Peraton','https://careers-peraton.icims.com/jobs/search'),('BAE Systems','https://jobs.baesystems.com/global/en/search-results')]
     tasks=[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,c)) for b in WORKDAY for c in CITIES]+[(employer_page,b) for b in pages]+[(gym_board,b) for b in GYM_BOARDS]+[(remotive,('Remotive',))]
-    queries=['cyber security','technical writer','systems engineer','junior software developer','IT support']
-    areas=['Colorado Springs, CO','Seattle, WA','Chicago, IL','Remote']
+    queries=['cyber security analyst','RMF ISSO','technical writer','configuration analyst','systems test engineer','junior frontend developer','junior application developer','IT support']
+    areas=['Colorado Springs, CO','Denver, CO','Seattle, WA','Chicago, IL','Remote']
     if os.getenv('ADZUNA_APP_ID') and os.getenv('ADZUNA_APP_KEY'):
         tasks += [(adzuna,(area,q)) for area in areas for q in queries]
     if os.getenv('USAJOBS_EMAIL') and os.getenv('USAJOBS_API_KEY'):
         tasks += [(usajobs,(area,q)) for area in areas for q in queries]
+    seed_rows=json.loads(seed.read_text()).get('jobs',[]) if seed.exists() else []
+    tasks += [(refresh_seed,(j['company'],j['url'],j['title'])) for j in seed_rows if j.get('leadType')!='indexed' and j.get('track')!='Climbing industry' and urllib.parse.urlsplit(j['url']).netloc in ('jobs.saic.com','careers-i2xisys.icims.com','nexone.applicantpro.com','jobs.l3harris.com','www.caci.jobs','careers.leidos.com')]
     with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:results=list(pool.map(collect_task,tasks))
-    jobs={j['url']:j for ok,rows in results for j in rows if live_enough(j,today)}
+    closed={j['url'] for _,rows in results for j in rows if j.get('closed')}
+    jobs={j['url']:j for ok,rows in results for j in rows if not j.get('closed') and live_enough(j,today)}
     if seed.exists():
         for j in json.loads(seed.read_text()).get('jobs',[]):
-            if live_enough(j,today):jobs.setdefault(j['url'],j)
+            if j['url'] not in closed and live_enough(j,today):jobs.setdefault(j['url'],j)
     # On incomplete collections retain recently checked rows only, with their original dates.
     if not all(ok for ok,_ in results):
         for j in old.get('jobs',[]):
-            if live_enough(j,today):jobs.setdefault(j['url'],j)
+            if j['url'] not in closed and live_enough(j,today):jobs.setdefault(j['url'],j)
     selected=select(jobs.values())
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(dict(date=today.isoformat(),updated=now.isoformat(),checked=sum(ok for ok,_ in results),total=len(results),collectionNote='Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.',jobs=selected),indent=2)+'\n')
