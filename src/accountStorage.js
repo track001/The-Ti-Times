@@ -18,13 +18,17 @@ function schedule(delay){clearTimeout(timer);if(session)timer=setTimeout(()=>{en
 function clearAccount(message=''){epoch++;clearTimeout(timer);session=null;cache.clear();persist();publish('signed-out',message)}
 const oauth=new URLSearchParams(location.hash.slice(1));
 export const returningFromOAuth=oauth.has('access_token');
+const WHITEBOARD_RETURN=STORE+':whiteboard-return';
+export const returningFromWhiteboardOAuth=(()=>{try{const at=Number(sessionStorage.getItem(WHITEBOARD_RETURN));const returning=returningFromOAuth||oauth.has('error')||oauth.has('error_description');if(returning)sessionStorage.removeItem(WHITEBOARD_RETURN);return returning&&at>0&&Date.now()-at<15*60*1000}catch{return false}})();
+export function signInForWhiteboard(){try{sessionStorage.setItem(WHITEBOARD_RETURN,String(Date.now()))}catch{}signIn()}
+
 export function signIn(connect=false){
  const p=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL});
  if(connect){p.set('scopes',scopes);p.set('prompt','consent')}
  location.assign(URL+'/auth/v1/authorize?'+p);
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'&&path.startsWith('/rest/')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -35,7 +39,7 @@ async function hydrate(s,generation,importLegacy=false){
  cache.clear();
  for(const row of rows||[])if(valid(row.item_key)&&typeof row.payload?.value==='string')cache.set(row.item_key,row.payload.value);
  if(importLegacy){
- const legacy=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&valid(k)&&!cache.has(k))legacy.push(k)}
+ const legacy=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&valid(k)&&!k.startsWith('ti-whiteboard:')&&!cache.has(k))legacy.push(k)}
  if(legacy.length&&confirm('Import existing browser progress into '+s.user.email+'? Existing account records will not be replaced.')){
  const records=legacy.map(k=>({user_id:s.user.id,newspaper:SITE,item_key:k,payload:{value:localStorage.getItem(k)},updated_at:new Date().toISOString()}));
  await raw('/rest/v1/newspaper_desk','POST',records,s.access_token);
@@ -143,3 +147,21 @@ export const lookupNearbyAircraft=area=>request('/functions/v1/newspaper-nearby-
 
 // Global official alert feeds; no itinerary or location details are transmitted.
 export const lookupFlightAlerts=()=>request('/functions/v1/newspaper-flight-alerts','POST',{});
+
+
+// Whiteboard gallery: separate immutable snapshots, never hydrated with ordinary desk data.
+function galleryFilter(owner){
+ if(snapshot.user?.id!==owner||!owner)throw Error('Sign in to your gallery.');
+ return '/rest/v1/newspaper_whiteboard_gallery?user_id=eq.'+encodeURIComponent(owner)+'&newspaper=eq.'+SITE;
+}
+async function galleryCall(owner,path,method='GET',body){
+ const generation=epoch;
+ if(snapshot.user?.id!==owner||!owner)throw Error('Account changed');
+ const result=await request(path,method,body);
+ if(generation!==epoch||snapshot.user?.id!==owner)throw Error('Account changed');
+ return result;
+}
+export const listWhiteboardGallery=(owner,offset=0,limit=13)=>galleryCall(owner,galleryFilter(owner)+'&select=id,created_at,thumbnail&order=created_at.desc,id.desc&limit='+Math.min(13,Math.max(1,Math.floor(limit)))+'&offset='+Math.max(0,Math.floor(offset)));
+export const saveWhiteboardDrawing=(owner,{image_png,thumbnail})=>{galleryFilter(owner);return galleryCall(owner,'/rest/v1/newspaper_whiteboard_gallery','POST',{user_id:owner,newspaper:SITE,image_png,thumbnail})};
+export const loadWhiteboardDrawing=async(owner,id)=>(await galleryCall(owner,galleryFilter(owner)+'&id=eq.'+encodeURIComponent(id)+'&select=id,created_at,image_png&limit=1'))?.[0]||null;
+export const deleteWhiteboardDrawing=(owner,id)=>galleryCall(owner,galleryFilter(owner)+'&id=eq.'+encodeURIComponent(id),'DELETE');

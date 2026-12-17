@@ -4,7 +4,7 @@ import Whiteboard from './Whiteboard.jsx';
 import CompactNavigation from './CompactNavigation.jsx';
 import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
-import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
+import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,returningFromWhiteboardOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync from './DeskSync.jsx';
 import {StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
 import ManualDeskLink from './ManualDeskLink.jsx';
@@ -1061,7 +1061,7 @@ const urgent=/\b(exploited|zero.day|critical vulnerability|emergency|ransomware|
 const noise=/\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|weekly update|minor update|driver update|how to|best apps|deals|rumor|rumour)\b/i;
 return Object.entries(rules).flatMap(([category,[limit,pattern]])=>{const seen=[];return items.filter(a=>{const t=a.title||'',age=(Date.now()-Date.parse(a.published||a.date))/86400000;return a.category===category&&Number.isFinite(age)&&age>=-1&&age<=(urgent.test(t)?14:7)&&pattern.test(t)&&(!noise.test(t)||urgent.test(t))}).sort((a,b)=>Number(urgent.test(b.title))-Number(urgent.test(a.title))+(0)||Date.parse(b.published||b.date)-Date.parse(a.published||a.date)).filter(a=>{const words=new Set((a.title.toLowerCase().match(/[a-z0-9]{3,}/g)||[]));if(seen.some(s=>[...words].filter(w=>s.has(w)).length/Math.max(1,new Set([...words,...s]).size)>=.55))return false;seen.push(words);return true}).slice(0,limit)});
 }
-let lastTab=returningFromOAuth?'My Desk':'Feed';
+let lastTab=returningFromWhiteboardOAuth?'Whiteboard':returningFromOAuth?'My Desk':'Feed';
 function App() {
   const [sheepEnabled,setSheepEnabled]=useState(initialSheepEnabled);
   const [activeAtmosphere,setActiveAtmosphere]=useState(initialTiEffects);

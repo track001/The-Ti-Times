@@ -1,6 +1,7 @@
 import React,{useRef,useState,useLayoutEffect} from 'react';
 import {BOARD_WIDTH,BOARD_HEIGHT,DEFAULT_COLOR,brushWidth,canvasPoint,makeStroke,emptyDrawing,normalizeDrawing,commitDrawing,undoDrawing,redoDrawing,visibleStrokes,drawDot,drawSegment,renderDrawing,drawingFileName} from './whiteboardLogic.js';
 import './whiteboard.css';
+import WhiteboardGallery from './WhiteboardGallery.jsx';
 
 const PALETTE=[
  ['Ink','#202735'],['Red','#cf3549'],['Orange','#e18a38'],['Yellow','#e9c34a'],['Green','#42966c'],['Blue','#417fd0'],['Purple','#8655ba'],['Rose','#d681a9'],['White','#ffffff']
@@ -22,12 +23,22 @@ export default function Whiteboard({storageKey='newspaper-whiteboard',accent='#e
  const [tool,setTool]=useState('pen'),[color,setColor]=useState(DEFAULT_COLOR),[size,setSize]=useState(8);
  const [status,setStatus]=useState(''),[storageError,setStorageError]=useState(initial.error),[busy,setBusy]=useState(false);
  const visible=visibleStrokes(history).length>0;
+ const guestKey=storageKey.replace(/:[^:]+$/,':guest'),signedIn=storageKey!==guestKey;
+ const [guestDraft]=useState(()=>signedIn?loadDraft(guestKey).doc:null);
+ const guestAvailable=!!guestDraft&&visibleStrokes(guestDraft).length>0;
+
  useLayoutEffect(()=>{const ctx=canvasRef.current?.getContext('2d');if(ctx)renderDrawing(ctx,history)},[history]);
  const apply=next=>{
   if(next===historyRef.current)return;
   historyRef.current=next;setHistory(next);
   setStorageError(!saveDraft(storageKey,next));setStatus('');
  };
+ function restoreGuest(){
+  if(!guestDraft||active.current)return;
+  if(visible&&!confirm('Replace the current canvas with the guest sketch? Saved gallery drawings are unaffected.'))return;
+  apply(guestDraft);
+  setStatus('Guest sketch restored. Save it to the gallery to keep it in your account.');
+ }
  function begin(event){
   if(active.current||event.button!==0||event.isPrimary===false)return;
   const canvas=canvasRef.current,ctx=canvas?.getContext('2d');if(!ctx)return;
@@ -92,7 +103,8 @@ export default function Whiteboard({storageKey='newspaper-whiteboard',accent='#e
    <div className="wb-history"><button type="button" disabled={!history.past.length} onClick={undo}>Undo</button><button type="button" disabled={!history.future.length} onClick={redo}>Redo</button><button type="button" disabled={!visible} onClick={clear}>Clear</button></div>
   </div>
   <div className="wb-canvas-wrap"><canvas ref={canvasRef} width={BOARD_WIDTH} height={BOARD_HEIGHT} className="wb-canvas" tabIndex={0} aria-label="Drawing canvas. Draw with your mouse, touch, or stylus." onPointerDown={begin} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>Your browser does not support canvas drawing.</canvas></div>
-  <div className="wb-footer"><small>{storageError?'Draft storage unavailable. Save a PNG before leaving.':'Your current drawing and undo history stay on this browser for this newspaper and profile.'}</small><small>Ctrl/Cmd+Z to undo · Ctrl/Cmd+Shift+Z to redo</small></div>
+  <div className="wb-footer"><small>{storageError?'Draft storage unavailable. Save a PNG before leaving.':'Your current draft stays on this device. Save finished sketches to your account below.'}</small><small>Ctrl/Cmd+Z to undo · Ctrl/Cmd+Shift+Z to redo</small></div>
   {status&&<p className="wb-status" role="status">{status}</p>}
+  <WhiteboardGallery canvasRef={canvasRef} visible={visible} hasActiveStroke={()=>!!active.current} guestAvailable={guestAvailable} onRestoreGuest={restoreGuest}/>
  </section>
 }
