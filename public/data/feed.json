@@ -1,19 +1,17 @@
 {
-  "generatedAt": "2026-12-17T23:09:38.645013+00:00",
-  "collectionStartedAt": "2026-12-17T23:09:27.890147+00:00",
+  "generatedAt": "2026-12-17T23:14:38.907999+00:00",
+  "collectionStartedAt": "2026-12-17T23:14:24.819145+00:00",
   "latestArticleAt": "2026-12-17T20:30:00+00:00",
-  "successfulSources": 70,
+  "successfulSources": 72,
   "totalSources": 73,
   "failedSources": [
-    "Climbing Business Journal",
-    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1354,
-  "clusteredStoryCount": 1286,
+  "rawArticleCount": 1364,
+  "clusteredStoryCount": 1292,
   "storyCount": 68,
   "groupedStories": 10,
-  "duplicatesConsolidated": 68,
+  "duplicatesConsolidated": 72,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
