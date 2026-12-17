@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 
 import './style.css';
+import ArticleInsight,{InsightPreview,InsightDetails} from './ArticleInsight.jsx';
+import {articleInsight} from './articleInsight.js';
 import Finance from './Finance.jsx';
 import CurrentEvents from './CurrentEvents.jsx';
 
@@ -560,14 +562,15 @@ function SourceLinks({ sources }) {
 // ============================================================
 
 function NewsCard({ item, saved, onSave }) {
+  const insight=articleInsight(item);
   const color =
     PRIORITIES[item.priority]?.color ||
     PRIORITIES.informational.color;
 
   return (
     <article
-      className="news-card"
-      style={{ '--priority-color': color }}
+      className="news-card ti-reading-card"
+      style={{ '--priority-color': color,'--insight-accent':insight.accent }}
     >
       <div className="card-top">
         {item.manual?<span className="muted" style={{fontSize:12}}>Personal bookmark</span>:<Priority type={item.priority} />}
@@ -591,25 +594,16 @@ function NewsCard({ item, saved, onSave }) {
         </button>
       </div>
 
-      <div className="eyebrow">
-        {item.category}
-      </div>
-
-      <h3>{displayTitle(item.title)}</h3>
-
-      {item.summary && <p>{displayProse(item.summary)}</p>}
-      {saved&&item.note&&<p><strong>Note:</strong> {item.note}</p>}
+      <div className="ti-reading-meta"><span className="ti-reading-topic">{item.category||"Saved reading"}</span>{!item.manual&&<span>{insight.concept}</span>}</div>
+      <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{displayTitle(item.title)}</a></h3>
 
       <div className="article-meta">
         <span>{item.source}</span>
         <span>{item.manual?'Saved '+dateLabel(item.savedAt):dateLabel(item.published)}</span>
       </div>
 
-      <External href={item.url}>
-        Read original article
-      </External>
-
-      {!item.manual&&<StorySources item={item} />}
+      {item.manual?<><p>{item.summary&&displayProse(item.summary)}</p><External href={item.url}>Read original article</External></>:<><InsightPreview insight={insight}/><InsightDetails item={item} insight={insight}><StorySources item={item}/></InsightDetails></>}
+      {saved&&item.note&&<p><strong>Note:</strong> {item.note}</p>}
     </article>
   );
 }
@@ -665,65 +659,30 @@ function CompetitionCard({ event }) {
 // RESEARCH
 // ============================================================
 
-function ResearchSection({ papers }) {
-  return (
-    <section>
-      <SectionTitle
-        icon={Brain}
-        title="Research selections"
-        subtitle="Five relevant papers, selected by topic and recency."
-      />
-
-      {papers.length === 0 ? (
-        <div className="empty-state">
-          Research selections will appear after the first
-          successful research collection.
-        </div>
-      ) : (
-        <div className="research-list">
-          {papers.slice(0, 2).map((paper, index) => (
-            <article
-              className="panel"
-              key={paper.url}
-            >
-              <div className="card-top">
-                <Priority type="learning" />
-
-                <span className="eyebrow">
-                  0{index + 1} / 05
-                </span>
-              </div>
-
-              <h3>{displayTitle(paper.title)}</h3>
-
-              <div className="article-meta">
-                <span>{paper.source || 'arXiv'}</span>
-                <span>{dateLabel(paper.published)}</span>
-              </div>
-
-              <strong>TL;DR · Author abstract highlights</strong>
-              {paper.summary && <p>{displayProse(paper.summary)}</p>}
-              <ul className="research-bullets">
-                {(paper.bullets || []).map((bullet, i) => (
-                  <li key={i}>{displayProse(bullet)}</li>
-                ))}
-              </ul>
-
-              <p className="muted">Why it matters: {paper.whyItMatters || 'Review the reported result above in the context of the stated problem; broader practical impact has not been independently assessed.'}</p>
-              <External href={paper.url}>
-                Read paper
-              </External>
-            </article>
-          ))}
-        </div>
-      )}
-
-      <p className="muted">
-        Research notes are extracted from author abstracts.
-        Preprints may not have completed peer review.
-      </p>
-    </section>
-  );
+function ResearchSection({papers,saved,onSave}) {
+  const [more,setMore]=useState(false);
+  const rows=papers.slice(0,5);
+  return <section>
+    <SectionTitle icon={Brain} title="Research selections" subtitle="Up to five papers, selected by topic and recency."/>
+    {!rows.length?<div className="empty-state">Research selections will appear after the first successful research collection.</div>:<>
+      <div className="news-grid ti-research-grid">
+        {rows.slice(0,more?5:2).map(paper=>{
+          const item={...paper,category:'Research',priority:'learning'};
+          const insight=articleInsight(item);
+          const starred=saved.some(b=>sameStory(b,item)||sameDeskURL(b.url,item.url));
+          return <article className="news-card ti-reading-card" key={paper.url} style={{'--insight-accent':insight.accent}}>
+            <div className="card-top"><Priority type="learning"/><button className={'icon-button '+(starred?'starred':'')} aria-label={starred?'Remove saved paper':'Save paper'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button></div>
+            <div className="ti-reading-meta"><span className="ti-reading-topic">Research</span><span>{insight.concept}</span></div>
+            <h3><a href={paper.url} target="_blank" rel="noopener noreferrer">{displayTitle(paper.title)}</a></h3>
+            <div className="article-meta"><span>{paper.source||'arXiv'}</span><span>{dateLabel(paper.published)}</span></div>
+            <InsightPreview insight={insight}/><InsightDetails item={item} insight={insight}/>
+          </article>;
+        })}
+      </div>
+      {rows.length>2&&<button className="small-button" style={{marginTop:12}} onClick={()=>setMore(v=>!v)}>{more?'Show fewer papers':'More research picks · '+(rows.length-2)}</button>}
+    </>}
+    <p className="muted">Research notes are extracted from author abstracts. Preprints may not have completed peer review.</p>
+  </section>;
 }
 
 // ============================================================
@@ -740,7 +699,7 @@ function ComputerScienceLab(){
  return <><SectionTitle icon={Cpu} title="Computer Science Lab" subtitle="Daily degree refresher · core computing concepts"/><article className="panel learning-panel"><div className="eyebrow">{domain} · {index+1} / {CS_LESSONS.length}</div><h2>{name}</h2><label>Browse concepts <select value={index} onChange={e=>choose(Number(e.target.value))}>{CS_LESSONS.map((l,i)=><option key={l[0]} value={i}>{l[0]}</option>)}</select></label><h3>Concept summary</h3><p>{concept}</p><svg viewBox="0 0 360 100" width="100%" role="img" aria-label={diagram.join(' to ')} style={{maxWidth:540,display:'block',margin:'12px auto'}}>{diagram.map((d,i)=><g key={i}><rect x={i*120+4} y="23" width="110" height="54" rx="8" fill="#281720" stroke="#d77b91"/>{d.split(' ').reduce((lines,w)=>{if(!lines.length||lines[lines.length-1].length+w.length>16)lines.push(w);else lines[lines.length-1]+=' '+w;return lines},[]).map((line,j)=><text key={j} x={i*120+59} y={45+j*14} textAnchor="middle" fontSize="10" fill="#f2c4d0">{line}</text>)}{i<2&&<path d={`M${i*120+114} 50h10`} stroke="#e8bc69" strokeWidth="2"/>}</g>)}</svg><h3>TL;DR · Three key takeaways</h3><ul>{[b1,b2,b3].map(b=><li key={b}>{displayProse(b)}</li>)}</ul><h3>Engineering relevance</h3><p>{application}</p><h3>Knowledge check</h3><p>{question}</p><div style={{display:'grid',gap:8}}>{options.map((o,i)=><button key={o} className="small-button" aria-pressed={answer===i} onClick={()=>setAnswer(i)} style={{textAlign:'left',borderColor:answer===i?(i===correct?'#86b69a':'#f05c6e'):undefined}}>{o}</button>)}</div>{answer!==null&&<p role="status">{answer===correct?'Correct. ':'Not quite. '}{explanation}</p>}<div style={{display:'flex',gap:8,marginTop:16}}><button className="small-button" onClick={()=>choose(index-1)}>Previous concept</button><button className="small-button" onClick={()=>choose(index+1)}>Next concept</button></div></article></>
 }
 
-function LearningSection({ papers }) {
+function LearningSection({ papers,saved,onSave }) {
   const dayIndex = Math.floor(
     Date.now() / 86400000
   ) % LESSONS.length;
@@ -998,7 +957,7 @@ function LearningSection({ papers }) {
       </div>
 
       <ComputerScienceLab />
-      <ResearchSection papers={papers} />
+      <ResearchSection papers={papers} saved={saved} onSave={onSave}/>
     </>
   );
 }
@@ -1058,7 +1017,7 @@ function DailyBriefing({feed,navigate,saved,onSave,savedJobs,toggleJob}){
  const defense=unique(feed.filter(a=>a.category==='DoD · Space & Cyber'||official(a)).sort((a,b)=>Number(official(b))-Number(official(a))||newest(a,b))).slice(0,4);
  const jobs=priorityJobs(careers?.jobs);
  const highlights=['Entertainment','Cyber & Tech','AI & Emerging Technology','Climbing','Space & Aviation'].map(category=>feed.filter(a=>a.category===category&&!defense.some(b=>sameStory(a,b))).sort((a,b)=>(rank[b.priority]||0)-(rank[a.priority]||0)||newest(a,b))[0]).filter(Boolean);
- const line=a=><article className="brief-line" key={a.url}><div><div className="article-meta"><span>{a.source}</span><span>{dateLabel(a.published)}</span></div><a className="brief-headline" href={a.url} target="_blank" rel="noreferrer">{displayTitle(a.title)}</a>{a.summary&&!/^(read|open) the original/i.test(a.summary)&&<p className="brief-summary">{displayProse(a.summary)}</p>}</div><button className="icon-button" aria-label={saved.some(b=>sameStory(a,b))?'Remove saved article':'Save article'} aria-pressed={saved.some(b=>sameStory(a,b))} onClick={()=>onSave(a)}><Star size={17} fill={saved.some(b=>sameStory(a,b))?'currentColor':'none'}/></button></article>;
+ const line=a=><article className="brief-line" key={a.url}><div><div className="article-meta"><span>{a.source}</span><span>{dateLabel(a.published)}</span></div><a className="brief-headline" href={a.url} target="_blank" rel="noreferrer">{displayTitle(a.title)}</a><ArticleInsight item={a} compact/></div><button className="icon-button" aria-label={saved.some(b=>sameStory(a,b))?'Remove saved article':'Save article'} aria-pressed={saved.some(b=>sameStory(a,b))} onClick={()=>onSave(a)}><Star size={17} fill={saved.some(b=>sameStory(a,b))?'currentColor':'none'}/></button></article>;
  return <section className="daily-brief"><style>{`.daily-brief{display:grid;gap:18px}.brief-panel{border:1px solid #ef646f35;border-radius:14px;padding:clamp(14px,2vw,24px);background:linear-gradient(135deg,#ef646f08,transparent)}.brief-panel h2{margin:0;font-size:clamp(19px,2vw,24px)}.brief-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.brief-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid #8883}.brief-line:last-child{border:0}.brief-headline{font-weight:600;font-size:15px;line-height:1.45;color:inherit;text-decoration:none}.brief-headline:hover{text-decoration:underline}.brief-summary{font-size:13px;opacity:.8;margin:5px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.brief-jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.brief-job{padding:14px;border:1px solid #ef646f35;border-radius:10px;background:#ef646f06}.brief-job h3{font-size:15px;margin:8px 0}.brief-job p{font-size:12px;margin:6px 0}.brief-panel .eyebrow{margin-bottom:5px}.brief-more{font-size:12px;white-space:nowrap}`}</style><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">01 / MISSION AWARENESS</div><h2>Space Force & defense</h2></div><button className="small-button brief-more" onClick={()=>navigate('DoD · Space & Cyber')}>Full briefing <ChevronRight size={14}/></button></div>{defense.length?defense.map(line):<p className="muted">No collected defense updates available.</p>}<p className="muted" style={{fontSize:11,marginBottom:0}}>Public-source awareness only.</p></section><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">02 / CAREER PRIORITIES</div><h2>Three roles to review</h2></div><button className="small-button brief-more" onClick={()=>navigate('Career')}>All opportunities <ChevronRight size={14}/></button></div><CareerStyles/><div className="brief-jobs">{jobs.map((j,i)=><JobCard key={j.url} rank={i+1} job={j} saved={savedJobs} toggle={toggleJob} compact/>)}</div>{!jobs.length&&<p className="muted">{careers?'No matching roles in the current collection.':'Loading career priorities…'}</p>}<p className="muted" style={{fontSize:11,marginBottom:0}}>Colorado Springs first, with distinct employers where possible. Verify qualifications and posting status before applying.</p></section><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">03 / AROUND THE WORLD</div><h2>Worth a look</h2></div></div>{highlights.map(a=><div key={a.url}><button className="small-button" style={{fontSize:11,padding:'3px 8px'}} onClick={()=>navigate(a.category)}>{a.category}</button>{line(a)}</div>)}</section></section>
 }
 function Academy(){const lessons=[["Systems thinking","Define boundaries, inputs, outputs, and feedback. A system is more than its components.","Map a fictional satellite ground station and its external dependencies.","What defines what is inside a system?","System boundary"],["Lifecycle","Compare concept, development, production, operation, and retirement.","Map a monitoring tool to lifecycle stages.","Which stage establishes stakeholder needs?","Concept"],["Stakeholders","Separate stakeholder needs from design choices.","Interview fictional operators and write three needs.","Is a specific database a need or a design choice?","Design choice"],["Requirements","Write measurable shall statements with conditions and thresholds.","Specify an alert latency of at most two seconds under defined load.","What makes a requirement testable?","Measurable acceptance criteria"],["Traceability","Link needs to requirements, design, and verification evidence.","Build a three-row traceability matrix.","What detects an untested requirement?","Traceability matrix"],["Architecture","Decompose functions and allocate them to components.","Draw ingestion, analysis, and display blocks.","What connects components?","Interfaces"],["Interfaces","Specify data formats, units, timing, and error handling.","Define an API contract for synthetic telemetry.","Why specify units?","Prevent integration errors"],["MBSE","Use models as consistent representations of structure and behavior.","Sketch a block definition and activity diagram.","What does an activity diagram describe?","Behavior"],["Trade studies","Compare alternatives using weighted criteria and sensitivity analysis.","Score three designs on cost, latency, and risk.","What tests whether weights change the winner?","Sensitivity analysis"],["Probability","Use conditional probability and independence assumptions.","Calculate the chance of two independent failures.","When can probabilities be multiplied directly?","Independent events"],["Reliability","Series reliability multiplies component reliabilities; ideal parallel redundancy improves availability.","Use the reliability simulator below.","What can defeat redundant components simultaneously?","Common-cause failure"],["FMEA","Identify failure modes, effects, detection, and mitigation.","Create a failure-mode table for a fictional sensor.","What does FMEA examine?","Failure modes and effects"],["Verification","Check whether specified requirements are satisfied.","Write a test with inputs, expected results, and evidence.","Did we build the system right?","Verification"],["Validation","Check whether the system meets intended stakeholder needs.","Design an operator acceptance scenario.","Did we build the right system?","Validation"],["Risk","Estimate likelihood and consequence, assign owners, and track mitigation.","Build a risk register with three entries.","What remains after mitigation?","Residual risk"],["Configuration management","Control baselines, changes, and versioned evidence.","Create a change request and impact assessment.","What identifies an approved configuration?","Baseline"],["Defense acquisition","Relate technical reviews to lifecycle decisions and evidence.","Outline fictional SRR, PDR, and CDR exit criteria.","Which review evaluates preliminary design?","PDR"],["Cyber resilience","Integrate protection, detection, recovery, and mission continuity.","Map threats to requirements for a public fictional system.","What supports recovery after disruption?","Resilience"],["Research methods","Form a research question, hypothesis, and reproducible evaluation.","Compare two synthetic monitoring architectures.","What makes an experiment reproducible?","Documented methods and data"],["Capstone","Combine requirements, architecture, trade studies, risk, and verification.","Build a public portfolio dossier for a fictional telemetry system.","What links test evidence to requirements?","Traceability"]];const [n,N]=useState(0),[show,S]=useState(false),[done,D]=useState(()=>{try{return JSON.parse(accountStorage.getItem('ti-systems-academy')||'[]')}catch{return []}});const [rate,R]=useState(1228),[benefit,B]=useState(5250),[years,Y]=useState(3),[fees,F]=useState(0);const l=lessons[n];return <section className="panel"><h2>Systems Engineering Academy</h2><p>Work through 20 sequential lessons at your own pace. Revisit any concept, reveal the knowledge-check answer, and mark lessons complete. Progress is saved locally and included in manual cloud backups.</p><p>{done.length} / {lessons.length} completed</p><progress value={done.length} max={lessons.length}/><p><select value={n} onChange={e=>{N(Number(e.target.value));S(false)}}>{lessons.map((x,i)=><option key={i} value={i}>{i+1}. {x[0]}{done.includes(i)?' (complete)':''}</option>)}</select></p><h3>{n+1}. {l[0]}</h3><p>{l[1]}</p><h4>Practical exercise</h4><p>{l[2]}</p><h4>Knowledge check</h4><p>{l[3]}</p><button onClick={()=>S(!show)}>{show?'Hide answer':'Reveal answer'}</button>{show&&<p>{l[4]}</p>}<p><button disabled={n===0} onClick={()=>{N(n-1);S(false)}}>Previous</button> <button onClick={()=>{if(!requireAccount())return;const v=[...new Set([...done,n])];D(v);accountStorage.setItem('ti-systems-academy',JSON.stringify(v))}}>Mark complete</button> <button disabled={n===lessons.length-1} onClick={()=>{N(n+1);S(false)}}>Next lesson</button></p><h3>Graduate tuition and reimbursement planner</h3><p>CSU online M.E./M.S.: 30 credits at published $1,228 per credit ($36,840 tuition before fees). <a href="https://online.colostate.edu/degrees/systems-engineering/">Official program</a>. UCCS and Johns Hopkins: confirm current tuition directly with admissions before comparing.</p><p>Illustrative 30-credit degree; change the inputs to model any program. Employer benefits are not guaranteed.</p>{[['Tuition per credit',rate,R],['Total fees',fees,F],['Annual employer reimbursement',benefit,B],['Years of reimbursement',years,Y]].map(([label,value,set])=><label key={label} style={{display:'block'}}>{label} <input type="number" min="0" value={value} onChange={e=>set(Math.max(0,Number(e.target.value)))}/></label>)}<p>Total: ${(30*rate+fees).toLocaleString()} · Estimated employer coverage: ${Math.min(30*rate+fees,benefit*years).toLocaleString()} · Estimated personal cost: ${Math.max(0,30*rate+fees-benefit*years).toLocaleString()}</p><p>Ask HR about annual caps, preapproval, grades, eligible fees, repayment obligations, and payment timing. The $5,250 default is illustrative, not a confirmed PTS benefit.</p><h3>Application pathway</h3><p>January–February: compare admissions and prerequisites. March–April: complete core lessons and choose M.E. or M.S. May–June: request transcripts and references, draft a statement, and ask HR about funding. July–August: submit applications for the intended entry term; fall 2027 deadlines may be earlier. After acceptance: obtain written reimbursement approval and plan course loads.</p></section>}
@@ -1473,7 +1432,7 @@ function App() {
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content">
         {!['My Desk','Current Events'].includes(tab)&&<TabGuide tab={tab}/>}
-        {tab === 'Current Events' && <CurrentEvents/>}
+        {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} openDesk={()=>navigate('My Desk')}/>}
         {(tab==='My Desk')&&<><DeskSync/><details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details></>}
@@ -1734,7 +1693,7 @@ function App() {
         
 
         {tab === 'Learning' && (
-          <LearningSection papers={papers} />
+          <LearningSection papers={papers} saved={saved} onSave={toggleSaved}/>
         )}
 
         {/* PERSONAL DESK */}

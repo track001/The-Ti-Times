@@ -32,7 +32,7 @@ jobs:
         run: npm install
 
       - name: Validate career ranking
-        run: node --test tests/careerRanking.test.mjs tests/deskLinks.test.mjs tests/deskLinkAccount.test.mjs
+        run: node --test tests/careerRanking.test.mjs tests/deskLinks.test.mjs tests/deskLinkAccount.test.mjs tests/articleInsight.test.mjs
 
       - name: Build newspaper
         run: npm run build

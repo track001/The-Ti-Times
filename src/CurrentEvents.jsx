@@ -1,5 +1,8 @@
 import {displayTitle,displayProse} from './editorialTypography.js';
 import React, {useEffect, useState} from 'react';
+import {Star} from 'lucide-react';
+import ArticleInsight from './ArticleInsight.jsx';
+import {sameDeskURL} from './deskLinks.js';
 
 const DAY = 86400000;
 const dateLabel = value => {
@@ -15,7 +18,7 @@ const tones = {
 };
 const validLink = value => { try {return new URL(value).protocol === 'https:';} catch {return false;} };
 
-export default function CurrentEvents() {
+export default function CurrentEvents({saved=[],onSave}) {
   const [data,setData] = useState(null);
   const [failed,setFailed] = useState(false);
   useEffect(() => {
@@ -39,16 +42,17 @@ export default function CurrentEvents() {
     {failed ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the world briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. This does not mean conditions are safe.</p> : <div style={{display:'grid',gap:12}}>
       {stories.map(story => {
         const tone = tones[story.kind] || tones.watch;
-        return <article className="panel" key={story.url} style={{margin:0,padding:'16px 18px',borderInlineStart:'3px solid '+tone.color}}>
+        const item={...story,category:"Current Events",priority:"informational"};const starred=saved.some(a=>sameDeskURL(a.url,story.url));
+        return <article className="panel ti-reading-card" key={story.url} style={{margin:0,padding:"16px 18px","--insight-accent":tone.color}}>
           <div style={{display:'flex',gap:'6px 14px',flexWrap:'wrap',alignItems:'center',fontSize:12,marginBottom:8}}>
             <strong style={{color:tone.color}}>{tone.label}</strong>
-            <span className="muted">{story.region}</span>
+            <span className="muted">{story.region}</span>{onSave&&<button className={'icon-button '+(starred?'starred':'')} style={{marginLeft:'auto'}} aria-label={starred?'Remove saved article':'Save article'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button>}
           </div>
           <h3 style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
-          {story.summary && <p style={{margin:'0 0 12px',lineHeight:1.55}}>{displayProse(story.summary)}</p>}
+          <ArticleInsight item={item}/>
           <div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
-            <a href={story.url} target="_blank" rel="noopener noreferrer">Read source ↗</a>
+            
           </div>
         </article>;
       })}
