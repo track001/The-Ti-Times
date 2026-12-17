@@ -1280,6 +1280,11 @@ function MyDesk({ saved, onSave, onRestore }) {
 // MAIN APPLICATION
 // ============================================================
 
+
+function TabGuide({tab}) {
+ const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation and related alerts. Verify operational information with official sources.","Climbing":"Explore elite ascents, routesetting, competitions and Front Range events. Select a topic and check organizer links before attending.","Gaming":"Follow releases, updates and gaming news. Use platform links and search for specific titles.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research and daily puzzles at your own pace.","My Desk":"Revisit saved articles, manage tasks and notes, and export or import saved reading. Data is stored in this browser, not synced across devices."};
+ return <details key={tab} className="panel" style={{margin:"12px 0",padding:"12px 16px",borderRadius:10}}><summary style={{cursor:"pointer",fontWeight:600}}>How to use this section</summary><p>{guides[tab]||"Explore the resources in this section and open original sources for more information."}</p><p className="muted">Morning and evening editions: collection is scheduled at 6 AM and 6 PM MST (7 AM and 7 PM MDT). GitHub Actions collects and publishes updates automatically; delays are possible. This page checks for published data every five minutes while open. Code changes may also trigger publication.</p><a href="https://github.com/track001/The-Ti-Times/actions" target="_blank" rel="noreferrer">View update history</a></details>;
+}
 function App() {
   const [config, setConfig] =
     useState(DEFAULT_CONFIG);
@@ -1659,6 +1664,7 @@ function App() {
       </nav>
 
       <div className="page-content">
+        <TabGuide tab={tab} />
 
         {/* MAIN FEED */}
 
