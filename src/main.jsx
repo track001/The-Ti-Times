@@ -1677,7 +1677,7 @@ function App() {
       </nav>
 
       <div className="page-content">
-        <TabGuide tab={tab} />
+        {tab==='My Desk'?<details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details>:<TabGuide tab={tab}/>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'My Desk' && <DeskSync/>}
         {tab === 'Career' && <CareerLab/>}
