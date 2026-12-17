@@ -1376,7 +1376,7 @@ function App() {
 
       {/* MASTHEAD */}
 
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount/><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #ef646f77',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#71334488',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk <span aria-hidden="true">↗</span></button><ShootingStars/></div></div>{!(tab==='My Desk')&&<><header className="hero">
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><div className="masthead-left" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:12,minWidth:0,maxWidth:'100%'}}><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left',display:'block'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #ef646f77',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#71334488',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk <span aria-hidden="true">↗</span></button></div><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount/><ShootingStars/></div></div>{!(tab==='My Desk')&&<><header className="hero">
         <div className="hero-content">
           <div className="eyebrow masthead-label">
 
@@ -1406,33 +1406,15 @@ function App() {
 
       </header>
 
-      {/* SECURITY+ RENEWAL */}
-
+      <section aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,150px),1fr))',gap:'8px 12px'}}>
+          <div style={{padding:'9px 12px',borderLeft:'3px solid #d98999',minWidth:0}}><small style={{display:'block',opacity:.8}}>Today's edition</small><strong style={{fontSize:15}}>{date}</strong></div>
+          <div style={{padding:'9px 12px',borderLeft:'3px solid #8cb9a4'}}><small style={{display:'block',opacity:.8}}>Collected stories</small><strong style={{fontSize:23,fontVariantNumeric:'tabular-nums'}}>{feed.length}</strong></div>
+          <div style={{padding:'9px 12px',borderLeft:'3px solid #e8bd85'}}><small style={{display:'block',opacity:.8}}>Saved articles</small><strong style={{fontSize:23,fontVariantNumeric:'tabular-nums'}}>{saved.length}</strong></div>
+        </div>
+        <div style={{marginTop:8}}><FeedFreshness updated={updated} feed={feed}/></div>
+      </section>
       {tab === 'Feed' && <RenewalBanner config={config} />}
-
-      {/* STATUS AND COLLECTION TIMESTAMPS */}
-
-      <div className="status-bar">
-        <span>
-          <CalendarDays size={14} />
-          {date}
-        </span>
-
-        <span>
-          <Radio size={14} />
-          {feed.length} stories
-        </span>
-
-        <span>
-          <Star size={14} />
-          {saved.length} saved
-        </span>
-      </div>
-
-      <FeedFreshness
-        updated={updated}
-        feed={feed}
-      />
 
       {/* NAVIGATION */}
 
