@@ -1,3 +1,4 @@
+import FlightTracker from './FlightTracker.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync from './DeskSync.jsx';
@@ -12,7 +13,7 @@ import {ArtGallery,CuratedArt} from './ArtGallery.jsx';
 import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  Satellite, Cpu, Shield,
+  Satellite, Cpu, Shield, Plane,
   Mountain, Gamepad2, BookOpen, Newspaper,
   Star, CalendarDays, Radio, Search,
   ChevronRight, ExternalLink, Terminal,
@@ -64,6 +65,7 @@ function ClimbingReference({topic}){
 const TABS = [
   { name: 'Feed', icon: Newspaper },
   { name: 'Current Events', icon: Newspaper },
+  { name: 'Flight Tracker', icon: Plane },
   { name: 'Cyber & Tech', icon: Cpu },
   { name: 'AI & Emerging Technology', icon: Cpu },
   { name: 'DoD · Space & Cyber', icon: Shield },
@@ -1431,8 +1433,9 @@ function App() {
       </nav>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content">
-        {!['My Desk','Current Events'].includes(tab)&&<TabGuide tab={tab}/>}
+        {!['My Desk','Current Events','Flight Tracker'].includes(tab)&&<TabGuide tab={tab}/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
+        {tab === 'Flight Tracker' && <FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} openDesk={()=>navigate('My Desk')}/>}
         {(tab==='My Desk')&&<><DeskSync/><details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details></>}

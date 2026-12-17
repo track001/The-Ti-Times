@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {localToUTC,localTime,emptyDesk,normalizeDesk,countdown,layovers,initialSelection,airportPlan,shoreTime,suggestedFlights,stateFor} from '../src/flightTrackerLogic.js';
+const f={id:'1',number:'UA123',from:'COS',to:'ORD',departure:'2028-01-04T16:00:00Z',arrival:'2028-01-04T18:15:00Z',callsign:'UAL123'};
+const g={id:'2',number:'UA456',from:'ORD',to:'LHR',departure:'2028-01-04T20:00:00Z',arrival:'2028-01-05T04:00:00Z'};
+const trip={id:'test',name:'Test',flights:[f,g]};
+test('airport time zones, midnight rollover and DST',()=>{assert.equal(localToUTC('2028-01-04T09:00','COS'),'2028-01-04T16:00:00.000Z');assert.equal(localToUTC('2028-01-05T04:00','LHR'),'2028-01-05T04:00:00.000Z');assert.throws(()=>localToUTC('2028-03-12T02:30','COS'));assert.throws(()=>localToUTC('2028-11-05T01:30','COS'));assert.match(localTime(f.departure,'COS'),/9:00/);});
+test('countdown expires after the final arrival',()=>{assert.equal(countdown(trip,Date.parse(f.departure)-60000),'0d 0h 1m');assert.equal(countdown(trip,Date.parse(f.departure)),'Trip in progress');assert.equal(countdown(trip,Date.parse(g.arrival)),null);});
+test('layovers and leaving time use UTC, conservative buffers',()=>{const l=layovers(trip.flights)[0];assert.equal(l.minutes,105);assert.equal(shoreTime(l,emptyDesk()),0);assert.equal(airportPlan(f,emptyDesk(),trip).leave,'2028-01-04T12:25:00.000Z');});
+test('maximum three selected, active before future; no stale active flight',()=>{const now=Date.parse('2028-01-04T17:00Z');assert.equal(stateFor(f,now),'Scheduled flight window');assert.deepEqual(initialSelection([g,f],now),['1','2']);assert.deepEqual(initialSelection([f,g],Date.parse('2028-01-05T05:00Z')),[]);assert.equal(initialSelection(Array.from({length:5},(_,i)=>({...g,id:String(i)})),now).length,3);});
+test('import validation and private trip matches',()=>{const d=normalizeDesk({...emptyDesk(),trips:[trip]});assert.equal(d.trips[0].flights.length,2);assert.equal(suggestedFlights(d.trips[0].flights,{number:'ua123'}).length,1);assert.throws(()=>normalizeDesk({...d,version:2}));assert.throws(()=>normalizeDesk({...d,trips:[{...trip,flights:[{...f,from:'ZZZ'}]}]}));});

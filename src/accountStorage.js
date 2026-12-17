@@ -134,3 +134,6 @@ export async function initializeAccount(){
 }
 function check(){if(session&&(snapshot.state==='unavailable'||expiry(session.access_token)<=Date.now()+60000))ensureSession().catch(()=>{})}
 window.addEventListener('focus',check);window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+
+// Signed-in commercial flight telemetry; the edge function verifies ownership and the scheduled window.
+export const lookupAircraft=callsigns=>request('/functions/v1/newspaper-flight-positions','POST',{callsigns});
