@@ -17,6 +17,7 @@ import {
 
 import './style.css';
 import Finance from './Finance.jsx';
+import CurrentEvents from './CurrentEvents.jsx';
 
 import {
   RenewalBanner,
@@ -56,6 +57,7 @@ function ClimbingReference({topic}){
 }
 const TABS = [
   { name: 'Feed', icon: Newspaper },
+  { name: 'Current Events', icon: Newspaper },
   { name: 'Cyber & Tech', icon: Cpu },
   { name: 'AI & Emerging Technology', icon: Cpu },
   { name: 'DoD · Space & Cyber', icon: Shield },
@@ -1448,7 +1450,8 @@ function App() {
       </nav>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content">
-        {tab!=='My Desk'&&<TabGuide tab={tab}/>}
+        {!['My Desk','Current Events'].includes(tab)&&<TabGuide tab={tab}/>}
+        {tab === 'Current Events' && <CurrentEvents/>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} openDesk={()=>navigate('My Desk')}/>}
         {(tab==='My Desk')&&<><DeskSync/><details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details></>}

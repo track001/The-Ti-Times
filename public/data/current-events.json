@@ -1,0 +1,34 @@
+{
+  "status": "collected",
+  "updated": "2026-12-17T09:00:00Z",
+  "attemptedAt": "2026-12-17T09:00:00Z",
+  "stories": [
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Gulf security tensions continue amid missile interceptions and shipping disruptions",
+      "summary": "Saudi authorities reported intercepting missiles, and a maritime monitor reported another tanker incident in the Strait of Hormuz. The monitor said that tanker’s crew was safe; the wider regional situation remains uncertain.",
+      "source": "Associated Press",
+      "published": "2026-12-17T07:14:16Z",
+      "url": "https://apnews.com/article/fe52ff71767eec4d6bbf1ddc672993aa"
+    },
+    {
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Ukraine calls for holiday ceasefires to become a step toward peace",
+      "summary": "Ukraine’s president called for the announced holiday pauses in fighting to become a step toward lasting peace. Whether they will hold remains uncertain.",
+      "source": "Reuters via ThePrint",
+      "published": "2026-12-16T20:00:00Z",
+      "url": "https://theprint.in/world/ukraines-zelenskiy-calls-for-efforts-to-support-holiday-ceasefires-as-step-to-peace/3128846/"
+    },
+    {
+      "region": "Africa",
+      "kind": "humanitarian",
+      "title": "Sudan’s hunger crisis worsens as conflict disrupts aid",
+      "summary": "Conflict, displacement and severe drought are worsening food insecurity. AP reporting describes substantial challenges for humanitarian relief and access.",
+      "source": "Associated Press",
+      "published": "2026-12-15T17:34:07Z",
+      "url": "https://apnews.com/article/24e7d8fe697eeeb9873d61d9b57ed2cc"
+    }
+  ]
+}

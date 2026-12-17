@@ -1,0 +1,134 @@
+"""Collect a small, dated, non-speculative world news briefing."""
+import concurrent.futures
+import datetime as dt
+import email.utils
+import html
+import json
+import pathlib
+import re
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+DEST = pathlib.Path(__file__).resolve().parent.parent / "public/data/current-events.json"
+SOURCES = {"apnews.com": "Associated Press", "reuters.com": "Reuters",
+           "bbc.com": "BBC", "bbc.co.uk": "BBC", "news.un.org": "UN News"}
+SITES = " OR ".join("site:" + domain for domain in SOURCES)
+LANES = {
+    "Middle East & Gulf": '(Iran OR Jordan OR "Middle East" OR Gulf OR Yemen OR Lebanon OR Iraq OR Syria OR Gaza OR Israel OR Hormuz)',
+    "Europe": '(Ukraine OR Russia OR Europe OR NATO)',
+    "Africa": '(Sudan OR Congo OR Africa OR Somalia OR Ethiopia OR Sahel)',
+    "Asia & Pacific": '(Asia OR Taiwan OR Philippines OR Japan OR Myanmar OR Afghanistan OR Pakistan OR Bangladesh OR Indonesia)',
+    "Americas": '(Americas OR Caribbean OR Haiti OR Venezuela OR Colombia OR Mexico OR Brazil OR Canada)',
+}
+EVENTS = '(ceasefire OR "peace talks" OR "aid access" OR humanitarian OR famine OR hunger OR displacement OR earthquake OR flooding OR evacuation OR disaster OR "air strikes" OR "regional tensions" OR sanctions OR "security alert")'
+EXCLUDE = re.compile(r"\b(opinion|editorial|podcast|explainer|quiz|live blog|rumou?r|world war (?:iii|3|three)|ww3|what if|could spark|could trigger|military base|air base|airbase|troop locations?|troop movements?|deployment|coordinates|weapon model|gunman|shooter|shooting|massacre|mass shooting|bombing attack|terror attack)\b", re.I)
+SENSITIVE = re.compile(r"\b(?:\d+|dozens?|hundreds?|thousands?)\s+(?:people\s+)?(?:killed|dead|injured|wounded|casualties|victims)\b|\b(?:killed|injured|wounded|slain)\s+(?:at least\s+)?\d+\b", re.I)
+CLASSES = [
+    ("diplomacy", re.compile(r"\b(ceasefires?|peace talks|truce|negotiations|peace agreement|de.escalation|diplomacy)\b", re.I), "A diplomatic development is being reported; agreements and announced pauses are not guarantees of lasting peace."),
+    ("humanitarian", re.compile(r"\b(humanitarian|famine|hunger|aid access|refugees?|displacement|food crisis|aid crisis)\b", re.I), "A civilian or humanitarian concern is being reported. Open the source for the latest information on needs and relief efforts."),
+    ("disaster", re.compile(r"\b(earthquake|floods?|flooding|evacuations?|cyclone|typhoon|wildfire|disaster)\b", re.I), "A significant emergency is being reported; local authorities and relief agencies are the appropriate sources for safety guidance."),
+    ("security", re.compile(r"\b(strikes?|conflict|clashes|military tensions|regional tensions|security alert|sanctions|interceptions?|shipping disruptions?)\b", re.I), "A regional security development is being reported. Its implications for any particular person are not established."),
+]
+
+def classify(title):
+    for kind, pattern, summary in CLASSES:
+        if pattern.search(title):
+            return kind, summary
+    return None
+
+def publisher(url):
+    host = urllib.parse.urlsplit(url).hostname or ""
+    return next((name for domain, name in SOURCES.items() if host == domain or host.endswith("." + domain)), None)
+
+def parse_feed(raw, region, now):
+    rows = []
+    for item in ET.fromstring(raw).findall("./channel/item"):
+        name = item.find("source")
+        source = publisher(name.attrib.get("url", "")) if name is not None else None
+        if not source:
+            continue
+        title = html.unescape(item.findtext("title", "")).strip()
+        if name is not None and name.text and title.endswith(" - " + name.text):
+            title = title[:-(len(name.text) + 3)].strip()
+        link = item.findtext("link", "").strip()
+        if not title or len(title) > 185 or EXCLUDE.search(title) or SENSITIVE.search(title) or urllib.parse.urlsplit(link).scheme != "https":
+            continue
+        classification = classify(title)
+        if not classification:
+            continue
+        try:
+            date = email.utils.parsedate_to_datetime(item.findtext("pubDate", "")).astimezone(dt.timezone.utc)
+        except (ValueError, TypeError, OverflowError):
+            continue
+        if not dt.timedelta(hours=-1) <= now - date <= dt.timedelta(days=4):
+            continue
+        kind, summary = classification
+        rows.append({"region": region, "kind": kind, "title": title, "summary": summary,
+                     "source": source, "published": date.isoformat(), "url": link})
+    return rows
+
+def collect_lane(region, query, now):
+    q = f"{query} {EVENTS} ({SITES}) when:4d"
+    u = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; DailyBriefing/1.0)"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return parse_feed(response.read(2_000_000), region, now)
+
+def tokens(title):
+    return set(re.findall(r"[a-z]{4,}", title.lower())) - {"says", "with", "from", "after", "over", "that", "this", "amid", "have", "about"}
+
+def select(rows):
+    selected = []
+    def score(row):
+        return (dt.datetime.fromisoformat(row["published"]), row["kind"] != "diplomacy")
+    middle = sorted((r for r in rows if r["region"] == "Middle East & Gulf"), key=score, reverse=True)
+    others = sorted((r for r in rows if r["region"] != "Middle East & Gulf"), key=score, reverse=True)
+    # A relevant regional report if available, then two distinct global developments.
+    for row in middle + others:
+        if any(row["region"] == old["region"] or row["url"] == old["url"] or
+               len(tokens(row["title"]) & tokens(old["title"])) / max(1, len(tokens(row["title"]) | tokens(old["title"]))) >= .5
+               for old in selected):
+            continue
+        selected.append(row)
+        if len(selected) == 3:
+            break
+    return selected
+
+def main():
+    now = dt.datetime.now(dt.timezone.utc)
+    candidates = []
+    try:
+        previous = json.loads(DEST.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(LANES)) as pool:
+        jobs = {pool.submit(collect_lane, region, query, now): region for region, query in LANES.items()}
+        for job in concurrent.futures.as_completed(jobs):
+            try:
+                candidates.extend(job.result())
+            except Exception as exc:
+                print(f"{jobs[job]}: collection unavailable ({type(exc).__name__})")
+    # Keep recent previously collected items if a source query is temporarily unavailable.
+    if candidates:
+        recent = []
+        for row in previous.get("stories", []):
+            try:
+                if now - dt.datetime.fromisoformat(row["published"].replace("Z", "+00:00")) <= dt.timedelta(days=4):
+                    recent.append(row)
+            except (KeyError, ValueError, TypeError):
+                continue
+        # Freshly retrieved copies of the same article come first; no duplicates.
+        stories = select(candidates + recent)
+        result = {"status": "collected", "updated": now.isoformat(), "stories": stories}
+    else:
+        result = {"status": "retained", "updated": previous.get("updated"), "stories": previous.get("stories", [])[:3]}
+    result["attemptedAt"] = now.isoformat()
+    DEST.parent.mkdir(parents=True, exist_ok=True)
+    temp = DEST.with_suffix(".tmp")
+    temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(DEST)
+    print(f"Current Events: {len(result['stories'])} stories ({result['status']})")
+
+if __name__ == "__main__":
+    main()
