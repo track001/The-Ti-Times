@@ -36,6 +36,7 @@ jobs:
           python -m py_compile scripts/update_feed.py
           python -m py_compile scripts/story_tools.py
           python scripts/story_tools.py
+          python -m unittest discover -s tests
 
       - name: Collect news and research
         run: python scripts/update_feed.py
@@ -68,3 +69,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy.yml --ref main
+

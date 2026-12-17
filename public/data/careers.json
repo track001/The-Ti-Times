@@ -3,6 +3,49 @@
   "updated": "2026-12-17",
   "jobs": [
     {
+      "title": "Configuration Analyst",
+      "company": "SAIC",
+      "state": "CO",
+      "location": "Colorado Springs, CO · Hybrid",
+      "url": "https://jobs.saic.com/jobs/18563338-configuration-analyst",
+      "about": "Space Force radar sustainment program. Maintain technical baselines, contractual deliverables and versioned engineering documentation; coordinate review and acceptance.",
+      "experience": [
+        "Bachelor’s degree + 2 years"
+      ],
+      "skills": [
+        "Technical writing",
+        "CDRLs",
+        "Requirements traceability",
+        "DoD"
+      ],
+      "verified": "2026-12-17",
+      "source": "Employer careers page",
+      "salary": "$60,001–$100,000",
+      "clearance": [
+        "Active Secret"
+      ],
+      "requiredYears": 2,
+      "workplace": "Hybrid",
+      "posted": "2026-12-10",
+      "companyAbout": "Defense and federal mission integration contractor.",
+      "requirements": [
+        "Technical editing and document creation",
+        "Configuration/data management procedures and CDRL workflows",
+        "Knowledge of military configuration and data-management standards"
+      ],
+      "reviewNote": "Good overlap with technical documentation; review PLM and formal configuration management requirements.",
+      "track": "Technical documentation",
+      "score": 96,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Technical writing",
+        "CDRLs",
+        "Requirements traceability",
+        "DoD"
+      ]
+    },
+    {
       "title": "System Test Engineering",
       "company": "Cornerstone Defense",
       "state": "CO",
@@ -18,9 +61,17 @@
         "Security+",
         "testing"
       ],
-      "score": 90,
+      "score": 75,
       "verified": "2026-12-17",
-      "leadType": "directory"
+      "leadType": "directory",
+      "source": "Employer listing directory",
+      "track": "Systems / Test",
+      "requiredYears": null,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Security+"
+      ]
     },
     {
       "title": "Systems Integration & Test",
@@ -40,8 +91,145 @@
         "Security+",
         "testing"
       ],
-      "score": 82,
-      "verified": "2026-12-17"
+      "score": 55,
+      "verified": "2026-12-17",
+      "source": "Employer careers page",
+      "track": null,
+      "requiredYears": 5,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Experience requirement 5+ years"
+      ],
+      "matchedSkills": [
+        "Security+"
+      ]
+    },
+    {
+      "title": "Associate Software Test Engineer",
+      "company": "Boeing",
+      "state": "WA",
+      "location": "Kent, WA · On-site",
+      "url": "https://jobs.boeing.com/en/job/kent/associate-software-test-engineer/185/104487687152",
+      "about": "Test mission systems software, document defects and procedures, and support integration and verification in laboratory environments.",
+      "experience": [
+        "2+ years in flight test or airplane/systems integration lab test"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Requirements traceability",
+        "DoD"
+      ],
+      "verified": "2026-12-17",
+      "source": "Employer careers page",
+      "salary": "$90,950–$123,050",
+      "clearance": [
+        "Ability to obtain Secret after starting"
+      ],
+      "requiredYears": 2,
+      "workplace": "On-site",
+      "posted": "2026-12-11",
+      "deadline": "2026-12-19",
+      "companyAbout": "Aerospace and defense manufacturer.",
+      "requirements": [
+        "Bachelor’s degree",
+        "Software integration, test, verification and closed-system/lab experience",
+        "Technical assessment required"
+      ],
+      "reviewNote": "Relevant verification experience; verify specific aerospace or integration-lab requirement.",
+      "track": "Systems / Test",
+      "score": 95,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Requirements traceability",
+        "DoD"
+      ]
+    },
+    {
+      "title": "Product Data Configuration Management Specialist – Engineering",
+      "company": "Boeing",
+      "state": "WA",
+      "location": "Tukwila, WA · On-site",
+      "url": "https://jobs.boeing.com/en/job/tukwila/product-data-configuration-management-specialist-engineering/185/104487687200",
+      "about": "Maintain engineering system baselines, change histories, and traceable program documentation for the P-8 program.",
+      "experience": [
+        "Level 2: educational qualification and 1+ year related experience"
+      ],
+      "skills": [
+        "CDRLs",
+        "Requirements traceability",
+        "Technical writing",
+        "DoD"
+      ],
+      "verified": "2026-12-17",
+      "source": "Employer careers page",
+      "salary": "",
+      "clearance": [
+        "Ability to obtain US security clearance after starting"
+      ],
+      "track": "Technical documentation",
+      "requiredYears": 1,
+      "workplace": "On-site",
+      "posted": "2026-12-11",
+      "companyAbout": "Aerospace and defense manufacturer.",
+      "requirements": [
+        "Relevant education or equivalent experience",
+        "Preferred: configuration or data management, CM tools, project coordination and written communication"
+      ],
+      "reviewNote": "A bridge from documentation and traceability into systems engineering; confirm education equivalency and exact level.",
+      "score": 91,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "CDRLs",
+        "Requirements traceability",
+        "Technical writing",
+        "DoD"
+      ]
+    },
+    {
+      "title": "P-8 Mission Systems Integration and Test Engineer (Associate level)",
+      "company": "Boeing",
+      "state": "WA",
+      "location": "Tukwila, WA · On-site",
+      "url": "https://jobs.boeing.com/en/job/tukwila/p8-mission-systems-production-support-integration-and-test-engineer-associate-experienced-or-senior/185/104366587760",
+      "about": "Support aircraft mission-computing hardware and software integration, troubleshooting and production acceptance testing.",
+      "experience": [
+        "Associate level: 2+ years relevant experience"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Linux",
+        "DoD"
+      ],
+      "verified": "2026-12-17",
+      "source": "Employer careers page",
+      "salary": "",
+      "clearance": [
+        "Ability to obtain US security clearance"
+      ],
+      "requiredYears": 2,
+      "workplace": "On-site",
+      "posted": "2026-12-08",
+      "companyAbout": "Aerospace and defense manufacturer.",
+      "requirements": [
+        "Relevant STEM bachelor’s degree including Computer Science",
+        "2+ years related experience for associate level",
+        "Preferred: electronics, RF test, and lab instrumentation experience"
+      ],
+      "reviewNote": "Apply at associate level only; hardware/RF experience is a gap to review.",
+      "track": "Systems / Test",
+      "score": 88,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Linux",
+        "DoD"
+      ]
     },
     {
       "title": "Systems Engineer",
@@ -55,15 +243,62 @@
         "Active TS with SCI eligibility or TS/SCI"
       ],
       "experience": [
-        "3 years integration",
-        "2 years cloud"
+        "Bachelor’s + 4 years relevant experience",
+        "3 years hardware/software integration",
+        "2 years cloud deployment"
       ],
       "skills": [
         "Security+",
         "AWS"
       ],
+      "score": 64,
+      "verified": "2026-12-17",
+      "requiredYears": 4,
+      "source": "Employer careers page",
+      "workplace": "On-site",
+      "track": "Systems / Test",
+      "fitBand": "stretch",
+      "fitCautions": [
+        "4+ years of relevant experience"
+      ],
+      "matchedSkills": [
+        "Security+"
+      ]
+    },
+    {
+      "title": "Entry-level Software Engineer",
+      "company": "Motorola Solutions",
+      "state": "IL",
+      "location": "Chicago metro / Schaumburg, IL",
+      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Entry-level-software-engineer_R70668",
+      "salary": "",
+      "about": "Entry-level telecommunications software engineering, integration and testing. Verify the listed work location and qualifications.",
+      "clearance": [],
+      "experience": [],
+      "skills": [
+        "C/C++",
+        "Linux",
+        "Test & evaluation"
+      ],
       "score": 75,
-      "verified": "2026-12-17"
+      "verified": "2026-12-17",
+      "leadType": "indexed",
+      "track": "Software / Front-end",
+      "source": "Employer careers · Workday (indexed)",
+      "requiredYears": 0,
+      "companyAbout": "Public safety and critical communications technology.",
+      "requirements": [
+        "Early-career telecommunications software development and unit testing",
+        "C/C++ and embedded software; on-premise Linux/virtualization",
+        "Check full degree and eligibility requirements"
+      ],
+      "reviewNote": "Entry-level development pathway; embedded C/C++ rather than front-end.",
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Linux",
+        "Test & evaluation"
+      ]
     },
     {
       "title": "Cyber Defense Analyst",
@@ -80,29 +315,149 @@
       "skills": [
         "Cybersecurity"
       ],
-      "score": 88,
+      "score": 72,
       "verified": "2026-12-17",
       "leadType": "indexed",
-      "track": "Cybersecurity / InfoSec"
+      "track": "Cybersecurity / InfoSec",
+      "source": "Employer careers · Workday (indexed)",
+      "requiredYears": 3,
+      "companyAbout": "Public safety and critical communications technology.",
+      "requirements": [
+        "Bachelor’s + 36 months of experience or master’s + 12 months",
+        "Enterprise network defense and monitoring"
+      ],
+      "reviewNote": "Verify how relevant cyber and internship experience are counted; this is near the 3-year boundary.",
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": []
     },
     {
-      "title": "Entry-level Software Engineer",
-      "company": "Motorola Solutions",
-      "state": "IL",
-      "location": "Chicago metro / Schaumburg, IL",
-      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Entry-level-software-engineer_R70668",
-      "salary": "",
-      "about": "Entry-level telecommunications software engineering, integration and testing. Verify the listed work location and qualifications.",
-      "clearance": [],
-      "experience": [],
-      "skills": [
-        "Software engineering",
-        "Testing"
+      "title": "Associate Instructional Designer and Technical Writer",
+      "company": "Teaching Strategies",
+      "state": "REMOTE",
+      "location": "United States · Fully remote",
+      "url": "https://teaching-strategies.pinpointhq.com/en/postings/13d9a498-c385-4b05-aa80-0d51b608d452",
+      "about": "Create user help, walkthroughs and instructional resources for educational software; improve the product support portal.",
+      "experience": [
+        "1–3 years relevant experience; substantial projects may count"
       ],
-      "score": 87,
+      "skills": [
+        "Technical writing",
+        "SOPs",
+        "HTML/CSS"
+      ],
       "verified": "2026-12-17",
-      "leadType": "indexed",
-      "track": "Software / Front-end"
+      "source": "Employer careers · Pinpoint; requirements cross-checked against indexed listing",
+      "salary": "",
+      "clearance": [],
+      "requiredYears": 1,
+      "workplace": "Fully remote",
+      "companyAbout": "Education software and digital learning products.",
+      "requirements": [
+        "Technical writing or customer education experience",
+        "Writing samples; help-center or content-management familiarity",
+        "Basic instructional design and screen-recording skills"
+      ],
+      "reviewNote": "Relevant writing and web-project experience; instructional design and product analytics are growth areas.",
+      "track": "Technical documentation",
+      "score": 96,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Technical writing",
+        "SOPs",
+        "HTML/CSS"
+      ]
+    },
+    {
+      "title": "Cybersecurity Analyst",
+      "company": "Amentum",
+      "state": "REMOTE",
+      "location": "United States · Fully remote",
+      "url": "https://www.amentumcareers.com/jobs/cybersecurity-analyst-remote-united-states-eedeb109-defc-4d56-bad5-7719d91645ce",
+      "about": "Incident-management and enterprise security operations role involving investigation, detection improvements, documentation and automation.",
+      "experience": [
+        "Bachelor’s + typically 2–3 years relevant experience"
+      ],
+      "skills": [
+        "Security+",
+        "Python",
+        "PowerShell",
+        "Linux",
+        "Windows",
+        "NIST",
+        "SIEM",
+        "Cloud"
+      ],
+      "verified": "2026-12-17",
+      "source": "Employer careers page",
+      "salary": "$68,000–$80,000",
+      "clearance": [
+        "None required"
+      ],
+      "requiredYears": 2,
+      "workplace": "Fully remote",
+      "posted": "2026-12-16",
+      "companyAbout": "Government, defense and engineering services contractor.",
+      "requirements": [
+        "Security+ or equivalent",
+        "KQL threat hunting, Azure/M365, incident response and SIEM management",
+        "US citizenship; up to 10% travel"
+      ],
+      "reviewNote": "Good certification/automation overlap; KQL, incident response and SIEM depth are potential gaps.",
+      "track": "Cybersecurity / InfoSec",
+      "score": 94,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Security+",
+        "Python",
+        "PowerShell",
+        "Linux",
+        "Windows",
+        "NIST"
+      ]
+    },
+    {
+      "title": "Cybersecurity Analyst – PII Compliance",
+      "company": "The Home Depot",
+      "state": "REMOTE",
+      "location": "Remote · based in Atlanta, GA (confirm residence rules)",
+      "url": "https://careers.homedepot.com/job/24281645/cybersecurity-analyst-pii-compliance-remote-remote/",
+      "about": "Support security compliance, audit preparation and technical control assessment; review evidence with engineering teams.",
+      "experience": [
+        "0–2 years"
+      ],
+      "skills": [
+        "Cyber risk",
+        "NIST",
+        "Test & evaluation",
+        "Technical writing"
+      ],
+      "verified": "2026-12-17",
+      "source": "Employer careers page",
+      "salary": "$80,000–$120,000",
+      "clearance": [],
+      "requiredYears": 0,
+      "workplace": "Remote · location eligibility to verify",
+      "posted": "2026-12-01",
+      "companyAbout": "Retailer with an enterprise technology and security organization.",
+      "requirements": [
+        "Bachelor’s degree or equivalent field experience",
+        "Technical evidence and control assessment experience is preferred",
+        "US work authorization"
+      ],
+      "reviewNote": "Employer says remote jobs may require proximity to an office; verify Colorado residence eligibility.",
+      "track": "Cybersecurity / InfoSec",
+      "score": 90,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Cyber risk",
+        "NIST",
+        "Test & evaluation",
+        "Technical writing"
+      ]
     },
     {
       "title": "Part-time Routesetter",
@@ -119,9 +474,14 @@
       "skills": [
         "Routesetting"
       ],
-      "score": 60,
+      "score": 51,
       "verified": "2026-12-17",
-      "track": "Climbing industry"
+      "track": "Climbing industry",
+      "source": "Employer careers page",
+      "requiredYears": 2,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": []
     },
     {
       "title": "Friday Recreation Coach",
@@ -136,10 +496,16 @@
       "skills": [
         "Coaching"
       ],
-      "score": 50,
+      "score": 48,
       "verified": "2026-12-17",
       "leadType": "directory",
-      "track": "Climbing industry"
+      "track": "Climbing industry",
+      "source": "Employer listing directory",
+      "requiredYears": null,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": []
     }
-  ]
+  ],
+  "collectionNote": "Dated employer-posting research; open the original listing before applying."
 }
