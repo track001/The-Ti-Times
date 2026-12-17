@@ -19,3 +19,12 @@ test('copy excludes a reflection unless explicitly supplied and does not alter c
  assert.ok(withResponse.includes('My reflection: We can talk later.'));
  assert.equal(shareText(c,'   '),base);assert.equal(shareText(c),base);
 });
+
+
+test('three coping groups explain all nine types and stay intact when shared',()=>{
+ const first=TOGETHER_CARDS[0];
+ assert.deepEqual(first.groups.map(g=>g.name),['Competency (1, 3, 5)','Positive outlook (2, 7, 9)','Emotional realness (4, 6, 8)']);
+ assert.ok(first.tryIt.includes('solutions')&&first.tryIt.includes('heard'));
+ for(const group of first.groups)assert.ok(shareText(first).includes(group.name+': '+group.detail));
+ for(const c of TOGETHER_CARDS.filter(c=>/^type-(one|two|three|four|five|six|seven|eight|nine)$/.test(c.id)))assert.ok(c.label.startsWith('Enneagram · ')&&c.title.startsWith('Type '));
+});

@@ -1,6 +1,6 @@
 .together-today{--together-accent:#cf9290;border:1px solid color-mix(in srgb,var(--together-accent) 50%,transparent)!important;border-radius:14px;background:linear-gradient(125deg,color-mix(in srgb,var(--together-accent) 10%,transparent),transparent 70%),var(--panel,#111318);padding:clamp(15px,2vw,21px)!important;margin:14px 0 20px;box-shadow:0 0 16px color-mix(in srgb,var(--together-accent) 8%,transparent);min-width:0;line-height:1.55}
-.together-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.together-today .together-heading h2{color:var(--together-accent);font-size:1.22rem;margin:0 0 4px}
+.together-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.together-today .together-heading h2{color:var(--together-accent);font-size:1.22rem;margin:0}
 .together-today .together-subtitle{font-size:.83rem;opacity:.74;margin:0}
 .together-kind{font-size:.77rem;opacity:.76;white-space:nowrap}
 .together-content{display:grid;gap:10px;min-width:0}
@@ -8,7 +8,7 @@
 .together-today h3{font-size:1.14rem;margin:0!important;color:inherit}
 .together-today p{font-size:.92rem;line-height:1.55;margin:0!important}
 .together-question{border:1px solid color-mix(in srgb,var(--together-accent) 40%,transparent);border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--together-accent) 7%,transparent)}
-.together-question small{font-size:.7rem;letter-spacing:.06em;color:var(--together-accent);font-weight:650}
+.together-question small{font-size:.78rem;color:var(--together-accent);font-weight:650}
 .together-today .together-question p{font-size:1rem;font-weight:550;margin:3px 0 0!important}
 .together-details{font-size:.8rem;min-width:0}
 .together-details summary,.together-library>summary{cursor:pointer;color:var(--together-accent,#cf9290);font-weight:550;padding:5px 0}
@@ -26,3 +26,6 @@
 .together-today .together-feedback{font-size:.78rem;color:var(--together-accent)}
 .together-library{--together-accent:#cf9290;margin:12px 0;min-width:0}.together-library>summary{font-size:1rem;padding:4px}
 @media(max-width:520px){.together-today{padding:14px!important}.together-actions button{flex:1 1 auto}.together-heading{gap:6px}}
+
+
+.together-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:9px;margin:2px 0}.together-group{border:1px solid color-mix(in srgb,var(--together-accent) 30%,transparent);border-radius:9px;padding:12px;background:color-mix(in srgb,var(--together-accent) 6%,transparent)}.together-group strong{font-size:.87rem;display:block;color:var(--together-accent);margin-bottom:5px}.together-today .together-group p{font-size:.84rem;line-height:1.5}.together-today .together-evidence{font-size:.78rem;opacity:.78;margin-top:8px!important}
