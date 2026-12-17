@@ -25,7 +25,7 @@ export function StorybookLamp(){
 // Independent, short walks with long pauses. Zones keep the little flock spread out.
 const pastures=[{start:.16,min:.015,max:.32,depth:4},{start:.50,min:.34,max:.66,depth:9},{start:.79,min:.68,max:.985,depth:5}];
 const between=(min,max)=>min+Math.random()*(max-min);
-function Sheep({variant,trackRef}){
+function Sheep({variant,trackRef,winter}){
  const pasture=pastures[variant];
  const initial={x:pasture.start,depth:pasture.depth,face:variant===1?-1:1,phase:'grazing',duration:0};
  const [pose,setPose]=useState(initial);
@@ -64,17 +64,36 @@ function Sheep({variant,trackRef}){
    <span className="ti-sheep-leg ti-sheep-leg-b"/>
    <span className="ti-sheep-leg ti-sheep-leg-c"/>
    <span className="ti-sheep-leg ti-sheep-leg-d"/>
-   <span className="ti-sheep-wool"><i/></span>
+   <span className="ti-sheep-wool"><i/>{winter&&<span className="ti-sheep-sweater"/>}</span>
    <span className="ti-sheep-tail"/>
    <span className="ti-sheep-head"><span className="ti-sheep-face"><i/></span><span className="ti-sheep-ear"/></span>
   </span>
  </span>;
 }
 
-export function SheepProcession(){
+// Small, freestanding colonial hand lanterns sit in the pasture, behind the flock.
+function PastureLantern({index}){
+ return <span className="ti-pasture-lantern" style={{left:[9,39,71,93][index]+'%',bottom:[12,18,14,17][index],'--lantern-delay':(-index*.8)+'s'}}>
+  <span className="ti-pasture-lantern-glow"/>
+  <span className="ti-pasture-lantern-handle"/>
+  <span className="ti-pasture-lantern-roof"/>
+  <span className="ti-pasture-lantern-glass"/>
+  <span className="ti-pasture-lantern-base"/>
+ </span>;
+}
+
+export function pastureDecor(effects=[]){
+ if(effects.includes('Snowfall'))return 'winter';
+ if(effects.includes('Shooting stars')||effects.includes('Twinkling stars'))return 'lanterns';
+ return 'plain';
+}
+
+export function SheepProcession({effects=[]}){
  const trackRef=useRef(null);
- return <div ref={trackRef} className="ti-sheep-track" aria-hidden="true">
-  {[0,1,2].map(i=><Sheep key={i} variant={i} trackRef={trackRef}/>)}
+ const decor=pastureDecor(effects);
+ return <div ref={trackRef} className="ti-sheep-track" data-pasture={decor} aria-hidden="true">
+  {decor==='lanterns'&&[0,1,2,3].map(i=><PastureLantern key={i} index={i}/>)}
+  {[0,1,2].map(i=><Sheep key={i} variant={i} trackRef={trackRef} winter={decor==='winter'}/>)}
  </div>;
 }
 

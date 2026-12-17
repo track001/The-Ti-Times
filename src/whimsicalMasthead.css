@@ -44,3 +44,24 @@
 @keyframes ti-snow-drift{from{transform:translate3d(0,-6px,0)}45%{transform:translate3d(var(--drift),45vh,0)}to{transform:translate3d(0,calc(100vh + 10px),0)}}
 @media(max-width:650px){.ti-masthead-brief{gap:4px}.ti-storybook-lamp{transform:scale(.92);transform-origin:left center;flex-basis:22px}.ti-snowfall i:nth-child(n+21){display:none}}
 @media(prefers-reduced-motion:reduce){.ti-sheep-wander,.ti-sheep-head{transition:none}.ti-sheep-leg,.ti-sheep-wool,.ti-sheep-head,.ti-sheep-tail{animation:none!important}.ti-snowfall{display:none}}
+
+/* Nordic Christmas knits dress the sheep only in snowfall. The wool remains visible around each little sweater. */
+.ti-sheep-wander{z-index:1}
+.ti-sheep-0{--knit:#a94246;--knit-shadow:#6c292f;--knit-pattern:#f6dcbd}
+.ti-sheep-1{--knit:#477559;--knit-shadow:#284c3a;--knit-pattern:#f6e2bd}
+.ti-sheep-2{--knit:#a33e50;--knit-shadow:#76283b;--knit-pattern:#e7d6b3}
+.ti-sheep-sweater{position:absolute;display:block;left:3px;top:0;width:17px;height:14px;border-radius:5px 5px 4px 4px;box-shadow:inset 0 -1px 0 var(--knit-shadow),0 .25px .5px #20161f99;background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 2px),linear-gradient(to bottom,var(--knit-shadow) 0 1px,var(--knit) 1px 3px,var(--knit-pattern) 3px 4px,var(--knit) 4px 10px,var(--knit-pattern) 10px 11px,var(--knit) 11px 13px,var(--knit-shadow) 13px);}
+.ti-sheep-sweater::before{content:'';position:absolute;top:5px;left:3px;width:11px;height:4px;background:repeating-linear-gradient(90deg,transparent 0 1px,var(--knit-pattern) 1px 2px,transparent 2px 4px);clip-path:polygon(0 50%,18% 0,36% 50%,54% 0,72% 50%,90% 0,100% 50%,90% 100%,72% 50%,54% 100%,36% 50%,18% 100%);}
+.ti-sheep-sweater::after{content:'';position:absolute;top:0;right:0;width:2px;height:14px;border-radius:0 4px 4px 0;background:repeating-linear-gradient(to bottom,var(--knit-shadow) 0 1px,var(--knit) 1px 2px);opacity:.85}
+
+/* Lanterns inspired by colonial-era tin and glass candle lanterns; no extra controls. */
+.ti-pasture-lantern{position:absolute;width:12px;height:18px;transform:translateX(-50%);z-index:0;pointer-events:none;isolation:isolate}
+.ti-pasture-lantern>span{display:block;position:absolute}
+.ti-pasture-lantern-glow{inset:-6px -10px -7px;border-radius:50%;background:radial-gradient(ellipse,#ffcb7277 0%,#e9ad5633 25%,#e9ad560b 55%,transparent 72%);animation:ti-pasture-glimmer 5.1s ease-in-out var(--lantern-delay) infinite;z-index:-1}
+.ti-pasture-lantern-handle{top:0;left:4px;width:4px;height:4px;border:.8px solid #a99a82;border-radius:50%;background:transparent}
+.ti-pasture-lantern-roof{top:3px;left:0;width:12px;height:4px;clip-path:polygon(50% 0,100% 70%,100% 100%,0 100%,0 70%);background:linear-gradient(#99907f,#4a423a 63%,#27242b)}
+.ti-pasture-lantern-glass{top:7px;left:1.5px;width:9px;height:8px;border-radius:0 0 1px 1px;background:linear-gradient(90deg,#4b3b2c 0 13%,#fdce7e 13% 43%,#634a36 43% 55%,#ffe4aa 55% 86%,#4a382b 86%);box-shadow:0 0 5px #eec58665}
+.ti-pasture-lantern-base{top:15px;left:0;width:12px;height:2px;border-radius:0 0 1px 1px;background:linear-gradient(#8b765c,#3a302e);box-shadow:0 2px 3px #1b172299}
+@keyframes ti-pasture-glimmer{0%,100%{opacity:.75}45%{opacity:.93}65%{opacity:.82}}
+@media(max-width:650px){.ti-pasture-lantern:nth-child(4){display:none}}
+@media(prefers-reduced-motion:reduce){.ti-pasture-lantern-glow{animation:none}}
