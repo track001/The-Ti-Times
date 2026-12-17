@@ -38,3 +38,26 @@ test('overhead classification uses horizontal distance and only estimates close 
  const far=projectPosition(center,270,52);assert.equal(aircraftPass({...far,track:0,speed:300,observed:now},center,now).status,'Nearby');
  let trail=addObservedTrail({},[towards],now);trail=addObservedTrail(trail,[{...towards,lat:towards.lat+.01,observed:now+60000}],now+60000);assert.equal(trail.UAL123.length,2);
 });
+
+import {tripOverview} from '../src/flightTrackerLogic.js';
+import {matchPublicRoutes} from '../supabase/functions/newspaper-nearby-aircraft/routeEnrichment.mjs';
+test('countdown identifies outbound long stay instead of a misleading round-trip loop',()=>{
+ const trip={flights:[{from:'COS',to:'ATL',departure:'2027-01-01T10:00:00Z',arrival:'2027-01-01T13:00:00Z'},{from:'ATL',to:'CTA',departure:'2027-01-01T15:00:00Z',arrival:'2027-01-02T03:00:00Z'},{from:'CTA',to:'COS',departure:'2027-01-10T07:00:00Z',arrival:'2027-01-10T22:00:00Z'}]};
+ assert.deepEqual(tripOverview(trip),{from:'COS',to:'CTA',departure:trip.flights[0].departure,mainStop:true});
+ assert.equal(tripOverview({flights:[trip.flights[0]]}).to,'ATL');
+ assert.equal(tripOverview({flights:[]}),null);
+});
+test('route enrichment only attaches plausible unique matches to filtered aircraft',()=>{
+ const flights=[{callsign:'UAL123',lat:39,lon:-104},{callsign:'DAL456',lat:39,lon:-105}];
+ const airport=(iata,lat,lon)=>({iata,lat,lon,name:iata+' Airport',location:iata});
+ const valid={callsign:'UAL123',_airports:[airport('DEN',39,-104),airport('SEA',47,-122)],plausible:true};
+ const notPlausible={...valid,callsign:'DAL456',plausible:false};
+ const other={...valid,callsign:'PRIVATE1'};
+ const enlivened=matchPublicRoutes(flights,[valid,notPlausible,other]);
+ assert.equal(enlivened[0].route.airports[1].code,'SEA');
+ assert.equal(enlivened[1].route,undefined);
+ assert.equal(enlivened.length,2);
+ assert.equal(matchPublicRoutes(flights,[valid,{...valid,_airports:[airport('DEN',39,-104),airport('COS',38,-104)]}])[0].route,undefined);
+ assert.equal(matchPublicRoutes(flights,[{...valid,_airports:[airport('DEN',39,-104),airport('SEA',999,-122)]}])[0].route,undefined);
+ assert.deepEqual(matchPublicRoutes(flights,null),flights);
+});

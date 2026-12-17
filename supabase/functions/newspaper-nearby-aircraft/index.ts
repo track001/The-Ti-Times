@@ -1,5 +1,6 @@
 // Coarse area lookup of recent public commercial passenger aircraft only.
 // No account location records, registrations, ICAO hex strings, or private-aircraft searches.
+import {matchPublicRoutes} from './routeEnrichment.mjs';
 const origin='https://track001.github.io';
 const airlines=new Set('AAL DAL UAL SWA FFT JBU ASA SKW RPA EDV ENY PDT JIA ASH QXE GJS NKS AAY HAL ACA WJA BAW VIR AFR KLM DLH SWR AUA IBE TAP SAS FIN ICE RYR EZY EJU VLG ITY AEZ UAE QTR THY SIA CPA ANA JAL EVA CAL KAL AAR THA QFA ANZ JTA CCA CES CSN HDA GFA ETD LOT EIN AZU LAN TAM CMP AMX VOI AVA TSC TUI TOM JST SVA PAL PIA MAS AXM XAX SXS BEL RJA'.split(' '));
 const recent=new Map<string,number>();
@@ -34,7 +35,16 @@ Deno.serve(async req=>{
       !Number.isFinite(a.seen_pos)||a.seen_pos<0||a.seen_pos>100||a.alt_baro==='ground'||!Number.isFinite(a.gs)||a.gs<70||(!Number.isFinite(a.alt_baro)&&!Number.isFinite(a.alt_geom)))return [];
    return [{callsign,lat:a.lat,lon:a.lon,observed:Date.now()-Math.round(a.seen_pos*1000),altitude:Number.isFinite(a.alt_baro)?a.alt_baro:a.alt_geom,speed:a.gs,track:Number.isFinite(a.track)&&a.track>=0&&a.track<360?a.track:null,type:typeof a.t==='string'&&/^[A-Z0-9]{2,5}$/.test(a.t)?a.t:''}];
   }).sort((a:any,b:any)=>((a.lat-lat)**2+(a.lon-lon)**2)-((b.lat-lat)**2+(b.lon-lon)**2)).slice(0,50);
-  const output={aircraft,source:'ADSB.lol',checkedAt:Date.now()};
+  // Route lookups use only the existing filtered aircraft coordinates, never observer coordinates.
+  // Position-only results remain available when route data is missing or the optional request fails.
+  let enriched=aircraft;
+  if(aircraft.length){
+   try{
+    const routes=await fetch('https://api.adsb.lol/api/0/routeset',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({planes:aircraft.map((a:any)=>({callsign:a.callsign,lat:a.lat,lng:a.lon}))}),signal:AbortSignal.timeout(4500)});
+    if(routes.ok)enriched=matchPublicRoutes(aircraft,await routes.json());
+   }catch{/* do not interrupt public position updates */}
+  }
+  const output={aircraft:enriched,source:'ADSB.lol',checkedAt:Date.now()};
   if(cache.size>100)cache.clear();cache.set(key,{until:now+60000,result:output});return out(output);
  }catch{return out({error:'Nearby aircraft unavailable'},503)}
 });

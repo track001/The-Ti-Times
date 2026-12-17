@@ -15,6 +15,15 @@ export const validDate=v=>{const s=String(v||'');return /^\d{4}-\d{2}-\d{2}$/.te
 export const safeCalendarURL=v=>{try{const u=new URL(v);return u.protocol==='https:'&&(u.hostname==='calendar.google.com'||u.hostname==='www.google.com'&&u.pathname==='/calendar/event')?u.href:''}catch{return ''}};
 export const tripEnd=t=>t.flights.length?Math.max(...t.flights.map(f=>Date.parse(f.arrival))):(t.endDate?Date.parse(localToUTC(t.endDate+'T23:59','COS'))+60000:-Infinity);
 export const tripStart=t=>t.flights.length?Math.min(...t.flights.map(f=>Date.parse(f.departure))):(t.startDate?Date.parse(localToUTC(t.startDate+'T00:00','COS')):Infinity);
+// The first extended stay is the outbound destination when the itinerary includes return flights.
+export function tripOverview(t){
+ const flights=t.flights||[];
+ if(!flights.length)return null;
+ const first=flights[0];
+ const stay=flights.find((f,i)=>i+1<flights.length&&f.to===flights[i+1].from&&mins(f.arrival,flights[i+1].departure)>=36*60);
+ const destination=stay?.to||first.to;
+ return {from:first.from,to:destination,departure:first.departure,mainStop:!!stay};
+}
 export function countdown(t,now){const start=tripStart(t),end=tripEnd(t);if(now>=end)return null;if(now>=start)return 'Trip in progress';let m=Math.max(0,Math.ceil((start-now)/60000));return Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h '+m%60+'m'}
 export function layovers(flights){return flights.slice(1).map((next,i)=>{const prev=flights[i];if((prev.traveler||'')!==(next.traveler||'')||prev.to!==next.from||mins(prev.arrival,next.departure)<0||mins(prev.arrival,next.departure)>36*60)return null;return {airport:next.from,arrival:prev.arrival,departure:next.departure,minutes:mins(prev.arrival,next.departure),international:airport(next.from).country!==airport(next.to).country,inboundIntl:airport(prev.from).country!==airport(prev.to).country}}).filter(Boolean)}
 export function suggestedFlights(flights,{number='',from='',to='',date=''}={}){return flights.filter(f=>(!number||f.number.includes(cleanCode(number)))&&(!from||f.from===cleanCode(from))&&(!to||f.to===cleanCode(to))&&(!date||localDate(f.departure,f.from)===date)).slice(0,8)}
