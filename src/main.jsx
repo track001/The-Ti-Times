@@ -1,4 +1,5 @@
 import FlightTracker from './FlightTracker.jsx';
+import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync from './DeskSync.jsx';
@@ -795,8 +796,10 @@ function LearningSection({ papers,saved,onSave }) {
       <SectionTitle
         icon={Brain}
         title="Daily learning"
-        subtitle="Puzzles, practical InfoSec, and certification review."
+        subtitle="Puzzles, practical InfoSec, certification review and relationship learning."
       />
+
+      <TogetherToday accent="#b8b5e7"/>
 
       <div className="puzzle-grid">
         {GAMES.map(game => (
