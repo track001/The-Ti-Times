@@ -1,24 +1,25 @@
 {
-  "generatedAt": "2026-12-17T18:29:19.277577+00:00",
-  "collectionStartedAt": "2026-12-17T18:29:09.178798+00:00",
+  "generatedAt": "2026-12-17T18:54:16.067108+00:00",
+  "collectionStartedAt": "2026-12-17T18:54:01.288200+00:00",
   "latestArticleAt": "2026-12-17T17:32:37+00:00",
-  "successfulSources": 67,
-  "totalSources": 68,
+  "successfulSources": 71,
+  "totalSources": 73,
   "failedSources": [
+    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1216,
-  "clusteredStoryCount": 1154,
-  "storyCount": 66,
-  "groupedStories": 9,
-  "duplicatesConsolidated": 62,
+  "rawArticleCount": 1363,
+  "clusteredStoryCount": 1296,
+  "storyCount": 67,
+  "groupedStories": 12,
+  "duplicatesConsolidated": 67,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
     "DoD · Space & Cyber": 3,
     "Space & Aviation": 5,
     "Climbing": 20,
-    "Entertainment": 9,
+    "Entertainment": 10,
     "Finance": 5
   },
   "retentionDays": 30,
@@ -64,6 +65,41 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
+      "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "This holiday season, Game Pass subscribers are getting a little something extra in their stockings. Starting today, a collection of Bethesda DLC is coming to XBOX Game Pass as a gift to the community. From the eerie ruins of Va’ruun’kai in Starfield to RAGE’s chaotic wasteland,...",
+      "category": "Entertainment",
+      "published": "2026-12-17T17:04:02+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAzRms4ZUpqdFZKZXcyNFNfVXRCRk1HbzRNX2g4RVV2b3lJeXpzLXB3el9UbDFZV2ZEZlE4VTczMHRybHJiZ05ocnItbzVlbS1vYUhaTjNXVi1taHZwcE9VN1VOZ3hyZld5X29kSExGQXpvNVg2OEHSAXtBVV95cUxObWZuUkhtQmhfbzU5VnFJcGJsdm85Um1UYVl1dS1fU3Vab2hiTThRSzA3UExGX2RqaFpsUW9wbVU3NU0zUXJxVUYwRG10SnJ3Tnl1M0VYcXVfcG1uaXhtdjdpdVRtNEs4SFVFTXh5aE9VM1pfNEJ0ZHN4RXc?oc=5",
+          "source": "XBOX Wire",
+          "feedSource": "Gaming official announcements",
+          "summary": "Six Bethesda DLC Packs Arrive for XBOX Game Pass XBOX Wire",
+          "category": "Entertainment",
+          "published": "2026-12-17T17:04:02+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
+          "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "This holiday season, Game Pass subscribers are getting a little something extra in their stockings. Starting today, a collection of Bethesda DLC is coming to XBOX Game Pass as a gift to the community. From the eerie ruins of Va’ruun’kai in Starfield to RAGE’s chaotic wasteland,...",
+          "category": "Entertainment",
+          "published": "2026-12-17T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "arrive bethesda packs pass six xbox"
     },
     {
       "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
@@ -129,6 +165,31 @@
       "sourceCount": 1
     },
     {
+      "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2tlZXUzSENEa3lpWG9nZy16Y3hFYTQ5NnQ1b3B5aWZtdlpmZXlGdTN2X2pxUEVGRGtmR3lDWklZVWhKOEVjak1oSTVaUTFoMVRDMnZYVHg3TG1hdDJudFd6Zm9FMmQ5Q0N2M1FjTUNTU0c1eHZpdmFtcDBhbUhGRHFIM3EyNk5YVFk0cXhSZDRRV0tWRDNqVDl3dkowdEpJMUtoUWM0RGVKTk91?oc=5",
+      "source": "IGN",
+      "feedSource": "Gaming releases and expansions",
+      "summary": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed IGN",
+      "category": "Entertainment",
+      "published": "2026-12-17T14:00:13+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2tlZXUzSENEa3lpWG9nZy16Y3hFYTQ5NnQ1b3B5aWZtdlpmZXlGdTN2X2pxUEVGRGtmR3lDWklZVWhKOEVjak1oSTVaUTFoMVRDMnZYVHg3TG1hdDJudFd6Zm9FMmQ5Q0N2M1FjTUNTU0c1eHZpdmFtcDBhbUhGRHFIM3EyNk5YVFk0cXhSZDRRV0tWRDNqVDl3dkowdEpJMUtoUWM0RGVKTk91?oc=5",
+          "source": "IGN",
+          "feedSource": "Gaming releases and expansions",
+          "summary": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed IGN",
+          "category": "Entertainment",
+          "published": "2026-12-17T14:00:13+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "gta"
+    },
+    {
       "title": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027",
       "url": "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html",
       "source": "The Hacker News",
@@ -169,6 +230,41 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
+      "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
+      "source": "Epic Games / Fortnite",
+      "feedSource": "Gaming developer news",
+      "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
+      "category": "Entertainment",
+      "published": "2026-12-17T09:11:03+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeE0zS1cxYjFIOWZuakZ4NDJfVU5TcmRPQ3B6aWhSbXJNbWc3N3ZIdll0VndFQlhKcl9LZFFiZVNQc1gxT3lhTE5RUXhSN1dWQU5acWdBR1JEck9TWlc3VUl2VndxV185bjl3eDBJN0hmenpZTUpkYjdIeW9teE9LVVZXQVM5RzhfMkE?oc=5",
+          "source": "Fortnite",
+          "feedSource": "Gaming developer news",
+          "summary": "Fortnite Winterfest 2026: There’s Snow Place Like Home Fortnite",
+          "category": "Entertainment",
+          "published": "2026-12-17T09:11:03+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
+          "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
+          "source": "Epic Games / Fortnite",
+          "feedSource": "Gaming developer news",
+          "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
+          "category": "Entertainment",
+          "published": "2026-12-17",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "fortnite"
     },
     {
       "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
@@ -318,6 +414,41 @@
       "sourceCount": 1
     },
     {
+      "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
+      "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "The release date for Mega Man: Dual Override will be on April 23rd, 2027, and pre-orders are now available on the XBOX Store. Information introduced in this blog can also be seen in the latest trailer. Please watch to discover the game’s new features and highlights! Mega Man:...",
+      "category": "Entertainment",
+      "published": "2026-12-17T02:49:02+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVGhfV0tKbWNKZldEaGNvZnBzSVJGYUFQLWpmaXREUlozOVIxY0M1WmRMYURUWmNfaHJtTlVzbWVNN0lmVWEzSGZLczZldktzMXVOY0VQZ2dNVHBiX1NSWEY4OS1pZGNIX0k4VmNlRGZ6VXd1WWJjOHR1UXRzZE4xdGU3blRFMjRISHhxY1dkNk5HaE5iOUcyRExB0gGfAUFVX3lxTE5FWUVxN1U1d1ZabThyODRHemktbkpfMWk1ZG5zUU9mQ3U4VW5CeGZod1FEa3lMdmp0NmpTblUzVGF6NzNZRWN1UFktNnI3cV9XOXlZMHdKZmVqdUlFeTc3U0EwUnlhQ0FPQXZJa0F4VllaY3cyclhDWklWRFdRRHptcnZxcTM4WGJrQ3VvdlZBQUItYXMtMzNieHplcjJkTQ?oc=5",
+          "source": "XBOX Wire",
+          "feedSource": "Gaming official announcements",
+          "summary": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S XBOX Wire",
+          "category": "Entertainment",
+          "published": "2026-12-17T02:49:02+00:00",
+          "priority": "developing"
+        },
+        {
+          "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
+          "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "The release date for Mega Man: Dual Override will be on April 23rd, 2027, and pre-orders are now available on the XBOX Store. Information introduced in this blog can also be seen in the latest trailer. Please watch to discover the game’s new features and highlights! Mega Man:...",
+          "category": "Entertainment",
+          "published": "2026-12-17T00:30:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "april dual man mega override series xbox"
+    },
+    {
       "title": "Outside Subscriptions - Climbing",
       "url": "https://news.google.com/rss/articles/CBMi4wRBVV95cUxQSk12Wm9MSnByb1UxYUNyRGgzTi1ZUFZPYnZKV1ZuN2RYVkV5SGVBLTNTYmpCTWtIS3FTeV8zNFltWGhySGFKTkxuZm1IQzJiTTIwdTFGZUx6TWxHOWYzX1EyZTlRdHhJREZuWHkzWVhhMzZjRHhkTDFpb0pOWS1DX0IwVFYtZThEaXpld25pUk5mMWs3a1czYTlYZzJzR1REN0sxZVpuUDU4Y1pGQ21TOHVrc1B6VUZjcXZYRXQzcktHTVhOcXJQWldLSmp3d04xYmNNWUlrZ1FiQkhDdEtac3BHbWdNYlB6ZVBUdWsxYlBFYWdkeXJoSjhnTWZaZFVpcy02RkVONWE2NERISkFsSkJYY3pXTkVzMGF6enlDT25oQktxMmRmMjdpZkJmX2pjVnhXQ3VBaEYxa0R0b2lLRDRZRTA2MmdVTk1veWkyU0xneXYzbFBHTnNqZFYySlRTUXJKZkdIcWJpempJVkZkLVowTE5HNjhxNm1FUzFuaklpb2hSa3pxNl9wNVpNYl9sVldJaXlRODVMbTE5MHVEOWhWVHhrTEt1ZjRlc3pDS0Z5Ym03c0JRUTNuSWo0UDhFTUFRaC1ZRks0NDJhMUVneDVhSjBQd1Q3azF0cTV3bC01dThYT0pBZnV6YU1DTjU2R3RBSE52ekVHaGF3a1k1akVBVGxUWmV4OHc0QXo2TnMzMWhsVEdEM1FKNGVGZ1NYSGdjTVdwMk93VHdJOUpka2JtdDBWY0IzeXEtNXpvQlpUcWIxZkFTamtaV0ZMOWhuTGpHeVZ0SWNkQkhJdV9CYlhtYw?oc=5",
       "source": "Climbing Magazine",
@@ -337,31 +468,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
-      "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-      "source": "Epic Games / Fortnite",
-      "category": "Entertainment",
-      "published": "2026-12-17",
-      "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
-      "priority": "informational",
-      "feedSource": "Gaming developer news",
-      "sources": [
-        {
-          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
-          "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-          "source": "Epic Games / Fortnite",
-          "category": "Entertainment",
-          "published": "2026-12-17",
-          "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
-          "priority": "informational",
-          "feedSource": "Gaming developer news"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "fortnite"
     },
     {
       "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
@@ -467,6 +573,31 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "‘Avengers: Doomsday’ streaming release date: What to know",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVUNLVFFKazdjbHdYekhzNFRnSUloZEZ4b05kSzBtZ21jQ3c3RTdrRFRaYmM4ZWdsQnRsRzRJRm5rNUlyVEdpQWpJWndDZHA2UUM2WldjcFR6NS1RcXI2UldNRWl2SWRoZEhhODBqQWFWS204QVpHdTdqWVl1a1FiQlo1YzNnTl9ibU9JN2dQUk4wUmswLUhEWUFDYWc5cVdJeVVuS212TnVjaTJibDhXTl9qUnUyZ3c?oc=5",
+      "source": "Decider",
+      "feedSource": "Avengers film discovery",
+      "summary": "‘Avengers: Doomsday’ streaming release date: What to know Decider",
+      "category": "Entertainment",
+      "published": "2026-12-16T17:30:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "‘Avengers: Doomsday’ streaming release date: What to know",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVUNLVFFKazdjbHdYekhzNFRnSUloZEZ4b05kSzBtZ21jQ3c3RTdrRFRaYmM4ZWdsQnRsRzRJRm5rNUlyVEdpQWpJWndDZHA2UUM2WldjcFR6NS1RcXI2UldNRWl2SWRoZEhhODBqQWFWS204QVpHdTdqWVl1a1FiQlo1YzNnTl9ibU9JN2dQUk4wUmswLUhEWUFDYWc5cVdJeVVuS212TnVjaTJibDhXTl9qUnUyZ3c?oc=5",
+          "source": "Decider",
+          "feedSource": "Avengers film discovery",
+          "summary": "‘Avengers: Doomsday’ streaming release date: What to know Decider",
+          "category": "Entertainment",
+          "published": "2026-12-16T17:30:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
     },
     {
       "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
@@ -667,10 +798,10 @@
       "sourceCount": 2
     },
     {
-      "title": "Alabalık • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5zS016MWlrTUdFbVkwUm5BS0xKWGNreGYxaWpiMjc3c0VWMDJNQldOa1hjeHR0RGZHTEtXRHRzN0prcHJFWGhLOVE0NFpHa2k4bnpYOEFzZkFKemtBMEJMSi1zTll2V3M2WF93eHJGSGRhQQ?oc=5",
+      "title": "Turkish Standard • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBfemtybEhnbmFWZ0NtV2JnNWNwNmdWT3l1ZjdJU0J2SjF3TTBvZF9vVGtudWxXVlotUHhERHBudnAwal9rbWpYdUFIb0J1MTFHaXVlOGdVaGhfV1NPTEFuUFRFeHpsSURfc1pUZF91aUFfZnVDVVRNallmaVM?oc=5",
       "source": "Vertical-Life | Climbing",
-      "summary": "Alabalık • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "summary": "Turkish Standard • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
       "category": "Climbing",
       "published": "2026-12-16T00:42:56+00:00",
       "priority": "informational",
@@ -683,29 +814,47 @@
           "category": "Climbing",
           "published": "2026-12-16T00:42:56+00:00",
           "priority": "informational"
+        },
+        {
+          "title": "Left Cave • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE41ZHRlS0dzVVFvSVVkMGFMUHA0X0Q3NVVFYlJVYXhIMTFrdktVcjFzSVhYWF9wQzNCNTJTOXZFMjYwd1dwMFBCQWV5MnRmXzdlRmJIeklfd3QxVU0zSWpteXBHWGg4UFlzcmFUWjd3c1VaY1E?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Left Cave • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-15T14:18:27+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Turkish Standard • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBfemtybEhnbmFWZ0NtV2JnNWNwNmdWT3l1ZjdJU0J2SjF3TTBvZF9vVGtudWxXVlotUHhERHBudnAwal9rbWpYdUFIb0J1MTFHaXVlOGdVaGhfV1NPTEFuUFRFeHpsSURfc1pUZF91aUFfZnVDVVRNallmaVM?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Turkish Standard • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-15T13:43:01+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 3
     },
     {
       "title": "Inside Roblox Reality’s First Player Preview",
       "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
       "source": "Roblox",
+      "feedSource": "Gaming developer news",
+      "summary": "Roblox announced a limited U.S. player preview of its experimental technology for photorealistic visuals in live multiplayer experiences.",
       "category": "Entertainment",
       "published": "2026-12-16",
-      "summary": "Roblox announced a limited U.S. player preview of its experimental technology for photorealistic visuals in live multiplayer experiences.",
       "priority": "informational",
-      "feedSource": "Gaming developer news",
       "sources": [
         {
           "title": "Inside Roblox Reality’s First Player Preview",
           "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
           "source": "Roblox",
+          "feedSource": "Gaming developer news",
+          "summary": "Roblox announced a limited U.S. player preview of its experimental technology for photorealistic visuals in live multiplayer experiences.",
           "category": "Entertainment",
           "published": "2026-12-16",
-          "summary": "Roblox announced a limited U.S. player preview of its experimental technology for photorealistic visuals in live multiplayer experiences.",
-          "priority": "informational",
-          "feedSource": "Gaming developer news"
+          "priority": "informational"
         }
       ],
       "sourceCount": 1,
@@ -752,27 +901,29 @@
       "sourceCount": 3
     },
     {
-      "title": "‘Avengers: Doomsday’ Could Shatter Box Office Record With $400 Million-Plus Debut, ‘Dune 3’ Eyes Huge $90 Million Launch",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeDlzc1M1RWVjd2M1NjVGX0pXaEhzM0xidTFBZEtuM3ktcU95RjJoaG1BTU41RjdkNl9vajNILWtJVkRsRE9OVG8xOVVrTVNaS2hjdmVyWDJVUXQ4RUpRazhoU00yanRxLWs4Ym8xNlNkeFJZcFhYdkw2NXZQb0hQVzV1cml3MnNCc19oaEJ0dTMwWHVQZEtKeV9NRWtuZmlmYzR3Mg?oc=5",
-      "source": "Variety",
-      "summary": "‘Avengers: Doomsday’ Could Shatter Box Office Record With $400 Million-Plus Debut, ‘Dune 3’ Eyes Huge $90 Million Launch Variety",
+      "title": "Gerard Butler’s ‘How to Train Your Dragon 2’ Officially Changes Release Date",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWmtLYUNQdzk1UXA5cXpGVGN0YWxNRl84VThoWUpaMXB2blVkQUxzUnVIcWdtSVpXbDAzbURjd3FidTZHSkVyZm50ekFZajN1ZmFpX19vQUZyYzJRcWR2WkNjakctS2ROU1h4QkUxNUJnR1YtNXdyU2NpWG1wTW5ET3Bva2t5ZDQ?oc=5",
+      "source": "Collider",
+      "feedSource": "How to Train Your Dragon film discovery",
+      "summary": "Gerard Butler’s ‘How to Train Your Dragon 2’ Officially Changes Release Date Collider",
       "category": "Entertainment",
-      "published": "2026-12-15T18:03:00+00:00",
+      "published": "2026-12-15T18:20:12+00:00",
       "priority": "developing",
       "sources": [
         {
-          "title": "‘Avengers: Doomsday’ Could Shatter Box Office Record With $400 Million-Plus Debut, ‘Dune 3’ Eyes Huge $90 Million Launch",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeDlzc1M1RWVjd2M1NjVGX0pXaEhzM0xidTFBZEtuM3ktcU95RjJoaG1BTU41RjdkNl9vajNILWtJVkRsRE9OVG8xOVVrTVNaS2hjdmVyWDJVUXQ4RUpRazhoU00yanRxLWs4Ym8xNlNkeFJZcFhYdkw2NXZQb0hQVzV1cml3MnNCc19oaEJ0dTMwWHVQZEtKeV9NRWtuZmlmYzR3Mg?oc=5",
-          "source": "Variety",
-          "summary": "‘Avengers: Doomsday’ Could Shatter Box Office Record With $400 Million-Plus Debut, ‘Dune 3’ Eyes Huge $90 Million Launch Variety",
+          "title": "Gerard Butler’s ‘How to Train Your Dragon 2’ Officially Changes Release Date",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWmtLYUNQdzk1UXA5cXpGVGN0YWxNRl84VThoWUpaMXB2blVkQUxzUnVIcWdtSVpXbDAzbURjd3FidTZHSkVyZm50ekFZajN1ZmFpX19vQUZyYzJRcWR2WkNjakctS2ROU1h4QkUxNUJnR1YtNXdyU2NpWG1wTW5ET3Bva2t5ZDQ?oc=5",
+          "source": "Collider",
+          "feedSource": "How to Train Your Dragon film discovery",
+          "summary": "Gerard Butler’s ‘How to Train Your Dragon 2’ Officially Changes Release Date Collider",
           "category": "Entertainment",
-          "published": "2026-12-15T18:03:00+00:00",
+          "published": "2026-12-15T18:20:12+00:00",
           "priority": "developing"
         }
       ],
       "sourceCount": 1,
       "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
+      "entertainmentTopic": "how-to-train-your-dragon"
     },
     {
       "title": "Text Arena: LLM Rankings & AI Model Benchmarks",
@@ -794,6 +945,31 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Introducing Trivia For You: New Trivia Every Day, Endless Topics to Explore",
+      "url": "https://news.xbox.com/en-us/2026/12/15/trivia-for-you-daily-game-pc/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "What do you know about movies, music, history, science, or sports? Whether you’re a trivia enthusiast or simply enjoy learning something new, there’s always another question waiting for you. Introducing Trivia For You by Microsoft, a new PC trivia game designed around your...",
+      "category": "Entertainment",
+      "published": "2026-12-15T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Introducing Trivia For You: New Trivia Every Day, Endless Topics to Explore",
+          "url": "https://news.xbox.com/en-us/2026/12/15/trivia-for-you-daily-game-pc/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "What do you know about movies, music, history, science, or sports? Whether you’re a trivia enthusiast or simply enjoy learning something new, there’s always another question waiting for you. Introducing Trivia For You by Microsoft, a new PC trivia game designed around your...",
+          "category": "Entertainment",
+          "published": "2026-12-15T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "day endless every explore introducing topics trivia"
     },
     {
       "title": "Trend Micro discloses data breach after NemesIIS attacks",
@@ -845,6 +1021,27 @@
         }
       ],
       "sourceCount": 2
+    },
+    {
+      "title": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBEY2otZGtlLUxMWDlHYS1QT3RRNTdxczRLS2RJWW1DaEN4dWFHZ0hjVTZQTTFEeG1aNVlVRlV1SmQ3NEhseWh1eDJZbXhXWEtmdmkwUlNxWXdVOXBlVEhKYzlPOFJRSl9zLVhhM3JmX2tBaUN4bDV6Z2Y0d2IyU0E?oc=5",
+      "source": "Gripped Climbing Magazine",
+      "summary": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG Gripped Climbing Magazine",
+      "category": "Climbing",
+      "published": "2026-12-15T15:23:30+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBEY2otZGtlLUxMWDlHYS1QT3RRNTdxczRLS2RJWW1DaEN4dWFHZ0hjVTZQTTFEeG1aNVlVRlV1SmQ3NEhseWh1eDJZbXhXWEtmdmkwUlNxWXdVOXBlVEhKYzlPOFJRSl9zLVhhM3JmX2tBaUN4bDV6Z2Y0d2IyU0E?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG Gripped Climbing Magazine",
+          "category": "Climbing",
+          "published": "2026-12-15T15:23:30+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
     },
     {
       "title": "The satellite launch market is broken—how might we fix it?",
@@ -931,54 +1128,25 @@
       "sourceCount": 1
     },
     {
-      "title": "When does the live-action How to Train Your Dragon 2 come out? Release date, cast, trailer, and more",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQM0xYMXkwWEZrRlVBWDg4ZHVienNyVVpPMWNpNVNJRmoxSnJOWXB2SXhpeEJOS2lST2Z2cHhxei1UUjJzc2dJeldoNVYxT1NOSldGQlNTUE5sdXJYMHRtNUx3RzVvSDdHUmFXOXluYWlpNGZJdkdiUWxONEJnbkl3eURB?oc=5",
-      "source": "Entertainment Weekly",
-      "summary": "When does the live-action How to Train Your Dragon 2 come out? Release date, cast, trailer, and more Entertainment Weekly",
-      "category": "Entertainment",
-      "published": "2026-12-15T06:22:10+00:00",
-      "priority": "developing",
+      "title": "Bunculuka • Primorje-Gorski Kotar, Croatia - Sportclimbing - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1WTncwbTlqY2tBSWhIV2RKSzVFTDZlYmg0blM5eUUwTzN6NTlmMTYyZS1kVWl1ZGxuNFNCbTZzWjNMYk1wWERkdjlsQjZoOFNKNGZGM1JZeWJMUF9PTURpN1U2UURJbEQ5b3BjQlNwM2RSWHQ0?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Bunculuka • Primorje-Gorski Kotar, Croatia - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-15T08:20:54+00:00",
+      "priority": "informational",
       "sources": [
         {
-          "title": "TRAILER: \"How To Train Your Dragon 2\"",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5senNWT05HNDlWM1JBVGlHRmpwWnZObnk3RTNBUkJQOUlxVFNvQ0JDbmgwQ04yVU56dUg2eWZiam5kbEpMR0pMTkFQSzAzM1MwWF93cDFMaU91N0Nmdk9xaGRwbl9lOV83cndtMEZHYkRJVjZV?oc=5",
-          "source": "Animation Scoop",
-          "summary": "TRAILER: \"How To Train Your Dragon 2\" Animation Scoop",
-          "category": "Entertainment",
-          "published": "2026-12-15T06:22:10+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "When does the live-action How to Train Your Dragon 2 come out? Release date, cast, trailer, and more",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQM0xYMXkwWEZrRlVBWDg4ZHVienNyVVpPMWNpNVNJRmoxSnJOWXB2SXhpeEJOS2lST2Z2cHhxei1UUjJzc2dJeldoNVYxT1NOSldGQlNTUE5sdXJYMHRtNUx3RzVvSDdHUmFXOXluYWlpNGZJdkdiUWxONEJnbkl3eURB?oc=5",
-          "source": "Entertainment Weekly",
-          "summary": "When does the live-action How to Train Your Dragon 2 come out? Release date, cast, trailer, and more Entertainment Weekly",
-          "category": "Entertainment",
-          "published": "2026-12-14T21:00:00+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "'How to Train Your Dragon 3' Fate Officially Addressed by Director After Sequel Trailer",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9RQy1LTF9Bbm5fZnVPRmdDaGkxTW9ielFWSXpIMEMxa2czX2NkVUhocGJHYXdOWHpicFBHZVNoN3M1WVY1NmJfaDZvV0lpLVhkWmRTMmZZR2x2dXRQZXNwcUNVd0RCQQ?oc=5",
-          "source": "MovieWeb",
-          "summary": "'How to Train Your Dragon 3' Fate Officially Addressed by Director After Sequel Trailer MovieWeb",
-          "category": "Entertainment",
-          "published": "2026-12-13T19:19:44+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Why I Don't Think They Should Have Spoiled The Big Reveal In The How To Train Your Dragon 2 Trailer",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOTVY0ODZmb19SX1Qtcno1YThvWUVIM0Q2WHNfdFV6T1Z5YVlPNmhTUkpCNTRqcWIwUjNNLUFVVEFRU01fTlZyNjNMUWh4ZDBDc2w1NmtvLTRCNlM0Z3RNa3Y4ZWxCNmlqVGxKVG54cTNKNnZzOXRicTBDLVA2RUlXdDhvMzkzV1Z4d0VKSXlLbGRDeXBLQlpQcjQ4Y1hNZ3lQaFFaRHJ3MmdaZnlKTlJIcGJBVEV3WGYyM1l6RFVJc1pzR1lWWlI0cHYxNUVPNmRU?oc=5",
-          "source": "Cinemablend",
-          "summary": "Why I Don't Think They Should Have Spoiled The Big Reveal In The How To Train Your Dragon 2 Trailer Cinemablend",
-          "category": "Entertainment",
-          "published": "2026-12-13T16:05:00+00:00",
+          "title": "Bunculuka • Primorje-Gorski Kotar, Croatia - Sportclimbing - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1WTncwbTlqY2tBSWhIV2RKSzVFTDZlYmg0blM5eUUwTzN6NTlmMTYyZS1kVWl1ZGxuNFNCbTZzWjNMYk1wWERkdjlsQjZoOFNKNGZGM1JZeWJMUF9PTURpN1U2UURJbEQ5b3BjQlNwM2RSWHQ0?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Bunculuka • Primorje-Gorski Kotar, Croatia - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-15T08:20:54+00:00",
           "priority": "informational"
         }
       ],
-      "sourceCount": 4,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "how-to-train-your-dragon"
+      "sourceCount": 1
     },
     {
       "title": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags",
@@ -1086,6 +1254,7 @@
       "title": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSE1hRl90MzlIRXdJekFwUGtLR1ZaR0o4T21uR2Y4ZjNCWV83ZXFKVVpmYkhXa2RReWxucHVKeHdkMndCMmRTVjN4dUcxNVZDZXVVQTlxblRQTmtYNDczQ2F3VUFfTmR4NmFsZXJBTlhUMFVHVEFWWDlTa2t5SXhYbFhWSHBRSGtTUGR3WFQtRGk0djBfOEZJcXlLM05oX2s?oc=5",
       "source": "The Hollywood Reporter",
+      "feedSource": "You Can See Everything film discovery",
       "summary": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026 The Hollywood Reporter",
       "category": "Entertainment",
       "published": "2026-12-14T09:46:23+00:00",
@@ -1095,6 +1264,7 @@
           "title": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026",
           "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSE1hRl90MzlIRXdJekFwUGtLR1ZaR0o4T21uR2Y4ZjNCWV83ZXFKVVpmYkhXa2RReWxucHVKeHdkMndCMmRTVjN4dUcxNVZDZXVVQTlxblRQTmtYNDczQ2F3VUFfTmR4NmFsZXJBTlhUMFVHVEFWWDlTa2t5SXhYbFhWSHBRSGtTUGR3WFQtRGk0djBfOEZJcXlLM05oX2s?oc=5",
           "source": "The Hollywood Reporter",
+          "feedSource": "You Can See Everything film discovery",
           "summary": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026 The Hollywood Reporter",
           "category": "Entertainment",
           "published": "2026-12-14T09:46:23+00:00",
@@ -1139,21 +1309,21 @@
       "title": "‘Zero A.D.’ ends Hunger Games’ three-week box office lead",
       "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
       "source": "Associated Press",
+      "feedSource": "Major movies film discovery",
+      "summary": "The AP reported that Zero A.D. displaced Sunrise on the Reaping at the domestic box office after the Hunger Games prequel led for three weeks.",
       "category": "Entertainment",
       "published": "2026-12-13T17:57:40+00:00",
-      "summary": "The AP reported that Zero A.D. displaced Sunrise on the Reaping at the domestic box office after the Hunger Games prequel led for three weeks.",
       "priority": "informational",
-      "feedSource": "Major movies film discovery",
       "sources": [
         {
           "title": "‘Zero A.D.’ ends Hunger Games’ three-week box office lead",
           "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
           "source": "Associated Press",
+          "feedSource": "Major movies film discovery",
+          "summary": "The AP reported that Zero A.D. displaced Sunrise on the Reaping at the domestic box office after the Hunger Games prequel led for three weeks.",
           "category": "Entertainment",
           "published": "2026-12-13T17:57:40+00:00",
-          "summary": "The AP reported that Zero A.D. displaced Sunrise on the Reaping at the domestic box office after the Hunger Games prequel led for three weeks.",
-          "priority": "informational",
-          "feedSource": "Major movies film discovery"
+          "priority": "informational"
         }
       ],
       "sourceCount": 1,
@@ -1261,73 +1431,6 @@
         }
       ],
       "sourceCount": 2
-    },
-    {
-      "title": "Spyro: A Realm Beyond gets its first gameplay trailer",
-      "url": "https://www.windowscentral.com/gaming/spyro-a-realm-beyond-the-game-awards-2026",
-      "source": "Windows Central",
-      "category": "Entertainment",
-      "published": "2026-12-11T09:26:43+00:00",
-      "summary": "The new gameplay trailer showed free flight and a new setting; the announced release is April 2, 2027, on consoles and PC.",
-      "priority": "informational",
-      "feedSource": "Gaming releases and expansions",
-      "sources": [
-        {
-          "title": "Spyro: A Realm Beyond gets its first gameplay trailer",
-          "url": "https://www.windowscentral.com/gaming/spyro-a-realm-beyond-the-game-awards-2026",
-          "source": "Windows Central",
-          "category": "Entertainment",
-          "published": "2026-12-11T09:26:43+00:00",
-          "summary": "The new gameplay trailer showed free flight and a new setting; the announced release is April 2, 2027, on consoles and PC.",
-          "priority": "informational",
-          "feedSource": "Gaming releases and expansions"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "spyro"
-    },
-    {
-      "title": "“Reel Rock 20:” How Climbing Films Can Foster Land Stewardship Education",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPc3czcm9fa3o5bWZhM2dzZnRXN3RETUd6LUEzTmtwTC1VdHBGd1hWc1FmSGh1NTV6TzZvUGZFdExoeHBzSEJBVHY1a3lXYnlldk56d3FOOW84dEtQVURfUnRCU0VJSEFveVJZSjVDdW51aVlCR29lWkdtMWowdWRtZUFqcnhIaVhKcVFaTXBRYktBRTcwUGk0SmNYZ05ia2dSdVJFemdRY0tPZGdFeUHSAbMBQVVfeXFMUGNvZXBYZHBCekFfWmdxX0lrdmR6RjFqTDZUcnFJVmNOLWVLdGZzcW1RWkRSdTd0c2VCXy1oTzRidER5ZU9ibWdRZkx2R210MDJPU2ExQTl5R3ZQU0NLeHI4bXZYd2F3amlWRmZvckN5ajJMOFlTQVBGbWVGd29iQVhENUxfeWlkNHpibjQ5UDZzRVhCOUhvMDdFU0FxTXI5d0JmQzlQSGxJM2FDZ3BiTTJId3c?oc=5",
-      "source": "The Catalyst",
-      "summary": "“Reel Rock 20:” How Climbing Films Can Foster Land Stewardship Education The Catalyst",
-      "category": "Climbing",
-      "published": "2026-12-11T05:47:19+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "“Reel Rock 20:” How Climbing Films Can Foster Land Stewardship Education",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPc3czcm9fa3o5bWZhM2dzZnRXN3RETUd6LUEzTmtwTC1VdHBGd1hWc1FmSGh1NTV6TzZvUGZFdExoeHBzSEJBVHY1a3lXYnlldk56d3FOOW84dEtQVURfUnRCU0VJSEFveVJZSjVDdW51aVlCR29lWkdtMWowdWRtZUFqcnhIaVhKcVFaTXBRYktBRTcwUGk0SmNYZ05ia2dSdVJFemdRY0tPZGdFeUHSAbMBQVVfeXFMUGNvZXBYZHBCekFfWmdxX0lrdmR6RjFqTDZUcnFJVmNOLWVLdGZzcW1RWkRSdTd0c2VCXy1oTzRidER5ZU9ibWdRZkx2R210MDJPU2ExQTl5R3ZQU0NLeHI4bXZYd2F3amlWRmZvckN5ajJMOFlTQVBGbWVGd29iQVhENUxfeWlkNHpibjQ5UDZzRVhCOUhvMDdFU0FxTXI5d0JmQzlQSGxJM2FDZ3BiTTJId3c?oc=5",
-          "source": "The Catalyst",
-          "summary": "“Reel Rock 20:” How Climbing Films Can Foster Land Stewardship Education The Catalyst",
-          "category": "Climbing",
-          "published": "2026-12-11T05:47:19+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Jessica Pilz Climbing 5.14d in Three Goes",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84MGZ2YVY0MlZGVldWbzdkR2NGM21tUHMycjVsS1lqZHVnQWNxb2tJSWVhSGFjd0dnOHdJUW0wTHBNaU1sakEyWjI5WjBjNlJhLTE0eTV5VnJaQlR1dHhMcFpYcnR0TXVGZmRxLW9ZcnRTbEVTQnc?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "summary": "Jessica Pilz Climbing 5.14d in Three Goes Gripped Climbing Magazine",
-      "category": "Climbing",
-      "published": "2026-12-10T21:03:52+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Jessica Pilz Climbing 5.14d in Three Goes",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84MGZ2YVY0MlZGVldWbzdkR2NGM21tUHMycjVsS1lqZHVnQWNxb2tJSWVhSGFjd0dnOHdJUW0wTHBNaU1sakEyWjI5WjBjNlJhLTE0eTV5VnJaQlR1dHhMcFpYcnR0TXVGZmRxLW9ZcnRTbEVTQnc?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "Jessica Pilz Climbing 5.14d in Three Goes Gripped Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-10T21:03:52+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
     },
     {
       "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11",
@@ -1444,31 +1547,6 @@
       "sourceCount": 1
     },
     {
-      "title": "A New Era of BioShock Begins Now",
-      "url": "https://newsroom.2k.com/news/a-new-era-of-bioshock-begins-now",
-      "source": "2K Newsroom",
-      "category": "Entertainment",
-      "published": "2026-12-10",
-      "summary": "2K revealed a remake of the first BioShock, targeting early 2028, and an entirely new entry, BioShock Memento Mori, still in development.",
-      "priority": "informational",
-      "feedSource": "Gaming official studio announcements",
-      "sources": [
-        {
-          "title": "A New Era of BioShock Begins Now",
-          "url": "https://newsroom.2k.com/news/a-new-era-of-bioshock-begins-now",
-          "source": "2K Newsroom",
-          "category": "Entertainment",
-          "published": "2026-12-10",
-          "summary": "2K revealed a remake of the first BioShock, targeting early 2028, and an entirely new entry, BioShock Memento Mori, still in development.",
-          "priority": "informational",
-          "feedSource": "Gaming official studio announcements"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "bioshock"
-    },
-    {
       "title": "Cybersecurity Assessor Sues DOD to Restore CMMC Phase 2",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPM2cwdm9QUTVfVHczQnpTMk1XRDhjTmN1dXVCcXlRa3J4TWI3QlVhN1JQSFN5RFpMRDNZM3lZeC01VGR6Z0FkOUpUY1RUZEpOaXBzNnFQdW5la2lkV3d6RHg5QU1DR3BUZXdjQlByOGU1Wm0xNnpFZThKWEphYzVIUE94S1NjOEM0OEJ4VF9XQ0lfSFNj?oc=5",
       "source": "MeriTalk",
@@ -1530,36 +1608,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "CircoLoco Records Presents Vice City Dreamin’",
-      "url": "https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin",
-      "source": "Rockstar Games",
-      "category": "Entertainment",
-      "published": "2026-12-04",
-      "summary": "Rockstar announced a March 2027 album of music featured on GTA VI’s CircoLoco Records Radio. This is a soundtrack release, not a confirmed PC or online launch.",
-      "priority": "informational",
-      "feedSource": "Gaming developer news",
-      "sources": [
-        {
-          "title": "CircoLoco Records Presents Vice City Dreamin’",
-          "url": "https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin",
-          "source": "Rockstar Games",
-          "category": "Entertainment",
-          "published": "2026-12-04",
-          "summary": "Rockstar announced a March 2027 album of music featured on GTA VI’s CircoLoco Records Radio. This is a soundtrack release, not a confirmed PC or online launch.",
-          "priority": "informational",
-          "feedSource": "Gaming developer news"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "gta"
     }
-  ],
-  "editorialRefresh": {
-    "category": "Entertainment",
-    "date": "2026-12-17",
-    "note": "Balanced selection from the last automated feed plus dated, source-verified gaming and film announcements. Collection metrics refer to the last automated run."
-  }
+  ]
 }
