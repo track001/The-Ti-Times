@@ -1,5 +1,6 @@
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync from './DeskSync.jsx';
+import QuickLinkIcon from './QuickLinkIcon.jsx';
 import {CareerBoard,JobCard,CareerStyles,SavedJobs,rankJobs} from './CareerBoard.jsx';
 import {ArtGallery,CuratedArt} from './ArtGallery.jsx';
 
@@ -1400,7 +1401,7 @@ function App() {
               .filter(([, url]) => url)
               .map(([name, url]) => (
                 <External key={name} href={url}>
-                  {name}
+                  <QuickLinkIcon name={name}/>{name}
                 </External>
               ))}
           </div>
@@ -1731,7 +1732,7 @@ function App() {
             .filter(([, url]) => url)
             .map(([name, url]) => (
               <External key={name} href={url}>
-                {name}
+                <QuickLinkIcon name={name}/>{name}
               </External>
             ))}
         </div>
