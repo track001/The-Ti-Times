@@ -1,4 +1,4 @@
-import {accountStorage,requireAccount,initializeAccount} from './accountStorage.js';
+import {accountStorage,requireAccount,initializeAccount,returningFromOAuth} from './accountStorage.js';
 import DeskSync from './DeskSync.jsx';
 
 import React, { useState, useEffect } from 'react';
@@ -1290,7 +1290,7 @@ function App() {
   const [config, setConfig] =
     useState(DEFAULT_CONFIG);
 
-  const [tab, setTab] = useState(()=>new URLSearchParams(location.hash.slice(1)).has('access_token')?'My Desk':'Feed');
+  const [tab, setTab] = useState(()=>returningFromOAuth?'My Desk':'Feed');
 
   const [feed, setFeed] = useState([]);
   const [papers, setPapers] = useState([]);
@@ -2024,4 +2024,5 @@ function App() {
   );
 }
 
-initializeAccount().finally(()=>createRoot(document.getElementById('root')).render(<App/>));
+class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(){return {failed:true}}render(){return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
+const root=createRoot(document.getElementById('root'));root.render(<p role="status" style={{padding:24}}>Loading newspaper and account data…</p>);initializeAccount().finally(()=>root.render(<StartupBoundary><App/></StartupBoundary>));
