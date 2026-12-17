@@ -1,22 +1,26 @@
 {
-  "generatedAt": "2026-12-17T18:54:16.067108+00:00",
-  "collectionStartedAt": "2026-12-17T18:54:01.288200+00:00",
-  "latestArticleAt": "2026-12-17T17:32:37+00:00",
-  "successfulSources": 71,
+  "generatedAt": "2026-12-17T19:56:19.558215+00:00",
+  "collectionStartedAt": "2026-12-17T19:56:05.290746+00:00",
+  "latestArticleAt": "2026-12-17T19:34:58+00:00",
+  "successfulSources": 67,
   "totalSources": 73,
   "failedSources": [
-    "Gripped outdoor climbing",
-    "UKClimbing news"
+    "Public defense acquisitions",
+    "Seattle gym news",
+    "UKClimbing news",
+    "Battle of Brawn discovery",
+    "Semiconductor industry discovery",
+    "Federal Reserve discovery"
   ],
-  "rawArticleCount": 1363,
-  "clusteredStoryCount": 1296,
-  "storyCount": 67,
-  "groupedStories": 12,
-  "duplicatesConsolidated": 67,
+  "rawArticleCount": 1278,
+  "clusteredStoryCount": 1206,
+  "storyCount": 68,
+  "groupedStories": 11,
+  "duplicatesConsolidated": 72,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
-    "DoD · Space & Cyber": 3,
+    "DoD · Space & Cyber": 4,
     "Space & Aviation": 5,
     "Climbing": 20,
     "Entertainment": 10,
@@ -24,6 +28,94 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSHlVODFCR3FtUDV5aVZnX21ETGlaNnpNekw5ZDd3TUIwa2R0UUhIU0VRaTRPVWNYRlFKR2tzcE9EMVdBUEE5SEJTczJ3M3A1SEhtYVJjYUhHSGRickNKVXBvQXFCUi00Ql9rdnBNWVJmUmkyZHc1NXRNYkVOYk1lWC0tYU41d0tSdzFxNDhjZjVnOXlpOWZROWxLSzAtQ2dzMEptLTFFV3pJSkFobm10TXA2aU9tZGY1VnJIelBoc0sxcVR3Q3hQdHJxVUJrQThJX282aTF6REk4X0VqZ1FiSlJ6LWM1ZEU?oc=5",
+      "source": "Vandenberg Space Force Base (.mil)",
+      "summary": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB Vandenberg Space Force Base (.mil)",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-17T19:34:58+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSHlVODFCR3FtUDV5aVZnX21ETGlaNnpNekw5ZDd3TUIwa2R0UUhIU0VRaTRPVWNYRlFKR2tzcE9EMVdBUEE5SEJTczJ3M3A1SEhtYVJjYUhHSGRickNKVXBvQXFCUi00Ql9rdnBNWVJmUmkyZHc1NXRNYkVOYk1lWC0tYU41d0tSdzFxNDhjZjVnOXlpOWZROWxLSzAtQ2dzMEptLTFFV3pJSkFobm10TXA2aU9tZGY1VnJIelBoc0sxcVR3Q3hQdHJxVUJrQThJX282aTF6REk4X0VqZ1FiSlJ6LWM1ZEU?oc=5",
+          "source": "Vandenberg Space Force Base (.mil)",
+          "summary": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB Vandenberg Space Force Base (.mil)",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-17T19:34:58+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Fell & Sell’s Console Release Brings Player-Driven Updates and More",
+      "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "Hello aspiring shopkeepers!I’m Mateusz Domański, game developer of Fell & Sell and a proud member of Venturing Shopkeepers guild. Since a kid I always wanted to know an answer to one question. Where do RPG merchants actually get their legendary loot? They do not just order it...",
+      "category": "Entertainment",
+      "published": "2026-12-17T19:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Fell & Sell’s Console Release Brings Player-Driven Updates and More",
+          "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "Hello aspiring shopkeepers!I’m Mateusz Domański, game developer of Fell & Sell and a proud member of Venturing Shopkeepers guild. Since a kid I always wanted to know an answer to one question. Where do RPG merchants actually get their legendary loot? They do not just order it...",
+          "category": "Entertainment",
+          "published": "2026-12-17T19:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "brings console driven fell player sell"
+    },
+    {
+      "title": "Climbing Fighting for a Place at 2032 Olympics",
+      "url": "https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation The post Climbing Fighting for a Place at 2032 Olympics appeared first on Gripped Magazine .",
+      "category": "Climbing",
+      "published": "2026-12-17T19:23:45+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Climbing Fighting for a Place at 2032 Olympics",
+          "url": "https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation The post Climbing Fighting for a Place at 2032 Olympics appeared first on Gripped Magazine .",
+          "category": "Climbing",
+          "published": "2026-12-17T19:23:45+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Mountain Author Ed Douglas Talks Writing and Climbing",
+      "url": "https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Ed Douglas is an award-winning British mountaineer and writer whose acclaimed books and journalism explore the people, cultures, history and landscapes of the Himalaya and the wider mountain world The post Mountain Author Ed Douglas Talks Writing and Climbing appeared first on...",
+      "category": "Climbing",
+      "published": "2026-12-17T18:56:47+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Mountain Author Ed Douglas Talks Writing and Climbing",
+          "url": "https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Ed Douglas is an award-winning British mountaineer and writer whose acclaimed books and journalism explore the people, cultures, history and landscapes of the Himalaya and the wider mountain world The post Mountain Author Ed Douglas Talks Writing and Climbing appeared first on...",
+          "category": "Climbing",
+          "published": "2026-12-17T18:56:47+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
     {
       "title": "Germany sends Android device alerts to Keenadu malware victims",
       "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
@@ -947,31 +1039,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Introducing Trivia For You: New Trivia Every Day, Endless Topics to Explore",
-      "url": "https://news.xbox.com/en-us/2026/12/15/trivia-for-you-daily-game-pc/",
-      "source": "Xbox Wire",
-      "feedSource": "Xbox Wire",
-      "summary": "What do you know about movies, music, history, science, or sports? Whether you’re a trivia enthusiast or simply enjoy learning something new, there’s always another question waiting for you. Introducing Trivia For You by Microsoft, a new PC trivia game designed around your...",
-      "category": "Entertainment",
-      "published": "2026-12-15T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Introducing Trivia For You: New Trivia Every Day, Endless Topics to Explore",
-          "url": "https://news.xbox.com/en-us/2026/12/15/trivia-for-you-daily-game-pc/",
-          "source": "Xbox Wire",
-          "feedSource": "Xbox Wire",
-          "summary": "What do you know about movies, music, history, science, or sports? Whether you’re a trivia enthusiast or simply enjoy learning something new, there’s always another question waiting for you. Introducing Trivia For You by Microsoft, a new PC trivia game designed around your...",
-          "category": "Entertainment",
-          "published": "2026-12-15T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "day endless every explore introducing topics trivia"
-    },
-    {
       "title": "Trend Micro discloses data breach after NemesIIS attacks",
       "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
       "source": "BleepingComputer",
@@ -1021,27 +1088,6 @@
         }
       ],
       "sourceCount": 2
-    },
-    {
-      "title": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBEY2otZGtlLUxMWDlHYS1QT3RRNTdxczRLS2RJWW1DaEN4dWFHZ0hjVTZQTTFEeG1aNVlVRlV1SmQ3NEhseWh1eDJZbXhXWEtmdmkwUlNxWXdVOXBlVEhKYzlPOFJRSl9zLVhhM3JmX2tBaUN4bDV6Z2Y0d2IyU0E?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "summary": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG Gripped Climbing Magazine",
-      "category": "Climbing",
-      "published": "2026-12-15T15:23:30+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBEY2otZGtlLUxMWDlHYS1QT3RRNTdxczRLS2RJWW1DaEN4dWFHZ0hjVTZQTTFEeG1aNVlVRlV1SmQ3NEhseWh1eDJZbXhXWEtmdmkwUlNxWXdVOXBlVEhKYzlPOFJRSl9zLVhhM3JmX2tBaUN4bDV6Z2Y0d2IyU0E?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "Mike Doyle’s First Ascent of Lucifer 5.14c in RRG Gripped Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-15T15:23:30+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
     },
     {
       "title": "The satellite launch market is broken—how might we fix it?",
@@ -1329,36 +1375,6 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "hunger-games"
-    },
-    {
-      "title": "Leo Houlding on Big Wall Epics and Family Adventures | Gripped, The Climbing Podcast",
-      "url": "https://gripped.com/climbing-podcast/leo-houlding-on-big-wall-epics-and-family-adventures-gripped-the-climbing-podcast/",
-      "source": "Gripped outdoor climbing",
-      "summary": "Leo Houlding is one of the world’s leading expedition climbers. We caught up with him at the 2026 Banff Centre Mountain Film and Book Festival to hear about his adventures and life on the edge The post Leo Houlding on Big Wall Epics and Family Adventures | Gripped, The Climbing...",
-      "category": "Climbing",
-      "published": "2026-12-12T14:32:18+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Leo Houlding on Big Wall Epics and Family Adventures | Gripped, The Climbing Podcast",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOR3hTd0N3XzR3NlZ1bmJZR01fS21jV3ROYTRpMWNiLUxXVlVxT0hFYk8tTTQ2Mk54YTRQbWJBOW9zb28tQ0cxbTRZNWxfNDAyUlh5LXM1SUxaVWJXVWJWVWEyaXdIWC1jTGlXVHJkSEVWVEpWMGF3NHgwX3B0dk9TQjlYSUk0UUU1aVd3OGRHSGQ5aW00Y3AtVk1UQXJsVHUtTW55ZzVJbmN3ckNieXAyWEFoVXRNaTF3Uldj?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "Leo Houlding on Big Wall Epics and Family Adventures | Gripped, The Climbing Podcast Gripped Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-12T14:32:18+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Leo Houlding on Big Wall Epics and Family Adventures | Gripped, The Climbing Podcast",
-          "url": "https://gripped.com/climbing-podcast/leo-houlding-on-big-wall-epics-and-family-adventures-gripped-the-climbing-podcast/",
-          "source": "Gripped outdoor climbing",
-          "summary": "Leo Houlding is one of the world’s leading expedition climbers. We caught up with him at the 2026 Banff Centre Mountain Film and Book Festival to hear about his adventures and life on the edge The post Leo Houlding on Big Wall Epics and Family Adventures | Gripped, The Climbing...",
-          "category": "Climbing",
-          "published": "2026-12-12T14:31:17+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
     },
     {
       "title": "On this day in space! Dec. 12, 1967: NASA preps Pioneer 8 spacecraft to launch on a mission to study the sun",
