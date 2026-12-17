@@ -1485,7 +1485,7 @@ function App() {
 
       {/* MASTHEAD */}
 
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount/><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #ef646f77',borderRadius:22,padding:'8px 14px',color:'#f0b2bf',background:'#451d2944',display:'inline-flex',alignItems:'center',gap:8,fontSize:13,fontWeight:600,minHeight:38,maxWidth:'100%'}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk <span aria-hidden="true">↗</span></button><ShootingStars/></div></div><header className="hero">
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount/><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #ef646f77',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#71334488',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk <span aria-hidden="true">↗</span></button><ShootingStars/></div></div>{!(tab==='My Desk')&&<><header className="hero">
         <div className="hero-content">
           <div className="eyebrow masthead-label">
             <Moon size={14} />
@@ -1560,10 +1560,10 @@ function App() {
         ))}
       </nav>
 
-      <div className="page-content">
-        {tab==='My Desk'?<details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details>:<TabGuide tab={tab}/>}
+      </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content">
+        {tab!=='My Desk'&&<TabGuide tab={tab}/>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
-        {tab === 'My Desk' && <DeskSync/>}
+        {(tab==='My Desk')&&<><DeskSync/><details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details></>}
         {tab === 'Career' && <CareerLab/>}
         {tab === 'Systems Engineering' && <><Academy/><SystemsLab/></>}
 
