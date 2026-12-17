@@ -1,10 +1,133 @@
+// Single authority for newspaper account state; tokens never go into localStorage.
 const URL='https://txlqcasoytjcczckmcps.supabase.co',KEY='sb_publishable_LSUjkUHmaKMVrkNej6wHdA_941AJc_z',SITE='ti',STORE='newspaper-session:'+SITE;
-let session=null,cache=new Map(),queue=Promise.resolve(),ready=false,failed=false;
 const valid=k=>k.startsWith('ti-');
-async function req(path,method='GET',body,token=session?.access_token){const r=await fetch(URL+path,{signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error('Account request failed ('+r.status+')');return r.status===204?null:await r.text().then(t=>t?JSON.parse(t):null)}
-export function requireAccount(){if(session&&ready&&!failed)return true;if(failed){alert('Account data could not be loaded. Refresh before saving.');return false}if(confirm('Sign in with Google to save this activity to your account?'))location.assign(URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+import.meta.env.BASE_URL));return false}
+const scopes='https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/tasks';
+let session=null,cache=new Map(),queue=Promise.resolve(),refreshJob=null,timer=null,epoch=0;
+let snapshot={state:'signed-out',user:null,googleConnected:false,message:''};
+const listeners=new Set();
+export const subscribeAccount=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
+export const getAccountSnapshot=()=>snapshot;
+function publish(state,message=''){
+ snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,googleConnected:state==='signed-in'&&!!session?.provider_token,message};
+ for(const fn of listeners)fn();
+}
 function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}))}
-export const accountStorage={getItem(k){return cache.get(k)??null},setItem(k,v){if(!valid(k)||!session||!ready||failed)return;v=String(v);if(cache.get(k)===v)return;cache.set(k,v);status('Saving to account…');const row={user_id:session.user.id,newspaper:SITE,item_key:k,payload:{value:v},updated_at:new Date().toISOString()};queue=queue.catch(()=>{}).then(()=>req('/rest/v1/newspaper_desk','POST',[row])).then(()=>status('Saved to account')).catch(()=>{if(cache.get(k)===v)cache.delete(k);status('Unable to save. Refresh and retry.')})}};
-export const returningFromOAuth=new URLSearchParams(location.hash.slice(1)).has('access_token');
-export async function initializeAccount(){try{const h=new URLSearchParams(location.hash.slice(1));if(h.has('access_token')||h.has('error'))history.replaceState(null,'',location.pathname+location.search);let s; if(h.has('access_token')){s={access_token:h.get('access_token'),provider_token:h.get('provider_token')};s.user=await req('/auth/v1/user','GET',undefined,s.access_token);sessionStorage.setItem(STORE,JSON.stringify(s));}else{s=JSON.parse(sessionStorage.getItem(STORE)||'null');if(s)s.user=await req('/auth/v1/user','GET',undefined,s.access_token)}if(!s)return;session=s;const rows=await req('/rest/v1/newspaper_desk?newspaper=eq.'+SITE+'&select=item_key,payload');for(const row of rows||[])if(valid(row.item_key)&&typeof row.payload?.value==='string')cache.set(row.item_key,row.payload.value);const legacy=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&valid(k)&&!cache.has(k))legacy.push(k)}if(legacy.length&&confirm('Import existing browser progress into '+s.user.email+'? Existing account records will not be replaced.')){const records=legacy.map(k=>({user_id:s.user.id,newspaper:SITE,item_key:k,payload:{value:localStorage.getItem(k)},updated_at:new Date().toISOString()}));await req('/rest/v1/newspaper_desk','POST',records);for(const row of records){cache.set(row.item_key,row.payload.value);localStorage.removeItem(row.item_key)}}ready=true}catch(e){failed=true;console.error('Account initialization failed',e.message)}}
-export function accountReady(){return !!session&&ready&&!failed}
+function persist(){try{if(session)sessionStorage.setItem(STORE,JSON.stringify(session));else sessionStorage.removeItem(STORE)}catch{}}
+function expiry(token){try{const part=token.split('.')[1];return Number(JSON.parse(atob(part.replace(/-/g,'+').replace(/_/g,'/'))).exp)*1000}catch{return 0}}
+function schedule(delay){clearTimeout(timer);if(session)timer=setTimeout(()=>{ensureSession().catch(()=>{})},Math.max(1000,delay??(expiry(session.access_token)-Date.now()-60000)))}
+function clearAccount(message=''){epoch++;clearTimeout(timer);session=null;cache.clear();persist();publish('signed-out',message)}
+const oauth=new URLSearchParams(location.hash.slice(1));
+export const returningFromOAuth=oauth.has('access_token');
+export function signIn(connect=false){
+ const p=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL});
+ if(connect){p.set('scopes',scopes);p.set('prompt','consent')}
+ location.assign(URL+'/auth/v1/authorize?'+p);
+}
+async function raw(path,method='GET',body,token){
+ const r=await fetch(URL+path,{signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'&&path.startsWith('/rest/')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
+ const t=await r.text();return t?JSON.parse(t):null;
+}
+const terminal=e=>[400,401,403,422].includes(e?.status);
+async function hydrate(s,generation,importLegacy=false){
+ const rows=await raw('/rest/v1/newspaper_desk?newspaper=eq.'+SITE+'&select=item_key,payload','GET',undefined,s.access_token);
+ if(generation!==epoch)throw Error('Session changed');
+ cache.clear();
+ for(const row of rows||[])if(valid(row.item_key)&&typeof row.payload?.value==='string')cache.set(row.item_key,row.payload.value);
+ if(importLegacy){
+ const legacy=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&valid(k)&&!cache.has(k))legacy.push(k)}
+ if(legacy.length&&confirm('Import existing browser progress into '+s.user.email+'? Existing account records will not be replaced.')){
+ const records=legacy.map(k=>({user_id:s.user.id,newspaper:SITE,item_key:k,payload:{value:localStorage.getItem(k)},updated_at:new Date().toISOString()}));
+ await raw('/rest/v1/newspaper_desk','POST',records,s.access_token);
+ if(generation!==epoch)throw Error('Session changed');
+ for(const row of records){cache.set(row.item_key,row.payload.value);localStorage.removeItem(row.item_key)}
+ }}
+}
+async function ensureSession(force=false){
+ if(!session)throw Error('Sign in to continue.');
+ if(refreshJob)return refreshJob;
+ if(!force&&snapshot.state==='signed-in'&&expiry(session.access_token)>Date.now()+60000)return session;
+ const prior=session,generation=epoch;
+ refreshJob=(async()=>{
+ try{
+ let next=prior;
+ if(force||expiry(prior.access_token)<=Date.now()+60000){
+ if(!prior.refresh_token){
+ if(!force&&expiry(prior.access_token)>Date.now()){schedule(expiry(prior.access_token)-Date.now());return prior}
+ clearAccount('Your session expired. Sign in once to enable automatic renewal.');throw Error('Session expired');
+ }
+ const data=await raw('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:prior.refresh_token});
+ if(generation!==epoch)throw Error('Session changed');
+ if(!data?.access_token||!data?.refresh_token||!data?.user?.id){clearAccount('Session could not be renewed. Sign in again.');throw Error('Invalid refresh response')}
+ if(prior.user?.id&&prior.user.id!==data.user.id){clearAccount('Account changed. Sign in again.');throw Error('Account changed')}
+ next={access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,user:data.user};
+ session=next;persist();
+ }
+ if(snapshot.state!=='signed-in'){
+ const user=await raw('/auth/v1/user','GET',undefined,next.access_token);
+ if(generation!==epoch)throw Error('Session changed');
+ next={...next,user};session=next;persist();await hydrate(next,generation);
+ }
+ if(generation!==epoch)throw Error('Session changed');
+ publish('signed-in');schedule();return session;
+ }catch(e){
+ if(generation!==epoch)throw e;
+ if(terminal(e)){clearAccount('Your session is no longer valid. Sign in again.')}
+ else if(expiry(session?.access_token||'')<=Date.now()||snapshot.state!=='signed-in'){cache.clear();publish('unavailable','Account connection unavailable. Retrying automatically; sign in again if needed.');schedule(15000)}
+ else schedule(15000);
+ throw e;
+ }
+ })();
+ try{return await refreshJob}finally{refreshJob=null}
+}
+async function request(path,method='GET',body){
+ const s=await ensureSession(),generation=epoch;
+ try{return await raw(path,method,body,s.access_token)}
+ catch(e){
+ if(generation!==epoch)throw Error('Session changed');
+ if(e.status!==401)throw e;
+ // A concurrent request may already have rotated the token.
+ const next=session?.access_token!==s.access_token?await ensureSession():await ensureSession(true);
+ if(generation!==epoch)throw Error('Session changed');
+ try{return await raw(path,method,body,next.access_token)}catch(err){if(err.status===401&&generation===epoch)clearAccount('Your session is no longer valid. Sign in again.');throw err}
+ }
+}
+export const accountReady=()=>snapshot.state==='signed-in'&&!!session&&expiry(session.access_token)>Date.now();
+export function requireAccount(){
+ if(accountReady())return true;
+ if(snapshot.state==='unavailable'){alert('Account connection unavailable. Please retry or sign in again.');return false}
+ if(session){ensureSession().catch(()=>{});alert('Renewing your session. Please try again shortly.');return false}
+ if(confirm('Sign in with Google to save this activity to your account?'))signIn();return false;
+}
+export const accountStorage={
+ getItem(k){return accountReady()&&valid(k)?cache.get(k)??null:null},
+ setItem(k,v){
+ if(!valid(k)||!accountReady())return;v=String(v);if(cache.get(k)===v)return;
+ const generation=epoch,previous=cache.get(k);cache.set(k,v);status('Saving to account…');
+ const row={user_id:session.user.id,newspaper:SITE,item_key:k,payload:{value:v},updated_at:new Date().toISOString()};
+ queue=queue.catch(()=>{}).then(()=>{if(generation!==epoch)throw Error('Session changed');return request('/rest/v1/newspaper_desk','POST',[row])}).then(()=>{if(generation===epoch)status('Saved to account')}).catch(()=>{if(generation!==epoch)return;if(cache.get(k)===v){if(previous===undefined)cache.delete(k);else cache.set(k,previous)}status('Unable to save. Refresh and retry.')})
+ }};
+export async function googleAccessToken(){const s=await ensureSession();if(!s.provider_token)throw Error('Connect Google Calendar and Tasks to continue.');return s.provider_token}
+export function clearGoogleAccess(token){if(session?.provider_token===token){session={...session,provider_token:null};persist();if(snapshot.state==='signed-in')publish('signed-in')}}
+export async function signOut(){
+ const current=session;clearAccount();
+ if(current?.access_token){try{await raw('/auth/v1/logout?scope=local','POST',undefined,current.access_token)}catch{publish('signed-out','Signed out on this tab. Server session revocation could not be confirmed.')}}
+}
+export async function initializeAccount(){
+ if(oauth.has('access_token')||oauth.has('error'))history.replaceState(null,'',location.pathname+location.search);
+ if(oauth.has('error')){clearAccount('Google sign-in was not completed. Try again.');return}
+ try{
+ if(returningFromOAuth){session={access_token:oauth.get('access_token'),refresh_token:oauth.get('refresh_token'),provider_token:oauth.get('provider_token')};for(const key of ['access_token','refresh_token','provider_token','provider_refresh_token'])oauth.delete(key);persist()}
+ else {try{session=JSON.parse(sessionStorage.getItem(STORE)||'null')}catch{session=null}}
+ if(!session?.access_token){clearAccount();return}
+ if(expiry(session.access_token)<=Date.now()+60000&&session.refresh_token){await ensureSession();return}
+ const generation=epoch;
+ try{
+ const user=await raw('/auth/v1/user','GET',undefined,session.access_token);
+ if(generation!==epoch)return;
+ session={...session,user};persist();await hydrate(session,generation,true);publish('signed-in');schedule();
+ }catch(e){if(generation!==epoch)return;if(e.status===401&&session?.refresh_token){await ensureSession(true);return}if(terminal(e)){clearAccount('Your session expired or was revoked. Sign in again.');return}throw e}
+ }catch(e){if(session){cache.clear();publish('unavailable','Account connection unavailable. Retrying automatically; sign in again if needed.');schedule(15000)}}
+}
+function check(){if(session&&(snapshot.state==='unavailable'||expiry(session.access_token)<=Date.now()+60000))ensureSession().catch(()=>{})}
+window.addEventListener('focus',check);window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
