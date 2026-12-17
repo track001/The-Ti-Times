@@ -1388,6 +1388,7 @@ function App() {
     <main className="app">
 
       {/* MASTHEAD */}
+      {tab !== 'My Desk' && <DailyVerse saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote}/>}
 
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><div className="masthead-left" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:12,minWidth:0,maxWidth:'100%'}}><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left',display:'block'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #ef646f77',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#71334488',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk <span aria-hidden="true">↗</span></button></div><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount/><ShootingStars/></div></div>{!(tab==='My Desk')&&<><header className="hero">
         <div className="hero-content">
@@ -1427,7 +1428,7 @@ function App() {
         </div>
         <div style={{marginTop:8}}><FeedFreshness updated={updated} feed={feed}/></div>
       </section>
-      {tab === 'Feed' && <DailyVerse saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote}/>}
+      
       {tab === 'Feed' && <RenewalBanner config={config} />}
 
       {/* NAVIGATION */}
