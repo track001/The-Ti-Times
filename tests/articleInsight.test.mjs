@@ -28,3 +28,12 @@ test('finance context explains a release rather than prescribing a trade',()=>{
  assert.equal(insight.concept,'Financial regulation');
  assert.ok(insight.question);
 });
+test('source previews retain full sentences with dotted abbreviations',()=>{
+ const insight=articleInsight({category:'Cyber & Tech',title:'CISA warns of VMware flaw',source:'News outlet',summary:'The U.S. Cybersecurity Agency issued an advisory after confirming that attackers were exploiting an authentication flaw in an enterprise system. More reporting follows.'});
+ assert.match(insight.preview,/authentication flaw/);
+ assert.match(insight.preview,/The U\.S\. Cybersecurity Agency/);
+});
+test('salutations are not the key insight',()=>{
+ const insight=articleInsight({category:'Entertainment',title:'New game launches',summary:'Hello gamers! The title introduces cooperative multiplayer support with a new set of levels for console players.'});
+ assert.match(insight.preview,/cooperative multiplayer/);
+});

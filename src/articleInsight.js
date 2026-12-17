@@ -2,7 +2,7 @@
 // Use the collected publisher summary only for source-specific claims.
 const lenses = {
   'Cyber & Tech': [
-    [/ransomware|malware|backdoor|botnet|trojan|phishing|credential theft|infostealer|compromise/i,'Threat detection','A compromise can leave traces at the endpoint, network, and identity layers. Distinguishing initial access from later activity helps determine what evidence a defender should examine.','Which log source or network indicator would help establish the scope of this incident?'],
+    [/ransomware|malware|backdoor|botnet|trojan|phishing|credential theft|infostealer|compromise|breach|intrusion/i,'Threat detection','A compromise can leave traces at the endpoint, network, and identity layers. Distinguishing initial access from later activity helps determine what evidence a defender should examine.','Which log source or network indicator would help establish the scope of this incident?'],
     [/vulnerab|cve-\d|zero.day|exploit|patch|security advisory|security update/i,'Vulnerability management','Severity alone does not determine operational risk. Exposure, exploitability, asset criticality, and compensating controls matter when prioritizing remediation.','What evidence would distinguish a theoretical exposure from a vulnerability affecting your environment?'],
     [/cryptograph|encrypt|pki|certificate|elliptic curve|signature|quantum|tls/i,'Cryptographic assurance','Separate the theoretical security of an algorithm from practical attacks against its implementation. Key management, algorithm parameters, and computational assumptions all affect assurance.','What assumptions and cost estimates would need validation before changing an existing cryptographic control?'],
     [/access control|identity|authentication|password|mfa|oauth|jwt|token|session/i,'Identity and access','Authentication establishes identity, while authorization determines permitted actions. Session lifetime, revocation, and least privilege are separate design considerations.','Which control would limit the impact of a stolen session?'],
@@ -73,11 +73,14 @@ function sourceParagraph(item){
 }
 function shortPreview(value){
   if(!value)return '';
-  const sentences=value.split(/(?<=[.!?])\s+/);
-  const first=sentences[0]?.trim()||value;
+  // Keep dotted abbreviations (U.S., e.g., Ph.D.) together and avoid
+  // choosing salutations, bare fragments, or other very short sentences.
+  const protectedText=value.replace(/\b(?:[A-Za-z]\.){2,}/g,m=>m.replace(/\./g,'\uE000')).replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Inc|Ltd|Corp|vs)\./gi,m=>m.replace(/\./g,'\uE000'));
+  const sentences=protectedText.split(/(?<=[.!?])\s+|(?<=[!?])(?=[A-Z])/).map(s=>s.replace(/\uE000/g,'.').trim());
+  const first=sentences.find(s=>s.split(/\s+/).length>=8&&!/^(hello|welcome|hi |hey |greetings)/i.test(s))||value;
   if(first.split(/\s+/).length<=44)return first;
-  const words=value.split(/\s+/);
-  if(words.length<=44)return value;
+  const words=first.split(/\s+/);
+  if(words.length<=44)return first;
   return words.slice(0,35).join(' ').replace(/[,:;]$/,'')+'…';
 }
 export function articleInsight(item, categoryOverride){
