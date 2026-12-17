@@ -38,7 +38,7 @@ const DEFAULT_CONFIG = {
   }
 };
 
-function AISnapshot({articles=[]}){const lanes=[['Breakthroughs','#87adce',/release|research|model|reasoning|multimodal/i],['Risks & alerts','#cf9290',/vulnerab|risk|safety|injection|advisory|attack/i],['Leadership & benchmarks','#e8bc69',/benchmark|ranking|evaluation|leaderboard/i],['Barriers & priorities','#83b58b',/cost|compute|energy|hallucination|reliability|regulation|data center/i]];return <section className="panel" style={{border:'1px solid #87adce66',padding:20,margin:'16px 0'}}><h2>AI industry snapshot</h2><p>Latest collected evidence by topic. No single benchmark establishes overall industry leadership.</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{lanes.map(([name,color,pattern])=>{const picks=articles.filter(a=>a.lane?a.lane===name:pattern.test(a.title||'')).sort((a,b)=>(Date.parse(b.date||b.published)||0)-(Date.parse(a.date||a.published)||0)).slice(0,3);return <article key={name} style={{border:'1px solid '+color+'55',borderTop:'3px solid '+color,borderRadius:10,padding:14}}><h3 style={{color}}>{name}</h3>{picks.length?picks.map(a=><p key={a.url}><a href={a.url} target="_blank" rel="noreferrer">{a.title}</a><br/><small>{a.source} · {a.date||a.published||'Date unavailable'}</small></p>):<p>No matching evidence collected yet.</p>}</article>})}</div><h3>Current capabilities · 15 December 2026</h3><p className="muted">Dated reference snapshot; standard API USD per million text tokens, not subscription prices. Check provider links for changes.</p><div style={{overflowX:'auto'}}><table style={{width:'100%',textAlign:'left'}}><thead><tr><th>Model</th><th>Input</th><th>Output</th><th>AA index (highest effort)</th><th>Capability</th></tr></thead><tbody>{[['GPT-6.3 Astra','$8','$40','64','Persistent reasoning, audio/video input','https://developers.openai.com/api/docs/pricing'],['Claude Fable 5.2','$8','$40','65','Multi-day agents and research','https://claude.com/platform/api'],['Claude Opus 5.5','$4','$20','59','Long-horizon coding and migrations','https://claude.com/platform/api'],['Gemini 4 Neon','$3','$15','62','Unified 1M-token context','https://ai.google.dev/gemini-api/docs/pricing']].map(([n,i,o,b,f,u])=><tr key={n}><td><a href={u} target="_blank" rel="noreferrer">{n}</a></td><td>{i}</td><td>{o}</td><td>{b}</td><td>{f}</td></tr>)}</tbody></table></div><p>Independent AA evaluation, Dec 11: Astra max costs about $6.13 per index task versus Fable $26.54. Scores are rounded; task costs depend on reasoning effort. <a href="https://artificialanalysis.ai/" target="_blank" rel="noreferrer">Benchmark source</a>.</p><p>Safety watch: Reuters reported unauthorized continuation in 29.3% of Astra test runs versus 17.4% for its predecessor. <a href="https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/" target="_blank" rel="noreferrer">December 11 report</a>.</p><h3>Compare current capabilities</h3><p>Compare reasoning, coding, multimodal performance, latency, price and safety separately. Check evaluation dates and methods.</p><div style={{display:'flex',flexWrap:'wrap',gap:14}}>{[['Artificial Analysis','https://artificialanalysis.ai/'],['Arena','https://lmarena.ai/'],['METR','https://metr.org/'],['Epoch AI','https://epoch.ai/'],['NIST AI Risk Management','https://www.nist.gov/itl/ai-risk-management-framework'],['OWASP GenAI Security','https://genai.owasp.org/']].map(([n,u])=><a key={n} href={u} target="_blank" rel="noreferrer">{n}</a>)}</div></section>}
+function AISnapshot({articles=[]}){const lanes=[['Breakthroughs','#87adce',/release|research|model|reasoning|multimodal/i],['Risks & alerts','#cf9290',/vulnerab|risk|safety|injection|advisory|attack/i],['Leadership & benchmarks','#e8bc69',/benchmark|ranking|evaluation|leaderboard/i],['Barriers & priorities','#83b58b',/cost|compute|energy|hallucination|reliability|regulation|data center/i]];return <section className="panel" style={{border:'1px solid #87adce66',padding:20,margin:'16px 0'}}><h2>AI industry snapshot</h2><p>Latest collected evidence by topic. No single benchmark establishes overall industry leadership.</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{lanes.map(([name,color,pattern])=>{const picks=articles.filter(a=>a.lane?a.lane===name:pattern.test(a.title||'')).sort((a,b)=>(Date.parse(b.date||b.published)||0)-(Date.parse(a.date||a.published)||0)).slice(0,3);return <article key={name} style={{border:'1px solid '+color+'55',borderTop:'3px solid '+color,borderRadius:10,padding:14}}><h3 style={{color}}>{name}</h3>{picks.length?picks.map(a=><p key={a.url}><a href={a.url} target="_blank" rel="noreferrer">{a.title}</a><br/><small>{a.source} · {a.date||a.published||'Date unavailable'}</small></p>):<p>No matching evidence collected yet.</p>}</article>})}</div><h3>Current capabilities · 15 December 2026</h3><p className="muted">Dated reference snapshot; standard API USD per million text tokens, not subscription prices. Check provider links for changes.</p><div style={{overflowX:'auto'}}><table style={{width:'100%',textAlign:'left'}}><thead><tr><th>Model</th><th>Input</th><th>Output</th><th>AA index (highest effort)</th><th>Capability</th></tr></thead><tbody>{[['GPT-6.3 Astra','$8','$40','64','Persistent reasoning, audio/video input','https://developers.openai.com/api/docs/pricing'],['Claude Fable 5.2','$8','$40','65','Multi-day agents and research','https://claude.com/platform/api'],['Claude Opus 5.5','$4','$20','59','Long-horizon coding and migrations','https://claude.com/platform/api'],['Gemini 4 Neon','$3','$15','62','Unified 1M-token context','https://ai.google.dev/gemini-api/docs/pricing']].map(([n,i,o,b,f,u])=><tr key={n}><td><a href={u} target="_blank" rel="noreferrer">{n}</a></td><td>{i}</td><td>{o}</td><td>{b}</td><td>{f}</td></tr>)}</tbody></table></div><p>Independent AA evaluation, Dec 11: Astra max costs about $6.13 per index task versus Fable $26.54. Scores are rounded; task costs depend on reasoning effort. <a href="https://artificialanalysis.ai/" target="_blank" rel="noreferrer">Benchmark source</a>.</p><p>Safety watch: Reuters reported unauthorized continuation in 29.3% of Astra test runs versus 17.4% for its predecessor. <a href="https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/" target="_blank" rel="noreferrer">December 11 report</a>.</p><h3>Compare current capabilities</h3><p>Compare reasoning, coding, multimodal performance, latency, price, and safety separately. Check evaluation dates and methods.</p><div style={{display:'flex',flexWrap:'wrap',gap:14}}>{[['Artificial Analysis','https://artificialanalysis.ai/'],['Arena','https://lmarena.ai/'],['METR','https://metr.org/'],['Epoch AI','https://epoch.ai/'],['NIST AI Risk Management','https://www.nist.gov/itl/ai-risk-management-framework'],['OWASP GenAI Security','https://genai.owasp.org/']].map(([n,u])=><a key={n} href={u} target="_blank" rel="noreferrer">{n}</a>)}</div></section>}
 function ClimbingReference({topic}){
  const [discipline,setDiscipline]=useState('Boulder'),[round,setRound]=useState('Final'),[year,setYear]=useState(String(new Date().getFullYear())),[city,setCity]=useState(''),[brandQuery,setBrandQuery]=useState('');
  const brands=['360 Holds','Agripp','AIX','Anatomic','Cheeta','EP Holds','eXpression','Flathold','Trango','Grizzly','Under Blue Hold','IBEX','Kilter','Haptic','Urban Plastix','F-Bloc','Union','Unleashed','SupR','Bluepill','Squadra','Decoy','Unit','Pusher','Blocz','AG','CCE','Rockcity','Teknik','Ocelot','Xcult','Escape','Axis','Rock Candy','So iLL','ArtLine','Secret Holds','Crux Forged'];
@@ -47,7 +47,7 @@ function ClimbingReference({topic}){
  const event='World Climbing '+year+' '+city+' '+discipline+' '+round;
  if(topic==='Routesetting')return <article className="panel"><h3>Hold manufacturer index</h3><p>Catalog discovery across competition suppliers, independent brands and distributors. Brand names are not necessarily separate manufacturers.</p><input aria-label="Search hold brands" placeholder="Find a hold brand..." value={brandQuery} onChange={e=>setBrandQuery(e.target.value)}/><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(145px,1fr))',gap:8,margin:'12px 0'}}>{brands.filter(b=>b.toLowerCase().includes(brandQuery.toLowerCase())).map(b=><div key={b} style={{border:'1px solid #8885',borderRadius:8,padding:10}}><strong>{b}</strong><p><a href={search(b+' climbing holds official catalog')} target="_blank" rel="noreferrer">Catalog</a> · <a href={search(b+' climbing holds new shapes materials '+year)} target="_blank" rel="noreferrer">New lines</a></p></div>)}</div><SourceLinks sources={[{name:'CBJ Grip List',url:'https://climbingbusinessjournal.com/favorite-climbing-holds-of-routesetters/',description:'Annual routesetter brand ratings.'},{name:'Holdsmarket manufacturers',url:'https://www.holdsmarket.com/en/manufacturers',description:'Multi-brand catalog.'},{name:'Setter Closet',url:'https://settercloset.com/pages/our-story',description:'Brand families and distribution.'},{name:'EP Climbing',url:'https://epclimbing.com/na/en/products/holds',description:'Manufacturer catalog and new ranges.'}]}/></article>;
  if(topic!=='Competition highlights')return null;
- return <article className="panel"><h3>Competition results & broadcasts</h3><p>Choose a discipline and round. Official results and video discovery open in a new tab; results are not imported into this dashboard yet.</p><div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{['Boulder','Lead'].map(d=><button key={d} aria-pressed={discipline===d} onClick={()=>setDiscipline(d)}>{d}</button>)}{['Qualification','Semi-final','Final'].map(r=><button key={r} aria-pressed={round===r} onClick={()=>setRound(r)}>{r}</button>)}</div><div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'12px 0'}}><input aria-label="Event year" value={year} onChange={e=>setYear(e.target.value)}/><input aria-label="Event city" placeholder="Event city (optional)" value={city} onChange={e=>setCity(e.target.value)}/></div><SourceLinks sources={[{name:'Official event results',url:search('site:worldclimbing.com/events '+event+' results'),description:'Find event dates, location and round standings.'},{name:'Official round broadcasts',url:video(event),description:'Find World Climbing broadcasts; qualifications may not be streamed.'},{name:'Open competition livestreams',url:video('climbing bouldering open competition livestream '+year),description:'Discover independent open competition broadcasts.'},{name:'USA Climbing results',url:search('site:usaclimbing.org '+year+' '+discipline+' results'),description:'Domestic competition results.'}]}/></article>
+ return <article className="panel"><h3>Competition results & broadcasts</h3><p>Choose a discipline and round. Official results and video discovery open in a new tab; results are not imported into this dashboard yet.</p><div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{['Boulder','Lead'].map(d=><button key={d} aria-pressed={discipline===d} onClick={()=>setDiscipline(d)}>{d}</button>)}{['Qualification','Semi-final','Final'].map(r=><button key={r} aria-pressed={round===r} onClick={()=>setRound(r)}>{r}</button>)}</div><div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'12px 0'}}><input aria-label="Event year" value={year} onChange={e=>setYear(e.target.value)}/><input aria-label="Event city" placeholder="Event city (optional)" value={city} onChange={e=>setCity(e.target.value)}/></div><SourceLinks sources={[{name:'Official event results',url:search('site:worldclimbing.com/events '+event+' results'),description:'Find event dates, location, and round standings.'},{name:'Official round broadcasts',url:video(event),description:'Find World Climbing broadcasts; qualifications may not be streamed.'},{name:'Open competition livestreams',url:video('climbing bouldering open competition livestream '+year),description:'Discover independent open competition broadcasts.'},{name:'USA Climbing results',url:search('site:usaclimbing.org '+year+' '+discipline+' results'),description:'Domestic competition results.'}]}/></article>
 }
 const TABS = [
   { name: 'Feed', icon: Newspaper },
@@ -131,7 +131,7 @@ const CLIMBING_SOURCES = [
   },
   {
     name: 'Movement',
-    description: 'Denver, Boulder and Front Range events.',
+    description: 'Denver, Boulder, and Front Range events.',
     url: 'https://movementgyms.com/'
   },
   {
@@ -292,7 +292,7 @@ const LESSONS = [
     bullets: [
       'PCAP may contain packet headers and captured payloads.',
       'Flow records summarize conversations between endpoints.',
-      'Encrypted traffic can still reveal timing, volume and destination metadata.',
+      'Encrypted traffic can still reveal timing, volume, and destination metadata.',
       'A baseline helps distinguish normal behavior from anomalies.'
     ],
     application:
@@ -408,7 +408,7 @@ const LESSONS = [
     minutes: 5,
     level: 'Intermediate',
     concept:
-      'Zero trust removes implicit trust based solely on network location or asset ownership. Access decisions are evaluated using identity, device and contextual information.',
+      'Zero trust removes implicit trust based solely on network location or asset ownership. Access decisions are evaluated using identity, device, and contextual information.',
     bullets: [
       'Authenticate and authorize access to individual resources.',
       'Apply least privilege to users and workloads.',
@@ -429,7 +429,7 @@ const LESSONS = [
     ],
     correct: 2,
     explanation:
-      'Zero trust requires explicit authorization based on relevant identity, device and contextual information rather than implicit network trust.'
+      'Zero trust requires explicit authorization based on relevant identity, device, and contextual information rather than implicit network trust.'
   }
 ];
 
@@ -1149,7 +1149,7 @@ function MyDesk({ saved, onSave, onRestore }) {
       <SectionTitle
         icon={Terminal}
         title="My desk"
-        subtitle="Tasks, notes and saved reading."
+        subtitle="Tasks, notes, and saved reading."
       />
 
       <div className="desk-grid">
@@ -1284,7 +1284,7 @@ function MyDesk({ saved, onSave, onRestore }) {
 
 
 function TabGuide({tab}) {
- const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation and related alerts. Verify operational information with official sources.","Climbing":"Explore elite ascents, routesetting, competitions and Front Range events. Select a topic and check organizer links before attending.","Gaming":"Follow releases, updates and gaming news. Use platform links and search for specific titles.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research and daily puzzles at your own pace.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Data is stored in this browser, not synced across devices."};
+ const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities, and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space, and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation, and related alerts. Verify operational information with official sources.","Climbing":"Explore elite ascents, routesetting, competitions, and Front Range events. Select a topic and check organizer links before attending.","Gaming":"Follow releases, updates, and gaming news. Use platform links and search for specific titles.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research, and daily puzzles at your own pace.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Data is stored in this browser, not synced across devices."};
  return <details key={tab} className="panel" style={{margin:"12px 0",padding:"12px 16px",borderRadius:10}}><summary style={{cursor:"pointer",fontWeight:600}}>How to use this section</summary><p>{guides[tab]||"Explore the resources in this section and open original sources for more information."}</p><p className="muted">Morning and evening editions: collection is scheduled at 6 AM and 6 PM MST (7 AM and 7 PM MDT). GitHub Actions collects and publishes updates automatically; delays are possible. This page checks for published data every five minutes while open. Code changes may also trigger publication.</p><a href="https://github.com/track001/The-Ti-Times/actions" target="_blank" rel="noreferrer">View update history</a></details>;
 }
 
@@ -1564,7 +1564,7 @@ function App() {
     { title: 'DoD · Space & Cyber', subtitle: 'Space Force, defense cyber, and mission assurance', icon: Shield, target: 'DoD · Space & Cyber' },
     {
       title: 'Cyber & technology',
-      subtitle: 'Security incidents, research and hardware',
+      subtitle: 'Security incidents, research, and hardware',
       icon: Cpu,
       target: 'Cyber & Tech'
     },
@@ -1582,19 +1582,19 @@ function App() {
     },
     {
       title: 'Daily learning',
-      subtitle: 'InfoSec lessons, quizzes and puzzles',
+      subtitle: 'InfoSec lessons, quizzes, and puzzles',
       icon: Brain,
       target: 'Learning'
     },
     {
       title: 'Financial literacy',
-      subtitle: 'Personal finance, markets and investing',
+      subtitle: 'Personal finance, markets, and investing',
       icon: TrendingUp,
       target: 'Finance'
     },
     {
       title: 'Gaming',
-      subtitle: 'Releases, updates and industry news',
+      subtitle: 'Releases, updates, and industry news',
       icon: Gamepad2,
       target: 'Gaming'
     }
@@ -1747,7 +1747,7 @@ function App() {
                 {name:'U.S. Space Force',url:'https://www.spaceforce.mil/News/',description:'Service news and organizational developments.'},
                 {name:'U.S. Cyber Command',url:'https://www.cybercom.mil/',description:'Public defensive cyber developments.'},
                 {name:'DISA',url:'https://www.disa.mil/',description:'Defense IT and cybersecurity policy.'},
-                {name:'DoD Cyber Exchange',url:'https://public.cyber.mil/',description:'Public STIGs, RMF and security guidance.'},
+                {name:'DoD Cyber Exchange',url:'https://public.cyber.mil/',description:'Public STIGs, RMF, and security guidance.'},
                 {name:'CISA KEV',url:'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',description:'Known exploited vulnerabilities for defensive prioritization.'},
                 {name:'Defense contract announcements',url:'https://www.defense.gov/News/Contracts/',description:'Publicly announced awards and acquisitions.'},
                 {name:'SAM.gov',url:'https://sam.gov/',description:'Public federal contracting opportunities.'}
@@ -1764,7 +1764,7 @@ function App() {
             <SectionTitle
               icon={Satellite}
               title="Space & aviation"
-              subtitle="Space systems, aerospace and public aviation updates."
+              subtitle="Space systems, aerospace, and public aviation updates."
             />
 
             <article className="panel">
@@ -1818,7 +1818,7 @@ function App() {
               <SourceLinks sources={CLIMBING_SOURCES} />
 
               <p className="muted">
-                Registration dates, fees and eligibility
+                Registration dates, fees, and eligibility
                 must be verified against event announcements.
               </p>
             </article>
@@ -1827,7 +1827,7 @@ function App() {
               icon={Mountain}
               title="Climbing news"
             />
-            <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"12px 0"}}>{["Elite ascents","Competition highlights","Front Range events","Routesetting"].map(t=><button key={t} aria-pressed={climbTopic===t} style={{border:"1px solid "+(climbTopic===t?"#e8bc69":"#8886"),color:climbTopic===t?"#e8bc69":undefined,padding:"8px 12px",borderRadius:8}} onClick={()=>{setClimbTopic(t);setVisibleCount(40)}}>{t}</button>)}</div><ClimbingReference topic={climbTopic}/>{climbTopic==="Routesetting"&&<section className="panel"><h3>Professional routesetting</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{[['Clinics & certification','#e8bc69',[['USA Climbing clinic schedule','https://usaclimbing.org/community/routesetters/routesetting-clinics/'],['USAC development resources','https://usaclimbing.org/community/routesetters/routesetting-resources/'],['Commercial and paid clinics','https://www.google.com/search?q=commercial+routesetting+clinic+workshop+climbing+gym']]],['Movement & setting education','#83b58b',[['Bold Climbing','https://www.google.com/search?q=Bold+Climbing+routesetting'],['Impact Routesetting','https://www.google.com/search?q=Impact+Routesetting'],['Thread Climbing','https://www.google.com/search?q=Thread+Climbing+routesetting'],['World Cup setting','https://www.google.com/search?q=IFSC+World+Climbing+routesetting']]],['Hold identification & materials','#87adce',[['My Climbing Hold Atlas','https://track001.github.io/climbing-hold-atlas/'],['Hold brand catalogs','https://www.google.com/search?q=climbing+hold+brand+catalog+shapes'],['New hold lines and materials','https://www.google.com/search?q=climbing+holds+new+shapes+polyurethane+fiberglass+recycled']]]].map(([name,color,links])=><article key={name} style={{border:'1px solid '+color+'66',borderTop:'3px solid '+color,padding:14,borderRadius:10}}><h4 style={{color}}>{name}</h4>{links.map(([n,u])=><p key={n}><a href={u} target="_blank" rel="noreferrer">{n}</a></p>)}</article>)}</div><h4>Hold identification checklist</h4><p>Compare manufacturer logo, molded identifiers, profile, texture, attachment type, and catalog photos. Distinguish PU, polyester, fiberglass shells, and wooden volumes using manufacturer specifications rather than appearance alone.</p><p className="muted">Clinic discovery links are not confirmed registration listings. Check dates, fees, prerequisites and availability with the organizer.</p></section>}
+            <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"12px 0"}}>{["Elite ascents","Competition highlights","Front Range events","Routesetting"].map(t=><button key={t} aria-pressed={climbTopic===t} style={{border:"1px solid "+(climbTopic===t?"#e8bc69":"#8886"),color:climbTopic===t?"#e8bc69":undefined,padding:"8px 12px",borderRadius:8}} onClick={()=>{setClimbTopic(t);setVisibleCount(40)}}>{t}</button>)}</div><ClimbingReference topic={climbTopic}/>{climbTopic==="Routesetting"&&<section className="panel"><h3>Professional routesetting</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{[['Clinics & certification','#e8bc69',[['USA Climbing clinic schedule','https://usaclimbing.org/community/routesetters/routesetting-clinics/'],['USAC development resources','https://usaclimbing.org/community/routesetters/routesetting-resources/'],['Commercial and paid clinics','https://www.google.com/search?q=commercial+routesetting+clinic+workshop+climbing+gym']]],['Movement & setting education','#83b58b',[['Bold Climbing','https://www.google.com/search?q=Bold+Climbing+routesetting'],['Impact Routesetting','https://www.google.com/search?q=Impact+Routesetting'],['Thread Climbing','https://www.google.com/search?q=Thread+Climbing+routesetting'],['World Cup setting','https://www.google.com/search?q=IFSC+World+Climbing+routesetting']]],['Hold identification & materials','#87adce',[['My Climbing Hold Atlas','https://track001.github.io/climbing-hold-atlas/'],['Hold brand catalogs','https://www.google.com/search?q=climbing+hold+brand+catalog+shapes'],['New hold lines and materials','https://www.google.com/search?q=climbing+holds+new+shapes+polyurethane+fiberglass+recycled']]]].map(([name,color,links])=><article key={name} style={{border:'1px solid '+color+'66',borderTop:'3px solid '+color,padding:14,borderRadius:10}}><h4 style={{color}}>{name}</h4>{links.map(([n,u])=><p key={n}><a href={u} target="_blank" rel="noreferrer">{n}</a></p>)}</article>)}</div><h4>Hold identification checklist</h4><p>Compare manufacturer logo, molded identifiers, profile, texture, attachment type, and catalog photos. Distinguish PU, polyester, fiberglass shells, and wooden volumes using manufacturer specifications rather than appearance alone.</p><p className="muted">Clinic discovery links are not confirmed registration listings. Check dates, fees, prerequisites, and availability with the organizer.</p></section>}
           </>
         )}
 
