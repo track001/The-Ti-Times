@@ -1228,24 +1228,7 @@ function MyDesk({ saved, onSave, onRestore }) {
         </article>
       </div>
 
-      <article className="panel">
-        <h3>Google workspace</h3>
-
-        <SourceLinks sources={[
-          {
-            name: 'Google Calendar',
-            url: 'https://calendar.google.com/'
-          },
-          {
-            name: 'Google Tasks',
-            url: 'https://tasks.google.com/'
-          }
-        ]} />
-
-        <p className="muted">
-          Direct account synchronization is not yet configured.
-        </p>
-      </article>
+      
 
       <SectionTitle
         icon={Star}
