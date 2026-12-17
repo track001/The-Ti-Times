@@ -1113,151 +1113,35 @@ function LearningSection({ papers }) {
 // PERSONAL DESK
 // ============================================================
 
-function MyDesk({ saved, onSave, onRestore }) {
-  const [tasks, setTasks] = useState(() =>
-    loadLocal('ti-tasks', [])
-  );
-
-  const [notes, setNotes] = useState(() =>
-    loadLocal('ti-notes', '')
-  );
-
-  const [task, setTask] = useState('');
-
-  function updateTasks(next) {
-    setTasks(next);
-    saveLocal('ti-tasks', next);
-  }
-
-  function addTask(event) {
-    event.preventDefault();
-
-    if (!task.trim()) return;
-
-    updateTasks([
-      ...tasks,
-      {
-        id: Date.now(),
-        text: task.trim(),
-        done: false
-      }
-    ]);
-
-    setTask('');
-  }
-
-  return (
-    <>
-      <SectionTitle
-        icon={Terminal}
-        title="My desk"
-        subtitle="Tasks, notes, and saved reading."
-      />
-
-      <div className="desk-grid">
-        <article className="panel">
-          <h3>Tasks</h3>
-
-          <form onSubmit={addTask}>
-            <input
-              value={task}
-              onChange={e => setTask(e.target.value)}
-              placeholder="Add a task..."
-              aria-label="New task"
-            />
-
-            <button type="submit">
-              Add
-            </button>
-          </form>
-
-          {tasks.map(item => (
-            <div className="task" key={item.id}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={item.done}
-                  onChange={() =>
-                    updateTasks(tasks.map(t =>
-                      t.id === item.id
-                        ? { ...t, done: !t.done }
-                        : t
-                    ))
-                  }
-                />
-
-                <span className={item.done ? 'done' : ''}>
-                  {item.text}
-                </span>
-              </label>
-
-              <button
-                aria-label={'Delete ' + item.text}
-                onClick={() =>
-                  updateTasks(tasks.filter(t =>
-                    t.id !== item.id
-                  ))
-                }
-              >
-                ×
-              </button>
-            </div>
-          ))}
-
-          <div className="article-meta">
-            {tasks.filter(t => t.done).length}
-            {' / '}{tasks.length} completed
-          </div>
-        </article>
-
-        <article className="panel">
-          <h3>Notes</h3>
-
-          <textarea
-            value={notes}
-            placeholder="Things to look into..."
-            aria-label="Personal notes"
-            onChange={e => {
-              setNotes(e.target.value);
-              saveLocal('ti-notes', e.target.value);
-            }}
-          />
-
-          <p className="muted">
-            Saved to your account when signed in.
-          </p>
-        </article>
-      </div>
-
-      
-
-      <SectionTitle
-        icon={Star}
-        title="Saved reading"
-        subtitle={`${saved.length} saved articles`}
-      />
-
-      
-
-      {saved.length === 0 ? (
-        <div className="empty-state">
-          Star an article to keep it here for later.
-          Saved articles remain available after feed updates.
-        </div>
-      ) : (
-        <div className="news-grid">
-          {saved.map(item => (
-            <NewsCard
-              key={item.url}
-              item={item}
-              saved={true}
-              onSave={onSave}
-            />
-          ))}
-        </div>
-      )}
-    </>
-  );
+function MyDesk({ saved, onSave }) {
+  const [topic,setTopic]=useState('');
+  const [range,setRange]=useState('all');
+  const [sort,setSort]=useState('newest');
+  const topics=[...new Set(saved.map(item=>item.category||'Uncategorized'))].sort((a,b)=>a.localeCompare(b));
+  const selectedTopic=topics.includes(topic)?topic:'';
+  const timestamp=item=>Date.parse(item.published||item.date||'');
+  const visible=saved.filter(item=>{
+    if(selectedTopic&&(item.category||'Uncategorized')!==selectedTopic)return false;
+    const time=timestamp(item);
+    if(range==='unknown')return !Number.isFinite(time);
+    if(range!=='all')return Number.isFinite(time)&&time>=Date.now()-Number(range)*86400000&&time<=Date.now();
+    return true;
+  }).sort((a,b)=>{
+    const x=timestamp(a),y=timestamp(b);
+    if(!Number.isFinite(x))return Number.isFinite(y)?1:0;
+    if(!Number.isFinite(y))return -1;
+    return sort==='newest'?y-x:x-y;
+  });
+  return <>
+    <SectionTitle icon={Star} title="Saved reading" subtitle={visible.length+' of '+saved.length+' saved articles'}/>
+    {saved.length>0&&<div className="panel" style={{display:'flex',flexWrap:'wrap',gap:12,alignItems:'end',padding:14,marginBottom:16}}>
+      <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Topic<select value={selectedTopic} onChange={e=>setTopic(e.target.value)}><option value="">All topics</option>{topics.map(t=><option key={t} value={t}>{t}</option>)}</select></label>
+      <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Publication date<select value={range} onChange={e=>setRange(e.target.value)}><option value="all">All dates</option><option value="7">Past 7 days</option><option value="30">Past 30 days</option><option value="90">Past 90 days</option><option value="365">Past year</option><option value="unknown">Date unavailable</option></select></label>
+      <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Sort by<select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+      <button onClick={()=>{setTopic('');setRange('all');setSort('newest')}}>Reset filters</button>
+    </div>}
+    {saved.length===0?<div className="empty-state">Star an article to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">No saved articles match these filters.</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} saved={true} onSave={onSave}/>)}</div>}
+  </>;
 }
 
 // ============================================================
@@ -1945,8 +1829,7 @@ function App() {
           <MyDesk
             saved={saved}
             onSave={toggleSaved}
-            onRestore={restoreSaved}
-          />
+                      />
         )}
 
       </div>
