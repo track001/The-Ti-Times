@@ -13,7 +13,7 @@ export function tripDates(trip){
  return {start,end,days:Math.max(1,days),label:format(start,cross)+' to '+format(end,cross)};
 }
 const key=s=>String(s||'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const aliases={KR:['South Korea','Korea, South','Republic of Korea','Korea (South)'],TR:['Türkiye','Turkey'],TW:['Taiwan'],HK:['Hong Kong','Hong Kong SAR','Hong Kong and Macau'],GB:['United Kingdom'],AE:['United Arab Emirates']};
+const aliases={KR:['South Korea','Korea, South','Republic of Korea','Korea (South)'],TR:['Türkiye','Turkey'],TW:['Taiwan'],HK:['Hong Kong','Hong Kong SAR','Hong Kong and Macau'],GB:['United Kingdom','United Kingdom of Great Britain and Northern Ireland'],AE:['United Arab Emirates']};
 const countryName=c=>new Intl.DisplayNames(['en'],{type:'region'}).of(c)||c;
 const fresh=(source,now,minutes)=>source?.ok===true&&Array.isArray(source.rows)&&Number.isFinite(Date.parse(source.checkedAt))&&now-Date.parse(source.checkedAt)<=minutes*60000&&Date.parse(source.checkedAt)<=now+120000;
 export const severityName={green:'Normal / no listed notice',yellow:'Review / unverified',red:'High-priority notice'};

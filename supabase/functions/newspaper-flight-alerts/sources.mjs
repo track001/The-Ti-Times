@@ -30,7 +30,8 @@ export const countryKey=s=>plain(s).normalize('NFKD').replace(/\p{Diacritic}/gu,
 export function parseState(html,now=Date.now()){
  const rows=[];
  for(const tr of tags(html,'tr')){
-  const cells=tags(tr,'td');
+  const dataCells=tags(tr,'td'),headingCells=tags(tr,'th');
+  const cells=dataCells.length===3&&headingCells.length===1?[headingCells[0],...dataCells]:dataCells;
   if(cells.length<4)continue;
   const levelText=plain(cells[1]),level=Number(levelText.match(/^Level\s+([1-4])\b/i)?.[1]);
   if(!level)continue;
