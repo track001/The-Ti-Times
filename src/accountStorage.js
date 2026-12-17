@@ -140,3 +140,6 @@ export const lookupAircraft=callsigns=>request('/functions/v1/newspaper-flight-p
 
 // Signed-in nearby passenger aircraft lookup, using only a coarse observer area.
 export const lookupNearbyAircraft=area=>request('/functions/v1/newspaper-nearby-aircraft','POST',area);
+
+// Global official alert feeds; no itinerary or location details are transmitted.
+export const lookupFlightAlerts=()=>request('/functions/v1/newspaper-flight-alerts','POST',{});
