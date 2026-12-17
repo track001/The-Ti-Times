@@ -1,0 +1,36 @@
+name: Validate newspaper
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Python and JSON
+        run: |
+          python - <<'PY'
+          import ast, json
+          from pathlib import Path
+          for path in Path('scripts').rglob('*.py'):
+              ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+          for path in Path('public').rglob('*.json'):
+              json.loads(path.read_text(encoding='utf-8'))
+          print('Python and JSON syntax valid')
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Compile production application
+        run: npm run build
+      - name: Check production entry point
+        run: test -s dist/index.html
