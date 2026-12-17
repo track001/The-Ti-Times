@@ -1,5 +1,6 @@
 import FlightTracker from './FlightTracker.jsx';
 import ADHD from './ADHD.jsx';
+import Whiteboard from './Whiteboard.jsx';
 import CompactNavigation from './CompactNavigation.jsx';
 import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
@@ -20,7 +21,7 @@ import {
   Mountain, Gamepad2, BookOpen, Newspaper,
   Star, CalendarDays, Radio, Search,
   ChevronRight, ExternalLink, Terminal,
-  Brain, TrendingUp
+  Brain, TrendingUp, Pencil
 } from 'lucide-react';
 
 import './style.css';
@@ -78,6 +79,7 @@ const TABS = [
   { name: 'ADHD', icon: Brain },
   { name: 'Finance', icon: TrendingUp },
   { name: 'Entertainment', icon: Gamepad2 },
+  { name: 'Whiteboard', icon: Pencil },
   { name: 'Art Gallery', icon: BookOpen },
   { name: 'Career', icon: Shield },
   { name: 'Systems Engineering', icon: BookOpen },
@@ -705,7 +707,7 @@ function ComputerScienceLab(){
  return <><SectionTitle icon={Cpu} title="Computer Science Lab" subtitle="Daily degree refresher · core computing concepts"/><article className="panel learning-panel"><div className="eyebrow">{domain} · {index+1} / {CS_LESSONS.length}</div><h2>{name}</h2><label>Browse concepts <select value={index} onChange={e=>choose(Number(e.target.value))}>{CS_LESSONS.map((l,i)=><option key={l[0]} value={i}>{l[0]}</option>)}</select></label><h3>Concept summary</h3><p>{concept}</p><svg viewBox="0 0 360 100" width="100%" role="img" aria-label={diagram.join(' to ')} style={{maxWidth:540,display:'block',margin:'12px auto'}}>{diagram.map((d,i)=><g key={i}><rect x={i*120+4} y="23" width="110" height="54" rx="8" fill="#281720" stroke="#d77b91"/>{d.split(' ').reduce((lines,w)=>{if(!lines.length||lines[lines.length-1].length+w.length>16)lines.push(w);else lines[lines.length-1]+=' '+w;return lines},[]).map((line,j)=><text key={j} x={i*120+59} y={45+j*14} textAnchor="middle" fontSize="10" fill="#f2c4d0">{line}</text>)}{i<2&&<path d={`M${i*120+114} 50h10`} stroke="#e8bc69" strokeWidth="2"/>}</g>)}</svg><h3>TL;DR · Three key takeaways</h3><ul>{[b1,b2,b3].map(b=><li key={b}>{displayProse(b)}</li>)}</ul><h3>Engineering relevance</h3><p>{application}</p><h3>Knowledge check</h3><p>{question}</p><div style={{display:'grid',gap:8}}>{options.map((o,i)=><button key={o} className="small-button" aria-pressed={answer===i} onClick={()=>setAnswer(i)} style={{textAlign:'left',borderColor:answer===i?(i===correct?'#86b69a':'#f05c6e'):undefined}}>{o}</button>)}</div>{answer!==null&&<p role="status">{answer===correct?'Correct. ':'Not quite. '}{explanation}</p>}<div style={{display:'flex',gap:8,marginTop:16}}><button className="small-button" onClick={()=>choose(index-1)}>Previous concept</button><button className="small-button" onClick={()=>choose(index+1)}>Next concept</button></div></article></>
 }
 
-function LearningSection({ papers,saved,onSave }) {
+function LearningSection({ papers,saved,onSave,openWhiteboard }) {
   const dayIndex = Math.floor(
     Date.now() / 86400000
   ) % LESSONS.length;
@@ -834,6 +836,10 @@ function LearningSection({ papers,saved,onSave }) {
             </button>
           </article>
         ))}
+        <article className="panel puzzle-card" style={{'--game-accent':'#e9a8b8',borderColor:'#e9a8b866'}}>
+          <div style={{display:'flex',alignItems:'center',gap:12}}><div className="puzzle-symbol" style={{display:'grid',placeItems:'center',width:56,height:56,borderRadius:12,background:'#e9a8b81a',color:'#e9a8b8'}}><Pencil size={25}/></div><div><h3 style={{color:'#e9a8b8',margin:'0 0 4px'}}>Whiteboard</h3><small>Creative tools</small></div></div>
+          <p>Sketch ideas or draw something to share.</p><button type="button" className="small-button" onClick={openWhiteboard}>Open whiteboard</button>
+        </article>
       </div>
 
       <SectionTitle
@@ -1429,10 +1435,11 @@ function App() {
       <CompactNavigation tabs={TABS} active={tab} navigate={navigate}/>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content">
-        {!['My Desk','Current Events','Flight Tracker','ADHD'].includes(tab)&&<TabGuide tab={tab}/>}
+        {!['My Desk','Current Events','Flight Tracker','ADHD','Whiteboard'].includes(tab)&&<TabGuide tab={tab}/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Flight Tracker' && <FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/>}
         {tab === 'ADHD' && <ADHD saved={saved} onSave={toggleSaved}/>}
+        {tab === 'Whiteboard' && <Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} openDesk={()=>navigate('My Desk')}/>}
         {(tab==='My Desk')&&<><DeskSync/><details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details></>}
@@ -1587,7 +1594,7 @@ function App() {
             <article className="panel">
               <h3>Games & platforms to follow</h3>
 
-              <SourceLinks sources={GAMING_SOURCES} />
+              <SourceLinks sources={GAMING_SOURCES} /><button type="button" className="small-button" onClick={()=>navigate('Whiteboard')}><Pencil size={14}/> Whiteboard</button>
             </article>
             <article className="panel"><h3>Film watchlist</h3><p className="muted">Priority coverage for trailers, official announcements, release dates, sequels, and casting.</p><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["You Can See Everything","How to Train Your Dragon","Hunger Games","Avengers"].map(title=><button className="small-button" key={title} onClick={()=>{setQuery(title);setVisibleCount(10)}}>{title}</button>)}<button className="small-button" onClick={()=>setQuery("")}>All entertainment</button></div></article>
           </>
@@ -1693,7 +1700,7 @@ function App() {
         
 
         {tab === 'Learning' && (
-          <LearningSection papers={papers} saved={saved} onSave={toggleSaved}/>
+          <LearningSection papers={papers} saved={saved} onSave={toggleSaved} openWhiteboard={()=>navigate('Whiteboard')}/>
         )}
 
         {/* PERSONAL DESK */}
@@ -1763,3 +1770,4 @@ function MastheadAccount(){const auth=React.useSyncExternalStore(subscribeAccoun
 class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(){return {failed:true}}render(){return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
 function AccountRoot(){const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);return <StartupBoundary key={auth.user?.id||'guest'}><App/></StartupBoundary>}
 const root=createRoot(document.getElementById('root'));root.render(<p role="status" style={{padding:24}}>Loading newspaper and account data…</p>);initializeAccount().finally(()=>root.render(<AccountRoot/>));
+
