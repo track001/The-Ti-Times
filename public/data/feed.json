@@ -1,22 +1,19 @@
 {
-  "generatedAt": "2026-12-17T19:56:19.558215+00:00",
-  "collectionStartedAt": "2026-12-17T19:56:05.290746+00:00",
-  "latestArticleAt": "2026-12-17T19:34:58+00:00",
-  "successfulSources": 67,
+  "generatedAt": "2026-12-17T23:09:38.645013+00:00",
+  "collectionStartedAt": "2026-12-17T23:09:27.890147+00:00",
+  "latestArticleAt": "2026-12-17T20:30:00+00:00",
+  "successfulSources": 70,
   "totalSources": 73,
   "failedSources": [
-    "Public defense acquisitions",
-    "Seattle gym news",
-    "UKClimbing news",
-    "Battle of Brawn discovery",
-    "Semiconductor industry discovery",
-    "Federal Reserve discovery"
+    "Climbing Business Journal",
+    "Gripped outdoor climbing",
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1278,
-  "clusteredStoryCount": 1206,
+  "rawArticleCount": 1354,
+  "clusteredStoryCount": 1286,
   "storyCount": 68,
-  "groupedStories": 11,
-  "duplicatesConsolidated": 72,
+  "groupedStories": 10,
+  "duplicatesConsolidated": 68,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
@@ -28,6 +25,27 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "source": "Federal Reserve",
+      "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "category": "Finance",
+      "published": "2026-12-17T20:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+          "source": "Federal Reserve",
+          "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+          "category": "Finance",
+          "published": "2026-12-17T20:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
     {
       "title": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB",
       "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSHlVODFCR3FtUDV5aVZnX21ETGlaNnpNekw5ZDd3TUIwa2R0UUhIU0VRaTRPVWNYRlFKR2tzcE9EMVdBUEE5SEJTczJ3M3A1SEhtYVJjYUhHSGRickNKVXBvQXFCUi00Ql9rdnBNWVJmUmkyZHc1NXRNYkVOYk1lWC0tYU41d0tSdzFxNDhjZjVnOXlpOWZROWxLSzAtQ2dzMEptLTFFV3pJSkFobm10TXA2aU9tZGY1VnJIelBoc0sxcVR3Q3hQdHJxVUJrQThJX282aTF6REk4X0VqZ1FiSlJ6LWM1ZEU?oc=5",
@@ -215,27 +233,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-      "source": "Federal Reserve",
-      "summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-      "category": "Finance",
-      "published": "2026-12-17T16:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-          "source": "Federal Reserve",
-          "summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-          "category": "Finance",
-          "published": "2026-12-17T16:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
       "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
       "source": "The Hacker News",
@@ -257,21 +254,21 @@
       "sourceCount": 1
     },
     {
-      "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
+      "title": "GTA 6 US Sales Performance Revealed",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2tlZXUzSENEa3lpWG9nZy16Y3hFYTQ5NnQ1b3B5aWZtdlpmZXlGdTN2X2pxUEVGRGtmR3lDWklZVWhKOEVjak1oSTVaUTFoMVRDMnZYVHg3TG1hdDJudFd6Zm9FMmQ5Q0N2M1FjTUNTU0c1eHZpdmFtcDBhbUhGRHFIM3EyNk5YVFk0cXhSZDRRV0tWRDNqVDl3dkowdEpJMUtoUWM0RGVKTk91?oc=5",
       "source": "IGN",
       "feedSource": "Gaming releases and expansions",
-      "summary": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed IGN",
+      "summary": "GTA 6 US Sales Performance Revealed IGN",
       "category": "Entertainment",
       "published": "2026-12-17T14:00:13+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
+          "title": "GTA 6 US Sales Performance Revealed",
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2tlZXUzSENEa3lpWG9nZy16Y3hFYTQ5NnQ1b3B5aWZtdlpmZXlGdTN2X2pxUEVGRGtmR3lDWklZVWhKOEVjak1oSTVaUTFoMVRDMnZYVHg3TG1hdDJudFd6Zm9FMmQ5Q0N2M1FjTUNTU0c1eHZpdmFtcDBhbUhGRHFIM3EyNk5YVFk0cXhSZDRRV0tWRDNqVDl3dkowdEpJMUtoUWM0RGVKTk91?oc=5",
           "source": "IGN",
           "feedSource": "Gaming releases and expansions",
-          "summary": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed IGN",
+          "summary": "GTA 6 US Sales Performance Revealed IGN",
           "category": "Entertainment",
           "published": "2026-12-17T14:00:13+00:00",
           "priority": "informational"
@@ -303,6 +300,27 @@
       "sourceCount": 1
     },
     {
+      "title": "Climbing awaiting Olympic confirmation for Brisbane 2032",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUUZrZlExb3d6WklVdVF1aV9kUGh4Mnhfc1lDTWtHWE1sY3YwRUlzRlNJSk1LbkFjdXFYdDVndldxc2otTkRGNkZMVnhXcURiNU4yRHRWVEJrZ1lxWFZxWlBaNXEtY2xaZU5KR1pjSUdZdlZ0T1hMYUVNbFFQbFdhUnVpTnkwZw?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Climbing awaiting Olympic confirmation for Brisbane 2032 Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-17T10:04:47+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Climbing awaiting Olympic confirmation for Brisbane 2032",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUUZrZlExb3d6WklVdVF1aV9kUGh4Mnhfc1lDTWtHWE1sY3YwRUlzRlNJSk1LbkFjdXFYdDVndldxc2otTkRGNkZMVnhXcURiNU4yRHRWVEJrZ1lxWFZxWlBaNXEtY2xaZU5KR1pjSUdZdlZ0T1hMYUVNbFFQbFdhUnVpTnkwZw?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Climbing awaiting Olympic confirmation for Brisbane 2032 Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-17T10:04:47+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "New GhostBroker Android malware uses 133 exploits to root devices",
       "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
       "source": "BleepingComputer",
@@ -318,6 +336,27 @@
           "summary": "A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices. [...]",
           "category": "Cyber & Tech",
           "published": "2026-12-17T10:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQeXdMaXFIeVBpSnZQWkpVenBRS3RLWlVJalM4TlVWQW9pTzRzdm5NYVRrSmF0alA3MWxoNnV3OTBNWExfZTVGblZJcTR1R2JEdmpBODVTdkhBcU1yZWVqNDlOY2NuMDdPaXF0Unp1U1hfZTAtcjJtZmh4SV9HdWZKWmp3VVVyR19CSGZ3cFdaOTdaVzN6OHptTnJFVkMyRmlLUDNmY3Q2VUhtbUczY2JscV82VzZCMk9VVk5XUkhJcXlraVBUTC1OeQ?oc=5",
+      "source": "PlanetMountain.com",
+      "summary": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage PlanetMountain.com",
+      "category": "Climbing",
+      "published": "2026-12-17T09:45:44+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQeXdMaXFIeVBpSnZQWkpVenBRS3RLWlVJalM4TlVWQW9pTzRzdm5NYVRrSmF0alA3MWxoNnV3OTBNWExfZTVGblZJcTR1R2JEdmpBODVTdkhBcU1yZWVqNDlOY2NuMDdPaXF0Unp1U1hfZTAtcjJtZmh4SV9HdWZKWmp3VVVyR19CSGZ3cFdaOTdaVzN6OHptTnJFVkMyRmlLUDNmY3Q2VUhtbUczY2JscV82VzZCMk9VVk5XUkhJcXlraVBUTC1OeQ?oc=5",
+          "source": "PlanetMountain.com",
+          "summary": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage PlanetMountain.com",
+          "category": "Climbing",
+          "published": "2026-12-17T09:45:44+00:00",
           "priority": "informational"
         }
       ],
@@ -562,6 +601,27 @@
       "sourceCount": 1
     },
     {
+      "title": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PODJRWDhrVlpZVkFUc3ZiZkswNXlvamFFbWJPTjlyYVFDZFdrM2toOF9SampJYXY2SnVPWFlablROM3F5enh3bFFqTHBBSXZQc1hWV0h1bC1mX0lwU2YxcW1hY2VpaTJHcTQ3UXdQMmo?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-16T21:37:56+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PODJRWDhrVlpZVkFUc3ZiZkswNXlvamFFbWJPTjlyYVFDZFdrM2toOF9SampJYXY2SnVPWFlablROM3F5enh3bFFqTHBBSXZQc1hWV0h1bC1mX0lwU2YxcW1hY2VpaTJHcTQ3UXdQMmo?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-16T21:37:56+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
       "url": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS",
       "source": "The Record",
@@ -602,6 +662,36 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Tufa Town • United States of America - Sportclimbing - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1SWE9MQkhsYTdhSHlPUWRadTAwa0lobFZXZHBaWW01ZXpNRFJrOE55TW42eG1vVkExV29nd3diWjh1Yk42alNJbWw2cW1SMGtweS1PSWZPUXNtVEFXakYzUnJqcEZIYWx2Q2NEbkFfR0RwZGJD?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Tufa Town • United States of America - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-16T20:17:03+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Tufa Town • United States of America - Sportclimbing - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1SWE9MQkhsYTdhSHlPUWRadTAwa0lobFZXZHBaWW01ZXpNRFJrOE55TW42eG1vVkExV29nd3diWjh1Yk42alNJbWw2cW1SMGtweS1PSWZPUXNtVEFXakYzUnJqcEZIYWx2Q2NEbkFfR0RwZGJD?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Tufa Town • United States of America - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-16T20:17:03+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE84WVB1MF8tNVhkYzFTcDkyS0RCYWZaazhqVFZkRzVmOXBPRjJRQnFuRTVReDJ0UjR1QjU1Vy1CTzVfOUhLaXBCUVdyWlI1UHBJR0JSdHIyWDRNdWxSUnQ0cDBCa1NQTXFZemJCR1VsSFpzakE?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-15T03:55:13+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags",
@@ -1060,36 +1150,6 @@
       "sourceCount": 1
     },
     {
-      "title": "- Bouldering Project",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBySlVCYmVoQms0OUlLVzdwYW5TcnBLb21UNnlsUU1taXduZ2NMSnZkS3NSdHh5V0VzYlJlM21kc2dxS0o5OGVDYzByQUxUbkt5TkE?oc=5",
-      "source": "Bouldering Project",
-      "summary": "Bouldering Project",
-      "category": "Climbing",
-      "published": "2026-12-15T15:32:26+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "- Bouldering Project",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBySlVCYmVoQms0OUlLVzdwYW5TcnBLb21UNnlsUU1taXduZ2NMSnZkS3NSdHh5V0VzYlJlM21kc2dxS0o5OGVDYzByQUxUbkt5TkE?oc=5",
-          "source": "Bouldering Project",
-          "summary": "Bouldering Project",
-          "category": "Climbing",
-          "published": "2026-12-15T15:32:26+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "- Bouldering Project",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Yem1UWlFkMXlRRGsyVmdBUmNTaU1mR1h0T0NGOHRmOXpzWExBSnk4SkdodzNod05sc19IYUhyOWxxcHZYNDVFbzZ3T3dlRHJHN2xYNTJvelVLN1R1LUVsU2lfNA?oc=5",
-          "source": "Bouldering Project",
-          "summary": "Bouldering Project",
-          "category": "Climbing",
-          "published": "2026-12-10T21:43:51+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
-    },
-    {
       "title": "The satellite launch market is broken—how might we fix it?",
       "url": "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/",
       "source": "Ars Technica",
@@ -1169,48 +1229,6 @@
           "category": "Cyber & Tech",
           "published": "2026-12-15T08:55:30+00:00",
           "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Bunculuka • Primorje-Gorski Kotar, Croatia - Sportclimbing - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1WTncwbTlqY2tBSWhIV2RKSzVFTDZlYmg0blM5eUUwTzN6NTlmMTYyZS1kVWl1ZGxuNFNCbTZzWjNMYk1wWERkdjlsQjZoOFNKNGZGM1JZeWJMUF9PTURpN1U2UURJbEQ5b3BjQlNwM2RSWHQ0?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Bunculuka • Primorje-Gorski Kotar, Croatia - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-15T08:20:54+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Bunculuka • Primorje-Gorski Kotar, Croatia - Sportclimbing - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1WTncwbTlqY2tBSWhIV2RKSzVFTDZlYmg0blM5eUUwTzN6NTlmMTYyZS1kVWl1ZGxuNFNCbTZzWjNMYk1wWERkdjlsQjZoOFNKNGZGM1JZeWJMUF9PTURpN1U2UURJbEQ5b3BjQlNwM2RSWHQ0?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Bunculuka • Primorje-Gorski Kotar, Croatia - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-15T08:20:54+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE84WVB1MF8tNVhkYzFTcDkyS0RCYWZaazhqVFZkRzVmOXBPRjJRQnFuRTVReDJ0UjR1QjU1Vy1CTzVfOUhLaXBCUVdyWlI1UHBJR0JSdHIyWDRNdWxSUnQ0cDBCa1NQTXFZemJCR1VsSFpzakE?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-15T03:55:13+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE84WVB1MF8tNVhkYzFTcDkyS0RCYWZaazhqVFZkRzVmOXBPRjJRQnFuRTVReDJ0UjR1QjU1Vy1CTzVfOUhLaXBCUVdyWlI1UHBJR0JSdHIyWDRNdWxSUnQ0cDBCa1NQTXFZemJCR1VsSFpzakE?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-15T03:55:13+00:00",
-          "priority": "informational"
         }
       ],
       "sourceCount": 1
@@ -1320,36 +1338,6 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "you-can-see-everything"
-    },
-    {
-      "title": "Jorge Díaz-Rullo Climbing P.I.G. V15",
-      "url": "https://gripped.com/news/jorge-diaz-rullo-climbing-p-i-g-v15/",
-      "source": "Gripped outdoor climbing",
-      "summary": "New footage has just been released of Díaz-Rullo making the second ascent of the Stefano Ghisolfi boulder The post Jorge Díaz-Rullo Climbing P.I.G. V15 appeared first on Gripped Magazine .",
-      "category": "Climbing",
-      "published": "2026-12-14T09:03:52+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Jorge Díaz-Rullo Climbing P.I.G. V15",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE96STJNZkNLcnZycDI5cDBheEQzRGdYSW56cG5QZ09NWFFqOGEweG5tWHBwcDJSVlE1ZEZCWDljbWNWWGlmQVdzelpsbk9DeGNMd29TMVlhUFlmNmZEd2w5M1NGLWRjZDYxWkJxWEt3?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "Jorge Díaz-Rullo Climbing P.I.G. V15 Gripped Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-14T09:03:52+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Jorge Díaz-Rullo Climbing P.I.G. V15",
-          "url": "https://gripped.com/news/jorge-diaz-rullo-climbing-p-i-g-v15/",
-          "source": "Gripped outdoor climbing",
-          "summary": "New footage has just been released of Díaz-Rullo making the second ascent of the Stefano Ghisolfi boulder The post Jorge Díaz-Rullo Climbing P.I.G. V15 appeared first on Gripped Magazine .",
-          "category": "Climbing",
-          "published": "2026-12-13T21:07:50+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
     },
     {
       "title": "‘Zero A.D.’ ends Hunger Games’ three-week box office lead",

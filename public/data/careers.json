@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
-  "updated": "2026-12-17T12:56:35.934871-07:00",
-  "checked": 73,
+  "updated": "2026-12-17T16:09:39.803497-07:00",
+  "checked": 63,
   "total": 173,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -222,6 +222,89 @@
       }
     },
     {
+      "title": "Information System Security Officer (ISSO)",
+      "company": "Contact Government Services",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "location": "Colorado Springs, CO",
+      "workplace": "onsite",
+      "url": "https://jobs.lever.co/cgsfederal/c4594ce4-fe1c-44ab-b39f-768125af3b3c",
+      "track": "Cybersecurity / InfoSec",
+      "about": "Information System Security Officer (ISSO) Employment Type: Full-Time, Mid-Level Department: Administrative and Logistics Support As a FSR ISSO, you will be embedded on-site with U.S. Government customers to ensure the secure, compliant operation of a production-grade data and application platform used in mission-critical environments. You will serve as the primary authority for system security and compliance\u2014working hands-on with live systems while partnering closely with engineers, operators, and customer security teams. CGS brings motivated, highly skilled, and creative people together to solve the government\u2019s most dynamic problems with c",
+      "salary": "",
+      "clearance": [
+        "Active TS/SCI"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "- Collaborate with software, systems, and field engineers to ensure required security controls, configurations, and policies are correctly implemented.",
+        "Qualifications:",
+        "- Experience accrediting IT systems against U.S. Government standards such as NIST SP 800-53, CNSSI 1253, and DISA STIGs.",
+        "- Hands-on experience supporting accreditation using eMASS or Xacta.",
+        "- Experience collaborating with engineering teams to implement and validate security configurations.",
+        "- Experience working in cloud and on-premises environments, including AWS.",
+        "- Active TS/SCI Clearance or Eligibility"
+      ],
+      "skills": [
+        "RMF",
+        "STIG",
+        "NIST",
+        "Technical writing",
+        "Linux",
+        "Git",
+        "Cloud",
+        "Configuration management",
+        "Vulnerability management"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 96,
+      "profileScore": 105,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications"
+      ],
+      "matchedSkills": [
+        "RMF",
+        "STIG",
+        "NIST",
+        "Technical writing",
+        "Linux",
+        "Git",
+        "Configuration management",
+        "Vulnerability management"
+      ],
+      "professionalMatches": [
+        "RMF",
+        "STIG",
+        "NIST",
+        "Technical writing",
+        "Linux",
+        "Git",
+        "Configuration management",
+        "Vulnerability management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Cloud"
+      ],
+      "pathway": "Direct experience",
+      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
+      "payReference": {
+        "occupation": "Information Security Analysts",
+        "range": "$75k\u201398k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
+    },
+    {
       "title": "Security Engineer",
       "company": "Accenture Federal Services",
       "state": "COS",
@@ -385,83 +468,6 @@
       "projectMatches": [],
       "growthSkills": [
         "Incident response"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": {
-        "occupation": "Information Security Analysts",
-        "range": "$75k\u201398k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
-      "title": "Information System Security Officer (ISSO)",
-      "company": "Contact Government Services",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "location": "Colorado Springs, CO",
-      "workplace": "onsite",
-      "url": "https://jobs.lever.co/cgsfederal/c4594ce4-fe1c-44ab-b39f-768125af3b3c",
-      "track": "Cybersecurity / InfoSec",
-      "about": "Information System Security Officer (ISSO) Employment Type: Full-Time, Mid-Level Department: Administrative and Logistics Support As a FSR ISSO, you will be embedded on-site with U.S. Government customers to ensure the secure, compliant operation of a production-grade data and application platform used in mission-critical environments. You will serve as the primary authority for system security and compliance\u2014working hands-on with live systems while partnering closely with engineers, operators, and customer security teams. CGS brings motivated, highly skilled, and creative people together to solve the government\u2019s most dynamic problems with c",
-      "salary": "",
-      "clearance": [
-        "Active TS/SCI"
-      ],
-      "experience": [],
-      "preferredExperience": [],
-      "requirements": [
-        "- Collaborate with software, systems, and field engineers to ensure required security controls, configurations, and policies are correctly implemented.",
-        "Qualifications:",
-        "- Experience accrediting IT systems against U.S. Government standards such as NIST SP 800-53, CNSSI 1253, and DISA STIGs.",
-        "- Hands-on experience supporting accreditation using eMASS or Xacta.",
-        "- Experience collaborating with engineering teams to implement and validate security configurations.",
-        "- Experience working in cloud and on-premises environments, including AWS.",
-        "- Active TS/SCI Clearance or Eligibility"
-      ],
-      "skills": [
-        "RMF",
-        "STIG",
-        "NIST",
-        "Technical writing",
-        "Linux",
-        "Git",
-        "Cloud"
-      ],
-      "source": "Employer careers \u00b7 Lever",
-      "posted": "",
-      "deadline": "",
-      "checked": "2026-12-17",
-      "requiredYears": null,
-      "score": 96,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Minimum years not extracted; review mandatory qualifications"
-      ],
-      "matchedSkills": [
-        "RMF",
-        "STIG",
-        "NIST",
-        "Technical writing",
-        "Linux",
-        "Git"
-      ],
-      "profileScore": 99,
-      "professionalMatches": [
-        "RMF",
-        "STIG",
-        "NIST",
-        "Technical writing",
-        "Linux",
-        "Git"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "Cloud"
       ],
       "pathway": "Direct experience",
       "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
@@ -1323,41 +1329,33 @@
       "title": "Route Setter",
       "company": "G1 Climbing + Fitness",
       "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "location": "Broomfield, CO, US",
-      "workplace": "",
+      "location": "Broomfield, CO",
       "url": "https://climbingbusinessjournal.com/job/route-setter-15/",
+      "about": "Commercial setting in both rope and bouldering areas, with forerunning and competition event support.",
       "track": "Climbing industry",
-      "about": "Route Setter G1 Climbing + Fitness | Broomfield, Colorado Full-Time or Part-Time | $24.50/hour About G1 G1 Climbing + Fitness is an employee-centric climbing gym in Broomfield, Colorado. We believe that when employees are supported, challenged, and excited to come to work, they create a better experience for our members and guests. We value people who take pride in their work, communicate well, support their teammates, and are motivated to continually improve their skills. We want G1 to be a place where people can build a career, develop their craft, and enjoy coming to work. The Position We are looking for an experienced, creative, and team-",
-      "salary": "$24.50/hour",
-      "clearance": [],
-      "experience": [],
-      "preferredExperience": [],
-      "requirements": [
-        "G1 Climbing + Fitness is an employee-centric climbing gym in Broomfield, Colorado. We believe that when employees are supported, challenged, and excited to come to work, they create a better experience for our members and guests.",
-        "The ideal candidate takes pride in their work, enjoys collaborating with other setters, is receptive to constructive feedback, and understands that great routesetting means creating a positive climbing experience for everyone\u2014from first-time climbers to experienced athletes.",
-        "Safely set from ladders, ropes, lifts, and other equipment as required.",
-        "Qualifications",
-        "Required:",
-        "At least one year of commercial routesetting experience.",
-        "Experience setting in both bouldering and roped climbing environments.",
-        "Ability to set for a wide range of climbing abilities, ages, heights, and experience levels.",
-        "Experience setting for youth and competitive climbing programs.",
-        "USA Climbing routesetting certification or competition setting experience."
-      ],
-      "skills": [],
-      "source": "Climbing jobs \u00b7 Climbing Business Journal",
-      "posted": "2026-10-30",
-      "deadline": "2026-12-29",
+      "source": "Climbing Business Journal \u00b7 individual posting",
       "checked": "2026-12-17",
-      "requiredYears": null,
+      "salary": "$24.50/hour",
+      "workplace": "On-site",
+      "experience": [
+        "1+ year commercial setting"
+      ],
+      "deadline": "2026-12-29",
+      "requirements": [
+        "Commercial setting experience",
+        "Forerun around V5 and 5.12",
+        "Roped and bouldering setting"
+      ],
+      "requiredYears": 1,
       "score": 88,
-      "profileScore": 88,
       "fitBand": "watch",
       "fitCautions": [],
       "matchedSkills": [],
+      "states": [
+        "DEN"
+      ],
+      "skills": [],
+      "profileScore": 88,
       "professionalMatches": [],
       "projectMatches": [],
       "growthSkills": [],
@@ -2593,7 +2591,9 @@
         "NIST",
         "Cyber risk",
         "SOPs",
-        "Test & evaluation"
+        "Test & evaluation",
+        "Configuration management",
+        "Vulnerability management"
       ],
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
@@ -2601,6 +2601,7 @@
       "checked": "2026-12-17",
       "requiredYears": null,
       "score": 96,
+      "profileScore": 105,
       "fitBand": "verify",
       "fitCautions": [
         "Minimum years not extracted; review mandatory qualifications"
@@ -2615,7 +2616,6 @@
         "SOPs",
         "Test & evaluation"
       ],
-      "profileScore": 105,
       "professionalMatches": [
         "RMF",
         "STIG",
@@ -2624,7 +2624,9 @@
         "NIST",
         "Cyber risk",
         "SOPs",
-        "Test & evaluation"
+        "Test & evaluation",
+        "Configuration management",
+        "Vulnerability management"
       ],
       "projectMatches": [],
       "growthSkills": [],
@@ -2834,6 +2836,7 @@
       "checked": "2026-12-17",
       "requiredYears": 3,
       "score": 69,
+      "profileScore": 69,
       "fitBand": "verify",
       "fitCautions": [
         "Confirm three-year minimum and which related experience counts"
@@ -2844,7 +2847,6 @@
         "Linux",
         "Vulnerability management"
       ],
-      "profileScore": 69,
       "professionalMatches": [
         "Cyber risk",
         "Test & evaluation",
@@ -3234,12 +3236,12 @@
       "checked": "2026-12-17",
       "requiredYears": 1,
       "score": 90,
+      "profileScore": 90,
       "fitBand": "recommended",
       "fitCautions": [],
       "matchedSkills": [
         "NIST"
       ],
-      "profileScore": 90,
       "professionalMatches": [
         "NIST"
       ],
@@ -3433,6 +3435,7 @@
       "checked": "2026-12-17",
       "requiredYears": 3,
       "score": 94,
+      "profileScore": 94,
       "fitBand": "verify",
       "fitCautions": [
         "Confirm three-year minimum and which related experience counts"
@@ -3441,7 +3444,6 @@
         "SOPs",
         "Windows"
       ],
-      "profileScore": 94,
       "professionalMatches": [
         "SOPs",
         "Windows"
