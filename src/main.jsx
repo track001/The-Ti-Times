@@ -4,7 +4,7 @@ import DeskSync from './DeskSync.jsx';
 import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  Moon, Satellite, Orbit, Cpu, Shield,
+  Satellite, Cpu, Shield,
   Mountain, Gamepad2, BookOpen, Newspaper,
   Star, CalendarDays, Radio, Search,
   ChevronRight, ExternalLink, Terminal,
@@ -507,124 +507,6 @@ function Priority({ type = 'informational' }) {
       />
       {priority.label}
     </span>
-  );
-}
-
-function OrbitalGraphic() {
-  return (
-    <svg
-      className="orbital-graphic"
-      viewBox="0 0 280 220"
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id="moonGradient">
-          <stop offset="0%" stopColor="#d56b78" />
-          <stop offset="65%" stopColor="#9d344a" />
-          <stop offset="100%" stopColor="#421b29" />
-        </radialGradient>
-
-        <clipPath id="moonClip">
-          <circle cx="140" cy="110" r="57" />
-        </clipPath>
-      </defs>
-
-      <circle
-        cx="140"
-        cy="110"
-        r="87"
-        fill="none"
-        stroke="#442530"
-        strokeDasharray="2 7"
-      />
-
-      <circle
-        cx="140"
-        cy="110"
-        r="57"
-        fill="url(#moonGradient)"
-      />
-
-      <g clipPath="url(#moonClip)">
-        <circle
-          cx="117" cy="83" r="14"
-          fill="#743044" opacity=".4"
-        />
-
-        <circle
-          cx="155" cy="140" r="19"
-          fill="#743044" opacity=".5"
-        />
-
-        <circle
-          cx="168" cy="90" r="9"
-          fill="#743044" opacity=".5"
-        />
-
-        <circle
-          cx="176" cy="88" r="60"
-          fill="#0c0b10" opacity=".93"
-        />
-      </g>
-
-      <ellipse
-        cx="140"
-        cy="110"
-        rx="118"
-        ry="40"
-        transform="rotate(-32 140 110)"
-        fill="none"
-        stroke="#a65365"
-        strokeWidth=".8"
-      />
-
-      <g className="orbit-satellite">
-        <rect
-          x="219" y="49"
-          width="12" height="8"
-          rx="1" fill="#c4b7c3"
-        />
-
-        <rect
-          x="202" y="47"
-          width="15" height="12"
-          fill="#773448"
-        />
-
-        <rect
-          x="233" y="47"
-          width="15" height="12"
-          fill="#773448"
-        />
-
-        <path
-          d="M217 53H233"
-          stroke="#c4b7c3"
-        />
-      </g>
-
-      <circle cx="34" cy="35" r="1.5" fill="#e4d8e3" />
-      <circle cx="243" cy="172" r="1.3" fill="#e4d8e3" />
-      <circle cx="60" cy="181" r="1" fill="#e4d8e3" />
-      <circle cx="201" cy="17" r="1" fill="#e4d8e3" />
-      <circle cx="255" cy="95" r="1" fill="#e4d8e3" />
-
-      <path
-        d="M30 100h10m-5-5v10"
-        stroke="#a65365"
-      />
-
-      <text
-        x="140"
-        y="211"
-        textAnchor="middle"
-        fill="#896774"
-        fontSize="8"
-        letterSpacing="3"
-      >
-        PERSONAL NEWSFEED
-      </text>
-    </svg>
   );
 }
 
@@ -1497,7 +1379,7 @@ function App() {
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount/><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #ef646f77',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#71334488',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk <span aria-hidden="true">↗</span></button><ShootingStars/></div></div>{!(tab==='My Desk')&&<><header className="hero">
         <div className="hero-content">
           <div className="eyebrow masthead-label">
-            <Moon size={14} />
+
             PERSONAL PROJECT / EST. 2026
           </div>
 
@@ -1522,7 +1404,6 @@ function App() {
           </div>
         </div>
 
-        <OrbitalGraphic />
       </header>
 
       {/* SECURITY+ RENEWAL */}
@@ -1846,20 +1727,8 @@ function App() {
       {/* FOOTER */}
 
       <footer>
-        <div
-          className="moon-phases"
-          aria-hidden="true"
-        >
-          {[
-            '●', '◔', '◑', '◕',
-            '○', '◕', '◑', '◔', '●'
-          ].map((phase, index) => (
-            <span key={index}>{phase}</span>
-          ))}
-        </div>
-
         <div className="footer-title">
-          <Orbit size={17} />
+
           {config.title}
         </div>
 
