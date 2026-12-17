@@ -1261,6 +1261,58 @@ def update_competitions():
 # ============================================================
 
 
+def update_art_collection():
+    """Append public-domain museum records, preserving existing exhibit order."""
+    path = DATA / "art-collection.json"
+    items = read_json(path).get("items", [])
+    if not isinstance(items, list):
+        items = []
+    if len(items) >= 150:
+        return
+    artists = [
+        ("Claude Monet", "Impressionism", "Look for the shifting light, broken brushwork, and atmospheric color typical of Monet’s work."),
+        ("Vincent van Gogh", "Post-Impressionism", "Look for expressive color, directional brushwork, and the emotional character of the composition."),
+        ("Henri de Toulouse-Lautrec", "Editorial illustration", "Look for simplified silhouettes, cropping, and the graphic vocabulary of fin-de-siècle Paris.")
+    ]
+    known = {a.get("id") for a in items}
+    new = []
+    fields = "id,title,artist_title,date_display,medium_display,short_description,image_id,is_public_domain"
+    for artist, movement, note in artists:
+        try:
+            url = "https://api.artic.edu/api/v1/artworks/search?" + urllib.parse.urlencode({"q": artist, "fields": fields, "limit": 100})
+            request = urllib.request.Request(url, headers={"User-Agent": "The Ti Times public-domain educational art gallery"})
+            with urllib.request.urlopen(request, timeout=15) as response:
+                records = json.load(response).get("data", [])
+            for record in sorted(records, key=lambda row: row.get("id", 0)):
+                title = record.get("title") or ""
+                if (record.get("artist_title") != artist or not title or "the bedroom" in title.lower()
+                    or not record.get("is_public_domain") or not record.get("image_id")):
+                    continue
+                key = "aic-" + str(record["id"])
+                if key in known:
+                    continue
+                description = html.unescape(re.sub(r"<[^>]*>", "", record.get("short_description") or "")).strip()
+                if len(description) > 450:
+                    description = description[:450].rsplit(" ", 1)[0] + "…"
+                new.append({"id": key, "title": title, "artist": artist, "date": record.get("date_display") or "Date not supplied",
+                    "medium": record.get("medium_display") or "Medium not supplied", "movement": movement,
+                    "note": description or note, "url": "https://www.artic.edu/iiif/2/" + record["image_id"] + "/full/843,/0/default.jpg",
+                    "source": "https://www.artic.edu/artworks/" + str(record["id"])})
+                known.add(key)
+        except Exception as exc:
+            print("Art collection source unavailable for", artist, str(exc)[:100])
+    if new:
+        # Round-robin by artist so subsequent daily features remain varied.
+        lanes = [[record for record in new if record["artist"] == artist] for artist, _, _ in artists]
+        for n in range(max(map(len, lanes), default=0)):
+            for lane in lanes:
+                if n < len(lane):
+                    items.append(lane[n])
+        write_json(path, {"items": items[:180]})
+        print("Art collection contains", len(items[:180]), "museum records.")
+    else:
+        print("Preserving current art collection.")
+
 def main():
     print("")
     print("========================================")
@@ -1279,6 +1331,7 @@ def main():
     print("")
     print("Checking competition records...")
     update_competitions()
+    update_art_collection()
 
     print("")
     print("========================================")
