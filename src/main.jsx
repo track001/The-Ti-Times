@@ -1589,7 +1589,7 @@ function App() {
 
       {/* MASTHEAD */}
 
-      <header className="hero">
+      <div style={{display:'flex',justifyContent:'flex-end',margin:'8px 0'}}><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} style={{border:'1px solid #ef646f',borderRadius:8,padding:'8px 16px',color:'#ef646f',display:'inline-flex',alignItems:'center',gap:8}}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk</button></div><header className="hero">
         <div className="hero-content">
           <div className="eyebrow masthead-label">
             <Moon size={14} />
@@ -1651,7 +1651,7 @@ function App() {
       {/* NAVIGATION */}
 
       <nav className="navigation">
-        {TABS.map(({ name, icon: Icon }) => (
+        {TABS.filter(t=>t.name!=='My Desk').map(({ name, icon: Icon }) => (
           <button
             key={name}
             className={tab === name ? 'active' : ''}
