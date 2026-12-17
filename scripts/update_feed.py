@@ -716,6 +716,46 @@ def write_json(path, data):
 # ============================================================
 
 
+
+def briefing_pick(items, category, limit=5):
+    import re
+    from datetime import datetime, timezone
+    from email.utils import parsedate_to_datetime
+    routine = r'\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|weekly update|minor update|driver update)\b'
+    impact = r'\b(exploited|zero.day|breach|ransomware|critical|emergency|outage|recall|contract award|awarded|launch|mission|breakthrough|first ascent|world record|championship|major release|regulation|sanction|deadline|vulnerability|exploit|acquisition|benchmark|research|study|demonstrat\w*|architecture|prototype)\b'
+    topics = r'\b(space force|usspacecom|satellite|ground system|missile defense|cybersecurity|cisa|nist|pki|cryptograph\w*|network security|reverse engineering|malware|rmf|systems engineering|threat intelligence|climbing|bouldering|federal reserve|inflation|artificial intelligence|llm)\b'
+    ranked=[]
+    seen=[]
+    for a in items:
+        title=a.get('title','')
+        if not title: continue
+        body=title+' '+str(a.get('summary',''))[:500]
+        if re.search(routine,title,re.I) and not re.search(r'\b(exploited|zero.day|critical|security advisory|emergency)\b',title,re.I): continue
+        raw=a.get('published') or a.get('date') or ''
+        try:
+            stamp=datetime.fromisoformat(raw.replace('Z','+00:00'))
+        except Exception:
+            try: stamp=parsedate_to_datetime(raw)
+            except Exception: continue
+        if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
+        age=(datetime.now(timezone.utc)-stamp).total_seconds()/86400
+        if age>14 or age < -1: continue
+        hits=len(re.findall(impact,title,re.I))
+        relevance=len(re.findall(topics,title,re.I))
+        research='arxiv' in str(a.get('source','')).lower()
+        score=hits*4+relevance*3+min(2,len(re.findall(topics,body,re.I)))+ (2 if research else 0)
+        if score<5: continue
+        ranked.append((score,stamp,a,research))
+    out=[]
+    papers=0
+    for score,stamp,a,research in sorted(ranked,key=lambda x:(x[0],x[1]),reverse=True):
+        words=set(re.findall(r'[a-z0-9]{3,}',a['title'].lower()))
+        if any(len(words & prior)/max(1,len(words | prior))>=.55 for prior in seen): continue
+        if research and papers>=2: continue
+        seen.append(words);out.append(a);papers+=int(research)
+        if len(out)>=limit: break
+    return out
+
 def update_news():
     results = []
     successes = 0
@@ -838,7 +878,7 @@ def update_news():
             if item["category"] == category
         ]
 
-        limited = category_items[:100]
+        limited = briefing_pick(category_items, category)
 
         selected.extend(limited)
 
@@ -1125,7 +1165,7 @@ def update_research():
             CONFIG.get("researchCount", 5)
         )
 
-        selected = papers[:count]
+        selected = papers[:min(count, 3)]
 
         if selected:
             write_json(
