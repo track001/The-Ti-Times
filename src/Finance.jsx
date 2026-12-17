@@ -5,10 +5,10 @@ import { TrendingUp, BookOpen, ExternalLink } from 'lucide-react';
 
 const LESSONS = [
   {
-    title: 'Income, expenses and cash flow',
+    title: 'Income, expenses, and cash flow',
     concept: 'Cash flow is the difference between money coming in and money going out.',
     points: [
-      'Income includes wages, interest and other earnings.',
+      'Income includes wages, interest, and other earnings.',
       'Fixed expenses recur at relatively predictable amounts.',
       'Positive cash flow creates room for saving and investing.'
     ],
@@ -47,7 +47,7 @@ const LESSONS = [
     title: 'Understanding stocks',
     concept: 'A stock represents partial ownership in a publicly traded company.',
     points: [
-      'Stock prices reflect supply, demand and expectations.',
+      'Stock prices reflect supply, demand, and expectations.',
       'Shareholders may receive dividends.',
       'Stocks can lose value, including the entire investment.'
     ],
@@ -109,7 +109,7 @@ const LESSONS = [
     explanation: '1,000,000 × $50 = $50 million.'
   },
   {
-    title: 'Revenue, profit and earnings',
+    title: 'Revenue, profit, and earnings',
     concept: 'Revenue measures business income before expenses. Profit measures what remains after applicable expenses.',
     points: [
       'Revenue growth does not guarantee profitability.',
@@ -284,7 +284,7 @@ export default function Finance({ config }) {
         <TrendingUp size={23} />
         <div>
           <h2>The financial desk</h2>
-          <p>Personal finance, investing and market literacy.</p>
+          <p>Personal finance, investing, and market literacy.</p>
         </div>
       </div>
 

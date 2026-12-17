@@ -401,7 +401,6 @@ button:disabled {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-left: 3px solid var(--priority-color);
 }
 
 .news-card:hover {
@@ -738,7 +737,8 @@ textarea::placeholder {
 .feedback {
   padding: 18px;
   margin-top: 18px;
-  border-left: 3px solid var(--red);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   background: #19141d;
 }
 
@@ -913,7 +913,6 @@ input[type="checkbox"] {
   gap: 7px;
   min-width: 150px;
   padding: 12px 20px;
-  border-left: 1px solid #54303e;
   text-align: center;
 }
 

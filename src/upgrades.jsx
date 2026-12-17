@@ -1,3 +1,4 @@
+import {displayTitle,displayProse} from './editorialTypography.js';
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -193,7 +194,7 @@ export function StorySources({ item }) {
             rel="noopener noreferrer"
           >
             <strong>{source.source}</strong>
-            <span>{source.title}</span>
+            <span>{displayTitle(source.title)}</span>
           </a>
         ))}
       </details>

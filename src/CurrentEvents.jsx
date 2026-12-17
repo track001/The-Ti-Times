@@ -1,3 +1,4 @@
+import {displayTitle,displayProse} from './editorialTypography.js';
 import React, {useEffect, useState} from 'react';
 
 const DAY = 86400000;
@@ -43,8 +44,8 @@ export default function CurrentEvents() {
             <strong style={{color:tone.color}}>{tone.label}</strong>
             <span className="muted">{story.region}</span>
           </div>
-          <h3 style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{story.title}</h3>
-          {story.summary && <p style={{margin:'0 0 12px',lineHeight:1.55}}>{story.summary}</p>}
+          <h3 style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
+          {story.summary && <p style={{margin:'0 0 12px',lineHeight:1.55}}>{displayProse(story.summary)}</p>}
           <div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source ↗</a>
