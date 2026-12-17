@@ -1270,6 +1270,19 @@ function TabGuide({tab}) {
  return <details key={tab} className="panel" style={{margin:"12px 0",padding:"12px 16px",borderRadius:10}}><summary style={{cursor:"pointer",fontWeight:600}}>How to use this section</summary><p>{guides[tab]||"Explore the resources in this section and open original sources for more information."}</p><p className="muted">Morning and evening editions: collection is scheduled at 6 AM and 6 PM MST (7 AM and 7 PM MDT). GitHub Actions collects and publishes updates automatically; delays are possible. This page checks for published data every five minutes while open. Code changes may also trigger publication.</p><a href="https://github.com/track001/The-Ti-Times/actions" target="_blank" rel="noreferrer">View update history</a></details>;
 }
 
+function DailyBriefing({feed,navigate,saved,onSave}){
+ const [careers,setCareers]=useState(null);
+ useEffect(()=>{let live=true;fetch(BASE+'data/careers.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Career feed unavailable');return r.json()}).then(d=>{if(live)setCareers(d)}).catch(()=>{if(live)setCareers({jobs:[]})});return()=>{live=false}},[]);
+ const rank={critical:5,high:4,timeSensitive:3,medium:2,informational:1,learning:0};
+ const newest=(a,b)=>(Date.parse(b.published)||0)-(Date.parse(a.published)||0);
+ const official=a=>/spaceforce\.mil|spacecom\.mil|ssc\.spaceforce\.mil/i.test(a.url||'')||/space force|space command|space systems command|peterson|schriever|ussf|usspacecom/i.test((a.title||'')+' '+(a.source||''));
+ const unique=arr=>arr.filter((a,i)=>arr.findIndex(b=>sameStory(a,b))===i);
+ const defense=unique(feed.filter(a=>a.category==='DoD · Space & Cyber'||official(a)).sort((a,b)=>Number(official(b))-Number(official(a))||newest(a,b))).slice(0,4);
+ const jobs=(careers?.jobs||[]).filter(j=>j.url&&j.title).sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)).filter((j,i,arr)=>arr.findIndex(k=>k.url===j.url||[k.title,k.company,k.location].join('|')===[j.title,j.company,j.location].join('|'))===i).slice(0,3);
+ const highlights=['Gaming','Cyber & Tech','AI & Emerging Technology','Climbing','Space & Aviation'].map(category=>feed.filter(a=>a.category===category&&!defense.some(b=>sameStory(a,b))).sort((a,b)=>(rank[b.priority]||0)-(rank[a.priority]||0)||newest(a,b))[0]).filter(Boolean);
+ const line=a=><article className="brief-line" key={a.url}><div><div className="article-meta"><span>{a.source}</span><span>{dateLabel(a.published)}</span></div><a className="brief-headline" href={a.url} target="_blank" rel="noreferrer">{a.title}</a>{a.summary&&!/^(read|open) the original/i.test(a.summary)&&<p className="brief-summary">{a.summary}</p>}</div><button className="icon-button" aria-label={saved.some(b=>sameStory(a,b))?'Remove saved article':'Save article'} aria-pressed={saved.some(b=>sameStory(a,b))} onClick={()=>onSave(a)}><Star size={17} fill={saved.some(b=>sameStory(a,b))?'currentColor':'none'}/></button></article>;
+ return <section className="daily-brief"><style>{`.daily-brief{display:grid;gap:18px}.brief-panel{border:1px solid #ef646f35;border-radius:14px;padding:clamp(14px,2vw,24px);background:linear-gradient(135deg,#ef646f08,transparent)}.brief-panel h2{margin:0;font-size:clamp(19px,2vw,24px)}.brief-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.brief-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid #8883}.brief-line:last-child{border:0}.brief-headline{font-weight:600;font-size:15px;line-height:1.45;color:inherit;text-decoration:none}.brief-headline:hover{text-decoration:underline}.brief-summary{font-size:13px;opacity:.8;margin:5px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.brief-jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.brief-job{padding:14px;border:1px solid #ef646f35;border-radius:10px;background:#ef646f06}.brief-job h3{font-size:15px;margin:8px 0}.brief-job p{font-size:12px;margin:6px 0}.brief-panel .eyebrow{margin-bottom:5px}.brief-more{font-size:12px;white-space:nowrap}`}</style><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">01 / MISSION AWARENESS</div><h2>Space Force & defense</h2></div><button className="small-button brief-more" onClick={()=>navigate('DoD · Space & Cyber')}>Full briefing <ChevronRight size={14}/></button></div>{defense.length?defense.map(line):<p className="muted">No collected defense updates available.</p>}<p className="muted" style={{fontSize:11,marginBottom:0}}>Public-source awareness only.</p></section><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">02 / CAREER PRIORITIES</div><h2>Three roles to review</h2></div><button className="small-button brief-more" onClick={()=>navigate('Career')}>All opportunities <ChevronRight size={14}/></button></div><div className="brief-jobs">{jobs.map((j,i)=><article className="brief-job" key={j.url}><div className="eyebrow">0{i+1} · {j.score??'Unrated'}{j.score!=null?'/100 relevance':''}</div><h3>{j.title}</h3><p>{j.company} · {j.location}</p><p>{(j.skills||[]).slice(0,3).join(', ')}</p><External href={j.url}>Review & apply</External></article>)}</div>{!jobs.length&&<p className="muted">{careers?'No matching roles in the current collection.':'Loading career priorities…'}</p>}<p className="muted" style={{fontSize:11,marginBottom:0}}>Ranked by existing career relevance scores. Verify qualifications and posting status before applying.</p></section><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">03 / AROUND THE WORLD</div><h2>Worth a look</h2></div></div>{highlights.map(a=><div key={a.url}><button className="small-button" style={{fontSize:11,padding:'3px 8px'}} onClick={()=>navigate(a.category)}>{a.category}</button>{line(a)}</div>)}</section></section>
+}
 function CareerLab(){
  const [data,setData]=useState(null);
  useEffect(()=>{fetch(BASE+'data/careers.json',{cache:'no-store'}).then(r=>r.json()).then(setData).catch(()=>{})},[]);
@@ -1529,7 +1542,6 @@ function App() {
     );
 
   const newsTabs = [
-    'Feed',
     'Cyber & Tech',
     'AI & Emerging Technology',
     'DoD · Space & Cyber',
@@ -1673,33 +1685,8 @@ function App() {
 
         {/* MAIN FEED */}
 
-        {tab === 'Feed' && (
-          <>
-            <div className="dashboard-grid">
-              {dashboard.map(item => (
-                <button
-                  className="dashboard-card"
-                  key={item.title}
-                  onClick={() => navigate(item.target)}
-                >
-                  <item.icon size={23} />
-
-                  <strong>{item.title}</strong>
-                  <span>{item.subtitle}</span>
-
-                  <ChevronRight size={15} />
-                </button>
-              ))}
-            </div>
-
-            <SectionTitle
-              icon={Radio}
-              title="Latest & ongoing"
-              subtitle={`Recent articles and developments from the past ${config.newsWindowDays || 30} days.`}
-            />
-          </>
-        )}
-
+        {tab === 'Feed' && <DailyBriefing feed={feed} navigate={navigate} saved={saved} onSave={toggleSaved}/>}
+        
         {/* CYBERSECURITY AND TECHNOLOGY */}
 
         {tab === 'AI & Emerging Technology' && <AISnapshot articles={feed.filter(a=>a.category==='AI & Emerging Technology')}/>}
@@ -1946,9 +1933,7 @@ function App() {
 
         {/* RESEARCH AND LEARNING */}
 
-        {tab === 'Feed' && (
-          <ResearchSection papers={papers} />
-        )}
+        
 
         {tab === 'Learning' && (
           <LearningSection papers={papers} />
