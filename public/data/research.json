@@ -1,112 +1,76 @@
 {
-  "generatedAt": "2026-12-17T01:47:09.914396+00:00",
+  "generatedAt": "2026-12-17T18:16:56.250755+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "TOPSPIN: A Domain-Specific Choreographic Language for Performance Analysis of Distributed Systems",
-      "url": "http://arxiv.org/abs/2612.24808v1",
+      "title": "Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps",
+      "url": "http://arxiv.org/abs/2612.26952v1",
       "source": "arXiv preprint",
-      "published": "2026-12-15T16:27:37+00:00",
+      "published": "2026-12-16T16:54:08+00:00",
       "authors": [
-        "Steven Baldasty",
-        "Ernest Hyun",
-        "Quinn Grier",
-        "Will Yang",
-        "Christian Skalka",
-        "Joseph P. Near"
+        "Jongyeop Kim",
+        "Chaeyeon Kim",
+        "Jeongwoo Park"
       ],
       "bullets": [
-        "Problem / context: Analyzing performance properties in distributed systems is challenging, because probabilistic behavior and asynchronous concurrency is common.",
-        "Method: We develop an analysis pipeline that extracts relevant behavior as a probabilistic term, from which we compute a full distribution describing the system's behavior using one of three probabilistic inference backends: exact inference, Monte...",
-        "Author-reported result: Our results suggest that TOPSPIN is capable of checking important performance properties for many practical distributed systems."
+        "Problem / context: The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs.",
+        "Method: To isolate and characterize this effect, we construct a bit-accurate MMA emulation framework that reproduces the internal accumulation arithmetic of commercial MMA units on CUDA cores and integrates directly into the vLLM inference...",
+        "Author-reported result: These results provide empirical grounds for standardizing MMA accumulation semantics in the OCP MX specification and offer concrete design-point targets for future low-precision MMA implementations."
       ],
-      "summary": "Analyzing performance properties in distributed systems is challenging, because probabilistic behavior and asynchronous concurrency is common. Existing approaches for modeling and analyzing these systems target narrow classes of properties, give approximate rather than sound guarantees, or do not scale to realistic systems. We present TOPSPIN, a...",
-      "summaryType": "Extractive abstract highlights",
-      "score": 4
-    },
-    {
-      "title": "Purification-Aware Entanglement Distribution in Multi-Connected Wireless Quantum Networks",
-      "url": "http://arxiv.org/abs/2612.25149v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-15T18:59:54+00:00",
-      "authors": [
-        "Kavini Thenuwara",
-        "Shiva Kazemi Taskooh",
-        "Ekram Hossain"
-      ],
-      "bullets": [
-        "Problem / context: Entanglement distribution over wireless free-space optical (FSO) links is limited by photon-delivery losses, finite entanglement-generation and quantum-memory resources, and stringent fidelity requirements.",
-        "Method: Specifically, we develop a purification-aware model that captures memory dephasing, flying-qubit depolarization, multi-round Deutsch-Ekert-Jozsa-Macchiavello-Popescu-Sanpera (DEJMPS) purification, and inter-round decoherence, and formulate...",
-        "Author-reported result: We show that the minimum feasible number of purification rounds is optimal for each eligible link and can be determined independently, reducing the remaining design to an NP-hard joint association and rate-allocation problem."
-      ],
-      "summary": "Entanglement distribution over wireless free-space optical (FSO) links is limited by photon-delivery losses, finite entanglement-generation and quantum-memory resources, and stringent fidelity requirements. Multi-connectivity can increase the delivered entanglement rate by allowing a quantum user (QU) to receive entanglement from multiple quantum base...",
+      "summary": "The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone (all left as implementation-defined in the Open Compute...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     },
     {
-      "title": "Pattern Storage and Retrieval in CA3-Inspired Spiking Neural Networks at Reduced Scales",
-      "url": "http://arxiv.org/abs/2612.25084v1",
+      "title": "TrialCopilot: An agentic AI system for target trial emulation using real-world data",
+      "url": "http://arxiv.org/abs/2612.27064v1",
       "source": "arXiv preprint",
-      "published": "2026-12-15T18:42:20+00:00",
+      "published": "2026-12-16T17:53:18+00:00",
       "authors": [
-        "Ribka Tiruneh",
-        "Joseph A. Kilgore",
-        "Gina C. Adam"
+        "Jonas Schröder",
+        "Jonas Schweisthal",
+        "Philip Heesen",
+        "Martin Bendszus",
+        "Stefan Feuerriegel"
       ],
       "bullets": [
-        "Problem / context: Understanding which features of biological neural circuits are needed for stable memory storage and pattern completion can guide the design of adaptive and energy-efficient artificial neural networks.",
-        "Method: We propose a joint optimization of resting activity, firing rates and memory, and use it to tune the network parameters.",
-        "Author-reported result: These results indicate that core CA3-like associative-memory properties can persist under strong structural and activity constraints and motivate compact, biologically grounded approaches to neuromorphic memory."
+        "Problem / context: Real-world data offer substantial opportunities to generate evidence for clinical treatment decisions, particularly when randomized controlled trials (RCTs) are unavailable or infeasible.",
+        "Method: Here, we introduce TrialCopilot, an agentic artificial intelligence (AI) system that automates the design and execution of TTEs given a specified treatment comparison and outcome of interest.",
+        "Author-reported result: We evaluated TrialCopilot in two clinical applications using data from the Surveillance, Epidemiology, and End Results (SEER) Program (N = 81,106)."
       ],
-      "summary": "Understanding which features of biological neural circuits are needed for stable memory storage and pattern completion can guide the design of adaptive and energy-efficient artificial neural networks. The hippocampal CA3 region is believed to support associative memory through recurrent excitation, inhibitory regulation, and synaptic plasticity. Although...",
-      "summaryType": "Extractive abstract highlights",
-      "score": 3
-    },
-    {
-      "title": "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention",
-      "url": "http://arxiv.org/abs/2612.24820v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-15T16:32:40+00:00",
-      "authors": [
-        "Guiyi Wu",
-        "Zhuzi Cheng",
-        "Siyuan Xu"
-      ],
-      "bullets": [
-        "Problem / context: Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on monotonic accumulation or time-varying...",
-        "Method: Motivated by this, we propose ReSET (Resetting Sequential Evidence Testing), a lightweight causal monitor that tracks ordered action-chunk evolution using only binary episode-level supervision.",
-        "Author-reported result: Experiments across seven cohorts spanning three VLAs and three benchmarks show that one ReSET model per fold outperforms strong monitoring baselines in timeliness and stability, while triggering timely RUA takeover that substantially..."
-      ],
-      "summary": "Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on monotonic accumulation or time-varying conformal bands that drift or destabilize across unseen tasks. In contrast, sequential change-point detection naturally...",
-      "summaryType": "Extractive abstract highlights",
-      "score": 3
-    },
-    {
-      "title": "FIWARE-Based Internet of Robotic Things (IoRT) Platform for Secure, Scalable, and Remote Clinical Monitoring of Neurodegenerative Patients",
-      "url": "http://arxiv.org/abs/2612.24852v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-15T16:42:57+00:00",
-      "authors": [
-        "Ivana Ragusa",
-        "Pasquale Vitale",
-        "Lorenzo Rettori",
-        "Laura Fiorini",
-        "Antonio Ferritto",
-        "Stefania D'Agostini",
-        "Manuele Bonaccorsi",
-        "Erika Rovini",
-        "Filippo Cavallo"
-      ],
-      "bullets": [
-        "Problem / context: The increasing prevalence of neurodegenerative diseases and the aging population demand innovative solutions for continuous patient monitoring and remote healthcare.",
-        "Method: The proposed architecture integrates wearable sensors, telepresence robotics, and gesture recognition technologies within a modular, scalable, and privacy-preserving framework.",
-        "Author-reported result: Results demonstrate the platform's ability to support real-time monitoring with low latency and high reliability; however, performance degradation was observed under extreme workloads, indicating the need for further optimization."
-      ],
-      "summary": "The increasing prevalence of neurodegenerative diseases and the aging population demand innovative solutions for continuous patient monitoring and remote healthcare. This paper presents a FIWARE-based Internet of Robotic Things (IoRT) platform designed to enhance real-time patient monitoring, system interoperability, and data security. The proposed...",
+      "summary": "Real-world data offer substantial opportunities to generate evidence for clinical treatment decisions, particularly when randomized controlled trials (RCTs) are unavailable or infeasible. However, translating a clinical question into a rigorous target trial emulation (TTE) remains a complex and resource-intensive process, requiring careful decisions about...",
       "summaryType": "Extractive abstract highlights",
       "score": 2
+    },
+    {
+      "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
+      "url": "http://arxiv.org/abs/2612.27226v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-16T18:59:31+00:00",
+      "authors": [
+        "Tingyi Yang",
+        "Yinghua Zhou",
+        "Hao Gu",
+        "Hao Dong",
+        "Maulik Bhatt",
+        "Thang Vu",
+        "Charles Ochoa",
+        "Rowan McAllister",
+        "Igor Vasiljevic",
+        "Vitor Guizilini",
+        "Junjie Ye",
+        "Yue Wang"
+      ],
+      "bullets": [
+        "Problem / context: Humans often experience daily events without knowing which details a later request will need.",
+        "Method: To study this problem, we introduce MOSAIC, a benchmark that pairs a shared history and starting state with different later instructions, along with ground-truth annotations of the relevant events.",
+        "Author-reported result: Experiments show that full-history conditioning works for simple tasks, whereas temporal, relational, and trajectory tasks benefit from selective recall."
+      ],
+      "summary": "Humans often experience daily events without knowing which details a later request will need. Motivated by this, we formulate late-bound manipulation, where a robot collects experience before receiving its task instruction. In this setting, the current observation alone is insufficient, and only a task-dependent part of history is useful. Existing memory...",
+      "summaryType": "Extractive abstract highlights",
+      "score": 1
     }
   ]
 }

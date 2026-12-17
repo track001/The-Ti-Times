@@ -1,16 +1,18 @@
 {
   "date": "2026-12-17",
-  "updated": "2026-12-17",
+  "updated": "2026-12-17T11:16:57.657285-07:00",
+  "checked": 25,
+  "total": 99,
   "jobs": [
     {
       "title": "Configuration Analyst",
       "company": "SAIC",
       "state": "CO",
-      "location": "Colorado Springs, CO · Hybrid",
+      "location": "Colorado Springs, CO \u00b7 Hybrid",
       "url": "https://jobs.saic.com/jobs/18563338-configuration-analyst",
       "about": "Space Force radar sustainment program. Maintain technical baselines, contractual deliverables and versioned engineering documentation; coordinate review and acceptance.",
       "experience": [
-        "Bachelor’s degree + 2 years"
+        "Bachelor\u2019s degree + 2 years"
       ],
       "skills": [
         "Technical writing",
@@ -20,7 +22,7 @@
       ],
       "verified": "2026-12-17",
       "source": "Employer careers page",
-      "salary": "$60,001–$100,000",
+      "salary": "$60,001\u2013$100,000",
       "clearance": [
         "Active Secret"
       ],
@@ -43,6 +45,700 @@
         "CDRLs",
         "Requirements traceability",
         "DoD"
+      ]
+    },
+    {
+      "title": "Scientific Software Engineer",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5275462007?gh_jid=5275462007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "security clearance",
+        "Active U.S. Top Secret"
+      ],
+      "experience": [
+        "2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)",
+        "Ability to obtain and maintain a U.S. Top Secret SCI security clearance",
+        "DESIRED QUALIFICATIONS",
+        "Experience with tracking, estimation, or filtering algorithms (Kalman filters, particle filters, multiple hypothesis tracking, etc.)",
+        "Experience with high-performance computing (multithreading, GPU acceleration, distributed systems)",
+        "Experience with web development technologies (JavaScript, React, Node.js) for building visualization and analysis tools",
+        "Experience working in agile development environments",
+        "Active U.S. Top Secret SCI clearance",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 2,
+      "score": 84,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Software Engineer, Battlespace Awareness",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5240165007?gh_jid=5240165007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "security clearance",
+        "Active U.S. Top Secret"
+      ],
+      "experience": [
+        "0-2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "0-2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)",
+        "Ability to obtain and maintain a U.S. Top Secret SCI security clearance",
+        "DESIRED QUALIFICATIONS",
+        "Experience with tracking, estimation, or filtering algorithms (Kalman filters, particle filters, multiple hypothesis tracking, etc.)",
+        "Experience with high-performance computing (multithreading, GPU acceleration, distributed systems)",
+        "Experience with web development technologies (JavaScript, React, Node.js) for building visualization and analysis tools",
+        "Experience working in agile development environments",
+        "Active U.S. Top Secret SCI clearance",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 0,
+      "score": 84,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Software Engineer, C++",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5275463007?gh_jid=5275463007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "security clearance",
+        "Active U.S. Top Secret"
+      ],
+      "experience": [
+        "2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)",
+        "Ability to obtain and maintain a U.S. Top Secret SCI security clearance",
+        "DESIRED QUALIFICATIONS",
+        "Experience with tracking, estimation, or filtering algorithms (Kalman filters, particle filters, multiple hypothesis tracking, etc.)",
+        "Experience with high-performance computing (multithreading, GPU acceleration, distributed systems)",
+        "Experience with web development technologies (JavaScript, React, Node.js) for building visualization and analysis tools",
+        "Experience working in agile development environments",
+        "Active U.S. Top Secret SCI clearance",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 2,
+      "score": 84,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Software Engineer, Sensor Fusion",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5240169007?gh_jid=5240169007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "security clearance",
+        "Active U.S. Top Secret"
+      ],
+      "experience": [
+        "2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)",
+        "Ability to obtain and maintain a U.S. Top Secret SCI security clearance",
+        "DESIRED QUALIFICATIONS",
+        "Experience with tracking, estimation, or filtering algorithms (Kalman filters, particle filters, multiple hypothesis tracking, etc.)",
+        "Experience with high-performance computing (multithreading, GPU acceleration, distributed systems)",
+        "Experience with web development technologies (JavaScript, React, Node.js) for building visualization and analysis tools",
+        "Experience working in agile development environments",
+        "Active U.S. Top Secret SCI clearance",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 2,
+      "score": 84,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Software Engineer, Target Tracking",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5226944007?gh_jid=5226944007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "security clearance",
+        "Active U.S. Top Secret"
+      ],
+      "experience": [
+        "2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)",
+        "Ability to obtain and maintain a U.S. Top Secret SCI security clearance",
+        "DESIRED QUALIFICATIONS",
+        "Experience with tracking, estimation, or filtering algorithms (Kalman filters, particle filters, multiple hypothesis tracking, etc.)",
+        "Experience with high-performance computing (multithreading, GPU acceleration, distributed systems)",
+        "Experience with web development technologies (JavaScript, React, Node.js) for building visualization and analysis tools",
+        "Experience working in agile development environments",
+        "Active U.S. Top Secret SCI clearance",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 2,
+      "score": 84,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Software Engineer, Tracking",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5215629007?gh_jid=5215629007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "security clearance",
+        "Active U.S. Top Secret"
+      ],
+      "experience": [
+        "0-2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "0-2 years of relevant experience & Bachelor's degree in Computer Science, Engineering, Mathematics, Physics, or related technical field (or equivalent experience)",
+        "Ability to obtain and maintain a U.S. Top Secret SCI security clearance",
+        "DESIRED QUALIFICATIONS",
+        "Experience with tracking, estimation, or filtering algorithms (Kalman filters, particle filters, multiple hypothesis tracking, etc.)",
+        "Experience with high-performance computing (multithreading, GPU acceleration, distributed systems)",
+        "Experience with web development technologies (JavaScript, React, Node.js) for building visualization and analysis tools",
+        "Experience working in agile development environments",
+        "Active U.S. Top Secret SCI clearance",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 0,
+      "score": 84,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "React",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Software Quality Engineer, Radar",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5256304007?gh_jid=5256304007",
+      "track": "Systems / Test",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "$127,000- $170,000",
+      "clearance": [
+        "active U.S. Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "3+ years of experience in software quality assurance, software test engineering, or software development infrastructure"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Required Qualifications",
+        "Bachelor's degree in Computer Science, Engineering, or a related field, or equivalent practical experience",
+        "3+ years of experience in software quality assurance, software test engineering, or software development infrastructure",
+        "Experience developing automated tests at the unit, integration, or system level",
+        "Experience with Git and CI/CD tooling",
+        "Experience with bug-tracking systems such as Jira",
+        "Experience testing and debugging software in Linux environments",
+        "Eligible to obtain and maintain an active U.S. Secret security clearance",
+        "Preferred Qualifications",
+        "Experience building or operating hardware-in-the-loop or software-in-the-loop test infrastructure"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 81,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git"
+      ]
+    },
+    {
+      "title": "Flight Software Engineer I",
+      "company": "Rocket Lab",
+      "state": "CO",
+      "location": "Littleton, CO",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7785980003",
+      "track": "Software / Front-end",
+      "about": "ABOUT ROCKET LAB Rocket Lab is the end-to-end space company building rockets, spacecraft, and critical subsystems that keep the world connected, protected, expand humanity\u2019s reach to the Moon, Mars, and beyond. We move fast, build real hardware for meaningful missions, and make the impossible routine. Come shape the future with us. SPACE SYSTEMS At Rocket Lab, we\u2019re not just launching rockets \u2014 we're building the future of space. Our Space Systems team builds everything from complete spacecraft, precision payloads to the components and subsystems that allow them to thrive in space, like solar panels, flight software, star trackers, optical sy",
+      "salary": "",
+      "clearance": [
+        "Active Secret"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "YOU\u2019LL BRING THESE QUALIFICATIONS:",
+        "Bachelor's degree in aerospace engineering, computer science, electrical engineering, or equivalent technical degree",
+        "Experience in embedded software development",
+        "Experience with Real Time Operating Systems (RTOS) or with Embedded Linux",
+        "U.S. citizenship is required, due to program requirements",
+        "THESE QUALIFICATIONS WOULD BE NICE TO HAVE:",
+        "Active Secret clearance, with ability to obtain TS/SCI",
+        "Experience developing software and drivers with CAN/CAN-FD and/or UDP/TCP within an embedded system",
+        "Experience developing software for autonomous vehicles operating in harsh environments, such as satellites or autonomous vehicles",
+        "The expected salary range for the position is displayed in accordance with the Colorado Equal Pay for Equal Work Act. Final agreed upon compensation is based upon individual qualifications and experience."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Linux",
+        "DoD",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-14",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 80,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Linux",
+        "DoD"
+      ]
+    },
+    {
+      "title": "Flight Software Engineer II",
+      "company": "Rocket Lab",
+      "state": "CO",
+      "location": "Littleton, CO",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8230345003",
+      "track": "Software / Front-end",
+      "about": "ABOUT ROCKET LAB Rocket Lab is the end-to-end space company building rockets, spacecraft, and critical subsystems that keep the world connected, protected, expand humanity\u2019s reach to the Moon, Mars, and beyond. We move fast, build real hardware for meaningful missions, and make the impossible routine. Come shape the future with us. SPACE SYSTEMS At Rocket Lab, we\u2019re not just launching rockets \u2014 we're building the future of space. Our Space Systems team builds everything from complete spacecraft, precision payloads to the components and subsystems that allow them to thrive in space, like solar panels, flight software, star trackers, optical sy",
+      "salary": "",
+      "clearance": [
+        "security clearance",
+        "Active Secret"
+      ],
+      "experience": [
+        "2+ years of demonstrated applicable experience in embedded software development"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "YOU\u2019LL BRING THESE QUALIFICATIONS:",
+        "Bachelor's degree in aerospace engineering, computer science, electrical engineering, or equivalent technical degree",
+        "2+ years of demonstrated applicable experience in embedded software development",
+        "Experience with Real Time Operating Systems (RTOS) or with Embedded Linux",
+        "Ability to obtain and maintain a security clearance",
+        "U.S. citizenship is required, due to program requirements",
+        "THESE QUALIFICATIONS WOULD BE NICE TO HAVE:",
+        "Active Secret or TS/SCI security clearance",
+        "Experience developing software and drivers with CAN/CAN-FD and/or UDP/TCP within an embedded system",
+        "Experience developing software for autonomous vehicles operating in harsh environments, such as satellites or autonomous vehicles"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Linux",
+        "DoD",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-14",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 2,
+      "score": 78,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Linux",
+        "DoD"
+      ]
+    },
+    {
+      "title": "RF Manufacturing Test Engineer",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5320683007?gh_jid=5320683007",
+      "track": "Systems / Test",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "Security Clearance"
+      ],
+      "experience": [
+        "3+ years of relevant industry experience with emphasis on manufacturing test and product sustainment."
+      ],
+      "preferredExperience": [
+        "5+ years of relevant industry experience."
+      ],
+      "requirements": [
+        "As a RF Manufacturing Test Engineer within Battlespace Awareness, you will you will be responsible for ensuring that we are testing our systems to stringent standards ensuring that we are consistently shipping the highest quality products to our customers. Additionally, you will ",
+        "Generate test work instructions that can be easily followed by technician team in MES. Train technicians on equipment use as required.",
+        "Execute testing as required.",
+        "REQUIRED QUALIFICATIONS",
+        "Bachelor\u2019s degree in Electrical/Electronics, Computer, or related fields",
+        "3+ years of relevant industry experience with emphasis on manufacturing test and product sustainment.",
+        "Experience with contract manufacturers in the testing of PCBA/electronic assemblies. Thorough knowledge of PCBA testing standards and methods.",
+        "Experience working on projects that involve the integration of electrical, mechanical, and software/firmware systems.",
+        "Ability to obtain and maintain US DoD clearance",
+        "PREFERRED QUALIFICATIONS"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "DoD"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 77,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "DoD"
+      ]
+    },
+    {
+      "title": "2027 Early Career Systems Engineer",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Boston, Massachusetts, United States; Boulder, Colorado, United States; Costa Mesa, California, United States; Foothill Ranch, California, United States; Huntsville, Alabama, United States; Reston, Virginia, United States; Seattle, Washington, United States; Washington, District of Columbia, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5262340007?gh_jid=5262340007",
+      "track": "Systems / Test",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Must be pursuing or have recently completed a bachelor\u2019s or master\u2019s degree in Computer Science, Computer Engineering, Software Engineering, Mathematics, Physics, or a related field.",
+        "Must be a U.S. Person due to required access to U.S. export-controlled information or facilities; U.S. clearance eligibility may be required depending on program.",
+        "PREFERRED QUALIFICATIONS",
+        "MATLAB experience",
+        "Experience in Linux",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Linux"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 76,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Linux"
+      ]
+    },
+    {
+      "title": "Software Engineer, Rust ",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5324107007?gh_jid=5324107007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "At least 2+ years working on a single codebase or product, maintaining and expanding it as requirements evolved."
+      ],
+      "preferredExperience": [
+        "5+ years of professional software engineering experience & a Bachelor's degree in mathematics, physics, engineering, or other technical field (advanced degree strongly preferred)"
+      ],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "5+ years of professional software engineering experience & a Bachelor's degree in mathematics, physics, engineering, or other technical field (advanced degree strongly preferred)",
+        "Demonstrated experience managing and evolving software architecture in production environments, including refactoring legacy systems and managing technical debt.",
+        "Proficiency in algorithm design, software development, and statistical modeling; experience with Rust and Python",
+        "Eligible to obtain and maintain an active U.S. Secret security clearance.",
+        "PREFERRED QUALIFICATIONS",
+        "Experience refactoring and modernizing Rust codebases in production environments.",
+        "Experience with concurrent and parallel programming patterns in Rust.",
+        "Experience in state estimation, including Bayesian filtering, sensor fusion, and recursive estimation techniques.",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-16",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 2,
+      "score": 75,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python"
+      ]
+    },
+    {
+      "title": "2027 Early Career Software Engineer ",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Atlanta, Georgia, United States; Boston, Massachusetts, United States; Broomfield, Colorado, United States; Colorado Springs, Colorado, United States; Costa Mesa, California, United States; Fort Collins, Colorado, United States; Irvine, California, United States; Reston, Virginia, United States; Seattle, Washington, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5162263007?gh_jid=5162263007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Must be pursuing or have recently completed a bachelor\u2019s or master\u2019s degree in Computer Science, Computer/Software Engineering, Mathematics, Physics, or a related field.",
+        "Must be a U.S. Person due to required access to U.S. export-controlled information or facilities; U.S. clearance eligibility may be required depending on program.",
+        "PREFERRED QUALIFICATIONS",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Python",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 73,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Python"
+      ]
+    },
+    {
+      "title": "Electrical Test Engineer",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5312978007?gh_jid=5312978007",
+      "track": "Systems / Test",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "Bachelor\u2019s Degree in Electrical Engineering or equivalent, with 3+ years of experience testing and troubleshooting complex board designs."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Bachelor\u2019s Degree in Electrical Engineering or equivalent, with 3+ years of experience testing and troubleshooting complex board designs.",
+        "Experience with analog and digital electronics testing and troubleshooting.",
+        "Experience with test automation scripting (e.g., Python) for data acquisition and control.",
+        "Experience in testing and debugging for signal integrity / power integrity.",
+        "Eligible to obtain and maintain an active U.S. Secret security clearance",
+        "PREFERRED QUALIFICATIONS",
+        "Experience with RF electronics testing and troubleshooting.",
+        "Experience with RF test equipment such has VNAs, signal analyzers, signal generators, and power meters.",
+        "Experience with environmental testing procedures and standards to pass MIL-STD-810."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python"
       ]
     },
     {
@@ -74,41 +770,206 @@
       ]
     },
     {
-      "title": "Systems Integration & Test",
-      "company": "Peraton",
+      "title": "Systems Engineer, Space Imaging",
+      "company": "Anduril",
       "state": "CO",
-      "location": "Colorado Springs",
-      "url": "https://careers-peraton.icims.com/jobs/183547/systems-integration-%26-test/job?in_iframe=1",
-      "salary": "$86,000 to $138,000",
-      "about": "USSF CCS-C satellite control integration and verification.",
+      "location": "Boulder, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5309791007?gh_jid=5309791007",
+      "track": "Systems / Test",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
       "clearance": [
-        "Active Secret; ability to obtain TS/SCI"
+        "active U.S. Secret",
+        "security clearance"
       ],
-      "experience": [
-        "5 years with bachelor's"
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "You should have a track record of successfully working on fast-paced, highly technical, interdisciplinary teams. Proficiency in analytical toolchains or languages (e.g., MATLAB, Python) is required. Experience with industry standard EO/IR modeling software packages (e.g. MODTRAN,",
+        "REQUIRED QUALIFICATIONS",
+        "Experience in system design and development from initial concept through test and delivery to customer.",
+        "Eligible to obtain and maintain an active U.S. Secret security clearance",
+        "PREFERRED QUALIFICATIONS",
+        "Active and passive sensing domain experience (e.g., LiDAR, EO/IR, Radar)",
+        "Experience with laser systems, including opto-mechanical scanning and beam steering techniques.",
+        "Experience with LiDAR/Radar signal processing techniques, and knowledge of their implementation on real-time embedded platforms (FPGA, MCU, etc.).",
+        "Experience with signature and/or scenario modeling/software packages (MODTRAN, SPIRITS, AFSIM).",
+        "Space domain experience (architecting sensors for operation in space environments)"
       ],
       "skills": [
-        "Security+",
-        "testing"
+        "Test & evaluation",
+        "Python"
       ],
-      "score": 55,
-      "verified": "2026-12-17",
-      "source": "Employer careers page",
-      "track": null,
-      "requiredYears": 5,
-      "fitBand": "stretch",
-      "fitCautions": [
-        "Experience requirement 5+ years"
-      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
       "matchedSkills": [
-        "Security+"
+        "Test & evaluation",
+        "Python"
+      ]
+    },
+    {
+      "title": "Production Software Engineer, Radar Systems",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5320928007?gh_jid=5320928007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "$144,000- $192,000",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Bachelor's degree in Computer Science, Software Engineering, or related field",
+        "Python experience for scientific/engineering applications (NumPy, SciPy, Pandas).",
+        "Experience with version control systems (e.g., Git) and agile development methodologies",
+        "Experience deploying and/or managing cloud infrastructure and services.",
+        "Experience setting up, configuring, and troubleshooting network-connected test and measurement devices such as DAQs, signal generators, and spectrum analyzers, or equivalent.",
+        "PREFERRED QUALIFICATIONS",
+        "Advanced Python experience including web-based application (Flask, Django, FastAPI)",
+        "Experience with front-end web frameworks (React, Angular, Vue.js) for intuitive user interfaces.",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "React",
+        "Git",
+        "Cloud",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "React",
+        "Git"
+      ]
+    },
+    {
+      "title": "Software Engineer, Radar",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5327747007?gh_jid=5327747007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "security clearance"
+      ],
+      "experience": [
+        "Bachelor's degree in computer science, electrical or computer engineering, or a related field, or equivalent practical experience, and typically 2+ years of professional software development."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Our software uses C++ and CUDA on embedded Linux, with Python for tooling and analysis. Prior radar experience is valuable, but strong systems and interface engineers from robotics, avionics, autonomy or other sensing and control domains can be a good fit. Expertise in GPU progra",
+        "Required Qualifications",
+        "Bachelor's degree in computer science, electrical or computer engineering, or a related field, or equivalent practical experience, and typically 2+ years of professional software development.",
+        "Experience implementing message or protocol interfaces, including serialization, versioning and error handling, and integrating with systems you did not control.",
+        "Experience building asynchronous or multithreaded software with explicit state or lifecycle handling on Linux.",
+        "Experience isolating failures in integrated systems using logs, recordings or replay.",
+        "Experience writing automated unit, integration or replay-based tests and working with Git and CI.",
+        "Experience carrying a feature through implementation, integration and validation, with clear ownership of your technical contribution.",
+        "Eligible to obtain and maintain a U.S. security clearance.",
+        "Preferred Qualifications"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-16",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git"
+      ]
+    },
+    {
+      "title": "Software Production Engineer, Radar Systems",
+      "company": "Anduril",
+      "state": "CO",
+      "location": "Fort Collins, Colorado, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5320949007?gh_jid=5320949007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "$144,000- $192,000",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Bachelor's degree in Computer Science, Software Engineering, or related field",
+        "Python experience for scientific/engineering applications (NumPy, SciPy, Pandas).",
+        "Experience with version control systems (e.g., Git) and agile development methodologies",
+        "Experience deploying and/or managing cloud infrastructure and services.",
+        "Experience setting up, configuring, and troubleshooting network-connected test and measurement devices such as DAQs, signal generators, and spectrum analyzers, or equivalent.",
+        "PREFERRED QUALIFICATIONS",
+        "Advanced Python experience including web-based application (Flask, Django, FastAPI)",
+        "Experience with front-end web frameworks (React, Angular, Vue.js) for intuitive user interfaces.",
+        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "React",
+        "Git",
+        "Cloud",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "React",
+        "Git"
       ]
     },
     {
       "title": "Associate Software Test Engineer",
       "company": "Boeing",
       "state": "WA",
-      "location": "Kent, WA · On-site",
+      "location": "Kent, WA \u00b7 On-site",
       "url": "https://jobs.boeing.com/en/job/kent/associate-software-test-engineer/185/104487687152",
       "about": "Test mission systems software, document defects and procedures, and support integration and verification in laboratory environments.",
       "experience": [
@@ -122,7 +983,7 @@
       ],
       "verified": "2026-12-17",
       "source": "Employer careers page",
-      "salary": "$90,950–$123,050",
+      "salary": "$90,950\u2013$123,050",
       "clearance": [
         "Ability to obtain Secret after starting"
       ],
@@ -132,7 +993,7 @@
       "deadline": "2026-12-19",
       "companyAbout": "Aerospace and defense manufacturer.",
       "requirements": [
-        "Bachelor’s degree",
+        "Bachelor\u2019s degree",
         "Software integration, test, verification and closed-system/lab experience",
         "Technical assessment required"
       ],
@@ -149,10 +1010,10 @@
       ]
     },
     {
-      "title": "Product Data Configuration Management Specialist – Engineering",
+      "title": "Product Data Configuration Management Specialist \u2013 Engineering",
       "company": "Boeing",
       "state": "WA",
-      "location": "Tukwila, WA · On-site",
+      "location": "Tukwila, WA \u00b7 On-site",
       "url": "https://jobs.boeing.com/en/job/tukwila/product-data-configuration-management-specialist-engineering/185/104487687200",
       "about": "Maintain engineering system baselines, change histories, and traceable program documentation for the P-8 program.",
       "experience": [
@@ -194,7 +1055,7 @@
       "title": "P-8 Mission Systems Integration and Test Engineer (Associate level)",
       "company": "Boeing",
       "state": "WA",
-      "location": "Tukwila, WA · On-site",
+      "location": "Tukwila, WA \u00b7 On-site",
       "url": "https://jobs.boeing.com/en/job/tukwila/p8-mission-systems-production-support-integration-and-test-engineer-associate-experienced-or-senior/185/104366587760",
       "about": "Support aircraft mission-computing hardware and software integration, troubleshooting and production acceptance testing.",
       "experience": [
@@ -216,7 +1077,7 @@
       "posted": "2026-12-08",
       "companyAbout": "Aerospace and defense manufacturer.",
       "requirements": [
-        "Relevant STEM bachelor’s degree including Computer Science",
+        "Relevant STEM bachelor\u2019s degree including Computer Science",
         "2+ years related experience for associate level",
         "Preferred: electronics, RF test, and lab instrumentation experience"
       ],
@@ -232,37 +1093,703 @@
       ]
     },
     {
-      "title": "Systems Engineer",
-      "company": "Leidos",
+      "title": "Security Engineer, Application Security",
+      "company": "OpenAI",
       "state": "WA",
-      "location": "Keyport",
-      "url": "https://careers.leidos.com/jobs/18273219-systems-engineer",
-      "salary": "$87,100 to $157,450",
-      "about": "NUWC Keyport secure hardware and software integration.",
-      "clearance": [
-        "Active TS with SCI eligibility or TS/SCI"
-      ],
-      "experience": [
-        "Bachelor’s + 4 years relevant experience",
-        "3 years hardware/software integration",
-        "2 years cloud deployment"
+      "location": "Seattle",
+      "workplace": "",
+      "url": "https://jobs.ashbyhq.com/openai/1e110226-448a-4c0b-b0e4-d0f5df579fbf",
+      "track": "Cybersecurity / InfoSec",
+      "about": "About the Team Security is at the foundation of OpenAI\u2019s mission to ensure that artificial general intelligence benefits all of humanity. The Security team protects OpenAI\u2019s technology, people, and products. We are technical in what we build but are operational in how we do our work, and are committed to supporting all products and research at OpenAI. Our Security team tenets include: prioritizing for impact, enabling researchers, preparing for future transformative technologies, and engaging a robust security culture. About the Role As a Security Engineer, Application Security you will be responsible for identifying and mitigating security v",
+      "salary": "$266K \u2013 $445K \u2022 Offers Equity",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Extensive experience in information security, cybersecurity, or a related field, with a significant portion of that experience in leadership or management roles.",
+        "Deep understanding of security technologies, tools, and best practices, including experience with secure coding practices, threat modeling, risk assessments, and incident response.",
+        "Experience in application security, software development, or related areas with a strong understanding of secure coding practices and application security frameworks."
       ],
       "skills": [
-        "Security+",
-        "AWS"
+        "Cyber risk",
+        "Test & evaluation",
+        "Python",
+        "C/C++"
       ],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2025-02-27",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Cyber risk",
+        "Test & evaluation",
+        "Python"
+      ]
+    },
+    {
+      "title": "Senior Front End Software Engineer, React",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Arlington, Virginia, United States; Seattle, Washington, United States; Washington, District of Columbia, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5262987007?gh_jid=5262987007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Top Secret",
+        "security clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "As a Software Engineer in Strategic Defense, you will write code side-by-side with elite peers to solve a wide variety of problems involving networking, autonomy, systems integration, robotics, and more. We absolutely need React experience for this role. You will be owning all fr",
+        "REQUIRED QUALIFICATIONS",
+        "Ability to empathize with end-users, to turn needs into features, and to balance user experience with engineering constraints",
+        "Experience with real-time user interfaces that use reactive programming libraries - ReactJS or similar",
+        "Eligible to obtain and maintain an active U.S. Top Secret security clearance",
+        "PREFERRED QUALIFICATIONS",
+        "Experience working with military customers",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "React",
+        "TypeScript"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
       "score": 64,
-      "verified": "2026-12-17",
-      "requiredYears": 4,
-      "source": "Employer careers page",
-      "workplace": "On-site",
-      "track": "Systems / Test",
-      "fitBand": "stretch",
+      "fitBand": "verify",
       "fitCautions": [
-        "4+ years of relevant experience"
+        "Senior or leadership role"
       ],
       "matchedSkills": [
-        "Security+"
+        "Test & evaluation",
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "Head of Operations, Software Platform ",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Seattle, Washington, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5329898007?gh_jid=5329898007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "Secret clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Significant working experience (10+) in a consulting, operations, finance, technical program management, product management, or business operations roles. Experience working with engineers in a software development organization.",
+        "Strong communication skills across a wide dynamic range, both written and verbal. Experience interfacing with company leadership and executives is a must, with a demonstrated ability to cultivate trust and facilitate meetings for, and engage with, executives. Demonstrated ability",
+        "Ability to obtain and maintain a US Government Secret clearance.",
+        "PREFERRED QUALIFICATIONS",
+        "Experience working at a technology and/or high growth company.",
+        "Experience working effectively in a matrix organization structure.",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-17",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 63,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Software Engineer, Full-Stack - Core Experimentation",
+      "company": "OpenAI",
+      "state": "WA",
+      "location": "Seattle",
+      "workplace": "",
+      "url": "https://jobs.ashbyhq.com/openai/73e56947-5d8b-414d-a0ac-9dc9b04e2406",
+      "track": "Software / Front-end",
+      "about": "About the Team The Statsig team within OpenAI builds the experimentation, feature rollout, dynamic configuration, and analytics systems that help OpenAI ship products with speed, safety, and evidence. Our work sits on the critical path for how product, engineering, research, and go-to-market teams learn from real-world usage and make high-confidence decisions. Statsig began as an independent company focused on helping builders move faster through trustworthy experimentation and feature management. After Statsig joined OpenAI, the team began the next chapter: bringing that deep product expertise, customer intuition, and mature platform infrast",
+      "salary": "$347K \u2013 $445K \u2022 Offers Equity",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Care deeply about developer experience and can make powerful experimentation concepts feel intuitive to busy product teams."
+      ],
+      "skills": [],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-03-17",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 59,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Software Engineer, Infrastructure - Core Experimentation ",
+      "company": "OpenAI",
+      "state": "WA",
+      "location": "Seattle",
+      "workplace": "",
+      "url": "https://jobs.ashbyhq.com/openai/823a05bf-33fb-4d94-9dd8-571723d27b1a",
+      "track": "Software / Front-end",
+      "about": "About the Team The Statsig team within OpenAI owns the experimentation, rollout, dynamic configuration, and analytics infrastructure that sits on the launch path for OpenAI products. Our systems help teams ship safely, evaluate product and model changes in production, and make high-confidence decisions from real-world usage. Statsig began as an independent company built around experimentation, feature management, and product analytics at scale. After Statsig joined OpenAI, the team began the next chapter: bringing that platform expertise and infrastructure into OpenAI as the experimentation and rollout foundation for every product we ship. Th",
+      "salary": "$347K \u2013 $385K \u2022 Offers Equity",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Have experience building large-scale distributed systems with strict performance, availability, and correctness requirements."
+      ],
+      "skills": [],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-03-17",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 59,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Software Engineer, Space Foundations \u2014 Real-Time Systems",
+      "company": "OpenAI",
+      "state": "WA",
+      "location": "Seattle",
+      "workplace": "Hybrid",
+      "url": "https://jobs.ashbyhq.com/openai/e1823ba3-a94c-410f-b064-217a1d71c866",
+      "track": "Software / Front-end",
+      "about": "About the role Space helps people and AI agents work with files and collaborate. The Space Foundations team builds the shared systems that make those experiences fast, reliable, and consistent. We\u2019re looking for a hands-on engineer who can take a capability like file sharing from the real-time systems that power it through to the interface people use. In this role, you will: Design, build, and operate real-time systems that support collaboration across Space. Build shared capabilities such as file sharing and make them work consistently across product experiences. Identify and fix reliability and latency issues across backend services and fro",
+      "salary": "$347K \u2013 $445K \u2022 Offers Equity",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [],
+      "skills": [],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-11-24",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 59,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Software Engineer, Space Foundations \u2014 Search & Databases",
+      "company": "OpenAI",
+      "state": "WA",
+      "location": "Seattle",
+      "workplace": "Hybrid",
+      "url": "https://jobs.ashbyhq.com/openai/f3f3ba4c-cc37-44fe-a8b1-5aa4553c3092",
+      "track": "Software / Front-end",
+      "about": "About the role Search helps people and AI agents find the files and information they need to work in Space. We\u2019re looking for a product engineer with deep database and scaling experience to make search faster and more accurate. You\u2019ll work closely with the Habitat team and help shape the roadmap for how people find information across Space. In this role, you will: Own search improvements from the underlying data systems through to the experience people see in Space. Partner with Habitat to diagnose latency and accuracy issues, scale the systems that support search, and measure the impact of changes. Investigate performance bottlenecks as data",
+      "salary": "$347K \u2013 $445K \u2022 Offers Equity",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Search helps people and AI agents find the files and information they need to work in Space. We\u2019re looking for a product engineer with deep database and scaling experience to make search faster and more accurate. You\u2019ll work closely with the Habitat team and help shape the roadma",
+        "Own search improvements from the underlying data systems through to the experience people see in Space.",
+        "Have hands-on experience designing, tuning, or scaling databases or distributed data systems in production."
+      ],
+      "skills": [],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-11-24",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 59,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Software Security Architect, Operating Systems | Consumer Devices",
+      "company": "OpenAI",
+      "state": "WA",
+      "location": "Seattle",
+      "workplace": "",
+      "url": "https://jobs.ashbyhq.com/openai/c4008fa3-45f2-4487-b967-ef6c274b28ea",
+      "track": "Software / Front-end",
+      "about": "About the Team OpenAI Consumer Devices is building the next generation of products that bring powerful AI into people\u2019s everyday lives. Guided by OpenAI\u2019s mission to ensure AGI benefits all of humanity, our team combines world-class researchers, engineers, designers, and operators who care deeply about creating useful, intuitive, and responsible technology. You\u2019ll have the opportunity to work alongside exceptional people on ambitious, zero-to-one challenges at the intersection of hardware, software, and AI. This is a chance to help define an entirely new category of products\u2014and shape how people experience AI in the future. The Operating Syst",
+      "salary": "$268K \u2013 $342K \u2022 Offers Equity",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "OpenAI Consumer Devices is building the next generation of products that bring powerful AI into people\u2019s everyday lives. Guided by OpenAI\u2019s mission to ensure AGI benefits all of humanity, our team combines world-class researchers, engineers, designers, and operators who care deep",
+        "Minimum Qualifications:",
+        "Deep experience designing or securing operating systems, kernels, embedded platforms, hypervisors, or other privileged systems software.",
+        "Experience building security architectures that span hardware, firmware, operating systems, applications, and cloud services.",
+        "Helpful experience:"
+      ],
+      "skills": [
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-11-19",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 59,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Senior or leadership role"
+      ],
+      "matchedSkills": []
+    },
+    {
+      "title": "Forward Deployed Software Engineer, Connected Warfare (Active Clearance)",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Seattle, Washington, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/4263030007?gh_jid=4263030007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Secret"
+      ],
+      "experience": [
+        "At least 3-10+ years working with a variety of programming languages such as Go, Python, Java, C++, Rust, etc."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Drive software solutions end-to-end, partnering closely with end-users to translate complex needs into features while balancing user experience with engineering constraints.",
+        "REQUIRED QUALIFICATIONS",
+        "Currently possesses and is able to maintain an active U.S. Secret Clearance",
+        "Experience building software solutions involving significant amounts of data processing and analysis",
+        "PREFERRED QUALIFICATIONS",
+        "Experience working with and designing distributed systems",
+        "Deep networking experience, especially for distributed systems operating in non-standard networking conditions",
+        "Professional software development lifecycle experience using tools such as version control, CICD systems, etc.",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Python",
+        "Cloud",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "3+ years of professional development experience"
+      ],
+      "matchedSkills": [
+        "Python"
+      ]
+    },
+    {
+      "title": "Forward Deployed Software Engineer, JBLM (Active Clearance)",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Tacoma, Washington, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5286149007?gh_jid=5286149007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Secret"
+      ],
+      "experience": [
+        "At least 3-10+ years working with a variety of programming languages such as Go, Python, Java, C++, Rust, etc."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Drive software solutions end-to-end, partnering closely with end-users to translate complex needs into features while balancing user experience with engineering constraints.",
+        "REQUIRED QUALIFICATIONS",
+        "Currently possesses and is able to maintain an active U.S. Secret Clearance",
+        "Experience building software solutions involving significant amounts of data processing and analysis",
+        "PREFERRED QUALIFICATIONS",
+        "Experience working with and designing distributed systems",
+        "Deep networking experience, especially for distributed systems operating in non-standard networking conditions",
+        "Professional software development lifecycle experience using tools such as version control, CICD systems, etc.",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Python",
+        "Cloud",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "3+ years of professional development experience"
+      ],
+      "matchedSkills": [
+        "Python"
+      ]
+    },
+    {
+      "title": "Mission Software Engineer, Air Vehicle Autonomy, C++",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Costa Mesa, California, United States; Seattle, Washington, United States; Washington, District of Columbia, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/4673932007?gh_jid=4673932007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Top Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "3+ years of production-grade C++ and/or Rust experience in a Linux development environment"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Eligible to obtain and maintain an active U.S. Top Secret security clearance",
+        "3+ years of production-grade C++ and/or Rust experience in a Linux development environment",
+        "Experience building software solutions involving significant amounts of data processing and analysis",
+        "PREFERRED QUALIFICATIONS",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Linux",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "3+ years of professional development experience"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Mission Software Engineer, Air Vehicle Autonomy, GenSWE",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Costa Mesa, California, United States; Seattle, Washington, United States; Washington, District of Columbia, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/4800373007?gh_jid=4800373007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Top Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "3+ years working with a variety of programming languages such as Java, Python, C++, Rust, Go, JavaScript, etc."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Eligible to obtain and maintain an active U.S. Top Secret security clearance",
+        "Experience building software solutions involving significant amounts of data processing and analysis",
+        "PREFERRED QUALIFICATIONS",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "3+ years of professional development experience"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Multinational Digital Infrastructure - Full Stack SW Eng. (US)",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Seattle, Washington, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5134069007?gh_jid=5134069007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "5+ years of experience in full-stack software engineering or systems integration."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "5+ years of experience in full-stack software engineering or systems integration.",
+        "Experience with systems engineering, including networking, security, and edge/cloud system integrations.",
+        "Hands-on experience with at least one cloud platform (e.g., AWS, Azure, or GCP), ideally focused on secure or classified environments.",
+        "Education: Bachelor\u2019s degree in computer science, engineering, or a related technical field.",
+        "Eligible to obtain and maintain an active U.S. Secret security clearance",
+        "PREFERRED QUALIFICATIONS",
+        "Experience working in sovereign cloud environments (e.g., AWS Secret Region, Australian IRAP-compliant builds).",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Technical writing",
+        "Test & evaluation",
+        "Python",
+        "React",
+        "Cloud"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 5,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Experience requirement 5+ years"
+      ],
+      "matchedSkills": [
+        "Technical writing",
+        "Test & evaluation",
+        "Python",
+        "React"
+      ]
+    },
+    {
+      "title": "Robotics Software Engineer, Air Vehicle Autonomy",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Costa Mesa, California, United States; Seattle, Washington, United States; Washington, District of Columbia, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/4673939007?gh_jid=4673939007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Top Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "3+ Years experience with C++ or Rust experience in a Linux development environment"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Eligible to obtain and maintain an active U.S. Top Secret security clearance",
+        "Experience troubleshooting and analyzing remotely deployed software systems",
+        "Experience working with and testing electrical and mechanical systems",
+        "3+ Years experience with C++ or Rust experience in a Linux development environment",
+        "PREFERRED QUALIFICATIONS",
+        "Experience in one or more of the following: motion planning, perception, localization, mapping, controls, and related system performance metrics.",
+        "Python, Rust, and/or Go experience",
+        "Experience programming for embedded and physical devices",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "3+ years of professional development experience"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Senior Mission Software Engineer, Air Vehicle Autonomy, C++",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Costa Mesa, California, United States; Seattle, Washington, United States; Washington, District of Columbia, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5323472007?gh_jid=5323472007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Top Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "6+ years of production-grade C++ and/or Rust experience in a Linux development environment"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Eligible to obtain and maintain an active U.S. Top Secret security clearance",
+        "6+ years of production-grade C++ and/or Rust experience in a Linux development environment",
+        "Experience building software solutions involving significant amounts of data processing and analysis",
+        "PREFERRED QUALIFICATIONS",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Linux",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 6,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Senior or leadership role",
+        "Experience requirement 6+ years"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Senior Mission Software Engineer, Air Vehicle Autonomy, GenSWE",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Costa Mesa, California, United States; Seattle, Washington, United States; Washington, District of Columbia, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5323480007?gh_jid=5323480007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Top Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "6+ years working with a variety of programming languages such as Java, Python, C++, Rust, Go, JavaScript, etc."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Eligible to obtain and maintain an active U.S. Top Secret security clearance",
+        "Experience building software solutions involving significant amounts of data processing and analysis",
+        "PREFERRED QUALIFICATIONS",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 6,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Senior or leadership role",
+        "Experience requirement 6+ years"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Senior Robotics Software Engineer, Air Vehicle Autonomy",
+      "company": "Anduril",
+      "state": "WA",
+      "location": "Costa Mesa, California, United States; Seattle, Washington, United States; Washington, District of Columbia, United States",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5323447007?gh_jid=5323447007",
+      "track": "Software / Front-end",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Top Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "6+ years experience in one or more of the following: motion planning, perception, localization, mapping, controls, and related system performance metrics."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "REQUIRED QUALIFICATIONS",
+        "Eligible to obtain and maintain an active U.S. Top Secret security clearance",
+        "6+ years experience in one or more of the following: motion planning, perception, localization, mapping, controls, and related system performance metrics.",
+        "Experience troubleshooting and analyzing remotely deployed software systems",
+        "Experience working with and testing electrical and mechanical systems",
+        "PREFERRED QUALIFICATIONS",
+        "Python, Rust, and/or Go experience",
+        "Experience programming for embedded and physical devices",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 6,
+      "score": 64,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Senior or leadership role",
+        "Experience requirement 6+ years"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python"
       ]
     },
     {
@@ -284,7 +1811,7 @@
       "verified": "2026-12-17",
       "leadType": "indexed",
       "track": "Software / Front-end",
-      "source": "Employer careers · Workday (indexed)",
+      "source": "Employer careers \u00b7 Workday (indexed)",
       "requiredYears": 0,
       "companyAbout": "Public safety and critical communications technology.",
       "requirements": [
@@ -304,13 +1831,13 @@
       "title": "Cyber Defense Analyst",
       "company": "Motorola Solutions",
       "state": "IL",
-      "location": "Chicago, IL · Hybrid",
+      "location": "Chicago, IL \u00b7 Hybrid",
       "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565",
-      "salary": "$106,808–$131,800",
-      "about": "Cyber defense role. Listed qualifications include a bachelor’s degree plus 36 months of experience, or a master’s degree plus 12 months. Verify posting availability and full requirements.",
+      "salary": "$106,808\u2013$131,800",
+      "about": "Cyber defense role. Listed qualifications include a bachelor\u2019s degree plus 36 months of experience, or a master\u2019s degree plus 12 months. Verify posting availability and full requirements.",
       "clearance": [],
       "experience": [
-        "3 years with bachelor’s"
+        "3 years with bachelor\u2019s"
       ],
       "skills": [
         "Cybersecurity"
@@ -319,11 +1846,11 @@
       "verified": "2026-12-17",
       "leadType": "indexed",
       "track": "Cybersecurity / InfoSec",
-      "source": "Employer careers · Workday (indexed)",
+      "source": "Employer careers \u00b7 Workday (indexed)",
       "requiredYears": 3,
       "companyAbout": "Public safety and critical communications technology.",
       "requirements": [
-        "Bachelor’s + 36 months of experience or master’s + 12 months",
+        "Bachelor\u2019s + 36 months of experience or master\u2019s + 12 months",
         "Enterprise network defense and monitoring"
       ],
       "reviewNote": "Verify how relevant cyber and internship experience are counted; this is near the 3-year boundary.",
@@ -335,11 +1862,11 @@
       "title": "Associate Instructional Designer and Technical Writer",
       "company": "Teaching Strategies",
       "state": "REMOTE",
-      "location": "United States · Fully remote",
+      "location": "United States \u00b7 Fully remote",
       "url": "https://teaching-strategies.pinpointhq.com/en/postings/13d9a498-c385-4b05-aa80-0d51b608d452",
       "about": "Create user help, walkthroughs and instructional resources for educational software; improve the product support portal.",
       "experience": [
-        "1–3 years relevant experience; substantial projects may count"
+        "1\u20133 years relevant experience; substantial projects may count"
       ],
       "skills": [
         "Technical writing",
@@ -347,7 +1874,7 @@
         "HTML/CSS"
       ],
       "verified": "2026-12-17",
-      "source": "Employer careers · Pinpoint; requirements cross-checked against indexed listing",
+      "source": "Employer careers \u00b7 Pinpoint; requirements cross-checked against indexed listing",
       "salary": "",
       "clearance": [],
       "requiredYears": 1,
@@ -373,11 +1900,11 @@
       "title": "Cybersecurity Analyst",
       "company": "Amentum",
       "state": "REMOTE",
-      "location": "United States · Fully remote",
+      "location": "United States \u00b7 Fully remote",
       "url": "https://www.amentumcareers.com/jobs/cybersecurity-analyst-remote-united-states-eedeb109-defc-4d56-bad5-7719d91645ce",
       "about": "Incident-management and enterprise security operations role involving investigation, detection improvements, documentation and automation.",
       "experience": [
-        "Bachelor’s + typically 2–3 years relevant experience"
+        "Bachelor\u2019s + typically 2\u20133 years relevant experience"
       ],
       "skills": [
         "Security+",
@@ -391,7 +1918,7 @@
       ],
       "verified": "2026-12-17",
       "source": "Employer careers page",
-      "salary": "$68,000–$80,000",
+      "salary": "$68,000\u2013$80,000",
       "clearance": [
         "None required"
       ],
@@ -419,14 +1946,14 @@
       ]
     },
     {
-      "title": "Cybersecurity Analyst – PII Compliance",
+      "title": "Cybersecurity Analyst \u2013 PII Compliance",
       "company": "The Home Depot",
       "state": "REMOTE",
-      "location": "Remote · based in Atlanta, GA (confirm residence rules)",
+      "location": "Remote \u00b7 based in Atlanta, GA (confirm residence rules)",
       "url": "https://careers.homedepot.com/job/24281645/cybersecurity-analyst-pii-compliance-remote-remote/",
       "about": "Support security compliance, audit preparation and technical control assessment; review evidence with engineering teams.",
       "experience": [
-        "0–2 years"
+        "0\u20132 years"
       ],
       "skills": [
         "Cyber risk",
@@ -436,14 +1963,14 @@
       ],
       "verified": "2026-12-17",
       "source": "Employer careers page",
-      "salary": "$80,000–$120,000",
+      "salary": "$80,000\u2013$120,000",
       "clearance": [],
       "requiredYears": 0,
-      "workplace": "Remote · location eligibility to verify",
+      "workplace": "Remote \u00b7 location eligibility to verify",
       "posted": "2026-12-01",
       "companyAbout": "Retailer with an enterprise technology and security organization.",
       "requirements": [
-        "Bachelor’s degree or equivalent field experience",
+        "Bachelor\u2019s degree or equivalent field experience",
         "Technical evidence and control assessment experience is preferred",
         "US work authorization"
       ],
@@ -460,12 +1987,707 @@
       ]
     },
     {
+      "title": "Vulnerability Security Engineer",
+      "company": "Anduril",
+      "state": "REMOTE",
+      "location": "Remote",
+      "workplace": "Remote",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5298282007?gh_jid=5298282007",
+      "track": "Cybersecurity / InfoSec",
+      "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
+      "salary": "",
+      "clearance": [
+        "active U.S. Secret",
+        "security clearance"
+      ],
+      "experience": [
+        "3+ years of hands on security testing, penetration testing, vulnerability research, or offensive security experience across two or more of the following:"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Independently execute bounded engagement work within demonstrated areas of experience and deliver technically sound findings, reproduction steps, and remediation guidance.",
+        "REQUIRED QUALIFICATIONS",
+        "3+ years of hands on security testing, penetration testing, vulnerability research, or offensive security experience across two or more of the following:",
+        "Experience reproducing and validating vulnerabilities, and using scripting, development, or LLMs to automate testing and validation workflows.",
+        "Eligibility to obtain and maintain an active U.S. Secret security clearance.",
+        "PREFERRED QUALIFICATIONS",
+        "Experience triaging bug bounty or vulnerability disclosure submissions and driving reported issues through",
+        "The salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. High"
+      ],
+      "skills": [
+        "Technical writing",
+        "Test & evaluation"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 82,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Technical writing",
+        "Test & evaluation"
+      ]
+    },
+    {
+      "title": "Cloud Security Engineer - part-time (R-00250)",
+      "company": "True Zero Technologies",
+      "state": "REMOTE",
+      "location": "United States",
+      "workplace": "remote",
+      "url": "https://jobs.lever.co/truezerotech/11d5fb81-462f-4ff8-8281-5e300755270d",
+      "track": "Cybersecurity / InfoSec",
+      "about": "True Zero Technologies, a veteran-owned small business, was founded on the principle that the purposeful enablement of people and technology in an organization directly ties to the quality of its outcomes. True Zero recognizes that those outcomes begin and end with our people, and that is what we have built a community of like-minded, driven, and passionate individuals and innovators who are aligned in a common goal of delivering top-tier services to our customers. Our culture and commitment have been recognized through numerous accolades, including being named one of the Best Places to Work in 2023 in two categories (\u201cProsperous and Thriving",
+      "salary": "",
+      "clearance": [],
+      "experience": [
+        "Cloud Security Experience: 3+ years of hands-on experience in cloud security, cybersecurity engineering, or infrastructure security, with demonstrated experience securing AWS and/or Microsoft Azure environments."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "True Zero Technologies is seeking an experienced Cloud Security Engineer to support the design, implementation, monitoring, and continuous improvement of security capabilities across enterprise cloud environments in a part-time capacity. The ideal candidate will have strong hands",
+        "This role requires a technically proficient engineer with experience deploying and managing cloud security solutions, integrating security monitoring and threat detection tools, and securing containerized infrastructure. The successful candidate will collaborate with security ope",
+        "Cloud Security Experience: 3+ years of hands-on experience in cloud security, cybersecurity engineering, or infrastructure security, with demonstrated experience securing AWS and/or Microsoft Azure environments.",
+        "Security Tools: Practical experience deploying, administering, integrating, or troubleshooting one or more enterprise security platforms, preferably CrowdStrike, Splunk, Rapid7, or Red Canary.",
+        "Threat and Vulnerability Management: Experience identifying and investigating security threats, analyzing vulnerabilities, implementing remediation measures, and supporting incident response within cloud or hybrid environments.",
+        "Technical Troubleshooting and Automation: Strong troubleshooting skills and experience with scripting or automation using Python, PowerShell, Bash, or infrastructure-as-code technologies such as Terraform or CloudFormation.",
+        "Preferred Qualifications",
+        "Multi-Cloud Experience: Experience securing Google Cloud Platform (GCP) environments in addition to AWS and Azure, including cloud-native security services and cross-cloud security integrations.",
+        "Advanced Container and Cloud-Native Security: Hands-on experience securing Kubernetes clusters, Docker workloads, and AWS Bottlerocket environments, including container runtime security and CI/CD security integrations.",
+        "Specialized Security Experience: Additional experience with identity security, AI/ML security, SaaS application security, Zero Trust architecture, or cloud-native application protection platforms (CNAPP)."
+      ],
+      "skills": [
+        "Cyber risk",
+        "Python",
+        "PowerShell",
+        "Cloud"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": 3,
+      "score": 81,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Cyber risk",
+        "Python",
+        "PowerShell"
+      ]
+    },
+    {
+      "title": "Junior Ubuntu Software Engineer",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
+      "track": "Software / Front-end",
+      "about": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and execu",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Our engineers integrate the freshest open source software, provide robust upgrade paths and engineer the future of Ubuntu. Ubuntu is not just the world\u2019s most deployed open source operating system, it's a platform that enables innovation for millions of users across the globe. Ou",
+        "Experience with Rust, Go, Python, Flutter or C/C++",
+        "Experience contributing to open source projects",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognize outstanding performance. In addition to base pay, we offer a performance-driven ",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 76,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Linux Cryptography and Security Engineer",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/4717512",
+      "track": "Cybersecurity / InfoSec",
+      "about": "This is a unique opportunity to use your software engineering and cryptography skills to build and maintain the security foundation that enables Ubuntu and its users to operate securely and remain compliant to international information security standards such as FIPS 140-3 and Common Criteria. &nbsp;You will use your applied cryptography, Linux Security, and coding skills to enhance the Ubuntu distribution and work with organizations such as DISA and CIS to draft and implement security hardening benchmarks for Ubuntu. As a member of the Security Hardening team you will work with and develop automation tooling to audit deployed systems for DIS",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Extend and enhance Linux cryptographic components (OpenSSL, Libgcrypt, GnuTLS, and others) with the features and functionality required for FIPS and CC certification",
+        "Hands-on experience with low-level Linux cryptography APIs and debugging",
+        "Excellent software engineering fundamentals, including prior experience with C development, and the ability to demonstrate such",
+        "Hands-on experience with Linux system administration and shell scripting",
+        "Demonstrated knowledge of security and cryptography fundamentals + direct experience writing secure code and implementing best practices",
+        "Significant development experience working with open source libraries",
+        "Prior experience working on FIPS/Common Criteria certified products and in-depth knowledge of the underlying standards",
+        "Prior experience working directly with DISA-STIG or CIS benchmarks, including related audit + remediation tooling (e.g. Compliance as Code)",
+        "Experience working directly with Linux Kernel",
+        "Prior experience with Python, OVAL (Open Vulnerability Assessment Language), and Ansible"
+      ],
+      "skills": [
+        "STIG",
+        "Cyber risk",
+        "Python",
+        "Linux"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "STIG",
+        "Cyber risk",
+        "Python",
+        "Linux"
+      ]
+    },
+    {
+      "title": "RMF Analyst and Information Consultant (R-00114)",
+      "company": "True Zero Technologies",
+      "state": "REMOTE",
+      "location": "100% Remote",
+      "workplace": "remote",
+      "url": "https://jobs.lever.co/truezerotech/841ec498-68a0-42ac-95e6-abbd5e418b01",
+      "track": "Cybersecurity / InfoSec",
+      "about": "True Zero Technologies, a veteran-owned small business, was founded on the principle that the purposeful enablement of people and technology in an organization directly ties to the quality of its outcomes. True Zero recognizes that those outcomes begin and end with our people, and that is what we have built a community of like-minded, driven, and passionate individuals and innovators who are aligned in a common goal of delivering top-tier services to our customers. Our culture and commitment have been recognized through numerous accolades, including being named one of the Best Places to Work in 2023 in two categories (\u201cProsperous and Thriving",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Position Qualifications",
+        "Bachelor's degree in Computer Science, Cybersecurity, or Information Systems is preferred.",
+        "Holding and maintaining a clearance may be required"
+      ],
+      "skills": [
+        "RMF",
+        "STIG",
+        "ACAS",
+        "SCAP",
+        "Security+",
+        "NIST",
+        "Test & evaluation",
+        "DoD"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "RMF",
+        "STIG",
+        "ACAS",
+        "SCAP",
+        "Security+",
+        "NIST",
+        "Test & evaluation",
+        "DoD"
+      ]
+    },
+    {
+      "title": "Technical Author (multiple roles and seniority levels)",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3798310",
+      "track": "Technical documentation",
+      "about": "Our ambition is to set a standard of excellence in the industry for technical documentation and documentation practice. This is your chance to be a part of that, as a Technical Author at Canonical . We are building documentation capacity at scale. We have dozens of positions available , for teams and products across the organisation, at all levels from Graduate to Senior Staff. All applications and candidates are handled through this one entry-point. &nbsp; To improve your chances of success in this application, read our advice on how to get a job at Canonical . These are not traditional technical writer roles. As a Technical Author, you will",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "A product-focused Technical Author is a member of a product engineering team, typically focused on a product or family of products. In this role you'll help the team develop documentation that serves the needs of the product's users. You will have responsibility for the quality o",
+        "Has experience of software development contexts",
+        "User-experience, interaction or visual design",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognise outstanding performance. In addition to base pay, we offer a performance-driven ",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration ."
+      ],
+      "skills": [
+        "Technical writing",
+        "Linux",
+        "Git"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Technical writing",
+        "Linux",
+        "Git"
+      ]
+    },
+    {
+      "title": "Ubuntu Security Engineer",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/2925180",
+      "track": "Cybersecurity / InfoSec",
+      "about": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and exec",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Canonical is building a team dedicated to providing security coverage across a wide range of ecosystems and environments, working to make the world a better, safer place. We are hiring an Ubuntu Security Engineer to join an industry-leading security engineering team and help prot",
+        "Experience with Linux (Debian or Ubuntu preferred)",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognize outstanding performance. In addition to base pay, we offer a performance-driven ",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Security Engineer, Infrastructure Security",
+      "company": "OpenAI",
+      "state": "REMOTE",
+      "location": "US - Remote",
+      "workplace": "Remote",
+      "url": "https://jobs.ashbyhq.com/openai/f51f750f-a737-4441-8f96-30133a2a8049",
+      "track": "Cybersecurity / InfoSec",
+      "about": "About the Team Security is at the foundation of OpenAI\u2019s mission to ensure that artificial general intelligence benefits all of humanity. The Security team protects OpenAI\u2019s technology, people, and products. We are technical in what we build but are operational in how we do our work, and are committed to supporting all products and research at OpenAI. Our Security team tenets include: prioritizing for impact, enabling researchers, preparing for future transformative technologies, and engaging a robust security culture. About the Role OpenAI is seeking a Security Engineer to join our Infrastructure Security (InfraSec) team. InfraSec protects t",
+      "salary": "$266K \u2013 $445K \u2022 Offers Equity",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Experience securing on-prem deployments and datacenters from construction to multi-tenant use."
+      ],
+      "skills": [
+        "Cloud"
+      ],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2025-10-06",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 72,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Distributed Systems Engineer",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/4581200",
+      "track": "Systems / Test",
+      "about": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and exec",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "You hold a Bachelor\u2019s degree or equivalent in Computer Science, STEM, or a related field.",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognize outstanding performance. In addition to base pay, we offer a performance-driven ",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Python",
+        "Linux"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 71,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Python",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Embedded & Desktop Linux Systems Engineer - Optimisation",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3821346",
+      "track": "Systems / Test",
+      "about": "Work across the full Linux stack from kernel through GUI to optimise Ubuntu, the world\u2019s most widely used Linux desktop and server, for the latest silicon. The role is a fast-paced, problem-solving role that\u2019s challenging yet very exciting. The right candidate must be resourceful, articulate, and able to deliver on a wide variety of solutions across PC and IoT technologies. Our teams partner with specialist engineers from major silicon companies to integrate next-generation features and performance enhancements for upcoming hardware. Location: This is a Globally remote role What your day will look like Design and implement the best Ubuntu int",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Work with partners to deliver a delightful, optimised, first class Ubuntu experience on their platforms",
+        "Take a holistic approach to the Ubuntu experience on partner platforms with inputs on technical plans, testing strategy, quality metrics",
+        "You have a Bachelor\u2019s degree in Computer Science, STEM or similar",
+        "You have experience with Linux packaging (Debian, RPM, Yocto)",
+        "You have experience working with open source communities and licences",
+        "You have experience working with C, C++",
+        "Experience with graphics stacks",
+        "Good communication skills, ideally public speaking experience",
+        "IoT / Embedded experience \u2013 from board and SoC, BMCs, bootloaders and firmware to OS, through apps and services",
+        "Some experience with Docker/OCI containers/K8s"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Linux",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-11-22",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 71,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8379825",
+      "track": "Software / Front-end",
+      "about": "We are hiring 2026 and 2027 Graduate Software Engineers into engineering teams around the world. As a global platform company we offer a wide range of software engineering challenges, in both open source products and commercial business systems. We have teams that work in a variety of languages, typically Python, Golang, Rust, C/C++, JavaScript and of course... Bash. We work from the very lowest levels of the Linux system - BIOS and boot loaders, firmware, kernel and drivers, all the way up to desktop applications and containers. We work on tiny devices like the Raspberry Pi and new RISC-V boards, all the way up to supercomputers, clouds and ",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Focusing on design and user experience, even for developer tooling and command line apps",
+        "Experience with Ubuntu or another Linux distribution",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We assess performance and revisit compensation twice annually to ensure we recognize outstanding colleagues. In addition to base pay, we offer a performance-driven annual bonus or co",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Python",
+        "Linux",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-11-16",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Python",
+        "Linux",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Linux Devices Software Engineer",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide; Office Based - Taipei, Taiwan",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5140562",
+      "track": "Software / Front-end",
+      "about": "This role is one of our general tracks. Apply here for all engineering teams at Canonical who work on low-level system technology on autonomous devices across all seniority levels. We hire careful and conscientious engineers who appreciate the challenge of memory, performance, battery and connectivity constrained code that has to work every time in an unreliable and unforgiving world, on x86, ARM or RISC-V silicon. Canonical Ubuntu is the leading Linux for software engineers, desktops, cloud and IoT. We bring open source to the world as a high-performance, safe and secure platform for enterprise computing, software engineering, and connected ",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Hardware Certification Engineers",
+        "Experience with Linux (Debian or Ubuntu preferred)",
+        "Experience with Debian/Ubuntu or other distro packaging",
+        "Experience with firmware, uboot, UEFI, ACPI, DSDT, or boot loaders",
+        "Experience with power management on PCI ASPM, SATA ALPM, low power profiles",
+        "Experience in board design, bring up, and validation",
+        "Experience with electrical engineering design tools (e.g. schematic capture, layout)",
+        "Performance engineering and security experience",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognise outstanding performance. In addition to base pay, we offer a performance-driven ",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Technical writing",
+        "Python",
+        "Linux",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Technical writing",
+        "Python",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5703396",
+      "track": "Software / Front-end",
+      "about": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1000+ colleagues in 70+ countries and very few roles based in offices. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and e",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Experience with Linux (Debian or Ubuntu preferred)",
+        "Hands-on experience with machine learning libraries, or tools.",
+        "Experience with container technologies (Docker, LXD, Kubernetes, etc.)",
+        "Experience with public clouds (AWS, Azure, Google Cloud)",
+        "Experience working on an open source project",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognise outstanding performance. In addition to base pay, we offer a performance-driven ",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Cloud"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Security Software Engineer",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5146620",
+      "track": "Software / Front-end",
+      "about": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and execution",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Experience as a security champion",
+        "Experience driving security within a wider SSDLC process",
+        "Experience with Linux (Debian or Ubuntu preferred)",
+        "Experience working with the Linux kernel",
+        "Experience with security certifications and knowledge of FIPS and/or Common Criteria (CC)",
+        "Experience with OVAL (Open Vulnerability Assessment Language)",
+        "Performance engineering experience",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognize outstanding performance. In addition to base pay, we offer a performance-driven ",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Cyber risk",
+        "Python",
+        "Linux",
+        "TypeScript",
+        "JavaScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Cyber risk",
+        "Python",
+        "Linux",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Software Developer (Backend SaaS)",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home Based - Americas",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/4647417",
+      "track": "Software / Front-end",
+      "about": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and exec",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "You have a Bachelor\u2019s or equivalent in Computer Science, STEM or similar degree",
+        "Experience with Python and web frameworks such as Flask and Django.",
+        "Experience with databases, and ORMs (PostgreSQL a plus)",
+        "We consider geographical location, experience, and performance in shaping compensation worldwide. We revisit compensation annually (and more often for graduates and associates) to ensure we recognize outstanding performance. In addition to base pay, we offer a performance-driven ",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Software Engineer (Python/Linux/Packaging)",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home Based - Americas",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/2413329",
+      "track": "Software / Front-end",
+      "about": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and exec",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "And Rockcraft provides the means for container developers to build production-grade Ubuntu-based container images, regardless of their experience as a software developer. These container images are called Rocks and can be found in various popular container registries, like Docker",
+        "Experience working with container technology, such as Docker, Kubernetes and LXD.",
+        "Your base pay will depend on various factors including your geographical location, level of experience, knowledge and skills. In addition to the benefits above, certain roles are also eligible for additional benefits and rewards including annual bonuses and sales incentives based",
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Python",
+        "Linux"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Python",
+        "Linux"
+      ]
+    },
+    {
+      "title": "Software Engineer - App Stores",
+      "company": "Canonical",
+      "state": "REMOTE",
+      "location": "Home based - Worldwide",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3159992",
+      "track": "Software / Front-end",
+      "about": "Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation, and IoT. Our customers include the world's leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1200+ colleagues in 75+ countries and very few office-based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and exec",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "We are proud to foster a workplace free from discrimination. Diversity of experience, perspectives, and background create a better work environment and better products. Whatever your identity, we will give your application fair consideration."
+      ],
+      "skills": [
+        "Python",
+        "Linux"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-08-05",
+      "deadline": "",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 65,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Python",
+        "Linux"
+      ]
+    },
+    {
       "title": "Part-time Routesetter",
       "company": "Seattle Bouldering Project",
       "state": "WA",
       "location": "Seattle, WA",
       "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4692858",
-      "salary": "$25–$32/hour",
+      "salary": "$25\u2013$32/hour",
       "about": "Commercial routesetting role; posting asks for two or more years setting, three or more years climbing and V6 proficiency.",
       "clearance": [],
       "experience": [
@@ -506,6 +2728,5 @@
       "fitCautions": [],
       "matchedSkills": []
     }
-  ],
-  "collectionNote": "Dated employer-posting research; open the original listing before applying."
+  ]
 }

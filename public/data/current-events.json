@@ -1,7 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-17T09:00:00Z",
-  "attemptedAt": "2026-12-17T09:00:00Z",
+  "updated": "2026-12-17T18:16:56.930670+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -24,11 +23,12 @@
     {
       "region": "Africa",
       "kind": "humanitarian",
-      "title": "Sudan’s hunger crisis worsens as conflict disrupts aid",
-      "summary": "Conflict, displacement and severe drought are worsening food insecurity. AP reporting describes substantial challenges for humanitarian relief and access.",
+      "title": "Takeaways from AP’s reporting on Sudan’s worsening hunger crisis",
+      "summary": "A civilian or humanitarian concern is being reported. Open the source for the latest information on needs and relief efforts.",
       "source": "Associated Press",
-      "published": "2026-12-15T17:34:07Z",
-      "url": "https://apnews.com/article/24e7d8fe697eeeb9873d61d9b57ed2cc"
+      "published": "2026-12-16T11:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZVRDdmd5Nzh5RUdCNG9SMmczLTRNWnF2czBpRlNSMjQ2djR2ckpiU1pVZ0xSLV9LaDVISWlweUJUWXpRUUdGVnhQZnBfMzB5OFpwTEo1TlNyVDA3S1ZsTDhmNWhiMFhjR1VZcEJQellyYllpMVcyQjF5QlVnVGFhcGNqRWxURXZCbFg4?oc=5"
     }
-  ]
+  ],
+  "attemptedAt": "2026-12-17T18:16:56.930670+00:00"
 }
