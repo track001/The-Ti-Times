@@ -1,5 +1,6 @@
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth} from './accountStorage.js';
 import DeskSync from './DeskSync.jsx';
+import {ArtGallery,CuratedArt} from './ArtGallery.jsx';
 
 import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -59,7 +60,8 @@ const TABS = [
   { name: 'Climbing', icon: Mountain },
   { name: 'Learning', icon: BookOpen },
   { name: 'Finance', icon: TrendingUp },
-  { name: 'Gaming', icon: Gamepad2 },
+  { name: 'Entertainment', icon: Gamepad2 },
+  { name: 'Art Gallery', icon: BookOpen },
   { name: 'Career', icon: Shield },
   { name: 'Systems Engineering', icon: BookOpen },
   { name: 'My Desk', icon: Terminal },
@@ -1032,7 +1034,7 @@ function MyDesk({ saved, onSave }) {
 
 
 function TabGuide({tab}) {
- const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities, and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space, and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation, and related alerts. Verify operational information with official sources.","Climbing":"Explore elite ascents, routesetting, competitions, and Front Range events. Select a topic and check organizer links before attending.","Gaming":"Follow releases, updates, and gaming news. Use platform links and search for specific titles.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research, and daily puzzles at your own pace.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Data is stored locally; use My Desk cloud backup to transfer it across devices."};
+ const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities, and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space, and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation, and related alerts. Verify operational information with official sources.","Climbing":"Explore elite ascents, routesetting, competitions, and Front Range events. Select a topic and check organizer links before attending.","Entertainment":"Follow major movie and game releases, trailers, announcements, and franchise updates. Search for specific titles.","Art Gallery":"Explore a daily artwork and the history behind its technique. Save your favorite pieces in Curated Art in My Desk.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research, and daily puzzles at your own pace.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Data is stored locally; use My Desk cloud backup to transfer it across devices."};
  return <details key={tab} className="panel section-guide" style={{margin:"8px 0",padding:"6px 12px",borderRadius:10}}><summary style={{cursor:"pointer",fontWeight:500,fontSize:13}}>Why this section exists · How to use it</summary><p>{guides[tab]||"Explore the resources in this section and open original sources for more information."}</p><p className="muted">Morning and evening editions: collection is scheduled at 6 AM and 6 PM MST (7 AM and 7 PM MDT). GitHub Actions collects and publishes updates automatically; delays are possible. This page checks for published data every five minutes while open. Code changes may also trigger publication.</p><a href="https://github.com/track001/The-Ti-Times/actions" target="_blank" rel="noreferrer">View update history</a></details>;
 }
 
@@ -1045,7 +1047,7 @@ function DailyBriefing({feed,navigate,saved,onSave}){
  const unique=arr=>arr.filter((a,i)=>arr.findIndex(b=>sameStory(a,b))===i);
  const defense=unique(feed.filter(a=>a.category==='DoD · Space & Cyber'||official(a)).sort((a,b)=>Number(official(b))-Number(official(a))||newest(a,b))).slice(0,4);
  const jobs=(careers?.jobs||[]).filter(j=>j.url&&j.title).sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)).filter((j,i,arr)=>arr.findIndex(k=>k.url===j.url||[k.title,k.company,k.location].join('|')===[j.title,j.company,j.location].join('|'))===i).slice(0,3);
- const highlights=['Gaming','Cyber & Tech','AI & Emerging Technology','Climbing','Space & Aviation'].map(category=>feed.filter(a=>a.category===category&&!defense.some(b=>sameStory(a,b))).sort((a,b)=>(rank[b.priority]||0)-(rank[a.priority]||0)||newest(a,b))[0]).filter(Boolean);
+ const highlights=['Entertainment','Cyber & Tech','AI & Emerging Technology','Climbing','Space & Aviation'].map(category=>feed.filter(a=>a.category===category&&!defense.some(b=>sameStory(a,b))).sort((a,b)=>(rank[b.priority]||0)-(rank[a.priority]||0)||newest(a,b))[0]).filter(Boolean);
  const line=a=><article className="brief-line" key={a.url}><div><div className="article-meta"><span>{a.source}</span><span>{dateLabel(a.published)}</span></div><a className="brief-headline" href={a.url} target="_blank" rel="noreferrer">{a.title}</a>{a.summary&&!/^(read|open) the original/i.test(a.summary)&&<p className="brief-summary">{a.summary}</p>}</div><button className="icon-button" aria-label={saved.some(b=>sameStory(a,b))?'Remove saved article':'Save article'} aria-pressed={saved.some(b=>sameStory(a,b))} onClick={()=>onSave(a)}><Star size={17} fill={saved.some(b=>sameStory(a,b))?'currentColor':'none'}/></button></article>;
  return <section className="daily-brief"><style>{`.daily-brief{display:grid;gap:18px}.brief-panel{border:1px solid #ef646f35;border-radius:14px;padding:clamp(14px,2vw,24px);background:linear-gradient(135deg,#ef646f08,transparent)}.brief-panel h2{margin:0;font-size:clamp(19px,2vw,24px)}.brief-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.brief-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid #8883}.brief-line:last-child{border:0}.brief-headline{font-weight:600;font-size:15px;line-height:1.45;color:inherit;text-decoration:none}.brief-headline:hover{text-decoration:underline}.brief-summary{font-size:13px;opacity:.8;margin:5px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.brief-jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.brief-job{padding:14px;border:1px solid #ef646f35;border-radius:10px;background:#ef646f06}.brief-job h3{font-size:15px;margin:8px 0}.brief-job p{font-size:12px;margin:6px 0}.brief-panel .eyebrow{margin-bottom:5px}.brief-more{font-size:12px;white-space:nowrap}`}</style><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">01 / MISSION AWARENESS</div><h2>Space Force & defense</h2></div><button className="small-button brief-more" onClick={()=>navigate('DoD · Space & Cyber')}>Full briefing <ChevronRight size={14}/></button></div>{defense.length?defense.map(line):<p className="muted">No collected defense updates available.</p>}<p className="muted" style={{fontSize:11,marginBottom:0}}>Public-source awareness only.</p></section><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">02 / CAREER PRIORITIES</div><h2>Three roles to review</h2></div><button className="small-button brief-more" onClick={()=>navigate('Career')}>All opportunities <ChevronRight size={14}/></button></div><div className="brief-jobs">{jobs.map((j,i)=><article className="brief-job" key={j.url}><div className="eyebrow">0{i+1} · {j.score??'Unrated'}{j.score!=null?'/100 relevance':''}</div><h3>{j.title}</h3><p>{j.company} · {j.location}</p><p><strong>{j.salary||'Salary not published'}</strong></p><p>{j.about}</p><p>{(j.clearance||[]).join(' / ')||'Clearance not stated'}</p><p>{(j.experience||[]).join(', ')}</p><p>{(j.skills||[]).slice(0,3).join(', ')}</p><External href={j.url}>Review & apply</External></article>)}</div>{!jobs.length&&<p className="muted">{careers?'No matching roles in the current collection.':'Loading career priorities…'}</p>}<p className="muted" style={{fontSize:11,marginBottom:0}}>Ranked by existing career relevance scores. Verify qualifications and posting status before applying.</p></section><section className="brief-panel"><div className="brief-top"><div><div className="eyebrow">03 / AROUND THE WORLD</div><h2>Worth a look</h2></div></div>{highlights.map(a=><div key={a.url}><button className="small-button" style={{fontSize:11,padding:'3px 8px'}} onClick={()=>navigate(a.category)}>{a.category}</button>{line(a)}</div>)}</section></section>
 }
@@ -1066,6 +1068,7 @@ function SystemsLab(){
 
 function TechnicalOverview(){const nodes=[["Sources","Public RSS and employer feeds","HTTP requests retrieve public articles and job records. Source URLs remain attached to records. Availability and freshness depend on publishers."],["Collector","Python","Scheduled scripts retrieve, normalize, filter, and deduplicate records before serializing the edition as JSON."],["Automation","GitHub Actions","Cron 0 1,13 * * * targets 06:00 and 18:00 MST, or 07:00 and 19:00 MDT. Runner queues and source failures can delay publication."],["Build","Vite","Transforms JSX and JavaScript modules into static browser assets. No application server is required for the public edition."],["Hosting","GitHub Pages","Serves HTML, CSS, JavaScript, and edition JSON over HTTPS. Public repository assets must never contain credentials or private desk records."],["Interface","React + CSS","Components render topic navigation, article cards, learning exercises, and desk controls. React state handles interaction; CSS defines responsive presentation."],["Account state","Memory + session storage","Personal records are loaded into memory from PostgreSQL. Session storage holds the current authentication session within the browser tab. Neither is a secure vault."],["Identity","Supabase Auth + Google OAuth","The browser redirects to Supabase authorize, Google authenticates the user, and Supabase exchanges the authorization code at its callback. The browser receives a session and validates identity through /auth/v1/user. Client secrets stay in provider configuration."],["Database","PostgreSQL + PostgREST","The newspaper_desk table stores JSON payloads keyed by user_id, newspaper, and item_key. Authenticated REST requests use a bearer token; row-level security restricts records to their owner. Account records are written automatically through authenticated REST requests."],["Calendar","Google Calendar API v3","calendarList enumerates accessible calendars. calendars/{id}/events retrieves the selected calendar for the next 30 days. Camendar is preferred when present. Calendar access is read-only."],["Tasks","Google Tasks API v1","users/@me/lists enumerates task lists. lists/{id}/tasks retrieves tasks, POST creates a task, and PATCH updates completion. Requests use the Google provider access token, not the Supabase access token."],["Learning","Systems engineering and finance","Sequential lessons, completion tracking, reliability exercises, and tuition estimates execute in the browser. Career research and public news use the edition pipeline."]],flows=[["Edition",[0,1,2,3,4,5]],["Google sign-in",[5,7,5]],["Account save",[5,6,7,8]],["Calendar",[5,7,9,5]],["Tasks",[5,7,10,5]],["Learning",[5,11,6]]],accent='#ef646f';const [mode,M]=React.useState(0),[step,S]=React.useState(0),[selected,N]=React.useState(0),[playing,P]=React.useState(false);const route=flows[mode][1];React.useEffect(()=>{if(!playing)return;const timer=setInterval(()=>S(v=>(v+1)%route.length),1100);return()=>clearInterval(timer)},[playing,mode]);const active=route[step]??route[0];const choose=i=>{M(i);S(0);N(flows[i][1][0]);P(false)};return <section className="panel" style={{padding:20,margin:'16px 0'}}><style>{`@keyframes techPulse{0%,100%{opacity:.65}50%{opacity:1}} .tech-node:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(prefers-reduced-motion:reduce){.tech-node{animation:none!important}}`}</style><div className="eyebrow">SYSTEM ARCHITECTURE / REVISION 2026.12</div><h2>Technical Overview</h2><p>Inspect the application by subsystem or trace a request through its execution path. The simulator illustrates code paths; it does not execute API requests or report live service health.</p><div style={{display:'flex',flexWrap:'wrap',gap:8}}>{flows.map((f,i)=><button key={f[0]} aria-pressed={mode===i} onClick={()=>choose(i)} style={{border:'1px solid '+(mode===i?accent:'#777'),color:mode===i?accent:undefined}}>{f[0]}</button>)}</div><div style={{margin:'16px 0',padding:16,border:'1px solid '+accent+'66',borderRadius:12,background:'radial-gradient(ellipse at top,'+accent+'18,transparent 70%)'}}><p style={{color:accent,fontFamily:'monospace'}}>TRACE {String(step+1).padStart(2,'0')} / {String(route.length).padStart(2,'0')} · {nodes[active][0]}</p><div style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:8}}>{route.map((id,i)=><React.Fragment key={i}>{i>0&&<span style={{color:accent}}>→</span>}<button className="tech-node" onClick={()=>{S(i);N(id);P(false)}} style={{padding:12,border:'1px solid '+accent,borderRadius:8,background:i===step?accent+'33':'transparent',boxShadow:i===step?'0 0 20px '+accent+'88':'none',animation:i===step&&playing?'techPulse 1.1s infinite':'none'}}>{nodes[id][0]}</button></React.Fragment>)}</div><p>{nodes[active][2]}</p><div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button onClick={()=>{P(false);S(v=>(v+route.length-1)%route.length)}}>Previous</button><button onClick={()=>P(!playing)}>{playing?'Pause':'Run trace'}</button><button onClick={()=>{P(false);S(v=>(v+1)%route.length)}}>Next</button><button onClick={()=>{P(false);S(0)}}>Reset</button></div></div><h3>Subsystem inventory</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:8}}>{nodes.map((n,i)=><button key={n[0]} className="tech-node" aria-pressed={selected===i} onClick={()=>N(i)} style={{textAlign:'left',padding:12,border:'1px solid '+(selected===i?accent:'#777'),boxShadow:selected===i?'0 0 12px '+accent+'55':'none'}}><strong>{n[0]}</strong><div style={{fontSize:12,opacity:.8}}>{n[1]}</div></button>)}</div><article style={{borderLeft:'3px solid '+accent,padding:16,margin:'16px 0'}}><h3>{nodes[selected][1]}</h3><p>{nodes[selected][2]}</p></article><h3>Trust boundaries and failure handling</h3><p>Public editions are unauthenticated. Private desk requests require a valid Supabase session, and database authorization is enforced by row-level security. Google Calendar and Tasks require separate consent and a valid provider token. Expired tokens require reconnection. Never enter restricted work information or credentials into the desk.</p><h3>Access control requirements</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(145px,1fr))',gap:10}}>{[['01 / PUBLIC','Read articles and run exercises without authentication.'],['02 / IDENTITY','Google OAuth establishes identity, not workspace entitlement.'],['03 / ENTITLEMENT','Proposed server-side allowlist restricts workspace access to approved accounts.'],['04 / OWNERSHIP','Existing database row-level security restricts records to their owner.']].map(([a,b])=><div key={a} style={{padding:12,border:'1px solid '+accent+'66',borderRadius:8,background:accent+'0d'}}><strong style={{color:accent,fontFamily:'monospace'}}>{a}</strong><p>{b}</p></div>)}</div><p><strong>Authorization requirement:</strong> valid identity AND approved account AND matching record owner. Enforce entitlement in database policies and privileged endpoints, not only in React. Reject unauthorized reads and writes by default. The allowlist is proposed, not deployed; current policies enforce ownership only.</p><p>Public GitHub Pages assets remain accessible without authentication. Private material must be removed from public assets and delivered through an authorized endpoint. Production OAuth removes the testing-specific refresh-token lifetime restriction, but secure token renewal remains a separate implementation requirement.</p><p><strong>Acceptance criteria:</strong> anonymous reading succeeds; unapproved accounts cannot read or write private records; approved accounts cannot access another owner's records; expired sessions fail closed; public assets contain no private payloads.</p><h3>Operational status</h3><p>Google sign-in, calendar selection, and task operations are implemented in source, but end-to-end authorization requires testing. Account records save automatically after authentication. The simulator does not verify API availability, deployment success, or account permissions.</p><p><a href="https://github.com/track001/The-Ti-Times">Source repository</a> · <a href="https://github.com/track001/The-Ti-Times/actions">Build and deployment history</a> · <a href="https://developers.google.com/calendar/api/v3/reference">Calendar API</a> · <a href="https://developers.google.com/tasks/reference/rest">Tasks API</a> · <a href="https://supabase.com/docs">Supabase documentation</a></p></section>}
 function curateBriefing(items){
+items=items.map(a=>a.category==='Gaming'?{...a,category:'Entertainment'}:a);
 const rules={
 'Cyber & Tech':[20,/\b(exploited|zero.day|breach|ransomware|critical vulnerability|security advisory|malware campaign|cisa|remote code execution|supply.chain attack|authentication bypass|threat campaign|security directive|cryptographic breakthrough|security research|penetration testing|reverse engineering|malware analysis|network security|pki|cryptography)\b/i],
 'DoD · Space & Cyber':[3,/\b(contract award|awarded|selected|mission launch|operational capability|deployment|readiness|space force|usspacecom|space command|missile defense|satellite control|ground system|cyber command)\b/i],
@@ -1073,7 +1076,7 @@ const rules={
 'Space & Aviation':[3,/\b(launch|mission|satellite|airspace closure|safety alert|grounding|accident|faa directive|orbital|spacecraft)\b/i],
 'Climbing':[20,/\b(first ascent|world record|championship|world cup|v1[5-8]|9[abc]|front range|south platte|access closure|routesetting|bouldering|climbing competition|climbing festival|climbing access|climbing research|climbing training)\b/i],
 'Finance':[2,/\b(federal reserve|interest rate|inflation|recession|jobs report|market crash|rate cut|rate hike|monetary policy)\b/i],
-'Gaming':[2,/\b(launch|release date|major announcement|delay|shutdown|acquisition|new game|gta 6|gta vi)\b/i]};
+'Entertainment':[8,/\b(launch|release date|major announcement|delay|shutdown|acquisition|new game|gta 6|gta vi|official trailer|trailer|premiere|sequel|casting|release|announced|announcement|box office|hunger games|avengers|how to train your dragon|httyd|you can see everything)\b/i]};
 const urgent=/\b(exploited|zero.day|critical vulnerability|emergency|ransomware|breach|security directive|contract award|awarded|world record|first ascent|breakthrough)\b/i;
 const noise=/\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|weekly update|minor update|driver update|how to|best apps|deals|rumor|rumour)\b/i;
 return Object.entries(rules).flatMap(([category,[limit,pattern]])=>{const seen=[];return items.filter(a=>{const t=a.title||'',age=(Date.now()-Date.parse(a.published||a.date))/86400000;return a.category===category&&Number.isFinite(age)&&age>=-1&&age<=(urgent.test(t)?14:7)&&pattern.test(t)&&(!noise.test(t)||urgent.test(t))}).sort((a,b)=>Number(urgent.test(b.title))-Number(urgent.test(a.title))+(0)||Date.parse(b.published||b.date)-Date.parse(a.published||a.date)).filter(a=>{const words=new Set((a.title.toLowerCase().match(/[a-z0-9]{3,}/g)||[]));if(seen.some(s=>[...words].filter(w=>s.has(w)).length/Math.max(1,new Set([...words,...s]).size)>=.55))return false;seen.push(words);return true}).slice(0,limit)});
@@ -1105,6 +1108,10 @@ function App() {
     const stored = loadLocal('ti-saved-articles', []);
     return Array.isArray(stored) ? stored : [];
   });
+
+  const [curated,setCurated]=useState(()=>{const stored=loadLocal('ti-curated-art',[]);return Array.isArray(stored)?stored:[]});
+  useEffect(()=>{saveLocal('ti-curated-art',curated)},[curated]);
+  function toggleArt(art){if(!requireAccount())return;setCurated(old=>old.some(x=>x.id===art.id)?old.filter(x=>x.id!==art.id):[...old,art])}
 
   // Keep saved reading independent of the generated feed.
 
@@ -1322,7 +1329,7 @@ function App() {
     'DoD · Space & Cyber',
     'Space & Aviation',
     'Climbing',
-    'Gaming',
+    'Entertainment',
     'Finance'
   ];
 
@@ -1364,10 +1371,10 @@ function App() {
       target: 'Finance'
     },
     {
-      title: 'Gaming',
-      subtitle: 'Releases, updates, and industry news',
+      title: 'Entertainment',
+      subtitle: 'Movies, franchises, and major game releases',
       icon: Gamepad2,
-      target: 'Gaming'
+      target: 'Entertainment'
     }
   ];
 
@@ -1435,6 +1442,7 @@ function App() {
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content">
         {tab!=='My Desk'&&<TabGuide tab={tab}/>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
+        {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} openDesk={()=>navigate('My Desk')}/>}
         {(tab==='My Desk')&&<><DeskSync/><details style={{padding:'8px 12px',margin:'8px 0',fontSize:12}}><summary>What this page does</summary><p>Sign in with Google to save your progress, view calendars together, and manage your Google Tasks. Connection instructions are in My Desk.</p></details></>}
         {tab === 'Career' && <CareerLab/>}
         {tab === 'Systems Engineering' && <><Academy/><SystemsLab/></>}
@@ -1576,12 +1584,12 @@ function App() {
 
         {/* GAMING */}
 
-        {tab === 'Gaming' && (
+        {tab === 'Entertainment' && (
           <>
             <SectionTitle
               icon={Gamepad2}
-              title="Gaming updates"
-              subtitle="Releases, major updates, events, and industry news."
+              title="Entertainment updates"
+              subtitle="Major movie premieres, franchise news, game releases, and trailers."
             />
 
             <article className="panel">
@@ -1589,6 +1597,7 @@ function App() {
 
               <SourceLinks sources={GAMING_SOURCES} />
             </article>
+            <article className="panel"><h3>Film watchlist</h3><p className="muted">Priority coverage for trailers, official announcements, release dates, sequels and casting.</p><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["You Can See Everything","How to Train Your Dragon","Hunger Games","Avengers"].map(title=><button className="small-button" key={title} onClick={()=>{setQuery(title);setVisibleCount(10)}}>{title}</button>)}<button className="small-button" onClick={()=>setQuery("")}>All entertainment</button></div></article>
           </>
         )}
 
@@ -1698,10 +1707,10 @@ function App() {
         {/* PERSONAL DESK */}
 
         {tab === 'My Desk' && (
-          <MyDesk
+          <><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><MyDesk
             saved={saved}
             onSave={toggleSaved}
-                      />
+                      /></>
         )}
 
       </div>
