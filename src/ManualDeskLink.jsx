@@ -1,0 +1,38 @@
+import React,{useEffect,useState,useSyncExternalStore} from 'react';
+import {getAccountSnapshot,subscribeAccount,signIn} from './accountStorage.js';
+import {parseDeskURL,inferDeskKind,inferDeskTopic,matchDeskRecord,makeDeskRecord} from './deskLinks.js';
+
+export default function ManualDeskLink({onAdd,topics=[],jobs=[],articles=[],careerUrl,accent='#e7b482'}){
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ const [url,U]=useState(''),[kind,K]=useState('auto'),[topic,T]=useState(''),[title,N]=useState(''),[note,Q]=useState(''),[busy,B]=useState(false),[message,M]=useState(''),[error,E]=useState(false),[localJobs,J]=useState([]);
+ useEffect(()=>{if(!careerUrl||!auth.user)return;let live=true;fetch(careerUrl,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(live&&Array.isArray(d?.jobs))J(d.jobs)}).catch(()=>{});return()=>{live=false}},[careerUrl,auth.user?.id]);
+ const candidates=jobs.length?jobs:localJobs;
+ let parsed=null;try{parsed=parseDeskURL(url)}catch{}
+ const detected=parsed?(matchDeskRecord(parsed.href,candidates,'job')?'job':matchDeskRecord(parsed.href,articles,'article')?'article':inferDeskKind(parsed)):'job';
+ const actual=kind==='auto'?detected:kind;
+ const suggested=parsed?(matchDeskRecord(parsed.href,articles,'article')?.category||inferDeskTopic(parsed,topics)):'General reading';
+ const choices=[...new Set(['General reading',...topics,...(suggested?[suggested]:[])])];
+ const submit=async e=>{
+  e.preventDefault();if(busy)return;M('');E(false);
+  let record;try{record=makeDeskRecord({url,kind,topic:actual==='article'?(topic||suggested):'',title,note,topics,jobs:candidates,articles})}catch(err){E(true);M(err.message);return}
+  B(true);
+  try{
+   const result=await onAdd(record);
+   if(!result?.ok){E(true);M(result?.message||'Could not save. Check your account and try again.');return}
+   M(result.message||('Saved to your account · '+(record.kind==='job'?'career opportunities':record.category||'saved reading')+'.'));
+   U('');K('auto');T('');N('');Q('');
+  }catch{E(true);M('Could not save. Your link is still here; please try again.')}
+  finally{B(false)}
+ };
+ return <section className="panel desk-link-panel" style={{'--desk-link-accent':accent}}>
+ <style>{`.desk-link-panel{margin:12px 0 16px;padding:16px;display:grid;gap:9px}.desk-link-panel h3,.desk-link-panel p{margin:0}.desk-link-panel form{display:grid;gap:10px}.desk-link-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,auto) auto;gap:8px;align-items:end}.desk-link-panel label{display:grid;gap:4px;font-size:12px;min-width:0}.desk-link-panel input,.desk-link-panel select,.desk-link-panel textarea{box-sizing:border-box;min-width:0;width:100%;padding:8px 10px;font:inherit}.desk-link-panel .desk-link-submit{border-color:var(--desk-link-accent);color:var(--desk-link-accent);white-space:nowrap;padding:9px 13px}.desk-link-panel .desk-link-submit:hover,.desk-link-panel .desk-link-submit:focus-visible{box-shadow:0 0 12px color-mix(in srgb,var(--desk-link-accent) 35%,transparent)}.desk-link-panel summary{cursor:pointer;color:var(--desk-link-accent);font-size:12px}.desk-link-extra{display:grid;gap:8px;margin-top:8px}.desk-link-status{font-size:12px;overflow-wrap:anywhere}.desk-link-panel .desk-link-topic{max-width:360px}@media(max-width:680px){.desk-link-line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.desk-link-line label:first-child{grid-column:1/-1}.desk-link-panel{padding:12px}}`}</style>
+ <h3>Add a job or article</h3>
+ {!auth.user?<><p className="muted">Sign in to save links privately to your own desk.</p><div><button type="button" className="desk-link-submit" onClick={()=>signIn()}>Sign in with Google</button></div></>:<form onSubmit={submit}>
+ <div className="desk-link-line"><label>Paste URL<input inputMode="url" autoComplete="off" required maxLength={4096} placeholder="https://…" value={url} onChange={e=>{U(e.target.value);M('');T('')}} disabled={busy}/></label><label>Save as<select value={kind} onChange={e=>{K(e.target.value);T('')}} disabled={busy}><option value="auto">Auto-detect{parsed?' · '+(detected==='job'?'Job':'Article'):''}</option><option value="job">Job posting</option><option value="article">Article / reading</option></select></label><button type="submit" className="desk-link-submit" disabled={busy||!url.trim()}>{busy?'Saving…':'☆ Save link'}</button></div>
+ {actual==='article'&&<label className="desk-link-topic">Topic<select value={topic||suggested} onChange={e=>T(e.target.value)} disabled={busy}>{choices.map(t=><option key={t}>{t}</option>)}</select></label>}
+ <details><summary>Title or note (optional)</summary><div className="desk-link-extra"><label>Title<input value={title} onChange={e=>N(e.target.value)} maxLength={180} placeholder="Use the link’s name or give it your own title" disabled={busy}/></label><label>Note<textarea value={note} onChange={e=>Q(e.target.value)} maxLength={1000} rows={2} placeholder="Why you want to revisit this" disabled={busy}/></label></div></details>
+ <p className="muted" style={{fontSize:11}}>Saves to your private account. Outside links retain their original URL; posting details are not independently verified.</p>
+ {message&&<p className="desk-link-status" role={error?'alert':'status'} style={{color:error?'#f0a5a5':accent}}>{message}</p>}
+ </form>}
+ </section>
+}

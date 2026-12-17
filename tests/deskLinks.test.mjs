@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseDeskURL,makeDeskRecord,inferDeskKind,deskURLIdentity,findExistingLink} from '../src/deskLinks.js';
+test('pasted job URLs are saved as unverified jobs; no invented company, salary or fit',()=>{
+ const r=makeDeskRecord({url:'https://www.linkedin.com/jobs/view/junior-engineer-123456789/?trk=search',note:'Review before Friday'});
+ assert.equal(r.kind,'job');assert.equal(r.manual,true);assert.equal(r.note,'Review before Friday');assert.equal(r.salary,undefined);assert.equal(r.score,undefined);
+ assert.equal(deskURLIdentity(r.url,'job'),'linkedin:123456789');
+});
+test('articles infer topic and allow title, category and kind overrides',()=>{
+ const r=makeDeskRecord({url:'climbingbusinessjournal.com/setting-the-standard/',topics:['Climbing'],title:'Routesetting notes'});
+ assert.equal(r.kind,'article');assert.equal(r.category,'Climbing');assert.equal(r.title,'Routesetting notes');
+ const custom=makeDeskRecord({url:'https://jobs.example.com/news/career-tips',kind:'article',topic:'Learning'});
+ assert.equal(custom.kind,'article');assert.equal(custom.category,'Learning');
+ assert.equal(inferDeskKind(parseDeskURL('https://example.org/careers/engineer')),'job');
+});
+test('a known posting reuses collected metadata and preserves its original identity',()=>{
+ const job={url:'https://job-boards.greenhouse.io/example/jobs/123',title:'Test Engineer',salary:'$80k',company:'Example'};
+ const r=makeDeskRecord({url:'https://boards.greenhouse.io/example/jobs/123?gh_src=feed',jobs:[job]});
+ assert.equal(r.url,job.url);assert.equal(r.salary,'$80k');assert.equal(r.manual,undefined);assert.equal(r.title,'Test Engineer');
+ assert.equal(findExistingLink('https://boards.greenhouse.io/example/jobs/123?gh_src=feed',[r],'job'),r);
+});
+test('tracking variants deduplicate, but distinct job IDs stay distinct',()=>{
+ assert.equal(deskURLIdentity('https://www.indeed.com/viewjob?jk=abc&from=search','job'),deskURLIdentity('https://indeed.com/viewjob?jk=abc','job'));
+ assert.notEqual(deskURLIdentity('https://www.indeed.com/viewjob?jk=abc','job'),deskURLIdentity('https://www.indeed.com/viewjob?jk=xyz','job'));
+ assert.equal(deskURLIdentity('https://example.com/story?utm_source=x&id=1#top'),deskURLIdentity('https://example.com/story?id=1'));
+});
+test('reject executable, malformed and credential-bearing URLs',()=>{
+ for(const url of ['javascript:alert(1)','data:text/html,hello','https://username:secret@example.com/x','https://example.com/?access_token=secret','https://example.com/#id_token=secret','https://example.com/?SAMLRequest=secret','two words','https://'])assert.throws(()=>parseDeskURL(url));
+});

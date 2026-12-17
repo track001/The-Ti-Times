@@ -102,10 +102,13 @@ export function requireAccount(){
 export const accountStorage={
  getItem(k){return accountReady()&&valid(k)?cache.get(k)??null:null},
  setItem(k,v){
- if(!valid(k)||!accountReady())return;v=String(v);if(cache.get(k)===v)return;
- const generation=epoch,previous=cache.get(k);cache.set(k,v);status('Saving to account…');
+ if(!valid(k)||!accountReady())return Promise.resolve(false);v=String(v);
+ const generation=epoch;
+ if(cache.get(k)===v)return queue.then(()=>generation===epoch&&cache.get(k)===v);
+ const previous=cache.get(k);cache.set(k,v);status('Saving to account…');
  const row={user_id:session.user.id,newspaper:SITE,item_key:k,payload:{value:v},updated_at:new Date().toISOString()};
- queue=queue.catch(()=>{}).then(()=>{if(generation!==epoch)throw Error('Session changed');return request('/rest/v1/newspaper_desk','POST',[row])}).then(()=>{if(generation===epoch)status('Saved to account')}).catch(()=>{if(generation!==epoch)return;if(cache.get(k)===v){if(previous===undefined)cache.delete(k);else cache.set(k,previous)}status('Unable to save. Refresh and retry.')})
+ queue=queue.catch(()=>{}).then(()=>{if(generation!==epoch)throw Error('Session changed');return request('/rest/v1/newspaper_desk','POST',[row])}).then(()=>{if(generation!==epoch)return false;status('Saved to account');return true}).catch(()=>{if(generation!==epoch)return false;if(cache.get(k)===v){if(previous===undefined)cache.delete(k);else cache.set(k,previous)}status('Unable to save. Refresh and retry.');return false});
+ return queue;
  }};
 export async function googleAccessToken(){const s=await ensureSession();if(!s.provider_token)throw Error('Connect Google Calendar and Tasks to continue.');return s.provider_token}
 export function clearGoogleAccess(token){if(session?.provider_token===token){session={...session,provider_token:null};persist();if(snapshot.state==='signed-in')publish('signed-in')}}

@@ -1,5 +1,7 @@
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync from './DeskSync.jsx';
+import ManualDeskLink from './ManualDeskLink.jsx';
+import {sameDeskURL,findExistingLink} from './deskLinks.js';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
 import {DailyVerse,SavedVerses} from './DailyVerse.jsx';
 import {CareerBoard,JobCard,CareerStyles,SavedJobs,priorityJobs} from './CareerBoard.jsx';
@@ -566,7 +568,7 @@ function NewsCard({ item, saved, onSave }) {
       style={{ '--priority-color': color }}
     >
       <div className="card-top">
-        <Priority type={item.priority} />
+        {item.manual?<span className="muted" style={{fontSize:12}}>Personal bookmark</span>:<Priority type={item.priority} />}
 
         <button
           className={
@@ -594,17 +596,18 @@ function NewsCard({ item, saved, onSave }) {
       <h3>{item.title}</h3>
 
       {item.summary && <p>{item.summary}</p>}
+      {saved&&item.note&&<p><strong>Note:</strong> {item.note}</p>}
 
       <div className="article-meta">
         <span>{item.source}</span>
-        <span>{dateLabel(item.published)}</span>
+        <span>{item.manual?'Saved '+dateLabel(item.savedAt):dateLabel(item.published)}</span>
       </div>
 
       <External href={item.url}>
         Read original article
       </External>
 
-      <StorySources item={item} />
+      {!item.manual&&<StorySources item={item} />}
     </article>
   );
 }
@@ -1029,7 +1032,7 @@ function MyDesk({ saved, onSave }) {
       <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Sort by<select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
       <button onClick={()=>{setTopic('');setRange('all');setSort('newest')}}>Reset filters</button>
     </div>}
-    {saved.length===0?<div className="empty-state">Star an article to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">No saved articles match these filters.</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} saved={true} onSave={onSave}/>)}</div>}
+    {saved.length===0?<div className="empty-state">Star an article or paste its link above to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">No saved articles match these filters.</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} saved={true} onSave={onSave}/>)}</div>}
   </>;
 }
 
@@ -1245,16 +1248,28 @@ function App() {
 
   const [savedJobs,setSavedJobs]=useState(()=>{const items=loadLocal('ti-saved-jobs',[]);return Array.isArray(items)?items:[]});
   useEffect(()=>saveLocal('ti-saved-jobs',savedJobs),[savedJobs]);
-  function toggleJob(job){if(!requireAccount())return;setSavedJobs(old=>old.some(x=>x.url===job.url)?old.filter(x=>x.url!==job.url):[...old,job])}
+  function toggleJob(job){if(!requireAccount())return;setSavedJobs(old=>old.some(x=>sameDeskURL(x.url,job.url,'job'))?old.filter(x=>!sameDeskURL(x.url,job.url,'job')):[...old,job])}
+  async function addDeskLink(record){
+    if(!requireAccount())return {ok:false,message:'Sign in to save this link.'};
+    const owner=getAccountSnapshot().user?.id, isJob=record.kind==='job', current=isJob?savedJobs:saved, set=isJob?setSavedJobs:setSaved;
+    const key=isJob?'ti-saved-jobs':'ti-saved-articles';
+    const existing=findExistingLink(record.url,current,record.kind);
+    if(existing){const ok=await accountStorage.setItem(key,JSON.stringify(current));return {ok,message:ok?'Already saved in your '+(isJob?'career opportunities.':'reading list.'):'Could not confirm account sync. Please try again.'}}
+    const other=findExistingLink(record.url,isJob?saved:savedJobs,isJob?'article':'job');
+    if(other)return {ok:false,message:'This link is already in your '+(isJob?'saved reading.':'saved career opportunities.')+' Remove it there first if you want to change its type.'};
+    const ok=await accountStorage.setItem(key,JSON.stringify([...current,record]));
+    if(!ok||getAccountSnapshot().user?.id!==owner)return {ok:false,message:'Could not save to your account. Please try again.'};
+    set(old=>findExistingLink(record.url,old,record.kind)?old:[...old,record]);return {ok:true};
+  }
   function toggleSaved(item) { if(!requireAccount())return;
     setSaved(previous => {
       const exists = previous.some(
-        savedItem => sameStory(savedItem, item)
+        savedItem => (sameStory(savedItem, item)||sameDeskURL(savedItem.url,item.url))
       );
 
       return exists
         ? previous.filter(
-            savedItem => !sameStory(savedItem, item)
+            savedItem => !(sameStory(savedItem, item)||sameDeskURL(savedItem.url,item.url))
           )
         : [...previous, item];
     });
@@ -1678,7 +1693,7 @@ function App() {
                     key={item.url}
                     item={item}
                     saved={saved.some(
-                      savedItem => sameStory(savedItem, item)
+                      savedItem => (sameStory(savedItem, item)||sameDeskURL(savedItem.url,item.url))
                     )}
                     onSave={toggleSaved}
                   />
@@ -1719,7 +1734,7 @@ function App() {
         {/* PERSONAL DESK */}
 
         {tab === 'My Desk' && (
-          <><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')}/><MyDesk
+          <><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))} accent="#e9a8b8"/>}/><MyDesk
             saved={saved}
             onSave={toggleSaved}
                       /></>

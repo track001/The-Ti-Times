@@ -1,3 +1,4 @@
+import {sameDeskURL} from './deskLinks.js';
 import React,{useState,useEffect} from 'react';
 import {Star,ExternalLink,MapPin,Briefcase} from 'lucide-react';
 import {regions,tracks,specialty,fit,rankJobs,inRegion} from './careerRanking.js';
@@ -18,15 +19,16 @@ const css=`.career-board{display:grid;gap:18px}.career-board h2,.career-board h3
 @media(prefers-reduced-motion:reduce){.career-card,.career-resource-panel .career-link-list a,.career-card .job-apply{transition:none}}
 `;
 export function JobCard({job,saved=[],toggle,compact=false,rank=null}){
- const f=fit(job),isGym=specialty(job)==='Climbing industry',active=saved.some(x=>x.url===job.url),source=job.source||'Employer listing (check original)';
+ const f=fit(job),isGym=specialty(job)==='Climbing industry',active=saved.some(x=>sameDeskURL(x.url,job.url,'job')),source=job.source||'Employer listing (check original)';
  let host='';try{host=new URL(job.url).hostname}catch{}
+ if(job.manual)return <article className="career-card"><div className="job-top"><div><div className="fit-label" style={{color:'#e9a8b8'}}>Personal bookmark · unverified</div><h3>{job.title}</h3><div className="job-company">{job.company||job.source||host}</div></div>{toggle&&<button className="job-star" aria-label={'Remove saved job: '+job.title} aria-pressed={true} onClick={()=>toggle(job)}><Star size={18} fill="currentColor"/></button>}</div>{job.note&&<p><strong>Note:</strong> {job.note}</p>}<p className="muted">Open the original posting for role, location, qualifications and pay.</p><div className="job-actions"><a className="job-apply" href={job.url} target="_blank" rel="noreferrer">Open posting <ExternalLink size={12}/></a><span className="job-date">{job.savedAt?'Saved '+String(job.savedAt).slice(0,10):'Saved link'}</span></div></article>;
  return <article className="career-card"><div className="job-top"><div>{rank!==null&&<div className="job-rank" data-priority={rank<=3&&f.band==='recommended'?'high':rank<=6?'medium':'low'}><b>{String(rank).padStart(2,'0')}</b><span>{isGym?rank<=3?'Worth a look':'Industry watch':f.band==='recommended'?rank<=3?'Apply first':'Strong match':f.band==='stretch'?'Stretch · lower priority':'Verify before applying'}</span></div>}<div className="fit-label" style={{color:isGym?'#d8ad73':f.color}}>{isGym?'Industry watch':f.label}</div><h3>{job.title}</h3><div className="job-company">{job.company}</div></div>{toggle&&<button className="job-star" aria-label={(active?'Remove saved job: ':'Save job: ')+job.title} aria-pressed={active} onClick={()=>toggle(job)}><Star size={18} fill={active?'currentColor':'none'}/></button>}</div>
  <p className="job-location"><MapPin size={14}/>{job.location}</p>{!isGym&&job.pathway&&<p className="job-pathway">{job.pathway}{Number.isInteger(job.requiredYears)?' · '+job.requiredYears+'+ years requested':''}</p>}{job.salary?<p className="job-pay">{job.salary}</p>:job.payReference?<details className="pay-reference"><summary>{job.payReference.range}<small>Market reference</small></summary><p>{job.payReference.occupation}. {job.payReference.note} <a href={job.payReference.url} target="_blank" rel="noreferrer">Wage source <ExternalLink size={11}/></a></p></details>:<p className="muted">Compensation: review listing</p>}
  <div className="job-tags"><span>{specialty(job)}</span>{job.workplace&&<span>{job.workplace}</span>}{(job.skills||[]).slice(0,2).map(s=><span key={s}>{s}</span>)}</div>
  {job.deadline&&<p style={{color:'#e7c581'}}>Apply by {job.deadline}</p>}
  <details><summary>{compact?'Role details':'Company, requirements & source'}</summary>
  <p><strong>Company:</strong> {job.company}{job.companyAbout?' · '+job.companyAbout:''}</p><p>{job.about||'Read the original job description.'}</p>
- {job.reviewNote&&<p className="job-fit-note">{job.reviewNote}</p>}
+ {job.reviewNote&&<p className="job-fit-note">{job.reviewNote}</p>}{job.note&&<p><strong>Your note:</strong> {job.note}</p>}
  {!isGym&&job.applicationFocus&&<p className="job-fit-note"><strong>Application focus:</strong> {job.applicationFocus}</p>}
  {!!job.professionalMatches?.length&&<p><strong>Relevant experience:</strong> {job.professionalMatches.join(', ')}</p>}
  {!!job.projectMatches?.length&&<p><strong>Project / portfolio overlap:</strong> {job.projectMatches.join(', ')}</p>}
@@ -65,7 +67,7 @@ function BoardSearchLinks({region,track,query}){
 export function CareerBoard({saved=[],toggle}){
  const [data,D]=useState(null),[error,E]=useState(false),[region,R]=useState('COS'),[track,T]=useState('All specialties'),[query,Q]=useState(''),[view,V]=useState('location'),[savedOnly,S]=useState(false),[pathway,P]=useState('All pathways');
  useEffect(()=>{let live=true;fetch(import.meta.env.BASE_URL+'data/careers.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>live&&D(d)).catch(()=>live&&E(true));return()=>{live=false}},[]);
- const all=rankJobs(data?.jobs),matches=j=>(!savedOnly||saved.some(x=>x.url===j.url))&&(region==='All'||inRegion(j,region))&&(!query||[j.title,j.company,j.location,...(j.skills||[])].join(' ').toLowerCase().includes(query.toLowerCase()));
+ const all=rankJobs(data?.jobs),matches=j=>(!savedOnly||saved.some(x=>sameDeskURL(x.url,j.url,'job')))&&(region==='All'||inRegion(j,region))&&(!query||[j.title,j.company,j.location,...(j.skills||[])].join(' ').toLowerCase().includes(query.toLowerCase()));
  const filtered=all.filter(j=>matches(j)&&(track===tracks[0]||specialty(j)===track)&&(pathway==='All pathways'||j.pathway===pathway));
  const groups=view==='location'?regions.filter(([v])=>region==='All'||v===region).map(([v,n])=>[v,n,filtered.filter(j=>inRegion(j,v))]):tracks.slice(1).filter(t=>track===tracks[0]||t===track).map(t=>[t,t,filtered.filter(j=>specialty(j)===t)]);
  const climb=rankJobs(data?.jobs,{climbing:true}).filter(matches);
@@ -83,5 +85,5 @@ export function CareerBoard({saved=[],toggle}){
  <section className="career-climb career-region"><h3>Routesetting & climbing gym compensation</h3><p className="career-note">Separate industry watch: routesetting, coaching, gym operations and published pay. Rankings prioritize relevant setting and coaching work, not salary guesses.</p>{climbGroups.map(g=>renderGroup(g,true))}<ResourcePanel title="Climbing employer & industry boards" description="Explore employer directories, gym career pages and routesetting opportunities. Confirm availability and compensation at the original source." links={gymLinks}/></section>
  <ResourcePanel title="Employer boards & contract research" description="Explore employer careers, contract awards and federal job boards. Confirm location, clearance and contract status at the original source." links={[...employerLinks,['USAspending','https://www.usaspending.gov/'],['SAM.gov','https://sam.gov/'],['DoD awards','https://www.defense.gov/News/Contracts/']]}/></section>;
 }
-export function SavedJobs({saved,toggle,openCareer}){return <section><CareerStyles/><div className="brief-top"><h2>Saved career opportunities ({saved.length})</h2><button className="small-button" onClick={openCareer}>Explore Career ›</button></div>{saved.length?<div className="career-grid">{saved.map(job=><JobCard key={job.url} job={job} saved={saved} toggle={toggle}/>)}</div>:<p className="empty-state">Star a role in your briefing or Career to save it here.</p>}</section>}
+export function SavedJobs({saved,toggle,openCareer,addLink}){return <section><CareerStyles/><div className="brief-top"><h2>Saved career opportunities ({saved.length})</h2><button className="small-button" onClick={openCareer}>Explore Career ›</button></div>{addLink}{saved.length?<div className="career-grid">{saved.map(job=><JobCard key={job.url} job={job} saved={saved} toggle={toggle}/>)}</div>:<p className="empty-state">Star a role in your briefing or Career, or paste its link here.</p>}</section>}
 
