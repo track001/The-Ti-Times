@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {geoOrthographic,geoNaturalEarth1,geoPath,geoGraticule10,geoInterpolate} from 'd3-geo';
+import {geoOrthographic,geoEqualEarth,geoPath,geoGraticule10,geoInterpolate} from 'd3-geo';
 import {feature} from 'topojson-client';
 import world from 'world-atlas/land-110m.json';
 import {airport,localTime,tripEnd,stateFor} from './flightTrackerLogic.js';
@@ -11,17 +11,17 @@ function centerRoutes(groups){
  const flights=groups.flatMap(g=>g.flights);
  const codes=[...new Set(flights.flatMap(f=>[f.from,f.to]))];
  const points=codes.map(airport).filter(Boolean),rad=Math.PI/180;
- if(!points.length)return [0,-20];
+ if(!points.length)return [0,0];
  let x=0,y=0,z=0;
  for(const a of points){const lat=a.lat*rad,lon=a.lon*rad;x+=Math.cos(lat)*Math.cos(lon);y+=Math.cos(lat)*Math.sin(lon);z+=Math.sin(lat)}
  if(Math.hypot(x,y,z)<.001){const f=flights[0],mid=geoInterpolate(toPoint(airport(f.from)),toPoint(airport(f.to)))(.5);return [-mid[0],-mid[1]]}
  return [-Math.atan2(y,x)/rad,-Math.atan2(z,Math.hypot(x,y))/rad];
 }
 function Globe({groups,positions,now}){
- const [rotate,setRotate]=useState([0,-20]),[view,setView]=useState('globe'),drag=useRef(null);
+ const [rotate,setRotate]=useState([0,0]),[view,setView]=useState('globe'),[worldCenter,setWorldCenter]=useState(0),drag=useRef(null);
  const sig=groups.map(g=>g.id+'|'+g.flights.map(f=>f.id+':'+f.from+'-'+f.to).join(',')).join(';');
  useEffect(()=>{setRotate(centerRoutes(groups))},[sig]);
- const projection=view==='globe'?geoOrthographic().rotate(rotate).translate([190,155]).scale(139).clipAngle(90):geoNaturalEarth1().fitExtent([[10,10],[370,300]],sphere);
+ const projection=view==='globe'?geoOrthographic().rotate(rotate).translate([190,155]).scale(139).clipAngle(90):geoEqualEarth().rotate([worldCenter,0,0]).fitExtent([[10,10],[370,300]],sphere);
  const path=geoPath(projection),flights=groups.flatMap(g=>g.flights);
  const codes=[...new Set(flights.flatMap(f=>[f.from,f.to]))];
  const markers=[],seen=new Set();
@@ -29,8 +29,8 @@ function Globe({groups,positions,now}){
  function point(pos){return path({type:'Point',coordinates:pos})?projection(pos):null}
  const move=(dx,dy)=>setRotate(([x,y])=>[x+dx,Math.max(-89,Math.min(89,y+dy))]);
  return <div className="ft-globe-wrap ft-multi-globe">
- <div className="ft-map-view ft-actions" aria-label="Map projection"><button type="button" aria-pressed={view==='globe'} onClick={()=>setView('globe')}>Globe</button><button type="button" aria-pressed={view==='world'} onClick={()=>setView('world')}>World map</button>{view==='globe'&&<button type="button" onClick={()=>setRotate(centerRoutes(groups))}>Center routes</button>}</div>
- <svg viewBox="0 0 380 310" role="img" aria-label="Scheduled flight routes for the chosen trips or flights, with available live aircraft positions" className={'ft-globe'+(view==='world'?' ft-world-map':'')} onPointerDown={e=>{if(view!=='globe')return;drag.current=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(view!=='globe'||!drag.current)return;const [x,y]=drag.current;drag.current=[e.clientX,e.clientY];move((e.clientX-x)*.6,-(e.clientY-y)*.5)}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null}>
+ <div className="ft-map-view ft-actions" aria-label="Map projection"><button type="button" aria-pressed={view==='globe'} onClick={()=>setView('globe')}>Globe</button><button type="button" aria-pressed={view==='world'} onClick={()=>setView('world')}>World map</button><button type="button" onClick={()=>{const center=centerRoutes(groups);if(view==='globe')setRotate(center);else setWorldCenter(center[0])}}>Center routes</button></div>
+ <svg viewBox="0 0 380 310" role="img" aria-label={(view==='globe'?'Orthographic globe':'Equal Earth equal-area world map')+' showing scheduled routes and available live aircraft positions'} className={'ft-globe'+(view==='world'?' ft-world-map':'')} onPointerDown={e=>{if(view!=='globe')return;drag.current=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(view!=='globe'||!drag.current)return;const [x,y]=drag.current;drag.current=[e.clientX,e.clientY];move((e.clientX-x)*.6,-(e.clientY-y)*.5)}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null}>
  <defs><radialGradient id="ft-route-ocean" cx="35%" cy="25%"><stop offset="0%" stopColor="#26445b"/><stop offset="100%" stopColor="#111f30"/></radialGradient></defs>
  <path d={path(sphere)||''} fill="url(#ft-route-ocean)" stroke="#88aabe" strokeOpacity=".65"/>
  <path d={path(geoGraticule10())||''} stroke="#7199a9" strokeWidth=".32" strokeOpacity=".4" fill="none"/>
@@ -39,7 +39,7 @@ function Globe({groups,positions,now}){
  {codes.map(code=>{const a=airport(code),pt=point(toPoint(a));return pt&&<g key={code}><circle cx={pt[0]} cy={pt[1]} r="2.5" fill="#fff" stroke="#11222f" strokeWidth=".7"/><text x={pt[0]+5} y={pt[1]-5} fontSize="8.5" fill="#fff" stroke="#11222f" strokeWidth="2" paintOrder="stroke">{code}</text></g>})}
  {markers.map(({f,p,color})=>{const pt=point([p.lon,p.lat]);return pt&&<g key={f.id} transform={'translate('+pt.join(' ')+')'}><circle r="7" fill={color} opacity=".25"/><circle r="3.8" fill={color} stroke="#fff" strokeWidth="1"/><text x="8" y="-6" fill="#fff" fontSize="10" stroke="#11222f" strokeWidth="2" paintOrder="stroke">{f.number}</text></g>})}
  </svg>
- {view==='globe'?<div className="ft-rotate"><button type="button" onClick={()=>move(-45,0)} aria-label="Rotate west">‹</button><span>Drag to rotate</span><button type="button" onClick={()=>move(45,0)} aria-label="Rotate east">›</button></div>:<p className="ft-muted ft-world-label">All selected routes in one view</p>}
+ {view==='globe'?<div className="ft-rotate"><button type="button" onClick={()=>move(-45,0)} aria-label="Rotate west">‹</button><span>Drag to rotate · Orthographic globe</span><button type="button" onClick={()=>move(45,0)} aria-label="Rotate east">›</button></div>:<><div className="ft-rotate"><button type="button" onClick={()=>setWorldCenter(x=>(x+45)%360)} aria-label="Center farther west">‹</button><span>Equal Earth · Change map center</span><button type="button" onClick={()=>setWorldCenter(x=>(x-45)%360)} aria-label="Center farther east">›</button></div><p className="ft-muted ft-world-label">Equal-area projection. Land areas remain proportional across the world.</p></>}
  </div>
 }
 export default function TripGlobe({groups,trips,mapMode,setMapMode,tripIds,followingTrip,followTrip,toggleTrip,selectedFlights,selectFlight,autoFlights,positions,live,setLive,activeCount,telemetryMessage,now}){
