@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "jobs": [
+    {
+      "title": "System Test Engineering",
+      "company": "Cornerstone Defense",
+      "state": "CO",
+      "location": "Colorado Springs",
+      "url": "https://cornerstonedefense.com/job-listings/category/nsa/",
+      "salary": "$125,000 to $160,000",
+      "about": "Operational software and database testing, analysis, and discrepancy reporting. Find job #4097 in the listing directory.",
+      "clearance": [
+        "Active final Secret"
+      ],
+      "experience": [],
+      "skills": [
+        "Security+",
+        "testing"
+      ],
+      "score": 90,
+      "verified": "2026-12-17"
+    },
+    {
+      "title": "Systems Integration & Test",
+      "company": "Peraton",
+      "state": "CO",
+      "location": "Colorado Springs",
+      "url": "https://careers-peraton.icims.com/jobs/183547/systems-integration-%26-test/job?in_iframe=1",
+      "salary": "$86,000 to $138,000",
+      "about": "USSF CCS-C satellite control integration and verification.",
+      "clearance": [
+        "Active Secret; ability to obtain TS/SCI"
+      ],
+      "experience": [
+        "5 years with bachelor's"
+      ],
+      "skills": [
+        "Security+",
+        "testing"
+      ],
+      "score": 82,
+      "verified": "2026-12-17"
+    },
+    {
+      "title": "Systems Engineer",
+      "company": "Leidos",
+      "state": "WA",
+      "location": "Keyport",
+      "url": "https://careers.leidos.com/jobs/18273219-systems-engineer",
+      "salary": "$87,100 to $157,450",
+      "about": "NUWC Keyport secure hardware and software integration.",
+      "clearance": [
+        "Active TS with SCI eligibility or TS/SCI"
+      ],
+      "experience": [
+        "3 years integration",
+        "2 years cloud"
+      ],
+      "skills": [
+        "Security+",
+        "AWS"
+      ],
+      "score": 75,
+      "verified": "2026-12-17"
+    }
+  ]
+}
