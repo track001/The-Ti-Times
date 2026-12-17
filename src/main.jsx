@@ -17,7 +17,6 @@ import {
   RenewalBanner,
   FeedFreshness,
   StorySources,
-  ReadingBackup,
   sameStory
 } from './upgrades.jsx';
 
@@ -1254,10 +1253,7 @@ function MyDesk({ saved, onSave, onRestore }) {
         subtitle={`${saved.length} saved articles`}
       />
 
-      <ReadingBackup
-        saved={saved}
-        onRestore={onRestore}
-      />
+      
 
       {saved.length === 0 ? (
         <div className="empty-state">
