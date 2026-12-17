@@ -1,3 +1,4 @@
+import {accountStorage,requireAccount,initializeAccount} from './accountStorage.js';
 
 import React, { useState } from 'react';
 import { TrendingUp, BookOpen, ExternalLink } from 'lucide-react';
@@ -215,7 +216,7 @@ const RESOURCES = [
 function readProgress() {
   try {
     return JSON.parse(
-      localStorage.getItem('ti-finance-progress')
+      accountStorage.getItem('ti-finance-progress')
     ) || {};
   } catch {
     return {};
@@ -250,7 +251,7 @@ export default function Finance({ config }) {
     setProgress(next);
 
     try {
-      localStorage.setItem(
+      accountStorage.setItem(
         'ti-finance-progress',
         JSON.stringify(next)
       );
