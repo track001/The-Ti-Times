@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect,useRef,useState} from 'react';
 import './whimsicalMasthead.css';
 
 const sheepPreference='ti-visual-sheep';
@@ -9,7 +9,7 @@ export function persistSheepEnabled(enabled){
  try{localStorage.setItem(sheepPreference,enabled?'on':'off')}catch{}
 }
 
-// An original, Victorian woodland lantern, inspired by the familiar storybook lamppost.
+// A slender, original storybook lantern inspired by the woodland lamppost.
 export function StorybookLamp(){
  return <span className="ti-storybook-lamp" aria-hidden="true">
   <span className="ti-lamp-halo"/>
@@ -22,22 +22,64 @@ export function StorybookLamp(){
  </span>;
 }
 
-function Sheep({variant=0}){
- return <span className={'ti-sheep ti-sheep-'+variant}>
+// Independent, short walks with long pauses. Zones keep the little flock spread out.
+const pastures=[{start:.16,min:.015,max:.32,depth:4},{start:.50,min:.34,max:.66,depth:9},{start:.79,min:.68,max:.985,depth:5}];
+const between=(min,max)=>min+Math.random()*(max-min);
+function Sheep({variant,trackRef}){
+ const pasture=pastures[variant];
+ const initial={x:pasture.start,depth:pasture.depth,face:variant===1?-1:1,phase:'grazing',duration:0};
+ const [pose,setPose]=useState(initial);
+ useEffect(()=>{
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer,disposed=false,current={...initial};
+  function update(next){current={...current,...next};if(!disposed)setPose(current)}
+  function later(fn,ms){clearTimeout(timer);if(!disposed&&!motion.matches)timer=setTimeout(fn,ms)}
+  function rest(){
+   update({phase:Math.random()<.86?'grazing':'resting'});
+   later(wander,between(2400,6900));
+  }
+  function wander(){
+   // Move a few steps, not across the entire newspaper; change depth as well as direction.
+   const sign=current.x<pasture.min+.07?1:current.x>pasture.max-.07?-1:Math.random()<.5?-1:1;
+   const x=Math.max(pasture.min,Math.min(pasture.max,current.x+sign*between(.045,.13)));
+   const depth=between(3,13);
+   const width=trackRef.current?.clientWidth||600;
+   const distance=Math.hypot((x-current.x)*Math.max(1,width-34),depth-current.depth);
+   const duration=Math.max(1100,distance/between(11,18)*1000);
+   update({x,depth,face:sign,phase:'walking',duration});
+   later(rest,duration);
+  }
+  function applyMotionPreference(){
+   clearTimeout(timer);
+   if(motion.matches){update({...initial,phase:'resting'});return}
+   update({...initial});later(wander,900+variant*1100+between(0,1400));
+  }
+  applyMotionPreference();motion.addEventListener('change',applyMotionPreference);
+  return()=>{disposed=true;clearTimeout(timer);motion.removeEventListener('change',applyMotionPreference)};
+ },[variant,trackRef]);
+ return <span className={'ti-sheep-wander ti-sheep-'+variant+' is-'+pose.phase} style={{left:`calc(${pose.x*100}% - ${pose.x*34}px)`,bottom:pose.depth,'--walk-duration':pose.duration+'ms','--face-direction':pose.face}}>
   <span className="ti-sheep-shadow"/>
-  <span className="ti-sheep-leg ti-sheep-leg-a"/>
-  <span className="ti-sheep-leg ti-sheep-leg-b"/>
-  <span className="ti-sheep-leg ti-sheep-leg-c"/>
-  <span className="ti-sheep-leg ti-sheep-leg-d"/>
-  <span className="ti-sheep-wool"><i/></span>
-  <span className="ti-sheep-tail"/>
-  <span className="ti-sheep-face"><i/></span>
-  <span className="ti-sheep-ear"/>
+  <span className="ti-sheep">
+   <span className="ti-sheep-leg ti-sheep-leg-a"/>
+   <span className="ti-sheep-leg ti-sheep-leg-b"/>
+   <span className="ti-sheep-leg ti-sheep-leg-c"/>
+   <span className="ti-sheep-leg ti-sheep-leg-d"/>
+   <span className="ti-sheep-wool"><i/></span>
+   <span className="ti-sheep-tail"/>
+   <span className="ti-sheep-head"><span className="ti-sheep-face"><i/></span><span className="ti-sheep-ear"/></span>
+  </span>
  </span>;
 }
 
 export function SheepProcession(){
- return <div className="ti-sheep-track" aria-hidden="true">
-  <div className="ti-sheep-flock">{[0,1,2].map(i=><Sheep key={i} variant={i}/>)}</div>
+ const trackRef=useRef(null);
+ return <div ref={trackRef} className="ti-sheep-track" aria-hidden="true">
+  {[0,1,2].map(i=><Sheep key={i} variant={i} trackRef={trackRef}/>)}
+ </div>;
+}
+
+export function Snowfall(){
+ return <div className="ti-snowfall" aria-hidden="true">
+  {Array.from({length:36},(_,i)=><i key={i} style={{left:((i*37+11)%99)+'%','--flake-size':(i%9===0?3:i%3===0?2:1.4)+'px','--fall-time':(17+i%9*2.7)+'s','--fall-delay':(-i*2.83)+'s','--drift':(i%2===0?1:-1)*(10+i%5*6)+'px','--flake-opacity':(.18+i%5*.075)}}/>)}
  </div>;
 }

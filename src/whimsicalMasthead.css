@@ -1,153 +1,46 @@
-/* Tiny, code-drawn storybook ornament and flock. No remote assets or sound. */
-.ti-masthead-brief {
- display: inline-flex;
- align-items: center;
- gap: 8px;
- min-width: 0;
- flex: 0 1 auto;
-}
-.ti-storybook-lamp {
- width: 40px;
- height: 76px;
- position: relative;
- display: block;
- flex: 0 0 40px;
- pointer-events: none;
- user-select: none;
- isolation: isolate;
-}
-.ti-storybook-lamp > span { position:absolute; display:block }
-.ti-lamp-halo {
- top: -11px; left: -12px; width:64px; height:64px;
- border-radius: 50%;
- background: radial-gradient(circle, #ffe09a47 0%, #f3b75a22 29%, #eca45c0e 48%, transparent 72%);
-}
-.ti-lamp-finial {
- top:1px; left:18px; width:4px; height:6px;
- border-radius: 50% 50% 12% 12%;
- background: #a6a0a5;
- box-shadow: 0 0 0 1px #25202a;
-}
-.ti-lamp-roof {
- top:6px; left:5px; width:30px; height:12px;
- clip-path:polygon(50% 0,65% 24%,85% 65%,100% 86%,100% 100%,0 100%,0 86%,15% 65%,35% 24%);
- background:linear-gradient(160deg,#9a969d 0%,#56515c 36%,#24202c 68%,#28242d 100%);
- box-shadow:0 1px 3px #16111c;
- z-index:3;
-}
-.ti-lamp-glass {
- top:17px;left:9px;width:22px;height:24px;
- clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);
- background:linear-gradient(90deg,#32272e 0 9%,#ba874b 9% 16%,#ffe5a0 17% 46%,#5e473b 46% 54%,#f9d58e 55% 84%,#be8d51 85% 91%,#32272e 91%);
- box-shadow:0 0 8px #e9b87366;
- z-index:2;
-}
-.ti-lamp-glass i {
- position:absolute;inset:2px 4px 2px;
- background:radial-gradient(ellipse at 50% 52%,#fff6d3b8,transparent 68%);
-}
-.ti-lamp-collar {
- top:39px;left:12px;width:16px;height:6px;
- background:linear-gradient(#6c6570,#211d29);
- border-radius:2px 2px 5px 5px;
- z-index:4;
-}
-.ti-lamp-post {
- top:43px;left:17px;width:6px;height:26px;
- background:linear-gradient(90deg,#29232e,#77707b 35%,#352f3a 62%,#24202c);
- border-radius: 1px;
-}
-.ti-lamp-base {
- bottom:2px;left:9px;width:22px;height:9px;
- background:linear-gradient(155deg,#8c8490,#4c4653 42%,#25212d 76%);
- clip-path:polygon(35% 0,65% 0,72% 48%,85% 48%,100% 100%,0 100%,15% 48%,28% 48%);
-}
+/* Small ornaments, drawn in CSS. No downloads or sound. */
+.ti-masthead-brief{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto}
+.ti-storybook-lamp{width:24px;height:50px;position:relative;display:block;flex:0 0 24px;pointer-events:none;user-select:none;isolation:isolate}
+.ti-storybook-lamp>span{position:absolute;display:block}
+.ti-lamp-halo{top:-8px;left:-10px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#ffd78d3d 0%,#f4ab5320 25%,#e7a65e09 50%,transparent 72%)}
+.ti-lamp-finial{top:0;left:10px;width:4px;height:5px;background:#675d59;clip-path:polygon(50% 0,100% 65%,80% 100%,20% 100%,0 65%)}
+.ti-lamp-roof{top:4px;left:3px;width:18px;height:8px;background:linear-gradient(148deg,#77716b 0%,#302a2b 45%,#211e23 80%);clip-path:polygon(50% 0,69% 24%,82% 67%,100% 86%,100% 100%,0 100%,0 86%,18% 67%,31% 24%);z-index:3}
+.ti-lamp-glass{top:11px;left:5px;width:14px;height:13px;background:linear-gradient(90deg,#30272a 0 12%,#daa55e 13% 21%,#ffdb94 22% 44%,#4e3b2c 45% 54%,#f1bd73 55% 81%,#322831 83%);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);z-index:2}
+.ti-lamp-glass i{position:absolute;inset:1px 3px;background:radial-gradient(ellipse at 50% 45%,#fff2cc86,transparent 65%)}
+.ti-lamp-collar{top:23px;left:8px;width:8px;height:4px;background:#4b4140;border-radius:1px 1px 4px 4px;z-index:4}
+.ti-lamp-post{top:25px;left:10px;width:4px;height:21px;background:linear-gradient(90deg,#29252a,#6d625c 34%,#30292b 60%,#242025);border-radius:1px}
+.ti-lamp-base{bottom:1px;left:7px;width:10px;height:5px;background:linear-gradient(130deg,#73685f,#30292d 70%);clip-path:polygon(30% 0,70% 0,80% 62%,100% 100%,0 100%,20% 62%)}
 
-/* Mirrors the 30 px animation lane immediately after Cameron's hero. */
-.ti-sheep-track {
- position:relative;
- height:30px;
- overflow:hidden;
- pointer-events:none;
- user-select:none;
- margin:0 0 2px;
- contain:layout paint;
- background:linear-gradient(to bottom,transparent 85%,#d9ba9c38 85%,#d9ba9c38 89%,transparent 89%);
-}
-.ti-sheep-flock {
- position:absolute;
- inset:0;
- display:flex;
- align-items:flex-end;
- gap:12px;
- padding-bottom:3px;
- transform:translateX(-150px);
- animation:ti-sheep-cross 56s linear -6s infinite;
- will-change:transform;
-}
-@keyframes ti-sheep-cross {
- 0% { transform:translateX(-150px) }
- 76%,100% { transform:translateX(100%) }
-}
-.ti-sheep {
- --wool:#f4e9d6; --wool-shade:#bdb3a7; --face:#5c555a;
- display:block; position:relative; width:31px; height:22px;
- flex:0 0 31px; opacity:.96;
- transform-origin:50% 100%;
-}
-.ti-sheep-1 { --wool:#e3d1b2; --wool-shade:#a99b87; --face:#514c50; transform:scale(.9) }
-.ti-sheep-2 { --wool:#f4eee1; --wool-shade:#b6aea4; --face:#655d60; transform:scale(.84) }
-.ti-sheep > span {position:absolute;display:block}
-.ti-sheep-shadow{left:3px;right:2px;height:2px;bottom:0;border-radius:50%;background:#13111b66}
-.ti-sheep-wool {
- left:3px;top:1px;width:23px;height:15px;
- border-radius:48% 52% 42% 45%;
- background:
- radial-gradient(circle at 17% 39%,#fff7e98a 0 14%, transparent 17%),
- radial-gradient(circle at 48% 24%,#fff9ea86 0 15%,transparent 17%),
- radial-gradient(circle at 75% 42%,#fff6e76d 0 14%,transparent 17%),
- linear-gradient(150deg,var(--wool) 22%,var(--wool) 57%,var(--wool-shade) 100%);
- box-shadow:inset 0 -1px 0 #64584945,0 0 0 .5px #51465288;
- transform-origin:50% 65%;
- animation:ti-sheep-bob .86s ease-in-out infinite;
-}
-.ti-sheep-wool i {
- position:absolute;left:5px;top:-1px;width:12px;height:5px;
- background:var(--wool);border-radius:60% 60% 35% 35%;
- box-shadow:4px 3px 0 -1px var(--wool);
-}
-.ti-sheep-tail {
- width:5px;height:6px;left:0;top:8px;border-radius:70% 38% 65% 70%;
- transform:rotate(22deg);background:var(--wool-shade);
-}
-.ti-sheep-face {
- right:0;top:5px;width:10px;height:10px;
- border-radius:48% 48% 52% 52%;background:linear-gradient(145deg,#878080,var(--face) 55%);
- transform:rotate(9deg);box-shadow:0 0 0 .5px #352f39;
-}
-.ti-sheep-face i {
- position:absolute;top:2px;right:2px;width:2px;height:2px;border-radius:50%;
- background:#fff4df;box-shadow:0 0 0 .45px #24202c;
-}
-.ti-sheep-ear{top:4px;right:6px;width:5px;height:3px;background:var(--face);border-radius:50% 50% 50% 30%;transform:rotate(25deg)}
-.ti-sheep-leg {
- bottom:1px;height:7px;width:2px;border-radius:0 0 2px 2px;
- background:linear-gradient(#797071,#4a4149 75%);transform-origin:50% 10%;
- animation:ti-sheep-step .86s ease-in-out infinite;
-}
-.ti-sheep-leg-a{left:7px}
-.ti-sheep-leg-b{left:11px;animation-delay:-.43s}
-.ti-sheep-leg-c{left:20px;animation-delay:-.43s}
-.ti-sheep-leg-d{left:24px}
-.ti-sheep-1 .ti-sheep-wool{animation-delay:-.23s}
-.ti-sheep-2 .ti-sheep-wool{animation-delay:-.49s}
-@keyframes ti-sheep-step{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
-@keyframes ti-sheep-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
-@media(max-width:650px){
- .ti-masthead-brief{gap:5px}
- .ti-storybook-lamp{transform:scale(.86);transform-origin:left center;flex-basis:35px}
-}
-@media(prefers-reduced-motion:reduce){
- .ti-sheep-flock{animation:none;transform:translateX(6%);will-change:auto}
- .ti-sheep-wool,.ti-sheep-leg{animation:none}
-}
+/* The narrow pasture occupies the same lane as the previous procession. */
+.ti-sheep-track{position:relative;height:38px;overflow:hidden;pointer-events:none;user-select:none;margin:0 0 2px;contain:layout paint;background:linear-gradient(to bottom,transparent calc(100% - 5px),#d9ba9c30 calc(100% - 5px),#d9ba9c30 calc(100% - 4px),transparent calc(100% - 4px))}
+.ti-sheep-wander{--wool:#f4e9d6;--wool-shade:#bdb3a7;--face:#5c555a;--sheep-scale:1;position:absolute;width:31px;height:22px;opacity:.96;transition:left var(--walk-duration) linear,bottom var(--walk-duration) ease-in-out;transform-origin:50% 100%;transform:scale(var(--sheep-scale))}
+.ti-sheep-1{--wool:#e3d1b2;--wool-shade:#a99b87;--face:#514c50;--sheep-scale:.91}
+.ti-sheep-2{--wool:#f4eee1;--wool-shade:#b6aea4;--face:#655d60;--sheep-scale:.84}
+.ti-sheep{position:absolute;inset:0;display:block;transform:scaleX(var(--face-direction));transform-origin:50% 100%}
+.ti-sheep>span{position:absolute;display:block}
+.ti-sheep-shadow{position:absolute;left:3px;right:2px;height:2px;bottom:0;border-radius:50%;background:#13111b66}
+.ti-sheep-wool{left:3px;top:1px;width:23px;height:15px;border-radius:48% 52% 42% 45%;background:radial-gradient(circle at 17% 39%,#fff7e98a 0 14%,transparent 17%),radial-gradient(circle at 48% 24%,#fff9ea86 0 15%,transparent 17%),radial-gradient(circle at 75% 42%,#fff6e76d 0 14%,transparent 17%),linear-gradient(150deg,var(--wool) 22%,var(--wool) 57%,var(--wool-shade) 100%);box-shadow:inset 0 -1px 0 #64584945,0 0 0 .5px #51465288;transform-origin:50% 65%}
+.ti-sheep-wool i{position:absolute;left:5px;top:-1px;width:12px;height:5px;background:var(--wool);border-radius:60% 60% 35% 35%;box-shadow:4px 3px 0 -1px var(--wool)}
+.ti-sheep-tail{width:5px;height:6px;left:0;top:8px;border-radius:70% 38% 65% 70%;transform:rotate(22deg);background:var(--wool-shade)}
+.ti-sheep-head{right:0;top:4px;width:13px;height:11px;transform-origin:3px 4px;transition:transform .5s ease}
+.ti-sheep-face{position:absolute;right:0;top:1px;width:10px;height:10px;border-radius:48% 48% 52% 52%;background:linear-gradient(145deg,#878080,var(--face) 55%);transform:rotate(9deg);box-shadow:0 0 0 .5px #352f39}
+.ti-sheep-face i{position:absolute;top:2px;right:2px;width:2px;height:2px;border-radius:50%;background:#fff4df;box-shadow:0 0 0 .45px #24202c}
+.ti-sheep-ear{position:absolute;top:0;right:6px;width:5px;height:3px;background:var(--face);border-radius:50% 50% 50% 30%;transform:rotate(25deg)}
+.ti-sheep-leg{bottom:1px;height:7px;width:2px;border-radius:0 0 2px 2px;background:linear-gradient(#797071,#4a4149 75%);transform-origin:50% 10%;transform:rotate(0)}
+.ti-sheep-leg-a{left:7px}.ti-sheep-leg-b{left:11px}.ti-sheep-leg-c{left:20px}.ti-sheep-leg-d{left:24px}
+.is-walking .ti-sheep-leg{animation:ti-sheep-step .94s ease-in-out infinite}
+.is-walking .ti-sheep-leg-b,.is-walking .ti-sheep-leg-c{animation-delay:-.47s}
+.is-walking .ti-sheep-wool{animation:ti-sheep-bob .94s ease-in-out infinite}
+.is-grazing .ti-sheep-head{transform:translate(0,5px) rotate(34deg);animation:ti-sheep-nibble 1.9s ease-in-out .55s infinite}
+.is-grazing .ti-sheep-tail{animation:ti-sheep-tail 3.4s ease-in-out infinite}
+@keyframes ti-sheep-step{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}}
+@keyframes ti-sheep-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8px)}}
+@keyframes ti-sheep-nibble{0%,100%{transform:translate(0,5px) rotate(34deg)}50%{transform:translate(0,5.8px) rotate(40deg)}}
+@keyframes ti-sheep-tail{0%,85%,100%{transform:rotate(22deg)}92%{transform:rotate(-10deg)}}
+
+/* Sparse, quiet winter weather that never intercepts clicks. */
+.ti-snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:strict;z-index:5}
+.ti-snowfall i{position:absolute;top:-5px;width:var(--flake-size);height:var(--flake-size);border-radius:50%;background:#fff8ee;opacity:var(--flake-opacity);animation:ti-snow-drift var(--fall-time) linear var(--fall-delay) infinite}
+@keyframes ti-snow-drift{from{transform:translate3d(0,-6px,0)}45%{transform:translate3d(var(--drift),45vh,0)}to{transform:translate3d(0,calc(100vh + 10px),0)}}
+@media(max-width:650px){.ti-masthead-brief{gap:4px}.ti-storybook-lamp{transform:scale(.92);transform-origin:left center;flex-basis:22px}.ti-snowfall i:nth-child(n+21){display:none}}
+@media(prefers-reduced-motion:reduce){.ti-sheep-wander,.ti-sheep-head{transition:none}.ti-sheep-leg,.ti-sheep-wool,.ti-sheep-head,.ti-sheep-tail{animation:none!important}.ti-snowfall{display:none}}
