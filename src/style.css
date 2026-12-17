@@ -1584,3 +1584,21 @@ footer p {
 }
 
 /* END OF THE TI TIMES STYLESHEET */
+
+/* Quiet section disclosures across all atmosphere selections. */
+details.panel.section-guide{background:rgba(18,19,27,.26)!important;border:1px solid rgba(190,185,200,.17)!important;box-shadow:none!important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+details.panel.section-guide[open]{background:rgba(18,19,27,.48)!important}
+details.section-guide>summary{padding:3px 0;color:inherit;line-height:1.45}
+details.section-guide details{background:transparent!important;box-shadow:none!important}
+
+.renewal-banner{padding:9px 14px;gap:12px;margin:10px 0;background:rgba(45,23,34,.38);border-color:#a66b7844}
+.renewal-banner .renewal-icon{width:32px;height:32px}
+.renewal-banner .renewal-icon svg{width:17px;height:17px}
+.renewal-banner .renewal-content .eyebrow{margin-bottom:2px;font-size:.65rem}
+.renewal-banner .renewal-content>strong,.renewal-banner .renewal-content h2,.renewal-banner .renewal-content h3{font-size:.88rem;margin:2px 0}
+.renewal-banner .renewal-content p{font-size:.74rem;line-height:1.35;margin:3px 0}
+.renewal-banner .progress-track{margin:5px 0;height:3px}
+.renewal-banner .renewal-days{min-width:90px;padding:3px 10px;gap:2px}
+.renewal-banner .renewal-days strong{font-size:1.35rem;text-shadow:none}
+.renewal-banner .renewal-days span,.renewal-banner .renewal-days small{font-size:.58rem;letter-spacing:.5px}
+@media(max-width:600px){.renewal-banner .renewal-days{width:100%;padding:5px 0 0;gap:8px}.renewal-banner .renewal-content{flex:1 1 calc(100% - 48px)}}
