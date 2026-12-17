@@ -1,26 +1,23 @@
 {
-  "generatedAt": "2026-12-17T18:16:55.907153+00:00",
-  "collectionStartedAt": "2026-12-17T18:16:39.962579+00:00",
+  "generatedAt": "2026-12-17T18:29:19.277577+00:00",
+  "collectionStartedAt": "2026-12-17T18:29:09.178798+00:00",
   "latestArticleAt": "2026-12-17T17:32:37+00:00",
-  "successfulSources": 58,
-  "totalSources": 62,
+  "successfulSources": 67,
+  "totalSources": 68,
   "failedSources": [
-    "Space command",
-    "UKClimbing news",
-    "Hold brands",
-    "Fortnite discovery"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1388,
-  "clusteredStoryCount": 1314,
-  "storyCount": 63,
-  "groupedStories": 10,
-  "duplicatesConsolidated": 74,
+  "rawArticleCount": 1216,
+  "clusteredStoryCount": 1154,
+  "storyCount": 67,
+  "groupedStories": 12,
+  "duplicatesConsolidated": 62,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
     "DoD · Space & Cyber": 3,
     "Space & Aviation": 5,
-    "Climbing": 16,
+    "Climbing": 20,
     "Entertainment": 10,
     "Finance": 5
   },
@@ -300,6 +297,48 @@
       "sourceCount": 1
     },
     {
+      "title": "Stöckalp • Switzerland - Sportclimbing - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5VaFJLVlhiemNyRGM5YllneEV0TU9CcWVRakg5bVZGTW1fM0FIYTdzMk5aSF9nalo1TUZuZVgxWVpOdGtYNERWQXd1cGpLazJvWFFLRUY1MHh5ZmluX3RMVFRFRTFBdHVYdFFobDBia0RzeUh6WTB6Y1Jn?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Stöckalp • Switzerland - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-17T04:14:49+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Stöckalp • Switzerland - Sportclimbing - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5VaFJLVlhiemNyRGM5YllneEV0TU9CcWVRakg5bVZGTW1fM0FIYTdzMk5aSF9nalo1TUZuZVgxWVpOdGtYNERWQXd1cGpLazJvWFFLRUY1MHh5ZmluX3RMVFRFRTFBdHVYdFFobDBia0RzeUh6WTB6Y1Jn?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Stöckalp • Switzerland - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-17T04:14:49+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Outside Subscriptions - Climbing",
+      "url": "https://news.google.com/rss/articles/CBMi4wRBVV95cUxQSk12Wm9MSnByb1UxYUNyRGgzTi1ZUFZPYnZKV1ZuN2RYVkV5SGVBLTNTYmpCTWtIS3FTeV8zNFltWGhySGFKTkxuZm1IQzJiTTIwdTFGZUx6TWxHOWYzX1EyZTlRdHhJREZuWHkzWVhhMzZjRHhkTDFpb0pOWS1DX0IwVFYtZThEaXpld25pUk5mMWs3a1czYTlYZzJzR1REN0sxZVpuUDU4Y1pGQ21TOHVrc1B6VUZjcXZYRXQzcktHTVhOcXJQWldLSmp3d04xYmNNWUlrZ1FiQkhDdEtac3BHbWdNYlB6ZVBUdWsxYlBFYWdkeXJoSjhnTWZaZFVpcy02RkVONWE2NERISkFsSkJYY3pXTkVzMGF6enlDT25oQktxMmRmMjdpZkJmX2pjVnhXQ3VBaEYxa0R0b2lLRDRZRTA2MmdVTk1veWkyU0xneXYzbFBHTnNqZFYySlRTUXJKZkdIcWJpempJVkZkLVowTE5HNjhxNm1FUzFuaklpb2hSa3pxNl9wNVpNYl9sVldJaXlRODVMbTE5MHVEOWhWVHhrTEt1ZjRlc3pDS0Z5Ym03c0JRUTNuSWo0UDhFTUFRaC1ZRks0NDJhMUVneDVhSjBQd1Q3azF0cTV3bC01dThYT0pBZnV6YU1DTjU2R3RBSE52ekVHaGF3a1k1akVBVGxUWmV4OHc0QXo2TnMzMWhsVEdEM1FKNGVGZ1NYSGdjTVdwMk93VHdJOUpka2JtdDBWY0IzeXEtNXpvQlpUcWIxZkFTamtaV0ZMOWhuTGpHeVZ0SWNkQkhJdV9CYlhtYw?oc=5",
+      "source": "Climbing Magazine",
+      "summary": "Outside Subscriptions - Climbing Climbing Magazine",
+      "category": "Climbing",
+      "published": "2026-12-17T01:45:42+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Outside Subscriptions - Climbing",
+          "url": "https://news.google.com/rss/articles/CBMi4wRBVV95cUxQSk12Wm9MSnByb1UxYUNyRGgzTi1ZUFZPYnZKV1ZuN2RYVkV5SGVBLTNTYmpCTWtIS3FTeV8zNFltWGhySGFKTkxuZm1IQzJiTTIwdTFGZUx6TWxHOWYzX1EyZTlRdHhJREZuWHkzWVhhMzZjRHhkTDFpb0pOWS1DX0IwVFYtZThEaXpld25pUk5mMWs3a1czYTlYZzJzR1REN0sxZVpuUDU4Y1pGQ21TOHVrc1B6VUZjcXZYRXQzcktHTVhOcXJQWldLSmp3d04xYmNNWUlrZ1FiQkhDdEtac3BHbWdNYlB6ZVBUdWsxYlBFYWdkeXJoSjhnTWZaZFVpcy02RkVONWE2NERISkFsSkJYY3pXTkVzMGF6enlDT25oQktxMmRmMjdpZkJmX2pjVnhXQ3VBaEYxa0R0b2lLRDRZRTA2MmdVTk1veWkyU0xneXYzbFBHTnNqZFYySlRTUXJKZkdIcWJpempJVkZkLVowTE5HNjhxNm1FUzFuaklpb2hSa3pxNl9wNVpNYl9sVldJaXlRODVMbTE5MHVEOWhWVHhrTEt1ZjRlc3pDS0Z5Ym03c0JRUTNuSWo0UDhFTUFRaC1ZRks0NDJhMUVneDVhSjBQd1Q3azF0cTV3bC01dThYT0pBZnV6YU1DTjU2R3RBSE52ekVHaGF3a1k1akVBVGxUWmV4OHc0QXo2TnMzMWhsVEdEM1FKNGVGZ1NYSGdjTVdwMk93VHdJOUpka2JtdDBWY0IzeXEtNXpvQlpUcWIxZkFTamtaV0ZMOWhuTGpHeVZ0SWNkQkhJdV9CYlhtYw?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "Outside Subscriptions - Climbing Climbing Magazine",
+          "category": "Climbing",
+          "published": "2026-12-17T01:45:42+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "‘Avengers: Doomsday’ Becomes Lowest Rated Marvel MCU Movie On Rotten Tomatoes",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZUtCQk9EMjBWMk1VVFRPTGpIbnF6X2l2d1RobnFzbmpiRzgyWHBIMDJxUjNOZzIwbnRQTWdzUmR3T3ZpYy1rRGFjanNGY2NRcVcxeTFvSTVEbzRCM0JYQjdhOFhRVEVBSGo5cFlLei1BSFVLNk1CNjhSdm15U2JPNFVGMFRsNkgxQzljWUtUa200VHV4eXZvY0ZOc3R5eGRyVy05bTloUkNjd0FzMlp0ZHNvaTJFN054UmxydVduZ1FOS3NYdlVr?oc=5",
       "source": "Forbes",
@@ -393,6 +432,69 @@
       "sourceCount": 1
     },
     {
+      "title": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9rSlZjdjI4ejZhOVhxSDRINzJFRHVxUjN5TjZKVzVMcFhhRDJZRGZ4Y0RXcVZlX1JjQU9zNHZNZXV1Y09RM0E2U3lSREtQNFh2M2JiR3cxRzNJcHZjNnRGalBldDFRNU9wZFE?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-16T17:51:57+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9rSlZjdjI4ejZhOVhxSDRINzJFRHVxUjN5TjZKVzVMcFhhRDJZRGZ4Y0RXcVZlX1JjQU9zNHZNZXV1Y09RM0E2U3lSREtQNFh2M2JiR3cxRzNJcHZjNnRGalBldDFRNU9wZFE?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-16T17:51:57+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Golobove pečine • Slovenia - Boulders - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1GS2d2SXZKU0tfeDB3VTQxdXo1bmFVQWhxRUtadFVHREtHNjN1THo1U2hja0xCX3pod00zSUVlOXJEc1liM1BNMW1GYXNjT2k4M2pGX2JOUEhNRkxTWVJJUHVKRUUzT0xNNVZRTGdJX1ppdjRZZGs5MTlB?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Golobove pečine • Slovenia - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-16T17:49:05+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Golobove pečine • Slovenia - Boulders - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1GS2d2SXZKU0tfeDB3VTQxdXo1bmFVQWhxRUtadFVHREtHNjN1THo1U2hja0xCX3pod00zSUVlOXJEc1liM1BNMW1GYXNjT2k4M2pGX2JOUEhNRkxTWVJJUHVKRUUzT0xNNVZRTGdJX1ppdjRZZGs5MTlB?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Golobove pečine • Slovenia - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-16T17:49:05+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Pozzuolo • Italy - Boulders - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByVVpWN1ZBWVNDTEpQajF5ZXprRFdkbHNfM1l0b2VPR003RERZMDB6UXZYQS1rdXluV1RKdWl1WF81Um5ycExhRXJTZll4S3JycUk2MzNMR1RxYXdNVkRxdlVkNnhWT2M?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Pozzuolo • Italy - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-16T17:40:34+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Pozzuolo • Italy - Boulders - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByVVpWN1ZBWVNDTEpQajF5ZXprRFdkbHNfM1l0b2VPR003RERZMDB6UXZYQS1rdXluV1RKdWl1WF81Um5ycExhRXJTZll4S3JycUk2MzNMR1RxYXdNVkRxdlVkNnhWT2M?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Pozzuolo • Italy - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-16T17:40:34+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
       "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -435,6 +537,48 @@
       "sourceCount": 1
     },
     {
+      "title": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44X0J6bjZ5VkZFRXoyNmxoMDEyVjhKbGtMU2Q2c1NwQzJoU2ZONGQ4aTFKQTZPQmhlWWxTb0lqazcwVUN0QW1oOXhrbGswalJKQ0hhVjJYN3VLZGJSaVRDUDhmNEcxNUFrSGZmOQ?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-16T14:26:19+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44X0J6bjZ5VkZFRXoyNmxoMDEyVjhKbGtMU2Q2c1NwQzJoU2ZONGQ4aTFKQTZPQmhlWWxTb0lqazcwVUN0QW1oOXhrbGswalJKQ0hhVjJYN3VLZGJSaVRDUDhmNEcxNUFrSGZmOQ?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-16T14:26:19+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "St.Niklaus • Oberwallis, Switzerland - Boulders - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUHpvU0RCUWc0WHJ6eXFidXJLcjl0eGNfOHJscTZfT21HUUNiV1dtWE1JTXVRN1ZUU3VhY1k2cVUzSTdLQ3VLaXlPR0hBdUxmZjdLUklxNEw2UlhIcWNTZWxHcUFmTjFDUGh4dDFEZXFVOWJsSmQ2eE9B?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "St.Niklaus • Oberwallis, Switzerland - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-16T13:13:53+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "St.Niklaus • Oberwallis, Switzerland - Boulders - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUHpvU0RCUWc0WHJ6eXFidXJLcjl0eGNfOHJscTZfT21HUUNiV1dtWE1JTXVRN1ZUU3VhY1k2cVUzSTdLQ3VLaXlPR0hBdUxmZjdLUklxNEw2UlhIcWNTZWxHcUFmTjFDUGh4dDFEZXFVOWJsSmQ2eE9B?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "St.Niklaus • Oberwallis, Switzerland - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-16T13:13:53+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "Avengers: Doomsday review – This is the worst film in Marvel history",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLUZOdUFiclFHYW1RTExxOVVacHhzbDRldWRQeHVJSkFsdnpDQkRyd0h2STczT09vYXM3RHlBX1VNV25pT2lLSXpKY0w4OFJqcEtFMWJUMWlWTU5XSmhGZVFrTXpuaVl1OHVSZUtsRk1sM3h1WllTc1psUl9MWndaeHFIem4xRG1nUVB6YnZYVDRlSm1ZNnd6a2dIY3hoempkZW9B?oc=5",
       "source": "The Independent",
@@ -450,6 +594,27 @@
           "summary": "Avengers: Doomsday review – This is the worst film in Marvel history The Independent",
           "category": "Entertainment",
           "published": "2026-12-16T13:12:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "All-LED Bouldering Gym Opening in Berlin",
+      "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
+      "source": "Climbing Business Journal",
+      "summary": "Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app and digital library of climbs. Fabian Ludwig, Founder and Owner of Mega Bouldering, has founded three other unaffiliated...",
+      "category": "Climbing",
+      "published": "2026-12-16T10:35:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "All-LED Bouldering Gym Opening in Berlin",
+          "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
+          "source": "Climbing Business Journal",
+          "summary": "Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app and digital library of climbs. Fabian Ludwig, Founder and Owner of Mega Bouldering, has founded three other unaffiliated...",
+          "category": "Climbing",
+          "published": "2026-12-16T10:35:51+00:00",
           "priority": "informational"
         }
       ],
@@ -549,6 +714,27 @@
       "sourceCount": 2
     },
     {
+      "title": "Alabalık • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5zS016MWlrTUdFbVkwUm5BS0xKWGNreGYxaWpiMjc3c0VWMDJNQldOa1hjeHR0RGZHTEtXRHRzN0prcHJFWGhLOVE0NFpHa2k4bnpYOEFzZkFKemtBMEJMSi1zTll2V3M2WF93eHJGSGRhQQ?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Alabalık • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-16T00:42:56+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Alabalık • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5zS016MWlrTUdFbVkwUm5BS0xKWGNreGYxaWpiMjc3c0VWMDJNQldOa1hjeHR0RGZHTEtXRHRzN0prcHJFWGhLOVE0NFpHa2k4bnpYOEFzZkFKemtBMEJMSi1zTll2V3M2WF93eHJGSGRhQQ?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Alabalık • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-16T00:42:56+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "‘Avengers: Doomsday’ Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You’ll Wish the Superheroes Let Him",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUEhJS3F5SHo1Wk9VQVl6T3ZmX01IYmQ1Z0RweVQwYWdUdHNnelVDQXNOUGRYbF9BTzFlQ1dVVklyNXhSWHNEd2IwNlVjSkQwZmVBVmZGSExCTm4tb3QxMWxsYkQzTm53aldyWHdadUd6M0RsdXhpeU5sc3dlUlQ2TklaRVN4UElCZnkxTXlB?oc=5",
       "source": "IndieWire",
@@ -597,12 +783,12 @@
           "priority": "informational"
         },
         {
-          "title": "Daniel Woods does Sword of Damocles (8C+) - Vertical-Life | Climbing",
+          "title": "Daniel Woods does Sword of Damocles (8C+)",
           "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5wMnNiU1NMTkFYWUc5eW1oMlZLZkItRnJKdkRCbGtiVzI4TGtWdEdLc2h2OUdZTXBSMEg5a0pvZnY5WEhzSERKTTM3bDhCMWkxOWVLTEV6cVlmcEdzRWMwN0laVzY0RldMTnVhS3VB?oc=5",
           "source": "Vertical-Life | Climbing",
-          "summary": "",
+          "summary": "Daniel Woods does Sword of Damocles (8C+) Vertical-Life | Climbing",
           "category": "Climbing",
-          "published": "2026-12-11T09:04:04.000Z",
+          "published": "2026-12-11T09:04:04+00:00",
           "priority": "informational"
         }
       ],
@@ -670,6 +856,36 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "- Bouldering Project",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBySlVCYmVoQms0OUlLVzdwYW5TcnBLb21UNnlsUU1taXduZ2NMSnZkS3NSdHh5V0VzYlJlM21kc2dxS0o5OGVDYzByQUxUbkt5TkE?oc=5",
+      "source": "Bouldering Project",
+      "summary": "Bouldering Project",
+      "category": "Climbing",
+      "published": "2026-12-15T15:32:26+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "- Bouldering Project",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBySlVCYmVoQms0OUlLVzdwYW5TcnBLb21UNnlsUU1taXduZ2NMSnZkS3NSdHh5V0VzYlJlM21kc2dxS0o5OGVDYzByQUxUbkt5TkE?oc=5",
+          "source": "Bouldering Project",
+          "summary": "Bouldering Project",
+          "category": "Climbing",
+          "published": "2026-12-15T15:32:26+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "- Bouldering Project",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Yem1UWlFkMXlRRGsyVmdBUmNTaU1mR1h0T0NGOHRmOXpzWExBSnk4SkdodzNod05sc19IYUhyOWxxcHZYNDVFbzZ3T3dlRHJHN2xYNTJvelVLN1R1LUVsU2lfNA?oc=5",
+          "source": "Bouldering Project",
+          "summary": "Bouldering Project",
+          "category": "Climbing",
+          "published": "2026-12-10T21:43:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "The satellite launch market is broken—how might we fix it?",
@@ -819,6 +1035,27 @@
           "summary": "Marvel Pays Tribute To Patrick Stewart Ahead Of ‘Avengers: Doomsday’ Movie Release Deadline",
           "category": "Entertainment",
           "published": "2026-12-15T05:07:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE84WVB1MF8tNVhkYzFTcDkyS0RCYWZaazhqVFZkRzVmOXBPRjJRQnFuRTVReDJ0UjR1QjU1Vy1CTzVfOUhLaXBCUVdyWlI1UHBJR0JSdHIyWDRNdWxSUnQ0cDBCa1NQTXFZemJCR1VsSFpzakE?oc=5",
+      "source": "Vertical-Life | Climbing",
+      "summary": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+      "category": "Climbing",
+      "published": "2026-12-15T03:55:13+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE84WVB1MF8tNVhkYzFTcDkyS0RCYWZaazhqVFZkRzVmOXBPRjJRQnFuRTVReDJ0UjR1QjU1Vy1CTzVfOUhLaXBCUVdyWlI1UHBJR0JSdHIyWDRNdWxSUnQ0cDBCa1NQTXFZemJCR1VsSFpzakE?oc=5",
+          "source": "Vertical-Life | Climbing",
+          "summary": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
+          "category": "Climbing",
+          "published": "2026-12-15T03:55:13+00:00",
           "priority": "informational"
         }
       ],
@@ -1030,9 +1267,9 @@
     },
     {
       "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGF3MTgxcU56UWRwUDN5R09sbDE2WG9YOTFJVFFFb1RrQXVEZVlaTVJzMVdrTWNHdG4tdF9jem5NTkROMXVTTmwxcHkwZF9lcWFjbnlKejViSC04a2tvZlNEczFuN2Y2Q3NacEVwZVFXUDN1dmVRWmhwclV1ODZjZWFSeThWUHJfcUp3eFliZzdrTndUUFpQRDJlN3Nob240T1pENHJrcl9INEVGQk9sUA?oc=5",
-      "source": "USA Climbing",
-      "summary": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide USA Climbing",
+      "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
+      "source": "Climbing Business Journal",
+      "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50% off day passes at participating gyms across the country. The campaign will use radio and streaming audio advertising in markets with...",
       "category": "Climbing",
       "published": "2026-12-11T17:43:56+00:00",
       "priority": "informational",
@@ -1045,9 +1282,48 @@
           "category": "Climbing",
           "published": "2026-12-11T17:43:56+00:00",
           "priority": "informational"
+        },
+        {
+          "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
+          "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
+          "source": "Climbing Business Journal",
+          "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50% off day passes at participating gyms across the country. The campaign will use radio and streaming audio advertising in markets with...",
+          "category": "Climbing",
+          "published": "2026-12-10T19:21:07+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2
+    },
+    {
+      "title": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmVKeGxnend4ZHo1cEVqdnFBS3FqWEg1akhFdUpZS1dmMWMtUGhvTkpkY0JSUkxsODd5VXNvcUZoR0RtLXJJbmVrdTJrb3BsSVFUQW5SNVd4UkFLMm9XdFU5SVF3RlpmUjBBRzZ0b2szdXFFN05SNHZhYmZac3NDbEJvTE1GRXpKd3BicTZ3T0VSUG5fSU84ZHpnUXJyOEVPbzVMM19YaTR0dw?oc=5",
+      "source": "FirstShowing.net",
+      "summary": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel FirstShowing.net",
+      "category": "Entertainment",
+      "published": "2026-12-11T12:18:39+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "First look at live-action sequel 'How to Train Your Dragon 2' released",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPU3lFVkRfOWNWbGJhc3NsUzZJWEpqUGl1WGR2MVpFTnE2VExoWEdLdkV1cFRJRWlaWVBybGVteHI5VDg2Z1RRd3VRcmpPQjJMQTF0RTAzMGdCTFZIbjUwN2JWeGY2WjRrcXk2ODNFeGM1eWdoaXBZQW5ZeFBYU2lERG41T3RIajBBT1Nwcnc2aXZ2MzJfNTI5THRNa2djdm5sQWlGZ1QtQ2FzSmtSWHI3eU04Q0ctc1ZVak5HMVZ3NFdRY2o4N1g0MFN2OGZjcnM2NTM3SW1NbTZjSFJqamVFSg?oc=5",
+          "source": "cbs19.tv",
+          "summary": "First look at live-action sequel 'How to Train Your Dragon 2' released cbs19.tv",
+          "category": "Entertainment",
+          "published": "2026-12-11T12:18:39+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmVKeGxnend4ZHo1cEVqdnFBS3FqWEg1akhFdUpZS1dmMWMtUGhvTkpkY0JSUkxsODd5VXNvcUZoR0RtLXJJbmVrdTJrb3BsSVFUQW5SNVd4UkFLMm9XdFU5SVF3RlpmUjBBRzZ0b2szdXFFN05SNHZhYmZac3NDbEJvTE1GRXpKd3BicTZ3T0VSUG5fSU84ZHpnUXJyOEVPbzVMM19YaTR0dw?oc=5",
+          "source": "FirstShowing.net",
+          "summary": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel FirstShowing.net",
+          "category": "Entertainment",
+          "published": "2026-12-10T16:58:19+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "“Reel Rock 20:” How Climbing Films Can Foster Land Stewardship Education",
@@ -1071,14 +1347,44 @@
       "sourceCount": 1
     },
     {
-      "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 14",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZ0Z1bnhNYW8xeWt1TVhwV0owdDdENmJlREVadTVBS1Y5RjJ1RXljd3dhZm4xWmhoandQOU54MklTTFdfaS1ERDZ4ektYRk0yLVBUeWF3ZllldjFXSTRYVHJIX2NtTU1TekthSDJfRG93VFgyWEhhQ3FYQk45TmFoeG1PV2JBcll6cl9KRVNBRTE3NW5jU1NZdHpXalZFRlNSclNocjMxdEFMSFVqa1pnX19Yd0U2b2RH?oc=5",
-      "source": "The University of Alabama in Huntsville (UAH)",
-      "summary": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 14 The University of Alabama in Huntsville (UAH)",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-10T19:23:17+00:00",
+      "title": "Jessica Pilz Climbing 5.14d in Three Goes",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84MGZ2YVY0MlZGVldWbzdkR2NGM21tUHMycjVsS1lqZHVnQWNxb2tJSWVhSGFjd0dnOHdJUW0wTHBNaU1sakEyWjI5WjBjNlJhLTE0eTV5VnJaQlR1dHhMcFpYcnR0TXVGZmRxLW9ZcnRTbEVTQnc?oc=5",
+      "source": "Gripped Climbing Magazine",
+      "summary": "Jessica Pilz Climbing 5.14d in Three Goes Gripped Climbing Magazine",
+      "category": "Climbing",
+      "published": "2026-12-10T21:03:52+00:00",
       "priority": "informational",
       "sources": [
+        {
+          "title": "Jessica Pilz Climbing 5.14d in Three Goes",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84MGZ2YVY0MlZGVldWbzdkR2NGM21tUHMycjVsS1lqZHVnQWNxb2tJSWVhSGFjd0dnOHdJUW0wTHBNaU1sakEyWjI5WjBjNlJhLTE0eTV5VnJaQlR1dHhMcFpYcnR0TXVGZmRxLW9ZcnRTbEVTQnc?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "Jessica Pilz Climbing 5.14d in Three Goes Gripped Climbing Magazine",
+          "category": "Climbing",
+          "published": "2026-12-10T21:03:52+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUmtzR041bjRTWU1wS1oxNW5ISTljVGowbTlNbVRhVHhlenZHR0xQUEtVOEgxaS1iaVFTOXN4UGl3a2F4bWJWUWIwdTd3Vko1VWROTjlnR1VGOTlYbkRZbFB0cXJWdlppcVZWQkRvMm5EMDVFR3VDS0Jxa0F5RHJORmdIdlotZ0dwdUtWNnJlRVFwOEFaZDlmX09DMXZVMHJyOHM5YS1iSW1LTU5nd3F1SUZGY0prTlZWMHc?oc=5",
+      "source": "The University of Alabama in Huntsville (UAH)",
+      "summary": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11 The University of Alabama in Huntsville (UAH)",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-10T19:30:54+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUmtzR041bjRTWU1wS1oxNW5ISTljVGowbTlNbVRhVHhlenZHR0xQUEtVOEgxaS1iaVFTOXN4UGl3a2F4bWJWUWIwdTd3Vko1VWROTjlnR1VGOTlYbkRZbFB0cXJWdlppcVZWQkRvMm5EMDVFR3VDS0Jxa0F5RHJORmdIdlotZ0dwdUtWNnJlRVFwOEFaZDlmX09DMXZVMHJyOHM5YS1iSW1LTU5nd3F1SUZGY0prTlZWMHc?oc=5",
+          "source": "The University of Alabama in Huntsville (UAH)",
+          "summary": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11 The University of Alabama in Huntsville (UAH)",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-10T19:30:54+00:00",
+          "priority": "informational"
+        },
         {
           "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 14",
           "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZ0Z1bnhNYW8xeWt1TVhwV0owdDdENmJlREVadTVBS1Y5RjJ1RXljd3dhZm4xWmhoandQOU54MklTTFdfaS1ERDZ4ektYRk0yLVBUeWF3ZllldjFXSTRYVHJIX2NtTU1TekthSDJfRG93VFgyWEhhQ3FYQk45TmFoeG1PV2JBcll6cl9KRVNBRTE3NW5jU1NZdHpXalZFRlNSclNocjMxdEFMSFVqa1pnX19Yd0U2b2RH?oc=5",
@@ -1086,36 +1392,6 @@
           "summary": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 14 The University of Alabama in Huntsville (UAH)",
           "category": "DoD · Space & Cyber",
           "published": "2026-12-10T19:23:17+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmVKeGxnend4ZHo1cEVqdnFBS3FqWEg1akhFdUpZS1dmMWMtUGhvTkpkY0JSUkxsODd5VXNvcUZoR0RtLXJJbmVrdTJrb3BsSVFUQW5SNVd4UkFLMm9XdFU5SVF3RlpmUjBBRzZ0b2szdXFFN05SNHZhYmZac3NDbEJvTE1GRXpKd3BicTZ3T0VSUG5fSU84ZHpnUXJyOEVPbzVMM19YaTR0dw?oc=5",
-      "source": "FirstShowing.net",
-      "summary": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel FirstShowing.net",
-      "category": "Entertainment",
-      "published": "2026-12-10T17:45:25+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "'How to Train Your Dragon 2' Trailer: Live-Action Remake Takes Flight",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPN2hnX210WkRhbWd3NHVGd3lYSjFuN21jUXF3ZTktZTVDQjZwV3I0Z051RWV4cmRmdmpmQTBfekZBQnBLUjBuTTZfeDBzcGtsZkx6S29abzVIMUdiazc3eFQzSXRjdWRZSEgxWExIeHVINWY4T29HeUdOc3BGQ3V1bnpyNV9xTS1oblhGel95T3JUVXVFcHc?oc=5",
-          "source": "Gizmodo",
-          "summary": "'How to Train Your Dragon 2' Trailer: Live-Action Remake Takes Flight Gizmodo",
-          "category": "Entertainment",
-          "published": "2026-12-10T17:45:25+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmVKeGxnend4ZHo1cEVqdnFBS3FqWEg1akhFdUpZS1dmMWMtUGhvTkpkY0JSUkxsODd5VXNvcUZoR0RtLXJJbmVrdTJrb3BsSVFUQW5SNVd4UkFLMm9XdFU5SVF3RlpmUjBBRzZ0b2szdXFFN05SNHZhYmZac3NDbEJvTE1GRXpKd3BicTZ3T0VSUG5fSU84ZHpnUXJyOEVPbzVMM19YaTR0dw?oc=5",
-          "source": "FirstShowing.net",
-          "summary": "Official Trailer for the Live-Action 'How To Train Your Dragon 2' Sequel FirstShowing.net",
-          "category": "Entertainment",
-          "published": "2026-12-10T16:58:19+00:00",
           "priority": "informational"
         }
       ],
@@ -1215,51 +1491,21 @@
       "sourceCount": 1
     },
     {
-      "title": "Aidan Roberts Makes the First Ascent of The Nth Degree V18 in Yosemite",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcHg5bXg4VjlQdnBFRzQtdEd2VlJvZld3WkJXeGJNeVB3VU12N1I1TktzOUZYSFFKVlBhNlVrOXFWT0RDbjVocHVzSHF5LXVuV21OU3I5QmJ2ZTNXSHlmSUZ1bW1PZS10U1dNNWpHSVBLT0lVUWFWYUdtQ0xMOUhVN2RCWnhVTlJUb1FCWjI5czJ1ZTUxeHhKTV9ka28?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "summary": "Aidan Roberts Makes the First Ascent of The Nth Degree V18 in Yosemite Gripped Climbing Magazine",
+      "title": "Welcome to Bouldering: A Beginner’s Guide to Climbing Gyms in Seattle",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQnNFTWpsYWFqa25VaFU3cGlXTW9GRDNxeVVoOHNiZ1pJU0ZUejBmOXRaLVBrY0NVc2taUlVpMl92LUhKRnlfdEJpdnhfQVQwZDJjTlpBWFRRZmlYOTZEZC1tNFk0eFRQTXpjM2hGdzFIQlFFMldSNVowY2FfeUNMZ2REWlUwZw?oc=5",
+      "source": "Bouldering Project",
+      "summary": "Welcome to Bouldering: A Beginner’s Guide to Climbing Gyms in Seattle Bouldering Project",
       "category": "Climbing",
-      "published": "2026-12-10T11:57:26+00:00",
+      "published": "2026-12-10T05:39:42+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Aidan Roberts Makes the First Ascent of The Nth Degree V18 in Yosemite",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcHg5bXg4VjlQdnBFRzQtdEd2VlJvZld3WkJXeGJNeVB3VU12N1I1TktzOUZYSFFKVlBhNlVrOXFWT0RDbjVocHVzSHF5LXVuV21OU3I5QmJ2ZTNXSHlmSUZ1bW1PZS10U1dNNWpHSVBLT0lVUWFWYUdtQ0xMOUhVN2RCWnhVTlJUb1FCWjI5czJ1ZTUxeHhKTV9ka28?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "Aidan Roberts Makes the First Ascent of The Nth Degree V18 in Yosemite Gripped Climbing Magazine",
+          "title": "Welcome to Bouldering: A Beginner’s Guide to Climbing Gyms in Seattle",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQnNFTWpsYWFqa25VaFU3cGlXTW9GRDNxeVVoOHNiZ1pJU0ZUejBmOXRaLVBrY0NVc2taUlVpMl92LUhKRnlfdEJpdnhfQVQwZDJjTlpBWFRRZmlYOTZEZC1tNFk0eFRQTXpjM2hGdzFIQlFFMldSNVowY2FfeUNMZ2REWlUwZw?oc=5",
+          "source": "Bouldering Project",
+          "summary": "Welcome to Bouldering: A Beginner’s Guide to Climbing Gyms in Seattle Bouldering Project",
           "category": "Climbing",
-          "published": "2026-12-10T11:57:26+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Aidan Roberts proposes 9A+ for The Nth Degree - Vertical-Life | Climbing",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GbVJnc2NtUjNvWGtkZnJQUVZoWHlLWU9YRlZYdmNXVWhVRV9qcjJqcjJKMTl1MWM2d0F1TWtfM3U1b0dFQV9vT3Rxd0lEcGE1QlJfLTJnampaYmpuU3NUcEwyNkhDSlNzOUc4cjRSckI4OXVNa0E?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-08T08:00:00.000Z",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
-    },
-    {
-      "title": "New Queensland Rock Climbing Guidebook Rocks",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE13bWdLM3FTdW1LM2UzMDhqdWY0MkVmbE42WWgxX3A0d2VBVGUxMEg4UnpYMTJEWnJxbzhXdjZINTBfQjlUU0tiWDR1RVRtZG9ndmpRNDd3ajAwSXdVcVhpVXV0c2FyYnhyZFBVWU96SkpPYWE5MGdldzF3?oc=5",
-      "source": "Gripped Climbing Magazine",
-      "summary": "New Queensland Rock Climbing Guidebook Rocks Gripped Climbing Magazine",
-      "category": "Climbing",
-      "published": "2026-12-09T21:03:52+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New Queensland Rock Climbing Guidebook Rocks",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE13bWdLM3FTdW1LM2UzMDhqdWY0MkVmbE42WWgxX3A0d2VBVGUxMEg4UnpYMTJEWnJxbzhXdjZINTBfQjlUU0tiWDR1RVRtZG9ndmpRNDd3ajAwSXdVcVhpVXV0c2FyYnhyZFBVWU96SkpPYWE5MGdldzF3?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "New Queensland Rock Climbing Guidebook Rocks Gripped Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-09T21:03:52+00:00",
+          "published": "2026-12-10T05:39:42+00:00",
           "priority": "informational"
         }
       ],
@@ -1287,27 +1533,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Climbing Community & News - Find, Log & Share",
-      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5URzlYZ2djZ21yWUMtNHJKd1V5TGFRSlQ5Q3FTbU1GWFhjakZPLXczNC1OcHJlWEZnbUJUUFRmRVhOZw?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Climbing Community & News - Find, Log & Share Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-09T08:43:38+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Climbing Community & News - Find, Log & Share",
-          "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5URzlYZ2djZ21yWUMtNHJKd1V5TGFRSlQ5Q3FTbU1GWFhjakZPLXczNC1OcHJlWEZnbUJUUFRmRVhOZw?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Climbing Community & News - Find, Log & Share Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-09T08:43:38+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTTRGV0hqUWFUYmZ2WWtmODJ0S3kxYnpOM3g4TUkyaHhKOUc1OXdxNXZwbWhSVngyUkhud2JvZ2k0WUJtUkdMX3ZPM0lya05RVl9lM2xBYkZVamxlMlRQdElZdGc4TkZTazYtV3preTJnejlWejA5NmZGNUpQd0hIQ0pqaC1nQWp0Z1NmQkZRbzNiSWJNVWdFNi10TzkzdzAxMkQ0X0JuYw?oc=5",
       "source": "CISA (.gov)",
@@ -1329,111 +1554,6 @@
       "sourceCount": 1
     },
     {
-      "title": "The 9 Best Gloves for Every Type of Climbing (Updated for 2027)",
-      "url": "https://www.climbing.com/gear/9-best-climbing-gloves/",
-      "source": "Rock and Ice",
-      "summary": "Through extensive testing on three continents, these are the 9 best pairs for ice climbing, mixed climbing, crack climbing, belaying, and rappelling. The post The 9 Best Gloves for Every Type of Climbing (Updated for 2027) appeared first on Climbing .",
-      "category": "Climbing",
-      "published": "2026-12-08T20:30:10+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "The 9 Best Gloves for Every Type of Climbing (Updated for 2027)",
-          "url": "https://www.climbing.com/gear/9-best-climbing-gloves/",
-          "source": "Rock and Ice",
-          "summary": "Through extensive testing on three continents, these are the 9 best pairs for ice climbing, mixed climbing, crack climbing, belaying, and rappelling. The post The 9 Best Gloves for Every Type of Climbing (Updated for 2027) appeared first on Climbing .",
-          "category": "Climbing",
-          "published": "2026-12-08T20:30:10+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
-      "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/",
-      "source": "Rock and Ice",
-      "summary": "The British climber puts down two monumental projects, ‘Mistillery’ and ‘The Nth Degree,’ just 10 days apart in Yosemite. The post Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18 appeared first on Climbing .",
-      "category": "Climbing",
-      "published": "2026-12-08T17:20:08+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
-          "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/",
-          "source": "Rock and Ice",
-          "summary": "The British climber puts down two monumental projects, ‘Mistillery’ and ‘The Nth Degree,’ just 10 days apart in Yosemite. The post Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18 appeared first on Climbing .",
-          "category": "Climbing",
-          "published": "2026-12-08T17:20:08+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Yosemite Is the Center of the Big Wall Universe. With a Proposed V18, It’s Now Also the Heart of Hard Bouldering.",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRmZBckw1VlRZUE1uWVFlZmI2SlI4bmdZWEtSRG0tLTVyVnVrQXNjbjhIbXhmTm9kYnlqWF92UmNyT3N5TzFjeDA2WldJQkp1WmtCalhxR0xJbTJZM3p5Sm8wd0ZuY1g3alFkdm9seXRTdFZOWHpuT3NXUjdvQTRUYzVzVFlteDkzWGc0?oc=5",
-      "source": "Climbing Magazine",
-      "summary": "Yosemite Is the Center of the Big Wall Universe. With a Proposed V18, It’s Now Also the Heart of Hard Bouldering. Climbing Magazine",
-      "category": "Climbing",
-      "published": "2026-12-08T08:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Yosemite Is the Center of the Big Wall Universe. With a Proposed V18, It’s Now Also the Heart of Hard Bouldering.",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRmZBckw1VlRZUE1uWVFlZmI2SlI4bmdZWEtSRG0tLTVyVnVrQXNjbjhIbXhmTm9kYnlqWF92UmNyT3N5TzFjeDA2WldJQkp1WmtCalhxR0xJbTJZM3p5Sm8wd0ZuY1g3alFkdm9seXRTdFZOWHpuT3NXUjdvQTRUYzVzVFlteDkzWGc0?oc=5",
-          "source": "Climbing Magazine",
-          "summary": "Yosemite Is the Center of the Big Wall Universe. With a Proposed V18, It’s Now Also the Heart of Hard Bouldering. Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-08T08:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "UKC Articles - DESTINATION GUIDE: A Near-Endless Coastline: Trad Climbing in Dún na nGall",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQT0lPM3E4NUZBdXJyZ0hyVUM5aE1nMUp2QXctbDFoZ0hkVXdkOG95RHlCLUk2aUJwZFcza2lPLVBfY2UzSzdrVWNzNWt4azcyWUZiZlM0YkNMMEFMWllhZVpCOVNKSmVXbGVnN1FhNUhCWjJBM2pPMWRWOVZpSTJHbmF2UzBsOVVUVTBxWDFyeEFZUExJWUt0d3l6bm4tczItay16c05JbnFHcUItenc?oc=5",
-      "source": "UKClimbing",
-      "summary": "UKC Articles - DESTINATION GUIDE: A Near-Endless Coastline: Trad Climbing in Dún na nGall UKClimbing",
-      "category": "Climbing",
-      "published": "2026-12-07T08:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "UKC Articles - DESTINATION GUIDE: A Near-Endless Coastline: Trad Climbing in Dún na nGall",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQT0lPM3E4NUZBdXJyZ0hyVUM5aE1nMUp2QXctbDFoZ0hkVXdkOG95RHlCLUk2aUJwZFcza2lPLVBfY2UzSzdrVWNzNWt4azcyWUZiZlM0YkNMMEFMWllhZVpCOVNKSmVXbGVnN1FhNUhCWjJBM2pPMWRWOVZpSTJHbmF2UzBsOVVUVTBxWDFyeEFZUExJWUt0d3l6bm4tczItay16c05JbnFHcUItenc?oc=5",
-          "source": "UKClimbing",
-          "summary": "UKC Articles - DESTINATION GUIDE: A Near-Endless Coastline: Trad Climbing in Dún na nGall UKClimbing",
-          "category": "Climbing",
-          "published": "2026-12-07T08:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Komazawa Olympic Park the destination for Climbing’s return to Tokyo",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcWJLVWxZWXB3Mk1KZjJBMmN5dHNkLTlET3I5dmkzWkNDSHJQMjVtM19XWHhfY041MnpfZlhNNHNTR1UyMW0yNzR5cHktWXdVVUhVMDBWamhxTEZLc1dweXpSSVlTYUNCS19xelpyRkhNYkVfNW5vajhwRUVVNU1NeWphX3lDZEU5c1NteWtOYThJMVY4Uy0zTUd1Y0hwRTM4cU56Zzdnd1hiMk1DX1BjRzlGV3ZhRXBPMnh5a2M5WW9Zbng0TVdIenhkalJaSURqZEMwRG9zSk9RRmM?oc=5",
-      "source": "World Climbing",
-      "summary": "Komazawa Olympic Park the destination for Climbing’s return to Tokyo World Climbing",
-      "category": "Climbing",
-      "published": "2026-12-07T08:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Komazawa Olympic Park the destination for Climbing’s return to Tokyo",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcWJLVWxZWXB3Mk1KZjJBMmN5dHNkLTlET3I5dmkzWkNDSHJQMjVtM19XWHhfY041MnpfZlhNNHNTR1UyMW0yNzR5cHktWXdVVUhVMDBWamhxTEZLc1dweXpSSVlTYUNCS19xelpyRkhNYkVfNW5vajhwRUVVNU1NeWphX3lDZEU5c1NteWtOYThJMVY4Uy0zTUd1Y0hwRTM4cU56Zzdnd1hiMk1DX1BjRzlGV3ZhRXBPMnh5a2M5WW9Zbng0TVdIenhkalJaSURqZEMwRG9zSk9RRmM?oc=5",
-          "source": "World Climbing",
-          "summary": "Komazawa Olympic Park the destination for Climbing’s return to Tokyo World Climbing",
-          "category": "Climbing",
-          "published": "2026-12-07T08:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Sydney’s Best Climbing Gyms for Bouldering, Training and Progression",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1WMWc0TFdFQi1nM09RR3hNM2VlYjQtaElqdUlrSU9XSUtsZXBFRXpKRDQ4M05DNmxudnpWZWYta1RrR0hsYTJSVm1aSDA3M2tPZF9KamZPVkpZVldyUXVNOTNXN2REX0VMWFdrZmpTUQ?oc=5",
       "source": "Red Bull",
@@ -1449,27 +1569,6 @@
           "summary": "Sydney’s Best Climbing Gyms for Bouldering, Training and Progression Red Bull",
           "category": "Climbing",
           "published": "2026-12-06T01:34:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Climbing shorts to screen at Liberty Theater",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPYUJtckpxR1NFLWlGc0tUTlZEbmRtcFV2azdvXzlTUVdqWmJjWTZfTUxlUXI5VFNMaWlzNzd6SGdjNUYzd3lUendqNjRBX3F1SHdocXkzMExKeGtmdm1xbHpzeWFKRTVLTnVKVFRMdUg5dUl4cThWQml4MHk3Y1NKOHlmQ3htbUpSRHYzaFIzTXlnY3UydDZyVXZOSXlLTWVPYW15V1J3dVBOQTA0Q3JMVFBEbHhqWnFzLXNrQW56T255S2hCV0I4dHFLY0dtR3NiblVkaDNLZld3UDQ?oc=5",
-      "source": "Idaho Mountain Express Newspaper",
-      "summary": "Climbing shorts to screen at Liberty Theater Idaho Mountain Express Newspaper",
-      "category": "Climbing",
-      "published": "2026-12-04T11:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Climbing shorts to screen at Liberty Theater",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPYUJtckpxR1NFLWlGc0tUTlZEbmRtcFV2azdvXzlTUVdqWmJjWTZfTUxlUXI5VFNMaWlzNzd6SGdjNUYzd3lUendqNjRBX3F1SHdocXkzMExKeGtmdm1xbHpzeWFKRTVLTnVKVFRMdUg5dUl4cThWQml4MHk3Y1NKOHlmQ3htbUpSRHYzaFIzTXlnY3UydDZyVXZOSXlLTWVPYW15V1J3dVBOQTA0Q3JMVFBEbHhqWnFzLXNrQW56T255S2hCV0I4dHFLY0dtR3NiblVkaDNLZld3UDQ?oc=5",
-          "source": "Idaho Mountain Express Newspaper",
-          "summary": "Climbing shorts to screen at Liberty Theater Idaho Mountain Express Newspaper",
-          "category": "Climbing",
-          "published": "2026-12-04T11:00:00+00:00",
           "priority": "informational"
         }
       ],
