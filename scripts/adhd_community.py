@@ -26,6 +26,8 @@ EXCLUDE = re.compile(r"\b(suicid\w*|self.harm|kill myself|abuse|overdose|dose|do
 def match_topic(title):
     if len(title) < 5 or len(title) > 220 or EXCLUDE.search(title) or not PRACTICAL.search(title):
         return None
+    if re.search(r"\bocd\b", title, re.I) and re.search(r"\b(routine\w*|task\w*|perfectionism|planning|organizing|chores|time management|focus\w*|communication)\b", title, re.I):
+        return "ADHD & OCD"
     for topic, pattern in TOPICS:
         if re.search(pattern, title, re.I):
             return topic

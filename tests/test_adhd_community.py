@@ -9,6 +9,8 @@ class TestADHDCommunity(unittest.TestCase):
     def test_practical_titles(self):
         self.assertEqual(match_topic("Tips for impulse buying and spending habits"), "Impulse spending")
         self.assertEqual(match_topic("How do you start a task?"), "Daily routines")
+        self.assertEqual(match_topic("ADHD and OCD: tips for routines"), "ADHD & OCD")
+        self.assertIsNone(match_topic("What medication helps with OCD and focus?"))
         self.assertIsNone(match_topic("What dose of Adderall helps with focus?"))
         self.assertIsNone(match_topic("Shopping deals and discounts"))
 

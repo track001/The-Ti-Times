@@ -6,6 +6,7 @@ test('exactly three daily articles with two trusted resources and one labelled a
  const reads=dailyReads('2026-12-17',null,now);
  assert.equal(reads.length,3);assert.equal(new Set(reads.map(x=>x.url)).size,3);
  assert.deepEqual(reads.map(x=>x.readingKind),['resource','resource','community']);
+ assert.match(reads[0].topic,/ADHD & OCD/);assert.ok(reads[0].tip);assert.ok(reads[1].tip);
  assert.equal(reads[2].archived,true);assert.equal(reads[2].source,'r/ADHD');
  assert.notEqual(reads[0].url,dailyReads('2026-12-18',null,now)[0].url);
 });
@@ -15,6 +16,8 @@ test('only fresh r/ADHD links make the recent community slot',()=>{
  assert.equal(validCommunity({...good,url:'https://reddit.com.evil.example/r/ADHD/comments/abc/discussion/'},now),false);
  assert.equal(validCommunity({...good,published:'2026-10-01'},now),false);
  assert.equal(dailyReads('2026-12-17',{posts:[good]},now)[2].archived,false);
+ const combined={...good,title:'ADHD and OCD: tips for routines',url:'https://www.reddit.com/r/ADHD/comments/abcd/routines/',topic:'ADHD & OCD'};
+ assert.equal(dailyReads('2026-12-17',{posts:[good,combined]},now)[2].url,combined.url);
 });
 test('pretend orders clear cart, preserve original, and track imaginary amounts without purchase',()=>{
  const original=initialShop(),total=subtotal(original.cart);
@@ -29,4 +32,14 @@ test('pretend orders clear cart, preserve original, and track imaginary amounts 
 test('malformed storage never crashes or counts negative prices',()=>{
  assert.equal(normalizeShop(null).cart.length,3);
  assert.equal(normalizeShop({cart:[{id:'bad',name:'Bad',price:-3}],orders:[]}).cart.length,0);
+});
+
+test('a full rotation always includes a paired-condition insight and an everyday takeaway',()=>{
+ const topics=new Set();
+ for(let day=17;day<=31;day++){
+  const reads=dailyReads('2026-12-'+day,null,now);
+  assert.equal(reads.length,3);assert.ok(reads[0].topic.startsWith('ADHD & OCD'));assert.ok(reads[0].headline&&reads[0].tip&&reads[1].tip);
+  assert.equal(new Set(reads.map(x=>x.url)).size,3);topics.add(reads[0].topic);
+ }
+ assert.ok(topics.size>=8);
 });
