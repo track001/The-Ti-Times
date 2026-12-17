@@ -40,6 +40,9 @@ jobs:
       - name: Collect news and research
         run: python scripts/update_feed.py
 
+      - name: Collect daily career opportunities
+        run: python scripts/career_feed.py
+
       - name: Commit updated feed
         id: commit
         run: |
