@@ -1602,3 +1602,19 @@ details.section-guide details{background:transparent!important;box-shadow:none!i
 .renewal-banner .renewal-days strong{font-size:1.35rem;text-shadow:none}
 .renewal-banner .renewal-days span,.renewal-banner .renewal-days small{font-size:.58rem;letter-spacing:.5px}
 @media(max-width:600px){.renewal-banner .renewal-days{width:100%;padding:5px 0 0;gap:8px}.renewal-banner .renewal-content{flex:1 1 calc(100% - 48px)}}
+
+/* A compact, bordered masthead, with the same interaction cues as Solafliy. */
+.hero .masthead-quicklinks{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px}
+.hero .masthead-quicklinks a{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;white-space:nowrap;font:500 12px/1.3 'DM Sans',sans-serif;color:#edc0cb;border:1px solid #d989995c;border-radius:6px;padding:5px 9px;background:#d9899909;text-decoration:none;transition:box-shadow .2s,border-color .2s,background .2s}
+.hero .masthead-quicklinks a:hover,.hero .masthead-quicklinks a:focus-visible{border-color:#e9a8b8;background:#d989991a;box-shadow:0 0 12px #d9899940}
+.hero .masthead-quicklinks a svg:last-child{margin-left:1px}
+.navigation button{--tab-accent:#e6b0bc;color:var(--tab-accent);border:1px solid color-mix(in srgb,var(--tab-accent) 35%,transparent);background:color-mix(in srgb,var(--tab-accent) 7%,#18121b);border-radius:8px;transition:box-shadow .2s,transform .2s,background .2s}
+.navigation button:hover,.navigation button:focus-visible{transform:translateY(-2px);box-shadow:0 0 13px color-mix(in srgb,var(--tab-accent) 35%,transparent);border-color:var(--tab-accent)}
+.navigation button.active{color:var(--tab-accent);border-color:var(--tab-accent);background:color-mix(in srgb,var(--tab-accent) 19%,#18121b);box-shadow:0 0 15px color-mix(in srgb,var(--tab-accent) 40%,transparent),inset 0 0 8px color-mix(in srgb,var(--tab-accent) 15%,transparent)}
+.edition-stat-grid>div{--stat-accent:#d98999;border-radius:6px;transition:background .2s,box-shadow .2s}
+.edition-stat-grid>div:nth-child(2){--stat-accent:#8cb9a4}
+.edition-stat-grid>div:nth-child(3){--stat-accent:#e8bd85}
+.edition-stat-grid>div:hover,.edition-stat-grid>div:focus-within{background:color-mix(in srgb,var(--stat-accent) 10%,transparent);box-shadow:0 0 15px color-mix(in srgb,var(--stat-accent) 30%,transparent)}
+@media(prefers-reduced-motion:reduce){.navigation button,.hero .masthead-quicklinks a,.edition-stat-grid>div{transition:none}.navigation button:hover{transform:none}}
+.edition-stat-grid>div{background:color-mix(in srgb,var(--stat-accent) 5%,#141018);box-shadow:0 0 8px color-mix(in srgb,var(--stat-accent) 11%,transparent)}
+.edition-stat-grid>div strong{color:var(--stat-accent);text-shadow:0 0 9px color-mix(in srgb,var(--stat-accent) 28%,transparent)}

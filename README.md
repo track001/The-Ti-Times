@@ -55,3 +55,11 @@ GitHub Pages and the repository are public. Never commit private calendar data, 
 ## Tech stack
 
 React · Vite · Lucide · Google Identity Services · Google Calendar API · Google Tasks API · Open-Meteo · Python standard library · GitHub Actions · GitHub Pages.
+
+### Career sources and priority lists
+
+Career displays up to ten individual postings independently for each geography (Colorado Springs/Front Range, Seattle/Puget Sound, Chicago, remote US), or for each specialty using **By specialty**. The collector maintains separate specialty pools per geography, ranks practical fit before stretch roles, and retains posting deadlines and original sources. It does not pad ranked lists with job-search URLs.
+
+The collection includes public employer ATS boards (Greenhouse, Lever, Ashby, Workday), direct employer job pages, public Climbing Business Journal and gym job boards, and Remotive's public API with attribution. The Climbing news feed also searches CBJ, Access Fund, local gym sites, Climbing.com, 8a.nu, and regional gym news. LinkedIn, Indeed, Glassdoor, Handshake, ClearanceJobs and ZipRecruiter have separate targeted search links; restricted or authenticated sites are not automatically scraped.
+
+Optional GitHub Actions repository secrets enable broader documented APIs: `ADZUNA_APP_ID` + `ADZUNA_APP_KEY`, and `USAJOBS_EMAIL` + `USAJOBS_API_KEY`. Leave them unset if no account/API key is available. No secrets or resume data are published. Listings and pay must be confirmed with the employer; expired or ineligible roles do not become recommendations merely to fill a slot.

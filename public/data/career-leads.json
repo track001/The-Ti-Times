@@ -1,7 +1,83 @@
 {
   "date": "2026-12-17",
   "updated": "2026-12-17",
+  "collectionNote": "Dated seed research from individual employer and indexed postings, not guaranteed open. Automated expanded collection runs morning and evening.",
   "jobs": [
+    {
+      "title": "Route Setter",
+      "company": "G1 Climbing + Fitness",
+      "state": "CO",
+      "location": "Broomfield, CO",
+      "url": "https://climbingbusinessjournal.com/job/route-setter-15/",
+      "about": "Commercial setting in both rope and bouldering areas, with forerunning and competition event support.",
+      "track": "Climbing industry",
+      "source": "Climbing Business Journal · individual posting",
+      "checked": "2026-12-17",
+      "salary": "$24.50/hour",
+      "workplace": "On-site",
+      "experience": [
+        "1+ year commercial setting"
+      ],
+      "deadline": "2026-12-29",
+      "requirements": [
+        "Commercial setting experience",
+        "Forerun around V5 and 5.12",
+        "Roped and bouldering setting"
+      ],
+      "requiredYears": 1,
+      "score": 88,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Route Setter (Professional)",
+      "company": "Übergrippen Indoor Climbing Crag",
+      "state": "CO",
+      "location": "Denver & Castle Rock, CO",
+      "url": "https://climbingbusinessjournal.com/job/route-setter-professional/",
+      "about": "Experienced commercial setting team role split between Denver and Castle Rock.",
+      "track": "Climbing industry",
+      "source": "Climbing Business Journal · individual posting",
+      "checked": "2026-12-17",
+      "salary": "$21.75–$24.50/hr",
+      "experience": [
+        "2+ years and about 2,000 commercial setting hours typically required"
+      ],
+      "deadline": "2027-01-12",
+      "requirements": [
+        "Lead climbing 5.13- and bouldering V10",
+        "Work-at-height safety and prior setting",
+        "USAC L1 preferred"
+      ],
+      "requiredYears": 2,
+      "score": 88,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Pebbles Coach",
+      "company": "CityROCK",
+      "state": "CO",
+      "location": "Colorado Springs, CO",
+      "url": "https://climbcityrock.com/about-us",
+      "about": "Current part-time youth coaching opening for early climbing skills, classroom management and curriculum.",
+      "track": "Climbing industry",
+      "source": "Employer careers · hiring section",
+      "checked": "2026-12-17",
+      "salary": "$18.50/hr",
+      "workplace": "Part-time",
+      "requirements": [
+        "Youth coaching communication",
+        "Availability Monday–Thursday, daytime"
+      ],
+      "requiredYears": null,
+      "score": 85,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
     {
       "title": "Configuration Analyst",
       "company": "SAIC",
@@ -46,62 +122,189 @@
       ]
     },
     {
-      "title": "System Test Engineering",
-      "company": "Cornerstone Defense",
-      "state": "CO",
-      "location": "Colorado Springs",
-      "url": "https://cornerstonedefense.com/job-listings/category/nsa/",
-      "salary": "$125,000 to $160,000",
-      "about": "Operational software and database testing, analysis, and discrepancy reporting. Find job #4097 in the listing directory.",
-      "clearance": [
-        "Active final Secret"
+      "title": "Cyber PKI/Post Quantum Cryptography Analyst",
+      "company": "Deloitte",
+      "state": "IL",
+      "location": "Chicago, IL · Seattle, WA · Denver, CO (multiple offices)",
+      "url": "https://rolesweep.com/jobs/c337943eac7c54d63940acb31acbff82-cyber-pki-post-quantum-cryptography-analyst",
+      "about": "Support cryptography inventory, migration planning, certificate management and technical assessment reports. Relocation or local commute required; travel is 25–50%.",
+      "track": "Cybersecurity / InfoSec",
+      "source": "RoleSweep · public indexed listing; open employer application",
+      "checked": "2026-12-17",
+      "states": [
+        "IL",
+        "WA",
+        "CO"
       ],
-      "experience": [],
+      "leadType": "indexed",
+      "workplace": "On-site",
+      "salary": "$68,000 – $133,900",
+      "experience": [
+        "0–2+ years cybersecurity experience"
+      ],
+      "requiredYears": 0,
       "skills": [
         "Security+",
-        "testing"
+        "NIST",
+        "Python",
+        "Git",
+        "Linux",
+        "PowerShell"
       ],
+      "deadline": "2027-05-31",
+      "requirements": [
+        "Relevant STEM bachelor’s degree",
+        "Cybersecurity or encryption fundamentals",
+        "Commutable to assigned office, substantial travel"
+      ],
+      "reviewNote": "Promising PKI / cyber learning opportunity; original application availability must be checked.",
       "score": 75,
-      "verified": "2026-12-17",
-      "leadType": "directory",
-      "source": "Employer listing directory",
-      "track": "Systems / Test",
-      "requiredYears": null,
       "fitBand": "verify",
       "fitCautions": [],
       "matchedSkills": [
-        "Security+"
+        "Security+",
+        "NIST",
+        "Python",
+        "Git",
+        "Linux",
+        "PowerShell"
       ]
     },
     {
-      "title": "Systems Integration & Test",
-      "company": "Peraton",
+      "title": "Associate Systems Engineer",
+      "company": "Boeing",
       "state": "CO",
-      "location": "Colorado Springs",
-      "url": "https://careers-peraton.icims.com/jobs/183547/systems-integration-%26-test/job?in_iframe=1",
-      "salary": "$86,000 to $138,000",
-      "about": "USSF CCS-C satellite control integration and verification.",
-      "clearance": [
-        "Active Secret; ability to obtain TS/SCI"
-      ],
+      "location": "Colorado Springs, CO",
+      "url": "https://jobs.boeing.com/job/colorado-springs/associate-systems-engineer/185/92218285584",
+      "about": "Support MDA systems architecture, requirements, integration and verification. Onsite role; engineering or computer science degree and prior related experience.",
+      "track": "Systems / Test",
+      "source": "Employer careers page",
+      "checked": "2026-12-17",
+      "workplace": "On-site",
+      "salary": "$91,800 – $124,200",
       "experience": [
-        "5 years with bachelor's"
+        "2+ years related engineering experience"
+      ],
+      "requiredYears": 2,
+      "skills": [
+        "Requirements traceability",
+        "Test & evaluation",
+        "Python",
+        "DoD"
+      ],
+      "clearance": [
+        "Active Secret"
+      ],
+      "posted": "2026-10-31",
+      "deadline": "2026-12-31",
+      "requirements": [
+        "STEM bachelor’s degree",
+        "Related system engineering, requirements, integration, or test experience",
+        "Active Secret clearance"
+      ],
+      "score": 96,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Requirements traceability",
+        "Test & evaluation",
+        "Python",
+        "DoD"
+      ]
+    },
+    {
+      "title": "Part-time Routesetter",
+      "company": "Seattle Bouldering Project",
+      "state": "WA",
+      "location": "Seattle, WA",
+      "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4692858",
+      "salary": "$25–$32/hour",
+      "about": "Commercial routesetting role; posting asks for two or more years setting, three or more years climbing and V6 proficiency.",
+      "clearance": [],
+      "experience": [
+        "2+ years setting"
       ],
       "skills": [
-        "Security+",
-        "testing"
+        "Routesetting"
       ],
-      "score": 55,
+      "score": 88,
+      "verified": "2026-12-17",
+      "track": "Climbing industry",
+      "source": "Employer careers page",
+      "requiredYears": 2,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
+      "title": "Product Data Configuration Management Specialist – Engineering",
+      "company": "Boeing",
+      "state": "WA",
+      "location": "Tukwila, WA · On-site",
+      "url": "https://jobs.boeing.com/en/job/tukwila/product-data-configuration-management-specialist-engineering/185/104487687200",
+      "about": "Maintain engineering system baselines, change histories, and traceable program documentation for the P-8 program.",
+      "experience": [
+        "Level 2: educational qualification and 1+ year related experience"
+      ],
+      "skills": [
+        "CDRLs",
+        "Requirements traceability",
+        "Technical writing",
+        "DoD"
+      ],
       "verified": "2026-12-17",
       "source": "Employer careers page",
-      "track": null,
-      "requiredYears": 5,
-      "fitBand": "stretch",
-      "fitCautions": [
-        "Experience requirement 5+ years"
+      "salary": "",
+      "clearance": [
+        "Ability to obtain US security clearance after starting"
       ],
+      "track": "Technical documentation",
+      "requiredYears": 1,
+      "workplace": "On-site",
+      "posted": "2026-12-11",
+      "companyAbout": "Aerospace and defense manufacturer.",
+      "requirements": [
+        "Relevant education or equivalent experience",
+        "Preferred: configuration or data management, CM tools, project coordination and written communication"
+      ],
+      "reviewNote": "A bridge from documentation and traceability into systems engineering; confirm education equivalency and exact level.",
+      "score": 91,
+      "fitBand": "recommended",
+      "fitCautions": [],
       "matchedSkills": [
-        "Security+"
+        "CDRLs",
+        "Requirements traceability",
+        "Technical writing",
+        "DoD"
+      ]
+    },
+    {
+      "title": "Cyber Cloud DevSecOps Analyst / Security Engineer I",
+      "company": "Deloitte",
+      "state": "WA",
+      "location": "Seattle, WA",
+      "url": "https://www.indeed.com/viewjob?jk=c3bbd27278065efa",
+      "about": "Entry-level analyst position supporting secure software delivery, research, documented controls and evidence collection.",
+      "track": "Cybersecurity / InfoSec",
+      "source": "Indeed · indexed posting",
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "salary": "$68,000 – $133,900",
+      "skills": [
+        "Technical writing",
+        "Cyber risk",
+        "Cloud",
+        "Git"
+      ],
+      "reviewNote": "Confirm the requirements and active employer application; the indexed page predates today.",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Technical writing",
+        "Cyber risk",
+        "Git"
       ]
     },
     {
@@ -145,48 +348,6 @@
         "Test & evaluation",
         "Python",
         "Requirements traceability",
-        "DoD"
-      ]
-    },
-    {
-      "title": "Product Data Configuration Management Specialist – Engineering",
-      "company": "Boeing",
-      "state": "WA",
-      "location": "Tukwila, WA · On-site",
-      "url": "https://jobs.boeing.com/en/job/tukwila/product-data-configuration-management-specialist-engineering/185/104487687200",
-      "about": "Maintain engineering system baselines, change histories, and traceable program documentation for the P-8 program.",
-      "experience": [
-        "Level 2: educational qualification and 1+ year related experience"
-      ],
-      "skills": [
-        "CDRLs",
-        "Requirements traceability",
-        "Technical writing",
-        "DoD"
-      ],
-      "verified": "2026-12-17",
-      "source": "Employer careers page",
-      "salary": "",
-      "clearance": [
-        "Ability to obtain US security clearance after starting"
-      ],
-      "track": "Technical documentation",
-      "requiredYears": 1,
-      "workplace": "On-site",
-      "posted": "2026-12-11",
-      "companyAbout": "Aerospace and defense manufacturer.",
-      "requirements": [
-        "Relevant education or equivalent experience",
-        "Preferred: configuration or data management, CM tools, project coordination and written communication"
-      ],
-      "reviewNote": "A bridge from documentation and traceability into systems engineering; confirm education equivalency and exact level.",
-      "score": 91,
-      "fitBand": "recommended",
-      "fitCautions": [],
-      "matchedSkills": [
-        "CDRLs",
-        "Requirements traceability",
-        "Technical writing",
         "DoD"
       ]
     },
@@ -266,6 +427,97 @@
       ]
     },
     {
+      "title": "Technical Product Documentation Specialist",
+      "company": "CCC Intelligent Solutions",
+      "state": "IL",
+      "location": "Chicago, IL or New York, NY",
+      "url": "https://notify.careers/postings/54f3421c-e6f9-479c-be37-62922885cf5e",
+      "about": "Documentation for product releases, change tracking, standards, templates and structured product knowledge.",
+      "track": "Technical documentation",
+      "source": "Notify Careers · indexed listing",
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "workplace": "Hybrid",
+      "salary": "$62,623.97 – $85,000",
+      "posted": "2026-11-30",
+      "skills": [
+        "Technical writing",
+        "SOPs"
+      ],
+      "reviewNote": "Indexed as mid-level or senior; review required experience and employer application.",
+      "requiredYears": null,
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Technical writing",
+        "SOPs"
+      ]
+    },
+    {
+      "title": "Cyber Security Analyst",
+      "company": "MaximaTek",
+      "state": "IL",
+      "location": "Chicago, IL",
+      "url": "https://www.career.com/job/maximatek/cyber-security-analyst/j202611190912369444991",
+      "about": "Entry-level security monitoring, incident review, vulnerability management, access controls and documentation.",
+      "track": "Cybersecurity / InfoSec",
+      "source": "Career.com · indexed posting",
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "workplace": "On-site",
+      "experience": [
+        "0–3 years"
+      ],
+      "requiredYears": 0,
+      "skills": [
+        "Cyber risk",
+        "Technical writing",
+        "SIEM"
+      ],
+      "posted": "2026-11-19",
+      "deadline": "2026-12-19",
+      "reviewNote": "Listing expires soon; confirm employer, application status and compensation before applying.",
+      "score": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Cyber risk",
+        "Technical writing"
+      ]
+    },
+    {
+      "title": "Cyber Defense Analyst",
+      "company": "Motorola Solutions",
+      "state": "IL",
+      "location": "Chicago, IL · Hybrid",
+      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565",
+      "salary": "$106,808–$131,800",
+      "about": "Cyber defense role. Listed qualifications include a bachelor’s degree plus 36 months of experience, or a master’s degree plus 12 months. Verify posting availability and full requirements.",
+      "clearance": [],
+      "experience": [
+        "3 years with bachelor’s"
+      ],
+      "skills": [
+        "Cybersecurity"
+      ],
+      "score": 72,
+      "verified": "2026-12-17",
+      "leadType": "indexed",
+      "track": "Cybersecurity / InfoSec",
+      "source": "Employer careers · Workday (indexed)",
+      "requiredYears": 3,
+      "companyAbout": "Public safety and critical communications technology.",
+      "requirements": [
+        "Bachelor’s + 36 months of experience or master’s + 12 months",
+        "Enterprise network defense and monitoring"
+      ],
+      "reviewNote": "Verify how relevant cyber and internship experience are counted; this is near the 3-year boundary.",
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": []
+    },
+    {
       "title": "Entry-level Software Engineer",
       "company": "Motorola Solutions",
       "state": "IL",
@@ -299,37 +551,6 @@
         "Linux",
         "Test & evaluation"
       ]
-    },
-    {
-      "title": "Cyber Defense Analyst",
-      "company": "Motorola Solutions",
-      "state": "IL",
-      "location": "Chicago, IL · Hybrid",
-      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565",
-      "salary": "$106,808–$131,800",
-      "about": "Cyber defense role. Listed qualifications include a bachelor’s degree plus 36 months of experience, or a master’s degree plus 12 months. Verify posting availability and full requirements.",
-      "clearance": [],
-      "experience": [
-        "3 years with bachelor’s"
-      ],
-      "skills": [
-        "Cybersecurity"
-      ],
-      "score": 72,
-      "verified": "2026-12-17",
-      "leadType": "indexed",
-      "track": "Cybersecurity / InfoSec",
-      "source": "Employer careers · Workday (indexed)",
-      "requiredYears": 3,
-      "companyAbout": "Public safety and critical communications technology.",
-      "requirements": [
-        "Bachelor’s + 36 months of experience or master’s + 12 months",
-        "Enterprise network defense and monitoring"
-      ],
-      "reviewNote": "Verify how relevant cyber and internship experience are counted; this is near the 3-year boundary.",
-      "fitBand": "verify",
-      "fitCautions": [],
-      "matchedSkills": []
     },
     {
       "title": "Associate Instructional Designer and Technical Writer",
@@ -460,52 +681,31 @@
       ]
     },
     {
-      "title": "Part-time Routesetter",
-      "company": "Seattle Bouldering Project",
-      "state": "WA",
-      "location": "Seattle, WA",
-      "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4692858",
-      "salary": "$25–$32/hour",
-      "about": "Commercial routesetting role; posting asks for two or more years setting, three or more years climbing and V6 proficiency.",
-      "clearance": [],
-      "experience": [
-        "2+ years setting"
-      ],
+      "title": "SOC Support Specialist – Pacific Time Zone",
+      "company": "Huntress Labs",
+      "state": "REMOTE",
+      "location": "Remote, US · Pacific time zone residence required",
+      "url": "https://job-boards.greenhouse.io/huntress/jobs/8230131003",
+      "about": "Entry-level incident communication, cybersecurity troubleshooting, partner support and structured escalation.",
+      "track": "Cybersecurity / InfoSec",
+      "source": "Employer careers · Greenhouse",
+      "checked": "2026-12-17",
+      "workplace": "Remote · Pacific time zone only",
+      "salary": "$50,000 – $65,000",
       "skills": [
-        "Routesetting"
+        "SIEM",
+        "Technical writing",
+        "Cyber risk"
       ],
-      "score": 51,
-      "verified": "2026-12-17",
-      "track": "Climbing industry",
-      "source": "Employer careers page",
-      "requiredYears": 2,
-      "fitBand": "watch",
-      "fitCautions": [],
-      "matchedSkills": []
-    },
-    {
-      "title": "Friday Recreation Coach",
-      "company": "Springs Climbing Center",
-      "state": "CO",
-      "location": "Colorado Springs, CO",
-      "url": "https://springsclimbingcenter.com/employment",
-      "salary": "$15+/hour depending on experience",
-      "about": "Employer employment page lists starting compensation. Confirm whether the position is still open.",
-      "clearance": [],
-      "experience": [],
-      "skills": [
-        "Coaching"
-      ],
-      "score": 48,
-      "verified": "2026-12-17",
-      "leadType": "directory",
-      "track": "Climbing industry",
-      "source": "Employer listing directory",
+      "reviewNote": "Location restriction: applicants must reside in the Pacific time zone; relocation may be necessary.",
       "requiredYears": null,
-      "fitBand": "watch",
+      "score": 75,
+      "fitBand": "verify",
       "fitCautions": [],
-      "matchedSkills": []
+      "matchedSkills": [
+        "Technical writing",
+        "Cyber risk"
+      ]
     }
-  ],
-  "collectionNote": "Dated employer-posting research; open the original listing before applying."
+  ]
 }

@@ -1405,7 +1405,7 @@ function App() {
             {config.description}
           </p>
 
-          <div className="social-links">
+          <div className="social-links masthead-quicklinks" aria-label="Quick links">
             {Object.entries(config.links)
               .filter(([, url]) => url)
               .map(([name, url]) => (
@@ -1423,7 +1423,7 @@ function App() {
       </header>
 
       <section aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,150px),1fr))',gap:'8px 12px'}}>
+        <div className="edition-stat-grid" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,150px),1fr))',gap:'8px 12px'}}>
           <div style={{padding:'9px 12px',borderLeft:'3px solid #d98999',minWidth:0}}><small style={{display:'block',opacity:.8}}>Today's edition</small><strong style={{fontSize:15}}>{date}</strong></div>
           <div style={{padding:'9px 12px',borderLeft:'3px solid #8cb9a4'}}><small style={{display:'block',opacity:.8}}>Collected stories</small><strong style={{fontSize:23,fontVariantNumeric:'tabular-nums'}}>{feed.length}</strong></div>
           <div style={{padding:'9px 12px',borderLeft:'3px solid #e8bd85'}}><small style={{display:'block',opacity:.8}}>Saved articles</small><strong style={{fontSize:23,fontVariantNumeric:'tabular-nums'}}>{saved.length}</strong></div>
@@ -1440,6 +1440,7 @@ function App() {
           <button
             key={name}
             className={tab === name ? 'active' : ''}
+            style={{'--tab-accent':({'Feed':'#e6b0bc','Current Events':'#f2ad84','DoD · Space & Cyber':'#e0ad80','Cyber & Tech':'#a5c9df','AI & Emerging Technology':'#b8b5e7','Space & Aviation':'#8fb9dc','Climbing':'#a5c6a0','Entertainment':'#edb0cc','Art Gallery':'#d7bd90','Finance':'#b7cc9a','Learning':'#b8b5e7','Career':'#e7b8a3','Systems Engineering':'#a3c7d5','Technical Overview':'#a3c7d5'})[name]||'#e6b0bc'}}
             aria-pressed={tab === name}
             onClick={() => navigate(name)}
           >

@@ -194,6 +194,12 @@ DISCOVERY_FEEDS = [
             "when:30d"
         )
     ),
+    ("Climbing Business Journal", "Climbing", "https://climbingbusinessjournal.com/feed/"),
+    ("Access Fund", "Climbing", google_news_feed("site:accessfund.org (climbing OR access OR conservation OR closure OR stewardship) when:30d")),
+    ("Colorado Springs gym news", "Climbing", google_news_feed("(site:climbcityrock.com OR site:gripstonecs.com OR site:pureboulderinggym.com OR site:springsclimbingcenter.com) (competition OR routesetting OR bouldering OR climbing) -jobs -hiring when:30d")),
+    ("Seattle gym news", "Climbing", google_news_feed("(site:boulderingproject.com OR site:edgeworksclimbing.com OR site:verticalworld.com) (climbing OR bouldering OR routesetting OR competition) -jobs -hiring when:30d")),
+    ("Chicago gym news", "Climbing", google_news_feed("(site:faclimbing.com OR site:movementgyms.com OR site:climbingbusinessjournal.com) (Chicago OR Illinois) (climbing OR bouldering OR competition OR routesetting) -jobs -hiring when:30d")),
+    ("Climbing magazine and 8a.nu", "Climbing", google_news_feed("(site:climbing.com OR site:8a.nu) (climbing OR bouldering OR ascent OR routesetting) -jobs when:30d")),
     ("Gripped outdoor climbing", "Climbing", "https://gripped.com/feed/"),
     ("UKClimbing news", "Climbing", "https://www.ukclimbing.com/news/rss.php"),
     ("Outdoor climbing discovery", "Climbing", google_news_feed("(site:8a.nu OR site:gripped.com OR site:climbing.com OR site:ukclimbing.com) (V14 OR V15 OR V16 OR V17 OR V18 OR 5.14 OR 5.15 OR trad OR repeat OR send OR ascent) when:30d")),

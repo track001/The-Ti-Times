@@ -11,7 +11,7 @@ const paths={
  'UCCS Canvas':<><path d="m2 9 10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6M22 9v7"/></>,
 };
 export default function QuickLinkIcon({name}){
- if(name==='Chess.com')return <span aria-hidden="true" style={{fontSize:15,lineHeight:1,marginRight:5}}>♔</span>;
+ if(name==='Chess.com')return <span aria-hidden="true" style={{fontSize:15,lineHeight:1,marginRight:0}}>♔</span>;
  const path=paths[name];if(!path)return null;
- return <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" style={{display:'inline-block',flexShrink:0,verticalAlign:'-2px',marginRight:5}}>{path}</svg>;
+ return <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" style={{display:'inline-block',flexShrink:0,verticalAlign:'-2px',marginRight:0}}>{path}</svg>;
 }
