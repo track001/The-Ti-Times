@@ -129,21 +129,21 @@ FEEDS = [
         "https://rockandice.com/feed/"
     ),
 
-    # Gaming
+    # Entertainment: games and major films
 
     (
         "PC Gamer",
-        "Gaming",
+        "Entertainment",
         "https://www.pcgamer.com/rss/"
     ),
     (
         "PlayStation Blog",
-        "Gaming",
+        "Entertainment",
         "https://blog.playstation.com/feed/"
     ),
     (
         "Xbox Wire",
-        "Gaming",
+        "Entertainment",
         "https://news.xbox.com/en-us/feed/"
     ),
 
@@ -243,25 +243,30 @@ DISCOVERY_FEEDS = [
     ),
     (
         "GTA VI discovery",
-        "Gaming",
+        "Entertainment",
         google_news_feed(
             '("GTA 6" OR "GTA VI") when:30d'
         )
     ),
     (
         "Fortnite discovery",
-        "Gaming",
+        "Entertainment",
         google_news_feed(
             "Fortnite update event when:30d"
         )
     ),
     (
         "Roblox discovery",
-        "Gaming",
+        "Entertainment",
         google_news_feed(
             "Roblox platform update when:30d"
         )
     ),
+    ("You Can See Everything film discovery", "Entertainment", google_news_feed("\"You Can See Everything\" (movie OR film OR trailer) when:30d")),
+    ("How to Train Your Dragon film discovery", "Entertainment", google_news_feed("(\"How to Train Your Dragon\" OR HTTYD) (movie OR film OR sequel OR trailer OR release) when:30d")),
+    ("Hunger Games film discovery", "Entertainment", google_news_feed("\"Hunger Games\" (movie OR film OR trailer OR casting OR release) when:30d")),
+    ("Avengers film discovery", "Entertainment", google_news_feed("(Avengers OR \"Marvel Studios\") (movie OR film OR trailer OR release OR casting) when:30d")),
+    ("Major movies film discovery", "Entertainment", google_news_feed("(site:variety.com OR site:deadline.com OR site:hollywoodreporter.com) (\"release date\" OR \"official trailer\" OR \"movie premiere\" OR \"sequel announced\") when:14d")),
     (
         "Semiconductor industry discovery",
         "Cyber & Tech",
@@ -724,6 +729,9 @@ def briefing_pick(items, category, limit=5):
     routine = r'\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|weekly update|minor update|driver update)\b'
     impact = r'\b(exploited|zero.day|breach|ransomware|critical|emergency|outage|recall|contract award|awarded|launch|mission|breakthrough|first ascent|world record|championship|major release|regulation|sanction|deadline|vulnerability|exploit|acquisition|benchmark|research|study|demonstrat\w*|architecture|prototype)\b'
     topics = r'\b(space force|usspacecom|satellite|ground system|missile defense|cybersecurity|cisa|nist|pki|cryptograph\w*|network security|reverse engineering|malware|rmf|systems engineering|threat intelligence|climbing|bouldering|federal reserve|inflation|artificial intelligence|llm)\b'
+    if category == "Entertainment":
+        impact = r"\b(launch|release date|trailer|premiere|sequel|casting|delay|delayed|release|announced|announcement|box office|acquisition|shutdown|new game|major update)\b"
+        topics = r'\b(hunger games|avengers|how to train your dragon|httyd|you can see everything|gta (6|vi)|fortnite|roblox|marvel|movie|film|cinema|game)\b'
     ranked=[]
     seen=[]
     for a in items:
@@ -829,6 +837,7 @@ def update_news():
 
         item = {
             **item,
+            "category": "Entertainment" if item.get("category") == "Gaming" else item.get("category"),
             "url": normalized_url
         }
 
@@ -866,7 +875,7 @@ def update_news():
         "DoD · Space & Cyber",
         "Space & Aviation",
         "Climbing",
-        "Gaming",
+        "Entertainment",
         "Finance"
     ]
 
@@ -878,7 +887,7 @@ def update_news():
             if item["category"] == category
         ]
 
-        limited = briefing_pick(category_items, category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 5)
+        limited = briefing_pick(category_items, category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 10 if category == 'Entertainment' else 5)
 
         selected.extend(limited)
 
