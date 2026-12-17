@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseDeskURL,makeDeskRecord,inferDeskKind,deskURLIdentity,findExistingLink} from '../src/deskLinks.js';
+import {parseDeskURL,makeDeskRecord,inferDeskKind,deskURLIdentity,findExistingLink,isSubstackURL,savedReadingTopic} from '../src/deskLinks.js';
 test('pasted job URLs are saved as unverified jobs; no invented company, salary or fit',()=>{
  const r=makeDeskRecord({url:'https://www.linkedin.com/jobs/view/junior-engineer-123456789/?trk=search',note:'Review before Friday'});
  assert.equal(r.kind,'job');assert.equal(r.manual,true);assert.equal(r.note,'Review before Friday');assert.equal(r.salary,undefined);assert.equal(r.score,undefined);
@@ -26,4 +26,22 @@ test('tracking variants deduplicate, but distinct job IDs stay distinct',()=>{
 });
 test('reject executable, malformed and credential-bearing URLs',()=>{
  for(const url of ['javascript:alert(1)','data:text/html,hello','https://username:secret@example.com/x','https://example.com/?access_token=secret','https://example.com/#id_token=secret','https://example.com/?SAMLRequest=secret','two words','https://'])assert.throws(()=>parseDeskURL(url));
+});
+
+test('Substack links take priority over subject and job-path keywords, with no fetch',()=>{
+ for(const url of ['https://example.substack.com/p/climbing-jobs','https://substack.com/home/post/p-123','https://example.substack.com/p/cyber-security?utm_source=share']){
+  const r=makeDeskRecord({url,topics:['Climbing','Cyber & Tech']});
+  assert.equal(r.kind,'article');assert.equal(r.category,'Substack');
+ }
+ assert.equal(inferDeskKind(parseDeskURL('https://example.substack.com/jobs/entry-level')),'article');
+ assert.equal(isSubstackURL('https://substack.com.example.org/p/article'),false);
+ assert.notEqual(savedReadingTopic(makeDeskRecord({url:'https://substack.com.example.org/p/article'})),'Substack');
+});
+test('older Substack reading is grouped without changing its saved fields; explicit topics still work',()=>{
+ const old={url:'https://writer.substack.com/p/essay',category:'Learning',title:'Original title',note:'Read later'};
+ const snapshot={...old};assert.equal(savedReadingTopic(old),'Substack');assert.deepEqual(old,snapshot);
+ assert.equal(savedReadingTopic({url:'https://newsletter.example.org/p/essay',source:'Newsletter · Substack',category:'General reading'}),'Substack');
+ const custom=makeDeskRecord({url:'https://newsletter.example.org/p/essay',topic:'Substack'});assert.equal(savedReadingTopic(custom),'Substack');
+ const override=makeDeskRecord({url:old.url,topic:'Learning',topicOverride:true});assert.equal(savedReadingTopic(override),'Learning');
+ const found=makeDeskRecord({url:old.url,articles:[old]});assert.equal(found.category,'Substack');
 });

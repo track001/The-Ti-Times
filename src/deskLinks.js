@@ -25,13 +25,24 @@ export function deskURLIdentity(url,kind='article'){
  }catch{return String(url||'')}
 }
 export const sameDeskURL=(a,b,kind='article')=>!!a&&!!b&&deskURLIdentity(a,kind)===deskURLIdentity(b,kind);
+export function isSubstackURL(url){
+ try{const u=url instanceof URL?url:parseDeskURL(url);return /(^|\.)substack\.com$/i.test(u.hostname)}catch{return false}
+}
+// Derived when displaying saved reading, so old bookmarks need no account migration.
+export function savedReadingTopic(item){
+ if(item?.deskTopicOverride&&item.category)return item.category;
+ if(item?.category==='Substack'||isSubstackURL(item?.url)||/(?:^|[·|])\s*Substack\s*(?:$|[·|])/i.test(item?.source||''))return 'Substack';
+ return item?.category||'Uncategorized';
+}
 export function inferDeskKind(u){
+ if(isSubstackURL(u))return 'article';
  const h=u.hostname.toLowerCase(),p=u.pathname.toLowerCase();
  if(/(^|\.)(greenhouse\.io|lever\.co|ashbyhq\.com|myworkdayjobs\.com|icims\.com|applicantpro\.com|smartrecruiters\.com|usajobs\.gov|indeed\.com|clearancejobs\.com|clearedjobs\.net|ziprecruiter\.com|joinhandshake\.com)$/.test(h))return 'job';
  if(/(?:^|\/)(?:jobs?|careers?|vacancies|employment|requisitions|job-posting)(?:\/|$)/.test(p)||/^jobs\.|^careers\./.test(h))return 'job';
  return 'article';
 }
-export function inferDeskTopic(u,topics){
+export function inferDeskTopic(u,topics=[]){
+ if(isSubstackURL(u))return 'Substack';
  const text=(u.hostname+u.pathname).toLowerCase();
  const has=(r)=>r.test(text);
  const suggestions=has(/climbing|bouldering|8a\.nu|planetmountain|accessfund|routesett/)?['Climbing','Competition Climbing']:
@@ -56,17 +67,21 @@ export function suggestedTitle(u,kind){
 export function matchDeskRecord(url,records,kind){
  return (records||[]).find(r=>sameDeskURL(r?.url,url,kind));
 }
-export function makeDeskRecord({url,kind='auto',topic='',title='',note='',topics=[],jobs=[],articles=[]}){
+export function makeDeskRecord({url,kind='auto',topic='',topicOverride=false,title='',note='',topics=[],jobs=[],articles=[]}){
  const u=parseDeskURL(url);const link=u.href;
  const existingJob=matchDeskRecord(link,jobs,'job'),existingArticle=matchDeskRecord(link,articles,'article');
- const actual=kind==='auto'?(existingJob?'job':existingArticle?'article':inferDeskKind(u)):kind;
+ const actual=kind==='auto'?(isSubstackURL(u)?'article':existingJob?'job':existingArticle?'article':inferDeskKind(u)):kind;
  if(!['job','article'].includes(actual))throw Error('Choose a job posting or an article.');
  const found=actual==='job'?existingJob:existingArticle;
  const source=u.hostname.replace(/^www\./,'');
  const record={...(found||{}),url:found?.url||link,title:title.trim().slice(0,180)||found?.title||suggestedTitle(u,actual),kind:actual,savedAt:new Date().toISOString(),note:note.trim().slice(0,1000)};
  if(!found)Object.assign(record,{manual:true,source,category:actual==='article'?(topic||inferDeskTopic(u,topics)):'Career'});
  else if(actual==='article'&&topic)record.category=topic;
- if(actual==='article'&&!record.category)record.category=inferDeskTopic(u,topics);
+ if(actual==='article'){
+  if(!record.category)record.category=inferDeskTopic(u,topics);
+  if(topicOverride&&topic)record.deskTopicOverride=true;
+  else if(savedReadingTopic(record)==='Substack')record.category='Substack';
+ }
  return record;
 }
 export function findExistingLink(url,records,kind){

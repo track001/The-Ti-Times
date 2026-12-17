@@ -4,7 +4,7 @@ import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,subsc
 import DeskSync from './DeskSync.jsx';
 import {StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
 import ManualDeskLink from './ManualDeskLink.jsx';
-import {sameDeskURL,findExistingLink} from './deskLinks.js';
+import {sameDeskURL,findExistingLink,savedReadingTopic} from './deskLinks.js';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
 import {DailyVerse,SavedVerses} from './DailyVerse.jsx';
 import {CareerBoard,JobCard,CareerStyles,SavedJobs,priorityJobs} from './CareerBoard.jsx';
@@ -563,7 +563,7 @@ function SourceLinks({ sources }) {
 // NEWS CARDS AND GROUPED SOURCES
 // ============================================================
 
-function NewsCard({ item, saved, onSave }) {
+function NewsCard({ item, saved, onSave, deskTopic }) {
   const insight=articleInsight(item);
   const color =
     PRIORITIES[item.priority]?.color ||
@@ -596,7 +596,7 @@ function NewsCard({ item, saved, onSave }) {
         </button>
       </div>
 
-      <div className="ti-reading-meta"><span className="ti-reading-topic">{item.category||"Saved reading"}</span>{!item.manual&&<span>{insight.concept}</span>}</div>
+      <div className="ti-reading-meta"><span className="ti-reading-topic">{deskTopic||item.category||"Saved reading"}</span>{!item.manual&&<span>{insight.concept}</span>}</div>
       <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{displayTitle(item.title)}</a></h3>
 
       <div className="article-meta">
@@ -972,11 +972,12 @@ function MyDesk({ saved, onSave }) {
   const [topic,setTopic]=useState('');
   const [range,setRange]=useState('all');
   const [sort,setSort]=useState('newest');
-  const topics=[...new Set(saved.map(item=>item.category||'Uncategorized'))].sort((a,b)=>a.localeCompare(b));
+  const topics=[...new Set(['Substack',...saved.map(savedReadingTopic)])].sort((a,b)=>a.localeCompare(b));
+  const substackCount=saved.filter(item=>savedReadingTopic(item)==='Substack').length;
   const selectedTopic=topics.includes(topic)?topic:'';
   const timestamp=item=>Date.parse(item.published||item.date||'');
   const visible=saved.filter(item=>{
-    if(selectedTopic&&(item.category||'Uncategorized')!==selectedTopic)return false;
+    if(selectedTopic&&savedReadingTopic(item)!==selectedTopic)return false;
     const time=timestamp(item);
     if(range==='unknown')return !Number.isFinite(time);
     if(range!=='all')return Number.isFinite(time)&&time>=Date.now()-Number(range)*86400000&&time<=Date.now();
@@ -989,13 +990,14 @@ function MyDesk({ saved, onSave }) {
   });
   return <>
     <SectionTitle icon={Star} title="Saved reading" subtitle={visible.length+' of '+saved.length+' saved articles'}/>
+    {saved.length>0&&<div aria-label="Saved reading collections" style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:12}}>{[['','All reading',saved.length],['Substack','Substack',substackCount]].map(([value,label,count])=><button key={label} aria-pressed={selectedTopic===value} onClick={()=>{setTopic(value);setRange('all')}} style={{borderColor:selectedTopic===value?'#e9a8b8':undefined,color:selectedTopic===value?'#e9a8b8':undefined,boxShadow:selectedTopic===value?'0 0 12px #e9a8b844':undefined}}>{label} · {count}</button>)}</div>}
     {saved.length>0&&<div className="panel" style={{display:'flex',flexWrap:'wrap',gap:12,alignItems:'end',padding:14,marginBottom:16}}>
       <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Topic<select value={selectedTopic} onChange={e=>setTopic(e.target.value)}><option value="">All topics</option>{topics.map(t=><option key={t} value={t}>{t}</option>)}</select></label>
       <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Publication date<select value={range} onChange={e=>setRange(e.target.value)}><option value="all">All dates</option><option value="7">Past 7 days</option><option value="30">Past 30 days</option><option value="90">Past 90 days</option><option value="365">Past year</option><option value="unknown">Date unavailable</option></select></label>
       <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Sort by<select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
       <button onClick={()=>{setTopic('');setRange('all');setSort('newest')}}>Reset filters</button>
     </div>}
-    {saved.length===0?<div className="empty-state">Star an article or paste its link above to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">No saved articles match these filters.</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} saved={true} onSave={onSave}/>)}</div>}
+    {saved.length===0?<div className="empty-state">Star an article or paste its link above to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">{selectedTopic==='Substack'&&substackCount===0?'Paste a Substack link or star a newsletter article to start this collection.':'No saved articles match these filters.'}</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} deskTopic={savedReadingTopic(item)} saved={true} onSave={onSave}/>)}</div>}
   </>;
 }
 

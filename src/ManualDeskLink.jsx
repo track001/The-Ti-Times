@@ -1,6 +1,6 @@
 import React,{useEffect,useState,useSyncExternalStore} from 'react';
 import {getAccountSnapshot,subscribeAccount,signIn} from './accountStorage.js';
-import {parseDeskURL,inferDeskKind,inferDeskTopic,matchDeskRecord,makeDeskRecord} from './deskLinks.js';
+import {parseDeskURL,inferDeskKind,inferDeskTopic,matchDeskRecord,makeDeskRecord,isSubstackURL,savedReadingTopic} from './deskLinks.js';
 
 export default function ManualDeskLink({onAdd,topics=[],jobs=[],articles=[],careerUrl,accent='#e7b482'}){
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
@@ -8,13 +8,14 @@ export default function ManualDeskLink({onAdd,topics=[],jobs=[],articles=[],care
  useEffect(()=>{if(!careerUrl||!auth.user)return;let live=true;fetch(careerUrl,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(live&&Array.isArray(d?.jobs))J(d.jobs)}).catch(()=>{});return()=>{live=false}},[careerUrl,auth.user?.id]);
  const candidates=jobs.length?jobs:localJobs;
  let parsed=null;try{parsed=parseDeskURL(url)}catch{}
- const detected=parsed?(matchDeskRecord(parsed.href,candidates,'job')?'job':matchDeskRecord(parsed.href,articles,'article')?'article':inferDeskKind(parsed)):'job';
+ const detected=parsed?(isSubstackURL(parsed)?'article':matchDeskRecord(parsed.href,candidates,'job')?'job':matchDeskRecord(parsed.href,articles,'article')?'article':inferDeskKind(parsed)):'job';
  const actual=kind==='auto'?detected:kind;
- const suggested=parsed?(matchDeskRecord(parsed.href,articles,'article')?.category||inferDeskTopic(parsed,topics)):'General reading';
- const choices=[...new Set(['General reading',...topics,...(suggested?[suggested]:[])])];
+ const matchedArticle=parsed?matchDeskRecord(parsed.href,articles,'article'):null;
+ const suggested=parsed?(isSubstackURL(parsed)?'Substack':matchedArticle&&savedReadingTopic(matchedArticle)!=='Uncategorized'?savedReadingTopic(matchedArticle):inferDeskTopic(parsed,topics)):'General reading';
+ const choices=[...new Set(['General reading','Substack',...topics,...(suggested?[suggested]:[])])];
  const submit=async e=>{
   e.preventDefault();if(busy)return;M('');E(false);
-  let record;try{record=makeDeskRecord({url,kind,topic:actual==='article'?(topic||suggested):'',title,note,topics,jobs:candidates,articles})}catch(err){E(true);M(err.message);return}
+  let record;try{record=makeDeskRecord({url,kind,topic:actual==='article'?(topic||suggested):'',topicOverride:actual==='article'&&!!topic,title,note,topics,jobs:candidates,articles})}catch(err){E(true);M(err.message);return}
   B(true);
   try{
    const result=await onAdd(record);
