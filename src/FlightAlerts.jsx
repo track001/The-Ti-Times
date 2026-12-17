@@ -2,6 +2,7 @@ import React,{useEffect,useState,useRef} from 'react';
 import {lookupFlightAlerts} from './accountStorage.js';
 import {airport,TRACKER_LINK,tripEnd} from './flightTrackerLogic.js';
 import {tripAlerts} from './flightAlertLogic.js';
+import FlightShare from './FlightShare.jsx';
 const link=(href,label)=><a href={href} target="_blank" rel="noreferrer">{label} ↗</a>;
 const statusLabels={green:'NORMAL',yellow:'REVIEW',red:'HIGH PRIORITY'};
 const stamp=value=>value?new Date(value).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):null;
@@ -25,9 +26,10 @@ export default function FlightAlerts({trip,now}){
   run();return()=>{cancelled=true;clearTimeout(timer)};
  },[active,attempt]);
  if(!trip)return null;
- if(!active)return <div className="ft-card ft-alert-overview"><h3>Trip alerts</h3><p className="ft-muted">{hasFlights?'This itinerary is complete or past. Current monitoring is off.':'Add flight details to match current airport and destination notices.'}</p></div>;
+ if(!active)return <div className="ft-card ft-alert-overview"><h3>Trip alerts</h3><p className="ft-muted">{hasFlights?'This itinerary is complete or past. Current monitoring is off.':'Add flight details to match current airport and destination notices.'}</p><FlightShare trip={trip}/></div>;
  const {faa,advisory,intl,codes}=tripAlerts(trip,data,now);
  return <section className="ft-card ft-alert-overview" aria-label="Trip alerts"><div className="ft-card-heading"><div><h3>Trip alerts</h3><p className="ft-muted">{trip.name} · {codes.join(' · ')}</p></div><button type="button" disabled={busy||now-last.current<15000} onClick={()=>setAttempt(x=>x+1)}>{busy?'Checking sources…':'Refresh alerts'}</button></div>
+ <FlightShare trip={trip}/>
  <div className="ft-alert-grid">
  <AlertCard title={faa.title} status={faa.status} headline={faa.headline}>
  <p>{faa.codes.length?'U.S. airports on this trip: '+faa.codes.join(', '):'The FAA airport feed does not cover the international airports on this trip.'}</p>
@@ -51,3 +53,4 @@ export default function FlightAlerts({trip,now}){
  <p className="ft-muted" role="status">{error?'Source connection unavailable. Unverified items are yellow. ':busy?'Refreshing official sources. ':''}Current conditions, not a prediction of your departure date. Refreshes about every five minutes while this page is open. Green applies only to the stated source and scope.</p>
  </section>;
 }
+

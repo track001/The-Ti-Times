@@ -68,3 +68,28 @@
 .ft-alert-row small,.ft-alert-detail>small{opacity:.8}.ft-alert-text-red{color:#ffaca9}.ft-alert-text-yellow{color:#f7d586}.ft-alert-text-green{color:#97e6ae}
 @media(max-width:760px){.ft-alert-grid{grid-template-columns:1fr}.ft-root .ft-alert>summary{min-height:0}.ft-root .ft-panel-section>summary{flex-wrap:wrap}.ft-panel-context{flex:1 1 auto}.ft-root .ft-countdown-nav{gap:7px}.ft-root .ft-countdown-nav button{padding:10px 6px;font-size:.86rem}}
 @media(max-width:420px){.ft-root .ft-countdown-nav{grid-template-columns:1fr 1fr}.ft-root .ft-countdown-nav span{grid-row:2;grid-column:1/-1;text-align:center}.ft-root .ft-panel-section>summary{gap:8px}.ft-panel-context{font-size:.76rem}}
+
+
+/* Copy-ready itinerary and full-trip comparison. */
+.ft-share{display:grid;gap:8px;min-width:0}
+.ft-root .ft-share-primary{border-color:var(--ft-accent);color:var(--ft-accent);font-weight:650;background:color-mix(in srgb,var(--ft-accent) 13%,#161e2c);min-height:40px}
+.ft-share-status{color:var(--ft-accent);font-size:.78rem}
+.ft-share-preview{display:grid;gap:6px;min-width:0}
+.ft-root .ft-share-preview textarea{line-height:1.5;resize:vertical;font-family:inherit}
+.ft-map-mode button{min-height:40px;font-weight:600;text-align:center}
+.ft-map-trip-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;max-height:260px;overflow:auto;padding:2px}
+.ft-root .ft-map-choice{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;min-width:0;min-height:58px;font-size:.86rem;padding:10px;line-height:1.4}
+.ft-root .ft-map-choice b,.ft-root .ft-map-choice small{display:block;overflow-wrap:anywhere}
+.ft-root .ft-map-choice small{margin-top:3px;font-size:.75rem;opacity:.76}
+.ft-root .ft-map-choice[aria-pressed=true]{border-color:var(--route-color);color:inherit;box-shadow:0 0 10px color-mix(in srgb,var(--route-color) 25%,transparent)}
+.ft-map-choice-dot{width:10px;height:10px;border:1px solid var(--route-color);border-radius:50%}
+.ft-map-choice[aria-pressed=true] .ft-map-choice-dot{background:var(--route-color);box-shadow:0 0 8px color-mix(in srgb,var(--route-color) 60%,transparent)}
+.ft-map-selected-list{display:grid;gap:5px}
+.ft-map-view{justify-content:center;margin:3px 0 8px}
+.ft-map-view button{min-height:37px;text-align:center}
+.ft-root .ft-multi-globe{max-width:680px;width:100%;margin:auto}
+.ft-root .ft-multi-globe .ft-globe{max-height:380px;width:100%}
+.ft-globe.ft-world-map{cursor:default;touch-action:auto}
+.ft-globe.ft-world-map:active{cursor:default}
+.ft-world-label{text-align:center}
+@media(max-width:520px){.ft-root .ft-multi-globe .ft-globe{max-height:280px}.ft-map-trip-list{grid-template-columns:1fr}.ft-map-mode button,.ft-share .ft-actions button{flex:1 1 auto}.ft-share-status{flex-basis:100%}}
