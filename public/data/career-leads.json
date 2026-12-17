@@ -19,7 +19,8 @@
         "testing"
       ],
       "score": 90,
-      "verified": "2026-12-17"
+      "verified": "2026-12-17",
+      "leadType": "directory"
     },
     {
       "title": "Systems Integration & Test",
@@ -63,6 +64,82 @@
       ],
       "score": 75,
       "verified": "2026-12-17"
+    },
+    {
+      "title": "Cyber Defense Analyst",
+      "company": "Motorola Solutions",
+      "state": "IL",
+      "location": "Chicago, IL · Hybrid",
+      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565",
+      "salary": "$106,808–$131,800",
+      "about": "Cyber defense role. Listed qualifications include a bachelor’s degree plus 36 months of experience, or a master’s degree plus 12 months. Verify posting availability and full requirements.",
+      "clearance": [],
+      "experience": [
+        "3 years with bachelor’s"
+      ],
+      "skills": [
+        "Cybersecurity"
+      ],
+      "score": 88,
+      "verified": "2026-12-17",
+      "leadType": "indexed",
+      "track": "Cybersecurity / InfoSec"
+    },
+    {
+      "title": "Entry-level Software Engineer",
+      "company": "Motorola Solutions",
+      "state": "IL",
+      "location": "Chicago metro / Schaumburg, IL",
+      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Entry-level-software-engineer_R70668",
+      "salary": "",
+      "about": "Entry-level telecommunications software engineering, integration and testing. Verify the listed work location and qualifications.",
+      "clearance": [],
+      "experience": [],
+      "skills": [
+        "Software engineering",
+        "Testing"
+      ],
+      "score": 87,
+      "verified": "2026-12-17",
+      "leadType": "indexed",
+      "track": "Software / Front-end"
+    },
+    {
+      "title": "Part-time Routesetter",
+      "company": "Seattle Bouldering Project",
+      "state": "WA",
+      "location": "Seattle, WA",
+      "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4692858",
+      "salary": "$25–$32/hour",
+      "about": "Commercial routesetting role; posting asks for two or more years setting, three or more years climbing and V6 proficiency.",
+      "clearance": [],
+      "experience": [
+        "2+ years setting"
+      ],
+      "skills": [
+        "Routesetting"
+      ],
+      "score": 60,
+      "verified": "2026-12-17",
+      "track": "Climbing industry"
+    },
+    {
+      "title": "Friday Recreation Coach",
+      "company": "Springs Climbing Center",
+      "state": "CO",
+      "location": "Colorado Springs, CO",
+      "url": "https://springsclimbingcenter.com/employment",
+      "salary": "$15+/hour depending on experience",
+      "about": "Employer employment page lists starting compensation. Confirm whether the position is still open.",
+      "clearance": [],
+      "experience": [],
+      "skills": [
+        "Coaching"
+      ],
+      "score": 50,
+      "verified": "2026-12-17",
+      "leadType": "directory",
+      "track": "Climbing industry"
     }
   ]
 }
