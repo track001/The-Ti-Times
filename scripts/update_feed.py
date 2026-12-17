@@ -878,7 +878,7 @@ def update_news():
             if item["category"] == category
         ]
 
-        limited = briefing_pick(category_items, category)
+        limited = briefing_pick(category_items, category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 5)
 
         selected.extend(limited)
 
