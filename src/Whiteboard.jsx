@@ -20,6 +20,7 @@ function saveDraft(key,doc){
 export default function Whiteboard({storageKey='newspaper-whiteboard',accent='#e8bc69'}){
  const [initial]=useState(()=>loadDraft(storageKey));
  const [history,setHistory]=useState(initial.doc),historyRef=useRef(initial.doc),canvasRef=useRef(null),active=useRef(null);
+ const [galleryActionTarget,setGalleryActionTarget]=useState(null),[galleryFeedbackTarget,setGalleryFeedbackTarget]=useState(null);
  const [tool,setTool]=useState('pen'),[color,setColor]=useState(DEFAULT_COLOR),[size,setSize]=useState(8);
  const [status,setStatus]=useState(''),[storageError,setStorageError]=useState(initial.error),[busy,setBusy]=useState(false);
  const visible=visibleStrokes(history).length>0;
@@ -85,17 +86,19 @@ export default function Whiteboard({storageKey='newspaper-whiteboard',accent='#e
  }
  async function copyImage(){
   if(!canvasRef.current||busy)return;
-  if(!window.isSecureContext||!navigator.clipboard?.write||typeof ClipboardItem==='undefined'){setStatus('This browser does not support copying images. Use Save PNG instead.');return}
+  if(!window.isSecureContext||!navigator.clipboard?.write||typeof ClipboardItem==='undefined'){setStatus('This browser does not support copying images. Use Download PNG instead.');return}
   setBusy(true);setStatus('');
   try{
    // Start the clipboard write inside the click gesture. PNG encoding can finish asynchronously.
    await navigator.clipboard.write([new ClipboardItem({'image/png':pngBlob(canvasRef.current)})]);
    setStatus('Image copied. Paste it into a message or email.');
-  }catch{setStatus('Could not copy the image. Check browser clipboard permissions or use Save PNG.')}
+  }catch{setStatus('Could not copy the image. Check browser clipboard permissions or use Download PNG.')}
   finally{setBusy(false)}
  }
  return <section className="panel wb-panel" aria-label="Whiteboard" style={{'--wb-accent':accent}} onKeyDown={keydown}>
-  <div className="wb-header"><div><h2>Whiteboard</h2><p>Draw, doodle, or sketch an idea to share.</p></div><div className="wb-share"><button type="button" disabled={busy||!visible} onClick={copyImage}>Copy image</button><button type="button" className="wb-save" disabled={busy||!visible} onClick={download}>Save PNG</button></div></div>
+  <div className="wb-header"><div><h2>Whiteboard</h2><p>Draw, doodle, or sketch an idea to share.</p></div><div className="wb-share"><div className="wb-gallery-action-slot" ref={setGalleryActionTarget}/><button type="button" disabled={busy||!visible} onClick={copyImage}>Copy image</button><button type="button" disabled={busy||!visible} onClick={download}>Download PNG</button></div></div>
+  <div className="wb-gallery-feedback" ref={setGalleryFeedbackTarget}/>
+  {status&&<p className="wb-status" role="status">{status}</p>}
   <div className="wb-toolbar" aria-label="Drawing tools">
    <div className="wb-tools"><button type="button" aria-pressed={tool==='pen'} onClick={()=>setTool('pen')}>Brush</button><button type="button" aria-pressed={tool==='eraser'} onClick={()=>setTool('eraser')}>Eraser</button></div>
    <div className="wb-palette" role="group" aria-label="Brush color">{PALETTE.map(([name,value])=><button type="button" key={value} className="wb-swatch" style={{'--swatch':value}} aria-label={name+' brush'} title={name} aria-pressed={tool==='pen'&&color===value} onClick={()=>{setColor(value);setTool('pen')}}/>)}<label className="wb-custom" title="Custom color"><span>Custom</span><input aria-label="Custom brush color" type="color" value={color} onChange={event=>{setColor(event.target.value);setTool('pen')}}/></label></div>
@@ -103,8 +106,7 @@ export default function Whiteboard({storageKey='newspaper-whiteboard',accent='#e
    <div className="wb-history"><button type="button" disabled={!history.past.length} onClick={undo}>Undo</button><button type="button" disabled={!history.future.length} onClick={redo}>Redo</button><button type="button" disabled={!visible} onClick={clear}>Clear</button></div>
   </div>
   <div className="wb-canvas-wrap"><canvas ref={canvasRef} width={BOARD_WIDTH} height={BOARD_HEIGHT} className="wb-canvas" tabIndex={0} aria-label="Drawing canvas. Draw with your mouse, touch, or stylus." onPointerDown={begin} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>Your browser does not support canvas drawing.</canvas></div>
-  <div className="wb-footer"><small>{storageError?'Draft storage unavailable. Save a PNG before leaving.':'Your current draft stays on this device. Save finished sketches to your account below.'}</small><small>Ctrl/Cmd+Z to undo · Ctrl/Cmd+Shift+Z to redo</small></div>
-  {status&&<p className="wb-status" role="status">{status}</p>}
-  <WhiteboardGallery canvasRef={canvasRef} visible={visible} hasActiveStroke={()=>!!active.current} guestAvailable={guestAvailable} onRestoreGuest={restoreGuest}/>
+  <div className="wb-footer"><small>{storageError?'Draft storage unavailable. Save a PNG before leaving.':'Your current draft stays on this device. Save finished sketches to your gallery above.'}</small><small>Ctrl/Cmd+Z to undo · Ctrl/Cmd+Shift+Z to redo</small></div>
+  <WhiteboardGallery canvasRef={canvasRef} visible={visible} hasActiveStroke={()=>!!active.current} guestAvailable={guestAvailable} onRestoreGuest={restoreGuest} actionTarget={galleryActionTarget} feedbackTarget={galleryFeedbackTarget}/>
  </section>
 }

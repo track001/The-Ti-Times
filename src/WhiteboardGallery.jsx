@@ -1,11 +1,13 @@
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {createPortal} from 'react-dom';
 import {subscribeAccount,getAccountSnapshot,signInForWhiteboard,listWhiteboardGallery,saveWhiteboardDrawing,loadWhiteboardDrawing,deleteWhiteboardDrawing} from './accountStorage.js';
 import {gallerySnapshot,galleryDate,galleryPage,appendGalleryPage,GALLERY_PAGE_SIZE,PNG_PREFIX,THUMB_PREFIX,MAX_PNG_LENGTH,MAX_THUMB_LENGTH,isGalleryImage} from './whiteboardGalleryLogic.js';
 import {drawingFileName} from './whiteboardLogic.js';
 
-export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,guestAvailable,onRestoreGuest}){
+export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,guestAvailable,onRestoreGuest,actionTarget,feedbackTarget}){
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot),owner=auth.user?.id;
  const [items,setItems]=useState([]),[more,setMore]=useState(false),[offset,setOffset]=useState(0),[loading,setLoading]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false),[status,setStatus]=useState(''),[selected,setSelected]=useState(null);
+ const [saveFeedback,setSaveFeedback]=useState(null);
  const alive=useRef(false),readId=useRef(0),dialog=useRef(null),opening=useRef(null);
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;readId.current++}},[]);
  const reload=async(start=0)=>{
@@ -19,16 +21,16 @@ export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,gue
   }catch{if(alive.current&&ticket===readId.current)setError('Could not load your gallery. Try again.')}
   finally{if(alive.current&&ticket===readId.current)setLoading(false)}
  };
- useEffect(()=>{setItems([]);setSelected(null);setOffset(0);setReady(false);setMore(false);setStatus('');setError('');if(owner)reload();return()=>{readId.current++}},[owner]);
+ useEffect(()=>{setItems([]);setSelected(null);setOffset(0);setReady(false);setMore(false);setStatus('');setError('');setSaveFeedback(null);if(owner)reload();return()=>{readId.current++}},[owner]);
  const save=async()=>{
   if(!owner||!visible||busy||loading||hasActiveStroke())return;
-  setBusy(true);setStatus('');setError('');
+  setBusy(true);setStatus('');setError('');setSaveFeedback({text:'Saving drawing…',error:false});
   try{
    const data=gallerySnapshot(canvasRef.current);
    await saveWhiteboardDrawing(owner,data);
    if(!alive.current)return;
-   setStatus('Drawing saved to your account.');await reload();
-  }catch{if(alive.current)setError('Could not save this drawing. Your draft is still here; try again or download a PNG.')}
+   setSaveFeedback({text:'Drawing saved to your account.',error:false});await reload();
+  }catch{if(alive.current)setSaveFeedback({text:'Could not save this drawing. Your draft is still here. Try again or download a PNG.',error:true})}
   finally{if(alive.current)setBusy(false)}
  };
  const open=async(item)=>{
@@ -61,11 +63,16 @@ export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,gue
    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);setStatus('Image copied. Paste it into a message or email.');
   }catch{setStatus('Clipboard unavailable. Download the PNG instead.')}
  };
- return <section className="wb-gallery" aria-label="My sketch gallery">
-  <div className="wb-gallery-head"><div><h3>My sketch gallery</h3><p>{owner?'Your saved drawings, newest first.':'Sign in to keep your drawings in a private gallery.'}</p></div>
-   {owner?<button type="button" className="wb-save" disabled={!visible||busy||loading} onClick={save}>{busy?'Working…':'Save to gallery'}</button>:<button type="button" className="wb-save" onClick={signInForWhiteboard}>Sign in with Google</button>}
-  </div>
+ const galleryAction=<button type="button" className="wb-save wb-gallery-save" title={owner?'Save this drawing to your private gallery':'Sign in with Google to save drawings to your private gallery'} disabled={!!owner&&(!visible||busy||loading)} onClick={owner?save:signInForWhiteboard}>{owner&&busy&&saveFeedback?.text==='Saving drawing…'?'Saving…':'Save to gallery'}</button>;
+ const feedback=<>
+  {saveFeedback&&<p className={saveFeedback.error?'wb-gallery-error':'wb-status'} role={saveFeedback.error?'alert':'status'}>{saveFeedback.text}</p>}
   {owner&&guestAvailable&&<div className="wb-draft-restore"><small>A sketch from before sign-in is available on this device.</small><button type="button" onClick={onRestoreGuest}>Restore guest sketch</button></div>}
+ </>;
+ return <>
+  {actionTarget&&createPortal(galleryAction,actionTarget)}
+  {feedbackTarget&&createPortal(feedback,feedbackTarget)}
+  <section className="wb-gallery" aria-label="My sketch gallery">
+  <div className="wb-gallery-head"><div><h3>My sketch gallery</h3><p>{owner?'Your saved drawings, newest first.':'Sign in using Save to gallery above to keep your drawings in a private gallery.'}</p></div></div>
   {status&&<p className="wb-status" role="status">{status}</p>}
   {error&&<p className="wb-gallery-error" role="alert">{error} {owner&&<button type="button" disabled={loading||busy} onClick={()=>reload()}>Refresh gallery</button>}</p>}
   {owner&&loading&&!ready&&<p className="wb-gallery-empty" role="status">Loading gallery…</p>}
@@ -83,5 +90,5 @@ export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,gue
    <div className="wb-gallery-detail-actions"><button type="button" onClick={copySaved}>Copy image</button><a className="wb-download" href={selected.image_png} download={drawingFileName(new Date(selected.created_at))}>Download PNG</a></div>
    {status&&<p role="status" className="wb-status">{status}</p>}
   </div></dialog>}
- </section>;
+ </section></>;
 }

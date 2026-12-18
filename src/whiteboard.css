@@ -49,3 +49,12 @@
 .wb-gallery-detail-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .wb-download{display:inline-flex;align-items:center;min-height:36px;padding:7px 11px;border:1px solid #ffffff32;border-radius:7px;color:var(--wb-accent);font-size:12px;text-decoration:none}
 @media(max-width:480px){.wb-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wb-gallery-card-meta{align-items:flex-start;flex-direction:column}.wb-gallery-head h3{font-size:17px}}
+
+/* Place the main gallery action in the header, with its feedback above the canvas. */
+.wb-gallery-action-slot{display:flex;align-items:center}
+.wb-gallery-feedback{display:grid;gap:8px}
+.wb-gallery-feedback:empty{display:none}
+.wb-panel button.wb-gallery-save{border-color:var(--wb-accent);background:color-mix(in srgb,var(--wb-accent) 17%,#161b23);color:var(--wb-accent);font-weight:700}
+.wb-panel button.wb-gallery-save:disabled{opacity:.62}
+.wb-panel button.wb-gallery-save:not(:disabled):hover{background:color-mix(in srgb,var(--wb-accent) 25%,#161b23)}
+@media(max-width:450px){.wb-share{gap:5px}.wb-share button{font-size:11px;padding:7px 8px}}
