@@ -100,6 +100,16 @@ FEEDS = [
         "https://security.googleblog.com/feeds/posts/default"
     ),
 
+    # Direct specialist sources broaden the evidence pool beyond headlines.
+    ("DefenseScoop", "DoD · Space & Cyber", "https://defensescoop.com/feed/"),
+    ("MeriTalk", "DoD · Space & Cyber", "https://www.meritalk.com/feed/"),
+    ("Federal News Network", "DoD · Space & Cyber", "https://federalnewsnetwork.com/feed/"),
+    ("OpenAI", "AI & Emerging Technology", "https://openai.com/news/rss.xml"),
+    ("Google DeepMind", "AI & Emerging Technology", "https://deepmind.google/blog/rss.xml"),
+    ("Hugging Face", "AI & Emerging Technology", "https://huggingface.co/blog/feed.xml"),
+    ("MIT Technology Review", "AI & Emerging Technology", "https://www.technologyreview.com/topic/artificial-intelligence/feed"),
+    ("arXiv · AI", "AI & Emerging Technology", "https://rss.arxiv.org/rss/cs.AI"),
+
     # Space and aviation
 
     (
@@ -775,6 +785,10 @@ def briefing_pick(items, category, limit=5):
         relevance=len(re.findall(topics,title,re.I))
         research='arxiv' in str(a.get('source','')).lower()
         score=hits*4+relevance*3+min(2,len(re.findall(topics,body,re.I)))+ (2 if research else 0)
+        if category == 'AI & Emerging Technology':
+            if re.search(r'\b(?:hiring|webinar|sponsored|discount|conference registration)\b',title,re.I): continue
+            if re.search(r'\b(?:AI|LLMs?|GPT|Gemini|Claude|model[s]?|benchmark|inference|machine learning|neural|reasoning|multimodal|agent[s]?)\b',title,re.I):
+                score+=5
         if score<5: continue
         ranked.append((score,stamp,a,research))
     out=[]

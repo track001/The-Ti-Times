@@ -73,6 +73,7 @@ function sourceParagraph(item){
 }
 function shortPreview(value){
   if(!value)return '';
+  if(value.split(/\s+/).length<=35&&!/^(hello|welcome|hi |hey |greetings)/i.test(value))return value;
   // Keep dotted abbreviations (U.S., e.g., Ph.D.) together and avoid
   // choosing salutations, bare fragments, or other very short sentences.
   const protectedText=value.replace(/\b(?:[A-Za-z]\.){2,}/g,m=>m.replace(/\./g,'\uE000')).replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Inc|Ltd|Corp|vs)\./gi,m=>m.replace(/\./g,'\uE000'));

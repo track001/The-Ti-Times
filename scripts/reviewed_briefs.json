@@ -7,5 +7,32 @@
     "category": "Entertainment",
     "published": "2026-12-13T00:00:00+00:00",
     "priority": "informational"
+  },
+  {
+    "title": "Pentagon outlines cybersecurity and IT modernization priorities",
+    "url": "https://www.meritalk.com/articles/pentagon-seeks-to-modernize-it-beyond-network-consolidation/",
+    "source": "MeriTalk",
+    "summary": "The Pentagon's enterprise technology leadership wants to reduce technical debt, consolidate fragmented identity systems, and improve real-time asset visibility before expanding automation.",
+    "category": "DoD · Space & Cyber",
+    "published": "2026-12-02T00:00:00+00:00",
+    "priority": "informational"
+  },
+  {
+    "title": "Pentagon reportedly approves revised cyber strategy",
+    "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
+    "source": "Defense One",
+    "summary": "Two sources told Defense One the Pentagon approved its first overarching cybersecurity strategy since 2023; whether an unclassified version will be published remains unclear.",
+    "category": "DoD · Space & Cyber",
+    "published": "2026-12-11T00:00:00+00:00",
+    "priority": "developing"
+  },
+  {
+    "title": "December Cyber AB town hall reviews CMMC reform status",
+    "url": "https://www.cmmc.com/newsroom/cyber-ab-town-hall-12-26",
+    "source": "CMMC.com",
+    "summary": "The accreditation body's December town hall reported no announced reform decision, and reviewed revised assessor training, potential assessment grants, and proposals for future compliance monitoring.",
+    "category": "DoD · Space & Cyber",
+    "published": "2026-12-16T00:00:00+00:00",
+    "priority": "informational"
   }
 ]

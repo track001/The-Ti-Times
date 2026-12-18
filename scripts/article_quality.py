@@ -31,7 +31,7 @@ def excerpt(row, value):
 # redirects, credentials, ports, or user-supplied destinations in this job.
 PUBLISHERS = frozenset('''
 thehackernews.com bleepingcomputer.com securityweek.com darkreading.com cisa.gov
-nist.gov defense.gov spaceforce.mil spacecom.mil space.com nasa.gov faa.gov
+nist.gov defensescoop.com meritalk.com federalnewsnetwork.com defenseone.com technologyreview.com defense.gov spaceforce.mil spacecom.mil space.com nasa.gov faa.gov
 gripped.com climbing.com climbingbusinessjournal.com ukclimbing.com rockandice.com
 pcgamer.com playstation.com xbox.com variety.com deadline.com hollywoodreporter.com
 torontofilmcritics.com firstshowing.net nintendo.com ea.com ubisoft.com
