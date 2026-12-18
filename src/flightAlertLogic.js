@@ -14,6 +14,10 @@ export function tripDates(trip){
 }
 const key=s=>String(s||'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const aliases={KR:['South Korea','Korea, South','Republic of Korea','Korea (South)'],TR:['Türkiye','Turkey'],TW:['Taiwan'],HK:['Hong Kong','Hong Kong SAR','Hong Kong and Macau'],GB:['United Kingdom','United Kingdom of Great Britain and Northern Ireland'],AE:['United Arab Emirates']};
+// Country-level public reference only; no private itinerary data. A fresh feed supersedes this dated snapshot.
+const lastVerifiedAdvisories={
+ IT:{level:2,levelText:'Level 2: Exercise increased caution',risk:'Terrorism risk. Stay aware of your surroundings and follow local guidance.',date:'September 10, 2026',url:'https://travel.state.gov/en/international-travel/travel-advisories/italy.html',verifiedOn:'December 17, 2026'}
+};
 const countryName=c=>new Intl.DisplayNames(['en'],{type:'region'}).of(c)||c;
 const fresh=(source,now,minutes)=>source?.ok===true&&Array.isArray(source.rows)&&Number.isFinite(Date.parse(source.checkedAt))&&now-Date.parse(source.checkedAt)<=minutes*60000&&Date.parse(source.checkedAt)<=now+120000;
 export const severityName={green:'Normal / no listed notice',yellow:'Review / unverified',red:'High-priority notice'};
@@ -33,8 +37,9 @@ export function tripAlerts(trip,data,now=Date.now()){
   const matches=stateFresh?data.state.rows.filter(r=>names.includes(key(r.country))&&[1,2,3,4].includes(r.level)):[];
   // If the source lists more than one matching name, select the more restrictive advisory.
   const matched=matches.sort((a,b)=>b.level-a.level)[0];
-  return {country:countryName(c),...matched,status:matched?(matched.level>=3?'red':matched.level===2?'yellow':'green'):'yellow'};
+  const fallback=!matched?lastVerifiedAdvisories[c]:null;
+  return {country:countryName(c),...(matched||fallback),...(fallback?{snapshot:true}:{}),status:matched?(matched.level>=3?'red':matched.level===2?'yellow':'green'):'yellow'};
  });
- const advisory={title:'Destination & transit advisories',status:advisoryRows.some(r=>r.status==='red')?'red':!countries.length?'green':advisoryRows.some(r=>r.status==='yellow')?'yellow':'green',headline:!countries.length?'No international stops listed':!stateFresh?'Advisories not verified':advisoryRows.some(r=>r.status==='red')?'High-priority country advisory':advisoryRows.some(r=>r.status==='yellow')?'Review destination precautions':'Normal precautions listed',rows:advisoryRows,checked:countries.length&&stateFresh?data.state.checkedAt:null};
+ const advisory={title:'Destination & transit advisories',status:advisoryRows.some(r=>r.status==='red')?'red':!countries.length?'green':advisoryRows.some(r=>r.status==='yellow')?'yellow':'green',headline:!countries.length?'No international stops listed':advisoryRows.length===1&&advisoryRows[0].levelText?advisoryRows[0].country+' · '+advisoryRows[0].levelText+(advisoryRows[0].snapshot?' (last verified)':''):!stateFresh?(advisoryRows.some(r=>r.snapshot)?'Review last-verified advisory; live source unavailable':'Advisories not verified'):advisoryRows.some(r=>r.status==='red')?'High-priority country advisory':advisoryRows.some(r=>r.status==='yellow')?'Review destination precautions':'Normal precautions listed',rows:advisoryRows,checked:countries.length&&stateFresh?data.state.checkedAt:null};
  return {faa,advisory,intl,codes,hasFlights:codes.length>0};
 }

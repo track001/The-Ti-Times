@@ -13,3 +13,25 @@ test('country advisory levels are explicit and incomplete matches are never gree
 test('State Department parser requires full table and validated links',()=>{const row=(i)=>'<tr><td><a href="/en/international-travel/country-information/country-'+i+'.html">Country '+i+'</a></td><td>Level 2: Exercise increased caution</td><td>CRIME (C)</td><td>01/01/2027</td></tr>';const html='<table>'+Array.from({length:110},(_,i)=>row(i)).join('')+'</table>';assert.equal(parseState(html,now).rows.length,110);const liveLayout=html.replaceAll('<td><a href','<th scope="row" data-label="Destination"><a href').replaceAll('</a></td>','</a></th>');assert.equal(parseState(liveLayout,now).rows.length,110);assert.throws(()=>parseState(row(1),now));assert.throws(()=>parseState(html.replaceAll('href="/','href="https://evil.example/'),now))});
 
 test('matches the official UK destination name',()=>{const uk={flights:[{from:'SEA',to:'LHR'}]};assert.equal(tripAlerts(uk,{state:{ok:true,checkedAt:stamp,rows:[{country:'United Kingdom of Great Britain and Northern Ireland',level:2}]}},now).advisory.rows[0].level,2)});
+
+test('Italy Level 2 fallback is dated, route-specific and superseded by live advisories',()=>{
+ const italy={flights:[{from:'ATL',to:'FCO'},{from:'FCO',to:'CTA'}]};
+ const fallback=tripAlerts(italy,null,now).advisory;
+ assert.equal(fallback.status,'yellow');
+ assert.match(fallback.headline,/Italy.*Level 2.*last verified/);
+ assert.equal(fallback.rows.length,1);
+ assert.equal(fallback.rows[0].snapshot,true);
+ assert.equal(fallback.rows[0].date,'September 10, 2026');
+ assert.equal(fallback.rows[0].verifiedOn,'December 17, 2026');
+ assert.equal(fallback.checked,null);
+ assert.equal(tripAlerts(trip,null,now).advisory.rows[0].snapshot,undefined);
+ const current=level=>({state:{ok:true,checkedAt:stamp,rows:[{country:'Italy',level,levelText:'Level '+level,date:'January 1, 2027',url:'https://travel.state.gov/'}]}});
+ for(const [level,status] of [[1,'green'],[2,'yellow'],[3,'red'],[4,'red']]){
+  const result=tripAlerts(italy,current(level),now).advisory;
+  assert.equal(result.status,status);
+  assert.equal(result.rows[0].snapshot,undefined);
+  assert.equal(result.rows[0].level,level);
+ }
+ assert.equal(tripAlerts(italy,current(1),now+16*60000).advisory.rows[0].snapshot,true);
+ assert.equal(tripAlerts(italy,{state:state()},now).advisory.rows[0].snapshot,true);
+});

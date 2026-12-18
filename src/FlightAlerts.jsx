@@ -39,9 +39,9 @@ export default function FlightAlerts({trip,now}){
  <p className="ft-muted">Current listed airport events only, including reported ground stops, delays, closures and disruptions. No matching notice does not rule out outages, other restrictions or future delays.</p>{link('https://nasstatus.faa.gov/','Official FAA NAS status')}
  </AlertCard>
  <AlertCard title={advisory.title} status={advisory.status} headline={advisory.headline}>
- {advisory.rows.map(r=><div key={r.country} className="ft-alert-row"><b className={'ft-alert-text-'+r.status}>{r.country} · {r.levelText||'Not verified'}</b>{r.risk&&<p>{r.risk}</p>}{r.date&&<small>Issued {r.date}</small>}{r.url&&link(r.url,'Official country advisory')}</div>)}
+ {advisory.rows.map(r=><div key={r.country} className="ft-alert-row"><b className={'ft-alert-text-'+r.status}>{r.country} · {r.levelText||'Not verified'}</b>{r.risk&&<p>{r.risk}</p>}{r.date&&<small>Issued {r.date}</small>}{r.snapshot&&<small>Last verified {r.verifiedOn}. Live advisory not confirmed; check the official page before travel.</small>}{r.url&&link(r.url,'Official country advisory')}</div>)}
  {advisory.checked&&<small>Source checked {stamp(advisory.checked)}</small>}
- <p className="ft-muted">Current State Department country levels for destinations and connections. Regional risks may differ. These are not airspace clearance or a forecast.</p>{link('https://travel.state.gov/en/international-travel/travel-advisories.html','Official travel advisories')}
+ <p className="ft-muted">State Department country advisories for destinations and connections. Dated references are labeled when a current source is unavailable. Regional risks may differ. These are not flight disruption notices or a forecast.</p>{link('https://travel.state.gov/en/international-travel/travel-advisories.html','Official travel advisories')}
  </AlertCard>
  <AlertCard title="Airline, aircraft & airspace" status="yellow" headline="Flight-specific confirmation needed">
  <p>Aircraft assignments, mechanical issues, cancellations, gate changes, airline IT outages, international airport disruption and overflight restrictions require confirmation for the actual service and operating date.</p>
