@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-18T00:45:42.585290+00:00",
-  "collectionStartedAt": "2026-12-18T00:45:28.709940+00:00",
+  "generatedAt": "2026-12-18T00:49:42.062157+00:00",
+  "collectionStartedAt": "2026-12-18T00:49:26.250117+00:00",
   "latestArticleAt": "2026-12-17T20:30:00+00:00",
   "successfulSources": 75,
   "totalSources": 76,
   "failedSources": [
     "UKClimbing news"
   ],
-  "rawArticleCount": 1254,
-  "clusteredStoryCount": 1184,
-  "storyCount": 73,
+  "rawArticleCount": 1244,
+  "clusteredStoryCount": 1177,
+  "storyCount": 72,
   "groupedStories": 8,
-  "duplicatesConsolidated": 70,
+  "duplicatesConsolidated": 67,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
-    "DoD · Space & Cyber": 9,
+    "DoD · Space & Cyber": 8,
     "Space & Aviation": 5,
     "Climbing": 20,
     "Entertainment": 10,
@@ -578,27 +578,6 @@
       "sourceCount": 1
     },
     {
-      "title": "SurgePoint Defense Ready: Where the CMMC Rule Stands Now Event Details",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ycU8ta1F5OV9qcXE2YWRzOFROLXM5QmRuSVRQd2pHaEVCdll1dEpvWFhUSzd6UG54TzhXLWVFcXdVRWNrQ0JCLTJIRWZRcXVMdzZwRzlRT1F6ay1ieUJJU1JlTDUyUQ?oc=5",
-      "source": "Products Finishing",
-      "summary": "SurgePoint Defense Ready: Where the CMMC Rule Stands Now Event Details Products Finishing",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-16T23:17:38+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "SurgePoint Defense Ready: Where the CMMC Rule Stands Now Event Details",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ycU8ta1F5OV9qcXE2YWRzOFROLXM5QmRuSVRQd2pHaEVCdll1dEpvWFhUSzd6UG54TzhXLWVFcXdVRWNrQ0JCLTJIRWZRcXVMdzZwRzlRT1F6ay1ieUJJU1JlTDUyUQ?oc=5",
-          "source": "Products Finishing",
-          "summary": "SurgePoint Defense Ready: Where the CMMC Rule Stands Now Event Details Products Finishing",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-16T23:17:38+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Air Force steps up logistics IT reviews after cloud breach",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUTBmZUZRelJBdll3LWVqZ2IxOUp6RkxxQ1A5SWFjbGI4VmU3azJkUjRQUHliWmlmRTIzbk1qalJRbXVlaU9CcF8wTTk5ZnNZMHdBRDdYU0djVDcxVHJ2aHVpRkdDSFZEcDZnSDlaVm1OMTVlZnJhajl4UXpIZDlaYUxCdzNHbVN4WDA3SHBvS0NqVzJ0Zk5XNDlaNlJTb2NCWUd6NEk0TGNLc2R1X2Y0Qg?oc=5",
       "source": "Federal News Network",
@@ -883,6 +862,27 @@
           "summary": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
           "category": "Climbing",
           "published": "2026-12-16T14:26:19+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "AttackIQ Achieves CMMC Level 2 Certification, Strengthening Its Federal and Defense Market Presence",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZ2NMN1F1QXdaZ1YwUVFvUHhMY2hLa21Idm90YkFXZmVzMjVUcTY4QmozWW9QOUdwalU5QXFmdFlsRTRWMzVPLVdLZS1aSFBMTWJxc2ZfV0RlckV4ZVViRVRjNFNOMjcyYXhtX0hBSWdiaGhxY0NiOXhQZGs5MW5GR1BFUTVCamhVcXB0RVZaZUJVLWpBTVE?oc=5",
+      "source": "Yahoo Finance",
+      "summary": "AttackIQ Achieves CMMC Level 2 Certification, Strengthening Its Federal and Defense Market Presence Yahoo Finance",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-16T14:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "AttackIQ Achieves CMMC Level 2 Certification, Strengthening Its Federal and Defense Market Presence",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZ2NMN1F1QXdaZ1YwUVFvUHhMY2hLa21Idm90YkFXZmVzMjVUcTY4QmozWW9QOUdwalU5QXFmdFlsRTRWMzVPLVdLZS1aSFBMTWJxc2ZfV0RlckV4ZVViRVRjNFNOMjcyYXhtX0hBSWdiaGhxY0NiOXhQZGs5MW5GR1BFUTVCamhVcXB0RVZaZUJVLWpBTVE?oc=5",
+          "source": "Yahoo Finance",
+          "summary": "AttackIQ Achieves CMMC Level 2 Certification, Strengthening Its Federal and Defense Market Presence Yahoo Finance",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-16T14:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -1583,15 +1583,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "Defense cybersecurity assessor challenges CMMC Phase 2 suspension",
-      "url": "https://www.meritalk.com/articles/cybersecurity-assessor-sues-dod-to-restore-cmmc-phase-2/",
-      "source": "MeriTalk",
-      "summary": "Cybersec Investments filed a lawsuit challenging the Pentagon's suspension of independent CMMC assessments. It seeks restoration of the requirements; the filing is not a court decision.",
-      "published": "2026-12-09T20:26:00Z",
-      "priority": "informational",
-      "category": "DoD · Space & Cyber"
     },
     {
       "title": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report",
