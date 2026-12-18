@@ -1,20 +1,21 @@
 {
-  "generatedAt": "2026-12-18T01:22:41.204018+00:00",
-  "collectionStartedAt": "2026-12-18T01:22:30.320863+00:00",
-  "latestArticleAt": "2026-12-17T20:30:00+00:00",
-  "successfulSources": 75,
+  "generatedAt": "2026-12-18T06:23:31.813662+00:00",
+  "collectionStartedAt": "2026-12-18T06:23:18.022965+00:00",
+  "latestArticleAt": "2026-12-18T05:21:43+00:00",
+  "successfulSources": 74,
   "totalSources": 76,
   "failedSources": [
-    "UKClimbing news"
+    "UKClimbing news",
+    "Gaming developer news"
   ],
-  "rawArticleCount": 1245,
-  "clusteredStoryCount": 1177,
-  "storyCount": 72,
+  "rawArticleCount": 1224,
+  "clusteredStoryCount": 1157,
+  "storyCount": 73,
   "groupedStories": 8,
-  "duplicatesConsolidated": 68,
+  "duplicatesConsolidated": 67,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
-    "Cyber & Tech": 19,
+    "Cyber & Tech": 20,
     "DoD · Space & Cyber": 8,
     "Space & Aviation": 5,
     "Climbing": 20,
@@ -23,6 +24,94 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "source": "The Hacker News",
+      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw...",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T05:21:43+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+          "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+          "source": "The Hacker News",
+          "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw...",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T05:21:43+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "source": "The Hacker News",
+      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of...",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T05:21:26+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+          "source": "The Hacker News",
+          "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of...",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T05:21:26+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "BitPrefill: W1.58A4 Tensor-Core Acceleration for Compute-Bound LLM Prefill",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBFSUxNUC1sSmppQWtJNnBUUzVTVWJ4cDIxX0JzOGRVZGtGRlhoaXR1WXk1MlJxdklOREcxbHRCZkh0dHR0d2ZZ?oc=5",
+      "source": "arXiv",
+      "summary": "BitPrefill: W1.58A4 Tensor-Core Acceleration for Compute-Bound LLM Prefill arXiv",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T01:00:52+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "BitPrefill: W1.58A4 Tensor-Core Acceleration for Compute-Bound LLM Prefill",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBFSUxNUC1sSmppQWtJNnBUUzVTVWJ4cDIxX0JzOGRVZGtGRlhoaXR1WXk1MlJxdklOREcxbHRCZkh0dHR0d2ZZ?oc=5",
+          "source": "arXiv",
+          "summary": "BitPrefill: W1.58A4 Tensor-Core Acceleration for Compute-Bound LLM Prefill arXiv",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T01:00:52+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "TRAILER: \"How To Train Your Dragon 2\"",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5senNWT05HNDlWM1JBVGlHRmpwWnZObnk3RTNBUkJQOUlxVFNvQ0JDbmgwQ04yVU56dUg2eWZiam5kbEpMR0pMTkFQSzAzM1MwWF93cDFMaU91N0Nmdk9xaGRwbl9lOV83cndtMEZHYkRJVjZV?oc=5",
+      "source": "Animation Scoop",
+      "feedSource": "How to Train Your Dragon film discovery",
+      "summary": "TRAILER: \"How To Train Your Dragon 2\" Animation Scoop",
+      "category": "Entertainment",
+      "published": "2026-12-18T00:08:13+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "TRAILER: \"How To Train Your Dragon 2\"",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5senNWT05HNDlWM1JBVGlHRmpwWnZObnk3RTNBUkJQOUlxVFNvQ0JDbmgwQ04yVU56dUg2eWZiam5kbEpMR0pMTkFQSzAzM1MwWF93cDFMaU91N0Nmdk9xaGRwbl9lOV83cndtMEZHYkRJVjZV?oc=5",
+          "source": "Animation Scoop",
+          "feedSource": "How to Train Your Dragon film discovery",
+          "summary": "TRAILER: \"How To Train Your Dragon 2\" Animation Scoop",
+          "category": "Entertainment",
+          "published": "2026-12-18T00:08:13+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "how-to-train-your-dragon"
+    },
     {
       "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
@@ -189,27 +278,6 @@
       "entertainmentTopic": "arrive bethesda packs pass six xbox"
     },
     {
-      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-      "source": "Federal Reserve",
-      "summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-      "category": "Finance",
-      "published": "2026-12-17T16:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-          "source": "Federal Reserve",
-          "summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-          "category": "Finance",
-          "published": "2026-12-17T16:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
       "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
       "source": "The Hacker News",
@@ -271,6 +339,27 @@
           "summary": "AI systems are getting better at finding and exploiting software flaws, changing the cybersecurity world in ways I haven’t seen in thirty years in the industry. While this is a big area of concern, it is also tremendously exciting and presents numerous areas of opportunities. On...",
           "category": "Cyber & Tech",
           "published": "2026-12-17T12:40:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQzZNOGxQdlZXZXU4WTRGYmZsR2pTR2lGNUF3OWV3ME15TnU5LWlrYXE0aFptSjJWY3otdEpmRTBHa3hRVWZRbWROQlQ0cG9lVWIyZlN1SFBER1VwNGdVQ3I1c1dxWTNHa1NWaGZjd0poWngtSXB5ZEN3ODhnbVA1YlUwemM4M1ZSdU1vdFBYWXIydkk2dTAzT1czdjlTcGJUVmdhRGlZblBELVlL?oc=5",
+      "source": "National Institute of Standards and Technology (.gov)",
+      "summary": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence National Institute of Standards and Technology (.gov)",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-17T12:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQzZNOGxQdlZXZXU4WTRGYmZsR2pTR2lGNUF3OWV3ME15TnU5LWlrYXE0aFptSjJWY3otdEpmRTBHa3hRVWZRbWROQlQ0cG9lVWIyZlN1SFBER1VwNGdVQ3I1c1dxWTNHa1NWaGZjd0poWngtSXB5ZEN3ODhnbVA1YlUwemM4M1ZSdU1vdFBYWXIydkk2dTAzT1czdjlTcGJUVmdhRGlZblBELVlL?oc=5",
+          "source": "National Institute of Standards and Technology (.gov)",
+          "summary": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence National Institute of Standards and Technology (.gov)",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-17T12:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -1127,52 +1216,6 @@
       "sourceCount": 3
     },
     {
-      "title": "Gerard Butler’s ‘How to Train Your Dragon 2’ Officially Changes Release Date",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWmtLYUNQdzk1UXA5cXpGVGN0YWxNRl84VThoWUpaMXB2blVkQUxzUnVIcWdtSVpXbDAzbURjd3FidTZHSkVyZm50ekFZajN1ZmFpX19vQUZyYzJRcWR2WkNjakctS2ROU1h4QkUxNUJnR1YtNXdyU2NpWG1wTW5ET3Bva2t5ZDQ?oc=5",
-      "source": "Collider",
-      "feedSource": "How to Train Your Dragon film discovery",
-      "summary": "Gerard Butler’s ‘How to Train Your Dragon 2’ Officially Changes Release Date Collider",
-      "category": "Entertainment",
-      "published": "2026-12-15T18:20:12+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Gerard Butler’s ‘How to Train Your Dragon 2’ Officially Changes Release Date",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWmtLYUNQdzk1UXA5cXpGVGN0YWxNRl84VThoWUpaMXB2blVkQUxzUnVIcWdtSVpXbDAzbURjd3FidTZHSkVyZm50ekFZajN1ZmFpX19vQUZyYzJRcWR2WkNjakctS2ROU1h4QkUxNUJnR1YtNXdyU2NpWG1wTW5ET3Bva2t5ZDQ?oc=5",
-          "source": "Collider",
-          "feedSource": "How to Train Your Dragon film discovery",
-          "summary": "Gerard Butler’s ‘How to Train Your Dragon 2’ Officially Changes Release Date Collider",
-          "category": "Entertainment",
-          "published": "2026-12-15T18:20:12+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "how-to-train-your-dragon"
-    },
-    {
-      "title": "Text Arena: LLM Rankings & AI Model Benchmarks",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9VQWw0WDdJbGszZHlOMVpNeWVyUVUwXzkxWjhhaWJuckFKN0pzM3V2MnVmQ0pCZlNuQnI2S2VOV0dxS1JpRVFMVnVjRQ?oc=5",
-      "source": "Arena AI",
-      "summary": "Text Arena: LLM Rankings & AI Model Benchmarks Arena AI",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-15T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Text Arena: LLM Rankings & AI Model Benchmarks",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9VQWw0WDdJbGszZHlOMVpNeWVyUVUwXzkxWjhhaWJuckFKN0pzM3V2MnVmQ0pCZlNuQnI2S2VOV0dxS1JpRVFMVnVjRQ?oc=5",
-          "source": "Arena AI",
-          "summary": "Text Arena: LLM Rankings & AI Model Benchmarks Arena AI",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-15T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Trend Micro discloses data breach after NemesIIS attacks",
       "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
       "source": "BleepingComputer",
@@ -1294,48 +1337,6 @@
           "category": "Cyber & Tech",
           "published": "2026-12-15T08:55:30+00:00",
           "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Official Windows Mailbird installer compromised to push malware",
-      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-      "source": "BleepingComputer",
-      "summary": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-14T20:59:49+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Official Windows Mailbird installer compromised to push malware",
-          "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-          "source": "BleepingComputer",
-          "summary": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-14T20:59:49+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBxLUZzd2pfTF9UT0tCRVFDbUpNeDI2UVFXZWV4OWNmWUtpZzFIYXlNR1lkMFhNRDB2dXJPdTVEdjNYZjU0bGtV?oc=5",
-      "source": "arXiv",
-      "summary": "RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving arXiv",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-14T10:30:40+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving",
-          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBxLUZzd2pfTF9UT0tCRVFDbUpNeDI2UVFXZWV4OWNmWUtpZzFIYXlNR1lkMFhNRDB2dXJPdTVEdjNYZjU0bGtV?oc=5",
-          "source": "arXiv",
-          "summary": "RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving arXiv",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-14T10:30:40+00:00",
-          "priority": "informational"
         }
       ],
       "sourceCount": 1
@@ -1622,6 +1623,27 @@
           "category": "AI & Emerging Technology",
           "published": "2026-12-09T08:00:00+00:00",
           "priority": "critical"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Federal Reserve likely to raise rates to keep up inflation fight",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OVFp6SmdwQXlhSlMxZDZQZzZiVDJHZzluU0lSWDRBSUo2UUpIWFd5TjdxajEzSUJ4QWh1YTlJZXlZRkNXVlVLdkZXcktWSWd5akxGQUNmeHpHNFZkaXpyTWoycks2UGdad3JuSHZ6Q21xZUNWRjZ30gF8QVVfeXFMT2lHZzdfYjlaQ3NmNFV6dkJIbUJrcWZGN00wTm1BVGVxS2tGbkd3YUpNd0pxZVJKdkFfM0taNS1QQ1oxVzZPTkkyUG95bjIwTzI4NS1EQ1ZTSzZEdzMtaDVlQWl6cEtiNXJDM210LWVWamVGelNJOFRZcjdjUg?oc=5",
+      "source": "The Hill",
+      "summary": "Federal Reserve likely to raise rates to keep up inflation fight The Hill",
+      "category": "Finance",
+      "published": "2026-12-08T08:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Federal Reserve likely to raise rates to keep up inflation fight",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OVFp6SmdwQXlhSlMxZDZQZzZiVDJHZzluU0lSWDRBSUo2UUpIWFd5TjdxajEzSUJ4QWh1YTlJZXlZRkNXVlVLdkZXcktWSWd5akxGQUNmeHpHNFZkaXpyTWoycks2UGdad3JuSHZ6Q21xZUNWRjZ30gF8QVVfeXFMT2lHZzdfYjlaQ3NmNFV6dkJIbUJrcWZGN00wTm1BVGVxS2tGbkd3YUpNd0pxZVJKdkFfM0taNS1QQ1oxVzZPTkkyUG95bjIwTzI4NS1EQ1ZTSzZEdzMtaDVlQWl6cEtiNXJDM210LWVWamVGelNJOFRZcjdjUg?oc=5",
+          "source": "The Hill",
+          "summary": "Federal Reserve likely to raise rates to keep up inflation fight The Hill",
+          "category": "Finance",
+          "published": "2026-12-08T08:00:00+00:00",
+          "priority": "informational"
         }
       ],
       "sourceCount": 1

@@ -1,74 +1,73 @@
 {
-  "generatedAt": "2026-12-18T01:22:42.023568+00:00",
+  "generatedAt": "2026-12-18T06:23:32.176830+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps",
-      "url": "http://arxiv.org/abs/2612.26952v1",
+      "title": "Privacy-Preserving Stream Joins",
+      "url": "http://arxiv.org/abs/2612.29270v1",
       "source": "arXiv preprint",
-      "published": "2026-12-16T16:54:08+00:00",
+      "published": "2026-12-17T17:58:13+00:00",
       "authors": [
-        "Jongyeop Kim",
-        "Chaeyeon Kim",
-        "Jeongwoo Park"
+        "Kajetan Maliszewski",
+        "Ioannis Demertzis",
+        "Volker Markl"
       ],
       "bullets": [
-        "Problem / context: The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs.",
-        "Method: To isolate and characterize this effect, we construct a bit-accurate MMA emulation framework that reproduces the internal accumulation arithmetic of commercial MMA units on CUDA cores and integrates directly into the vLLM inference...",
-        "Author-reported result: These results provide empirical grounds for standardizing MMA accumulation semantics in the OCP MX specification and offer concrete design-point targets for future low-precision MMA implementations."
+        "Problem / context: A growing number of cloud applications process sensitive streaming data.",
+        "Method: We formally define the unexplored problem of oblivious stream joins in secure environments and introduce the first configurable leakage framework for such operators over encrypted data.",
+        "Author-reported result: Compared to an ORAM-based instantiation of our framework, we achieve a significant performance improvement."
       ],
-      "summary": "The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone (all left as implementation-defined in the Open Compute...",
+      "summary": "A growing number of cloud applications process sensitive streaming data. Yet, the existing stream processing systems lack privacy-preserving operators, particularly joins. Despite using trusted hardware, these systems are vulnerable to access pattern attacks when executing on cloud infrastructure. We formally define the unexplored problem of oblivious...",
       "summaryType": "Extractive abstract highlights",
-      "score": 3
+      "score": 4
     },
     {
-      "title": "TrialCopilot: An agentic AI system for target trial emulation using real-world data",
-      "url": "http://arxiv.org/abs/2612.27064v1",
+      "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+      "url": "http://arxiv.org/abs/2612.29160v1",
       "source": "arXiv preprint",
-      "published": "2026-12-16T17:53:18+00:00",
+      "published": "2026-12-17T17:08:15+00:00",
       "authors": [
-        "Jonas Schröder",
-        "Jonas Schweisthal",
-        "Philip Heesen",
-        "Martin Bendszus",
-        "Stefan Feuerriegel"
+        "Zhixuan Liu",
+        "Ziyue Xu",
+        "Yixing Zhang",
+        "Zhuoyu Wu",
+        "Yufan Deng",
+        "Ruiyang Si",
+        "Kewei Zhang",
+        "Zhen Dong",
+        "Yuqi Su",
+        "Daquan Zhou"
       ],
       "bullets": [
-        "Problem / context: Real-world data offer substantial opportunities to generate evidence for clinical treatment decisions, particularly when randomized controlled trials (RCTs) are unavailable or infeasible.",
-        "Method: Here, we introduce TrialCopilot, an agentic artificial intelligence (AI) system that automates the design and execution of TTEs given a specified treatment comparison and outcome of interest.",
-        "Author-reported result: We evaluated TrialCopilot in two clinical applications using data from the Surveillance, Epidemiology, and End Results (SEER) Program (N = 81,106)."
+        "Problem / context: Personal AI assistants boost productivity, but cloud inference raises privacy concerns.",
+        "Method: Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data...",
+        "Author-reported result: These results show that large-scale personal AI can run locally while users retain control of their data."
       ],
-      "summary": "Real-world data offer substantial opportunities to generate evidence for clinical treatment decisions, particularly when randomized controlled trials (RCTs) are unavailable or infeasible. However, translating a clinical question into a rigorous target trial emulation (TTE) remains a complex and resource-intensive process, requiring careful decisions about...",
+      "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory...",
       "summaryType": "Extractive abstract highlights",
       "score": 2
     },
     {
-      "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
-      "url": "http://arxiv.org/abs/2612.27226v1",
+      "title": "Minimizing Thermal Variation Across System Components",
+      "url": "http://arxiv.org/abs/2612.29235v1",
       "source": "arXiv preprint",
-      "published": "2026-12-16T18:59:31+00:00",
+      "published": "2026-12-17T17:42:17+00:00",
       "authors": [
-        "Tingyi Yang",
-        "Yinghua Zhou",
-        "Hao Gu",
-        "Hao Dong",
-        "Maulik Bhatt",
-        "Thang Vu",
-        "Charles Ochoa",
-        "Rowan McAllister",
-        "Igor Vasiljevic",
-        "Vitor Guizilini",
-        "Junjie Ye",
-        "Yue Wang"
+        "Kaicheng Zhang",
+        "Seda Ogrenci-Memik",
+        "Gokhan Memik",
+        "Kazutomo Yoshii",
+        "Rajesh Sankaran",
+        "Pete Beckman"
       ],
       "bullets": [
-        "Problem / context: Humans often experience daily events without knowing which details a later request will need.",
-        "Method: To study this problem, we introduce MOSAIC, a benchmark that pairs a shared history and starting state with different later instructions, along with ground-truth annotations of the relevant events.",
-        "Author-reported result: Experiments show that full-history conditioning works for simple tasks, whereas temporal, relational, and trajectory tasks benefit from selective recall."
+        "Problem / context: Thermal overheating is a serious concern in modern supercomputing systems.",
+        "Method: We then develop a model to characterize the thermal behavior of a complex system using various machine learning methods.",
+        "Author-reported result: On a two node configuration, these models achieve 72.5% and 78.8% success rates in their predictions, respectively."
       ],
-      "summary": "Humans often experience daily events without knowing which details a later request will need. Motivated by this, we formulate late-bound manipulation, where a robot collects experience before receiving its task instruction. In this setting, the current observation alone is insufficient, and only a task-dependent part of history is useful. Existing memory...",
+      "summary": "Thermal overheating is a serious concern in modern supercomputing systems. Elevated temperature levels reduce the reliability and the lifetime of the underlying hardware and increase their power consumption. Previous studies on mitigating thermal hotspots at the hardware and runtime system levels have typically used approaches that trade off performance for...",
       "summaryType": "Extractive abstract highlights",
       "score": 1
     }
