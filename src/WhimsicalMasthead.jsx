@@ -22,6 +22,15 @@ export function StorybookLamp(){
  </span>;
 }
 
+// A tiny original falling-block puzzle ornament, purely decorative.
+export function FallingBlocks(){
+ return <span className="ti-block-well" aria-hidden="true">
+   <span className="ti-block-stack">{[0,1,3,4].map((x,i)=><i key={x} style={{left:x*20+'%', '--tile-color':i<2?'#83ae9e':'#bf93a8'}}/>)}</span>
+   <span className="ti-block-drop"><i/><i/><i/></span>
+   <span className="ti-block-clear"/>
+ </span>;
+}
+
 // Independent, short walks with long pauses. Zones keep the little flock spread out.
 const pastures=[{start:.16,min:.015,max:.32,depth:4},{start:.50,min:.34,max:.66,depth:9},{start:.79,min:.68,max:.985,depth:5}];
 const between=(min,max)=>min+Math.random()*(max-min);

@@ -128,6 +128,8 @@ def main():
                         try:
                             navigate(page, route)
                             check_width(page, f"{width}px {route}")
+                            if TI:
+                                expect(page.locator(".ti-block-well")).to_be_visible()
                             if route == "Restaurants of the Week":
                                 check_dining(page, width)
                             print(f"PASS {width}px {route}", flush=True)

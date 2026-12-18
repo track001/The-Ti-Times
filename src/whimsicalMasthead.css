@@ -65,3 +65,20 @@
 @keyframes ti-pasture-glimmer{0%,100%{opacity:.75}45%{opacity:.93}65%{opacity:.82}}
 @media(max-width:650px){.ti-pasture-lantern:nth-child(4){display:none}}
 @media(prefers-reduced-motion:reduce){.ti-pasture-lantern-glow{animation:none}}
+
+/* A quiet, five-column falling-block nod in the newspaper masthead. */
+.ti-title-line { display:flex; align-items:center; gap:clamp(6px,1.5vw,18px); max-width:100%; }
+.ti-title-line h1 { min-width:0; }
+.ti-block-well { --tile:20%; position:relative; display:block; flex:0 0 clamp(30px,4.4vw,53px); width:clamp(30px,4.4vw,53px); aspect-ratio:5/6; overflow:hidden; border:1px solid #c7b8d15c; border-radius:4px; background-color:#17243280; background-image:linear-gradient(to right,#d5c8d91c 1px,transparent 1px),linear-gradient(to bottom,#d5c8d91c 1px,transparent 1px); background-size:20% 16.6667%; pointer-events:none; }
+.ti-block-stack { position:absolute; inset:0; animation:ti-block-stack 13s infinite; }
+.ti-block-well i { position:absolute; display:block; box-sizing:border-box; width:20%; height:16.6667%; border:1px solid #f2e4d164; border-radius:1px; background:var(--tile-color,#ddba80); box-shadow:inset 0 0 2px #f6e5cf64; }
+.ti-block-stack i { bottom:0; }
+.ti-block-drop { position:absolute; inset:0; animation:ti-block-fall 13s infinite; }
+.ti-block-drop i:nth-child(1) { left:40%; top:0; }
+.ti-block-drop i:nth-child(2) { left:60%; top:0; }
+.ti-block-drop i:nth-child(3) { left:40%; top:16.6667%; }
+.ti-block-clear { position:absolute; bottom:0; width:100%; height:16.6667%; background:#ead6a4; opacity:0; animation:ti-block-clear 13s infinite; }
+@keyframes ti-block-fall { 0%,8%{transform:translateY(0);opacity:1} 34%,48%{transform:translateY(66.6667%);opacity:1} 52%,94%{transform:translateY(66.6667%);opacity:0} 95%,100%{transform:translateY(0);opacity:0} }
+@keyframes ti-block-stack { 0%,48%{opacity:1} 52%,94%{opacity:0} 100%{opacity:1} }
+@keyframes ti-block-clear { 0%,44%,55%,100%{opacity:0} 49%{opacity:.65} }
+@media(prefers-reduced-motion:reduce) { .ti-block-well * { animation:none!important; } }

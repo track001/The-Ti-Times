@@ -11,7 +11,7 @@ import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,returningAccountTab,rememberAccountTab,returningFromWhiteboardOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync,{GoogleButton} from './DeskSync.jsx';
-import {StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
+import {FallingBlocks,StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
 import ManualDeskLink from './ManualDeskLink.jsx';
 import {sameDeskURL,findExistingLink,savedReadingTopic} from './deskLinks.js';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
@@ -1404,7 +1404,7 @@ function App() {
         <div className="hero-content">
           {tab==="Feed"&&<div className="eyebrow masthead-label">PERSONAL PROJECT / EST. 2026</div>}
 
-          <h1>{displayTitle(config.title)}</h1>
+          <div className="ti-title-line"><h1>{displayTitle(config.title)}</h1><FallingBlocks/></div>
 
           {tab==="Feed"&&<p className="intro">{displayProse(config.description)}</p>}
 
