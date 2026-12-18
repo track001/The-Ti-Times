@@ -186,3 +186,17 @@ export const listWhiteboardGallery=(owner,offset=0,limit=13)=>galleryCall(owner,
 export const saveWhiteboardDrawing=(owner,{image_png,thumbnail})=>{galleryFilter(owner);return galleryCall(owner,'/rest/v1/newspaper_whiteboard_gallery','POST',{user_id:owner,newspaper:SITE,image_png,thumbnail})};
 export const loadWhiteboardDrawing=async(owner,id)=>(await galleryCall(owner,galleryFilter(owner)+'&id=eq.'+encodeURIComponent(id)+'&select=id,created_at,image_png&limit=1'))?.[0]||null;
 export const deleteWhiteboardDrawing=(owner,id)=>galleryCall(owner,galleryFilter(owner)+'&id=eq.'+encodeURIComponent(id),'DELETE');
+
+// A dedicated, RLS-protected shared wishlist; never change private desk policies.
+export async function loadDiningAccess(){
+  return (await request('/rest/v1/rpc/newspaper_dining_access','POST',{}))===true;
+}
+export function loadSharedRestaurants(){
+  return request('/rest/v1/newspaper_dining_wishlist?select=restaurant_key,created_at&order=created_at.desc');
+}
+export async function writeSharedRestaurant(key,saved){
+  if(saved){
+    try{await request('/rest/v1/newspaper_dining_wishlist','POST',{restaurant_key:key})}
+    catch(e){if(e.status!==409)throw e}
+  }else await request('/rest/v1/newspaper_dining_wishlist?restaurant_key=eq.'+encodeURIComponent(key),'DELETE');
+}

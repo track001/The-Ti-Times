@@ -71,3 +71,14 @@
 .dining-confirm { margin:10px 0; }
 .dining-calendar-form button:disabled { opacity:.5; cursor:not-allowed; }
 @media(max-width:380px){.dining-form-grid{grid-template-columns:minmax(0,1fr)}}
+
+.dining-wishlist-status { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 13px; border:1px solid #b3ccaa52; border-radius:11px; background:var(--surface,#1c2229); margin:12px 0; }
+.dining-wishlist-status > div { flex:1; min-width:170px; }
+.dining-wishlist-status strong { font-size:.87rem; color:#cfdfc6; }
+.dining-wishlist-status p { margin:2px 0; font-size:.77rem; line-height:1.45; }
+.dining-wishlist-status button,.dining-wishlist-heading button { padding:6px 9px; font-size:.77rem; }
+.dining-wishlist-count { color:#cfdfc6; font-size:.77rem; white-space:nowrap; }
+.dining-preview .dining-saved-chip { color:#d9e8bc; background:#a3c38d26; }
+.dining-wishlist-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.dining-wishlist-heading h2 { margin:0; font-size:1.15rem; }
+.dining-wishlist-desk { margin:18px 0 26px; }
