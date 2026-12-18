@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-17T23:14:38.907999+00:00",
-  "collectionStartedAt": "2026-12-17T23:14:24.819145+00:00",
+  "generatedAt": "2026-12-18T00:45:42.585290+00:00",
+  "collectionStartedAt": "2026-12-18T00:45:28.709940+00:00",
   "latestArticleAt": "2026-12-17T20:30:00+00:00",
-  "successfulSources": 72,
-  "totalSources": 73,
+  "successfulSources": 75,
+  "totalSources": 76,
   "failedSources": [
     "UKClimbing news"
   ],
-  "rawArticleCount": 1364,
-  "clusteredStoryCount": 1292,
-  "storyCount": 71,
-  "groupedStories": 10,
-  "duplicatesConsolidated": 72,
+  "rawArticleCount": 1254,
+  "clusteredStoryCount": 1184,
+  "storyCount": 72,
+  "groupedStories": 8,
+  "duplicatesConsolidated": 70,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
-    "DoD · Space & Cyber": 7,
+    "DoD · Space & Cyber": 8,
     "Space & Aviation": 5,
     "Climbing": 20,
     "Entertainment": 10,
@@ -39,27 +39,6 @@
           "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
           "category": "Finance",
           "published": "2026-12-17T20:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB",
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSHlVODFCR3FtUDV5aVZnX21ETGlaNnpNekw5ZDd3TUIwa2R0UUhIU0VRaTRPVWNYRlFKR2tzcE9EMVdBUEE5SEJTczJ3M3A1SEhtYVJjYUhHSGRickNKVXBvQXFCUi00Ql9rdnBNWVJmUmkyZHc1NXRNYkVOYk1lWC0tYU41d0tSdzFxNDhjZjVnOXlpOWZROWxLSzAtQ2dzMEptLTFFV3pJSkFobm10TXA2aU9tZGY1VnJIelBoc0sxcVR3Q3hQdHJxVUJrQThJX282aTF6REk4X0VqZ1FiSlJ6LWM1ZEU?oc=5",
-      "source": "Vandenberg Space Force Base (.mil)",
-      "summary": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB Vandenberg Space Force Base (.mil)",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-17T19:34:58+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSHlVODFCR3FtUDV5aVZnX21ETGlaNnpNekw5ZDd3TUIwa2R0UUhIU0VRaTRPVWNYRlFKR2tzcE9EMVdBUEE5SEJTczJ3M3A1SEhtYVJjYUhHSGRickNKVXBvQXFCUi00Ql9rdnBNWVJmUmkyZHc1NXRNYkVOYk1lWC0tYU41d0tSdzFxNDhjZjVnOXlpOWZROWxLSzAtQ2dzMEptLTFFV3pJSkFobm10TXA2aU9tZGY1VnJIelBoc0sxcVR3Q3hQdHJxVUJrQThJX282aTF6REk4X0VqZ1FiSlJ6LWM1ZEU?oc=5",
-          "source": "Vandenberg Space Force Base (.mil)",
-          "summary": "Air Force Space Acquisition and Integration Leadership visits Vandenberg SFB Vandenberg Space Force Base (.mil)",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-17T19:34:58+00:00",
           "priority": "informational"
         }
       ],
@@ -599,6 +578,48 @@
       "sourceCount": 1
     },
     {
+      "title": "SurgePoint Defense Ready: Where the CMMC Rule Stands Now Event Details",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ycU8ta1F5OV9qcXE2YWRzOFROLXM5QmRuSVRQd2pHaEVCdll1dEpvWFhUSzd6UG54TzhXLWVFcXdVRWNrQ0JCLTJIRWZRcXVMdzZwRzlRT1F6ay1ieUJJU1JlTDUyUQ?oc=5",
+      "source": "Products Finishing",
+      "summary": "SurgePoint Defense Ready: Where the CMMC Rule Stands Now Event Details Products Finishing",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-16T23:17:38+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "SurgePoint Defense Ready: Where the CMMC Rule Stands Now Event Details",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ycU8ta1F5OV9qcXE2YWRzOFROLXM5QmRuSVRQd2pHaEVCdll1dEpvWFhUSzd6UG54TzhXLWVFcXdVRWNrQ0JCLTJIRWZRcXVMdzZwRzlRT1F6ay1ieUJJU1JlTDUyUQ?oc=5",
+          "source": "Products Finishing",
+          "summary": "SurgePoint Defense Ready: Where the CMMC Rule Stands Now Event Details Products Finishing",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-16T23:17:38+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Air Force steps up logistics IT reviews after cloud breach",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUTBmZUZRelJBdll3LWVqZ2IxOUp6RkxxQ1A5SWFjbGI4VmU3azJkUjRQUHliWmlmRTIzbk1qalJRbXVlaU9CcF8wTTk5ZnNZMHdBRDdYU0djVDcxVHJ2aHVpRkdDSFZEcDZnSDlaVm1OMTVlZnJhajl4UXpIZDlaYUxCdzNHbVN4WDA3SHBvS0NqVzJ0Zk5XNDlaNlJTb2NCWUd6NEk0TGNLc2R1X2Y0Qg?oc=5",
+      "source": "Federal News Network",
+      "summary": "Air Force steps up logistics IT reviews after cloud breach Federal News Network",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-16T22:27:21+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Air Force steps up logistics IT reviews after cloud breach",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUTBmZUZRelJBdll3LWVqZ2IxOUp6RkxxQ1A5SWFjbGI4VmU3azJkUjRQUHliWmlmRTIzbk1qalJRbXVlaU9CcF8wTTk5ZnNZMHdBRDdYU0djVDcxVHJ2aHVpRkdDSFZEcDZnSDlaVm1OMTVlZnJhajl4UXpIZDlaYUxCdzNHbVN4WDA3SHBvS0NqVzJ0Zk5XNDlaNlJTb2NCWUd6NEk0TGNLc2R1X2Y0Qg?oc=5",
+          "source": "Federal News Network",
+          "summary": "Air Force steps up logistics IT reviews after cloud breach Federal News Network",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-16T22:27:21+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PODJRWDhrVlpZVkFUc3ZiZkswNXlvamFFbWJPTjlyYVFDZFdrM2toOF9SampJYXY2SnVPWFlablROM3F5enh3bFFqTHBBSXZQc1hWV0h1bC1mX0lwU2YxcW1hY2VpaTJHcTQ3UXdQMmo?oc=5",
       "source": "Vertical-Life | Climbing",
@@ -820,6 +841,31 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "The Hunger Games Officially Sets Brand-New 6-Part Release",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lcE43dm1yMDRNR0ZGZEZYQ1BXeDFZTTNmS3d4RGkwMnNVTDNxRFdpalFCWm1iVjM5dEVad3JGU3pySzF4RUI1RFRjYnA3alZkamx2ZmV6cklYSFZ3V0JrUWRlcXFpb3hOc2dxRlJZUUg?oc=5",
+      "source": "Collider",
+      "feedSource": "Hunger Games film discovery",
+      "summary": "The Hunger Games Officially Sets Brand-New 6-Part Release Collider",
+      "category": "Entertainment",
+      "published": "2026-12-16T14:31:12+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The Hunger Games Officially Sets Brand-New 6-Part Release",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lcE43dm1yMDRNR0ZGZEZYQ1BXeDFZTTNmS3d4RGkwMnNVTDNxRFdpalFCWm1iVjM5dEVad3JGU3pySzF4RUI1RFRjYnA3alZkamx2ZmV6cklYSFZ3V0JrUWRlcXFpb3hOc2dxRlJZUUg?oc=5",
+          "source": "Collider",
+          "feedSource": "Hunger Games film discovery",
+          "summary": "The Hunger Games Officially Sets Brand-New 6-Part Release Collider",
+          "category": "Entertainment",
+          "published": "2026-12-16T14:31:12+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "hunger-games"
     },
     {
       "title": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags",
@@ -1190,6 +1236,27 @@
       "sourceCount": 1
     },
     {
+      "title": "Small Factories Struggle to Meet Defense Department Cyber Standards",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSE9JTzhTMW04MUt0eEkxaXRXODlGVzZfVHV6V0NSS1ZwX2Q5VEtBS2dQdDcxRm1yeFBFSlN1bm04ak81bGkxYzJGR0JEMVk5NFJGM05IcmVRNEJ2V0kwWEt2dy1XdUdxRE1oVHpqRmdyUy02Q1FZZHJZSTFYZzZCZGk1dmxZODNYUG9VX2tFaHpQdXZJZG8zWg?oc=5",
+      "source": "The New York Times",
+      "summary": "Small Factories Struggle to Meet Defense Department Cyber Standards The New York Times",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-15T10:01:20+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Small Factories Struggle to Meet Defense Department Cyber Standards",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSE9JTzhTMW04MUt0eEkxaXRXODlGVzZfVHV6V0NSS1ZwX2Q5VEtBS2dQdDcxRm1yeFBFSlN1bm04ak81bGkxYzJGR0JEMVk5NFJGM05IcmVRNEJ2V0kwWEt2dy1XdUdxRE1oVHpqRmdyUy02Q1FZZHJZSTFYZzZCZGk1dmxZODNYUG9VX2tFaHpQdXZJZG8zWg?oc=5",
+          "source": "The New York Times",
+          "summary": "Small Factories Struggle to Meet Defense Department Cyber Standards The New York Times",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-15T10:01:20+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
       "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
       "source": "The Hacker News",
@@ -1230,45 +1297,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "Members of National Conference of State Legislatures visit Peterson Space Force Base [Image 1 of 4]",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYTVHN0xWTXZiTENlck1VWGR2TDI2X2M2OGxYY3Q4dmQzQXFHT0NyV2dONWZicWFlT0VlUUROT200Z3N5b2FWc3RaWWNKZUtiVVlDZVFsMzFsS1VpSkpXQzJZRjhROEMyc2d2czVwR1o5Rmc5UlNiNDJsb0M1aTJCOUcwZTU1UndGQm83Z05PbWZnWHRDUEc4ZGNXWVRITXNwMmtRa2Q3YkszSlh5VE1KQzk0SW1aV3pCb2c?oc=5",
-      "source": "DVIDS",
-      "summary": "Members of National Conference of State Legislatures visit Peterson Space Force Base [Image 1 of 4] DVIDS",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-14T21:25:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Members of National Conference of State Legislatures visit Peterson Space Force Base [Image 1 of 4]",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYTVHN0xWTXZiTENlck1VWGR2TDI2X2M2OGxYY3Q4dmQzQXFHT0NyV2dONWZicWFlT0VlUUROT200Z3N5b2FWc3RaWWNKZUtiVVlDZVFsMzFsS1VpSkpXQzJZRjhROEMyc2d2czVwR1o5Rmc5UlNiNDJsb0M1aTJCOUcwZTU1UndGQm83Z05PbWZnWHRDUEc4ZGNXWVRITXNwMmtRa2Q3YkszSlh5VE1KQzk0SW1aV3pCb2c?oc=5",
-          "source": "DVIDS",
-          "summary": "Members of National Conference of State Legislatures visit Peterson Space Force Base [Image 1 of 4] DVIDS",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-14T21:25:00+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Members of National Conference of State Legislatures visit Peterson Space Force Base [Image 2 of 4]",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObTZMWGt0NXRoTUotbEtia0FrOGJyQmNvTzJaWDAtd2MybkdNc1ViZ1VLWXVwZWlYcWxDLUxuRjM1Y25SRktOd2hGWE9CaGVCRm9ZR0NTOXdiRjN3Mk1NanlHWGxpaUUzeDQxMVREdHU2T3ptallvNExJWWk1ODdNVHV0LWRwTmE2WktRdmJGR21rZW9MZS10MGU0dlhpXzN5VnVGdU5fM3NUY2FkenRyUVljdHc0RVprckE?oc=5",
-          "source": "DVIDS",
-          "summary": "Members of National Conference of State Legislatures visit Peterson Space Force Base [Image 2 of 4] DVIDS",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-14T21:25:00+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Members of National Conference of State Legislatures visit Peterson Space Force Base [Image 4 of 4]",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYnBuN1Z3Ym9QTWZXX0s5a3hWT1FlcHFpVTlhRWZTcHVQb0tVV1VlZy10SnY5cW9zaFNrQ2pveEFScVdkOUpoVXY4aDZHSmRjYXg1Q0RCLUpyS0RZdHBZSU9POVhzM09QYXFKaXhUTkNDU1NBcXVhOXlhNkNUQlRnZkNlaFVQSmQ4OGdTaEtYaUxvRmU3SEJRMVozcm5wc3diWWdrbFM4WHk1aU4wSFdYOUdqcEdJNzgtMEE?oc=5",
-          "source": "DVIDS",
-          "summary": "Members of National Conference of State Legislatures visit Peterson Space Force Base [Image 4 of 4] DVIDS",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-14T21:25:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 3
     },
     {
       "title": "Official Windows Mailbird installer compromised to push malware",
@@ -1336,31 +1364,6 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "you-can-see-everything"
-    },
-    {
-      "title": "‘Zero A.D.’ ends Hunger Games’ three-week box office lead",
-      "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
-      "source": "Associated Press",
-      "feedSource": "Major movies film discovery",
-      "summary": "The AP reported that Zero A.D. displaced Sunrise on the Reaping at the domestic box office after the Hunger Games prequel led for three weeks.",
-      "category": "Entertainment",
-      "published": "2026-12-13T17:57:40+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "‘Zero A.D.’ ends Hunger Games’ three-week box office lead",
-          "url": "https://apnews.com/article/8fba3f81d81f5d8bc26acfedf1820378",
-          "source": "Associated Press",
-          "feedSource": "Major movies film discovery",
-          "summary": "The AP reported that Zero A.D. displaced Sunrise on the Reaping at the domestic box office after the Hunger Games prequel led for three weeks.",
-          "category": "Entertainment",
-          "published": "2026-12-13T17:57:40+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "hunger-games"
     },
     {
       "title": "On this day in space! Dec. 12, 1967: NASA preps Pioneer 8 spacecraft to launch on a mission to study the sun",
@@ -1435,43 +1438,67 @@
       "sourceCount": 2
     },
     {
+      "title": "National Academies report comes out against establishing a new cyber-focused military service",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVXVjQjBNSno4MjhFWEp4djB0MGFxajl2c1I2T2NvYjFNMHNwQm9ZbHBUNDVQTG05VU1mMmhzQjlDTWRXUVJKVFh0RXlVQWNMa3J1bFZRUTZUZ3ZVdEtTWGdJaGpIMmpMc1hKdG5Pc2hZV2Y3ZWpycFN2enNxcEtSOUdPSnR2MGRa?oc=5",
+      "source": "DefenseScoop",
+      "summary": "National Academies report comes out against establishing a new cyber-focused military service DefenseScoop",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-11T16:20:27+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "National Academies report comes out against establishing a new cyber-focused military service",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVXVjQjBNSno4MjhFWEp4djB0MGFxajl2c1I2T2NvYjFNMHNwQm9ZbHBUNDVQTG05VU1mMmhzQjlDTWRXUVJKVFh0RXlVQWNMa3J1bFZRUTZUZ3ZVdEtTWGdJaGpIMmpMc1hKdG5Pc2hZV2Y3ZWpycFN2enNxcEtSOUdPSnR2MGRa?oc=5",
+          "source": "DefenseScoop",
+          "summary": "National Academies report comes out against establishing a new cyber-focused military service DefenseScoop",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-11T16:20:27+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "Pentagon cyber strategy reportedly approved, public release uncertain",
       "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
       "source": "Defense One",
       "summary": "Defense One reports that a classified cyber strategy was approved, citing two unnamed sources. Whether an unclassified version will be published is unknown.",
-      "published": "2026-12-11T00:00:00Z",
-      "priority": "informational",
-      "category": "DoD · Space & Cyber"
-    },
-    {
-      "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUmtzR041bjRTWU1wS1oxNW5ISTljVGowbTlNbVRhVHhlenZHR0xQUEtVOEgxaS1iaVFTOXN4UGl3a2F4bWJWUWIwdTd3Vko1VWROTjlnR1VGOTlYbkRZbFB0cXJWdlppcVZWQkRvMm5EMDVFR3VDS0Jxa0F5RHJORmdIdlotZ0dwdUtWNnJlRVFwOEFaZDlmX09DMXZVMHJyOHM5YS1iSW1LTU5nd3F1SUZGY0prTlZWMHc?oc=5",
-      "source": "The University of Alabama in Huntsville (UAH)",
-      "summary": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11 The University of Alabama in Huntsville (UAH)",
       "category": "DoD · Space & Cyber",
-      "published": "2026-12-10T19:30:54+00:00",
+      "published": "2026-12-11T00:00:00Z",
       "priority": "informational",
       "sources": [
         {
-          "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUmtzR041bjRTWU1wS1oxNW5ISTljVGowbTlNbVRhVHhlenZHR0xQUEtVOEgxaS1iaVFTOXN4UGl3a2F4bWJWUWIwdTd3Vko1VWROTjlnR1VGOTlYbkRZbFB0cXJWdlppcVZWQkRvMm5EMDVFR3VDS0Jxa0F5RHJORmdIdlotZ0dwdUtWNnJlRVFwOEFaZDlmX09DMXZVMHJyOHM5YS1iSW1LTU5nd3F1SUZGY0prTlZWMHc?oc=5",
-          "source": "The University of Alabama in Huntsville (UAH)",
-          "summary": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11 The University of Alabama in Huntsville (UAH)",
+          "title": "Pentagon cyber strategy reportedly approved, public release uncertain",
+          "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
+          "source": "Defense One",
+          "summary": "Defense One reports that a classified cyber strategy was approved, citing two unnamed sources. Whether an unclassified version will be published is unknown.",
           "category": "DoD · Space & Cyber",
-          "published": "2026-12-10T19:30:54+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 14",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZ0Z1bnhNYW8xeWt1TVhwV0owdDdENmJlREVadTVBS1Y5RjJ1RXljd3dhZm4xWmhoandQOU54MklTTFdfaS1ERDZ4ektYRk0yLVBUeWF3ZllldjFXSTRYVHJIX2NtTU1TekthSDJfRG93VFgyWEhhQ3FYQk45TmFoeG1PV2JBcll6cl9KRVNBRTE3NW5jU1NZdHpXalZFRlNSclNocjMxdEFMSFVqa1pnX19Yd0U2b2RH?oc=5",
-          "source": "The University of Alabama in Huntsville (UAH)",
-          "summary": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 14 The University of Alabama in Huntsville (UAH)",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-10T19:23:17+00:00",
+          "published": "2026-12-11T00:00:00Z",
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 1
+    },
+    {
+      "title": "Senators press Davies on cyber staffing, spending amid AI concerns",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTFlQNWE0NWw0SFh6dmdFUWJob1RsNW1QOGp2VTNPc2g5ME9OQmI2aU1FalpMUVAxQzJxMklVc2NwMFZid3c5NEt6T3lnT0VRVVFkYzNteGk4TVV4N2JnSi11a2NIU01GdDJPZnEzd19VcjJjSWtPTnFVbnA2cHplby1zVllNQ0lDbGh0bTdVX0t1bEVtRUVrX2VuckpZQlNCMF9OQTZocXdtSnpRV3BiVzF5TktRdlBvMlpR?oc=5",
+      "source": "Federal News Network",
+      "summary": "Senators press Davies on cyber staffing, spending amid AI concerns Federal News Network",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-10T21:16:32+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Senators press Davies on cyber staffing, spending amid AI concerns",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTFlQNWE0NWw0SFh6dmdFUWJob1RsNW1QOGp2VTNPc2g5ME9OQmI2aU1FalpMUVAxQzJxMklVc2NwMFZid3c5NEt6T3lnT0VRVVFkYzNteGk4TVV4N2JnSi11a2NIU01GdDJPZnEzd19VcjJjSWtPTnFVbnA2cHplby1zVllNQ0lDbGh0bTdVX0t1bEVtRUVrX2VuckpZQlNCMF9OQTZocXdtSnpRV3BiVzF5TktRdlBvMlpR?oc=5",
+          "source": "Federal News Network",
+          "summary": "Senators press Davies on cyber staffing, spending amid AI concerns Federal News Network",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-10T21:16:32+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
     },
     {
       "title": "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert",
@@ -1558,13 +1585,25 @@
       "sourceCount": 1
     },
     {
-      "title": "Defense cybersecurity assessor challenges CMMC Phase 2 suspension",
-      "url": "https://www.meritalk.com/articles/cybersecurity-assessor-sues-dod-to-restore-cmmc-phase-2/",
-      "source": "MeriTalk",
-      "summary": "Cybersec Investments filed a lawsuit challenging the Pentagon's suspension of independent CMMC assessments. It seeks restoration of the requirements; the filing is not a court decision.",
-      "published": "2026-12-09T20:26:00Z",
+      "title": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPSHh6LTJpRVJzQ2J2V2pnc2l5TnJnSWN2NHpFckhjcm9kMDdZaGtrNi1fbU5qRWxHOFQyNEZFamxfLUFSXzJZcUc5WTA4LVgyQ0tNdjFWdUlZbUJxMEpXSGlrY2tBakJiV0NHMFBZV1dpZTRIanpuTEJaUXV5UVFkNnZEdVVXSm44UFI4bFhQc3R3MWpBRTk5dWdlblZQY1NvbkE3WW9YRHF5OHlEbHVmMC12SDFvX0hCQkdwV1MtZ2hJR2lfRDFfeVljaVE3bTdBYWJuNXFleTZBVnJRc1h3?oc=5",
+      "source": "USA Today",
+      "summary": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report USA Today",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-09T13:04:04+00:00",
       "priority": "informational",
-      "category": "DoD · Space & Cyber"
+      "sources": [
+        {
+          "title": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPSHh6LTJpRVJzQ2J2V2pnc2l5TnJnSWN2NHpFckhjcm9kMDdZaGtrNi1fbU5qRWxHOFQyNEZFamxfLUFSXzJZcUc5WTA4LVgyQ0tNdjFWdUlZbUJxMEpXSGlrY2tBakJiV0NHMFBZV1dpZTRIanpuTEJaUXV5UVFkNnZEdVVXSm44UFI4bFhQc3R3MWpBRTk5dWdlblZQY1NvbkE3WW9YRHF5OHlEbHVmMC12SDFvX0hCQkdwV1MtZ2hJR2lfRDFfeVljaVE3bTdBYWJuNXFleTZBVnJRc1h3?oc=5",
+          "source": "USA Today",
+          "summary": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report USA Today",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-09T13:04:04+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
     },
     {
       "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
@@ -1609,22 +1648,25 @@
       "sourceCount": 1
     },
     {
-      "title": "Air Force cloud breach raises questions about zero-trust implementation",
-      "url": "https://www.c4isrnet.com/battlefield-tech/2026/12/03/us-air-force-cloud-breach-underscores-risks-ahead-of-2027-zero-trust-deadline/",
-      "source": "C4ISRNET",
-      "summary": "Reporting on a reported Cloud One breach examines zero trust as a continuous security practice rather than a one-time compliance checklist ahead of the military's 2027 target.",
-      "published": "2026-12-03T00:00:00Z",
-      "priority": "informational",
-      "category": "DoD · Space & Cyber"
-    },
-    {
-      "title": "DISA director emphasizes training and standardized zero-trust architecture",
-      "url": "https://defensescoop.com/2026/11/23/ai-cyber-warfare-zero-trust-lt-gen-stanton/",
+      "title": "Cyber experts call for accountability following Cloud One breach",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeExSaG85VXVGV0I3d1F1NGVDUUhEMXByRkpaU0NZMlBrX05lbGh6Q3RHVUFtX2gyTUY3czdzN2poOVVmbEJ6VXNOVE1YUzlCV0x4WURJbTVHdm85WGdwckdxLTBfT21EQVF5YVNyMjRkQVMyRGRfTGNWcmRIYXZfcGFxUjRlVWRHNnEtRGpPelU4ZGlGR0lDRURDNFRKRmIzakxv?oc=5",
       "source": "DefenseScoop",
-      "summary": "DISA's director discussed the need for common architecture and trained personnel to sustain zero-trust implementations as AI and cyber operations evolve.",
-      "published": "2026-11-23T00:00:00Z",
+      "summary": "Cyber experts call for accountability following Cloud One breach DefenseScoop",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-04T08:00:00+00:00",
       "priority": "informational",
-      "category": "DoD · Space & Cyber"
+      "sources": [
+        {
+          "title": "Cyber experts call for accountability following Cloud One breach",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeExSaG85VXVGV0I3d1F1NGVDUUhEMXByRkpaU0NZMlBrX05lbGh6Q3RHVUFtX2gyTUY3czdzN2poOVVmbEJ6VXNOVE1YUzlCV0x4WURJbTVHdm85WGdwckdxLTBfT21EQVF5YVNyMjRkQVMyRGRfTGNWcmRIYXZfcGFxUjRlVWRHNnEtRGpPelU4ZGlGR0lDRURDNFRKRmIzakxv?oc=5",
+          "source": "DefenseScoop",
+          "summary": "Cyber experts call for accountability following Cloud One breach DefenseScoop",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-04T08:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
     }
   ]
 }
