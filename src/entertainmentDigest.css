@@ -1,0 +1,48 @@
+.ti-entertainment,.ti-game-articles {min-width:0;display:grid;gap:12px}
+.ti-game-watchlist h3,.ti-film-watchlist h3 {margin:0 0 6px}
+.ti-game-watchlist p {margin:0 0 8px;font-size:13px}
+.ti-game-sources {display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;font-size:13px;line-height:1.6}
+.ti-game-sources a {color:#e9b5c8;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ti-game-filter {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px}
+.ti-game-filter select {max-width:100%;min-height:40px}
+.ti-game-reading-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,228px);align-items:start;gap:13px}
+.ti-game-story-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.ti-game-story {min-width:0;padding:13px 15px;border-radius:12px;border:1px solid #d8acbd4d;background:var(--surface,#201c27);display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+.ti-game-story-top {display:flex;align-items:center;justify-content:space-between;gap:6px;color:#e8bbca;font-size:12px;font-weight:700}
+.ti-game-story-top small {display:block;font-size:10px;color:#b8bfad;font-weight:400}
+.ti-game-story-top .icon-button {flex:none}
+.ti-game-story h3 {font-size:15px;line-height:1.4;margin:0}
+.ti-game-story h3 a {color:inherit;text-decoration:none}
+.ti-game-story h3 a:hover {text-decoration:underline}
+.ti-game-meta {font-size:11px;color:#bdb6c4}
+.ti-game-story p {font-size:13px;line-height:1.5;margin:0}
+.ti-film-picks {display:flex;gap:6px;flex-wrap:wrap}
+.ti-film-picks button[aria-pressed=true] {border-color:#e3afbf;color:#f4cbd7}
+.block-garden.panel {padding:11px;min-width:0;max-width:100%;width:100%;margin:0;display:grid;gap:7px;align-self:start;background:linear-gradient(145deg,#34303c,#1d2632);border-color:#ccb2c05c}
+.block-garden-head {display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.block-garden-head h3{font-family:Georgia,serif;font-size:15px;color:#f2d7dc;margin:0}
+.block-garden-head span,.block-garden-next {font-size:10px;color:#c8bccc}
+.block-garden-score {display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:10px;color:#c8bccc}
+.block-garden-score strong {color:#f5d9bd}
+.block-garden-board {position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));aspect-ratio:8/12;gap:1px;padding:3px;background:#11232b;border-radius:5px;border:1px solid #b8a9c14d}
+.block-garden-board > i {background:#b9bcdd0e;border:1px solid #d5c4cf12;border-radius:2px;min-height:0}
+.block-garden-board > i.tile-ghost {border:1px dashed #d7c7cc7a;background:transparent}
+.block-garden i.tile-gold{background:#d8bd84;border-color:#f5e1b3a0}
+.block-garden i.tile-rose{background:#bc8fa2;border-color:#f1c3d2a0}
+.block-garden i.tile-blue{background:#829ab9;border-color:#bcdbf0a0}
+.block-garden i.tile-sage{background:#8db7a3;border-color:#c5e4cba0}
+.block-garden i.tile-lilac{background:#aa99ca;border-color:#e3cff8a0}
+.block-garden i.tile-peach{background:#d3a58e;border-color:#f8d8c1a0}
+.block-garden i.tile-teal{background:#73b0b4;border-color:#beebeda0}
+.block-garden-cover {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#14202999;color:#f6e2d3;text-align:center;padding:6px;border-radius:5px}
+.block-garden-cover strong {font-size:13px}
+.block-garden button {min-width:0;padding:5px 6px;min-height:32px;font-size:12px;border:1px solid #b5adcc65;border-radius:5px;background:#202d36;color:#f1e4eb;touch-action:manipulation}
+.block-garden button:disabled{opacity:.46}
+.block-garden-next{display:flex;justify-content:space-between;align-items:center}
+.block-next-pieces{display:grid;grid-template-columns:repeat(3,9px);grid-template-rows:repeat(3,9px);gap:1px}
+.block-next-pieces i{border:1px solid;border-radius:1px}
+.block-garden-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.block-garden-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.block-garden p{font-size:10px;line-height:1.4;margin:0;color:#c8bccc}
+@media(max-width:900px){.ti-game-story-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.ti-game-reading-layout{grid-template-columns:minmax(0,1fr)}.block-garden.panel{max-width:248px;justify-self:center}.block-garden button{min-height:44px}.ti-game-story-grid{grid-template-columns:1fr}}

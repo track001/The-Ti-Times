@@ -1,0 +1,61 @@
+import React,{useEffect,useMemo,useState} from 'react';
+import {Star} from 'lucide-react';
+import {displayTitle,displayProse} from './editorialTypography.js';
+import watchlist from './gameWatchlist.json';
+import BlockGarden from './BlockGarden.jsx';
+
+const names=new Set(watchlist.map(g=>g.name));
+const stamp=a=>Date.parse(a.published||a.date||'');
+const valid=a=>{try{const u=new URL(a.url);return names.has(a.game)&&a.title&&Number.isFinite(stamp(a))&&u.protocol==='https:'&&!u.username&&!u.password}catch{return false}};
+const dateLabel=value=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value));
+const films=['You Can See Everything','How to Train Your Dragon','Hunger Games','Avengers'];
+
+export default function EntertainmentDigest({articles,isSaved,onSave,renderFilm}){
+ const [updates,setUpdates]=useState([]),[loading,setLoading]=useState(true);
+ const [game,setGame]=useState('all'),[limit,setLimit]=useState(12),[film,setFilm]=useState('');
+ useEffect(()=>{
+  let active=true;
+  async function refresh(){
+   try{
+    const response=await fetch(import.meta.env.BASE_URL+'data/gaming.json',{cache:'no-store'});
+    if(!response.ok)throw Error('Game digest unavailable');
+    const result=await response.json();
+    if(active&&Array.isArray(result.items))setUpdates(result.items);
+   }catch{}finally{if(active)setLoading(false)}
+  }
+  refresh();const interval=setInterval(refresh,300000);
+  return()=>{active=false;clearInterval(interval)}
+ },[]);
+ const ordered=useMemo(()=>{
+  const older=articles.filter(a=>a.entertainmentLane==='gaming').map(a=>({...a,game:watchlist.find(g=>g.topic===a.entertainmentTopic)?.name,official:false}));
+  const collected=updates.filter(valid);
+  const covered=new Set(collected.map(a=>a.game));
+  return [...new Map([...older.filter(a=>!covered.has(a.game)),...collected].filter(valid).map(a=>[a.url,a])).values()].sort((a,b)=>stamp(b)-stamp(a));
+ },[articles,updates]);
+ const chosen=ordered.filter(a=>game==='all'||a.game===game);
+ const movieArticles=articles.filter(a=>a.entertainmentLane==='film'||a.entertainmentLane==='other'||(!a.entertainmentLane&&/\b(movie|film|cinema|casting|box office|premiere)\b/i.test(a.title||''))).filter(a=>!film||(a.title+' '+(a.summary||'')).toLowerCase().includes(film.toLowerCase())).sort((a,b)=>stamp(b)-stamp(a));
+ return <section className="ti-entertainment">
+  <section className="panel ti-game-watchlist"><h3>Gaming updates</h3><p>Patch notes, releases, events, and franchise news. {ordered.length} collected stories.</p>
+   <div className="ti-game-sources"><strong>Following:</strong>{watchlist.map(g=><a href={g.url} key={g.name} target="_blank" rel="noreferrer">{g.name}</a>)}</div>
+   <label className="ti-game-filter">Game <select value={game} onChange={e=>{setGame(e.target.value);setLimit(12)}} aria-label="Filter gaming updates"><option value="all">All games</option>{watchlist.map(g=><option key={g.name}>{g.name}</option>)}</select></label>
+  </section>
+  <div className="ti-game-reading-layout">
+   <section className="ti-game-articles" aria-label="Gaming articles">
+    <div className="ti-game-story-grid">{chosen.slice(0,limit).map(a=>{
+     const item={...a,category:'Entertainment',priority:'informational'},saved=isSaved(item);
+     return <article key={a.url} className="ti-game-story">
+      <div className="ti-game-story-top"><span>{a.game}{a.official&&<small>Official update</small>}</span><button type="button" className={'icon-button'+(saved?' starred':'')} aria-label={(saved?'Remove saved article: ':'Save article: ')+a.title} aria-pressed={saved} onClick={()=>onSave(item)}><Star size={16} fill={saved?'currentColor':'none'}/></button></div>
+      <h3><a href={a.url} target="_blank" rel="noreferrer">{displayTitle(a.title)}</a></h3>
+      <div className="ti-game-meta">{a.source||'Publisher'} · {dateLabel(a.published||a.date)}</div>
+      {a.summary&&<p>{displayProse(a.summary)}</p>}
+     </article>
+    })}</div>
+    {!chosen.length&&<p className="empty-state">{loading?'Loading game updates…':'No dated updates collected for this selection yet. Check the publisher links above.'}</p>}
+    {chosen.length>limit&&<button className="small-button" type="button" onClick={()=>setLimit(n=>n+12)}>Show more updates ({chosen.length-limit} remaining)</button>}
+   </section>
+   <BlockGarden/>
+  </div>
+  <section className="panel ti-film-watchlist"><h3>Film & television</h3><div className="ti-film-picks">{films.map(title=><button type="button" className="small-button" key={title} aria-pressed={film===title} onClick={()=>setFilm(title)}>{title}</button>)}<button type="button" className="small-button" aria-pressed={!film} onClick={()=>setFilm('')}>All films</button></div></section>
+  {movieArticles.length?<div className="news-grid">{movieArticles.map(renderFilm)}</div>:<p className="muted">No collected film updates for this selection.</p>}
+ </section>
+}

@@ -104,6 +104,33 @@ def check_dining(page, width):
     expect(cards.first).not_to_have_attribute("open", "")
 
 
+def check_entertainment(page, width):
+    watchlist = page.locator(".ti-game-sources")
+    expect(watchlist.get_by_role("link", name="Hadean Tactics", exact=True)).to_be_visible()
+    expect(watchlist.locator("a")).to_have_count(6)
+    picker = page.get_by_role("combobox", name="Filter gaming updates")
+    picker.select_option(label="Hadean Tactics")
+    expect(page.locator(".ti-game-story")).not_to_have_count(0)
+    expect(page.locator(".ti-game-story").first).to_contain_text("Hadean Tactics")
+    picker.select_option("all")
+    game = page.get_by_role("complementary", name="Falling blocks mini game")
+    expect(game).to_be_visible()
+    game.get_by_role("button", name="Play", exact=True).click()
+    game.get_by_role("button", name="Rotate block", exact=True).click()
+    game.get_by_role("button", name="Drop block", exact=True).click()
+    expect(game.locator(".block-garden-score")).to_contain_text("Score 5")
+    game.get_by_role("button", name="Pause", exact=True).click()
+    expect(game.get_by_text("Paused", exact=True)).to_be_visible()
+    expect(page.locator(".ti-film-watchlist")).to_be_visible()
+    if width >= 1000:
+        positions = page.locator(".ti-game-reading-layout").evaluate("""el => {
+            const news=el.querySelector('.ti-game-articles').getBoundingClientRect();
+            const toy=el.querySelector('.block-garden').getBoundingClientRect();
+            return {sameTop:Math.abs(news.top-toy.top)<2, beside:news.right<toy.left};
+        }""")
+        assert positions["sameTop"] and positions["beside"], positions
+    check_width(page, f"{width}px entertainment")
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -129,7 +156,9 @@ def main():
                             navigate(page, route)
                             check_width(page, f"{width}px {route}")
                             if TI:
-                                expect(page.locator(".ti-block-well")).to_be_visible()
+                                expect(page.locator(".ti-block-well")).to_have_count(0)
+                                if route == "Entertainment":
+                                    check_entertainment(page, width)
                             if route == "Restaurants of the Week":
                                 check_dining(page, width)
                             print(f"PASS {width}px {route}", flush=True)

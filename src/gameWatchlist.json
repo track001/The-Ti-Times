@@ -1,0 +1,8 @@
+[
+ {"name":"GTA VI","url":"https://www.rockstargames.com/newswire?tag=722","query":"(\"GTA VI\" OR \"GTA 6\" OR \"Grand Theft Auto VI\")","pattern":"grand theft auto (?:vi|6)\\b|\\bgta\\s*[- ]?(?:vi|6)\\b","topic":"gta"},
+ {"name":"Fortnite","url":"https://www.fortnite.com/news","query":"Fortnite","pattern":"\\bfortnite\\b","topic":"fortnite"},
+ {"name":"Roblox","url":"https://about.roblox.com/newsroom","query":"Roblox","pattern":"\\broblox\\b","topic":"roblox"},
+ {"name":"BioShock","url":"https://newsroom.2k.com/news","query":"BioShock","pattern":"\\bbioshock\\b","topic":"bioshock"},
+ {"name":"Spyro","url":"https://blog.activision.com/spyro","query":"Spyro","pattern":"\\bspyro\\b","topic":"spyro"},
+ {"name":"Hadean Tactics","url":"https://store.steampowered.com/news/app/1260590","query":"\"Hadean Tactics\"","pattern":"\\bhadean tactics\\b","topic":"hadean-tactics","steamApp":1260590}
+]

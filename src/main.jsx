@@ -11,7 +11,8 @@ import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,returningAccountTab,rememberAccountTab,returningFromWhiteboardOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync,{GoogleButton} from './DeskSync.jsx';
-import {FallingBlocks,StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
+import EntertainmentDigest from './EntertainmentDigest.jsx';
+import {StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
 import ManualDeskLink from './ManualDeskLink.jsx';
 import {sameDeskURL,findExistingLink,savedReadingTopic} from './deskLinks.js';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
@@ -221,33 +222,6 @@ const AVIATION_SOURCES = [
   {
     name: 'SpaceNews',
     url: 'https://spacenews.com/'
-  }
-];
-
-const GAMING_SOURCES = [
-  {
-    name: 'GTA VI',
-    url: 'https://www.rockstargames.com/VI'
-  },
-  {
-    name: 'Fortnite',
-    url: 'https://www.fortnite.com/news'
-  },
-  {
-    name: 'Roblox',
-    url: 'https://corp.roblox.com/newsroom'
-  },
-  {
-    name: 'Steam',
-    url: 'https://store.steampowered.com/charts/'
-  },
-  {
-    name: 'PlayStation',
-    url: 'https://blog.playstation.com/'
-  },
-  {
-    name: 'Xbox',
-    url: 'https://news.xbox.com/'
   }
 ];
 
@@ -1345,7 +1319,6 @@ function App() {
     'DoD · Space & Cyber',
     'Space & Aviation',
     'Climbing',
-    'Entertainment',
     'Finance'
   ];
 
@@ -1404,7 +1377,7 @@ function App() {
         <div className="hero-content">
           {tab==="Feed"&&<div className="eyebrow masthead-label">PERSONAL PROJECT / EST. 2026</div>}
 
-          <div className="ti-title-line"><h1>{displayTitle(config.title)}</h1><FallingBlocks/></div>
+          <h1>{displayTitle(config.title)}</h1>
 
           {tab==="Feed"&&<p className="intro">{displayProse(config.description)}</p>}
 
@@ -1585,24 +1558,12 @@ function App() {
           </>
         )}
 
-        {/* GAMING */}
-
-        {tab === 'Entertainment' && (
-          <>
-            <SectionTitle
-              icon={Gamepad2}
-              title="Entertainment updates"
-              subtitle="Major movie premieres, franchise news, game releases, and trailers."
-            />
-
-            <article className="panel">
-              <h3>Games & platforms to follow</h3>
-
-              <SourceLinks sources={GAMING_SOURCES} /><button type="button" className="small-button" onClick={()=>navigate('Whiteboard')}><Pencil size={14}/> Whiteboard</button>
-            </article>
-            <article className="panel"><h3>Film watchlist</h3><p className="muted">Priority coverage for trailers, official announcements, release dates, sequels, and casting.</p><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["You Can See Everything","How to Train Your Dragon","Hunger Games","Avengers"].map(title=><button className="small-button" key={title} onClick={()=>{setQuery(title);setVisibleCount(10)}}>{title}</button>)}<button className="small-button" onClick={()=>setQuery("")}>All entertainment</button></div></article>
-          </>
-        )}
+        {/* Dedicated gaming and film digests */}
+        {tab === 'Entertainment' && <>
+          <SectionTitle icon={Gamepad2} title="Entertainment" subtitle="Game releases, patch notes, franchise news, and films."/>
+          <EntertainmentDigest articles={feed.filter(a=>a.category==='Entertainment')} isSaved={item=>saved.some(a=>sameStory(a,item)||sameDeskURL(a.url,item.url))} onSave={toggleSaved}
+            renderFilm={item=><NewsCard key={item.url} item={item} saved={saved.some(a=>sameStory(a,item)||sameDeskURL(a.url,item.url))} onSave={toggleSaved}/>}/>
+        </>}
 
         {/* SHARED NEWS FILTERS */}
 
