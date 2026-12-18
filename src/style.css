@@ -1619,7 +1619,7 @@ details.section-guide details{background:transparent!important;box-shadow:none!i
 .edition-stat-grid>div strong{color:var(--stat-accent);text-shadow:0 0 9px color-mix(in srgb,var(--stat-accent) 28%,transparent)}
 
 /* Compact editorial reading cards: category color in labels, full-outline hover. */
-.news-grid.ti-research-grid,.news-grid:has(.ti-reading-card){align-items:start;gap:12px}
+.news-grid.ti-research-grid,.news-grid:has(.ti-reading-card){align-items:stretch;gap:12px}
 .news-card.ti-reading-card,.panel.ti-reading-card{min-width:0;padding:15px 17px 13px;border:1px solid color-mix(in srgb,var(--insight-accent,#d98999) 28%,transparent);border-radius:12px;background:color-mix(in srgb,var(--surface) 95%,var(--insight-accent,#d98999));transition:border-color .18s,box-shadow .18s}
 .news-card.ti-reading-card:hover,.panel.ti-reading-card:hover,.ti-reading-card:focus-within{border-color:color-mix(in srgb,var(--insight-accent,#d98999) 75%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--insight-accent,#d98999) 20%,transparent)}
 .ti-reading-card .card-top{margin:0 0 5px}
@@ -1692,3 +1692,7 @@ details.section-guide details{background:transparent!important;box-shadow:none!i
 
 .app .hero.hero-compact{min-height:0;padding:6px 0 12px;margin:0}.app .hero.hero-compact h1{font-size:clamp(26px,3.8vw,50px);line-height:1.12;margin:5px 0 7px}.app .hero .masthead-quicklinks{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 7px;scrollbar-width:thin}.app .hero .masthead-quicklinks a{min-height:32px}.app .hero:not(.hero-compact){min-height:0;padding:18px 0 22px}.app .hero:not(.hero-compact) h1{font-size:clamp(38px,6vw,76px);line-height:1.08}.app .desk-permissions{background:#1b1620b8}#reading-start{scroll-margin-top:76px}
 @media(max-width:719px){.app .hero:not(.hero-compact) h1{font-size:clamp(32px,8vw,50px)}.app .hero.hero-compact h1{font-size:clamp(24px,6vw,34px)}}
+
+/* Match the height of neighboring reading cards without truncating content. */
+.news-grid>.news-card.ti-reading-card{align-self:stretch;min-width:0;overflow-wrap:anywhere}
+.news-grid>.ti-reading-card>.ti-insight-details{margin-top:auto!important;padding-top:3px!important}
