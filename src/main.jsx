@@ -1,3 +1,4 @@
+import DiningPicks from './DiningPicks.jsx';
 import SecurityOverview from './SecurityOverview.jsx';
 import {ART_BACKGROUNDS,backgroundArtwork} from './artBackgrounds.js';
 import FlightTracker from './FlightTracker.jsx';
@@ -23,7 +24,7 @@ import {
   Mountain, Gamepad2, BookOpen, Newspaper,
   Star, CalendarDays, Radio, Search,
   ChevronRight, ExternalLink, Terminal,
-  Brain, TrendingUp, Pencil
+  Brain, TrendingUp, Pencil, Utensils
 } from 'lucide-react';
 
 import './style.css';
@@ -81,6 +82,7 @@ const TABS = [
   { name: 'Learning', icon: BookOpen },
   { name: 'ADHD', icon: Brain },
   { name: 'Finance', icon: TrendingUp },
+  { name: 'Restaurants of the Week', icon: Utensils },
   { name: 'Entertainment', icon: Gamepad2 },
   { name: 'Whiteboard', icon: Pencil },
   { name: 'Art Gallery', icon: BookOpen },
@@ -1095,6 +1097,9 @@ function App() {
     return Array.isArray(stored) ? stored : [];
   });
 
+  const [savedRestaurants,setSavedRestaurants]=useState(()=>{const stored=loadLocal('ti-saved-restaurants',{});return stored&&typeof stored==='object'&&!Array.isArray(stored)?stored:{}});
+  useEffect(()=>saveLocal('ti-saved-restaurants',savedRestaurants),[savedRestaurants]);
+  function toggleRestaurant(id,record){if(!requireAccount())return;setSavedRestaurants(prev=>{const next={...prev};if(next[id])delete next[id];else next[id]=record;return next})}
   const [curated,setCurated]=useState(()=>{const stored=loadLocal('ti-curated-art',[]);return Array.isArray(stored)?stored:[]});
   useEffect(()=>{saveLocal('ti-curated-art',curated)},[curated]);
   function toggleArt(art){if(!requireAccount())return;setCurated(old=>old.some(x=>x.id===art.id)?old.filter(x=>x.id!==art.id):[...old,art])}
@@ -1431,8 +1436,9 @@ function App() {
       <CompactNavigation tabs={TABS} active={tab} navigate={navigate}/>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content" id="reading-start">
-        {!['My Desk','Current Events','Flight Tracker','ADHD','Whiteboard','Technical Overview'].includes(tab)&&<TabGuide tab={tab}/>}
+        {!['My Desk','Current Events','Flight Tracker','ADHD','Whiteboard','Technical Overview','Restaurants of the Week'].includes(tab)&&<TabGuide tab={tab}/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
+        {tab === 'Restaurants of the Week' && <DiningPicks saved={savedRestaurants} toggle={toggleRestaurant}/>}
         {tab === 'Flight Tracker' && <FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/>}
         {tab === 'ADHD' && <ADHD saved={saved} onSave={toggleSaved}/>}
         {tab === 'Whiteboard' && <Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/>}
@@ -1700,7 +1706,7 @@ function App() {
         {/* PERSONAL DESK */}
 
         {tab === 'My Desk' && getAccountSnapshot().user && (
-          <><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
+          <>{Object.keys(savedRestaurants).length>0&&<section className="panel"><h3>Restaurants to try</h3>{Object.entries(savedRestaurants).map(([id,r])=><article key={id}><h4><a href={r.url} target="_blank" rel="noreferrer">{r.title}</a></h4><p className="muted">{r.address} · {r.price}</p><button onClick={()=>toggleRestaurant(id,r)}>Remove from saved</button></article>)}</section>}<SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
             saved={saved}
             onSave={toggleSaved}
                       /></>

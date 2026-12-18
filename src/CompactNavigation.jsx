@@ -1,10 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {ChevronDown} from 'lucide-react';
 import './compactNavigation.css';
-const COLORS={'Feed':'#e6b0bc','Current Events':'#f2ad84','DoD · Space & Cyber':'#e0ad80','Cyber & Tech':'#a5c9df','AI & Emerging Technology':'#b8b5e7','Space & Aviation':'#8fb9dc','Climbing':'#a5c6a0','Entertainment':'#edb0cc','Whiteboard':'#e9a8b8','Art Gallery':'#d7bd90','Finance':'#b7cc9a','Learning':'#b8b5e7','ADHD':'#dbc1d4','Career':'#e7b8a3','Systems Engineering':'#a3c7d5','Technical Overview':'#a3c7d5','Flight Tracker':'#e9a8b8'};
+const COLORS={'Feed':'#e6b0bc','Current Events':'#f2ad84','DoD · Space & Cyber':'#e0ad80','Cyber & Tech':'#a5c9df','AI & Emerging Technology':'#b8b5e7','Space & Aviation':'#8fb9dc','Climbing':'#a5c6a0','Entertainment':'#edb0cc','Whiteboard':'#e9a8b8','Art Gallery':'#d7bd90','Finance':'#b7cc9a','Restaurants of the Week':'#e7b8b6','Learning':'#b8b5e7','ADHD':'#dbc1d4','Career':'#e7b8a3','Systems Engineering':'#a3c7d5','Technical Overview':'#a3c7d5','Flight Tracker':'#e9a8b8'};
 const groups=[
  ['News',['Current Events','Cyber & Tech','AI & Emerging Technology','DoD · Space & Cyber','Space & Aviation']],
- ['Interests',['Climbing','Art Gallery','Finance']],
+ ['Interests',['Climbing','Art Gallery','Finance','Restaurants of the Week']],
  ['Games & entertainment',['Entertainment','Whiteboard']],
  ['Learning & tools',['Learning','ADHD','Systems Engineering','Flight Tracker','Career','Technical Overview']]
 ];
