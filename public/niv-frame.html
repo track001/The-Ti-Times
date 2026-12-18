@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s4LNmaahdPRMP4OaIwiUt+ufdTQyREEhAPixtX8wMOI=' https://www.biblegateway.com; base-uri 'none'; form-action 'none'; object-src 'none'"><meta charset="utf-8"><meta name="referrer" content="no-referrer"></head><body><script>
+function plain(value){var doc=new DOMParser().parseFromString(String(value||''),'text/html');return (doc.body.textContent||'').replace(/\s+/g,' ').trim();}
+window.BG={votdWriteCallback:function(payload){var v=payload&&payload.votd||payload||{};parent.postMessage({kind:'ti-niv-daily',reference:plain(v.display_ref||v.reference),text:plain(v.content||v.text),copyright:plain(v.copyright)},'*');}};
+</script><script src="https://www.biblegateway.com/votd/get/?format=json&version=NIV&callback=BG.votdWriteCallback"></script></body></html>

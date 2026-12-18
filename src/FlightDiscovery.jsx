@@ -18,7 +18,7 @@ export default function FlightDiscovery({googleConnected,allFlights,onReview}){
     let page='',items=[],n=0;
     do{
      const query=new URLSearchParams({...params,...(page?{pageToken:page}:{})});
-     const r=await fetch('https://www.googleapis.com/'+path+'?'+query,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(12000),credentials:'omit',referrerPolicy:'no-referrer'});
+     const r=await fetch('https://www.googleapis.com/'+path+'?'+query,{redirect:'error',headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(12000),credentials:'omit',referrerPolicy:'no-referrer'});
      if(!r.ok){if(r.status===401)clearGoogleAccess(token);throw Error('Google access is unavailable. Reconnect Calendar and Tasks if needed.')}
      const d=await r.json();items.push(...(d.items||[]));page=d.nextPageToken||'';n++;
     }while(page&&n<pageLimit);

@@ -39,12 +39,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
 
@@ -72,13 +72,15 @@ jobs:
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
         run: python scripts/career_feed.py
 
+      - name: Scan public-bound source
+        run: python scripts/security_scan.py
       - name: Commit updated feed
         id: commit
         run: |
           git config user.name "Ti Times Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add public/data/
+          git add public/data/adhd-community.json public/data/career-leads.json public/data/careers.json public/data/current-events.json public/data/feed.json public/data/research.json public/data/competitions.json public/data/art-collection.json
 
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
