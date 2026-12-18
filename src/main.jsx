@@ -489,7 +489,7 @@ function dateLabel(value) {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
-    timeZone: 'America/Denver'
+    timeZone: /^\d{4}-\d{2}-\d{2}$/.test(value) ? 'UTC' : 'America/Denver'
   });
 }
 
@@ -1429,7 +1429,7 @@ function App() {
       <CompactNavigation tabs={TABS} active={tab} navigate={navigate}/>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content" id="reading-start">
-        {!['My Desk','Current Events','Flight Tracker','ADHD','Whiteboard'].includes(tab)&&<TabGuide tab={tab}/>}
+        {!['My Desk','Current Events','Flight Tracker','ADHD','Whiteboard','Technical Overview'].includes(tab)&&<TabGuide tab={tab}/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Flight Tracker' && <FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/>}
         {tab === 'ADHD' && <ADHD saved={saved} onSave={toggleSaved}/>}

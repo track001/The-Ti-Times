@@ -24,6 +24,18 @@ const context = {
   security: 'Regional developments can affect diplomatic priorities, trade, and travel. Public reporting alone does not establish an individual threat or predict escalation.',
   watch: 'Follow confirmed changes and their practical policy or community implications; one headline is not a forecast.'
 };
+function storyContext(story){
+  if(story.whyItMatters)return story.whyItMatters;
+  const title=story.title||'';
+  if(story.kind==='policy'){
+    if(/\bveto\b|override/i.test(title))return 'The development illustrates the balance between Congress and the presidency. An override concerns legislative authority and oversight; follow the text of the measure and any legal challenges for its practical effects.';
+    if(/\bbudget\b|\bfunding\b|appropriations|shutdown/i.test(title))return 'Federal funding decisions can influence government services, public-sector employment, research, and contracts. Distinguish temporary funding, proposals, and enacted spending.';
+    if(/surveillance|privacy|intelligence/i.test(title))return 'The development concerns the balance between security, privacy, and government oversight. Watch which safeguards and requirements are actually enacted.';
+    if(/tariff|trade/i.test(title))return 'Trade policy can influence consumer prices, supply chains, and relations with trading partners. Check effective dates and exemptions before assuming a local impact.';
+    if(/supreme court|court ruling/i.test(title))return 'Court decisions can clarify how government powers and rights are applied. Read the ruling and its scope before drawing broader conclusions.';
+  }
+  return context[story.kind]||context.watch;
+}
 const validLink = value => { try {return new URL(value).protocol === 'https:';} catch {return false;} };
 
 export default function CurrentEvents({saved=[],onSave}) {
@@ -58,7 +70,7 @@ export default function CurrentEvents({saved=[],onSave}) {
           </div>
           <h3 style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
           {story.summary && <p style={{margin:'0 0 10px',lineHeight:1.55}}>{displayProse(story.summary)}</p>}
-          <div className="current-events-context" style={{padding:'10px 12px',background:tone.color+'10',border:'1px solid '+tone.color+'33',borderRadius:9,margin:'10px 0 12px'}}><strong style={{color:tone.color,fontSize:13}}>Why it matters</strong><p style={{margin:'5px 0 0',lineHeight:1.55,fontSize:14}}>{displayProse(story.whyItMatters || context[story.kind] || context.watch)}</p></div>
+          <div className="current-events-context" style={{padding:'10px 12px',background:tone.color+'10',border:'1px solid '+tone.color+'33',borderRadius:9,margin:'10px 0 12px'}}><strong style={{color:tone.color,fontSize:13}}>Why it matters</strong><p style={{margin:'5px 0 0',lineHeight:1.55,fontSize:14}}>{displayProse(storyContext(story))}</p></div>
           <div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source ↗</a>

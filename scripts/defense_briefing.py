@@ -3,7 +3,7 @@ import re
 import datetime as dt
 CYBER = re.compile(r'\b(cyber\w*|cmmc|rmf|stigs?|zero[ -]trust|disa|defensive cyber|mission assurance|information assurance|network defense|post[ -]quantum|cloud breach|critical vulnerabilit\w*)\b', re.I)
 DEFENSE = re.compile(r'\b(space force|usspacecom|space command|space systems command|missile defense|satellite control|ground system|contract award|military space|defense acquisition|mission readiness|operational capability)\b', re.I)
-NOISE = re.compile(r'\b(\[image\s+\d|photo gallery|visits?|ceremony|commissions?|graduation|promotion|change of command|retirement|award ceremony|opinion|podcast)\b', re.I)
+NOISE = re.compile(r'\b(\[image\s+\d|photo gallery|visits?|ceremony|commissions?|graduation|promotion|change of command|retirement|award ceremony|opinion|podcast|webinar|event details|sponsored|press release)\b', re.I)
 def theme(title):
     if re.search(r'\bcmmc\b', title, re.I): return 'cmmc'
     if re.search(r'cloud one|air force cloud breach', title, re.I): return 'cloud-one'
@@ -15,6 +15,7 @@ def select_defense(items, now, limit=8):
         title = item.get('title', '')
         try:
             stamp = dt.datetime.fromisoformat(item.get('published', '').replace('Z', '+00:00'))
+            if stamp.tzinfo is None: stamp = stamp.replace(tzinfo=dt.timezone.utc)
             age = (now - stamp).total_seconds() / 86400
         except (TypeError, ValueError, AttributeError):
             continue

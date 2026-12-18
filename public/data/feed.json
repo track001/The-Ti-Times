@@ -9,13 +9,13 @@
   ],
   "rawArticleCount": 1254,
   "clusteredStoryCount": 1184,
-  "storyCount": 72,
+  "storyCount": 73,
   "groupedStories": 8,
   "duplicatesConsolidated": 70,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
-    "DoD · Space & Cyber": 8,
+    "DoD · Space & Cyber": 9,
     "Space & Aviation": 5,
     "Climbing": 20,
     "Entertainment": 10,
@@ -1464,7 +1464,7 @@
       "source": "Defense One",
       "summary": "Defense One reports that a classified cyber strategy was approved, citing two unnamed sources. Whether an unclassified version will be published is unknown.",
       "category": "DoD · Space & Cyber",
-      "published": "2026-12-11T00:00:00Z",
+      "published": "2026-12-11",
       "priority": "informational",
       "sources": [
         {
@@ -1473,7 +1473,7 @@
           "source": "Defense One",
           "summary": "Defense One reports that a classified cyber strategy was approved, citing two unnamed sources. Whether an unclassified version will be published is unknown.",
           "category": "DoD · Space & Cyber",
-          "published": "2026-12-11T00:00:00Z",
+          "published": "2026-12-11",
           "priority": "informational"
         }
       ],
@@ -1583,6 +1583,15 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Defense cybersecurity assessor challenges CMMC Phase 2 suspension",
+      "url": "https://www.meritalk.com/articles/cybersecurity-assessor-sues-dod-to-restore-cmmc-phase-2/",
+      "source": "MeriTalk",
+      "summary": "Cybersec Investments filed a lawsuit challenging the Pentagon's suspension of independent CMMC assessments. It seeks restoration of the requirements; the filing is not a court decision.",
+      "published": "2026-12-09T20:26:00Z",
+      "priority": "informational",
+      "category": "DoD · Space & Cyber"
     },
     {
       "title": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report",
