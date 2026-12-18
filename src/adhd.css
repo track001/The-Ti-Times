@@ -49,8 +49,8 @@
 @media(prefers-reduced-motion:reduce){.adhd-read,.adhd-product{transition:none}}
 
 /* Coffee reading is the first, compact part of the ADHD and OCD workspace. */
-.adhd-coffee .adhd-reads-grid{grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));align-items:start}
-.adhd-coffee .adhd-read{padding:15px;display:grid;align-content:start;gap:5px}
+.adhd-coffee .adhd-reads-grid{grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));align-items:stretch}
+.adhd-coffee .adhd-read{padding:15px;display:flex;flex-direction:column;gap:5px}
 .adhd-coffee .adhd-lead-read{background:linear-gradient(145deg,#b4a0bb0f,#ffffff04);border-color:#d6bdd64b}
 .adhd-coffee .adhd-lead-read .adhd-read-title{font-size:clamp(17px,1.65vw,21px);line-height:1.3;font-family:Georgia,serif;font-weight:500;color:#e6ccdd}
 .adhd-coffee .adhd-read p{margin:0;line-height:1.6}
@@ -84,3 +84,5 @@
 .adhd-product-art.art-tech,.adhd-product-art.art-cube{background:linear-gradient(135deg,#8da9c341,#b4a0bc43);color:#ccddef}
 .adhd-product-art.art-cookware,.adhd-product-art.art-bowl,.adhd-product-art.art-glass,.adhd-product-art.art-home,.adhd-product-art.art-paw{background:linear-gradient(135deg,#cead8e39,#a7c4ad35);color:#ead8b7}
 @media(max-width:620px){.adhd-recipe-grid{grid-template-columns:1fr}.adhd-catalog-heading label{width:100%}.adhd-catalog-heading select{flex:1}}
+
+.adhd-coffee .adhd-read>:last-child{margin-top:auto;padding-top:5px}

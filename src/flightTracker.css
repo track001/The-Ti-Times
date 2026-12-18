@@ -53,7 +53,9 @@
 .ft-root .ft-panel-body>.ft-card:has(.ft-globe-wrap){max-width:840px;margin:auto}
 .ft-root .ft-alert-overview{gap:12px}
 .ft-alert-overview .ft-card-heading h3{font-size:1.13rem;color:var(--ft-accent);margin-bottom:4px}
-.ft-alert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.ft-alert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.ft-alert-grid:has(>.ft-alert[open]){align-items:start}
+.ft-alert:not([open])>summary{height:100%;box-sizing:border-box}
 .ft-alert-green{--alert:#97e6ae;--alert-bg:#163327}.ft-alert-yellow{--alert:#f7d586;--alert-bg:#382b19}.ft-alert-red{--alert:#ffaca9;--alert-bg:#432322}
 .ft-root details.ft-alert{border:1px solid color-mix(in srgb,var(--alert) 65%,transparent);background:var(--alert-bg);border-radius:12px;padding:0;min-width:0;transition:box-shadow .18s}
 .ft-root details.ft-alert:hover{box-shadow:0 0 15px color-mix(in srgb,var(--alert) 28%,transparent)}

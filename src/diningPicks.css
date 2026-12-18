@@ -3,7 +3,11 @@
 .dining-intro { margin:0 0 18px; }
 .dining-region { margin:18px 0 23px; }
 .dining-region-heading { margin:0 0 10px; font-size:1.1rem; letter-spacing:.015em; }
-.dining-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; align-items:start; }
+.dining-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; align-items:stretch; }
+/* Keep comparable closed previews aligned; expanding one must not stretch its neighbors. */
+.dining-grid:has(>.dining-card[open]) { align-items:start; }
+.dining-card:not([open]) > .dining-summary { display:flex; flex-direction:column; height:100%; box-sizing:border-box; }
+.dining-card:not([open]) .dining-preview { margin-top:auto; }
 .dining-card { --dining-accent:#e6c08e; --dining-tint:#e6c08e19; margin:0; padding:0; border:1px solid var(--border, #b09a7352); border-radius:15px; background:var(--panel, #171719f2); overflow:hidden; min-width:0; }
 .dining-french { --dining-accent:#e7b8b6; --dining-tint:#e7b8b619; }
 .dining-asian { --dining-accent:#b4d6b4; --dining-tint:#b4d6b419; }
@@ -67,13 +71,13 @@
 .dining-calendar-form summary { font-size:.81rem; font-weight:600; color:inherit; cursor:pointer; }
 .dining-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .dining-form-grid label { display:grid; gap:3px; font-size:.74rem; min-width:0; }
-.dining-form-grid input,.dining-form-grid select { font:inherit; min-width:0; width:100%; padding:7px; border:1px solid #c6bda54a; border-radius:6px; background:var(--surface,#171719); color:inherit; color-scheme:dark; }
+.dining-form-grid input,.dining-form-grid select { font:inherit; min-width:0; width:100%; max-width:100%; box-sizing:border-box; padding:7px; border:1px solid #c6bda54a; border-radius:6px; background:var(--surface,#171719); color:inherit; color-scheme:dark; }
 .dining-confirm { margin:10px 0; }
 .dining-calendar-form button:disabled { opacity:.5; cursor:not-allowed; }
 @media(max-width:380px){.dining-form-grid{grid-template-columns:minmax(0,1fr)}}
 
 .dining-wishlist-status { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 13px; border:1px solid #b3ccaa52; border-radius:11px; background:var(--surface,#1c2229); margin:12px 0; }
-.dining-wishlist-status > div { flex:1; min-width:170px; }
+.dining-wishlist-status > div { flex:1; min-width:min(100%,170px); }
 .dining-wishlist-status strong { font-size:.87rem; color:#cfdfc6; }
 .dining-wishlist-status p { margin:2px 0; font-size:.77rem; line-height:1.45; }
 .dining-wishlist-status button,.dining-wishlist-heading button { padding:6px 9px; font-size:.77rem; }
@@ -82,3 +86,6 @@
 .dining-wishlist-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 .dining-wishlist-heading h2 { margin:0; font-size:1.15rem; }
 .dining-wishlist-desk { margin:18px 0 26px; }
+
+.dining-dish > div,.dining-meta,.dining-vibe,.dining-address { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:600px){.dining-actions button,.dining-reserve-link,.dining-calendar-form button,.dining-wishlist-status button{min-height:44px}.dining-calendar>summary,.dining-calendar-form>summary{min-height:30px;line-height:1.5;display:list-item}.dining-form-grid input,.dining-form-grid select{min-height:44px;font-size:16px}}
