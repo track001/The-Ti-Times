@@ -200,3 +200,9 @@ export async function writeSharedRestaurant(key,saved){
     catch(e){if(e.status!==409)throw e}
   }else await request('/rest/v1/newspaper_dining_wishlist?restaurant_key=eq.'+encodeURIComponent(key),'DELETE');
 }
+
+// Strip private query and fragment data before resolving a public bookmark title.
+export async function lookupBookmarkTitle(url){
+ const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;u.search='';u.hash='';
+ const data=await request('/functions/v1/newspaper-bookmark-title','POST',{url:u.href});return typeof data?.title==='string'?data.title:null;
+}

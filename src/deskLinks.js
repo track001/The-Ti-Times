@@ -1,4 +1,5 @@
-// URL-only bookmarks: never fetch arbitrary user-supplied URLs or invent listing metadata.
+// Save full publisher titles where known; never invent article metadata.
+export const MAX_DESK_TITLE=1000;
 const TRACKING=/^(utm_.*|fbclid|gclid|msclkid|gh_src|lever-source|trk|trackingId)$/i;
 const SECRET=/^(access_token|id_token|refresh_token|oauth_token|password|client_secret|samlrequest|samlresponse|signature|x-amz-signature)$/i;
 export function parseDeskURL(text){
@@ -61,20 +62,22 @@ export function suggestedTitle(u,kind){
  let slug=path.at(-1)||'';
  try{slug=decodeURIComponent(slug)}catch{}
  slug=slug.replace(/\.(html?|aspx?|php)$/i,'').replace(/[-_]\d{4,}$/,'');
- if(!/[a-z]{3}/i.test(slug)||!/[\s_-]/.test(slug)||/^[0-9a-f-]{20,}$/i.test(slug)||slug.length>130)return (kind==='job'?'Job posting':'Saved article')+' · '+u.hostname.replace(/^www\./,'');
+ if(!/[a-z]{3}/i.test(slug)||!/[\s_-]/.test(slug)||/^[0-9a-f-]{20,}$/i.test(slug)||slug.length>MAX_DESK_TITLE)return (kind==='job'?'Job posting':'Saved article')+' · '+u.hostname.replace(/^www\./,'');
  return slug.replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim().replace(/^./,s=>s.toUpperCase());
 }
 export function matchDeskRecord(url,records,kind){
  return (records||[]).find(r=>sameDeskURL(r?.url,url,kind));
 }
-export function makeDeskRecord({url,kind='auto',topic='',topicOverride=false,title='',note='',topics=[],jobs=[],articles=[]}){
+export function makeDeskRecord({url,kind='auto',topic='',topicOverride=false,title='',resolvedTitle='',note='',topics=[],jobs=[],articles=[]}){
  const u=parseDeskURL(url);const link=u.href;
  const existingJob=matchDeskRecord(link,jobs,'job'),existingArticle=matchDeskRecord(link,articles,'article');
  const actual=kind==='auto'?(isSubstackURL(u)?'article':existingJob?'job':existingArticle?'article':inferDeskKind(u)):kind;
  if(!['job','article'].includes(actual))throw Error('Choose a job posting or an article.');
  const found=actual==='job'?existingJob:existingArticle;
  const source=u.hostname.replace(/^www\./,'');
- const record={...(found||{}),url:found?.url||link,title:title.trim().slice(0,180)||found?.title||suggestedTitle(u,actual),kind:actual,deskLink:true,savedAt:new Date().toISOString(),note:note.trim().slice(0,1000)};
+ const supplied=title.trim();if(supplied.length>MAX_DESK_TITLE)throw Error('Enter a title of up to '+MAX_DESK_TITLE+' characters.');
+ const publisher=typeof resolvedTitle==='string'&&resolvedTitle.trim().length<=MAX_DESK_TITLE?resolvedTitle.trim():'';
+ const record={...(found||{}),url:found?.url||link,title:supplied||found?.title||publisher||suggestedTitle(u,actual),titleSource:supplied?'manual':found?.title?'feed':publisher?'publisher':'url',kind:actual,deskLink:true,savedAt:new Date().toISOString(),note:note.trim().slice(0,1000)};
  if(title.trim())record.deskTitleOverride=true;
  if(!found)Object.assign(record,{manual:true,source,category:actual==='article'?(topic||inferDeskTopic(u,topics)):'Career'});
  else if(actual==='article'&&topic)record.category=topic;
@@ -91,9 +94,32 @@ export function findExistingLink(url,records,kind){
 
 // Edit only the reader's own URL bookmarks, without changing their URL or saved metadata.
 export const canRenameDeskRecord=record=>!!record&&!!(record.manual||record.deskLink)&&record.kind!=='job'&&!record.recipe&&record.category!=='Recipes';
-export function renameDeskRecord(record,title){
+export function renameDeskRecord(record,title,source='manual'){
  if(!canRenameDeskRecord(record))throw Error('This item is not an editable article bookmark.');
  const next=String(title??'').trim();
- if(!next||next.length>180)throw Error('Enter a title from 1 to 180 characters.');
- return {...record,title:next,deskTitleOverride:true};
+ if(!next||next.length>MAX_DESK_TITLE)throw Error('Enter a title from 1 to '+MAX_DESK_TITLE+' characters.');
+ return {...record,title:next,titleSource:source,...(source==='manual'?{deskTitleOverride:true}:{})};
+}
+
+// Old bookmarks did not mark whether the displayed title was guessed. Match
+// the generated slug/fallback exactly so custom titles are never overwritten.
+export function canRefreshDeskTitle(record){
+ if(!canRenameDeskRecord(record)||record.deskTitleOverride||['publisher','feed','manual'].includes(record.titleSource))return false;
+ if(record.titleSource==='url')return true;
+ try{const u=parseDeskURL(record.url);return record.title===suggestedTitle(u,'article')||record.title==='Saved article · '+u.hostname.replace(/^www\./,'')}catch{return false}
+}
+export function upgradeDeskTitle(record,title,source='publisher'){
+ return canRefreshDeskTitle(record)&&typeof title==='string'&&title.trim()&&title.trim().length<=MAX_DESK_TITLE?renameDeskRecord(record,title,source):record;
+}
+export async function collectDeskTitleUpdates(records,lookup,articles=[]){
+ const candidates=records.filter(canRefreshDeskTitle).slice(0,12),updates=[];
+ // Bound concurrency and work per button press; never send custom titles.
+ for(let i=0;i<candidates.length;i+=3){
+  const rows=await Promise.all(candidates.slice(i,i+3).map(async item=>{
+   const known=matchDeskRecord(item.url,articles,'article');
+   try{const title=known?.title||await lookup(item.url);return typeof title==='string'&&title.trim()&&title.length<=MAX_DESK_TITLE?{url:item.url,title,source:known?.title?'feed':'publisher'}:null}catch{return null}
+  }));
+  updates.push(...rows.filter(Boolean));
+ }
+ return {updates,checked:candidates.length};
 }

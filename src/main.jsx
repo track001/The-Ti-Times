@@ -15,7 +15,7 @@ import EntertainmentDigest from './EntertainmentDigest.jsx';
 import {StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
 import ManualDeskLink from './ManualDeskLink.jsx';
 import BookmarkTitleEditor from './BookmarkTitleEditor.jsx';
-import {sameDeskURL,findExistingLink,savedReadingTopic,renameDeskRecord,canRenameDeskRecord} from './deskLinks.js';
+import {sameDeskURL,findExistingLink,savedReadingTopic,renameDeskRecord,canRenameDeskRecord,canRefreshDeskTitle,upgradeDeskTitle} from './deskLinks.js';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
 import {DailyVerse,SavedVerses} from './DailyVerse.jsx';
 import {CareerBoard,JobCard,CareerStyles,SavedJobs,priorityJobs} from './CareerBoard.jsx';
@@ -586,7 +586,7 @@ function NewsCard({ item, saved, onSave, deskTopic, onRename }) {
       </div>
 
       <div className="ti-reading-meta"><span className="ti-reading-topic">{deskTopic||item.category||"Saved reading"}</span>{!item.manual&&<span>{insight.concept}</span>}</div>
-      <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.deskTitleOverride?item.title:displayTitle(item.title)}</a></h3>
+      <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.deskTitleOverride||item.titleSource==='publisher'?item.title:displayTitle(item.title)}</a></h3>
 
       <div className="article-meta">
         <span>{item.source}</span>
@@ -1217,6 +1217,17 @@ function App() {
   const [savedJobs,setSavedJobs]=useState(()=>{const items=loadLocal('ti-saved-jobs',[]);return Array.isArray(items)?items:[]});
   useEffect(()=>saveLocal('ti-saved-jobs',savedJobs),[savedJobs]);
   function toggleJob(job){if(!requireAccount())return;setSavedJobs(old=>old.some(x=>sameDeskURL(x.url,job.url,'job'))?old.filter(x=>!sameDeskURL(x.url,job.url,'job')):[...old,job])}
+  async function refreshDeskTitles(updates){
+    if(!requireAccount())return {ok:false,message:'Sign in to refresh titles.'};
+    const owner=getAccountSnapshot().user?.id,key='ti-saved-articles';
+    const refresh=item=>{const match=updates.find(u=>sameDeskURL(u.url,item.url));return match?upgradeDeskTitle(item,match.title,match.source):item};
+    let current;try{current=JSON.parse(accountStorage.getItem(key))||saved}catch{current=saved}
+    const next=current.map(refresh),count=next.filter((item,i)=>item!==current[i]).length;
+    if(!count)return {ok:true,count};
+    const ok=await accountStorage.setItem(key,JSON.stringify(next));
+    if(!ok||getAccountSnapshot().user?.id!==owner)return {ok:false,message:'Could not confirm account sync.'};
+    setSaved(old=>old.map(refresh));return {ok:true,count};
+  }
   async function renameDeskLink(url,title){
     if(!requireAccount())return {ok:false,message:'Sign in to edit this bookmark.'};
     const owner=getAccountSnapshot().user?.id,key='ti-saved-articles';
@@ -1233,7 +1244,7 @@ function App() {
     const owner=getAccountSnapshot().user?.id, isJob=record.kind==='job', current=isJob?savedJobs:saved, set=isJob?setSavedJobs:setSaved;
     const key=isJob?'ti-saved-jobs':'ti-saved-articles';
     const existing=findExistingLink(record.url,current,record.kind);
-    if(existing){if(!isJob&&record.deskTitleOverride&&canRenameDeskRecord(existing))return renameDeskLink(existing.url,record.title);const ok=await accountStorage.setItem(key,JSON.stringify(current));return {ok,message:ok?'Already saved in your '+(isJob?'career opportunities.':'reading list.'):'Could not confirm account sync. Please try again.'}}
+    if(existing){if(!isJob&&record.deskTitleOverride&&canRenameDeskRecord(existing))return renameDeskLink(existing.url,record.title);if(!isJob&&['publisher','feed'].includes(record.titleSource)&&canRefreshDeskTitle(existing)){const result=await refreshDeskTitles([{url:existing.url,title:record.title,source:record.titleSource}]);return {...result,message:result.ok?'Bookmark title updated.':result.message}}const ok=await accountStorage.setItem(key,JSON.stringify(current));return {ok,message:ok?'Already saved in your '+(isJob?'career opportunities.':'reading list.'):'Could not confirm account sync. Please try again.'}}
     const other=findExistingLink(record.url,isJob?saved:savedJobs,isJob?'article':'job');
     if(other)return {ok:false,message:'This link is already in your '+(isJob?'saved reading.':'saved career opportunities.')+' Remove it there first if you want to change its type.'};
     const ok=await accountStorage.setItem(key,JSON.stringify([...current,record]));
@@ -1684,7 +1695,7 @@ function App() {
         {/* PERSONAL DESK */}
 
         {tab === 'My Desk' && getAccountSnapshot().user && (
-          <><SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
+          <><SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} onRefresh={refreshDeskTitles} savedBookmarks={saved} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
             saved={saved}
             onSave={toggleSaved}
             onRename={renameDeskLink}

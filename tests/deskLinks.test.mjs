@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseDeskURL,makeDeskRecord,inferDeskKind,deskURLIdentity,findExistingLink,isSubstackURL,savedReadingTopic,renameDeskRecord,canRenameDeskRecord} from '../src/deskLinks.js';
+import {parseDeskURL,makeDeskRecord,inferDeskKind,deskURLIdentity,findExistingLink,isSubstackURL,savedReadingTopic,renameDeskRecord,canRenameDeskRecord,canRefreshDeskTitle,upgradeDeskTitle,collectDeskTitleUpdates} from '../src/deskLinks.js';
 test('pasted job URLs are saved as unverified jobs; no invented company, salary or fit',()=>{
  const r=makeDeskRecord({url:'https://www.linkedin.com/jobs/view/junior-engineer-123456789/?trk=search',note:'Review before Friday'});
  assert.equal(r.kind,'job');assert.equal(r.manual,true);assert.equal(r.note,'Review before Friday');assert.equal(r.salary,undefined);assert.equal(r.score,undefined);
@@ -58,12 +58,31 @@ test('DOI bookmarks accept optional custom titles without requiring metadata',()
 test('renaming a saved bookmark preserves its original identity and notes',()=>{
  const record=makeDeskRecord({url:'https://dl.acm.org/doi/10.1145/3772063.3841692',topic:'Learning',note:'Read later'});
  const renamed=renameDeskRecord(record,'  A useful paper  ');
- assert.deepEqual(renamed,{...record,title:'A useful paper',deskTitleOverride:true});
+ assert.deepEqual(renamed,{...record,title:'A useful paper',deskTitleOverride:true,titleSource:'manual'});
  assert.equal(findExistingLink(record.url,[renamed],'article'),renamed);
  assert.notEqual(record.title,renamed.title);
  assert.throws(()=>renameDeskRecord(record,'   '));
- assert.throws(()=>renameDeskRecord(record,'a'.repeat(181)));
+ assert.throws(()=>renameDeskRecord(record,'a'.repeat(1001)));
  assert.throws(()=>renameDeskRecord({...record,kind:'job'},'Different title'));
  assert.throws(()=>renameDeskRecord({...record,recipe:true},'Different title'));
  assert.equal(canRenameDeskRecord({title:'Collected article',kind:'article'}),false);
+});
+
+test('complete publisher and user titles are preserved, not reduced to a slug or 180 characters',()=>{
+ const url='https://writer.substack.com/p/an-abbreviated-slug',full='A complete article title with a subtitle: '+ 'Additional context and meaningful technical terminology '.repeat(8).trim();
+ const r=makeDeskRecord({url,resolvedTitle:full});assert.equal(r.title,full);assert.equal(r.titleSource,'publisher');
+ const manual=makeDeskRecord({url,title:full});assert.equal(manual.title,full);assert.equal(manual.titleSource,'manual');
+ assert.equal(makeDeskRecord({url,articles:[{url,title:full}]}).title,full);
+ assert.equal(makeDeskRecord({url,title:'My title',resolvedTitle:full}).title,'My title');
+});
+test('bulk refresh upgrades only guessed titles and preserves saved dates and notes',async()=>{
+ const a=makeDeskRecord({url:'https://writer.substack.com/p/a-short-slug',note:'Read again'});
+ const b=makeDeskRecord({url:'https://writer.substack.com/p/custom',title:'My title'});
+ const legacy={...a,titleSource:undefined};
+ assert.equal(canRefreshDeskTitle(legacy),true);assert.equal(canRefreshDeskTitle(b),false);
+ const {updates,checked}=await collectDeskTitleUpdates([a,b],async()=> 'A longer title with the full subtitle');
+ assert.equal(checked,1);assert.equal(updates.length,1);
+ assert.equal(upgradeDeskTitle(a,updates[0].title).note,'Read again');
+ assert.equal(upgradeDeskTitle(a,updates[0].title).savedAt,a.savedAt);
+ assert.equal(upgradeDeskTitle(b,'Other'),b);
 });
