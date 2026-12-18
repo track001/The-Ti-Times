@@ -1,6 +1,6 @@
 {
-  "status": "retained",
-  "updated": "2026-12-17T18:54:16.588088+00:00",
+  "status": "editorially-reviewed",
+  "updated": "2026-12-18T00:41:51.137Z",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -9,25 +9,28 @@
       "summary": "Saudi authorities reported intercepting missiles, and a maritime monitor reported another tanker incident in the Strait of Hormuz. The monitor said that tanker’s crew was safe; the wider regional situation remains uncertain.",
       "source": "Associated Press",
       "published": "2026-12-17T07:14:16Z",
-      "url": "https://apnews.com/article/fe52ff71767eec4d6bbf1ddc672993aa"
+      "url": "https://apnews.com/article/fe52ff71767eec4d6bbf1ddc672993aa",
+      "whyItMatters": "Disruptions near the Strait of Hormuz can influence marine shipping, energy prices, and diplomatic coordination. Regional headlines alone do not establish risk to any individual."
+    },
+    {
+      "region": "United States",
+      "kind": "policy",
+      "title": "US House approves short-term extension of foreign intelligence surveillance law",
+      "summary": "The House approved a short-term extension of Section 702 of the Foreign Intelligence Surveillance Act. Senate action remains uncertain, and lawmakers are debating security and privacy protections.",
+      "whyItMatters": "The debate concerns how the United States collects foreign intelligence while protecting Americans' privacy. A House vote is one legislative step, not final enactment.",
+      "source": "Associated Press",
+      "published": "2026-12-17T03:32:48Z",
+      "url": "https://apnews.com/article/70b1586899796140280ffae0a35e3f73"
     },
     {
       "region": "Europe",
       "kind": "diplomacy",
       "title": "Ukraine calls for holiday ceasefires to become a step toward peace",
-      "summary": "Ukraine’s president called for the announced holiday pauses in fighting to become a step toward lasting peace. Whether they will hold remains uncertain.",
+      "summary": "Ukraine's president called for the holiday pauses in fighting to help advance a lasting peace. Whether agreements hold remains uncertain.",
       "source": "Reuters via ThePrint",
       "published": "2026-12-16T20:00:00Z",
-      "url": "https://theprint.in/world/ukraines-zelenskiy-calls-for-efforts-to-support-holiday-ceasefires-as-step-to-peace/3128846/"
-    },
-    {
-      "region": "Africa",
-      "kind": "humanitarian",
-      "title": "Takeaways from AP’s reporting on Sudan’s worsening hunger crisis",
-      "summary": "A civilian or humanitarian concern is being reported. Open the source for the latest information on needs and relief efforts.",
-      "source": "Associated Press",
-      "published": "2026-12-16T11:00:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZVRDdmd5Nzh5RUdCNG9SMmczLTRNWnF2czBpRlNSMjQ2djR2ckpiU1pVZ0xSLV9LaDVISWlweUJUWXpRUUdGVnhQZnBfMzB5OFpwTEo1TlNyVDA3S1ZsTDhmNWhiMFhjR1VZcEJQellyYllpMVcyQjF5QlVnVGFhcGNqRWxURXZCbFg4?oc=5"
+      "url": "https://theprint.in/world/ukraines-zelenskiy-calls-for-efforts-to-support-holiday-ceasefires-as-step-to-peace/3128846/",
+      "whyItMatters": "Negotiations affect European security and international diplomacy. Watch for independently confirmed agreements and implementation rather than predictions about escalation."
     }
   ],
   "attemptedAt": "2026-12-17T23:14:39.060372+00:00"

@@ -38,7 +38,7 @@ except Exception:
 
 WINDOW = int(CONFIG.get("newsWindowDays", 30))
 CUTOFF = NOW - dt.timedelta(days=WINDOW)
-DOD_CUTOFF = NOW - dt.timedelta(days=365)
+DOD_CUTOFF = NOW - dt.timedelta(days=30)
 SETTING_CUTOFF = NOW - dt.timedelta(days=180)
 
 def setting_topic(title):
@@ -179,6 +179,9 @@ def google_news_feed(query):
 
 
 DISCOVERY_FEEDS = [
+    ('Defense cyber policy and operations', 'DoD · Space & Cyber', google_news_feed('(site:defensescoop.com OR site:defenseone.com OR site:c4isrnet.com OR site:meritalk.com OR site:federalnewsnetwork.com OR site:nextgov.com) (Pentagon OR DOD OR DISA OR "Air Force" OR "Space Force") (cyber OR cybersecurity OR CMMC OR "zero trust" OR RMF) when:30d')),
+    ('Official defense cybersecurity', 'DoD · Space & Cyber', google_news_feed('(site:cybercom.mil OR site:disa.mil OR site:dodcio.defense.gov OR site:nsa.gov OR site:defense.gov) (cybersecurity OR "zero trust" OR "mission assurance" OR CMMC OR "national security systems") when:30d')),
+    ('Defense cyber compliance', 'DoD · Space & Cyber', google_news_feed('(CMMC OR STIG OR RMF OR "zero trust") (Pentagon OR military OR DoD OR defense) (policy OR assessment OR guidance OR breach OR strategy) when:30d')),
     ('Combat Forces Command public news', 'DoD · Space & Cyber', google_news_feed('site:ussf-cfc.spaceforce.mil when:365d')),
     ('Official space cyber news', 'DoD · Space & Cyber', google_news_feed('(site:spaceforce.mil OR site:spacecom.mil) (cyber OR resilience OR mission assurance) when:365d')),
     ("Peterson and local Space Force", "DoD · Space & Cyber", google_news_feed("(\"Peterson Space Force Base\" OR \"Space Base Delta 1\" OR \"Schriever Space Force Base\") when:365d")),
@@ -735,7 +738,11 @@ def write_json(path, data):
 
 
 
+from defense_briefing import select_defense
+
 def briefing_pick(items, category, limit=5):
+    if category == 'DoD · Space & Cyber':
+        return select_defense(items, NOW, limit=limit)
     if category == 'Entertainment':
         return select_entertainment(items, limit=limit, now=NOW)
     import re
@@ -899,7 +906,7 @@ def update_news():
             if item["category"] == category
         ]
 
-        limited = briefing_pick(category_items, category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 10 if category == 'Entertainment' else 5)
+        limited = briefing_pick(category_items, category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 10 if category == 'Entertainment' else 8 if category == 'DoD · Space & Cyber' else 5)
 
         selected.extend(limited)
 

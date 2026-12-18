@@ -8,7 +8,7 @@ const listeners=new Set();
 export const subscribeAccount=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
 export const getAccountSnapshot=()=>snapshot;
 function publish(state,message=''){
- snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,googleConnected:state==='signed-in'&&!!session?.provider_token,message};
+ snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,googleConnected:state==='signed-in'&&session?.google_services===true&&!!session?.provider_token,message};
  for(const fn of listeners)fn();
 }
 function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}))}
@@ -22,7 +22,26 @@ const WHITEBOARD_RETURN=STORE+':whiteboard-return';
 export const returningFromWhiteboardOAuth=(()=>{try{const at=Number(sessionStorage.getItem(WHITEBOARD_RETURN));const returning=returningFromOAuth||oauth.has('error')||oauth.has('error_description');if(returning)sessionStorage.removeItem(WHITEBOARD_RETURN);return returning&&at>0&&Date.now()-at<15*60*1000}catch{return false}})();
 export function signInForWhiteboard(){try{sessionStorage.setItem(WHITEBOARD_RETURN,String(Date.now()))}catch{}signIn()}
 
-export function signIn(connect=false){
+const readIntent=key=>{try{const v=JSON.parse(sessionStorage.getItem(key)||'null');return v&&Date.now()-v.at<10*60*1000?v:null}catch{return null}};
+const callback=returningFromOAuth||oauth.has('error')||oauth.has('error_description');
+const GOOGLE_CONNECT=STORE+':google-connect-intent',ACCOUNT_RETURN=STORE+':account-return';
+const googleConnectIntent=callback?readIntent(GOOGLE_CONNECT):null;
+export const returningAccountTab=callback?readIntent(ACCOUNT_RETURN)?.tab:null;
+const ACCOUNT_TAB=STORE+':account-tab';
+export function rememberAccountTab(tab){try{sessionStorage.setItem(ACCOUNT_TAB,tab)}catch{}}
+function clearIntent(key){try{sessionStorage.removeItem(key)}catch{}}
+function stripCallback(){history.replaceState(null,'',location.pathname+location.search)}
+function oauthSession(){
+ const connected=!!googleConnectIntent;
+ return {access_token:oauth.get('access_token'),refresh_token:oauth.get('refresh_token'),provider_token:connected?oauth.get('provider_token'):null,google_services:connected};
+}
+function discardOAuth(){for(const k of ['access_token','refresh_token','provider_token','provider_refresh_token'])oauth.delete(k)}
+export function signIn(connect=false,{returnToTab=false}={}){
+ clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_RETURN);
+ try{
+  if(connect)sessionStorage.setItem(GOOGLE_CONNECT,JSON.stringify({at:Date.now()}));
+  if(returnToTab)sessionStorage.setItem(ACCOUNT_RETURN,JSON.stringify({at:Date.now(),tab:sessionStorage.getItem(ACCOUNT_TAB)||'Feed'}));
+ }catch{}
  const p=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL});
  if(connect){p.set('scopes',scopes);p.set('prompt','consent')}
  location.assign(URL+'/auth/v1/authorize?'+p);
@@ -64,7 +83,7 @@ async function ensureSession(force=false){
  if(generation!==epoch)throw Error('Session changed');
  if(!data?.access_token||!data?.refresh_token||!data?.user?.id){clearAccount('Session could not be renewed. Sign in again.');throw Error('Invalid refresh response')}
  if(prior.user?.id&&prior.user.id!==data.user.id){clearAccount('Account changed. Sign in again.');throw Error('Account changed')}
- next={access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,user:data.user};
+ next={access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,google_services:session?.google_services===true,user:data.user};
  session=next;persist();
  }
  if(snapshot.state!=='signed-in'){
@@ -101,7 +120,7 @@ export function requireAccount(){
  if(accountReady())return true;
  if(snapshot.state==='unavailable'){alert('Account connection unavailable. Please retry or sign in again.');return false}
  if(session){ensureSession().catch(()=>{});alert('Renewing your session. Please try again shortly.');return false}
- if(confirm('Sign in with Google to save this activity to your account?'))signIn();return false;
+ window.dispatchEvent(new Event('ti-account-request'));return false;
 }
 export const accountStorage={
  getItem(k){return accountReady()&&valid(k)?cache.get(k)??null:null},
@@ -114,17 +133,19 @@ export const accountStorage={
  queue=queue.catch(()=>{}).then(()=>{if(generation!==epoch)throw Error('Session changed');return request('/rest/v1/newspaper_desk','POST',[row])}).then(()=>{if(generation!==epoch)return false;status('Saved to account');return true}).catch(()=>{if(generation!==epoch)return false;if(cache.get(k)===v){if(previous===undefined)cache.delete(k);else cache.set(k,previous)}status('Unable to save. Refresh and retry.');return false});
  return queue;
  }};
-export async function googleAccessToken(){const s=await ensureSession();if(!s.provider_token)throw Error('Connect Google Calendar and Tasks to continue.');return s.provider_token}
-export function clearGoogleAccess(token){if(session?.provider_token===token){session={...session,provider_token:null};persist();if(snapshot.state==='signed-in')publish('signed-in')}}
+export async function googleAccessToken(){const s=await ensureSession();if(s.google_services!==true||!s.provider_token)throw Error('Connect Google Calendar and Tasks to continue.');return s.provider_token}
+export function clearGoogleAccess(token){if(session?.provider_token===token){session={...session,provider_token:null,google_services:false};persist();if(snapshot.state==='signed-in')publish('signed-in')}}
 export async function signOut(){
  const current=session;clearAccount();
  if(current?.access_token){try{await raw('/auth/v1/logout?scope=local','POST',undefined,current.access_token)}catch{publish('signed-out','Signed out on this tab. Server session revocation could not be confirmed.')}}
 }
 export async function initializeAccount(){
- if(oauth.has('access_token')||oauth.has('error'))history.replaceState(null,'',location.pathname+location.search);
- if(oauth.has('error')){clearAccount('Google sign-in was not completed. Try again.');return}
+ if(callback){stripCallback();clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_RETURN)}
+ const oauthError=oauth.has('error')||oauth.has('error_description');
+ const connectionCancelled=oauthError&&!!googleConnectIntent;
+ if(oauthError&&!connectionCancelled){clearAccount('Google sign-in was not completed. Try again.');return}
  try{
- if(returningFromOAuth){session={access_token:oauth.get('access_token'),refresh_token:oauth.get('refresh_token'),provider_token:oauth.get('provider_token')};for(const key of ['access_token','refresh_token','provider_token','provider_refresh_token'])oauth.delete(key);persist()}
+ if(returningFromOAuth&&!oauthError){session=oauthSession();discardOAuth();persist()}
  else {try{session=JSON.parse(sessionStorage.getItem(STORE)||'null')}catch{session=null}}
  if(!session?.access_token){clearAccount();return}
  if(expiry(session.access_token)<=Date.now()+60000&&session.refresh_token){await ensureSession();return}
@@ -132,7 +153,7 @@ export async function initializeAccount(){
  try{
  const user=await raw('/auth/v1/user','GET',undefined,session.access_token);
  if(generation!==epoch)return;
- session={...session,user};persist();await hydrate(session,generation,true);publish('signed-in');schedule();
+ session={...session,user};persist();await hydrate(session,generation,true);publish('signed-in',connectionCancelled?'Google services connection was cancelled. Your newspaper account is still signed in.':'');schedule();
  }catch(e){if(generation!==epoch)return;if(e.status===401&&session?.refresh_token){await ensureSession(true);return}if(terminal(e)){clearAccount('Your session expired or was revoked. Sign in again.');return}throw e}
  }catch(e){if(session){cache.clear();publish('unavailable','Account connection unavailable. Retrying automatically; sign in again if needed.');schedule(15000)}}
 }

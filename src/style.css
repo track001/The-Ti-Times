@@ -1645,3 +1645,50 @@ details.section-guide details{background:transparent!important;box-shadow:none!i
 .brief-line .ti-insight-details{margin-top:4px!important}
 @media(max-width:700px){.news-grid.ti-research-grid,.news-grid:has(.ti-reading-card){grid-template-columns:1fr}.news-card.ti-reading-card,.panel.ti-reading-card{padding:13px 14px}.ti-reading-card h3{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.ti-reading-card{transition:none!important}}
+
+/* Gift-ready masthead and private-account onboarding. */
+.gift-masthead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:4px 0 12px;padding:8px 0 12px;border-bottom:1px solid var(--line)}
+.app .edition-hero{min-height:0;padding:18px 0 22px;gap:16px}
+.app .edition-hero h1{font-size:clamp(38px,6.3vw,86px);line-height:1.07;letter-spacing:-.065em;margin:10px 0 13px}
+.app .edition-hero .dedication{max-width:730px;line-height:1.6;margin:7px 0;color:#e0dfde}
+.app .edition-hero .signature{margin:6px 0}
+.app .edition-hero-compact{padding:3px 0 11px}
+.app .edition-hero-compact h1{font-size:clamp(26px,3.8vw,50px);letter-spacing:-.05em;margin:5px 0 7px}
+.gift-quick-links{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin:8px 0 0;padding:4px 5px 7px;scrollbar-width:thin}
+.gift-quick-links a{display:inline-flex;align-items:center;gap:4px;min-height:32px;box-sizing:border-box}
+.gift-quick-links a:hover,.gift-quick-links a:focus-visible{border-color:#e9a8b8!important;box-shadow:0 0 9px #e9a8b838;color:#efb8c8!important}
+.gift-masthead .masthead-left small{color:#d5d4cf;opacity:1!important}
+.masthead-account{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;font-size:12px}
+.masthead-email{overflow-wrap:anywhere;text-align:right;min-width:0;max-width:100%;color:#f2dce4}
+.masthead-email small{display:block;color:#c9c5bc}
+.masthead-account>button:not(.google-signin-button){border:1px solid #d9899966;border-radius:7px;padding:8px 10px;background:#191b21;color:inherit}
+:root button.google-signin-button,:root .app button.google-signin-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:40px;padding:9px 12px;border:1px solid #8e918f;border-radius:6px;background:#131314;color:#e3e3e3;font-family:'Google Sans',Arial,sans-serif;font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;box-shadow:none;transform:none}
+.google-signin-button svg{flex:0 0 18px;width:18px;height:18px}
+:root button.google-signin-button:hover,:root .app button.google-signin-button:hover{background:#232326;border-color:#a9acaa;box-shadow:none}
+:root button.google-signin-button:focus-visible{outline:2px solid #a9c9ee;outline-offset:3px}
+.desk-welcome{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:start;padding:8px 0 5px}
+.desk-welcome .desk-welcome-title{font-size:clamp(18px,2.8vw,24px);font-weight:600;color:#efb8c8;margin:0 0 8px}
+.desk-welcome p{max-width:670px;margin:8px 0 14px;line-height:1.6}
+.desk-signin-details{background:#ffffff08;border:1px solid #d9899936;border-radius:10px;padding:16px;color:#e6e2dc;font-size:13px}
+.desk-signin-details strong{color:#efb8c8}.desk-signin-details ul{margin:9px 0 0;padding-inline-start:19px;line-height:1.8}
+.desk-welcome .desk-login-note,.desk-login-note{font-size:12px;color:#bfbfbe;margin:12px 0 0;line-height:1.5}
+.desk-auth-message{background:#a9c9ee10;border:1px solid #a9c9ee40;border-radius:8px;padding:8px 11px;color:#e0eaf4;font-size:13px}
+.desk-service-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 12px}
+.desk-service-row h3{margin:0 0 4px;color:#efb8c8}
+.desk-service-row p{margin:0;font-size:13px;line-height:1.6;max-width:680px}
+.desk-connect-button{border-color:#e9a8b870;color:#efb8c8}
+.app .desk-permissions{margin:10px 0;padding:9px 12px;font-size:12px;border:1px solid #d9899935;border-radius:8px;background:#1b1c23b8}
+.edition-source-details{font-size:11px;margin:6px 0 0;padding:5px 0;background:none!important;border:0!important}
+.edition-source-details summary{cursor:pointer;color:#cfcac1}
+.overview-metrics .metric-tile[data-guest="true"] strong{font-size:14px;line-height:1.5;color:#e0d3be}
+.gift-signin-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 28px));background:#1b1b20;color:#e9e4db;border:1px solid #e9a8b870;border-radius:14px;padding:0;box-shadow:0 20px 80px #0009}
+.gift-signin-dialog::backdrop{background:#07080bb8}
+.gift-signin-inner{padding:22px;line-height:1.6}
+.gift-signin-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.gift-signin-heading h2{font-size:20px;color:#efb8c8;margin:0}
+.gift-signin-heading button{min-width:36px;min-height:36px;font-size:19px}
+.gift-not-now{margin-top:13px;background:transparent;border:1px solid #a09c9755;color:#ded9cf;padding:7px 12px}
+@media(max-width:719px){.gift-masthead{margin-top:0;padding:3px 0 8px;gap:8px}.gift-masthead .masthead-left{gap:8px!important}.gift-masthead .masthead-left>button[aria-pressed]{padding:8px 12px!important;min-height:44px!important;font-size:14px!important}.app .edition-hero{padding:10px 0 14px}.app .edition-hero h1{font-size:clamp(31px,8.5vw,52px)}.app .edition-hero-compact h1{font-size:clamp(24px,6vw,34px)}.gift-quick-links a{min-height:36px}.desk-welcome{grid-template-columns:1fr;gap:12px}.desk-welcome .desk-login-note{margin:12px 0}.masthead-account{font-size:11px}.masthead-email{max-width:220px}}
+
+.app .hero.hero-compact{min-height:0;padding:6px 0 12px;margin:0}.app .hero.hero-compact h1{font-size:clamp(26px,3.8vw,50px);line-height:1.12;margin:5px 0 7px}.app .hero .masthead-quicklinks{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 7px;scrollbar-width:thin}.app .hero .masthead-quicklinks a{min-height:32px}.app .hero:not(.hero-compact){min-height:0;padding:18px 0 22px}.app .hero:not(.hero-compact) h1{font-size:clamp(38px,6vw,76px);line-height:1.08}.app .desk-permissions{background:#1b1620b8}#reading-start{scroll-margin-top:76px}
+@media(max-width:719px){.app .hero:not(.hero-compact) h1{font-size:clamp(32px,8vw,50px)}.app .hero.hero-compact h1{font-size:clamp(24px,6vw,34px)}}

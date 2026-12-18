@@ -9,13 +9,13 @@
   ],
   "rawArticleCount": 1364,
   "clusteredStoryCount": 1292,
-  "storyCount": 68,
+  "storyCount": 71,
   "groupedStories": 10,
   "duplicatesConsolidated": 72,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
-    "DoD · Space & Cyber": 4,
+    "DoD · Space & Cyber": 7,
     "Space & Aviation": 5,
     "Climbing": 20,
     "Entertainment": 10,
@@ -1435,6 +1435,15 @@
       "sourceCount": 2
     },
     {
+      "title": "Pentagon cyber strategy reportedly approved, public release uncertain",
+      "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
+      "source": "Defense One",
+      "summary": "Defense One reports that a classified cyber strategy was approved, citing two unnamed sources. Whether an unclassified version will be published is unknown.",
+      "published": "2026-12-11T00:00:00Z",
+      "priority": "informational",
+      "category": "DoD · Space & Cyber"
+    },
+    {
       "title": "UAH Air Force ROTC to commission first cadet; Jacob Padgett will join Space Force on Dec. 11",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUmtzR041bjRTWU1wS1oxNW5ISTljVGowbTlNbVRhVHhlenZHR0xQUEtVOEgxaS1iaVFTOXN4UGl3a2F4bWJWUWIwdTd3Vko1VWROTjlnR1VGOTlYbkRZbFB0cXJWdlppcVZWQkRvMm5EMDVFR3VDS0Jxa0F5RHJORmdIdlotZ0dwdUtWNnJlRVFwOEFaZDlmX09DMXZVMHJyOHM5YS1iSW1LTU5nd3F1SUZGY0prTlZWMHc?oc=5",
       "source": "The University of Alabama in Huntsville (UAH)",
@@ -1549,25 +1558,13 @@
       "sourceCount": 1
     },
     {
-      "title": "Cybersecurity Assessor Sues DOD to Restore CMMC Phase 2",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPM2cwdm9QUTVfVHczQnpTMk1XRDhjTmN1dXVCcXlRa3J4TWI3QlVhN1JQSFN5RFpMRDNZM3lZeC01VGR6Z0FkOUpUY1RUZEpOaXBzNnFQdW5la2lkV3d6RHg5QU1DR3BUZXdjQlByOGU1Wm0xNnpFZThKWEphYzVIUE94S1NjOEM0OEJ4VF9XQ0lfSFNj?oc=5",
+      "title": "Defense cybersecurity assessor challenges CMMC Phase 2 suspension",
+      "url": "https://www.meritalk.com/articles/cybersecurity-assessor-sues-dod-to-restore-cmmc-phase-2/",
       "source": "MeriTalk",
-      "summary": "Cybersecurity Assessor Sues DOD to Restore CMMC Phase 2 MeriTalk",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-09T20:54:39+00:00",
+      "summary": "Cybersec Investments filed a lawsuit challenging the Pentagon's suspension of independent CMMC assessments. It seeks restoration of the requirements; the filing is not a court decision.",
+      "published": "2026-12-09T20:26:00Z",
       "priority": "informational",
-      "sources": [
-        {
-          "title": "Cybersecurity Assessor Sues DOD to Restore CMMC Phase 2",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPM2cwdm9QUTVfVHczQnpTMk1XRDhjTmN1dXVCcXlRa3J4TWI3QlVhN1JQSFN5RFpMRDNZM3lZeC01VGR6Z0FkOUpUY1RUZEpOaXBzNnFQdW5la2lkV3d6RHg5QU1DR3BUZXdjQlByOGU1Wm0xNnpFZThKWEphYzVIUE94S1NjOEM0OEJ4VF9XQ0lfSFNj?oc=5",
-          "source": "MeriTalk",
-          "summary": "Cybersecurity Assessor Sues DOD to Restore CMMC Phase 2 MeriTalk",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-09T20:54:39+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
+      "category": "DoD · Space & Cyber"
     },
     {
       "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
@@ -1610,6 +1607,24 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Air Force cloud breach raises questions about zero-trust implementation",
+      "url": "https://www.c4isrnet.com/battlefield-tech/2026/12/03/us-air-force-cloud-breach-underscores-risks-ahead-of-2027-zero-trust-deadline/",
+      "source": "C4ISRNET",
+      "summary": "Reporting on a reported Cloud One breach examines zero trust as a continuous security practice rather than a one-time compliance checklist ahead of the military's 2027 target.",
+      "published": "2026-12-03T00:00:00Z",
+      "priority": "informational",
+      "category": "DoD · Space & Cyber"
+    },
+    {
+      "title": "DISA director emphasizes training and standardized zero-trust architecture",
+      "url": "https://defensescoop.com/2026/11/23/ai-cyber-warfare-zero-trust-lt-gen-stanton/",
+      "source": "DefenseScoop",
+      "summary": "DISA's director discussed the need for common architecture and trained personnel to sustain zero-trust implementations as AI and cyber operations evolve.",
+      "published": "2026-11-23T00:00:00Z",
+      "priority": "informational",
+      "category": "DoD · Space & Cyber"
     }
   ]
 }
