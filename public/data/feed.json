@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-18T18:00:44.451568+00:00",
-  "collectionStartedAt": "2026-12-18T18:00:29.543984+00:00",
+  "generatedAt": "2026-12-18T18:02:43.690565+00:00",
+  "collectionStartedAt": "2026-12-18T18:02:27.163388+00:00",
   "latestArticleAt": "2026-12-18T17:44:35+00:00",
-  "successfulSources": 75,
-  "totalSources": 76,
+  "successfulSources": 78,
+  "totalSources": 79,
   "failedSources": [
     "UKClimbing news"
   ],
-  "rawArticleCount": 1250,
-  "clusteredStoryCount": 1192,
-  "storyCount": 73,
+  "rawArticleCount": 1271,
+  "clusteredStoryCount": 1207,
+  "storyCount": 49,
   "groupedStories": 6,
-  "duplicatesConsolidated": 58,
+  "duplicatesConsolidated": 64,
   "categoryCounts": {
-    "AI & Emerging Technology": 5,
+    "AI & Emerging Technology": 1,
     "Cyber & Tech": 20,
-    "DoD · Space & Cyber": 8,
+    "DoD · Space & Cyber": 1,
     "Space & Aviation": 5,
-    "Climbing": 20,
+    "Climbing": 8,
     "Entertainment": 10,
-    "Finance": 5
+    "Finance": 4
   },
   "retentionDays": 30,
   "items": [
@@ -27,7 +27,7 @@
       "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
       "source": "The Hacker News",
-      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited...",
+      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released…",
       "category": "Cyber & Tech",
       "published": "2026-12-18T17:44:35+00:00",
       "priority": "informational",
@@ -36,7 +36,7 @@
           "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
           "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
           "source": "The Hacker News",
-          "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited...",
+          "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T17:44:35+00:00",
           "priority": "informational"
@@ -48,7 +48,7 @@
       "title": "Accelerating the transition to stronger cryptography",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
       "source": "Microsoft Security",
-      "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog .",
+      "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger…",
       "category": "Cyber & Tech",
       "published": "2026-12-18T17:00:00+00:00",
       "priority": "informational",
@@ -57,7 +57,7 @@
           "title": "Accelerating the transition to stronger cryptography",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
           "source": "Microsoft Security",
-          "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog .",
+          "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T17:00:00+00:00",
           "priority": "informational"
@@ -69,7 +69,7 @@
       "title": "MDASH helps teams strengthen cryptography in source code",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
       "source": "Microsoft Security",
-      "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security...",
+      "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post…",
       "category": "Cyber & Tech",
       "published": "2026-12-18T17:00:00+00:00",
       "priority": "informational",
@@ -78,7 +78,7 @@
           "title": "MDASH helps teams strengthen cryptography in source code",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
           "source": "Microsoft Security",
-          "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security...",
+          "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T17:00:00+00:00",
           "priority": "informational"
@@ -87,11 +87,36 @@
       "sourceCount": 1
     },
     {
+      "title": "Paul Giamatti to Receive Chairman’s Award at Palm Springs International Film Festival (Exclusive)",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/paul-giamatti-receive-chairmans-award-psiff-2027-1236779437/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "The actor is on the Oscar campaign trail for his performance in Jesse Eisenberg's 'The Debut.'",
+      "category": "Entertainment",
+      "published": "2026-12-18T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Paul Giamatti to Receive Chairman’s Award at Palm Springs International Film Festival (Exclusive)",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/paul-giamatti-receive-chairmans-award-psiff-2027-1236779437/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "The actor is on the Oscar campaign trail for his performance in Jesse Eisenberg's 'The Debut.'",
+          "category": "Entertainment",
+          "published": "2026-12-18T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "award chairman exclusive festival giamatti international palm paul receive springs"
+    },
+    {
       "title": "Fate/Extra Record demo launches on PS5 today",
       "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
       "source": "PlayStation Blog",
       "feedSource": "PlayStation Blog",
-      "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive introduction to the full game, allowing you to play through the full first week of the game’s story with either protagonist and...",
+      "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive…",
       "category": "Entertainment",
       "published": "2026-12-18T15:01:06+00:00",
       "priority": "developing",
@@ -101,7 +126,7 @@
           "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
           "source": "PlayStation Blog",
           "feedSource": "PlayStation Blog",
-          "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive introduction to the full game, allowing you to play through the full first week of the game’s story with either protagonist and...",
+          "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive…",
           "category": "Entertainment",
           "published": "2026-12-18T15:01:06+00:00",
           "priority": "developing"
@@ -112,46 +137,54 @@
       "entertainmentTopic": "demo extra fate ps5 today"
     },
     {
-      "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNanE5U2Z3UzFSckVnenRBdXV1RzRXOEg1X3FVZlhPQ3FRS2xHOW5qcG85OGE0Vm91X0liVGxHTGZUb0VIRjRCVXZiTllBVndfYnUwdW9IR2VjbVIzT3czenp3LUdXckdNSmhuQlBtWTVmSUNmOVN6TlJkSzJIU2M5UGhwd9IBiAFBVV95cUxOZzJwVlRWdGJqRlZFVzVmNHdNNnMwcUd5c3JtTmZ6WnJheGQ1TXp2WU1ZSDZzTnUyOXUtbkEzcTd5Z2tmOWJQbEtXdHR2Zkl2VzBmUFBWc2N5M2xqWk91WHBBVUwxcjNyMnZIMkUzVWp1bnF4YWg2MHNlMlhUNUdNQmRpU1FCbXdO?oc=5",
-      "source": "CNBC",
-      "summary": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates CNBC",
-      "category": "Finance",
-      "published": "2026-12-18T14:32:22+00:00",
+      "title": "‘Digger,’ ‘Avengers: Doomsday’ Score Costume Designers Guild Awards Nominations",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/costume-designers-guild-awards-nominations-digger-avengers-1236779878/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "Films like 'The Odyssey,' 'The Devil Wears Prada 2' and 'Dune: Part Three' also received nods.",
+      "category": "Entertainment",
+      "published": "2026-12-18T14:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNanE5U2Z3UzFSckVnenRBdXV1RzRXOEg1X3FVZlhPQ3FRS2xHOW5qcG85OGE0Vm91X0liVGxHTGZUb0VIRjRCVXZiTllBVndfYnUwdW9IR2VjbVIzT3czenp3LUdXckdNSmhuQlBtWTVmSUNmOVN6TlJkSzJIU2M5UGhwd9IBiAFBVV95cUxOZzJwVlRWdGJqRlZFVzVmNHdNNnMwcUd5c3JtTmZ6WnJheGQ1TXp2WU1ZSDZzTnUyOXUtbkEzcTd5Z2tmOWJQbEtXdHR2Zkl2VzBmUFBWc2N5M2xqWk91WHBBVUwxcjNyMnZIMkUzVWp1bnF4YWg2MHNlMlhUNUdNQmRpU1FCbXdO?oc=5",
-          "source": "CNBC",
-          "summary": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates CNBC",
-          "category": "Finance",
-          "published": "2026-12-18T14:32:22+00:00",
+          "title": "‘Digger,’ ‘Avengers: Doomsday’ Score Costume Designers Guild Awards Nominations",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/costume-designers-guild-awards-nominations-digger-avengers-1236779878/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "Films like 'The Odyssey,' 'The Devil Wears Prada 2' and 'Dune: Part Three' also received nods.",
+          "category": "Entertainment",
+          "published": "2026-12-18T14:00:00+00:00",
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
     },
     {
-      "title": "Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBUdXVDdjlQTEQ3aWY4X0ZfNnZnM04xNjhrTmRrN25CNVA3NWd4Vy1lSkdjNGlMLWNKSy02aU9NWDRzTWxqTjBz?oc=5",
-      "source": "arXiv",
-      "summary": "Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference arXiv",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-18T12:40:04+00:00",
+      "title": "Will Smith Opens Up on AI, “Sketchy Press” and Why Jada Pinkett Smith is “Greatest Partner” During Revealing 90-Minute Interview With His Brother",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/will-smith-interview-brother-harry-youtube-series-fear-family-1236779910/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "For 'The Creative Executive,' the Oscar winner dishes on fear, family, perfectionist tendencies and rising to box office challenges: \"I want a $200 million movie…",
+      "category": "Entertainment",
+      "published": "2026-12-18T12:16:12+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference",
-          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBUdXVDdjlQTEQ3aWY4X0ZfNnZnM04xNjhrTmRrN25CNVA3NWd4Vy1lSkdjNGlMLWNKSy02aU9NWDRzTWxqTjBz?oc=5",
-          "source": "arXiv",
-          "summary": "Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference arXiv",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-18T12:40:04+00:00",
+          "title": "Will Smith Opens Up on AI, “Sketchy Press” and Why Jada Pinkett Smith is “Greatest Partner” During Revealing 90-Minute Interview With His Brother",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/will-smith-interview-brother-harry-youtube-series-fear-family-1236779910/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "For 'The Creative Executive,' the Oscar winner dishes on fear, family, perfectionist tendencies and rising to box office challenges: \"I want a $200 million movie…",
+          "category": "Entertainment",
+          "published": "2026-12-18T12:16:12+00:00",
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "brother during greatest his interview jada minute opens partner pinkett press revealing sketchy smith"
     },
     {
       "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
@@ -178,19 +211,19 @@
       "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
       "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
       "source": "The Hacker News",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation....",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core…",
       "category": "Cyber & Tech",
       "published": "2026-12-18T08:56:08+00:00",
-      "priority": "critical",
+      "priority": "informational",
       "sources": [
         {
           "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
           "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
           "source": "The Hacker News",
-          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation....",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T08:56:08+00:00",
-          "priority": "critical"
+          "priority": "informational"
         }
       ],
       "sourceCount": 1
@@ -199,7 +232,7 @@
       "title": "1Password links November security breach to fake job interview",
       "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
       "source": "BleepingComputer",
-      "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]",
+      "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job…",
       "category": "Cyber & Tech",
       "published": "2026-12-18T08:13:51+00:00",
       "priority": "informational",
@@ -208,30 +241,9 @@
           "title": "1Password links November security breach to fake job interview",
           "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
           "source": "BleepingComputer",
-          "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]",
+          "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T08:13:51+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4yUmRXemFsTEZBSnR3c2VkM3dnQzU1endpTVFUZ0t0RjNLOWRkNUNjaGczUzlOVFMxYXNmRGh6d3BRZDdyR3JEOQ?oc=5",
-      "source": "arXiv",
-      "summary": "HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference arXiv",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-18T07:16:19+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4yUmRXemFsTEZBSnR3c2VkM3dnQzU1endpTVFUZ0t0RjNLOWRkNUNjaGczUzlOVFMxYXNmRGh6d3BRZDdyR3JEOQ?oc=5",
-          "source": "arXiv",
-          "summary": "HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference arXiv",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-18T07:16:19+00:00",
           "priority": "informational"
         }
       ],
@@ -241,19 +253,19 @@
       "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
       "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
       "source": "The Hacker News",
-      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw...",
+      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on…",
       "category": "Cyber & Tech",
       "published": "2026-12-18T05:21:43+00:00",
-      "priority": "developing",
+      "priority": "informational",
       "sources": [
         {
           "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
           "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
           "source": "The Hacker News",
-          "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw...",
+          "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T05:21:43+00:00",
-          "priority": "developing"
+          "priority": "informational"
         }
       ],
       "sourceCount": 1
@@ -262,7 +274,7 @@
       "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
       "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
       "source": "The Hacker News",
-      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of...",
+      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.…",
       "category": "Cyber & Tech",
       "published": "2026-12-18T05:21:26+00:00",
       "priority": "developing",
@@ -271,7 +283,7 @@
           "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
           "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
           "source": "The Hacker News",
-          "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of...",
+          "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T05:21:26+00:00",
           "priority": "developing"
@@ -280,36 +292,11 @@
       "sourceCount": 1
     },
     {
-      "title": "TRAILER: \"How To Train Your Dragon 2\"",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5senNWT05HNDlWM1JBVGlHRmpwWnZObnk3RTNBUkJQOUlxVFNvQ0JDbmgwQ04yVU56dUg2eWZiam5kbEpMR0pMTkFQSzAzM1MwWF93cDFMaU91N0Nmdk9xaGRwbl9lOV83cndtMEZHYkRJVjZV?oc=5",
-      "source": "Animation Scoop",
-      "feedSource": "How to Train Your Dragon film discovery",
-      "summary": "TRAILER: \"How To Train Your Dragon 2\" Animation Scoop",
-      "category": "Entertainment",
-      "published": "2026-12-18T00:08:13+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "TRAILER: \"How To Train Your Dragon 2\"",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5senNWT05HNDlWM1JBVGlHRmpwWnZObnk3RTNBUkJQOUlxVFNvQ0JDbmgwQ04yVU56dUg2eWZiam5kbEpMR0pMTkFQSzAzM1MwWF93cDFMaU91N0Nmdk9xaGRwbl9lOV83cndtMEZHYkRJVjZV?oc=5",
-          "source": "Animation Scoop",
-          "feedSource": "How to Train Your Dragon film discovery",
-          "summary": "TRAILER: \"How To Train Your Dragon 2\" Animation Scoop",
-          "category": "Entertainment",
-          "published": "2026-12-18T00:08:13+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "how-to-train-your-dragon"
-    },
-    {
       "title": "Fell & Sell’s Console Release Brings Player-Driven Updates and More",
       "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release/",
       "source": "Xbox Wire",
       "feedSource": "Xbox Wire",
-      "summary": "Hello aspiring shopkeepers!I’m Mateusz Domański, game developer of Fell & Sell and a proud member of Venturing Shopkeepers guild. Since a kid I always wanted to know an answer to one question. Where do RPG merchants actually get their legendary loot? They do not just order it...",
+      "summary": "Hello aspiring shopkeepers!I’m Mateusz Domański, game developer of Fell & Sell and a proud member of Venturing Shopkeepers guild. Since a kid I always wanted…",
       "category": "Entertainment",
       "published": "2026-12-17T19:30:00+00:00",
       "priority": "informational",
@@ -319,7 +306,7 @@
           "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release/",
           "source": "Xbox Wire",
           "feedSource": "Xbox Wire",
-          "summary": "Hello aspiring shopkeepers!I’m Mateusz Domański, game developer of Fell & Sell and a proud member of Venturing Shopkeepers guild. Since a kid I always wanted to know an answer to one question. Where do RPG merchants actually get their legendary loot? They do not just order it...",
+          "summary": "Hello aspiring shopkeepers!I’m Mateusz Domański, game developer of Fell & Sell and a proud member of Venturing Shopkeepers guild. Since a kid I always wanted…",
           "category": "Entertainment",
           "published": "2026-12-17T19:30:00+00:00",
           "priority": "informational"
@@ -333,7 +320,7 @@
       "title": "Climbing Fighting for a Place at 2032 Olympics",
       "url": "https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/",
       "source": "Gripped outdoor climbing",
-      "summary": "Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation The post Climbing Fighting for a Place at 2032 Olympics appeared first on Gripped Magazine .",
+      "summary": "Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation The post Climbing Fighting for…",
       "category": "Climbing",
       "published": "2026-12-17T19:23:45+00:00",
       "priority": "informational",
@@ -342,30 +329,9 @@
           "title": "Climbing Fighting for a Place at 2032 Olympics",
           "url": "https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/",
           "source": "Gripped outdoor climbing",
-          "summary": "Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation The post Climbing Fighting for a Place at 2032 Olympics appeared first on Gripped Magazine .",
+          "summary": "Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation The post Climbing Fighting for…",
           "category": "Climbing",
           "published": "2026-12-17T19:23:45+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Mountain Author Ed Douglas Talks Writing and Climbing",
-      "url": "https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/",
-      "source": "Gripped outdoor climbing",
-      "summary": "Ed Douglas is an award-winning British mountaineer and writer whose acclaimed books and journalism explore the people, cultures, history and landscapes of the Himalaya and the wider mountain world The post Mountain Author Ed Douglas Talks Writing and Climbing appeared first on...",
-      "category": "Climbing",
-      "published": "2026-12-17T18:56:47+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Mountain Author Ed Douglas Talks Writing and Climbing",
-          "url": "https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/",
-          "source": "Gripped outdoor climbing",
-          "summary": "Ed Douglas is an award-winning British mountaineer and writer whose acclaimed books and journalism explore the people, cultures, history and landscapes of the Himalaya and the wider mountain world The post Mountain Author Ed Douglas Talks Writing and Climbing appeared first on...",
-          "category": "Climbing",
-          "published": "2026-12-17T18:56:47+00:00",
           "priority": "informational"
         }
       ],
@@ -375,7 +341,7 @@
       "title": "Germany sends Android device alerts to Keenadu malware victims",
       "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
       "source": "BleepingComputer",
-      "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices. [...]",
+      "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to…",
       "category": "Cyber & Tech",
       "published": "2026-12-17T17:32:37+00:00",
       "priority": "informational",
@@ -384,7 +350,7 @@
           "title": "Germany sends Android device alerts to Keenadu malware victims",
           "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
           "source": "BleepingComputer",
-          "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices. [...]",
+          "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to…",
           "category": "Cyber & Tech",
           "published": "2026-12-17T17:32:37+00:00",
           "priority": "informational"
@@ -418,9 +384,9 @@
       "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
       "source": "Xbox Wire",
       "feedSource": "Xbox Wire",
-      "summary": "This holiday season, Game Pass subscribers are getting a little something extra in their stockings. Starting today, a collection of Bethesda DLC is coming to XBOX Game Pass as a gift to the community. From the eerie ruins of Va’ruun’kai in Starfield to RAGE’s chaotic wasteland,...",
+      "summary": "This holiday season, Game Pass subscribers are getting a little something extra in their stockings. Starting today, a collection of Bethesda DLC is coming to…",
       "category": "Entertainment",
-      "published": "2026-12-17T17:04:02+00:00",
+      "published": "2026-12-17T17:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
@@ -428,7 +394,7 @@
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAzRms4ZUpqdFZKZXcyNFNfVXRCRk1HbzRNX2g4RVV2b3lJeXpzLXB3el9UbDFZV2ZEZlE4VTczMHRybHJiZ05ocnItbzVlbS1vYUhaTjNXVi1taHZwcE9VN1VOZ3hyZld5X29kSExGQXpvNVg2OEHSAXtBVV95cUxObWZuUkhtQmhfbzU5VnFJcGJsdm85Um1UYVl1dS1fU3Vab2hiTThRSzA3UExGX2RqaFpsUW9wbVU3NU0zUXJxVUYwRG10SnJ3Tnl1M0VYcXVfcG1uaXhtdjdpdVRtNEs4SFVFTXh5aE9VM1pfNEJ0ZHN4RXc?oc=5",
           "source": "XBOX Wire",
           "feedSource": "Gaming official announcements",
-          "summary": "Six Bethesda DLC Packs Arrive for XBOX Game Pass XBOX Wire",
+          "summary": "",
           "category": "Entertainment",
           "published": "2026-12-17T17:04:02+00:00",
           "priority": "informational"
@@ -438,7 +404,7 @@
           "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
           "source": "Xbox Wire",
           "feedSource": "Xbox Wire",
-          "summary": "This holiday season, Game Pass subscribers are getting a little something extra in their stockings. Starting today, a collection of Bethesda DLC is coming to XBOX Game Pass as a gift to the community. From the eerie ruins of Va’ruun’kai in Starfield to RAGE’s chaotic wasteland,...",
+          "summary": "This holiday season, Game Pass subscribers are getting a little something extra in their stockings. Starting today, a collection of Bethesda DLC is coming to…",
           "category": "Entertainment",
           "published": "2026-12-17T17:00:00+00:00",
           "priority": "informational"
@@ -449,10 +415,52 @@
       "entertainmentTopic": "arrive bethesda packs pass six xbox"
     },
     {
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+      "source": "Federal Reserve",
+      "summary": "The Federal Reserve Board on Thursday announced that it had prohibited Kevin Kavanaugh from future participation in the banking industry and fined him $125,000",
+      "category": "Finance",
+      "published": "2026-12-17T16:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+          "source": "Federal Reserve",
+          "summary": "The Federal Reserve Board on Thursday announced that it had prohibited Kevin Kavanaugh from future participation in the banking industry and fined him $125,000",
+          "category": "Finance",
+          "published": "2026-12-17T16:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+      "source": "Federal Reserve",
+      "summary": "The Federal Reserve Board on Thursday announced the termination of the enforcement action listed below: Peoples-Marion Bancorp, Inc., Marion, Kentucky and The",
+      "category": "Finance",
+      "published": "2026-12-17T16:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+          "source": "Federal Reserve",
+          "summary": "The Federal Reserve Board on Thursday announced the termination of the enforcement action listed below: Peoples-Marion Bancorp, Inc., Marion, Kentucky and The",
+          "category": "Finance",
+          "published": "2026-12-17T16:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
       "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
       "source": "The Hacker News",
-      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it. By his own rough estimate, it also...",
+      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author…",
       "category": "Cyber & Tech",
       "published": "2026-12-17T14:24:20+00:00",
       "priority": "informational",
@@ -461,7 +469,7 @@
           "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
           "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
           "source": "The Hacker News",
-          "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it. By his own rough estimate, it also...",
+          "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author…",
           "category": "Cyber & Tech",
           "published": "2026-12-17T14:24:20+00:00",
           "priority": "informational"
@@ -470,154 +478,10 @@
       "sourceCount": 1
     },
     {
-      "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2tlZXUzSENEa3lpWG9nZy16Y3hFYTQ5NnQ1b3B5aWZtdlpmZXlGdTN2X2pxUEVGRGtmR3lDWklZVWhKOEVjak1oSTVaUTFoMVRDMnZYVHg3TG1hdDJudFd6Zm9FMmQ5Q0N2M1FjTUNTU0c1eHZpdmFtcDBhbUhGRHFIM3EyNk5YVFk0cXhSZDRRV0tWRDNqVDl3dkowdEpJMUtoUWM0RGVKTk91?oc=5",
-      "source": "IGN",
-      "feedSource": "Gaming releases and expansions",
-      "summary": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed IGN",
-      "category": "Entertainment",
-      "published": "2026-12-17T14:00:13+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2tlZXUzSENEa3lpWG9nZy16Y3hFYTQ5NnQ1b3B5aWZtdlpmZXlGdTN2X2pxUEVGRGtmR3lDWklZVWhKOEVjak1oSTVaUTFoMVRDMnZYVHg3TG1hdDJudFd6Zm9FMmQ5Q0N2M1FjTUNTU0c1eHZpdmFtcDBhbUhGRHFIM3EyNk5YVFk0cXhSZDRRV0tWRDNqVDl3dkowdEpJMUtoUWM0RGVKTk91?oc=5",
-          "source": "IGN",
-          "feedSource": "Gaming releases and expansions",
-          "summary": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed IGN",
-          "category": "Entertainment",
-          "published": "2026-12-17T14:00:13+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "gta"
-    },
-    {
-      "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQzZNOGxQdlZXZXU4WTRGYmZsR2pTR2lGNUF3OWV3ME15TnU5LWlrYXE0aFptSjJWY3otdEpmRTBHa3hRVWZRbWROQlQ0cG9lVWIyZlN1SFBER1VwNGdVQ3I1c1dxWTNHa1NWaGZjd0poWngtSXB5ZEN3ODhnbVA1YlUwemM4M1ZSdU1vdFBYWXIydkk2dTAzT1czdjlTcGJUVmdhRGlZblBELVlL?oc=5",
-      "source": "National Institute of Standards and Technology (.gov)",
-      "summary": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence National Institute of Standards and Technology (.gov)",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-17T12:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQzZNOGxQdlZXZXU4WTRGYmZsR2pTR2lGNUF3OWV3ME15TnU5LWlrYXE0aFptSjJWY3otdEpmRTBHa3hRVWZRbWROQlQ0cG9lVWIyZlN1SFBER1VwNGdVQ3I1c1dxWTNHa1NWaGZjd0poWngtSXB5ZEN3ODhnbVA1YlUwemM4M1ZSdU1vdFBYWXIydkk2dTAzT1czdjlTcGJUVmdhRGlZblBELVlL?oc=5",
-          "source": "National Institute of Standards and Technology (.gov)",
-          "summary": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence National Institute of Standards and Technology (.gov)",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-17T12:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Climbing awaiting Olympic confirmation for Brisbane 2032",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUUZrZlExb3d6WklVdVF1aV9kUGh4Mnhfc1lDTWtHWE1sY3YwRUlzRlNJSk1LbkFjdXFYdDVndldxc2otTkRGNkZMVnhXcURiNU4yRHRWVEJrZ1lxWFZxWlBaNXEtY2xaZU5KR1pjSUdZdlZ0T1hMYUVNbFFQbFdhUnVpTnkwZw?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Climbing awaiting Olympic confirmation for Brisbane 2032 Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-17T10:04:47+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Climbing awaiting Olympic confirmation for Brisbane 2032",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUUZrZlExb3d6WklVdVF1aV9kUGh4Mnhfc1lDTWtHWE1sY3YwRUlzRlNJSk1LbkFjdXFYdDVndldxc2otTkRGNkZMVnhXcURiNU4yRHRWVEJrZ1lxWFZxWlBaNXEtY2xaZU5KR1pjSUdZdlZ0T1hMYUVNbFFQbFdhUnVpTnkwZw?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Climbing awaiting Olympic confirmation for Brisbane 2032 Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-17T10:04:47+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQeXdMaXFIeVBpSnZQWkpVenBRS3RLWlVJalM4TlVWQW9pTzRzdm5NYVRrSmF0alA3MWxoNnV3OTBNWExfZTVGblZJcTR1R2JEdmpBODVTdkhBcU1yZWVqNDlOY2NuMDdPaXF0Unp1U1hfZTAtcjJtZmh4SV9HdWZKWmp3VVVyR19CSGZ3cFdaOTdaVzN6OHptTnJFVkMyRmlLUDNmY3Q2VUhtbUczY2JscV82VzZCMk9VVk5XUkhJcXlraVBUTC1OeQ?oc=5",
-      "source": "PlanetMountain.com",
-      "summary": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage PlanetMountain.com",
-      "category": "Climbing",
-      "published": "2026-12-17T09:45:44+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQeXdMaXFIeVBpSnZQWkpVenBRS3RLWlVJalM4TlVWQW9pTzRzdm5NYVRrSmF0alA3MWxoNnV3OTBNWExfZTVGblZJcTR1R2JEdmpBODVTdkhBcU1yZWVqNDlOY2NuMDdPaXF0Unp1U1hfZTAtcjJtZmh4SV9HdWZKWmp3VVVyR19CSGZ3cFdaOTdaVzN6OHptTnJFVkMyRmlLUDNmY3Q2VUhtbUczY2JscV82VzZCMk9VVk5XUkhJcXlraVBUTC1OeQ?oc=5",
-          "source": "PlanetMountain.com",
-          "summary": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage PlanetMountain.com",
-          "category": "Climbing",
-          "published": "2026-12-17T09:45:44+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "A 36-Year-Old Routesetter Now Runs America’s Biggest Climbing Gym. Will He Finally Resolve Its Labor Disputes?",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSzBFT3JhOUFLamEwNDBBRU1DOE9uVE80dWN3MzR0WGlJWnQzUXpZdF9qOGNLMmtXQXF3Ql9TNkdBMkFUUWJLd1JhWkIzMmVmX0U2RWJDSUVESVFxV2hzZjV4TnRRZHdZWmxaWVNhMFVZdUlnZXBRaE5mekpwbDA0OTB4Y1NSRlNUVGd6bFRWdmx6c3RKNFB6SE93?oc=5",
-      "source": "Climbing Magazine",
-      "summary": "A 36-Year-Old Routesetter Now Runs America’s Biggest Climbing Gym. Will He Finally Resolve Its Labor Disputes? Climbing Magazine",
-      "category": "Climbing",
-      "published": "2026-12-17T09:20:47+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "A 36-Year-Old Routesetter Now Runs America’s Biggest Climbing Gym. Will He Finally Resolve Its Labor Disputes?",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSzBFT3JhOUFLamEwNDBBRU1DOE9uVE80dWN3MzR0WGlJWnQzUXpZdF9qOGNLMmtXQXF3Ql9TNkdBMkFUUWJLd1JhWkIzMmVmX0U2RWJDSUVESVFxV2hzZjV4TnRRZHdZWmxaWVNhMFVZdUlnZXBRaE5mekpwbDA0OTB4Y1NSRlNUVGd6bFRWdmx6c3RKNFB6SE93?oc=5",
-          "source": "Climbing Magazine",
-          "summary": "A 36-Year-Old Routesetter Now Runs America’s Biggest Climbing Gym. Will He Finally Resolve Its Labor Disputes? Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-17T09:20:47+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
-      "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-      "source": "Epic Games / Fortnite",
-      "feedSource": "Gaming developer news",
-      "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
-      "category": "Entertainment",
-      "published": "2026-12-17T09:11:03+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeE0zS1cxYjFIOWZuakZ4NDJfVU5TcmRPQ3B6aWhSbXJNbWc3N3ZIdll0VndFQlhKcl9LZFFiZVNQc1gxT3lhTE5RUXhSN1dWQU5acWdBR1JEck9TWlc3VUl2VndxV185bjl3eDBJN0hmenpZTUpkYjdIeW9teE9LVVZXQVM5RzhfMkE?oc=5",
-          "source": "Fortnite",
-          "feedSource": "Gaming developer news",
-          "summary": "Fortnite Winterfest 2026: There’s Snow Place Like Home Fortnite",
-          "category": "Entertainment",
-          "published": "2026-12-17T09:11:03+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
-          "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-          "source": "Epic Games / Fortnite",
-          "feedSource": "Gaming developer news",
-          "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
-          "category": "Entertainment",
-          "published": "2026-12-17",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "fortnite"
-    },
-    {
       "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
       "source": "The Hacker News",
-      "summary": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries, Barracuda said yesterday. The appliances filter an organization's email. The company has released a...",
+      "summary": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries,…",
       "category": "Cyber & Tech",
       "published": "2026-12-17T08:36:28+00:00",
       "priority": "informational",
@@ -626,7 +490,7 @@
           "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
           "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
           "source": "The Hacker News",
-          "summary": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries, Barracuda said yesterday. The appliances filter an organization's email. The company has released a...",
+          "summary": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries,…",
           "category": "Cyber & Tech",
           "published": "2026-12-17T08:36:28+00:00",
           "priority": "informational"
@@ -638,7 +502,7 @@
       "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
       "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
       "source": "The Hacker News",
-      "summary": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text...",
+      "summary": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the…",
       "category": "Cyber & Tech",
       "published": "2026-12-17T08:01:26+00:00",
       "priority": "informational",
@@ -647,7 +511,7 @@
           "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
           "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
           "source": "The Hacker News",
-          "summary": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text...",
+          "summary": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the…",
           "category": "Cyber & Tech",
           "published": "2026-12-17T08:01:26+00:00",
           "priority": "informational"
@@ -659,7 +523,7 @@
       "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
       "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
       "source": "The Hacker News",
-      "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed...",
+      "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module…",
       "category": "Cyber & Tech",
       "published": "2026-12-17T07:14:15+00:00",
       "priority": "critical",
@@ -668,7 +532,7 @@
           "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
           "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
           "source": "The Hacker News",
-          "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed...",
+          "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module…",
           "category": "Cyber & Tech",
           "published": "2026-12-17T07:14:15+00:00",
           "priority": "critical"
@@ -698,31 +562,10 @@
       "sourceCount": 1
     },
     {
-      "title": "SkipHBM: Bridging the Granularity Gap in Sparse LLM Inference",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RbDlPTEg3T1VQQnV1UWRNNDZRRkF5OFZLMnczX2h5dUJla21zQzJ1RWlkM2RGMzVpbElyWlA3czg2dzNwRkdUenl2UEpiVWNBeWpxM1AxMzFqWGJBbXNyMGtWMnl1YUlpS3l3MHlxbmI?oc=5",
-      "source": "IEEE Xplore",
-      "summary": "SkipHBM: Bridging the Granularity Gap in Sparse LLM Inference IEEE Xplore",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-17T06:37:55+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "SkipHBM: Bridging the Granularity Gap in Sparse LLM Inference",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RbDlPTEg3T1VQQnV1UWRNNDZRRkF5OFZLMnczX2h5dUJla21zQzJ1RWlkM2RGMzVpbElyWlA3czg2dzNwRkdUenl2UEpiVWNBeWpxM1AxMzFqWGJBbXNyMGtWMnl1YUlpS3l3MHlxbmI?oc=5",
-          "source": "IEEE Xplore",
-          "summary": "SkipHBM: Bridging the Granularity Gap in Sparse LLM Inference IEEE Xplore",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-17T06:37:55+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
       "source": "The Hacker News",
-      "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote...",
+      "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8),…",
       "category": "Cyber & Tech",
       "published": "2026-12-17T05:16:22+00:00",
       "priority": "critical",
@@ -731,7 +574,7 @@
           "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
           "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
           "source": "The Hacker News",
-          "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote...",
+          "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8),…",
           "category": "Cyber & Tech",
           "published": "2026-12-17T05:16:22+00:00",
           "priority": "critical"
@@ -740,88 +583,74 @@
       "sourceCount": 1
     },
     {
-      "title": "Stöckalp • Switzerland - Sportclimbing - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5VaFJLVlhiemNyRGM5YllneEV0TU9CcWVRakg5bVZGTW1fM0FIYTdzMk5aSF9nalo1TUZuZVgxWVpOdGtYNERWQXd1cGpLazJvWFFLRUY1MHh5ZmluX3RMVFRFRTFBdHVYdFFobDBia0RzeUh6WTB6Y1Jn?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Stöckalp • Switzerland - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-17T04:14:49+00:00",
-      "priority": "informational",
+      "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
+      "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "The release date for Mega Man: Dual Override will be on April 23rd, 2027, and pre-orders are now available on the XBOX Store. Information introduced…",
+      "category": "Entertainment",
+      "published": "2026-12-17T00:30:00+00:00",
+      "priority": "developing",
       "sources": [
         {
-          "title": "Stöckalp • Switzerland - Sportclimbing - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5VaFJLVlhiemNyRGM5YllneEV0TU9CcWVRakg5bVZGTW1fM0FIYTdzMk5aSF9nalo1TUZuZVgxWVpOdGtYNERWQXd1cGpLazJvWFFLRUY1MHh5ZmluX3RMVFRFRTFBdHVYdFFobDBia0RzeUh6WTB6Y1Jn?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Stöckalp • Switzerland - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-17T04:14:49+00:00",
-          "priority": "informational"
+          "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVGhfV0tKbWNKZldEaGNvZnBzSVJGYUFQLWpmaXREUlozOVIxY0M1WmRMYURUWmNfaHJtTlVzbWVNN0lmVWEzSGZLczZldktzMXVOY0VQZ2dNVHBiX1NSWEY4OS1pZGNIX0k4VmNlRGZ6VXd1WWJjOHR1UXRzZE4xdGU3blRFMjRISHhxY1dkNk5HaE5iOUcyRExB0gGfAUFVX3lxTE5FWUVxN1U1d1ZabThyODRHemktbkpfMWk1ZG5zUU9mQ3U4VW5CeGZod1FEa3lMdmp0NmpTblUzVGF6NzNZRWN1UFktNnI3cV9XOXlZMHdKZmVqdUlFeTc3U0EwUnlhQ0FPQXZJa0F4VllaY3cyclhDWklWRFdRRHptcnZxcTM4WGJrQ3VvdlZBQUItYXMtMzNieHplcjJkTQ?oc=5",
+          "source": "XBOX Wire",
+          "feedSource": "Gaming official announcements",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-17T02:49:02+00:00",
+          "priority": "developing"
+        },
+        {
+          "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
+          "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "The release date for Mega Man: Dual Override will be on April 23rd, 2027, and pre-orders are now available on the XBOX Store. Information introduced…",
+          "category": "Entertainment",
+          "published": "2026-12-17T00:30:00+00:00",
+          "priority": "developing"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "april dual man mega override series xbox"
     },
     {
-      "title": "Outside Subscriptions - Climbing",
-      "url": "https://news.google.com/rss/articles/CBMi4wRBVV95cUxQSk12Wm9MSnByb1UxYUNyRGgzTi1ZUFZPYnZKV1ZuN2RYVkV5SGVBLTNTYmpCTWtIS3FTeV8zNFltWGhySGFKTkxuZm1IQzJiTTIwdTFGZUx6TWxHOWYzX1EyZTlRdHhJREZuWHkzWVhhMzZjRHhkTDFpb0pOWS1DX0IwVFYtZThEaXpld25pUk5mMWs3a1czYTlYZzJzR1REN0sxZVpuUDU4Y1pGQ21TOHVrc1B6VUZjcXZYRXQzcktHTVhOcXJQWldLSmp3d04xYmNNWUlrZ1FiQkhDdEtac3BHbWdNYlB6ZVBUdWsxYlBFYWdkeXJoSjhnTWZaZFVpcy02RkVONWE2NERISkFsSkJYY3pXTkVzMGF6enlDT25oQktxMmRmMjdpZkJmX2pjVnhXQ3VBaEYxa0R0b2lLRDRZRTA2MmdVTk1veWkyU0xneXYzbFBHTnNqZFYySlRTUXJKZkdIcWJpempJVkZkLVowTE5HNjhxNm1FUzFuaklpb2hSa3pxNl9wNVpNYl9sVldJaXlRODVMbTE5MHVEOWhWVHhrTEt1ZjRlc3pDS0Z5Ym03c0JRUTNuSWo0UDhFTUFRaC1ZRks0NDJhMUVneDVhSjBQd1Q3azF0cTV3bC01dThYT0pBZnV6YU1DTjU2R3RBSE52ekVHaGF3a1k1akVBVGxUWmV4OHc0QXo2TnMzMWhsVEdEM1FKNGVGZ1NYSGdjTVdwMk93VHdJOUpka2JtdDBWY0IzeXEtNXpvQlpUcWIxZkFTamtaV0ZMOWhuTGpHeVZ0SWNkQkhJdV9CYlhtYw?oc=5",
-      "source": "Climbing Magazine",
-      "summary": "Outside Subscriptions - Climbing Climbing Magazine",
-      "category": "Climbing",
-      "published": "2026-12-17T01:45:42+00:00",
+      "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
+      "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
+      "source": "Epic Games / Fortnite",
+      "feedSource": "Gaming developer news",
+      "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
+      "category": "Entertainment",
+      "published": "2026-12-17",
       "priority": "informational",
       "sources": [
         {
-          "title": "Outside Subscriptions - Climbing",
-          "url": "https://news.google.com/rss/articles/CBMi4wRBVV95cUxQSk12Wm9MSnByb1UxYUNyRGgzTi1ZUFZPYnZKV1ZuN2RYVkV5SGVBLTNTYmpCTWtIS3FTeV8zNFltWGhySGFKTkxuZm1IQzJiTTIwdTFGZUx6TWxHOWYzX1EyZTlRdHhJREZuWHkzWVhhMzZjRHhkTDFpb0pOWS1DX0IwVFYtZThEaXpld25pUk5mMWs3a1czYTlYZzJzR1REN0sxZVpuUDU4Y1pGQ21TOHVrc1B6VUZjcXZYRXQzcktHTVhOcXJQWldLSmp3d04xYmNNWUlrZ1FiQkhDdEtac3BHbWdNYlB6ZVBUdWsxYlBFYWdkeXJoSjhnTWZaZFVpcy02RkVONWE2NERISkFsSkJYY3pXTkVzMGF6enlDT25oQktxMmRmMjdpZkJmX2pjVnhXQ3VBaEYxa0R0b2lLRDRZRTA2MmdVTk1veWkyU0xneXYzbFBHTnNqZFYySlRTUXJKZkdIcWJpempJVkZkLVowTE5HNjhxNm1FUzFuaklpb2hSa3pxNl9wNVpNYl9sVldJaXlRODVMbTE5MHVEOWhWVHhrTEt1ZjRlc3pDS0Z5Ym03c0JRUTNuSWo0UDhFTUFRaC1ZRks0NDJhMUVneDVhSjBQd1Q3azF0cTV3bC01dThYT0pBZnV6YU1DTjU2R3RBSE52ekVHaGF3a1k1akVBVGxUWmV4OHc0QXo2TnMzMWhsVEdEM1FKNGVGZ1NYSGdjTVdwMk93VHdJOUpka2JtdDBWY0IzeXEtNXpvQlpUcWIxZkFTamtaV0ZMOWhuTGpHeVZ0SWNkQkhJdV9CYlhtYw?oc=5",
-          "source": "Climbing Magazine",
-          "summary": "Outside Subscriptions - Climbing Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-17T01:45:42+00:00",
+          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeE0zS1cxYjFIOWZuakZ4NDJfVU5TcmRPQ3B6aWhSbXJNbWc3N3ZIdll0VndFQlhKcl9LZFFiZVNQc1gxT3lhTE5RUXhSN1dWQU5acWdBR1JEck9TWlc3VUl2VndxV185bjl3eDBJN0hmenpZTUpkYjdIeW9teE9LVVZXQVM5RzhfMkE?oc=5",
+          "source": "Fortnite",
+          "feedSource": "Gaming developer news",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-17T09:11:03+00:00",
           "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Air Force steps up logistics IT reviews after cloud breach",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUTBmZUZRelJBdll3LWVqZ2IxOUp6RkxxQ1A5SWFjbGI4VmU3azJkUjRQUHliWmlmRTIzbk1qalJRbXVlaU9CcF8wTTk5ZnNZMHdBRDdYU0djVDcxVHJ2aHVpRkdDSFZEcDZnSDlaVm1OMTVlZnJhajl4UXpIZDlaYUxCdzNHbVN4WDA3SHBvS0NqVzJ0Zk5XNDlaNlJTb2NCWUd6NEk0TGNLc2R1X2Y0Qg?oc=5",
-      "source": "Federal News Network",
-      "summary": "Air Force steps up logistics IT reviews after cloud breach Federal News Network",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-16T22:27:21+00:00",
-      "priority": "informational",
-      "sources": [
+        },
         {
-          "title": "Air Force steps up logistics IT reviews after cloud breach",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUTBmZUZRelJBdll3LWVqZ2IxOUp6RkxxQ1A5SWFjbGI4VmU3azJkUjRQUHliWmlmRTIzbk1qalJRbXVlaU9CcF8wTTk5ZnNZMHdBRDdYU0djVDcxVHJ2aHVpRkdDSFZEcDZnSDlaVm1OMTVlZnJhajl4UXpIZDlaYUxCdzNHbVN4WDA3SHBvS0NqVzJ0Zk5XNDlaNlJTb2NCWUd6NEk0TGNLc2R1X2Y0Qg?oc=5",
-          "source": "Federal News Network",
-          "summary": "Air Force steps up logistics IT reviews after cloud breach Federal News Network",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-16T22:27:21+00:00",
+          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
+          "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
+          "source": "Epic Games / Fortnite",
+          "feedSource": "Gaming developer news",
+          "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
+          "category": "Entertainment",
+          "published": "2026-12-17",
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PODJRWDhrVlpZVkFUc3ZiZkswNXlvamFFbWJPTjlyYVFDZFdrM2toOF9SampJYXY2SnVPWFlablROM3F5enh3bFFqTHBBSXZQc1hWV0h1bC1mX0lwU2YxcW1hY2VpaTJHcTQ3UXdQMmo?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-16T21:37:56+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PODJRWDhrVlpZVkFUc3ZiZkswNXlvamFFbWJPTjlyYVFDZFdrM2toOF9SampJYXY2SnVPWFlablROM3F5enh3bFFqTHBBSXZQc1hWV0h1bC1mX0lwU2YxcW1hY2VpaTJHcTQ3UXdQMmo?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Grand Wall Boulders • Squamish, Canada - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-16T21:37:56+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "fortnite"
     },
     {
       "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
@@ -866,124 +695,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Tufa Town • United States of America - Sportclimbing - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1SWE9MQkhsYTdhSHlPUWRadTAwa0lobFZXZHBaWW01ZXpNRFJrOE55TW42eG1vVkExV29nd3diWjh1Yk42alNJbWw2cW1SMGtweS1PSWZPUXNtVEFXakYzUnJqcEZIYWx2Q2NEbkFfR0RwZGJD?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Tufa Town • United States of America - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-16T20:17:03+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Tufa Town • United States of America - Sportclimbing - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1SWE9MQkhsYTdhSHlPUWRadTAwa0lobFZXZHBaWW01ZXpNRFJrOE55TW42eG1vVkExV29nd3diWjh1Yk42alNJbWw2cW1SMGtweS1PSWZPUXNtVEFXakYzUnJqcEZIYWx2Q2NEbkFfR0RwZGJD?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Tufa Town • United States of America - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-16T20:17:03+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE84WVB1MF8tNVhkYzFTcDkyS0RCYWZaazhqVFZkRzVmOXBPRjJRQnFuRTVReDJ0UjR1QjU1Vy1CTzVfOUhLaXBCUVdyWlI1UHBJR0JSdHIyWDRNdWxSUnQ0cDBCa1NQTXFZemJCR1VsSFpzakE?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Shoemaker • United States of America - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-15T03:55:13+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
-    },
-    {
-      "title": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9rSlZjdjI4ejZhOVhxSDRINzJFRHVxUjN5TjZKVzVMcFhhRDJZRGZ4Y0RXcVZlX1JjQU9zNHZNZXV1Y09RM0E2U3lSREtQNFh2M2JiR3cxRzNJcHZjNnRGalBldDFRNU9wZFE?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-16T17:51:57+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9rSlZjdjI4ejZhOVhxSDRINzJFRHVxUjN5TjZKVzVMcFhhRDJZRGZ4Y0RXcVZlX1JjQU9zNHZNZXV1Y09RM0E2U3lSREtQNFh2M2JiR3cxRzNJcHZjNnRGalBldDFRNU9wZFE?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "La Bastida • Lleida, Spain - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-16T17:51:57+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Golobove pečine • Slovenia - Boulders - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1GS2d2SXZKU0tfeDB3VTQxdXo1bmFVQWhxRUtadFVHREtHNjN1THo1U2hja0xCX3pod00zSUVlOXJEc1liM1BNMW1GYXNjT2k4M2pGX2JOUEhNRkxTWVJJUHVKRUUzT0xNNVZRTGdJX1ppdjRZZGs5MTlB?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Golobove pečine • Slovenia - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-16T17:49:05+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Golobove pečine • Slovenia - Boulders - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1GS2d2SXZKU0tfeDB3VTQxdXo1bmFVQWhxRUtadFVHREtHNjN1THo1U2hja0xCX3pod00zSUVlOXJEc1liM1BNMW1GYXNjT2k4M2pGX2JOUEhNRkxTWVJJUHVKRUUzT0xNNVZRTGdJX1ppdjRZZGs5MTlB?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Golobove pečine • Slovenia - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-16T17:49:05+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Pozzuolo • Italy - Boulders - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByVVpWN1ZBWVNDTEpQajF5ZXprRFdkbHNfM1l0b2VPR003RERZMDB6UXZYQS1rdXluV1RKdWl1WF81Um5ycExhRXJTZll4S3JycUk2MzNMR1RxYXdNVkRxdlVkNnhWT2M?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Pozzuolo • Italy - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-16T17:40:34+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Pozzuolo • Italy - Boulders - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByVVpWN1ZBWVNDTEpQajF5ZXprRFdkbHNfM1l0b2VPR003RERZMDB6UXZYQS1rdXluV1RKdWl1WF81Um5ycExhRXJTZll4S3JycUk2MzNMR1RxYXdNVkRxdlVkNnhWT2M?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Pozzuolo • Italy - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-16T17:40:34+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "‘Avengers: Doomsday’ streaming release date: What to know",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVUNLVFFKazdjbHdYekhzNFRnSUloZEZ4b05kSzBtZ21jQ3c3RTdrRFRaYmM4ZWdsQnRsRzRJRm5rNUlyVEdpQWpJWndDZHA2UUM2WldjcFR6NS1RcXI2UldNRWl2SWRoZEhhODBqQWFWS204QVpHdTdqWVl1a1FiQlo1YzNnTl9ibU9JN2dQUk4wUmswLUhEWUFDYWc5cVdJeVVuS212TnVjaTJibDhXTl9qUnUyZ3c?oc=5",
-      "source": "Decider",
-      "feedSource": "Avengers film discovery",
-      "summary": "‘Avengers: Doomsday’ streaming release date: What to know Decider",
-      "category": "Entertainment",
-      "published": "2026-12-16T17:30:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "‘Avengers: Doomsday’ streaming release date: What to know",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVUNLVFFKazdjbHdYekhzNFRnSUloZEZ4b05kSzBtZ21jQ3c3RTdrRFRaYmM4ZWdsQnRsRzRJRm5rNUlyVEdpQWpJWndDZHA2UUM2WldjcFR6NS1RcXI2UldNRWl2SWRoZEhhODBqQWFWS204QVpHdTdqWVl1a1FiQlo1YzNnTl9ibU9JN2dQUk4wUmswLUhEWUFDYWc5cVdJeVVuS212TnVjaTJibDhXTl9qUnUyZ3c?oc=5",
-          "source": "Decider",
-          "feedSource": "Avengers film discovery",
-          "summary": "‘Avengers: Doomsday’ streaming release date: What to know Decider",
-          "category": "Entertainment",
-          "published": "2026-12-16T17:30:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
-    },
-    {
       "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
       "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -1005,98 +716,10 @@
       "sourceCount": 1
     },
     {
-      "title": "The Hunger Games Officially Sets Brand-New 6-Part Release",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lcE43dm1yMDRNR0ZGZEZYQ1BXeDFZTTNmS3d4RGkwMnNVTDNxRFdpalFCWm1iVjM5dEVad3JGU3pySzF4RUI1RFRjYnA3alZkamx2ZmV6cklYSFZ3V0JrUWRlcXFpb3hOc2dxRlJZUUg?oc=5",
-      "source": "Collider",
-      "feedSource": "Hunger Games film discovery",
-      "summary": "The Hunger Games Officially Sets Brand-New 6-Part Release Collider",
-      "category": "Entertainment",
-      "published": "2026-12-16T14:31:12+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "The Hunger Games Officially Sets Brand-New 6-Part Release",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lcE43dm1yMDRNR0ZGZEZYQ1BXeDFZTTNmS3d4RGkwMnNVTDNxRFdpalFCWm1iVjM5dEVad3JGU3pySzF4RUI1RFRjYnA3alZkamx2ZmV6cklYSFZ3V0JrUWRlcXFpb3hOc2dxRlJZUUg?oc=5",
-          "source": "Collider",
-          "feedSource": "Hunger Games film discovery",
-          "summary": "The Hunger Games Officially Sets Brand-New 6-Part Release Collider",
-          "category": "Entertainment",
-          "published": "2026-12-16T14:31:12+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "hunger-games"
-    },
-    {
-      "title": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44X0J6bjZ5VkZFRXoyNmxoMDEyVjhKbGtMU2Q2c1NwQzJoU2ZONGQ4aTFKQTZPQmhlWWxTb0lqazcwVUN0QW1oOXhrbGswalJKQ0hhVjJYN3VLZGJSaVRDUDhmNEcxNUFrSGZmOQ?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-16T14:26:19+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44X0J6bjZ5VkZFRXoyNmxoMDEyVjhKbGtMU2Q2c1NwQzJoU2ZONGQ4aTFKQTZPQmhlWWxTb0lqazcwVUN0QW1oOXhrbGswalJKQ0hhVjJYN3VLZGJSaVRDUDhmNEcxNUFrSGZmOQ?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Ponte Ciolo • Italy - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-16T14:26:19+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "AttackIQ Achieves CMMC Level 2 Certification, Strengthening Its Federal and Defense Market Presence",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZ2NMN1F1QXdaZ1YwUVFvUHhMY2hLa21Idm90YkFXZmVzMjVUcTY4QmozWW9QOUdwalU5QXFmdFlsRTRWMzVPLVdLZS1aSFBMTWJxc2ZfV0RlckV4ZVViRVRjNFNOMjcyYXhtX0hBSWdiaGhxY0NiOXhQZGs5MW5GR1BFUTVCamhVcXB0RVZaZUJVLWpBTVE?oc=5",
-      "source": "Yahoo Finance",
-      "summary": "AttackIQ Achieves CMMC Level 2 Certification, Strengthening Its Federal and Defense Market Presence Yahoo Finance",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-16T14:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "AttackIQ Achieves CMMC Level 2 Certification, Strengthening Its Federal and Defense Market Presence",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZ2NMN1F1QXdaZ1YwUVFvUHhMY2hLa21Idm90YkFXZmVzMjVUcTY4QmozWW9QOUdwalU5QXFmdFlsRTRWMzVPLVdLZS1aSFBMTWJxc2ZfV0RlckV4ZVViRVRjNFNOMjcyYXhtX0hBSWdiaGhxY0NiOXhQZGs5MW5GR1BFUTVCamhVcXB0RVZaZUJVLWpBTVE?oc=5",
-          "source": "Yahoo Finance",
-          "summary": "AttackIQ Achieves CMMC Level 2 Certification, Strengthening Its Federal and Defense Market Presence Yahoo Finance",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-16T14:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "St.Niklaus • Oberwallis, Switzerland - Boulders - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUHpvU0RCUWc0WHJ6eXFidXJLcjl0eGNfOHJscTZfT21HUUNiV1dtWE1JTXVRN1ZUU3VhY1k2cVUzSTdLQ3VLaXlPR0hBdUxmZjdLUklxNEw2UlhIcWNTZWxHcUFmTjFDUGh4dDFEZXFVOWJsSmQ2eE9B?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "St.Niklaus • Oberwallis, Switzerland - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-16T13:13:53+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "St.Niklaus • Oberwallis, Switzerland - Boulders - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUHpvU0RCUWc0WHJ6eXFidXJLcjl0eGNfOHJscTZfT21HUUNiV1dtWE1JTXVRN1ZUU3VhY1k2cVUzSTdLQ3VLaXlPR0hBdUxmZjdLUklxNEw2UlhIcWNTZWxHcUFmTjFDUGh4dDFEZXFVOWJsSmQ2eE9B?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "St.Niklaus • Oberwallis, Switzerland - Boulders - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-16T13:13:53+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "All-LED Bouldering Gym Opening in Berlin",
       "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
       "source": "Climbing Business Journal",
-      "summary": "Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app and digital library of climbs. Fabian Ludwig, Founder and Owner of Mega Bouldering, has founded three other unaffiliated...",
+      "summary": "Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app…",
       "category": "Climbing",
       "published": "2026-12-16T10:35:51+00:00",
       "priority": "informational",
@@ -1105,7 +728,7 @@
           "title": "All-LED Bouldering Gym Opening in Berlin",
           "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
           "source": "Climbing Business Journal",
-          "summary": "Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app and digital library of climbs. Fabian Ludwig, Founder and Owner of Mega Bouldering, has founded three other unaffiliated...",
+          "summary": "Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app…",
           "category": "Climbing",
           "published": "2026-12-16T10:35:51+00:00",
           "priority": "informational"
@@ -1180,16 +803,16 @@
       "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
       "url": "https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/",
       "source": "Gripped outdoor climbing",
-      "summary": "Follow Gripped, The Climbing Podcast for weekly news updates from around the world The post 5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio appeared first on Gripped Magazine .",
+      "summary": "Follow Gripped, The Climbing Podcast for weekly news updates from around the world The post 5.14c Trad, a New V18 and Ondra’s Leaf Blower |…",
       "category": "Climbing",
-      "published": "2026-12-16T02:03:36+00:00",
+      "published": "2026-12-16T01:59:40+00:00",
       "priority": "informational",
       "sources": [
         {
           "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObW1uWFRta1hzLWNWeDZpX29ZN09ZMXl0QWI5dDZ6bUYtbDRUdXR5a3lQMV9hM016QzN6eGpJNFotR2xlU1ZHWVRNcUN5NGVCemNYNFlRbkdzWGt2SmtfMG9XMnh5cDhBTENqN1cyZ2ZqNExuWi02QllPVEtHVlFrakQxLU1IMHJRMTQ4SV9FRmJfcU1lN3dLZ1RiT1dOTkpfbGE4?oc=5",
           "source": "Gripped Climbing Magazine",
-          "summary": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio Gripped Climbing Magazine",
+          "summary": "",
           "category": "Climbing",
           "published": "2026-12-16T02:03:36+00:00",
           "priority": "informational"
@@ -1198,52 +821,13 @@
           "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
           "url": "https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/",
           "source": "Gripped outdoor climbing",
-          "summary": "Follow Gripped, The Climbing Podcast for weekly news updates from around the world The post 5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio appeared first on Gripped Magazine .",
+          "summary": "Follow Gripped, The Climbing Podcast for weekly news updates from around the world The post 5.14c Trad, a New V18 and Ondra’s Leaf Blower |…",
           "category": "Climbing",
           "published": "2026-12-16T01:59:40+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 2
-    },
-    {
-      "title": "Turkish Standard • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBfemtybEhnbmFWZ0NtV2JnNWNwNmdWT3l1ZjdJU0J2SjF3TTBvZF9vVGtudWxXVlotUHhERHBudnAwal9rbWpYdUFIb0J1MTFHaXVlOGdVaGhfV1NPTEFuUFRFeHpsSURfc1pUZF91aUFfZnVDVVRNallmaVM?oc=5",
-      "source": "Vertical-Life | Climbing",
-      "summary": "Turkish Standard • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-      "category": "Climbing",
-      "published": "2026-12-16T00:42:56+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Alabalık • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5zS016MWlrTUdFbVkwUm5BS0xKWGNreGYxaWpiMjc3c0VWMDJNQldOa1hjeHR0RGZHTEtXRHRzN0prcHJFWGhLOVE0NFpHa2k4bnpYOEFzZkFKemtBMEJMSi1zTll2V3M2WF93eHJGSGRhQQ?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Alabalık • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-16T00:42:56+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Left Cave • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE41ZHRlS0dzVVFvSVVkMGFMUHA0X0Q3NVVFYlJVYXhIMTFrdktVcjFzSVhYWF9wQzNCNTJTOXZFMjYwd1dwMFBCQWV5MnRmXzdlRmJIeklfd3QxVU0zSWpteXBHWGg4UFlzcmFUWjd3c1VaY1E?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Left Cave • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-15T14:18:27+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Turkish Standard • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBfemtybEhnbmFWZ0NtV2JnNWNwNmdWT3l1ZjdJU0J2SjF3TTBvZF9vVGtudWxXVlotUHhERHBudnAwal9rbWpYdUFIb0J1MTFHaXVlOGdVaGhfV1NPTEFuUFRFeHpsSURfc1pUZF91aUFfZnVDVVRNallmaVM?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Turkish Standard • Geyikbayırı, Türkiye - Sportclimbing - Vertical-Life Climbing Crags Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-15T13:43:01+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 3
     },
     {
       "title": "Inside Roblox Reality’s First Player Preview",
@@ -1292,34 +876,12 @@
       "sourceCount": 1
     },
     {
-      "title": "Small Factories Struggle to Meet Defense Department Cyber Standards",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSE9JTzhTMW04MUt0eEkxaXRXODlGVzZfVHV6V0NSS1ZwX2Q5VEtBS2dQdDcxRm1yeFBFSlN1bm04ak81bGkxYzJGR0JEMVk5NFJGM05IcmVRNEJ2V0kwWEt2dy1XdUdxRE1oVHpqRmdyUy02Q1FZZHJZSTFYZzZCZGk1dmxZODNYUG9VX2tFaHpQdXZJZG8zWg?oc=5",
-      "source": "The New York Times",
-      "summary": "Small Factories Struggle to Meet Defense Department Cyber Standards The New York Times",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-15T10:01:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Small Factories Struggle to Meet Defense Department Cyber Standards",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSE9JTzhTMW04MUt0eEkxaXRXODlGVzZfVHV6V0NSS1ZwX2Q5VEtBS2dQdDcxRm1yeFBFSlN1bm04ak81bGkxYzJGR0JEMVk5NFJGM05IcmVRNEJ2V0kwWEt2dy1XdUdxRE1oVHpqRmdyUy02Q1FZZHJZSTFYZzZCZGk1dmxZODNYUG9VX2tFaHpQdXZJZG8zWg?oc=5",
-          "source": "The New York Times",
-          "summary": "Small Factories Struggle to Meet Defense Department Cyber Standards The New York Times",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-15T10:01:20+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSE1hRl90MzlIRXdJekFwUGtLR1ZaR0o4T21uR2Y4ZjNCWV83ZXFKVVpmYkhXa2RReWxucHVKeHdkMndCMmRTVjN4dUcxNVZDZXVVQTlxblRQTmtYNDczQ2F3VUFfTmR4NmFsZXJBTlhUMFVHVEFWWDlTa2t5SXhYbFhWSHBRSGtTUGR3WFQtRGk0djBfOEZJcXlLM05oX2s?oc=5",
-      "source": "The Hollywood Reporter",
-      "feedSource": "You Can See Everything film discovery",
-      "summary": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026 The Hollywood Reporter",
+      "title": "Toronto Film Critics Association names You Can See Everything best picture",
+      "url": "https://torontofilmcritics.com/features/you-can-see-everything-sweeps-30th-annual-tfca-awards/",
+      "source": "Toronto Film Critics Association",
+      "summary": "Nathan Fielder and Lance Oppenheim's film earned four awards, including direction, documentary, and Amanda Seyfried's supporting performance. It is the association's first documentary best-picture winner.",
       "category": "Entertainment",
-      "published": "2026-12-14T09:46:23+00:00",
+      "published": "2026-12-13T00:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
@@ -1327,13 +889,22 @@
           "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSE1hRl90MzlIRXdJekFwUGtLR1ZaR0o4T21uR2Y4ZjNCWV83ZXFKVVpmYkhXa2RReWxucHVKeHdkMndCMmRTVjN4dUcxNVZDZXVVQTlxblRQTmtYNDczQ2F3VUFfTmR4NmFsZXJBTlhUMFVHVEFWWDlTa2t5SXhYbFhWSHBRSGtTUGR3WFQtRGk0djBfOEZJcXlLM05oX2s?oc=5",
           "source": "The Hollywood Reporter",
           "feedSource": "You Can See Everything film discovery",
-          "summary": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026 The Hollywood Reporter",
+          "summary": "",
           "category": "Entertainment",
           "published": "2026-12-14T09:46:23+00:00",
           "priority": "informational"
+        },
+        {
+          "title": "Toronto Film Critics Association names You Can See Everything best picture",
+          "url": "https://torontofilmcritics.com/features/you-can-see-everything-sweeps-30th-annual-tfca-awards/",
+          "source": "Toronto Film Critics Association",
+          "summary": "Nathan Fielder and Lance Oppenheim's film earned four awards, including direction, documentary, and Amanda Seyfried's supporting performance. It is the association's first documentary best-picture winner.",
+          "category": "Entertainment",
+          "published": "2026-12-13T00:00:00+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "you-can-see-everything"
     },
@@ -1359,72 +930,21 @@
       "sourceCount": 1
     },
     {
-      "title": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12)",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9pTUVIdDMteVNXbTFlZkNkV1VGUmNWRi1BdDJOUmVoWXhQdW9tdHk2TE1vdVUtMjg2MzVFbnp3Qmt6U3BjdHEtZHBIUmhBSDd0V1U0bThTd2NUdlpGWjZFSm55eVdmTE1hQ0ZsWEZ3?oc=5",
-      "source": "Unit 42",
-      "summary": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) Unit 42",
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+      "source": "Federal Reserve",
+      "summary": "The Federal Reserve Board on Friday announced the execution of the following enforcement actions listed below: Consent prohibition order against Kurtis S. Wil",
       "category": "Finance",
-      "published": "2026-12-11T22:35:27+00:00",
+      "published": "2026-12-11T16:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12)",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9pTUVIdDMteVNXbTFlZkNkV1VGUmNWRi1BdDJOUmVoWXhQdW9tdHk2TE1vdVUtMjg2MzVFbnp3Qmt6U3BjdHEtZHBIUmhBSDd0V1U0bThTd2NUdlpGWjZFSm55eVdmTE1hQ0ZsWEZ3?oc=5",
-          "source": "Unit 42",
-          "summary": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) Unit 42",
+          "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+          "source": "Federal Reserve",
+          "summary": "The Federal Reserve Board on Friday announced the execution of the following enforcement actions listed below: Consent prohibition order against Kurtis S. Wil",
           "category": "Finance",
-          "published": "2026-12-11T22:35:27+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
-      "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
-      "source": "Climbing Business Journal",
-      "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50% off day passes at participating gyms across the country. The campaign will use radio and streaming audio advertising in markets with...",
-      "category": "Climbing",
-      "published": "2026-12-11T17:43:56+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGF3MTgxcU56UWRwUDN5R09sbDE2WG9YOTFJVFFFb1RrQXVEZVlaTVJzMVdrTWNHdG4tdF9jem5NTkROMXVTTmwxcHkwZF9lcWFjbnlKejViSC04a2tvZlNEczFuN2Y2Q3NacEVwZVFXUDN1dmVRWmhwclV1ODZjZWFSeThWUHJfcUp3eFliZzdrTndUUFpQRDJlN3Nob240T1pENHJrcl9INEVGQk9sUA?oc=5",
-          "source": "USA Climbing",
-          "summary": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide USA Climbing",
-          "category": "Climbing",
-          "published": "2026-12-11T17:43:56+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
-          "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
-          "source": "Climbing Business Journal",
-          "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50% off day passes at participating gyms across the country. The campaign will use radio and streaming audio advertising in markets with...",
-          "category": "Climbing",
-          "published": "2026-12-10T19:21:07+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
-    },
-    {
-      "title": "National Academies report comes out against establishing a new cyber-focused military service",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVXVjQjBNSno4MjhFWEp4djB0MGFxajl2c1I2T2NvYjFNMHNwQm9ZbHBUNDVQTG05VU1mMmhzQjlDTWRXUVJKVFh0RXlVQWNMa3J1bFZRUTZUZ3ZVdEtTWGdJaGpIMmpMc1hKdG5Pc2hZV2Y3ZWpycFN2enNxcEtSOUdPSnR2MGRa?oc=5",
-      "source": "DefenseScoop",
-      "summary": "National Academies report comes out against establishing a new cyber-focused military service DefenseScoop",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-11T16:20:27+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "National Academies report comes out against establishing a new cyber-focused military service",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVXVjQjBNSno4MjhFWEp4djB0MGFxajl2c1I2T2NvYjFNMHNwQm9ZbHBUNDVQTG05VU1mMmhzQjlDTWRXUVJKVFh0RXlVQWNMa3J1bFZRUTZUZ3ZVdEtTWGdJaGpIMmpMc1hKdG5Pc2hZV2Y3ZWpycFN2enNxcEtSOUdPSnR2MGRa?oc=5",
-          "source": "DefenseScoop",
-          "summary": "National Academies report comes out against establishing a new cyber-focused military service DefenseScoop",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-11T16:20:27+00:00",
+          "published": "2026-12-11T16:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -1452,42 +972,72 @@
       "sourceCount": 1
     },
     {
-      "title": "Senators press Davies on cyber staffing, spending amid AI concerns",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTFlQNWE0NWw0SFh6dmdFUWJob1RsNW1QOGp2VTNPc2g5ME9OQmI2aU1FalpMUVAxQzJxMklVc2NwMFZid3c5NEt6T3lnT0VRVVFkYzNteGk4TVV4N2JnSi11a2NIU01GdDJPZnEzd19VcjJjSWtPTnFVbnA2cHplby1zVllNQ0lDbGh0bTdVX0t1bEVtRUVrX2VuckpZQlNCMF9OQTZocXdtSnpRV3BiVzF5TktRdlBvMlpR?oc=5",
-      "source": "Federal News Network",
-      "summary": "Senators press Davies on cyber staffing, spending amid AI concerns Federal News Network",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-10T21:16:32+00:00",
+      "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
+      "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
+      "source": "Climbing Business Journal",
+      "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50%…",
+      "category": "Climbing",
+      "published": "2026-12-10T19:21:07+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Senators press Davies on cyber staffing, spending amid AI concerns",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTFlQNWE0NWw0SFh6dmdFUWJob1RsNW1QOGp2VTNPc2g5ME9OQmI2aU1FalpMUVAxQzJxMklVc2NwMFZid3c5NEt6T3lnT0VRVVFkYzNteGk4TVV4N2JnSi11a2NIU01GdDJPZnEzd19VcjJjSWtPTnFVbnA2cHplby1zVllNQ0lDbGh0bTdVX0t1bEVtRUVrX2VuckpZQlNCMF9OQTZocXdtSnpRV3BiVzF5TktRdlBvMlpR?oc=5",
-          "source": "Federal News Network",
-          "summary": "Senators press Davies on cyber staffing, spending amid AI concerns Federal News Network",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-10T21:16:32+00:00",
+          "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGF3MTgxcU56UWRwUDN5R09sbDE2WG9YOTFJVFFFb1RrQXVEZVlaTVJzMVdrTWNHdG4tdF9jem5NTkROMXVTTmwxcHkwZF9lcWFjbnlKejViSC04a2tvZlNEczFuN2Y2Q3NacEVwZVFXUDN1dmVRWmhwclV1ODZjZWFSeThWUHJfcUp3eFliZzdrTndUUFpQRDJlN3Nob240T1pENHJrcl9INEVGQk9sUA?oc=5",
+          "source": "USA Climbing",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-11T17:43:56+00:00",
           "priority": "informational"
+        },
+        {
+          "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
+          "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
+          "source": "Climbing Business Journal",
+          "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50%…",
+          "category": "Climbing",
+          "published": "2026-12-10T19:21:07+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
+    },
+    {
+      "title": "Introducing Spark: Your Climbing Gym Now Has Its Own Business Analyst",
+      "url": "https://climbingbusinessjournal.com/introducing-spark-your-climbing-gym-now-has-its-own-business-analyst/",
+      "source": "Climbing Business Journal",
+      "summary": "December 2026 —Redpoint HQ announces the launch of Spark Analyst, the first business analyst built specifically for climbing gyms, and Spark Support, your very own…",
+      "category": "Climbing",
+      "published": "2026-12-10T19:13:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Introducing Spark: Your Climbing Gym Now Has Its Own Business Analyst",
+          "url": "https://climbingbusinessjournal.com/introducing-spark-your-climbing-gym-now-has-its-own-business-analyst/",
+          "source": "Climbing Business Journal",
+          "summary": "December 2026 —Redpoint HQ announces the launch of Spark Analyst, the first business analyst built specifically for climbing gyms, and Spark Support, your very own…",
+          "category": "Climbing",
+          "published": "2026-12-10T19:13:00+00:00",
+          "priority": "developing"
         }
       ],
       "sourceCount": 1
     },
     {
-      "title": "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdW1jWEtwRldyQ01rM1B4bmROa216SFkyZHdGMHUtbkhGZmRfQVhyWm05SWNGUU1ad2lHYWFmUlVwbFZXTXFUd3dSNnd2dGhOSnI4UmZmWnhzQ25jRkFGQlVvYkhZUV9Db0gzVEJXWm5WYVZDdnJpdTlUR1lMY3c3YTF4MXJQbmNJS0ROczZRMTJmZmZJeWdjUjdKNkhFSm1vQmF4alR3Unc1REMtWVQ0bXJ4QTRzbjE0U1Q2NFpXajdxLXNFajltbE5BTQ?oc=5",
-      "source": "PBS",
-      "summary": "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert PBS",
-      "category": "Finance",
-      "published": "2026-12-10T15:30:33+00:00",
+      "title": "Traveling Wall Installer Opportunity with Experiential Systems Inc. – Climbing Jobs Weekly 2026 December 10",
+      "url": "https://climbingbusinessjournal.com/traveling-wall-installer-opportunity-with-experiential-systems-inc-climbing-jobs-weekly-2026-december-10/",
+      "source": "Climbing Business Journal",
+      "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Traveling Challenge Course/Climbing Wall…",
+      "category": "Climbing",
+      "published": "2026-12-10T18:58:16+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdW1jWEtwRldyQ01rM1B4bmROa216SFkyZHdGMHUtbkhGZmRfQVhyWm05SWNGUU1ad2lHYWFmUlVwbFZXTXFUd3dSNnd2dGhOSnI4UmZmWnhzQ25jRkFGQlVvYkhZUV9Db0gzVEJXWm5WYVZDdnJpdTlUR1lMY3c3YTF4MXJQbmNJS0ROczZRMTJmZmZJeWdjUjdKNkhFSm1vQmF4alR3Unc1REMtWVQ0bXJ4QTRzbjE0U1Q2NFpXajdxLXNFajltbE5BTQ?oc=5",
-          "source": "PBS",
-          "summary": "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert PBS",
-          "category": "Finance",
-          "published": "2026-12-10T15:30:33+00:00",
+          "title": "Traveling Wall Installer Opportunity with Experiential Systems Inc. – Climbing Jobs Weekly 2026 December 10",
+          "url": "https://climbingbusinessjournal.com/traveling-wall-installer-opportunity-with-experiential-systems-inc-climbing-jobs-weekly-2026-december-10/",
+          "source": "Climbing Business Journal",
+          "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Traveling Challenge Course/Climbing Wall…",
+          "category": "Climbing",
+          "published": "2026-12-10T18:58:16+00:00",
           "priority": "informational"
         }
       ],
@@ -1497,7 +1047,7 @@
       "title": "A new test for Space Force acquisition",
       "url": "https://spacenews.com/a-new-test-for-space-force-acquisition/",
       "source": "SpaceNews",
-      "summary": "In this episode, SpaceNews’ Mike Gruss talks with Space Force acquisition chief Erich Hernandez-Baquero at the Spacepower conference. He describes the bottlenecks to moving faster, what needs to be done […] The post A new test for Space Force acquisition appeared first on...",
+      "summary": "In this episode, SpaceNews’ Mike Gruss talks with Space Force acquisition chief Erich Hernandez-Baquero at the Spacepower conference. He describes the bottlenecks to moving faster,…",
       "category": "Space & Aviation",
       "published": "2026-12-10T15:03:03+00:00",
       "priority": "informational",
@@ -1506,7 +1056,7 @@
           "title": "A new test for Space Force acquisition",
           "url": "https://spacenews.com/a-new-test-for-space-force-acquisition/",
           "source": "SpaceNews",
-          "summary": "In this episode, SpaceNews’ Mike Gruss talks with Space Force acquisition chief Erich Hernandez-Baquero at the Spacepower conference. He describes the bottlenecks to moving faster, what needs to be done […] The post A new test for Space Force acquisition appeared first on...",
+          "summary": "In this episode, SpaceNews’ Mike Gruss talks with Space Force acquisition chief Erich Hernandez-Baquero at the Spacepower conference. He describes the bottlenecks to moving faster,…",
           "category": "Space & Aviation",
           "published": "2026-12-10T15:03:03+00:00",
           "priority": "informational"
@@ -1515,63 +1065,21 @@
       "sourceCount": 1
     },
     {
-      "title": "VIEW Soft inflation report does little to reduce inflation concerns",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcS1peW93emF5NlBsc2kxbTdOZWQ2djVnSlZpcHZ1QzJuZUNxcVNkQUFKUTR4bWpSS0p1bW9VdlNOc0RSelZhTUdwd2ZiSWVaQlhaeG1xN2xBTlZLaURWSW5JMnFFcTUxN1RxcTBwRjRDQndhbk9nd1pVMjdRbWIwWk5qMi1pX2FEMmhrT09GOWdDS0haellWcUc5SFpleC1PbEVVOVBZZFBuekRZNmhMbg?oc=5",
-      "source": "Reuters",
-      "summary": "VIEW Soft inflation report does little to reduce inflation concerns Reuters",
-      "category": "Finance",
-      "published": "2026-12-10T14:31:55+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "VIEW Soft inflation report does little to reduce inflation concerns",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcS1peW93emF5NlBsc2kxbTdOZWQ2djVnSlZpcHZ1QzJuZUNxcVNkQUFKUTR4bWpSS0p1bW9VdlNOc0RSelZhTUdwd2ZiSWVaQlhaeG1xN2xBTlZLaURWSW5JMnFFcTUxN1RxcTBwRjRDQndhbk9nd1pVMjdRbWIwWk5qMi1pX2FEMmhrT09GOWdDS0haellWcUc5SFpleC1PbEVVOVBZZFBuekRZNmhMbg?oc=5",
-          "source": "Reuters",
-          "summary": "VIEW Soft inflation report does little to reduce inflation concerns Reuters",
-          "category": "Finance",
-          "published": "2026-12-10T14:31:55+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Welcome to Bouldering: A Beginner’s Guide to Climbing Gyms in Seattle",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQnNFTWpsYWFqa25VaFU3cGlXTW9GRDNxeVVoOHNiZ1pJU0ZUejBmOXRaLVBrY0NVc2taUlVpMl92LUhKRnlfdEJpdnhfQVQwZDJjTlpBWFRRZmlYOTZEZC1tNFk0eFRQTXpjM2hGdzFIQlFFMldSNVowY2FfeUNMZ2REWlUwZw?oc=5",
-      "source": "Bouldering Project",
-      "summary": "Welcome to Bouldering: A Beginner’s Guide to Climbing Gyms in Seattle Bouldering Project",
+      "title": "Bouldering, Fitness and Pizza in South Bali",
+      "url": "https://climbingbusinessjournal.com/bouldering-fitness-and-pizza-in-south-bali/",
+      "source": "Climbing Business Journal",
+      "summary": "Toko Bloc Pandak Gede, Bali Specs: In late April, Toko Bloc—a bouldering gym owned by Linnea Kransén, her husband, Dimitri Tran, Paco Tran Tien and…",
       "category": "Climbing",
-      "published": "2026-12-10T05:39:42+00:00",
+      "published": "2026-12-09T10:05:59+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Welcome to Bouldering: A Beginner’s Guide to Climbing Gyms in Seattle",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQnNFTWpsYWFqa25VaFU3cGlXTW9GRDNxeVVoOHNiZ1pJU0ZUejBmOXRaLVBrY0NVc2taUlVpMl92LUhKRnlfdEJpdnhfQVQwZDJjTlpBWFRRZmlYOTZEZC1tNFk0eFRQTXpjM2hGdzFIQlFFMldSNVowY2FfeUNMZ2REWlUwZw?oc=5",
-          "source": "Bouldering Project",
-          "summary": "Welcome to Bouldering: A Beginner’s Guide to Climbing Gyms in Seattle Bouldering Project",
+          "title": "Bouldering, Fitness and Pizza in South Bali",
+          "url": "https://climbingbusinessjournal.com/bouldering-fitness-and-pizza-in-south-bali/",
+          "source": "Climbing Business Journal",
+          "summary": "Toko Bloc Pandak Gede, Bali Specs: In late April, Toko Bloc—a bouldering gym owned by Linnea Kransén, her husband, Dimitri Tran, Paco Tran Tien and…",
           "category": "Climbing",
-          "published": "2026-12-10T05:39:42+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPSHh6LTJpRVJzQ2J2V2pnc2l5TnJnSWN2NHpFckhjcm9kMDdZaGtrNi1fbU5qRWxHOFQyNEZFamxfLUFSXzJZcUc5WTA4LVgyQ0tNdjFWdUlZbUJxMEpXSGlrY2tBakJiV0NHMFBZV1dpZTRIanpuTEJaUXV5UVFkNnZEdVVXSm44UFI4bFhQc3R3MWpBRTk5dWdlblZQY1NvbkE3WW9YRHF5OHlEbHVmMC12SDFvX0hCQkdwV1MtZ2hJR2lfRDFfeVljaVE3bTdBYWJuNXFleTZBVnJRc1h3?oc=5",
-      "source": "USA Today",
-      "summary": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report USA Today",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-09T13:04:04+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report",
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPSHh6LTJpRVJzQ2J2V2pnc2l5TnJnSWN2NHpFckhjcm9kMDdZaGtrNi1fbU5qRWxHOFQyNEZFamxfLUFSXzJZcUc5WTA4LVgyQ0tNdjFWdUlZbUJxMEpXSGlrY2tBakJiV0NHMFBZV1dpZTRIanpuTEJaUXV5UVFkNnZEdVVXSm44UFI4bFhQc3R3MWpBRTk5dWdlblZQY1NvbkE3WW9YRHF5OHlEbHVmMC12SDFvX0hCQkdwV1MtZ2hJR2lfRDFfeVljaVE3bTdBYWJuNXFleTZBVnJRc1h3?oc=5",
-          "source": "USA Today",
-          "summary": "RACKMOUNT SALES Issues Hardware-Security Guidance Following November Federal Zero Trust Report USA Today",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-09T13:04:04+00:00",
+          "published": "2026-12-09T10:05:59+00:00",
           "priority": "informational"
         }
       ],
@@ -1581,7 +1089,7 @@
       "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTTRGV0hqUWFUYmZ2WWtmODJ0S3kxYnpOM3g4TUkyaHhKOUc1OXdxNXZwbWhSVngyUkhud2JvZ2k0WUJtUkdMX3ZPM0lya05RVl9lM2xBYkZVamxlMlRQdElZdGc4TkZTazYtV3preTJnejlWejA5NmZGNUpQd0hIQ0pqaC1nQWp0Z1NmQkZRbzNiSWJNVWdFNi10TzkzdzAxMkQ0X0JuYw?oc=5",
       "source": "CISA (.gov)",
-      "summary": "CISA Adds Six Known Exploited Vulnerabilities to Catalog CISA (.gov)",
+      "summary": "",
       "category": "AI & Emerging Technology",
       "published": "2026-12-09T08:00:00+00:00",
       "priority": "critical",
@@ -1590,7 +1098,7 @@
           "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
           "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTTRGV0hqUWFUYmZ2WWtmODJ0S3kxYnpOM3g4TUkyaHhKOUc1OXdxNXZwbWhSVngyUkhud2JvZ2k0WUJtUkdMX3ZPM0lya05RVl9lM2xBYkZVamxlMlRQdElZdGc4TkZTazYtV3preTJnejlWejA5NmZGNUpQd0hIQ0pqaC1nQWp0Z1NmQkZRbzNiSWJNVWdFNi10TzkzdzAxMkQ0X0JuYw?oc=5",
           "source": "CISA (.gov)",
-          "summary": "CISA Adds Six Known Exploited Vulnerabilities to Catalog CISA (.gov)",
+          "summary": "",
           "category": "AI & Emerging Technology",
           "published": "2026-12-09T08:00:00+00:00",
           "priority": "critical"
@@ -1599,64 +1107,43 @@
       "sourceCount": 1
     },
     {
-      "title": "Federal Reserve likely to raise rates to keep up inflation fight",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OVFp6SmdwQXlhSlMxZDZQZzZiVDJHZzluU0lSWDRBSUo2UUpIWFd5TjdxajEzSUJ4QWh1YTlJZXlZRkNXVlVLdkZXcktWSWd5akxGQUNmeHpHNFZkaXpyTWoycks2UGdad3JuSHZ6Q21xZUNWRjZ30gF8QVVfeXFMT2lHZzdfYjlaQ3NmNFV6dkJIbUJrcWZGN00wTm1BVGVxS2tGbkd3YUpNd0pxZVJKdkFfM0taNS1QQ1oxVzZPTkkyUG95bjIwTzI4NS1EQ1ZTSzZEdzMtaDVlQWl6cEtiNXJDM210LWVWamVGelNJOFRZcjdjUg?oc=5",
-      "source": "The Hill",
-      "summary": "Federal Reserve likely to raise rates to keep up inflation fight The Hill",
-      "category": "Finance",
-      "published": "2026-12-08T08:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Federal Reserve likely to raise rates to keep up inflation fight",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5OVFp6SmdwQXlhSlMxZDZQZzZiVDJHZzluU0lSWDRBSUo2UUpIWFd5TjdxajEzSUJ4QWh1YTlJZXlZRkNXVlVLdkZXcktWSWd5akxGQUNmeHpHNFZkaXpyTWoycks2UGdad3JuSHZ6Q21xZUNWRjZ30gF8QVVfeXFMT2lHZzdfYjlaQ3NmNFV6dkJIbUJrcWZGN00wTm1BVGVxS2tGbkd3YUpNd0pxZVJKdkFfM0taNS1QQ1oxVzZPTkkyUG95bjIwTzI4NS1EQ1ZTSzZEdzMtaDVlQWl6cEtiNXJDM210LWVWamVGelNJOFRZcjdjUg?oc=5",
-          "source": "The Hill",
-          "summary": "Federal Reserve likely to raise rates to keep up inflation fight The Hill",
-          "category": "Finance",
-          "published": "2026-12-08T08:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Sydney’s Best Climbing Gyms for Bouldering, Training and Progression",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1WMWc0TFdFQi1nM09RR3hNM2VlYjQtaElqdUlrSU9XSUtsZXBFRXpKRDQ4M05DNmxudnpWZWYta1RrR0hsYTJSVm1aSDA3M2tPZF9KamZPVkpZVldyUXVNOTNXN2REX0VMWFdrZmpTUQ?oc=5",
-      "source": "Red Bull",
-      "summary": "Sydney’s Best Climbing Gyms for Bouldering, Training and Progression Red Bull",
+      "title": "The 9 Best Gloves for Every Type of Climbing (Updated for 2027)",
+      "url": "https://www.climbing.com/gear/9-best-climbing-gloves/",
+      "source": "Rock and Ice",
+      "summary": "Through extensive testing on three continents, these are the 9 best pairs for ice climbing, mixed climbing, crack climbing, belaying, and rappelling. The post The…",
       "category": "Climbing",
-      "published": "2026-12-06T01:34:00+00:00",
+      "published": "2026-12-08T20:30:10+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Sydney’s Best Climbing Gyms for Bouldering, Training and Progression",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1WMWc0TFdFQi1nM09RR3hNM2VlYjQtaElqdUlrSU9XSUtsZXBFRXpKRDQ4M05DNmxudnpWZWYta1RrR0hsYTJSVm1aSDA3M2tPZF9KamZPVkpZVldyUXVNOTNXN2REX0VMWFdrZmpTUQ?oc=5",
-          "source": "Red Bull",
-          "summary": "Sydney’s Best Climbing Gyms for Bouldering, Training and Progression Red Bull",
+          "title": "The 9 Best Gloves for Every Type of Climbing (Updated for 2027)",
+          "url": "https://www.climbing.com/gear/9-best-climbing-gloves/",
+          "source": "Rock and Ice",
+          "summary": "Through extensive testing on three continents, these are the 9 best pairs for ice climbing, mixed climbing, crack climbing, belaying, and rappelling. The post The…",
           "category": "Climbing",
-          "published": "2026-12-06T01:34:00+00:00",
+          "published": "2026-12-08T20:30:10+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1
     },
     {
-      "title": "IGEL Appoints U.S. Zero Trust Leader Randy Resnick to Advance the IGEL Adaptive Secure Endpoint Platform™ Strategy",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQR3U4RUhhWnNmQXRyN2plNFBOZ05DbFFaaGlBU2F6VzZWTHNZbWJfVUVZVlNVLXJGbFRvMFdTRDZlWXN5ZGlfNEVzRFltWTVTUWFQOE9EQ0JTT0FtVzdvOTdVOHVzejRueHFReGg2NmlKeGVldE5BbjNWeDZGdFVlN1pwT092Sm1xVEN6VGRPTFJ3UjdFa2Y4cUVkRHBpRUtzaWZEQ29kMTA2NDdJZmR5UWJJczJ1VDhxVkRzYTEtelUtdWJpMVY0LUk5WnlJd3ozN1g2OWMtMEVyeEQya2dZTW9zU0FMMkQtVEhPdTZaYXlhUjRzWExmVlVqZw?oc=5",
-      "source": "Eastern Progress",
-      "summary": "IGEL Appoints U.S. Zero Trust Leader Randy Resnick to Advance the IGEL Adaptive Secure Endpoint Platform™ Strategy Eastern Progress",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-05T08:00:00+00:00",
-      "priority": "informational",
+      "title": "Federal Reserve Board announces approval of application by First Bancorp",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+      "source": "Federal Reserve",
+      "summary": "The Federal Reserve Board on Friday announced its approval of the application by First Bancorp, of Southern Pines, North Carolina, to merge with First Carolina",
+      "category": "Finance",
+      "published": "2026-12-04T21:30:00+00:00",
+      "priority": "developing",
       "sources": [
         {
-          "title": "IGEL Appoints U.S. Zero Trust Leader Randy Resnick to Advance the IGEL Adaptive Secure Endpoint Platform™ Strategy",
-          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQR3U4RUhhWnNmQXRyN2plNFBOZ05DbFFaaGlBU2F6VzZWTHNZbWJfVUVZVlNVLXJGbFRvMFdTRDZlWXN5ZGlfNEVzRFltWTVTUWFQOE9EQ0JTT0FtVzdvOTdVOHVzejRueHFReGg2NmlKeGVldE5BbjNWeDZGdFVlN1pwT092Sm1xVEN6VGRPTFJ3UjdFa2Y4cUVkRHBpRUtzaWZEQ29kMTA2NDdJZmR5UWJJczJ1VDhxVkRzYTEtelUtdWJpMVY0LUk5WnlJd3ozN1g2OWMtMEVyeEQya2dZTW9zU0FMMkQtVEhPdTZaYXlhUjRzWExmVlVqZw?oc=5",
-          "source": "Eastern Progress",
-          "summary": "IGEL Appoints U.S. Zero Trust Leader Randy Resnick to Advance the IGEL Adaptive Secure Endpoint Platform™ Strategy Eastern Progress",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-05T08:00:00+00:00",
-          "priority": "informational"
+          "title": "Federal Reserve Board announces approval of application by First Bancorp",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+          "source": "Federal Reserve",
+          "summary": "The Federal Reserve Board on Friday announced its approval of the application by First Bancorp, of Southern Pines, North Carolina, to merge with First Carolina",
+          "category": "Finance",
+          "published": "2026-12-04T21:30:00+00:00",
+          "priority": "developing"
         }
       ],
       "sourceCount": 1

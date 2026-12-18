@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:00:44.781612+00:00",
+  "generatedAt": "2026-12-18T18:02:43.935693+00:00",
   "items": [
     {
       "game": "Roblox",
@@ -93,14 +93,6 @@
       "summary": "A Marvel-themed Reload island arrives December 17 with rival factions and new locations."
     },
     {
-      "game": "Fortnite",
-      "title": "Fortnite officially teams up with Avengers: Doomsday for an exclusive trailer",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VdHZhMGFYdmFJbmg5OWlNbHNEbmZSNlRSNk9GY2xyZWNrTlA0Ym5CMXVwZnJjQVBTT3Frdm9YTkRWR2laWDl5UzVubGxHRG1EMlk0LVZmdy1YOGV4MkwwcG84T2pmZWM2UXVZ?oc=5",
-      "published": "2026-12-13",
-      "source": "Polygon.com",
-      "official": false
-    },
-    {
       "game": "Spyro",
       "title": "Spyro: A Realm Beyond Is A Game-Key Card Release For Switch 2, According To Activision",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVm5MM3hLZW9obnJ0amNSdmhnRjY1bG51WFVaZjJtQllBSjRFVUpsTkFKeWlwSUhyc3JDUkJ0VXJNazFmcE5QQ3pSWllZWkJDQ3k3QWFubTZXMEJ2bFp3czhRVDFqUDdRTXNfeGJmVmh5QlpPSjk4MjVfd0FRLUdvNU5IQUVzMFJyNzVKN0hmb3pEdS1MTWtsV1gzVTBacE15dGYtN3RTLWlUeFVsQU5VbzZKYWJXN3liVDBPeWViSFAwVGdD?oc=5",
@@ -182,22 +174,6 @@
       "official": false
     },
     {
-      "game": "BioShock",
-      "title": "A Ground-Up Remake of BioShock Has Been Announced at The Game Awards 2026",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ONnZiRWxvSjc5bWVHSUtWTWthNFhxUHdNWGw5aDE3VWR0ak1mZ3d0cHlJTl9hajQ3c3VJRjZ5bGZFSUo4NGNOUy1DLWFTaGZRV0x5OENjay1ha041QlBoMldJSWVaR2JteUN5WmUzVjVkcTRNaWJfVHJrMDkxdw?oc=5",
-      "published": "2026-12-11",
-      "source": "IGN",
-      "official": false
-    },
-    {
-      "game": "Spyro",
-      "title": "Spyro: A Realm Beyond Gets Official Release Date And Gameplay Trailer",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9wRHg4Y1pFM1NSUTlvN3JsOW9ZcGtnRUR3NHJ2UmJ0N3Bmc3lpQnlSekhLaS1oaUlBMC0xbk03QVV2aS1UbGQyTTFwNnFyLWF2SG43Y0Nod25QZ1Q0QzlHYzhIZF9HVWNLbmJxM19MMmR6aS1OenNINDNjYWkyX1E?oc=5",
-      "published": "2026-12-11",
-      "source": "ScreenRant",
-      "official": false
-    },
-    {
       "game": "GTA VI",
       "title": "Native Floridian experiences ‘GTA VI’ release",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd3FBX0I4YlU1YU5SV1h0VXhfM1dvNkZ1MWpuVkJWOGxkdTZCU0NnekMxbFU5UEpyNER0UGhralZEd05HSVY3ZnpOb3FzM3lEUjZiT1pHeGdnZTlER0xRNVlBby0wdE1QTU1UZ2tZQ2pJUnBNNTZaZUxpYW9LZFJZUXJmZ1ZzNldyekc2ejh3NWg?oc=5",
@@ -222,19 +198,29 @@
       "official": false
     },
     {
+      "game": "BioShock",
+      "title": "A New Era of BioShock Begins Now",
+      "url": "https://newsroom.2k.com/news/a-new-era-of-bioshock-begins-now",
+      "published": "2026-12-10",
+      "source": "2K Newsroom",
+      "official": true,
+      "summary": "2K announced a remake planned for early 2028, a new entry called Memento Mori, and an update to the existing collection."
+    },
+    {
+      "game": "Spyro",
+      "title": "Spyro: A Realm Beyond — Launching April 2, 2027",
+      "url": "https://blog.activision.com/spyro/2026/12/spyro-a-realm-beyond-launch-announcement",
+      "published": "2026-12-10",
+      "source": "Activision",
+      "official": true,
+      "summary": "The gameplay reveal announced an April 2 release across consoles and PC."
+    },
+    {
       "game": "GTA VI",
       "title": "'GTA 6' Update 930.087.001: Everything that was fixed on Dec. 8",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5PVWNmU1VGZl9lTEplVDNCM0RhRlJBTWEyREFOSWFTa3NFaWFCNDFlcXpHNlBxWEk1REpTQ29nNF9VVHdaUThXOEFsNjdoU0RKNjE3LS0wbi10eGc3Z1hNN1NsTUNqVUNHMlBQNWh6SDFBZnRDcFJoaDVKSQ?oc=5",
       "published": "2026-12-09",
       "source": "Mashable",
-      "official": false
-    },
-    {
-      "game": "GTA VI",
-      "title": "What's Next for GTA 6? My Dream DLC Wishlist",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBBNlc2TWt6eGNHTzFWaVM5VGRZNUtScjdzekFxUzlzZ3BVbVZMbnR2ZE4xTXNLWGtTeFRXZ2ZaRDlNQURIWjNDMktfN2NPY25XZVRiSmhnT2swTng1MWdnVnlKRHBSSXRrc2lLaFpneDJ2U2hobUZlbw?oc=5",
-      "published": "2026-12-08",
-      "source": "PCMag",
       "official": false
     },
     {
@@ -245,6 +231,15 @@
       "source": "Roblox",
       "official": true,
       "summary": "Roblox-native League of Legends and Teamfight Tactics experiences were announced for December 9."
+    },
+    {
+      "game": "Fortnite",
+      "title": "Fortnite Infinite: Victory Is Only the Beginning",
+      "url": "https://www.fortnite.com/news/fortnite-infinite-victory-is-only-the-beginning",
+      "published": "2026-12-05",
+      "source": "Epic Games",
+      "official": true,
+      "summary": "The new Battle Royale era introduces Barrier Bay, a winning-run mechanic, and a limited-time first-person mode."
     },
     {
       "game": "Hadean Tactics",
@@ -271,7 +266,7 @@
       "published": "2026-11-28",
       "source": "Steam · Official announcements",
       "official": true,
-      "summary": "- Fixed a bug where text could suddenly disappear from the game's menus and screens during play. This was reported mostly by players using Chinese, Japanese or Korean. - Characters that the game's fonts don't include, such as in player…"
+      "summary": "- Fixed a bug where text could suddenly disappear from the game's menus and screens during play. This was reported mostly by players using Chinese,…"
     },
     {
       "game": "Hadean Tactics",
@@ -280,7 +275,7 @@
       "published": "2026-11-26",
       "source": "Steam · Official announcements",
       "official": true,
-      "summary": "[p] [/p][p][/p] Hello everyone! [p][/p][p align=\"start\"]It's finally here! Hadean Tactics is out now on Nintendo Switch , and you can play it on Nintendo Switch 2 too. Let's goooo![/p][p][/p][p]Damn, this took a looot longer than we expected, so thank you…"
+      "summary": "[p] [/p][p][/p] Hello everyone! [p][/p][p align=\"start\"]It's finally here! Hadean Tactics is out now on Nintendo Switch , and you can play it on Nintendo Switch…"
     },
     {
       "game": "Hadean Tactics",
@@ -289,7 +284,7 @@
       "published": "2026-11-25",
       "source": "Steam · Official announcements",
       "official": true,
-      "summary": "[p]- Fixed Sacrifice Pit issue when you swap ally portraits in your party during the sacrifice pit event it would sacrifice the wrong unit. - Korean: dashes no longer show up as stray \"?\" characters in the Shadow Hunt, Night…"
+      "summary": "[p]- Fixed Sacrifice Pit issue when you swap ally portraits in your party during the sacrifice pit event it would sacrifice the wrong unit. -…"
     },
     {
       "game": "Hadean Tactics",
@@ -298,7 +293,16 @@
       "published": "2026-11-25",
       "source": "Steam · Official announcements",
       "official": true,
-      "summary": "- Fixed Invert Mouse on (option removed), left-clicking a map node could draw a dot instead of picking that node as your next stop. - Auto-resume no longer restarts the battle right after you play a card that draws or…"
+      "summary": "- Fixed Invert Mouse on (option removed), left-clicking a map node could draw a dot instead of picking that node as your next stop. -…"
+    },
+    {
+      "game": "GTA VI",
+      "title": "Grand Theft Auto VI Now Available",
+      "url": "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+      "published": "2026-11-19",
+      "source": "Rockstar Games",
+      "official": true,
+      "summary": "Rockstar announced the worldwide console launch for PlayStation 5 and Xbox Series X|S."
     }
   ]
 }

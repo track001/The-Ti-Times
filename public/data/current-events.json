@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-18T18:00:45.502048+00:00",
+  "updated": "2026-12-18T18:02:44.690502+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -15,22 +15,21 @@
     {
       "region": "United States",
       "kind": "policy",
-      "title": "Schumer says putting guardrails on AI will top Democrats' agenda in new Congress",
-      "summary": "A United States policy or government development is being reported. The source distinguishes proposals, votes, and enacted changes.",
-      "source": "Reuters",
-      "published": "2026-12-18T17:37:43+00:00",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMFBQRFpmRnhkUm1pcWJZLUlPTWxnUW1nQ1pyT0dnVHJNcUhIS0JFcGpwV0s5Q0ZMbWktYnVIbkFnMVhLYVhhS1o5QTdyZ0xGc3pqUlliM1FzVktPdExhUGEwcXFudVYwa0xsWi1ZWHdJS21vY0w4bWJXVkpyM3AwYkx5RmFod1JYVlFibUU1bkNaLVVna1NwcE9YZVM3ZlhsSDl6REpoYjhOblppZHRrTEQ0Wi1Zdw?oc=5"
+      "title": "Trump says he has 'nothing to hide' after Congress overrides Epstein files veto",
+      "summary": "The rare rebuke of Trump came hours after he vetoed the bill, arguing it put victims' privacy at risk and opened officials to legal \"attack\".",
+      "source": "BBC",
+      "published": "2026-12-18T16:43:38+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "Europe",
-      "kind": "diplomacy",
-      "title": "Ukraine calls for holiday ceasefires to become a step toward peace",
-      "summary": "Ukraine's president called for the holiday pauses in fighting to help advance a lasting peace. Whether agreements hold remains uncertain.",
-      "source": "Reuters via ThePrint",
-      "published": "2026-12-16T20:00:00Z",
-      "url": "https://theprint.in/world/ukraines-zelenskiy-calls-for-efforts-to-support-holiday-ceasefires-as-step-to-peace/3128846/",
-      "whyItMatters": "Negotiations affect European security and international diplomacy. Watch for independently confirmed agreements and implementation rather than predictions about escalation."
+      "kind": "security",
+      "title": "Ukraine strikes Russian bridge to Crimea, Russia says",
+      "summary": "Train services were temporarily suspended, Russia's transport ministry said, but the extent of the damage is unclear.",
+      "source": "BBC",
+      "published": "2026-12-18T15:16:26+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss"
     }
   ],
-  "attemptedAt": "2026-12-18T18:00:45.502048+00:00"
+  "attemptedAt": "2026-12-18T18:02:44.690502+00:00"
 }
