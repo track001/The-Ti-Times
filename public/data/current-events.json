@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-18T06:23:32.265906+00:00",
+  "updated": "2026-12-18T17:49:36.601732+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -15,11 +15,11 @@
     {
       "region": "United States",
       "kind": "policy",
-      "title": "Lutnick grilling, Epstein rebuke serve as preview of Trump's headaches to come in Congress: Analysis",
+      "title": "Schumer says putting guardrails on AI will top Democrats' agenda in new Congress",
       "summary": "A United States policy or government development is being reported. The source distinguishes proposals, votes, and enacted changes.",
-      "source": "BBC",
-      "published": "2026-12-18T02:38:57+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kU3FLMlRLa3dmcWljMllkcDlQbWFDdExBSU40aWl4V0ZnMlp1eDVsbXNOTFp1aUdrTWUwNlo5YnpSRzVFb2ktUlVKWTNiTjRlNWczR01vVUZ6SVU?oc=5"
+      "source": "Reuters",
+      "published": "2026-12-18T17:37:43+00:00",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMFBQRFpmRnhkUm1pcWJZLUlPTWxnUW1nQ1pyT0dnVHJNcUhIS0JFcGpwV0s5Q0ZMbWktYnVIbkFnMVhLYVhhS1o5QTdyZ0xGc3pqUlliM1FzVktPdExhUGEwcXFudVYwa0xsWi1ZWHdJS21vY0w4bWJXVkpyM3AwYkx5RmFod1JYVlFibUU1bkNaLVVna1NwcE9YZVM3ZlhsSDl6REpoYjhOblppZHRrTEQ0Wi1Zdw?oc=5"
     },
     {
       "region": "Europe",
@@ -32,5 +32,5 @@
       "whyItMatters": "Negotiations affect European security and international diplomacy. Watch for independently confirmed agreements and implementation rather than predictions about escalation."
     }
   ],
-  "attemptedAt": "2026-12-18T06:23:32.265906+00:00"
+  "attemptedAt": "2026-12-18T17:49:36.601732+00:00"
 }

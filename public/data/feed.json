@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-18T06:23:31.813662+00:00",
-  "collectionStartedAt": "2026-12-18T06:23:18.022965+00:00",
-  "latestArticleAt": "2026-12-18T05:21:43+00:00",
+  "generatedAt": "2026-12-18T17:49:35.417685+00:00",
+  "collectionStartedAt": "2026-12-18T17:49:20.748038+00:00",
+  "latestArticleAt": "2026-12-18T15:01:06+00:00",
   "successfulSources": 74,
   "totalSources": 76,
   "failedSources": [
-    "UKClimbing news",
-    "Gaming developer news"
+    "Gripped outdoor climbing",
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1224,
-  "clusteredStoryCount": 1157,
+  "rawArticleCount": 1246,
+  "clusteredStoryCount": 1190,
   "storyCount": 73,
-  "groupedStories": 8,
-  "duplicatesConsolidated": 67,
+  "groupedStories": 6,
+  "duplicatesConsolidated": 56,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 20,
@@ -24,6 +24,157 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Fate/Extra Record demo launches on PS5 today",
+      "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
+      "source": "PlayStation Blog",
+      "feedSource": "PlayStation Blog",
+      "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive introduction to the full game, allowing you to play through the full first week of the game’s story with either protagonist and...",
+      "category": "Entertainment",
+      "published": "2026-12-18T15:01:06+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Fate/Extra Record demo launches on PS5 today",
+          "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
+          "source": "PlayStation Blog",
+          "feedSource": "PlayStation Blog",
+          "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive introduction to the full game, allowing you to play through the full first week of the game’s story with either protagonist and...",
+          "category": "Entertainment",
+          "published": "2026-12-18T15:01:06+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "demo extra fate ps5 today"
+    },
+    {
+      "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNanE5U2Z3UzFSckVnenRBdXV1RzRXOEg1X3FVZlhPQ3FRS2xHOW5qcG85OGE0Vm91X0liVGxHTGZUb0VIRjRCVXZiTllBVndfYnUwdW9IR2VjbVIzT3czenp3LUdXckdNSmhuQlBtWTVmSUNmOVN6TlJkSzJIU2M5UGhwd9IBiAFBVV95cUxOZzJwVlRWdGJqRlZFVzVmNHdNNnMwcUd5c3JtTmZ6WnJheGQ1TXp2WU1ZSDZzTnUyOXUtbkEzcTd5Z2tmOWJQbEtXdHR2Zkl2VzBmUFBWc2N5M2xqWk91WHBBVUwxcjNyMnZIMkUzVWp1bnF4YWg2MHNlMlhUNUdNQmRpU1FCbXdO?oc=5",
+      "source": "CNBC",
+      "summary": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates CNBC",
+      "category": "Finance",
+      "published": "2026-12-18T14:32:22+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNanE5U2Z3UzFSckVnenRBdXV1RzRXOEg1X3FVZlhPQ3FRS2xHOW5qcG85OGE0Vm91X0liVGxHTGZUb0VIRjRCVXZiTllBVndfYnUwdW9IR2VjbVIzT3czenp3LUdXckdNSmhuQlBtWTVmSUNmOVN6TlJkSzJIU2M5UGhwd9IBiAFBVV95cUxOZzJwVlRWdGJqRlZFVzVmNHdNNnMwcUd5c3JtTmZ6WnJheGQ1TXp2WU1ZSDZzTnUyOXUtbkEzcTd5Z2tmOWJQbEtXdHR2Zkl2VzBmUFBWc2N5M2xqWk91WHBBVUwxcjNyMnZIMkUzVWp1bnF4YWg2MHNlMlhUNUdNQmRpU1FCbXdO?oc=5",
+          "source": "CNBC",
+          "summary": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates CNBC",
+          "category": "Finance",
+          "published": "2026-12-18T14:32:22+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBUdXVDdjlQTEQ3aWY4X0ZfNnZnM04xNjhrTmRrN25CNVA3NWd4Vy1lSkdjNGlMLWNKSy02aU9NWDRzTWxqTjBz?oc=5",
+      "source": "arXiv",
+      "summary": "Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference arXiv",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T12:40:04+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBUdXVDdjlQTEQ3aWY4X0ZfNnZnM04xNjhrTmRrN25CNVA3NWd4Vy1lSkdjNGlMLWNKSy02aU9NWDRzTWxqTjBz?oc=5",
+          "source": "arXiv",
+          "summary": "Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference arXiv",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T12:40:04+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T11:24:48+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+          "source": "BleepingComputer",
+          "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T11:24:48+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "source": "The Hacker News",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation....",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T08:56:08+00:00",
+      "priority": "critical",
+      "sources": [
+        {
+          "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+          "source": "The Hacker News",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation....",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T08:56:08+00:00",
+          "priority": "critical"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "1Password links November security breach to fake job interview",
+      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+      "source": "BleepingComputer",
+      "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T08:13:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "1Password links November security breach to fake job interview",
+          "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+          "source": "BleepingComputer",
+          "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T08:13:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4yUmRXemFsTEZBSnR3c2VkM3dnQzU1endpTVFUZ0t0RjNLOWRkNUNjaGczUzlOVFMxYXNmRGh6d3BRZDdyR3JEOQ?oc=5",
+      "source": "arXiv",
+      "summary": "HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference arXiv",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T07:16:19+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4yUmRXemFsTEZBSnR3c2VkM3dnQzU1endpTVFUZ0t0RjNLOWRkNUNjaGczUzlOVFMxYXNmRGh6d3BRZDdyR3JEOQ?oc=5",
+          "source": "arXiv",
+          "summary": "HACK: Homomorphic Acceleration via Compression of the Key-Value Cache for Disaggregated LLM Inference arXiv",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T07:16:19+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
     {
       "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
       "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
@@ -67,27 +218,6 @@
       "sourceCount": 1
     },
     {
-      "title": "BitPrefill: W1.58A4 Tensor-Core Acceleration for Compute-Bound LLM Prefill",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBFSUxNUC1sSmppQWtJNnBUUzVTVWJ4cDIxX0JzOGRVZGtGRlhoaXR1WXk1MlJxdklOREcxbHRCZkh0dHR0d2ZZ?oc=5",
-      "source": "arXiv",
-      "summary": "BitPrefill: W1.58A4 Tensor-Core Acceleration for Compute-Bound LLM Prefill arXiv",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-18T01:00:52+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "BitPrefill: W1.58A4 Tensor-Core Acceleration for Compute-Bound LLM Prefill",
-          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBFSUxNUC1sSmppQWtJNnBUUzVTVWJ4cDIxX0JzOGRVZGtGRlhoaXR1WXk1MlJxdklOREcxbHRCZkh0dHR0d2ZZ?oc=5",
-          "source": "arXiv",
-          "summary": "BitPrefill: W1.58A4 Tensor-Core Acceleration for Compute-Bound LLM Prefill arXiv",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-18T01:00:52+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "TRAILER: \"How To Train Your Dragon 2\"",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5senNWT05HNDlWM1JBVGlHRmpwWnZObnk3RTNBUkJQOUlxVFNvQ0JDbmgwQ04yVU56dUg2eWZiam5kbEpMR0pMTkFQSzAzM1MwWF93cDFMaU91N0Nmdk9xaGRwbl9lOV83cndtMEZHYkRJVjZV?oc=5",
       "source": "Animation Scoop",
@@ -111,27 +241,6 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "how-to-train-your-dragon"
-    },
-    {
-      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-      "source": "Federal Reserve",
-      "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-      "category": "Finance",
-      "published": "2026-12-17T20:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-          "source": "Federal Reserve",
-          "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-          "category": "Finance",
-          "published": "2026-12-17T20:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
     },
     {
       "title": "Fell & Sell’s Console Release Brings Player-Driven Updates and More",
@@ -299,21 +408,21 @@
       "sourceCount": 1
     },
     {
-      "title": "GTA 6 US Sales Performance Revealed",
+      "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2tlZXUzSENEa3lpWG9nZy16Y3hFYTQ5NnQ1b3B5aWZtdlpmZXlGdTN2X2pxUEVGRGtmR3lDWklZVWhKOEVjak1oSTVaUTFoMVRDMnZYVHg3TG1hdDJudFd6Zm9FMmQ5Q0N2M1FjTUNTU0c1eHZpdmFtcDBhbUhGRHFIM3EyNk5YVFk0cXhSZDRRV0tWRDNqVDl3dkowdEpJMUtoUWM0RGVKTk91?oc=5",
       "source": "IGN",
       "feedSource": "Gaming releases and expansions",
-      "summary": "GTA 6 US Sales Performance Revealed IGN",
+      "summary": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed IGN",
       "category": "Entertainment",
       "published": "2026-12-17T14:00:13+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "GTA 6 US Sales Performance Revealed",
+          "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2tlZXUzSENEa3lpWG9nZy16Y3hFYTQ5NnQ1b3B5aWZtdlpmZXlGdTN2X2pxUEVGRGtmR3lDWklZVWhKOEVjak1oSTVaUTFoMVRDMnZYVHg3TG1hdDJudFd6Zm9FMmQ5Q0N2M1FjTUNTU0c1eHZpdmFtcDBhbUhGRHFIM3EyNk5YVFk0cXhSZDRRV0tWRDNqVDl3dkowdEpJMUtoUWM0RGVKTk91?oc=5",
           "source": "IGN",
           "feedSource": "Gaming releases and expansions",
-          "summary": "GTA 6 US Sales Performance Revealed IGN",
+          "summary": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed IGN",
           "category": "Entertainment",
           "published": "2026-12-17T14:00:13+00:00",
           "priority": "informational"
@@ -423,6 +532,27 @@
           "summary": "Brisbane 2032 Olympic Games: Climbing advances to second evaluation stage PlanetMountain.com",
           "category": "Climbing",
           "published": "2026-12-17T09:45:44+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "A 36-Year-Old Routesetter Now Runs America’s Biggest Climbing Gym. Will He Finally Resolve Its Labor Disputes?",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSzBFT3JhOUFLamEwNDBBRU1DOE9uVE80dWN3MzR0WGlJWnQzUXpZdF9qOGNLMmtXQXF3Ql9TNkdBMkFUUWJLd1JhWkIzMmVmX0U2RWJDSUVESVFxV2hzZjV4TnRRZHdZWmxaWVNhMFVZdUlnZXBRaE5mekpwbDA0OTB4Y1NSRlNUVGd6bFRWdmx6c3RKNFB6SE93?oc=5",
+      "source": "Climbing Magazine",
+      "summary": "A 36-Year-Old Routesetter Now Runs America’s Biggest Climbing Gym. Will He Finally Resolve Its Labor Disputes? Climbing Magazine",
+      "category": "Climbing",
+      "published": "2026-12-17T09:20:47+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "A 36-Year-Old Routesetter Now Runs America’s Biggest Climbing Gym. Will He Finally Resolve Its Labor Disputes?",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSzBFT3JhOUFLamEwNDBBRU1DOE9uVE80dWN3MzR0WGlJWnQzUXpZdF9qOGNLMmtXQXF3Ql9TNkdBMkFUUWJLd1JhWkIzMmVmX0U2RWJDSUVESVFxV2hzZjV4TnRRZHdZWmxaWVNhMFVZdUlnZXBRaE5mekpwbDA0OTB4Y1NSRlNUVGd6bFRWdmx6c3RKNFB6SE93?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "A 36-Year-Old Routesetter Now Runs America’s Biggest Climbing Gym. Will He Finally Resolve Its Labor Disputes? Climbing Magazine",
+          "category": "Climbing",
+          "published": "2026-12-17T09:20:47+00:00",
           "priority": "informational"
         }
       ],
@@ -609,41 +739,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
-      "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
-      "source": "Xbox Wire",
-      "feedSource": "Xbox Wire",
-      "summary": "The release date for Mega Man: Dual Override will be on April 23rd, 2027, and pre-orders are now available on the XBOX Store. Information introduced in this blog can also be seen in the latest trailer. Please watch to discover the game’s new features and highlights! Mega Man:...",
-      "category": "Entertainment",
-      "published": "2026-12-17T02:49:02+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVGhfV0tKbWNKZldEaGNvZnBzSVJGYUFQLWpmaXREUlozOVIxY0M1WmRMYURUWmNfaHJtTlVzbWVNN0lmVWEzSGZLczZldktzMXVOY0VQZ2dNVHBiX1NSWEY4OS1pZGNIX0k4VmNlRGZ6VXd1WWJjOHR1UXRzZE4xdGU3blRFMjRISHhxY1dkNk5HaE5iOUcyRExB0gGfAUFVX3lxTE5FWUVxN1U1d1ZabThyODRHemktbkpfMWk1ZG5zUU9mQ3U4VW5CeGZod1FEa3lMdmp0NmpTblUzVGF6NzNZRWN1UFktNnI3cV9XOXlZMHdKZmVqdUlFeTc3U0EwUnlhQ0FPQXZJa0F4VllaY3cyclhDWklWRFdRRHptcnZxcTM4WGJrQ3VvdlZBQUItYXMtMzNieHplcjJkTQ?oc=5",
-          "source": "XBOX Wire",
-          "feedSource": "Gaming official announcements",
-          "summary": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S XBOX Wire",
-          "category": "Entertainment",
-          "published": "2026-12-17T02:49:02+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
-          "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
-          "source": "Xbox Wire",
-          "feedSource": "Xbox Wire",
-          "summary": "The release date for Mega Man: Dual Override will be on April 23rd, 2027, and pre-orders are now available on the XBOX Store. Information introduced in this blog can also be seen in the latest trailer. Please watch to discover the game’s new features and highlights! Mega Man:...",
-          "category": "Entertainment",
-          "published": "2026-12-17T00:30:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "april dual man mega override series xbox"
     },
     {
       "title": "Outside Subscriptions - Climbing",
@@ -1177,66 +1272,6 @@
       "entertainmentTopic": "roblox"
     },
     {
-      "title": "Daniel Woods Climbing Sword of Damocles V16",
-      "url": "https://gripped.com/news/daniel-woods-climbing-sword-of-damocles-v16/",
-      "source": "Gripped outdoor climbing",
-      "summary": "\"Reminds me of an old school friction nightmare test piece\" – Woods The post Daniel Woods Climbing Sword of Damocles V16 appeared first on Gripped Magazine .",
-      "category": "Climbing",
-      "published": "2026-12-15T20:55:10+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Daniel Woods Climbing Sword of Damocles V16",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ONDNjUW9mOW1BeWJGTjlFUmRmQWp6NXNTemtqVzRYdlFKS1ZUUEQwWWswNHhlVnRCcVBJdkNIbERlb2l0aUJHTzFWOXpldWk5UTBoeWVmYmVELW9YVjVmNEFxM2hVZVFRTHFnLXE2a3VUcjc4UHJuTQ?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "Daniel Woods Climbing Sword of Damocles V16 Gripped Climbing Magazine",
-          "category": "Climbing",
-          "published": "2026-12-15T20:55:10+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Daniel Woods Climbing Sword of Damocles V16",
-          "url": "https://gripped.com/news/daniel-woods-climbing-sword-of-damocles-v16/",
-          "source": "Gripped outdoor climbing",
-          "summary": "\"Reminds me of an old school friction nightmare test piece\" – Woods The post Daniel Woods Climbing Sword of Damocles V16 appeared first on Gripped Magazine .",
-          "category": "Climbing",
-          "published": "2026-12-15T14:51:22+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Daniel Woods does Sword of Damocles (8C+)",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5wMnNiU1NMTkFYWUc5eW1oMlZLZkItRnJKdkRCbGtiVzI4TGtWdEdLc2h2OUdZTXBSMEg5a0pvZnY5WEhzSERKTTM3bDhCMWkxOWVLTEV6cVlmcEdzRWMwN0laVzY0RldMTnVhS3VB?oc=5",
-          "source": "Vertical-Life | Climbing",
-          "summary": "Daniel Woods does Sword of Damocles (8C+) Vertical-Life | Climbing",
-          "category": "Climbing",
-          "published": "2026-12-11T09:04:04+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 3
-    },
-    {
-      "title": "Trend Micro discloses data breach after NemesIIS attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
-      "source": "BleepingComputer",
-      "summary": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-15T16:00:30+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Trend Micro discloses data breach after NemesIIS attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
-          "source": "BleepingComputer",
-          "summary": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-15T16:00:30+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "The satellite launch market is broken—how might we fix it?",
       "url": "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/",
       "source": "Ars Technica",
@@ -1258,27 +1293,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Coda : Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5YbG1wQUh2MXVXRlhUdXFkejhOT3hianVTSURndXUydGFNanhXLVNMMzJTcFdoZzd2U1N5bUs2bHRiSG5SZDlqaw?oc=5",
-      "source": "arXiv",
-      "summary": "Coda : Efficient Long-Context LLM Serving via Lossless KV Cache Offloading arXiv",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-15T11:09:19+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Coda : Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5YbG1wQUh2MXVXRlhUdXFkejhOT3hianVTSURndXUydGFNanhXLVNMMzJTcFdoZzd2U1N5bUs2bHRiSG5SZDlqaw?oc=5",
-          "source": "arXiv",
-          "summary": "Coda : Efficient Long-Context LLM Serving via Lossless KV Cache Offloading arXiv",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-15T11:09:19+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Small Factories Struggle to Meet Defense Department Cyber Standards",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSE9JTzhTMW04MUt0eEkxaXRXODlGVzZfVHV6V0NSS1ZwX2Q5VEtBS2dQdDcxRm1yeFBFSlN1bm04ak81bGkxYzJGR0JEMVk5NFJGM05IcmVRNEJ2V0kwWEt2dy1XdUdxRE1oVHpqRmdyUy02Q1FZZHJZSTFYZzZCZGk1dmxZODNYUG9VX2tFaHpQdXZJZG8zWg?oc=5",
       "source": "The New York Times",
@@ -1295,48 +1309,6 @@
           "category": "DoD · Space & Cyber",
           "published": "2026-12-15T10:01:20+00:00",
           "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
-      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
-      "source": "The Hacker News",
-      "summary": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows...",
-      "category": "Cyber & Tech",
-      "published": "2026-12-15T09:27:30+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
-          "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
-          "source": "The Hacker News",
-          "summary": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows...",
-          "category": "Cyber & Tech",
-          "published": "2026-12-15T09:27:30+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
-      "source": "BleepingComputer",
-      "summary": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-15T08:55:30+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
-          "source": "BleepingComputer",
-          "summary": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-15T08:55:30+00:00",
-          "priority": "developing"
         }
       ],
       "sourceCount": 1
