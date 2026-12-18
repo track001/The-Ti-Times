@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-18T18:02:43.690565+00:00",
-  "collectionStartedAt": "2026-12-18T18:02:27.163388+00:00",
+  "generatedAt": "2026-12-18T18:05:48.240796+00:00",
+  "collectionStartedAt": "2026-12-18T18:05:35.054322+00:00",
   "latestArticleAt": "2026-12-18T17:44:35+00:00",
-  "successfulSources": 78,
-  "totalSources": 79,
+  "successfulSources": 86,
+  "totalSources": 87,
   "failedSources": [
     "UKClimbing news"
   ],
-  "rawArticleCount": 1271,
-  "clusteredStoryCount": 1207,
-  "storyCount": 49,
+  "rawArticleCount": 1400,
+  "clusteredStoryCount": 1331,
+  "storyCount": 56,
   "groupedStories": 6,
-  "duplicatesConsolidated": 64,
+  "duplicatesConsolidated": 69,
   "categoryCounts": {
-    "AI & Emerging Technology": 1,
+    "AI & Emerging Technology": 5,
     "Cyber & Tech": 20,
-    "DoD · Space & Cyber": 1,
+    "DoD · Space & Cyber": 4,
     "Space & Aviation": 5,
     "Climbing": 8,
     "Entertainment": 10,
@@ -112,6 +112,52 @@
       "entertainmentTopic": "award chairman exclusive festival giamatti international palm paul receive springs"
     },
     {
+      "title": "James Marsden Shares ‘Avengers: Doomsday’ Set Photos: ‘Proud to Bring Cyclops Back’ 26 Years After Debuting in First ‘X-Men’ Movie",
+      "url": "https://variety.com/2026/film/news/james-marsden-avengers-doomsday-cyclops-x-men-1236978808/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "It took 26 years, but James Marsden is finally getting to show off how cool Cyclops is in “Avengers: Doomsday.” Marsden debuted as the laser-shooting…",
+      "category": "Entertainment",
+      "published": "2026-12-18T16:26:08+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "James Marsden Shares ‘Avengers: Doomsday’ Set Photos: ‘Proud to Bring Cyclops Back’ 26 Years After Debuting in First ‘X-Men’ Movie",
+          "url": "https://variety.com/2026/film/news/james-marsden-avengers-doomsday-cyclops-x-men-1236978808/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "It took 26 years, but James Marsden is finally getting to show off how cool Cyclops is in “Avengers: Doomsday.” Marsden debuted as the laser-shooting…",
+          "category": "Entertainment",
+          "published": "2026-12-18T16:26:08+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
+    },
+    {
+      "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
+      "url": "https://defensescoop.com/2026/12/18/army-500m-contract-dzyne-counter-uas-dronebuster/",
+      "source": "DefenseScoop",
+      "summary": "The deal includes a delivery order for handheld Dronebuster systems for the Army’s Western Hemisphere Command. The post U.S. military adding to counter-drone arsenal via…",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-18T16:07:05+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
+          "url": "https://defensescoop.com/2026/12/18/army-500m-contract-dzyne-counter-uas-dronebuster/",
+          "source": "DefenseScoop",
+          "summary": "The deal includes a delivery order for handheld Dronebuster systems for the Army’s Western Hemisphere Command. The post U.S. military adding to counter-drone arsenal via…",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-18T16:07:05+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "Fate/Extra Record demo launches on PS5 today",
       "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
       "source": "PlayStation Blog",
@@ -135,31 +181,6 @@
       "sourceCount": 1,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "demo extra fate ps5 today"
-    },
-    {
-      "title": "‘Digger,’ ‘Avengers: Doomsday’ Score Costume Designers Guild Awards Nominations",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/costume-designers-guild-awards-nominations-digger-avengers-1236779878/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "Films like 'The Odyssey,' 'The Devil Wears Prada 2' and 'Dune: Part Three' also received nods.",
-      "category": "Entertainment",
-      "published": "2026-12-18T14:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "‘Digger,’ ‘Avengers: Doomsday’ Score Costume Designers Guild Awards Nominations",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/costume-designers-guild-awards-nominations-digger-avengers-1236779878/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "Films like 'The Odyssey,' 'The Devil Wears Prada 2' and 'Dune: Part Three' also received nods.",
-          "category": "Entertainment",
-          "published": "2026-12-18T14:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
     },
     {
       "title": "Will Smith Opens Up on AI, “Sketchy Press” and Why Jada Pinkett Smith is “Greatest Partner” During Revealing 90-Minute Interview With His Brother",
@@ -287,6 +308,69 @@
           "category": "Cyber & Tech",
           "published": "2026-12-18T05:21:26+00:00",
           "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression",
+      "url": "https://arxiv.org/abs/2612.27983",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.27983v1 Announce Type: new Abstract: Smartphones, laptops, and embedded GPUs run LLM inference alongside other applications, including games, cameras, and computer vision pipelines, all of…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression",
+          "url": "https://arxiv.org/abs/2612.27983",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.27983v1 Announce Type: new Abstract: Smartphones, laptops, and embedded GPUs run LLM inference alongside other applications, including games, cameras, and computer vision pipelines, all of…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models",
+      "url": "https://arxiv.org/abs/2612.27557",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.27557v1 Announce Type: new Abstract: Multi-agent path finding (MAPF) algorithms assume agents that occupy one cell, whereas warehouse robots differ in size, occupy several cells…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models",
+          "url": "https://arxiv.org/abs/2612.27557",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.27557v1 Announce Type: new Abstract: Multi-agent path finding (MAPF) algorithms assume agents that occupy one cell, whereas warehouse robots differ in size, occupy several cells…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "source": "Hugging Face",
+      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T00:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "source": "Hugging Face",
+          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T00:00:00+00:00",
+          "priority": "informational"
         }
       ],
       "sourceCount": 1
@@ -618,6 +702,27 @@
       "entertainmentTopic": "april dual man mega override series xbox"
     },
     {
+      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "source": "Hugging Face",
+      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-17T00:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+          "source": "Hugging Face",
+          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-17T00:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
       "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
       "source": "Epic Games / Fortnite",
@@ -830,6 +935,27 @@
       "sourceCount": 2
     },
     {
+      "title": "December Cyber AB town hall reviews CMMC reform status",
+      "url": "https://www.cmmc.com/newsroom/cyber-ab-town-hall-12-26",
+      "source": "CMMC.com",
+      "summary": "The accreditation body's December town hall reported no announced reform decision, and reviewed revised assessor training, potential assessment grants, and proposals for future compliance monitoring.",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-16T00:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "December Cyber AB town hall reviews CMMC reform status",
+          "url": "https://www.cmmc.com/newsroom/cyber-ab-town-hall-12-26",
+          "source": "CMMC.com",
+          "summary": "The accreditation body's December town hall reported no announced reform decision, and reviewed revised assessor training, potential assessment grants, and proposals for future compliance monitoring.",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-16T00:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "Inside Roblox Reality’s First Player Preview",
       "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
       "source": "Roblox",
@@ -951,22 +1077,22 @@
       "sourceCount": 1
     },
     {
-      "title": "Pentagon cyber strategy reportedly approved, public release uncertain",
+      "title": "Pentagon reportedly approves revised cyber strategy",
       "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
       "source": "Defense One",
-      "summary": "Defense One reports that a classified cyber strategy was approved, citing two unnamed sources. Whether an unclassified version will be published is unknown.",
+      "summary": "Two sources told Defense One the Pentagon approved its first overarching cybersecurity strategy since 2023; whether an unclassified version will be published remains unclear.",
       "category": "DoD · Space & Cyber",
-      "published": "2026-12-11",
-      "priority": "informational",
+      "published": "2026-12-11T00:00:00+00:00",
+      "priority": "developing",
       "sources": [
         {
-          "title": "Pentagon cyber strategy reportedly approved, public release uncertain",
+          "title": "Pentagon reportedly approves revised cyber strategy",
           "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
           "source": "Defense One",
-          "summary": "Defense One reports that a classified cyber strategy was approved, citing two unnamed sources. Whether an unclassified version will be published is unknown.",
+          "summary": "Two sources told Defense One the Pentagon approved its first overarching cybersecurity strategy since 2023; whether an unclassified version will be published remains unclear.",
           "category": "DoD · Space & Cyber",
-          "published": "2026-12-11",
-          "priority": "informational"
+          "published": "2026-12-11T00:00:00+00:00",
+          "priority": "developing"
         }
       ],
       "sourceCount": 1
@@ -1144,6 +1270,27 @@
           "category": "Finance",
           "published": "2026-12-04T21:30:00+00:00",
           "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Pentagon outlines cybersecurity and IT modernization priorities",
+      "url": "https://www.meritalk.com/articles/pentagon-seeks-to-modernize-it-beyond-network-consolidation/",
+      "source": "MeriTalk",
+      "summary": "The Pentagon's enterprise technology leadership wants to reduce technical debt, consolidate fragmented identity systems, and improve real-time asset visibility before expanding automation.",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-02T00:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Pentagon outlines cybersecurity and IT modernization priorities",
+          "url": "https://www.meritalk.com/articles/pentagon-seeks-to-modernize-it-beyond-network-consolidation/",
+          "source": "MeriTalk",
+          "summary": "The Pentagon's enterprise technology leadership wants to reduce technical debt, consolidate fragmented identity systems, and improve real-time asset visibility before expanding automation.",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-02T00:00:00+00:00",
+          "priority": "informational"
         }
       ],
       "sourceCount": 1

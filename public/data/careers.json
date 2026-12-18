@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
-  "updated": "2026-12-18T11:02:45.788049-07:00",
-  "checked": 52,
+  "updated": "2026-12-18T11:05:50.290237-07:00",
+  "checked": 84,
   "total": 173,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -1904,6 +1904,85 @@
       "payReference": null
     },
     {
+      "title": "Algorithms Software Engineer - Level 2 or 3 - (AHT)",
+      "company": "Northrop Grumman",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "United States-Colorado-Boulder",
+      "workplace": "",
+      "url": "https://ngc.wd1.myworkdayjobs.com/en-US/Northrop_Grumman_External_Site/job/United-States-Colorado-Boulder/Algorithms-Software-Engineer---Level-2-or-3----AHT-_R10255362",
+      "track": "Software / Front-end",
+      "about": "RELOCATION ASSISTANCE: Relocation assistance may be available CLEARANCE REQUIRED FOR START: Yes CLEARANCE TYPE: Top Secret TRAVEL: Yes, 10% of the Time Description At Northrop Grumman, our employees have incredible opportunities to work on revolutionary systems that impact people's lives around the world today, and for generations to come. Our pioneering and inventive spirit has enabled us to be at the forefront of many technological advancements in our nation's history - from the first flight across the Atlantic Ocean, to stealth bombers, to landing on the moon. We look for people who have bold new ideas, courage and a pioneering spirit to j",
+      "salary": "$91,800.00 - $137,600.00",
+      "clearance": [
+        "CLEARANCE TYPE: Top Secret",
+        "security clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [
+        "Software Engineer \u2013 Level 2: Bachelor\u2019s Degree in a STEM (Science, Technology, Engineering or Mathematics) discipline preferred from an accredited university and 2 years of related experience or a Master\u2019s degree and 0-2 years of related experience.",
+        "Principal Software Engineer \u2013 Level 3: Bachelor\u2019s Degree in a STEM (Science, Technology, Engineering or Mathematics) discipline preferred from an accredited university and 5 years of related experience or a Master\u2019s degree and 3 years of related experience, or 1 year with a PhD."
+      ],
+      "requirements": [
+        "CLEARANCE REQUIRED FOR START: Yes",
+        "CLEARANCE TYPE: Top Secret",
+        "Technical documentation input as required",
+        "This requisition may be filled at a higher grade based on qualifications listed below.",
+        "Basic Qualifications:",
+        "Software Engineer \u2013 Level 2: Bachelor\u2019s Degree in a STEM (Science, Technology, Engineering or Mathematics) discipline preferred from an accredited university and 2 years of related experience or a Master\u2019s degree and 0-2 years of related experience.",
+        "Principal Software Engineer \u2013 Level 3: Bachelor\u2019s Degree in a STEM (Science, Technology, Engineering or Mathematics) discipline preferred from an accredited university and 5 years of related experience or a Master\u2019s degree and 3 years of related experience, or 1 year with a PhD.",
+        "Applicants must have a current active in-scope U.S. Government Top Secret security clearance and the time of application, with the ability to obtain and maintain a TS/SCI security clearance.",
+        "Experience with modern C++, development tools, and integrated development environments (IDEs)",
+        "Experience with containerization technologies such as Docker or Podman"
+      ],
+      "skills": [
+        "Technical writing",
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "C/C++",
+        "MATLAB / STK"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-18",
+      "requiredYears": null,
+      "score": 83,
+      "profileScore": 83,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Technical writing",
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git"
+      ],
+      "professionalMatches": [
+        "Technical writing",
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "C/C++",
+        "MATLAB / STK"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null
+    },
+    {
       "title": "Software Engineer, C++",
       "company": "Anduril",
       "state": "DEN",
@@ -1984,81 +2063,6 @@
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
       }
-    },
-    {
-      "title": "Algorithms Software Engineer - Level 2 or 3 (AHT)",
-      "company": "Northrop Grumman",
-      "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "location": "United States-Colorado-Boulder",
-      "workplace": "",
-      "url": "https://ngc.wd1.myworkdayjobs.com/en-US/Northrop_Grumman_External_Site/job/United-States-Colorado-Boulder/Algorithms-Software-Engineer---Level-2-or-3--AHT-_R10246160",
-      "track": "Software / Front-end",
-      "about": "RELOCATION ASSISTANCE: Relocation assistance may be available CLEARANCE REQUIRED FOR START: Yes CLEARANCE TYPE: Secret TRAVEL: Yes, 10% of the Time Description At Northrop Grumman, our employees have incredible opportunities to work on revolutionary systems that impact people's lives around the world today, and for generations to come. Our pioneering and inventive spirit has enabled us to be at the forefront of many technological advancements in our nation's history - from the first flight across the Atlantic Ocean, to stealth bombers, to landing on the moon. We look for people who have bold new ideas, courage and a pioneering spirit to join ",
-      "salary": "$91,800.00 - $137,600.00",
-      "clearance": [
-        "CLEARANCE TYPE: Secret",
-        "security clearance",
-        "TS/SCI clearance"
-      ],
-      "experience": [],
-      "preferredExperience": [
-        "Algorithms Software Engineer \u2013 Level 2: Bachelor\u2019s Degree in a STEM (Science, Technology, Engineering or Mathematics) discipline preferred from an accredited university and 2 years of related experience or a Master\u2019s degree in a STEM discipline and 0-2 years of related experience.",
-        "Principal Algorithms Software Engineer \u2013 Level 2: Bachelor\u2019s Degree in a STEM (Science, Technology, Engineering or Mathematics) discipline preferred from an accredited university and 5 years of related experience or a Master\u2019s degree in a STEM discipline and 3 years of related experience, or 1 year "
-      ],
-      "requirements": [
-        "CLEARANCE REQUIRED FOR START: Yes",
-        "CLEARANCE TYPE: Secret",
-        "Technical Documentation as required",
-        "This requisition may be filled at a higher grade based on qualifications listed below.",
-        "Basic Qualifications:",
-        "Algorithms Software Engineer \u2013 Level 2: Bachelor\u2019s Degree in a STEM (Science, Technology, Engineering or Mathematics) discipline preferred from an accredited university and 2 years of related experience or a Master\u2019s degree in a STEM discipline and 0-2 years of related experience",
-        "Principal Algorithms Software Engineer \u2013 Level 2: Bachelor\u2019s Degree in a STEM (Science, Technology, Engineering or Mathematics) discipline preferred from an accredited university and 5 years of related experience or a Master\u2019s degree in a STEM discipline and 3 years of related ex",
-        "C/C++ development experience",
-        "Algorithm design and state estimation experience",
-        "Experience with numerical computing (numerical linear algebra, differential equations, optimization (combinatorial and non-linear), and statistics."
-      ],
-      "skills": [
-        "Technical writing",
-        "Test & evaluation",
-        "Python",
-        "Linux",
-        "C/C++"
-      ],
-      "source": "Employer careers \u00b7 Workday",
-      "posted": "",
-      "deadline": "",
-      "checked": "2026-12-17",
-      "requiredYears": null,
-      "score": 80,
-      "profileScore": 80,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Minimum years not extracted; review mandatory qualifications",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Technical writing",
-        "Test & evaluation",
-        "Python",
-        "Linux"
-      ],
-      "professionalMatches": [
-        "Technical writing",
-        "Test & evaluation",
-        "Python",
-        "Linux"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "C/C++"
-      ],
-      "pathway": "Development transition",
-      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
-      "payReference": null
     },
     {
       "title": "Junior Software Engineer ",
@@ -3849,6 +3853,64 @@
       "professionalMatches": [
         "Python",
         "Linux"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "IT Business System Analyst (US REMOTE)",
+      "company": "Motorola Solutions",
+      "state": "REMOTE",
+      "states": [
+        "REMOTE"
+      ],
+      "location": "Schaumburg, IL; Schaumburg, IL, More...; Florida, US Offsite; Massachusetts, US Offsite; Texas Remote Work; Utah, US Offsite; Arizona, US Offsite; Tennessee, US Offsite; Illinois Remote Work",
+      "workplace": "Remote",
+      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Schaumburg-IL/IT-Business-System-Analyst--US-REMOTE-_R69685",
+      "track": "Systems / Test",
+      "about": "Company Overview At Motorola Solutions, we believe that everything starts with our people. We\u2019re a global close-knit community, united by the relentless pursuit to help keep people safer everywhere. We build and connect technologies to help protect people, property and places. Our solutions foster the collaboration that\u2019s critical for safer communities, safer schools, safer hospitals, safer businesses, and ultimately, safer nations. Connect with a career that matters, and help us build a safer future. Department Overview Our organization plays a pivotal role in driving extraordinary business results. Through deep, collaborative partnerships a",
+      "salary": "",
+      "clearance": [],
+      "experience": [
+        "Bachelors Degree with 4+ years of experience designing and implementing Oracle e-business Suite applications and Oracle cloud applications"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Technical Development & Reporting: Hands-on experience developing BI Publisher/XML Publisher reports, custom interfaces, workflows, and database procedures using SQL and PL/SQL.",
+        "Integration & Middleware: Strong background in API integrations, web services, and data transformation, with hands-on experience in Oracle Integration Cloud (OIC) or enterprise middleware platforms preferred.",
+        "Consistent with Motorola Solutions values and applicable law, we provide the following information to promote pay transparency and equity. Pay within this range varies and depends on job-related knowledge, skills, and experience. The actual offer will be based on the individual c",
+        "Bachelors Degree with 4+ years of experience designing and implementing Oracle e-business Suite applications and Oracle cloud applications",
+        "Legal authorization to work in the U.S. indefinitely is required. Employer work permit sponsorship is not available for this position",
+        "We\u2019re committed to providing an inclusive and accessible recruiting experience for candidates with disabilities, or other physical or mental health conditions. To request an accommodation, please complete this Reasonable Accommodations Form so we can assist you."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "SQL",
+        "Git"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-18",
+      "requiredYears": 4,
+      "score": 81,
+      "profileScore": 81,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "4+ years of relevant experience"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "SQL",
+        "Git"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "SQL",
+        "Git"
       ],
       "projectMatches": [],
       "growthSkills": [],
