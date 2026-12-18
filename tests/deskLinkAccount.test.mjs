@@ -11,18 +11,23 @@ test('account storage confirms successful writes, rejects failures and blocks si
  globalThis.CustomEvent=class{};globalThis.confirm=()=>false;
  const token='test.'+Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.sig';
  sessionStorage.setItem('newspaper-session:'+site,JSON.stringify({access_token:token,refresh_token:'mock-refresh'}));
- const writes=[];let fail=false;
+ const writes=[],titleRequests=[];let fail=false;
  const response=(data,status=200)=>({ok:status<400,status,text:async()=>data===undefined?'':JSON.stringify(data)});
  globalThis.fetch=async(url,opts)=>{
   if(url.endsWith('/auth/v1/user'))return response({id:'mock-reader',email:'reader@example.com'});
   if(url.includes('/rest/v1/newspaper_desk')&&opts.method==='GET')return response([]);
   if(url.includes('/rest/v1/newspaper_desk')&&opts.method==='POST'){writes.push(JSON.parse(opts.body));return response(undefined,fail?500:201)}
+  if(url.endsWith('/functions/v1/newspaper-bookmark-title')){titleRequests.push(JSON.parse(opts.body));return response({title:'Full publisher headline: an unabridged subtitle'})}
   if(url.includes('/auth/v1/logout'))return response(undefined,204);
   throw Error('Unexpected request');
  };
  const mod=await import('../src/accountStorage.js');
  try{
   await mod.initializeAccount();assert.equal(mod.accountReady(),true);
+  assert.equal(await mod.lookupBookmarkTitle('https://writer.substack.com/p/a-short-slug?r=private#fragment'),'Full publisher headline: an unabridged subtitle');
+  assert.deepEqual(titleRequests,[{url:'https://writer.substack.com/p/a-short-slug'}]);
+  assert.equal(await mod.lookupBookmarkTitle('http://writer.substack.com/p/a-short-slug'),null);
+  assert.equal(titleRequests.length,1);
   const first=JSON.stringify([{url:'https://example.com/jobs/1'}]);
   assert.equal(await mod.accountStorage.setItem(key,first),true);
   assert.equal(writes[0][0].user_id,'mock-reader');assert.equal(writes[0][0].newspaper,site);assert.equal(writes[0][0].item_key,key);

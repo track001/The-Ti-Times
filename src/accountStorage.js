@@ -203,6 +203,6 @@ export async function writeSharedRestaurant(key,saved){
 
 // Strip private query and fragment data before resolving a public bookmark title.
 export async function lookupBookmarkTitle(url){
- const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;u.search='';u.hash='';
+ const u=new globalThis.URL(url);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;u.search='';u.hash='';
  const data=await request('/functions/v1/newspaper-bookmark-title','POST',{url:u.href});return typeof data?.title==='string'?data.title:null;
 }
