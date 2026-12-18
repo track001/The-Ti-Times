@@ -1,6 +1,7 @@
 import React,{useEffect,useState,useSyncExternalStore} from 'react';
 import {Brain,BookOpen,Star,ShoppingBag,Check,Mountain,Palette,Sparkles,Luggage,Keyboard,Lamp,Plus,X,Shirt,Footprints,Box,CookingPot,GlassWater,PawPrint,Leaf,Briefcase,Cpu,Coffee,House} from 'lucide-react';
 import DailyCheckIn from './DailyCheckIn.jsx';
+import RechargeCheckIn from './RechargeCheckIn.jsx';
 import {subscribeAccount,getAccountSnapshot,signIn} from './accountStorage.js';
 import {sameDeskURL} from './deskLinks.js';
 import {displayTitle} from './editorialTypography.js';
@@ -54,6 +55,7 @@ export default function ADHD({saved,onSave}){
  useEffect(()=>{let active=true;const refresh=()=>{setDate(localDate());fetch(import.meta.env.BASE_URL+'data/adhd-community.json',{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(x=>{if(active){setData(x);setStatus(x.status||'unavailable')}}).catch(()=>{if(active)setStatus('unavailable')})};refresh();const t=setInterval(refresh,300000);const visible=()=>{if(document.visibilityState==='visible')refresh()};document.addEventListener('visibilitychange',visible);return()=>{active=false;clearInterval(t);document.removeEventListener('visibilitychange',visible)}},[]);
  const reads=dailyReads(date,data),peer=reads[2];
  return <section className="adhd-page" aria-label="ADHD and OCD"><div className="adhd-page-heading"><Brain size={24} strokeWidth={1.5}/><div><h2>ADHD &amp; OCD</h2><p>Understanding how the two can interact, with everyday insights and practical ideas.</p></div></div>
+ <RechargeCheckIn key={auth.user?.id||'guest'}/>
  <section className="adhd-panel adhd-reads adhd-coffee"><div className="adhd-heading"><div><h3><BookOpen size={19}/> Over coffee</h3><p>Three short reads: understanding both conditions, everyday life and a community perspective.</p></div><a href="https://www.reddit.com/r/ADHD/" target="_blank" rel="noreferrer">r/ADHD ↗</a></div>
  <div className="adhd-reads-grid">{reads.map((item,index)=>{const starred=saved.some(x=>sameDeskURL(x.url,item.url));return <article className={'adhd-read'+(index===0?' adhd-lead-read':'')} key={item.url}>
   <div className="adhd-heading"><small>{item.readingKind==='community'?(item.archived?'Community archive':'Community discussion'):item.topic} · {item.source}</small><button type="button" aria-label={starred?'Remove saved article':'Save article'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button></div>

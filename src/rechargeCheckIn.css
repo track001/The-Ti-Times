@@ -1,0 +1,29 @@
+.recharge-checkin{display:grid;gap:0;min-width:0}
+.adhd-page .recharge-heading{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0;background:transparent;text-align:left;color:var(--adhd-accent);min-height:30px;box-shadow:none}
+.recharge-heading>span{display:flex;align-items:center;gap:9px;min-width:0}
+.recharge-title{font-size:19px;font-weight:600}
+.recharge-chevron{flex-shrink:0;transition:transform .15s ease}
+.recharge-chevron.open{transform:rotate(180deg)}
+.recharge-form{display:grid;gap:13px;margin-top:14px;min-width:0}
+.recharge-form .recharge-prompt h4{margin:0 0 7px;font-size:14px;color:#e6d3e3}
+.recharge-intro{margin:-2px 0 8px}
+.recharge-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.adhd-page .recharge-chip{font-size:12px;line-height:1.35;text-align:left;border:1px solid #cdb0c749;border-radius:8px;padding:7px 10px;background:#d4afc709;color:#e7d7e5;min-height:34px;max-width:100%;white-space:normal}
+.adhd-page .recharge-chip:hover,.adhd-page .recharge-chip[aria-pressed=true]{border-color:#ddb9d6;box-shadow:0 0 10px #ddafd133}
+.adhd-page .recharge-chip[aria-pressed=true]{background:#cfa3c333;color:#fff0fa;font-weight:600}
+.recharge-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recharge-lane{padding:10px;border:1px solid #cdb0c72a;background:#ffffff04;border-radius:9px;min-width:0}
+.recharge-lane h5{color:#c5b4c7;font-size:12px;font-weight:600;margin:0 0 7px}
+.recharge-neutral{margin-top:8px}
+.recharge-details{border:1px solid #dbc1d425;border-radius:9px;padding:9px 11px;margin:0;background:transparent}
+.recharge-details summary{font-size:12px;color:#e4c2db;cursor:pointer}
+.recharge-details[open] label{margin-top:10px}
+.recharge-details textarea{display:block;width:100%;resize:vertical}
+.recharge-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.adhd-page .recharge-actions button{display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:8px;min-height:36px;padding:7px 11px}
+.adhd-page .recharge-copy{background:#ad7e9b33;border:1px solid #e7b8cf88;color:#f1d3e6;font-weight:600}
+.recharge-actions button:disabled{opacity:.45;cursor:not-allowed}
+.recharge-status{font-size:12px;color:#bcd1b9}
+.recharge-privacy{font-size:11px;color:#bdb2c0}
+@media(max-width:650px){.recharge-columns{grid-template-columns:1fr}.adhd-page .recharge-chip{min-height:40px}.recharge-form{gap:12px}}
+@media(prefers-reduced-motion:reduce){.recharge-chevron{transition:none}}
