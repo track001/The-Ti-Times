@@ -1,18 +1,17 @@
 {
-  "generatedAt": "2026-12-18T17:49:35.417685+00:00",
-  "collectionStartedAt": "2026-12-18T17:49:20.748038+00:00",
-  "latestArticleAt": "2026-12-18T15:01:06+00:00",
-  "successfulSources": 74,
+  "generatedAt": "2026-12-18T18:00:44.451568+00:00",
+  "collectionStartedAt": "2026-12-18T18:00:29.543984+00:00",
+  "latestArticleAt": "2026-12-18T17:44:35+00:00",
+  "successfulSources": 75,
   "totalSources": 76,
   "failedSources": [
-    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1246,
-  "clusteredStoryCount": 1190,
+  "rawArticleCount": 1250,
+  "clusteredStoryCount": 1192,
   "storyCount": 73,
   "groupedStories": 6,
-  "duplicatesConsolidated": 56,
+  "duplicatesConsolidated": 58,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 20,
@@ -24,6 +23,69 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "source": "The Hacker News",
+      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited...",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T17:44:35+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+          "source": "The Hacker News",
+          "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited...",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T17:44:35+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Accelerating the transition to stronger cryptography",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+      "source": "Microsoft Security",
+      "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog .",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Accelerating the transition to stronger cryptography",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+          "source": "Microsoft Security",
+          "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog .",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "MDASH helps teams strengthen cryptography in source code",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
+      "source": "Microsoft Security",
+      "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security...",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "MDASH helps teams strengthen cryptography in source code",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
+          "source": "Microsoft Security",
+          "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security...",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
     {
       "title": "Fate/Extra Record demo launches on PS5 today",
       "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
@@ -433,27 +495,6 @@
       "entertainmentTopic": "gta"
     },
     {
-      "title": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027",
-      "url": "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html",
-      "source": "The Hacker News",
-      "summary": "AI systems are getting better at finding and exploiting software flaws, changing the cybersecurity world in ways I haven’t seen in thirty years in the industry. While this is a big area of concern, it is also tremendously exciting and presents numerous areas of opportunities. On...",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T12:40:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027",
-          "url": "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html",
-          "source": "The Hacker News",
-          "summary": "AI systems are getting better at finding and exploiting software flaws, changing the cybersecurity world in ways I haven’t seen in thirty years in the industry. While this is a big area of concern, it is also tremendously exciting and presents numerous areas of opportunities. On...",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T12:40:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQzZNOGxQdlZXZXU4WTRGYmZsR2pTR2lGNUF3OWV3ME15TnU5LWlrYXE0aFptSjJWY3otdEpmRTBHa3hRVWZRbWROQlQ0cG9lVWIyZlN1SFBER1VwNGdVQ3I1c1dxWTNHa1NWaGZjd0poWngtSXB5ZEN3ODhnbVA1YlUwemM4M1ZSdU1vdFBYWXIydkk2dTAzT1czdjlTcGJUVmdhRGlZblBELVlL?oc=5",
       "source": "National Institute of Standards and Technology (.gov)",
@@ -490,27 +531,6 @@
           "summary": "Climbing awaiting Olympic confirmation for Brisbane 2032 Vertical-Life | Climbing",
           "category": "Climbing",
           "published": "2026-12-17T10:04:47+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "New GhostBroker Android malware uses 133 exploits to root devices",
-      "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
-      "source": "BleepingComputer",
-      "summary": "A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T10:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New GhostBroker Android malware uses 133 exploits to root devices",
-          "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
-          "source": "BleepingComputer",
-          "summary": "A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T10:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -980,27 +1000,6 @@
           "category": "Cyber & Tech",
           "published": "2026-12-16T15:28:51+00:00",
           "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "The Real Challenge Isn’t the Deadline; It’s Knowing Your Exposure",
-      "url": "https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/",
-      "source": "BleepingComputer",
-      "summary": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize...",
-      "category": "Cyber & Tech",
-      "published": "2026-12-16T15:00:10+00:00",
-      "priority": "critical",
-      "sources": [
-        {
-          "title": "The Real Challenge Isn’t the Deadline; It’s Knowing Your Exposure",
-          "url": "https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/",
-          "source": "BleepingComputer",
-          "summary": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize...",
-          "category": "Cyber & Tech",
-          "published": "2026-12-16T15:00:10+00:00",
-          "priority": "critical"
         }
       ],
       "sourceCount": 1
@@ -1642,21 +1641,21 @@
       "sourceCount": 1
     },
     {
-      "title": "Cyber experts call for accountability following Cloud One breach",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeExSaG85VXVGV0I3d1F1NGVDUUhEMXByRkpaU0NZMlBrX05lbGh6Q3RHVUFtX2gyTUY3czdzN2poOVVmbEJ6VXNOVE1YUzlCV0x4WURJbTVHdm85WGdwckdxLTBfT21EQVF5YVNyMjRkQVMyRGRfTGNWcmRIYXZfcGFxUjRlVWRHNnEtRGpPelU4ZGlGR0lDRURDNFRKRmIzakxv?oc=5",
-      "source": "DefenseScoop",
-      "summary": "Cyber experts call for accountability following Cloud One breach DefenseScoop",
+      "title": "IGEL Appoints U.S. Zero Trust Leader Randy Resnick to Advance the IGEL Adaptive Secure Endpoint Platform™ Strategy",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQR3U4RUhhWnNmQXRyN2plNFBOZ05DbFFaaGlBU2F6VzZWTHNZbWJfVUVZVlNVLXJGbFRvMFdTRDZlWXN5ZGlfNEVzRFltWTVTUWFQOE9EQ0JTT0FtVzdvOTdVOHVzejRueHFReGg2NmlKeGVldE5BbjNWeDZGdFVlN1pwT092Sm1xVEN6VGRPTFJ3UjdFa2Y4cUVkRHBpRUtzaWZEQ29kMTA2NDdJZmR5UWJJczJ1VDhxVkRzYTEtelUtdWJpMVY0LUk5WnlJd3ozN1g2OWMtMEVyeEQya2dZTW9zU0FMMkQtVEhPdTZaYXlhUjRzWExmVlVqZw?oc=5",
+      "source": "Eastern Progress",
+      "summary": "IGEL Appoints U.S. Zero Trust Leader Randy Resnick to Advance the IGEL Adaptive Secure Endpoint Platform™ Strategy Eastern Progress",
       "category": "DoD · Space & Cyber",
-      "published": "2026-12-04T08:00:00+00:00",
+      "published": "2026-12-05T08:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Cyber experts call for accountability following Cloud One breach",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeExSaG85VXVGV0I3d1F1NGVDUUhEMXByRkpaU0NZMlBrX05lbGh6Q3RHVUFtX2gyTUY3czdzN2poOVVmbEJ6VXNOVE1YUzlCV0x4WURJbTVHdm85WGdwckdxLTBfT21EQVF5YVNyMjRkQVMyRGRfTGNWcmRIYXZfcGFxUjRlVWRHNnEtRGpPelU4ZGlGR0lDRURDNFRKRmIzakxv?oc=5",
-          "source": "DefenseScoop",
-          "summary": "Cyber experts call for accountability following Cloud One breach DefenseScoop",
+          "title": "IGEL Appoints U.S. Zero Trust Leader Randy Resnick to Advance the IGEL Adaptive Secure Endpoint Platform™ Strategy",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQR3U4RUhhWnNmQXRyN2plNFBOZ05DbFFaaGlBU2F6VzZWTHNZbWJfVUVZVlNVLXJGbFRvMFdTRDZlWXN5ZGlfNEVzRFltWTVTUWFQOE9EQ0JTT0FtVzdvOTdVOHVzejRueHFReGg2NmlKeGVldE5BbjNWeDZGdFVlN1pwT092Sm1xVEN6VGRPTFJ3UjdFa2Y4cUVkRHBpRUtzaWZEQ29kMTA2NDdJZmR5UWJJczJ1VDhxVkRzYTEtelUtdWJpMVY0LUk5WnlJd3ozN1g2OWMtMEVyeEQya2dZTW9zU0FMMkQtVEhPdTZaYXlhUjRzWExmVlVqZw?oc=5",
+          "source": "Eastern Progress",
+          "summary": "IGEL Appoints U.S. Zero Trust Leader Randy Resnick to Advance the IGEL Adaptive Secure Endpoint Platform™ Strategy Eastern Progress",
           "category": "DoD · Space & Cyber",
-          "published": "2026-12-04T08:00:00+00:00",
+          "published": "2026-12-05T08:00:00+00:00",
           "priority": "informational"
         }
       ],
