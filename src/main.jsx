@@ -6,6 +6,7 @@ import FlightTracker from './FlightTracker.jsx';
 import ADHD from './ADHD.jsx';
 import Whiteboard from './Whiteboard.jsx';
 import CompactNavigation from './CompactNavigation.jsx';
+import {COLORS as SECTION_COLORS} from './compactNavigationLogic.js';
 import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,returningAccountTab,rememberAccountTab,returningFromWhiteboardOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
@@ -29,6 +30,7 @@ import {
 } from 'lucide-react';
 
 import './style.css';
+import './editorialHeaders.css';
 import ArticleInsight,{InsightPreview,InsightDetails} from './ArticleInsight.jsx';
 import {articleInsight} from './articleInsight.js';
 import Finance from './Finance.jsx';
@@ -1393,7 +1395,7 @@ function App() {
   ];
 
   return (
-    <main className="app">
+    <main className="app" data-topic={tab} style={{'--section-accent':SECTION_COLORS[tab]||'#e9a8b8'}}>
 
       {/* MASTHEAD */}
       {tab === 'Feed' && <DailyVerse saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote}/>}

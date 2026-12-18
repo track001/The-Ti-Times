@@ -32,4 +32,4 @@ test('dated promotions expire in Colorado time',()=>{
   assert.equal(currentDiningOffers(pick,new Date('2027-01-01T07:00:00Z')).length,1);
   assert.equal(currentDiningOffers(pick,new Date('2026-11-30T19:00:00Z')).length,1);
 });
-test('Ti newspaper provides the dining tab and saved restaurant integration',()=>{const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');assert.match(main,/tab === 'Restaurants of the Week' && <DiningPicks/);assert.match(main,/ti-saved-restaurants/);const nav=readFileSync(new URL('../src/CompactNavigation.jsx',import.meta.url),'utf8');assert.match(nav,/Restaurants of the Week/);});
+test('Ti newspaper provides the dining tab and saved restaurant integration',()=>{const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');assert.match(main,/tab === 'Restaurants of the Week' && <DiningPicks/);assert.match(main,/ti-saved-restaurants/);const nav=readFileSync(new URL('../src/compactNavigationLogic.js',import.meta.url),'utf8');assert.match(nav,/Restaurants of the Week/);});

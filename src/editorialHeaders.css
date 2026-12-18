@@ -1,0 +1,24 @@
+/* A quiet, impressionist editorial treatment. Keep section names readable on
+   both the Monet artwork and the default night palette. */
+.app .page-content .section-title{
+  align-items:center;gap:13px;
+  margin:26px 0 18px;padding:10px 0 13px;
+  border-bottom:1px solid color-mix(in srgb,var(--section-accent) 46%,transparent);
+}
+.app .page-content .section-title>svg{margin-top:0;color:var(--section-accent)}
+.app .page-content :is(.section-title,.adhd-page-heading,.ft-heading,.wb-header,.career-board>div:first-child,[aria-label="Current events"]>header) h2,
+.app .page-content .dining-page>h2{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(25px,3vw,34px);font-weight:600;
+  letter-spacing:-.025em;line-height:1.17;
+  color:#f2e6ed;text-transform:none;text-wrap:balance;
+}
+.app .page-content .section-title h2{margin:0 0 4px}
+.app .page-content .section-title p{color:#d6cbd5;line-height:1.5}
+.app .page-content .dining-page>h2{padding:8px 0 10px;border-bottom:1px solid color-mix(in srgb,var(--section-accent) 46%,transparent)}
+@media(max-width:719px){.app .page-content .section-title{gap:10px;margin:18px 0 14px;padding:8px 0 10px}}
+.app .page-content .art-museum>h2,
+.app[data-topic="Systems Engineering"] .page-content>section.panel>h2,
+.app[data-topic="Technical Overview"] .page-content>section h2:first-of-type{
+  font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.17;color:#f2e6ed;
+}
