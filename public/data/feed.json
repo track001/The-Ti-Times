@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-18T00:49:42.062157+00:00",
-  "collectionStartedAt": "2026-12-18T00:49:26.250117+00:00",
+  "generatedAt": "2026-12-18T01:22:41.204018+00:00",
+  "collectionStartedAt": "2026-12-18T01:22:30.320863+00:00",
   "latestArticleAt": "2026-12-17T20:30:00+00:00",
   "successfulSources": 75,
   "totalSources": 76,
   "failedSources": [
     "UKClimbing news"
   ],
-  "rawArticleCount": 1244,
+  "rawArticleCount": 1245,
   "clusteredStoryCount": 1177,
   "storyCount": 72,
   "groupedStories": 8,
-  "duplicatesConsolidated": 67,
+  "duplicatesConsolidated": 68,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 19,
