@@ -74,7 +74,8 @@ export function makeDeskRecord({url,kind='auto',topic='',topicOverride=false,tit
  if(!['job','article'].includes(actual))throw Error('Choose a job posting or an article.');
  const found=actual==='job'?existingJob:existingArticle;
  const source=u.hostname.replace(/^www\./,'');
- const record={...(found||{}),url:found?.url||link,title:title.trim().slice(0,180)||found?.title||suggestedTitle(u,actual),kind:actual,savedAt:new Date().toISOString(),note:note.trim().slice(0,1000)};
+ const record={...(found||{}),url:found?.url||link,title:title.trim().slice(0,180)||found?.title||suggestedTitle(u,actual),kind:actual,deskLink:true,savedAt:new Date().toISOString(),note:note.trim().slice(0,1000)};
+ if(title.trim())record.deskTitleOverride=true;
  if(!found)Object.assign(record,{manual:true,source,category:actual==='article'?(topic||inferDeskTopic(u,topics)):'Career'});
  else if(actual==='article'&&topic)record.category=topic;
  if(actual==='article'){
@@ -86,4 +87,13 @@ export function makeDeskRecord({url,kind='auto',topic='',topicOverride=false,tit
 }
 export function findExistingLink(url,records,kind){
  return records.find(r=>r?.url&&sameDeskURL(r.url,url,kind||r.kind||'article'));
+}
+
+// Edit only the reader's own URL bookmarks, without changing their URL or saved metadata.
+export const canRenameDeskRecord=record=>!!record&&!!(record.manual||record.deskLink)&&record.kind!=='job'&&!record.recipe&&record.category!=='Recipes';
+export function renameDeskRecord(record,title){
+ if(!canRenameDeskRecord(record))throw Error('This item is not an editable article bookmark.');
+ const next=String(title??'').trim();
+ if(!next||next.length>180)throw Error('Enter a title from 1 to 180 characters.');
+ return {...record,title:next,deskTitleOverride:true};
 }

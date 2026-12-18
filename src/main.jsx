@@ -14,7 +14,8 @@ import DeskSync,{GoogleButton} from './DeskSync.jsx';
 import EntertainmentDigest from './EntertainmentDigest.jsx';
 import {StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
 import ManualDeskLink from './ManualDeskLink.jsx';
-import {sameDeskURL,findExistingLink,savedReadingTopic} from './deskLinks.js';
+import BookmarkTitleEditor from './BookmarkTitleEditor.jsx';
+import {sameDeskURL,findExistingLink,savedReadingTopic,renameDeskRecord,canRenameDeskRecord} from './deskLinks.js';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
 import {DailyVerse,SavedVerses} from './DailyVerse.jsx';
 import {CareerBoard,JobCard,CareerStyles,SavedJobs,priorityJobs} from './CareerBoard.jsx';
@@ -551,7 +552,7 @@ function SourceLinks({ sources }) {
 // NEWS CARDS AND GROUPED SOURCES
 // ============================================================
 
-function NewsCard({ item, saved, onSave, deskTopic }) {
+function NewsCard({ item, saved, onSave, deskTopic, onRename }) {
   const insight=articleInsight(item);
   const color =
     PRIORITIES[item.priority]?.color ||
@@ -585,7 +586,7 @@ function NewsCard({ item, saved, onSave, deskTopic }) {
       </div>
 
       <div className="ti-reading-meta"><span className="ti-reading-topic">{deskTopic||item.category||"Saved reading"}</span>{!item.manual&&<span>{insight.concept}</span>}</div>
-      <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{displayTitle(item.title)}</a></h3>
+      <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.deskTitleOverride?item.title:displayTitle(item.title)}</a></h3>
 
       <div className="article-meta">
         <span>{item.source}</span>
@@ -594,6 +595,7 @@ function NewsCard({ item, saved, onSave, deskTopic }) {
 
       {item.manual?<><p>{item.summary&&displayProse(item.summary)}</p><External href={item.url}>{deskTopic==='Recipes'?'Open recipe':'Read original article'}</External></>:<><InsightPreview insight={insight}/><InsightDetails item={item} insight={insight}><StorySources item={item}/></InsightDetails></>}
       {saved&&item.note&&<p><strong>Note:</strong> {item.note}</p>}
+      {saved&&onRename&&<BookmarkTitleEditor item={item} onRename={title=>onRename(item.url,title)}/>}
     </article>
   );
 }
@@ -962,7 +964,7 @@ function LearningSection({ papers,saved,onSave,openWhiteboard }) {
 // PERSONAL DESK
 // ============================================================
 
-function MyDesk({ saved, onSave }) {
+function MyDesk({ saved, onSave, onRename }) {
   const [topic,setTopic]=useState('');
   const [range,setRange]=useState('all');
   const [sort,setSort]=useState('newest');
@@ -992,7 +994,7 @@ function MyDesk({ saved, onSave }) {
       <label style={{display:'grid',gap:5,flex:'1 1 150px'}}>Sort by<select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
       <button onClick={()=>{setTopic('');setRange('all');setSort('newest')}}>Reset filters</button>
     </div>}
-    {saved.length===0?<div className="empty-state">Star an article or paste its link above to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">{selectedTopic==='Substack'&&substackCount===0?'Paste a Substack link or star a newsletter article to start this collection.':selectedTopic==='Recipes'&&recipeCount===0?'Star a dish from this week’s kitchen to start your recipe collection.':'No saved articles match these filters.'}</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} deskTopic={savedReadingTopic(item)} saved={true} onSave={onSave}/>)}</div>}
+    {saved.length===0?<div className="empty-state">Star an article or paste its link above to keep it here for later. Saved articles remain available after feed updates.</div>:visible.length===0?<div className="empty-state">{selectedTopic==='Substack'&&substackCount===0?'Paste a Substack link or star a newsletter article to start this collection.':selectedTopic==='Recipes'&&recipeCount===0?'Star a dish from this week’s kitchen to start your recipe collection.':'No saved articles match these filters.'}</div>:<div className="news-grid">{visible.map(item=><NewsCard key={item.url} item={item} deskTopic={savedReadingTopic(item)} saved={true} onSave={onSave} onRename={onRename}/>)}</div>}
   </>;
 }
 
@@ -1215,12 +1217,23 @@ function App() {
   const [savedJobs,setSavedJobs]=useState(()=>{const items=loadLocal('ti-saved-jobs',[]);return Array.isArray(items)?items:[]});
   useEffect(()=>saveLocal('ti-saved-jobs',savedJobs),[savedJobs]);
   function toggleJob(job){if(!requireAccount())return;setSavedJobs(old=>old.some(x=>sameDeskURL(x.url,job.url,'job'))?old.filter(x=>!sameDeskURL(x.url,job.url,'job')):[...old,job])}
+  async function renameDeskLink(url,title){
+    if(!requireAccount())return {ok:false,message:'Sign in to edit this bookmark.'};
+    const owner=getAccountSnapshot().user?.id,key='ti-saved-articles';
+    const existing=findExistingLink(url,saved,'article');
+    if(!existing)return {ok:false,message:'This bookmark is no longer saved.'};
+    let updated;try{updated=renameDeskRecord(existing,title)}catch(e){return {ok:false,message:e.message}}
+    const ok=await accountStorage.setItem(key,JSON.stringify(saved.map(item=>item===existing?updated:item)));
+    if(!ok||getAccountSnapshot().user?.id!==owner)return {ok:false,message:'Could not save the title to your account. Please try again.'};
+    setSaved(old=>old.map(item=>sameDeskURL(item.url,existing.url)&&canRenameDeskRecord(item)?renameDeskRecord(item,title):item));
+    return {ok:true,message:'Bookmark title updated.'};
+  }
   async function addDeskLink(record){
     if(!requireAccount())return {ok:false,message:'Sign in to save this link.'};
     const owner=getAccountSnapshot().user?.id, isJob=record.kind==='job', current=isJob?savedJobs:saved, set=isJob?setSavedJobs:setSaved;
     const key=isJob?'ti-saved-jobs':'ti-saved-articles';
     const existing=findExistingLink(record.url,current,record.kind);
-    if(existing){const ok=await accountStorage.setItem(key,JSON.stringify(current));return {ok,message:ok?'Already saved in your '+(isJob?'career opportunities.':'reading list.'):'Could not confirm account sync. Please try again.'}}
+    if(existing){if(!isJob&&record.deskTitleOverride&&canRenameDeskRecord(existing))return renameDeskLink(existing.url,record.title);const ok=await accountStorage.setItem(key,JSON.stringify(current));return {ok,message:ok?'Already saved in your '+(isJob?'career opportunities.':'reading list.'):'Could not confirm account sync. Please try again.'}}
     const other=findExistingLink(record.url,isJob?saved:savedJobs,isJob?'article':'job');
     if(other)return {ok:false,message:'This link is already in your '+(isJob?'saved reading.':'saved career opportunities.')+' Remove it there first if you want to change its type.'};
     const ok=await accountStorage.setItem(key,JSON.stringify([...current,record]));
@@ -1674,6 +1687,7 @@ function App() {
           <><SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
             saved={saved}
             onSave={toggleSaved}
+            onRename={renameDeskLink}
                       /></>
         )}
 

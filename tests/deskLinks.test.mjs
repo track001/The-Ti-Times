@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseDeskURL,makeDeskRecord,inferDeskKind,deskURLIdentity,findExistingLink,isSubstackURL,savedReadingTopic} from '../src/deskLinks.js';
+import {parseDeskURL,makeDeskRecord,inferDeskKind,deskURLIdentity,findExistingLink,isSubstackURL,savedReadingTopic,renameDeskRecord,canRenameDeskRecord} from '../src/deskLinks.js';
 test('pasted job URLs are saved as unverified jobs; no invented company, salary or fit',()=>{
  const r=makeDeskRecord({url:'https://www.linkedin.com/jobs/view/junior-engineer-123456789/?trk=search',note:'Review before Friday'});
  assert.equal(r.kind,'job');assert.equal(r.manual,true);assert.equal(r.note,'Review before Friday');assert.equal(r.salary,undefined);assert.equal(r.score,undefined);
@@ -44,4 +44,26 @@ test('older Substack reading is grouped without changing its saved fields; expli
  const custom=makeDeskRecord({url:'https://newsletter.example.org/p/essay',topic:'Substack'});assert.equal(savedReadingTopic(custom),'Substack');
  const override=makeDeskRecord({url:old.url,topic:'Learning',topicOverride:true});assert.equal(savedReadingTopic(override),'Learning');
  const found=makeDeskRecord({url:old.url,articles:[old]});assert.equal(found.category,'Substack');
+});
+
+test('DOI bookmarks accept optional custom titles without requiring metadata',()=>{
+ const url='https://dl.acm.org/doi/10.1145/3772063.3841692';
+ const fallback=makeDeskRecord({url,topics:['Learning']});
+ assert.equal(fallback.title,'Saved article · dl.acm.org');
+ assert.equal(fallback.deskTitleOverride,undefined);
+ const custom=makeDeskRecord({url,title:'  My research paper  '});
+ assert.equal(custom.title,'My research paper');assert.equal(custom.deskTitleOverride,true);
+ assert.equal(custom.url,url);assert.equal(custom.kind,'article');
+});
+test('renaming a saved bookmark preserves its original identity and notes',()=>{
+ const record=makeDeskRecord({url:'https://dl.acm.org/doi/10.1145/3772063.3841692',topic:'Learning',note:'Read later'});
+ const renamed=renameDeskRecord(record,'  A useful paper  ');
+ assert.deepEqual(renamed,{...record,title:'A useful paper',deskTitleOverride:true});
+ assert.equal(findExistingLink(record.url,[renamed],'article'),renamed);
+ assert.notEqual(record.title,renamed.title);
+ assert.throws(()=>renameDeskRecord(record,'   '));
+ assert.throws(()=>renameDeskRecord(record,'a'.repeat(181)));
+ assert.throws(()=>renameDeskRecord({...record,kind:'job'},'Different title'));
+ assert.throws(()=>renameDeskRecord({...record,recipe:true},'Different title'));
+ assert.equal(canRenameDeskRecord({title:'Collected article',kind:'article'}),false);
 });

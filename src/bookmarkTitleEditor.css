@@ -1,0 +1,9 @@
+.bookmark-title-editor{display:grid;gap:6px;min-width:0;margin-block:8px 0;font-size:12px;justify-items:start}
+.bookmark-title-editor button{font:inherit;cursor:pointer;min-height:36px;padding:5px 10px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit}
+.bookmark-title-editor button:disabled{opacity:.55;cursor:default}
+.bookmark-title-editor .bookmark-title-edit{border-color:transparent;padding-inline:0;text-decoration:underline;text-underline-offset:3px;opacity:.82}
+.bookmark-title-editor form{width:100%;min-width:0;display:grid;gap:7px}
+.bookmark-title-editor input{box-sizing:border-box;width:100%;min-width:0;padding:9px;font:inherit;font-size:16px;border-radius:7px}
+.bookmark-title-actions{display:flex;flex-wrap:wrap;gap:8px}
+.bookmark-title-editor p{margin:0;overflow-wrap:anywhere;color:#f0a5a5}
+@media (pointer:coarse){.bookmark-title-editor button{min-height:44px}}
