@@ -45,11 +45,11 @@ def publisher(url):
     host = urllib.parse.urlsplit(url).hostname or ""
     return next((name for domain, name in SOURCES.items() if host == domain or host.endswith("." + domain)), None)
 
-def parse_feed(raw, region, now):
+def parse_feed(raw, region, now, direct_source=None):
     rows = []
     for item in ET.fromstring(raw).findall("./channel/item"):
         name = item.find("source")
-        source = publisher(name.attrib.get("url", "")) if name is not None else None
+        source = direct_source or (publisher(name.attrib.get("url", "")) if name is not None else None)
         if not source:
             continue
         title = html.unescape(item.findtext("title", "")).strip()
@@ -67,7 +67,13 @@ def parse_feed(raw, region, now):
             continue
         if not dt.timedelta(hours=-1) <= now - date <= dt.timedelta(days=4):
             continue
-        kind, summary = classification
+        kind, _ = classification
+        description = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description", ""))).split())
+        novel = tokens(description) - tokens(title) - tokens(source)
+        if len(description.split()) < 8 or len(novel) < 5 or EXCLUDE.search(description) or SENSITIVE.search(description) or re.search(r"subscribe|cookie policy|read more|all rights reserved", description, re.I):
+            description = ""
+        words = description.split()
+        summary = " ".join(words[:25]) + ("…" if len(words) > 25 else "")
         rows.append({"region": region, "kind": kind, "title": title, "summary": summary,
                      "source": source, "published": date.isoformat(), "url": link})
     return rows
@@ -79,13 +85,28 @@ def collect_lane(region, query, now):
     with urllib.request.urlopen(req, timeout=20) as response:
         return parse_feed(response.read(2_000_000), region, now)
 
+# Direct public feeds give real descriptions instead of discovery snippets.
+DIRECT_FEEDS = {
+    "Middle East & Gulf": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+    "Europe": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
+    "Africa": "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+    "Asia & Pacific": "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+    "United States": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+    "Americas": "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml",
+}
+
+def collect_direct(region, url, now):
+    req = urllib.request.Request(url, headers={"User-Agent": "DailyBriefing/1.0"})
+    with urllib.request.urlopen(req, timeout=12) as response:
+        return parse_feed(response.read(2_000_000), region, now, direct_source="BBC")
+
 def tokens(title):
     return set(re.findall(r"[a-z]{4,}", title.lower())) - {"says", "with", "from", "after", "over", "that", "this", "amid", "have", "about"}
 
 def select(rows):
     selected = []
     def score(row):
-        return (dt.datetime.fromisoformat(row["published"]), row["kind"] != "diplomacy")
+        return (bool(row.get("summary")), dt.datetime.fromisoformat(row["published"]), row["kind"] != "diplomacy")
     middle = sorted((r for r in rows if r["region"] == "Middle East & Gulf"), key=score, reverse=True)
     domestic = sorted((r for r in rows if r['region'] == 'United States'), key=score, reverse=True)
     others = sorted((r for r in rows if r['region'] not in ('Middle East & Gulf', 'United States')), key=score, reverse=True)
@@ -109,6 +130,7 @@ def main():
         previous = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(LANES)) as pool:
         jobs = {pool.submit(collect_lane, region, query, now): region for region, query in LANES.items()}
+        jobs.update({pool.submit(collect_direct, region, url, now): region for region, url in DIRECT_FEEDS.items()})
         for job in concurrent.futures.as_completed(jobs):
             try:
                 candidates.extend(job.result())
@@ -120,6 +142,10 @@ def main():
         for row in previous.get("stories", []):
             try:
                 if dt.timedelta(hours=-1) <= now - dt.datetime.fromisoformat(row["published"].replace("Z", "+00:00")) <= dt.timedelta(days=4):
+                    # Strip the old editorial placeholder, which was never a source summary.
+                    previous_class = classify(row.get("title", ""), row.get("region"))
+                    if previous_class and row.get("summary") == previous_class[1]:
+                        row = dict(row, summary="")
                     recent.append(row)
             except (KeyError, ValueError, TypeError):
                 continue

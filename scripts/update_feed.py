@@ -13,6 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from story_tools import cluster_articles, expand_stories
 from entertainment_tools import select_entertainment
+from article_quality import usable_summary, excerpt, recover_missing, digest_candidates
 
 
 # ============================================================
@@ -131,6 +132,9 @@ FEEDS = [
     ),
 
     # Entertainment: games and major films
+    ("The Hollywood Reporter", "Entertainment", "https://www.hollywoodreporter.com/c/movies/movie-news/feed/"),
+    ("Variety", "Entertainment", "https://variety.com/v/film/news/feed/"),
+    ("Toronto Film Critics Association", "Entertainment", "https://torontofilmcritics.com/feed/"),
 
     (
         "PC Gamer",
@@ -673,7 +677,7 @@ def collect_feed(feed):
                 title = title[:-len(suffix)].strip()
 
             # Use short publisher-provided excerpts.
-            summary = shorten(summary, 280)
+            summary = excerpt({"title": title, "source": publisher}, summary)
 
             items.append({
                 "title": title,
@@ -815,6 +819,8 @@ def update_news():
             if not success:
                 failed_sources.append(feed[0])
 
+    results.extend(read_json(ROOT / "scripts" / "reviewed_briefs.json") or [])
+
     path = DATA / "feed.json"
 
     if not successes or not results:
@@ -860,6 +866,9 @@ def update_news():
             "url": normalized_url
         }
 
+        prior = combined.get(normalized_url)
+        if prior and usable_summary(prior) and not usable_summary(item):
+            item["summary"] = prior["summary"]
         combined[normalized_url] = item
 
     raw_articles = list(combined.values())
@@ -874,7 +883,11 @@ def update_news():
     # Second pass: consolidate different articles
     # reporting the same event.
 
+    recover_missing(raw_articles)
     articles = cluster_articles(raw_articles)
+    for article in articles:
+        if not usable_summary(article):
+            article["summary"] = ""
 
     articles.sort(
         key=lambda item: (
@@ -906,7 +919,7 @@ def update_news():
             if item["category"] == category
         ]
 
-        limited = briefing_pick(category_items, category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 10 if category == 'Entertainment' else 8 if category == 'DoD · Space & Cyber' else 5)
+        limited = briefing_pick(digest_candidates(category_items), category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 10 if category == 'Entertainment' else 8 if category == 'DoD · Space & Cyber' else 5)
 
         selected.extend(limited)
 

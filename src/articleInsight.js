@@ -67,9 +67,9 @@ const tokens=value=>new Set(text(value).toLowerCase().match(/[a-z0-9]{3,}/g)||[]
 function sourceParagraph(item){
   const direct=text(item.summary).replace(/\s*\[\.\.\.\]\s*$/,'').replace(/\s+The post .+? appeared first on .+$/i,'').trim();
   const title=tokens(item.title),publisher=tokens(item.source);
-  if (!direct||/^(?:open|read|visit) the original|^source (?:text|summary) unavailable/i.test(direct)) return '';
+  if (direct.split(/\s+/).length<8||/^(?:open|read|visit) the original|^source (?:text|summary) unavailable|^reading context:|cookie (?:policy|consent)|all rights reserved|subscribe to (?:our|the)|sign up for (?:our|the)|access denied|enable javascript/i.test(direct)) return '';
   const extra=[...tokens(direct)].filter(w=>!title.has(w)&&!publisher.has(w)&&!['the','and','for','with','from','that','this','image','com'].includes(w));
-  return extra.length>=4?direct:'';
+  return extra.length>=5?direct:'';
 }
 function shortPreview(value){
   if(!value)return '';
@@ -85,14 +85,20 @@ function shortPreview(value){
 }
 export function articleInsight(item, categoryOverride){
   const category=categoryOverride||item.category||'';
-  const body=sourceParagraph(item);
+  const alternate=(item.sources||[]).find(source=>source.url&&sourceParagraph(source));
+  const ownBody=sourceParagraph(item);
+  const body=ownBody||sourceParagraph(alternate||{});
+  const previewSource=ownBody?item:alternate;
   const title=text(item.title);
   const options=lenses[category]||[[/./,'Reading context','A useful article connects the reported development to its implications, limitations, and supporting evidence.','What detail would help you understand the significance of this report?']];
   const targeted=options.slice(0,-1);
   const lens=targeted.find(([p])=>p.test(title))||targeted.find(([p])=>p.test(body))||options.at(-1);
-  const [,concept,context,question]=lens;
+  const [,concept]=lens;
   const supplied=typeof item.whyItMatters==='string'&&item.whyItMatters.trim()?item.whyItMatters.trim():null;
   const result=(item.bullets||[]).find(b=>/^Author.reported result:/i.test(b));
   const preview=shortPreview(result?result.replace(/^Author.reported result:\s*/i,''):body);
-  return {category,concept,context:supplied||context,question,preview,body,result:!!result,accent:topicAccent[category]||'#d98999'};
+  // A question is appropriate only when explicitly authored for a substantive source.
+  const question=(preview&&typeof item.question==='string')?text(item.question):'';
+  const context=preview&&supplied&&supplied!==body?supplied:'';
+  return {category,concept,context,question,preview,body,result:!!result,previewSource:previewSource?.source,previewUrl:previewSource?.url,alternate:!!(!ownBody&&alternate&&!result),accent:topicAccent[category]||'#d98999'};
 }

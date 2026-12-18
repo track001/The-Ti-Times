@@ -7,14 +7,15 @@ test('headline-only publisher summary is not repeated as an insight',()=>{
  const insight=articleInsight(item);
  assert.equal(insight.preview,'');
  assert.equal(insight.concept,'Acquisition and contracts');
- assert.match(insight.context,/not the same as delivery/);
+ assert.equal(insight.context,'');
+ assert.equal(insight.question,'');
 });
 test('substantive source preview and specific context stay distinct',()=>{
  const item={category:'Cyber & Tech',title:'New Android malware campaign',summary:'The agency redirected malicious network traffic and displayed warnings to affected device owners. Investigators are still examining the scope of the activity.'};
  const insight=articleInsight(item);
  assert.match(insight.preview,/redirected malicious network traffic/);
  assert.equal(insight.concept,'Threat detection');
- assert.match(insight.question,/log source/);
+ assert.equal(insight.question,'');
 });
 test('research uses author-reported abstract result rather than introducing a new finding',()=>{
  const item={title:'A GPU inference experiment',summary:'A longer article abstract reports the method and outcomes.',bullets:['Author-reported result: The experiment found numerical differences between the tested hardware configurations.']};
@@ -26,7 +27,7 @@ test('research uses author-reported abstract result rather than introducing a ne
 test('finance context explains a release rather than prescribing a trade',()=>{
  const insight=articleInsight({title:'Federal Reserve issues enforcement action',category:'Finance'});
  assert.equal(insight.concept,'Financial regulation');
- assert.ok(insight.question);
+ assert.equal(insight.question,'');
 });
 test('source previews retain full sentences with dotted abbreviations',()=>{
  const insight=articleInsight({category:'Cyber & Tech',title:'CISA warns of VMware flaw',source:'News outlet',summary:'The U.S. Cybersecurity Agency issued an advisory after confirming that attackers were exploiting an authentication flaw in an enterprise system. More reporting follows.'});
@@ -36,4 +37,20 @@ test('source previews retain full sentences with dotted abbreviations',()=>{
 test('salutations are not the key insight',()=>{
  const insight=articleInsight({category:'Entertainment',title:'New game launches',summary:'Hello gamers! The title introduces cooperative multiplayer support with a new set of levels for console players.'});
  assert.match(insight.preview,/cooperative multiplayer/);
+});
+
+test('same-story alternative has its own attribution and no invented question',()=>{
+ const item={title:'Film wins best picture',summary:'Film wins best picture',source:'News',sources:[{title:'Film wins best picture',summary:'The documentary earned four honors from the critics, recognizing its direction and supporting performance.',source:'Film Critics',url:'https://example.org/award'}]};
+ const result=articleInsight(item);
+ assert.match(result.preview,/four honors/);
+ assert.equal(result.previewSource,'Film Critics');
+ assert.equal(result.previewUrl,'https://example.org/award');
+ assert.equal(result.alternate,true);
+ assert.equal(result.question,'');
+});
+test('empty evidence does not expose even a supplied question',()=>{
+ const result=articleInsight({title:'New announcement',summary:'Subscribe to our newsletter for breaking stories and analysis every day.',question:'What is new?',whyItMatters:'Something important.'});
+ assert.equal(result.preview,'');
+ assert.equal(result.context,'');
+ assert.equal(result.question,'');
 });

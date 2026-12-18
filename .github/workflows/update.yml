@@ -22,6 +22,9 @@ on:
       - 'src/gameWatchlist.json'
       - 'tests/test_gaming_updates.py'
       - 'scripts/story_tools.py'
+      - 'scripts/article_quality.py'
+      - 'scripts/reviewed_briefs.json'
+      - 'tests/test_article_quality.py'
       - 'tests/test_entertainment_tools.py'
       - '.github/workflows/update.yml'
 

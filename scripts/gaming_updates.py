@@ -45,8 +45,8 @@ def excerpt(row):
     value=clean(row.get("summary") or row.get("description"))
     title=clean(row.get("title"))
     if title and value.casefold().startswith(title.casefold()):value=value[len(title):].lstrip(" :.-")
-    words=value.split()
-    return " ".join(words[:40])+("…" if len(words)>40 else "") if len(words)>=6 else ""
+    from article_quality import excerpt as source_excerpt
+    return source_excerpt(row,value)
 
 
 def selection(fresh, previous=(), now=None, per_game=6):
@@ -66,7 +66,7 @@ def selection(fresh, previous=(), now=None, per_game=6):
         by_url[url]=item
     by_game={g["name"]:[] for g in WATCHLIST}
     seen=set()
-    for item in sorted(by_url.values(),key=lambda x:(x["official"],x["published"]),reverse=True):
+    for item in sorted(by_url.values(),key=lambda x:(bool(x.get("summary")),x["official"],x["published"]),reverse=True):
         # Same-day syndicated titles and official/SteamDB announcements compete for one slot.
         title=re.sub(BY_NAME[item["game"]]["pattern"],"",item["title"],flags=re.I)
         key=(item["game"],re.sub(r"\W+"," ",title.casefold()).strip())
@@ -74,7 +74,7 @@ def selection(fresh, previous=(), now=None, per_game=6):
         seen.add(key);by_game[item["game"]].append(item)
     selected=[]
     for rows in by_game.values():
-        rows.sort(key=lambda a:a["published"],reverse=True)
+        rows.sort(key=lambda a:(bool(a.get("summary")),a["published"]),reverse=True)
         recent=[a for a in rows if now-stamp(a["published"])<=dt.timedelta(days=90)]
         # Older official updates remain visibly dated if a franchise is quiet.
         selected.extend(recent[:per_game] if recent else [a for a in rows if a["official"]][:2])

@@ -3,22 +3,27 @@ import {displayProse} from './editorialTypography.js';
 import {articleInsight} from './articleInsight.js';
 
 export function InsightPreview({insight,compact=false}){
+  if(!insight.preview)return <p className="muted ti-insight-preview">Headline only · source details unavailable.</p>;
   return <p className={'ti-insight-preview'+(compact?' ti-insight-preview-compact':'')}>
-    <strong>{insight.result?'Authors report:':insight.preview?'Source insight:':'Reading context:'}</strong>{' '}
-    {displayProse(insight.preview||insight.context)}
+    <strong>{insight.result?'Authors report:':insight.alternate?'From '+(insight.previewSource||'another source')+':':'In brief:'}</strong>{' '}
+    {displayProse(insight.preview)}
+    {insight.alternate&&insight.previewUrl&&<> <a href={insight.previewUrl} target="_blank" rel="noopener noreferrer">Source ↗</a></>}
   </p>;
 }
 export function InsightDetails({item,insight,children,sourceLink=true}){
   const bullets=Array.isArray(item.bullets)?item.bullets:[];
+  const more=insight.body&&insight.body!==insight.preview&&!bullets.length;
+  const source=sourceLink&&item.url&&<a className="ti-insight-source" href={item.url} target="_blank" rel="noopener noreferrer">Read original source ↗</a>;
+  const related=(item.sourceCount||item.sources?.length||0)>1;
+  if(!insight.context&&!insight.question&&!bullets.length&&!more&&!related)return source||null;
   return <details className="ti-insight-details">
-    <summary>Why it matters & quick question</summary>
+    <summary>{insight.question?'Context & quick question':insight.context?'Why it matters':bullets.length?'Research details':more?'More from the source':'Additional coverage'}</summary>
     <div className="ti-insight-content">
-      <div><strong>Why it matters</strong><p>{displayProse(insight.context)}</p></div>
+      {insight.context&&<div><strong>Why it matters</strong><p>{displayProse(insight.context)}</p></div>}
       {!!bullets.length&&<div><strong>Author abstract highlights</strong><ul>{bullets.map((b,i)=><li key={i}>{displayProse(b)}</li>)}</ul>{insight.category==='Research'&&<small>Preprints may not have completed peer review.</small>}</div>}
-      {!bullets.length&&insight.body&&insight.body!==insight.preview&&<div><strong>More from the source</strong><p>{displayProse(insight.body)}</p></div>}
-      {!insight.body&&!bullets.length&&<small>Source summary unavailable. The reading context is editorial guidance, not an additional reported finding.</small>}
-      <div><strong>Think it through</strong><p>{displayProse(insight.question)}</p></div>
-      {sourceLink&&item.url&&<a className="ti-insight-source" href={item.url} target="_blank" rel="noopener noreferrer">Read original source ↗</a>}
+      {more&&<div><strong>More from {insight.previewSource||'the source'}</strong><p>{displayProse(insight.body)}</p></div>}
+      {insight.question&&<div><strong>Think it through</strong><p>{displayProse(insight.question)}</p></div>}
+      {source}
       {children}
     </div>
   </details>;

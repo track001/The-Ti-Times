@@ -1,3 +1,4 @@
+from article_quality import usable_summary
 
 import re
 from datetime import datetime
@@ -153,6 +154,12 @@ def same_topic(first, second):
     first_title = normalized(first.get("title", ""))
     second_title = normalized(second.get("title", ""))
 
+    if first.get("category") == "Entertainment":
+        def film_award(t):
+            return "you can see everything" in t and ("toronto film critics" in t or "tfca" in t) and bool(re.search(r"award|best picture|best film", t))
+        if film_award(first_title) and film_award(second_title):
+            return True
+
     if first_title == second_title:
         return True
 
@@ -237,7 +244,8 @@ def cluster_articles(items):
         url = item.get("url")
 
         if url:
-            unique[url] = item
+            if url not in unique or usable_summary(item) or not usable_summary(unique[url]):
+                unique[url] = item
 
     ordered = sorted(
         unique.values(),
@@ -270,6 +278,7 @@ def cluster_articles(items):
         representative = max(
             group,
             key=lambda item: (
+                usable_summary(item),
                 "forums" not in item.get("title","").lower(),
                 "news.google.com" not in item["url"],
                 len(item.get("summary", "")),
@@ -287,12 +296,6 @@ def cluster_articles(items):
             key=lambda value: PRIORITY.get(value, 3)
         )
 
-        story["published"] = max(
-            group,
-            key=lambda item: timestamp(
-                item.get("published", "")
-            )
-        ).get("published", "")
 
         story["sources"] = [
             source_snapshot(item)
