@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:05:48.485452+00:00",
+  "generatedAt": "2026-12-19T06:00:38.731105+00:00",
   "items": [
     {
       "game": "Roblox",
@@ -175,14 +175,6 @@
     },
     {
       "game": "GTA VI",
-      "title": "Native Floridian experiences ‘GTA VI’ release",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd3FBX0I4YlU1YU5SV1h0VXhfM1dvNkZ1MWpuVkJWOGxkdTZCU0NnekMxbFU5UEpyNER0UGhralZEd05HSVY3ZnpOb3FzM3lEUjZiT1pHeGdnZTlER0xRNVlBby0wdE1QTU1UZ2tZQ2pJUnBNNTZaZUxpYW9LZFJZUXJmZ1ZzNldyekc2ejh3NWg?oc=5",
-      "published": "2026-12-10",
-      "source": "The Miscellany News",
-      "official": false
-    },
-    {
-      "game": "GTA VI",
       "title": "The ‘GTA 6 Online’ Release Date Is Further Than You Think, Report Says",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPY3FpbGUyR0lGblFVOW5zZ3JSNzlzY2Y2YXJfY1NKMnZ5cXpDWHg4Ylo5SlBiNVRXc1BCb3ZNS1FRMjRBYkw5T0twZDJVN1BfSTFJclJqQUR3ajFlc2M3SVZxNk9veGRsMGRKYkl6bXQ1V3dpSTJRSVFhYXYtYTFySm5rT2FmcFhIQjZQRzFpbk9tQ25DRkI2S1FLX0xYREhfc2R5SzhjanF6b1dtTUR6dnZjNGcwUDRpNXc?oc=5",
       "published": "2026-12-10",
@@ -214,6 +206,14 @@
       "source": "Activision",
       "official": true,
       "summary": "The gameplay reveal announced an April 2 release across consoles and PC."
+    },
+    {
+      "game": "GTA VI",
+      "title": "Native Floridian experiences ‘GTA VI’ release",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd3FBX0I4YlU1YU5SV1h0VXhfM1dvNkZ1MWpuVkJWOGxkdTZCU0NnekMxbFU5UEpyNER0UGhralZEd05HSVY3ZnpOb3FzM3lEUjZiT1pHeGdnZTlER0xRNVlBby0wdE1QTU1UZ2tZQ2pJUnBNNTZaZUxpYW9LZFJZUXJmZ1ZzNldyekc2ejh3NWg?oc=5",
+      "published": "2026-12-09",
+      "source": "The Miscellany News",
+      "official": false
     },
     {
       "game": "GTA VI",

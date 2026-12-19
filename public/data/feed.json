@@ -1,28 +1,179 @@
 {
-  "generatedAt": "2026-12-18T18:05:48.240796+00:00",
-  "collectionStartedAt": "2026-12-18T18:05:35.054322+00:00",
-  "latestArticleAt": "2026-12-18T17:44:35+00:00",
+  "generatedAt": "2026-12-19T06:00:33.604566+00:00",
+  "collectionStartedAt": "2026-12-19T06:00:18.104619+00:00",
+  "latestArticleAt": "2026-12-19T04:05:01+00:00",
   "successfulSources": 86,
   "totalSources": 87,
   "failedSources": [
     "UKClimbing news"
   ],
-  "rawArticleCount": 1400,
-  "clusteredStoryCount": 1331,
-  "storyCount": 56,
-  "groupedStories": 6,
-  "duplicatesConsolidated": 69,
+  "rawArticleCount": 1376,
+  "clusteredStoryCount": 1302,
+  "storyCount": 59,
+  "groupedStories": 7,
+  "duplicatesConsolidated": 74,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 20,
-    "DoD · Space & Cyber": 4,
+    "DoD · Space & Cyber": 5,
     "Space & Aviation": 5,
-    "Climbing": 8,
+    "Climbing": 11,
     "Entertainment": 10,
-    "Finance": 4
+    "Finance": 3
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
+      "url": "https://climbingbusinessjournal.com/la28-selects-ep-climbing-as-la28-preferred-supplier-for-the-olympic-and-paralympic-games/",
+      "source": "Climbing Business Journal",
+      "summary": "LOS ANGELES (December 15, 2026) – The LA28 Olympic and Paralympic Games announced that EP CLIMBING (Entre-Prises) has been selected as a LA28 Preferred Supplier…",
+      "category": "Climbing",
+      "published": "2026-12-19T04:05:01+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
+          "url": "https://climbingbusinessjournal.com/la28-selects-ep-climbing-as-la28-preferred-supplier-for-the-olympic-and-paralympic-games/",
+          "source": "Climbing Business Journal",
+          "summary": "LOS ANGELES (December 15, 2026) – The LA28 Olympic and Paralympic Games announced that EP CLIMBING (Entre-Prises) has been selected as a LA28 Preferred Supplier…",
+          "category": "Climbing",
+          "published": "2026-12-19T04:05:01+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
+      "url": "https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/",
+      "source": "Climbing Business Journal",
+      "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
+      "category": "Climbing",
+      "published": "2026-12-19T03:48:57+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
+          "url": "https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/",
+          "source": "Climbing Business Journal",
+          "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
+          "category": "Climbing",
+          "published": "2026-12-19T03:48:57+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Manage Demand & Lifecycle Marketing with Sender One – Climbing Jobs Weekly 2026 December 18",
+      "url": "https://climbingbusinessjournal.com/manage-demand-lifecycle-marketing-with-sender-one-climbing-jobs-weekly-2026-december-18/",
+      "source": "Climbing Business Journal",
+      "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Marketing Manager, Demand &…",
+      "category": "Climbing",
+      "published": "2026-12-19T03:37:12+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Manage Demand & Lifecycle Marketing with Sender One – Climbing Jobs Weekly 2026 December 18",
+          "url": "https://climbingbusinessjournal.com/manage-demand-lifecycle-marketing-with-sender-one-climbing-jobs-weekly-2026-december-18/",
+          "source": "Climbing Business Journal",
+          "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Marketing Manager, Demand &…",
+          "category": "Climbing",
+          "published": "2026-12-19T03:37:12+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Faster alerts aren’t enough for federal cyber defense",
+      "url": "https://federalnewsnetwork.com/commentary/2026/12/faster-alerts-arent-enough-for-federal-cyber-defense/",
+      "source": "Federal News Network",
+      "summary": "The federal defenders who come out ahead will be those whose early warning is fast, relevant, and informed enough to act on.",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-18T22:46:50+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Faster alerts aren’t enough for federal cyber defense",
+          "url": "https://federalnewsnetwork.com/commentary/2026/12/faster-alerts-arent-enough-for-federal-cyber-defense/",
+          "source": "Federal News Network",
+          "summary": "The federal defenders who come out ahead will be those whose early warning is fast, relevant, and informed enough to act on.",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-18T22:46:50+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-year mission to study our home planet from space",
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
+      "source": "Space.com",
+      "summary": "On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate. Here's why it mattered.",
+      "category": "Space & Aviation",
+      "published": "2026-12-18T21:02:34+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-year mission to study our home planet from space",
+          "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
+          "source": "Space.com",
+          "summary": "On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate. Here's why it mattered.",
+          "category": "Space & Aviation",
+          "published": "2026-12-18T21:02:34+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
+      "source": "Space.com",
+      "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
+      "category": "Space & Aviation",
+      "published": "2026-12-18T20:51:42+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline)",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
+          "source": "Space.com",
+          "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
+          "category": "Space & Aviation",
+          "published": "2026-12-18T20:51:42+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
+      "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "Today, CarX Street is getting a major update, Beyond the Limits, brings new ways to compete, explore, and customize your cars in Sunset City. Let’s…",
+      "category": "Entertainment",
+      "published": "2026-12-18T20:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
+          "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "Today, CarX Street is getting a major update, Beyond the Limits, brings new ways to compete, explore, and customize your cars in Sunset City. Let’s…",
+          "category": "Entertainment",
+          "published": "2026-12-18T20:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "beyond carx elite limits street tournaments"
+    },
     {
       "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
@@ -176,9 +327,19 @@
           "category": "Entertainment",
           "published": "2026-12-18T15:01:06+00:00",
           "priority": "developing"
+        },
+        {
+          "title": "Fate/Extra Record demo launches on PS5 today",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaHVyX0ZqVkI4TXhBSWhzWnREXzM2Si1GcHY4aVZkSnloNWdnZm4xa3dvUHQ2LUJHUlJkSnF1VnNTNjE5ZW5sUTZIckRyb0VxMFZOWVM0WnR5MWk3cGR1Z2JGQm9tVTlBUklraEtlczhZcVRRbEJFLVpNTzFfcDlzRERhR2Q3aTVCZzJLbGVR?oc=5",
+          "source": "PlayStation.Blog",
+          "feedSource": "Gaming official announcements",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-18T15:01:06+00:00",
+          "priority": "developing"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "demo extra fate ps5 today"
     },
@@ -206,6 +367,36 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "brother during greatest his interview jada minute opens partner pinkett press revealing sketchy smith"
+    },
+    {
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI",
+      "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T11:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1UVU9FRk1kbGJ3cS0yVk9OcXhDT05ZX3NsUWt5cDdiNXh3cWp1N3h6MU1lRHgtUU1GYWNFbkJnN0ZReGdhbmlrdXh0S0dEai1EWThVYnlSTEdSc3pxbDUwUEV6YmhFOHc?oc=5",
+          "source": "OpenAI",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T20:09:31+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "source": "OpenAI",
+          "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T11:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
@@ -443,27 +634,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite",
-      "source": "Space.com",
-      "summary": "Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live.",
-      "category": "Space & Aviation",
-      "published": "2026-12-17T17:29:07+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite",
-          "source": "Space.com",
-          "summary": "Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live.",
-          "category": "Space & Aviation",
-          "published": "2026-12-17T17:29:07+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
       "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
       "source": "Xbox Wire",
@@ -667,62 +837,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
-      "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
-      "source": "Xbox Wire",
-      "feedSource": "Xbox Wire",
-      "summary": "The release date for Mega Man: Dual Override will be on April 23rd, 2027, and pre-orders are now available on the XBOX Store. Information introduced…",
-      "category": "Entertainment",
-      "published": "2026-12-17T00:30:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVGhfV0tKbWNKZldEaGNvZnBzSVJGYUFQLWpmaXREUlozOVIxY0M1WmRMYURUWmNfaHJtTlVzbWVNN0lmVWEzSGZLczZldktzMXVOY0VQZ2dNVHBiX1NSWEY4OS1pZGNIX0k4VmNlRGZ6VXd1WWJjOHR1UXRzZE4xdGU3blRFMjRISHhxY1dkNk5HaE5iOUcyRExB0gGfAUFVX3lxTE5FWUVxN1U1d1ZabThyODRHemktbkpfMWk1ZG5zUU9mQ3U4VW5CeGZod1FEa3lMdmp0NmpTblUzVGF6NzNZRWN1UFktNnI3cV9XOXlZMHdKZmVqdUlFeTc3U0EwUnlhQ0FPQXZJa0F4VllaY3cyclhDWklWRFdRRHptcnZxcTM4WGJrQ3VvdlZBQUItYXMtMzNieHplcjJkTQ?oc=5",
-          "source": "XBOX Wire",
-          "feedSource": "Gaming official announcements",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-17T02:49:02+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "Mega Man: Dual Override Launches April 23, 2027, for XBOX Series X|S",
-          "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox/",
-          "source": "Xbox Wire",
-          "feedSource": "Xbox Wire",
-          "summary": "The release date for Mega Man: Dual Override will be on April 23rd, 2027, and pre-orders are now available on the XBOX Store. Information introduced…",
-          "category": "Entertainment",
-          "published": "2026-12-17T00:30:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "april dual man mega override series xbox"
-    },
-    {
-      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-      "source": "Hugging Face",
-      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-17T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-          "source": "Hugging Face",
-          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-17T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
       "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
       "source": "Epic Games / Fortnite",
@@ -879,27 +993,6 @@
           "category": "Cyber & Tech",
           "published": "2026-12-16T05:46:48+00:00",
           "priority": "critical"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Aqua Satellite Eyes Punjab Fires",
-      "url": "https://science.nasa.gov/earth/earth-observatory/aqua-satellite-eyes-punjab-fires/",
-      "source": "NASA",
-      "summary": "The aging satellite’s changing orbit provided an unusual glimpse of late-afternoon crop fires in northern India.",
-      "category": "Space & Aviation",
-      "published": "2026-12-16T05:01:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Aqua Satellite Eyes Punjab Fires",
-          "url": "https://science.nasa.gov/earth/earth-observatory/aqua-satellite-eyes-punjab-fires/",
-          "source": "NASA",
-          "summary": "The aging satellite’s changing orbit provided an unusual glimpse of late-afternoon crop fires in northern India.",
-          "category": "Space & Aviation",
-          "published": "2026-12-16T05:01:00+00:00",
-          "priority": "informational"
         }
       ],
       "sourceCount": 1
@@ -1249,27 +1342,6 @@
           "category": "Climbing",
           "published": "2026-12-08T20:30:10+00:00",
           "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Federal Reserve Board announces approval of application by First Bancorp",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
-      "source": "Federal Reserve",
-      "summary": "The Federal Reserve Board on Friday announced its approval of the application by First Bancorp, of Southern Pines, North Carolina, to merge with First Carolina",
-      "category": "Finance",
-      "published": "2026-12-04T21:30:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Federal Reserve Board announces approval of application by First Bancorp",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
-          "source": "Federal Reserve",
-          "summary": "The Federal Reserve Board on Friday announced its approval of the application by First Bancorp, of Southern Pines, North Carolina, to merge with First Carolina",
-          "category": "Finance",
-          "published": "2026-12-04T21:30:00+00:00",
-          "priority": "developing"
         }
       ],
       "sourceCount": 1
