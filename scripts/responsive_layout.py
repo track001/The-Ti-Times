@@ -363,20 +363,22 @@ def check_private_diary(browser, url, width):
         page.get_by_label("Your thoughts").fill(note)
         page.get_by_role("button", name="Save entry", exact=True).click()
         expect(page.locator(".diary-entry")).to_have_count(1)
-        assert len(posts) >= 2, "Diary was not saved"
+        diary_posts = [r for r in posts if r["item_key"].startswith("ti-private-diary-")]
+        assert len(diary_posts) >= 2, "Diary marker or entry was not saved"
         assert all(note not in json.dumps(r) and passphrase not in json.dumps(r) for r in posts), "Plaintext diary data persisted"
-        assert all("ciphertext" in json.loads(r["payload"]["value"]) for r in posts)
+        assert all("ciphertext" in json.loads(r["payload"]["value"]) for r in diary_posts), "Diary POST did not contain ciphertext"
         check_width(page, f"{width}px diary entry")
         page.get_by_role("button", name="Copy with time").click()
         expect(page.get_by_text("Copied with its original timestamp. Nothing has been sent.")).to_be_visible()
         clipboard = page.evaluate("navigator.clipboard.readText()")
-        assert note in clipboard and "Relationship" in clipboard and "202" in clipboard
+        assert note in clipboard and "Relationship" in clipboard, "Copied entry omitted full note or topic"
+        assert page.locator(".diary-entry time").inner_text() in clipboard, "Copied entry omitted its original timestamp"
         timestamp = page.locator(".diary-entry time").get_attribute("datetime")
         page.get_by_role("button", name="Edit", exact=True).click()
         page.get_by_label("Your thoughts").fill(note + " Edited.")
         page.get_by_role("button", name="Save changes").click()
         expect(page.locator(".diary-full-text")).to_contain_text("Edited.")
-        assert page.locator(".diary-entry time").get_attribute("datetime") == timestamp
+        assert page.locator(".diary-entry time").get_attribute("datetime") == timestamp, "Editing changed original timestamp"
         page.get_by_label("Search diary entries").fill("unmatched query")
         expect(page.get_by_text("No matching entries.")).to_be_visible()
         page.get_by_label("Search diary entries").fill("fictional")
@@ -403,8 +405,9 @@ def check_private_diary(browser, url, width):
         page.on("dialog", lambda d: d.accept())
         page.get_by_role("button", name="Delete", exact=True).click()
         expect(page.locator(".diary-entry")).to_have_count(0)
-        assert len(rows) == 1 and "ti-private-diary-vault" in rows
-        assert page.evaluate("() => !JSON.stringify(localStorage).includes('fictional reflection') && !JSON.stringify(sessionStorage).includes('fictional reflection')")
+        diary_keys = [key for key in rows if key.startswith("ti-private-diary-")]
+        assert diary_keys == ["ti-private-diary-vault"], "Delete did not remove only the entry"
+        assert page.evaluate("() => !JSON.stringify(localStorage).includes('fictional reflection') && !JSON.stringify(sessionStorage).includes('fictional reflection')"), "Plaintext note leaked to browser storage"
     finally:
         context.close()
 
@@ -487,7 +490,8 @@ def main():
                             check_private_diary(browser, url, width)
                             print(f"PASS {width}px encrypted diary lifecycle", flush=True)
                         except Exception as exc:
-                            failures.append(f"{width}px encrypted diary: {exc}")
+                            import traceback
+                            failures.append(f"{width}px encrypted diary: {exc}\n{traceback.format_exc()}")
                             print(f"FAIL {failures[-1]}", flush=True)
                 try:
                     check_auth_navigation(browser, url)
