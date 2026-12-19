@@ -21,6 +21,16 @@ This is a public, static newspaper. Treat its Git history, generated editions, a
 
 ## Remaining limitations
 
-GitHub Pages project paths share an origin. A meta CSP does not provide response-only protections such as `frame-ancestors`, HSTS configuration, or report-only CSP. Independent origins and a host capable of controlling HTTP headers would improve isolation. The existing browser session mechanism is not an HTTP-only cookie/BFF architecture. A separate tested PKCE migration, private account authorization, and server-side request quotas should be evaluated before broadening access.
+GitHub Pages project paths share an origin. A meta CSP does not provide response-only protections such as `frame-ancestors`, HSTS configuration, or report-only CSP. Independent origins and a host capable of controlling HTTP headers would improve isolation. The existing browser session mechanism is not an HTTP-only cookie/BFF architecture. PKCE S256 now replaces implicit bearer-token callbacks. Browser-accessible sessions remain a limitation; independent origins, HTTP-only server-managed sessions, private-account authorization and server-side request quotas should be evaluated before broadening access.
 
 Report a suspected disclosure privately to the repository owner. Rotate affected credentials and review deployment history; deleting a file alone does not remove it from Git history.
+
+
+## December 19 follow-up review
+
+- New Google sign-ins use authorization-code exchange with PKCE S256. The verifier is per attempt, short-lived, and cleared after exchange; unsolicited, expired, and legacy token-fragment callbacks are rejected. Optional Google services are tied to the initiating account; the arcade popup exchanges a one-time code rather than broadcasting bearer tokens.
+- Private travel vaults use AES-256-GCM with unique random salts/nonces, passphrase-derived PBKDF2-SHA256 keys (600,000 iterations), and authenticated owner/site context. The account cache rejects non-envelope writes to the vault slot. The readable index locks on page exit and sign-out. This mitigates exposure at rest, not an active script or device compromise. Keep actual passwords in a dedicated password manager.
+- The live shared database was reviewed using metadata and a read-only simulated nonmember identity. All three public application tables had RLS enabled, anonymous reads were denied, and the simulated identity could see zero private desk, gallery, or shared restaurant rows. This is not a full two-account penetration test.
+- The Supabase Security Advisor showed no critical findings in this review. The private membership table intentionally has no direct read policy; membership is checked by the restricted helper. Password breach checking is disabled; Google-only sign-in does not use application passwords. Re-evaluate before enabling password authentication.
+- The mobile and desktop layout test suite uses fictional account and itinerary fixtures. No personal information or credentials are added to the source, logs, or fixtures.
+- The public JSON scan also rejects non-HTTP(S) destinations, credential-bearing URL parameters, and malformed JSON; reports identify the file and rule, not the value.

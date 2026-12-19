@@ -244,6 +244,81 @@ def check_private_travel(browser, url, width):
         context.close()
 
 
+def check_auth_navigation(browser, url):
+    # Browser-level PKCE redirect: synthetic identity, no real provider interaction.
+    import base64
+    import hashlib
+    import json
+    import time
+    from urllib.parse import urlparse, parse_qs
+    user = {"id": "00000000-0000-4000-8000-000000000002", "email": "auth-fixture@example.test"}
+    claims = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time()) + 3600}).encode()).decode()
+    auth_token = "fixture." + claims + ".fixture"
+    flow = {}
+    context = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce", device_scale_factor=1)
+    headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+               "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
+    def mock(route):
+        request = route.request
+        if ".supabase.co/" not in request.url:
+            route.abort()
+            return
+        if request.method == "OPTIONS":
+            route.fulfill(status=204, headers=headers)
+        elif "/auth/v1/authorize?" in request.url:
+            params = parse_qs(urlparse(request.url).query)
+            flow["challenge"] = params["code_challenge"][0]
+            assert params["code_challenge_method"] == ["s256"]
+            assert "scopes" not in params
+            redirect = params["redirect_to"][0]
+            assert redirect == url
+            route.fulfill(status=302, headers={"Location": redirect + "?code=fictional-auth-code"})
+        elif "grant_type=pkce" in request.url:
+            data = request.post_data_json
+            assert data["auth_code"] == "fictional-auth-code"
+            actual = base64.urlsafe_b64encode(hashlib.sha256(data["code_verifier"].encode()).digest()).decode().rstrip("=")
+            assert actual == flow["challenge"]
+            flow["exchanged"] = True
+            route.fulfill(json={"access_token": auth_token, "refresh_token": "fictional-refresh"}, headers=headers)
+        elif "/auth/v1/user" in request.url:
+            route.fulfill(json=user, headers=headers)
+        elif "/rest/v1/newspaper_desk" in request.url:
+            route.fulfill(json=[], headers=headers)
+        else:
+            route.abort()
+    context.route("https://**/*", mock)
+    page = context.new_page()
+    page.set_default_timeout(8000)
+    try:
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        navigate(page, "Flight Tracker")
+        page.locator(".ft-private").get_by_role("button", name="Continue with Google").click()
+        expect(page.locator(".masthead-account").filter(has_text="auth-fixture@example.test").first).to_contain_text("auth-fixture@example.test", timeout=10000)
+        assert flow.get("exchanged"), "PKCE code exchange did not occur"
+        assert "code=" not in page.url, "authorization code not removed from the address bar"
+        assert page.evaluate("() => !Object.keys(sessionStorage).some(k => k.endsWith(':pkce'))"), "PKCE proof was not removed"
+        navigate(page, "Flight Tracker")
+        expect(page.get_by_role("navigation", name="Flight Tracker sections")).to_be_visible()
+        check_width(page, "390px after simulated secure sign-in")
+    finally:
+        context.close()
+
+
+def check_nav_disclosure(page):
+    nav = page.get_by_role("navigation", name="Newspaper sections")
+    trigger = nav.get_by_role("button", name=re.compile(r"^More$|more topics", re.I))
+    # Navigation is a deliberate disclosure: pointer hover alone does not hide reading content.
+    expect(trigger).to_have_attribute("aria-expanded", "false")
+    trigger.hover()
+    expect(trigger).to_have_attribute("aria-expanded", "false")
+    trigger.click()
+    expect(trigger).to_have_attribute("aria-expanded", "true")
+    page.keyboard.press("Escape")
+    expect(trigger).to_have_attribute("aria-expanded", "false")
+    expect(trigger).to_be_focused()
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -264,6 +339,12 @@ def main():
                     page.set_default_timeout(8000)
                     page.goto(url, wait_until="domcontentloaded")
                     page.locator("main[data-topic]").wait_for()
+                    try:
+                        navigate(page, "Feed" if TI else "Overview")
+                        check_nav_disclosure(page)
+                        print(f"PASS {width}px intuitive navigation disclosure", flush=True)
+                    except Exception as exc:
+                        failures.append(f"{width}px navigation disclosure: {exc}")
                     for route in (TI_ROUTES if TI else CAM_ROUTES):
                         try:
                             navigate(page, route)
@@ -296,6 +377,12 @@ def main():
                     except Exception as exc:
                         failures.append(f"{width}px private travel: {exc}")
                         print(f"FAIL {failures[-1]}", flush=True)
+                try:
+                    check_auth_navigation(browser, url)
+                    print("PASS mobile PKCE authorization-code redirect", flush=True)
+                except Exception as exc:
+                    failures.append(f"PKCE browser flow: {exc}")
+                    print(f"FAIL {failures[-1]}", flush=True)
                 browser.close()
                 if failures:
                     raise AssertionError("\n".join(failures))

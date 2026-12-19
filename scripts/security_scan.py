@@ -3,9 +3,11 @@
 This is a guardrail, not a replacement for GitHub push protection or manual PII review.
 Only path, line number, and rule names are printed, never matching secret values.
 """
+import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qsl
 
 RULES = {
     "private key": re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
@@ -20,6 +22,28 @@ RULES = {
 PRIVATE_SUFFIXES={".pem",".key",".p12",".pfx",".kdbx",".sqlite",".sqlite3"}
 TEXT_SUFFIXES={".js",".jsx",".mjs",".ts",".tsx",".css",".html",".json",".svg",".txt",".md",".csv",".map",".xml",".yaml",".yml"}
 PRIVATE_NAME=re.compile(r"^(?:\.env(?:\..*)?|(?:private|personal)[-_](?:export|backup|itinerary|flight|notes|data)(?:[-_.].*)?|(?:itinerary|booking-confirmation|boarding-pass|passport)[-_.].*)$",re.I)
+
+URL_FIELD=re.compile(r"(?:url|href|link)$",re.I)
+SECRET_PARAM=re.compile(r"^(?:access_token|refresh_token|id_token|oauth_token|provider_token|password|client_secret|samlrequest|samlresponse|signature|x-amz-signature)$",re.I)
+def unsafe_public_url(value):
+    if not value:
+        return False
+    if value!=value.strip() or any(ord(c)<32 or ord(c)==127 for c in value) or "\\" in value:
+        return True
+    try:
+        u=urlsplit(value)
+        if u.scheme not in ("https","http") or not u.hostname or u.username or u.password:
+            return True
+        return any(SECRET_PARAM.match(key) for key,_ in parse_qsl(u.query,keep_blank_values=True)+parse_qsl(u.fragment,keep_blank_values=True))
+    except ValueError:
+        return True
+
+def unsafe_json_links(obj):
+    if isinstance(obj,dict):
+        return any((isinstance(v,str) and URL_FIELD.search(k) and unsafe_public_url(v)) or unsafe_json_links(v) for k,v in obj.items())
+    if isinstance(obj,list):
+        return any(unsafe_json_links(v) for v in obj)
+    return False
 
 def scan_file(path):
     findings=[]
@@ -37,6 +61,12 @@ def scan_file(path):
                         findings.append((line_no,name))
     except (UnicodeError,OSError):
         findings.append((0,"could not inspect text file"))
+    if path.suffix.lower()==".json":
+        try:
+            if unsafe_json_links(json.loads(path.read_text(encoding="utf-8"))):
+                findings.append((0,"unsafe or credential-bearing URL in JSON"))
+        except (ValueError,OSError,RecursionError):
+            findings.append((0,"invalid or unreadable JSON"))
     return findings
 
 def main(root_paths):

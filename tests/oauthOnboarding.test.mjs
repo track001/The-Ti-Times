@@ -7,25 +7,35 @@ const source=(await readFile(new URL('../src/accountStorage.js',import.meta.url)
 const load=tag=>import('data:text/javascript;base64,'+Buffer.from(source+'\n// '+tag).toString('base64'));
 const key='newspaper-session:ti';
 const token='x.'+Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.x';
-let assigned='',requested=false;
-const setup=()=>{Object.assign(globalThis,{sessionStorage:storage(),localStorage:storage(),location:{origin:'https://example.test',pathname:'/The-Ti-Times/',search:'',hash:'',assign:url=>{assigned=url}},history:{replaceState:()=>{}},document:{addEventListener:()=>{}},window:{addEventListener:()=>{},dispatchEvent:e=>{if(e.type==='ti-account-request')requested=true}},fetch:async url=>new Response(url.endsWith('/user')?JSON.stringify({id:'test-user',email:'reader@example.test'}):url.includes('newspaper_desk')?'[]':'{}',{status:200})});};
+let assigned='',requested=false,exchanges=[],provider='identity-only',exchangeOwner='test-user',verifiedOwner='test-user';
+const setup=()=>{assigned='';requested=false;exchanges=[];provider='identity-only';exchangeOwner='test-user';verifiedOwner='test-user';Object.assign(globalThis,{sessionStorage:storage(),localStorage:storage(),location:{origin:'https://example.test',pathname:'/The-Ti-Times/',search:'',hash:'',assign:url=>{assigned=url}},history:{replaceState:()=>{}},document:{addEventListener:()=>{}},window:{addEventListener:()=>{},dispatchEvent:e=>{if(e.type==='ti-account-request')requested=true}},fetch:async(url,opts)=>{if(url.includes('grant_type=pkce')){const data=JSON.parse(opts.body);exchanges.push(data);assert.match(data.code_verifier,/^[A-Za-z0-9_-]{43}$/);verifiedOwner=exchangeOwner;return new Response(JSON.stringify({access_token:token,refresh_token:'test-refresh',provider_token:provider}),{status:200})}return new Response(url.endsWith('/user')?JSON.stringify({id:verifiedOwner,email:'reader@example.test'}):url.includes('newspaper_desk')?'[]':'{}',{status:200})}});};
 test('basic sign-in does not request or imply Calendar and Tasks authorization',async()=>{
  setup();const app=await load('guest');assert.equal(app.requireAccount(),false);assert.equal(requested,true);
- app.rememberAccountTab('DoD · Space & Cyber');app.signIn(false,{returnToTab:true});assert.equal(new URL(assigned).searchParams.has('scopes'),false);
- location.hash='#access_token='+token+'&refresh_token=test-refresh&provider_token=identity-only';
+ app.rememberAccountTab('DoD · Space & Cyber');await app.signIn(false,{returnToTab:true});assert.equal(new URL(assigned).searchParams.has('scopes'),false);
+ assert.equal(new URL(assigned).searchParams.get('code_challenge_method'),'s256');
+ const proof=JSON.parse(sessionStorage.getItem(key+':pkce'));
+ assert.equal(new URL(assigned).searchParams.get('code_challenge'),Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(proof.verifier))).toString('base64url'));
+ location.search='?code=fixture-code';
  const callback=await load('basic');assert.equal(callback.returningAccountTab,'DoD · Space & Cyber');
  await callback.initializeAccount();assert.equal(callback.getAccountSnapshot().state,'signed-in');assert.equal(callback.getAccountSnapshot().googleConnected,false);
- await assert.rejects(callback.googleAccessToken(),/Connect Google Calendar and Tasks/);assert.equal(JSON.parse(sessionStorage.getItem(key)).provider_token,null);
+ await assert.rejects(callback.googleAccessToken(),/Connect Google Calendar and Tasks/);assert.equal(JSON.parse(sessionStorage.getItem(key)).provider_token,null);assert.equal(sessionStorage.getItem(key+':pkce'),null);assert.equal(exchanges.length,1);
  await callback.signOut();
 });
 test('explicit optional connection is separate and reports cancellation without losing the desk session',async()=>{
  setup();sessionStorage.setItem(key,JSON.stringify({access_token:token,refresh_token:'test-refresh',provider_token:null,user:{id:'test-user',email:'reader@example.test'}}));
- const app=await load('optional');await app.initializeAccount();app.signIn(true);
+ const app=await load('optional');await app.initializeAccount();await app.signIn(true);
  assert.match(new URL(assigned).searchParams.get('scopes'),/calendar.events.readonly/);
  assert.match(new URL(assigned).searchParams.get('scopes'),/auth\/tasks/);
- location.hash='#error=access_denied';const cancelled=await load('cancelled');
+ location.search='?error=access_denied';const cancelled=await load('cancelled');
  await cancelled.initializeAccount();assert.equal(cancelled.getAccountSnapshot().state,'signed-in');assert.equal(cancelled.getAccountSnapshot().googleConnected,false);assert.match(cancelled.getAccountSnapshot().message,/cancelled/);
- cancelled.signIn(true);location.hash='#access_token='+token+'&refresh_token=test-refresh&provider_token=calendar-tasks-token';
+ await cancelled.signIn(true);provider='calendar-tasks-token';location.search='?code=calendar-code';
  const connected=await load('connected');await connected.initializeAccount();assert.equal(connected.getAccountSnapshot().googleConnected,true);assert.equal(await connected.googleAccessToken(),'calendar-tasks-token');
  connected.clearGoogleAccess('calendar-tasks-token');assert.equal(connected.getAccountSnapshot().googleConnected,false);assert.equal(connected.getAccountSnapshot().state,'signed-in');await connected.signOut();await cancelled.signOut();await app.signOut();
+});
+test('ignores unsolicited and expired callbacks, blocks token-fragment login and plaintext vault writes',async()=>{
+ setup();location.hash='#access_token='+token+'&refresh_token=unsafe-fragment';
+ let app=await load('unsolicited');await app.initializeAccount();assert.equal(app.getAccountSnapshot().state,'signed-out');assert.equal(exchanges.length,0);
+ setup();location.search='?code=unexpected';app=await load('unexpected');await app.initializeAccount();assert.equal(app.getAccountSnapshot().state,'signed-out');assert.equal(exchanges.length,0);
+ setup();const base=await load('new-signin');await base.signIn();const p=JSON.parse(sessionStorage.getItem(key+':pkce'));p.at=Date.now()-11*60*1000;sessionStorage.setItem(key+':pkce',JSON.stringify(p));location.search='?code=expired';app=await load('expired');await app.initializeAccount();assert.equal(app.getAccountSnapshot().state,'signed-out');assert.equal(exchanges.length,0);
+ setup();sessionStorage.setItem(key,JSON.stringify({access_token:token,refresh_token:'test-refresh',provider_token:null,user:{id:'test-user',email:'reader@example.test'}}));app=await load('vault-storage');await app.initializeAccount();assert.equal(await app.accountStorage.setItem('ti-flight-tracker-travel-vault','plaintext'),false);await app.signOut();
 });

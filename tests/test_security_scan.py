@@ -22,4 +22,13 @@ class PublicSecurityScanTest(unittest.TestCase):
             p=Path(d)/"booking-confirmation.pdf";p.write_bytes(b"test")
             self.assertTrue(scan_file(p))
 
+
+
+class PublicLinkChecks(unittest.TestCase):
+    def test_untrusted_urls_are_rejected_without_printing_values(self):
+        from security_scan import unsafe_json_links
+        for value in ("javascript:alert(1)", "data:text/html,bad", "https://user:secret@example.test/", "https://example.test/?access_token=fixture", "https://example.test/#refresh_token=fixture", "https://example.test/\npath"):
+            self.assertTrue(unsafe_json_links({"stories":[{"url":value}]}))
+        self.assertFalse(unsafe_json_links({"stories":[{"url":"https://example.test/article"},{"referenceUrl":""}]}))
+
 if __name__=="__main__":unittest.main()

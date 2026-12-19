@@ -1,7 +1,7 @@
 // Client-side presentation of the user's imported text. No private constants or network calls.
 const FIELD=/^([A-Za-z][A-Za-z0-9\s/()&'’.,–-]{0,90}):\s*(.*)$/;
 const isURL=s=>/^https:\/\/[^\s]+$/i.test(s);
-export function safeTravelLink(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+export function safeTravelLink(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&![...u.searchParams.keys(),...new URLSearchParams(u.hash.slice(1)).keys()].some(k=>/^(access_token|refresh_token|id_token|oauth_token|password|client_secret|signature|x-amz-signature)$/i.test(k))?u.href:''}catch{return ''}}
 const normalizeLabel=label=>{
  if(/^(login|username|user name|user id|uid)$/i.test(label))return 'Username / login';
  if(/password|\b2fa\b|\bfa\b|passcode|hint/i.test(label))return 'Password / authentication note';

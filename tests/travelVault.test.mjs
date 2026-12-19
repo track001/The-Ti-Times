@@ -14,6 +14,8 @@ test('Global Entry shows direct and associated fields, including unlabelled logi
  assert.equal(fields[1].label,'Login note / hint (as recorded)');
  assert.equal(safeTravelLink('javascript:alert(1)'),'');
  assert.equal(safeTravelLink('https://a:b@example.test/'),'');
+ assert.equal(safeTravelLink('https://example.test/?access_token=fixture'),'');
+ assert.equal(safeTravelLink('https://example.test/#refresh_token=fixture'),'');
 });
 test('vault encrypts with independent random salts and nonces, unlocks only with correct passphrase and account context',async()=>{
  const a=await sealTravelVault(text,pass,'fictional-owner','fictional-site');

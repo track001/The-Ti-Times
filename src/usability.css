@@ -1,0 +1,17 @@
+/* Shared reading and planning ergonomics; theme colors and component art stay intact. */
+html{scroll-padding-top:86px}
+#reading-start,main[data-topic] :is(h2,h3,summary,[id]){scroll-margin-top:8px}
+:where(main, .app, .edition-app) :is(a,button,summary,select,input,textarea):focus-visible{outline:2px solid var(--tab-accent,var(--ft-accent,#b7d0e8));outline-offset:3px}
+:where(main, .app, .edition-app) :is(input,select,textarea){max-width:100%;min-width:0}
+.gift-signin-dialog{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:719px){
+ html{scroll-padding-top:74px}
+ #reading-start,main[data-topic] :is(h2,h3,summary,[id]){scroll-margin-top:8px}
+ :where(main,.app,.edition-app) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea){font-size:16px}
+ :where(main,.app,.edition-app) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select){min-height:44px}
+ :where(.ft-root,.dining-card,.career-controls,.travel-search) button:not(.ft-map-choice),.desk-link-submit,.gift-signin-dialog button{min-height:44px}
+ :where(.ft-root,.travel-desk,.dining-card,.career-card) :is(summary,button,a){overflow-wrap:anywhere}
+ :where(.ft-root,.travel-desk) :is(.ft-actions,.travel-section-head){flex-wrap:wrap}
+ .ft-root .ft-flight-head{align-items:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.compact-nav-popover,.cam-nav-popover{animation:none!important;transition:none!important}}
