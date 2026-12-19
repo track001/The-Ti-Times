@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sealTravelVault,openTravelVault} from '../src/travelVault.js';
+import {parseTravelText,searchTravel} from '../src/travelSearch.js';
+import {combineTravelHits,safeTravelLink} from '../src/travelFields.js';
+const text='GLOBAL ENTRY\nUsername: sample@example.test\nfictional hint\nIncludes: TSA PreCheck\nMembership number / PASSID: EXAMPLE-ID\nExpiration Date: 2031-01-02\nhttps://ttp.dhs.gov/';
+const pass='fictional long passphrase fixture';
+test('Global Entry shows direct and associated fields, including unlabelled login hint',()=>{
+ const hits=combineTravelHits(searchTravel(parseTravelText(text),'global entry'));
+ assert.equal(hits.length,1);
+ const fields=hits[0].fields;
+ for(const value of ['sample@example.test','fictional hint','TSA PreCheck','EXAMPLE-ID','2031-01-02','https://ttp.dhs.gov/'])assert.ok(fields.some(f=>f.value===value),value);
+ assert.equal(fields[0].label,'Username / login');
+ assert.equal(fields[1].label,'Login note / hint (as recorded)');
+ assert.equal(safeTravelLink('javascript:alert(1)'),'');
+ assert.equal(safeTravelLink('https://a:b@example.test/'),'');
+});
+test('vault encrypts with independent random salts and nonces, unlocks only with correct passphrase and account context',async()=>{
+ const a=await sealTravelVault(text,pass,'fictional-owner','fictional-site');
+ const b=await sealTravelVault(text,pass,'fictional-owner','fictional-site');
+ assert.notEqual(a,b);
+ assert.notEqual(JSON.parse(a).salt,JSON.parse(b).salt);
+ assert.notEqual(JSON.parse(a).iv,JSON.parse(b).iv);
+ assert.ok(!a.includes('example.test')&&!a.includes(pass)&&!a.includes('EXAMPLE-ID'));
+ assert.equal(await openTravelVault(a,pass,'fictional-owner','fictional-site'),text);
+ await assert.rejects(openTravelVault(a,'incorrect long passphrase','fictional-owner','fictional-site'));
+ await assert.rejects(openTravelVault(a,pass,'different-owner','fictional-site'));
+ await assert.rejects(openTravelVault(a,pass,'fictional-owner','different-site'));
+ const tampered=JSON.parse(a);tampered.ciphertext=(tampered.ciphertext[0]==='A'?'B':'A')+tampered.ciphertext.slice(1);
+ await assert.rejects(openTravelVault(JSON.stringify(tampered),pass,'fictional-owner','fictional-site'));
+ await assert.rejects(sealTravelVault(text,'short','fictional-owner','fictional-site'));
+});

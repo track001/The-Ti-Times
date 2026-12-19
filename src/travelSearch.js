@@ -25,9 +25,14 @@ export function parseTravelText(text){
  const blocks=[];let block={title:'Travel information',aliases:'travel information',lines:[]};
  const flush=()=>{if(block.lines.length)blocks.push(block)};
  for(const line of lines){
-  const hit=CATEGORIES.find(c=>c[1].test(line));
-  const isHeading=!!hit&&line.length<=110&&!/https?:\/\/|@|\d{4,}|:\s*\S|\b(?:issued|expires|expiration date|date of birth)\s*:/i.test(line);
-  const labeledField=!!hit&&hit[0]!==block.title&&hit[1].exec(line)?.index<=12&&/:/.test(line)&&!/^https?:/i.test(line);
+  const label=line.match(/^([^:]{1,110}):\s*(.*)$/), candidate=label?label[1]:line;
+  const hit=CATEGORIES.find(c=>c[1].test(candidate));
+  const changed=!!hit&&hit[0]!==block.title;
+  // Inspect labels, never values: "Includes: TSA PreCheck" belongs to Global Entry.
+  // A loyalty-number label can be misnamed in an existing airline section; retain that section.
+  const explicit=/\b(?:airlines?|global entry|trusted traveler program|tsa precheck|drivers? licen[cs]e|driver.s licen[cs]e|passport information|priority pass login|capital one|concur)\b/i.test(candidate);
+  const isHeading=changed&&!label&&line.length<=110&&!/https?:\/\/|@|\d{4,}/i.test(line)&&hit[1].exec(candidate)?.index<=12&&(!/\b(?:number|account id|rewards id|passid|ktn)\b/i.test(candidate)||explicit||block.title==='Travel information');
+  const labeledField=changed&&!!label&&hit[1].exec(candidate)?.index<=12&&!/^https?$/i.test(candidate)&&(explicit||block.title==='Travel information')&&!/^includes?\b/i.test(candidate);
   if(isHeading||labeledField){flush();block={title:hit[0],aliases:hit[2],lines:[line]};}
   else if(block.lines.length>=35){flush();block={title:block.title,aliases:block.aliases,lines:[line]};}
   else block.lines.push(line);

@@ -131,6 +131,119 @@ def check_entertainment(page, width):
         assert positions["sameTop"] and positions["beside"], positions
     check_width(page, f"{width}px entertainment")
 
+def check_private_travel(browser, url, width):
+    # A fake account and fictional details; no real sign-in or network writes.
+    import base64
+    import json
+    import time
+    from datetime import datetime, timedelta, timezone
+    site = "ti" if TI else "solafliy"
+    key = "ti-flight-tracker" if TI else "solafliy:flight-tracker"
+    user = {"id": "00000000-0000-4000-8000-000000000001", "email": "fixture@example.test"}
+    claims = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time()) + 3600}).encode()).decode()
+    session = {"access_token": "fixture." + claims + ".fixture", "user": user}
+    start = datetime.now(timezone.utc) + timedelta(days=10)
+    flights = []
+    for i, (a, b) in enumerate([("COS", "ATL"), ("ATL", "FCO"), ("FCO", "CTA"), ("CTA", "FCO"), ("FCO", "ATL")]):
+        dep = start + timedelta(days=i)
+        flights.append({"id": "fixture-" + str(i), "number": "AF" + str(200+i), "from": a, "to": b,
+                        "departure": dep.isoformat(), "arrival": (dep + timedelta(hours=2)).isoformat(), "airline": "Fixture airline"})
+    note = "Fictional fixture note. " * 25
+    desk = {"version": 1, "trips": [{"id": "fixture", "name": "Long fictional itinerary name for a mobile wrapping check",
+            "traveler": "Fixture traveler", "status": "Booked", "bookingNote": note, "flights": flights}]}
+    rows = {key: json.dumps(desk)}
+    posts = []
+    context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce", device_scale_factor=1)
+    context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:" + site) + "," + json.dumps(json.dumps(session)) + ")")
+    def mock(route):
+        request = route.request
+        if ".supabase.co/" not in request.url:
+            route.abort()
+            return
+        headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+                   "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
+        if request.method == "OPTIONS":
+            route.fulfill(status=204, headers=headers)
+        elif "/auth/v1/user" in request.url:
+            route.fulfill(json=user, headers=headers)
+        elif "/rest/v1/newspaper_desk" in request.url and request.method == "GET":
+            route.fulfill(json=[{"item_key": k, "payload": {"value": v}} for k, v in rows.items()], headers=headers)
+        elif "/rest/v1/newspaper_desk" in request.url and request.method == "POST":
+            records = request.post_data_json
+            posts.extend(records)
+            for r in records:
+                rows[r["item_key"]] = r["payload"]["value"]
+            route.fulfill(status=201, body="", headers=headers)
+        else:
+            route.abort()
+    context.route("https://**/*", mock)
+    page = context.new_page()
+    page.set_default_timeout(8000)
+    try:
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        navigate(page, "Flight Tracker")
+        expect(page.locator(".ft-journey-route time")).to_have_count(10)
+        expect(page.locator(".ft-booking-details")).not_to_have_attribute("open", "")
+        expect(page.locator(".ft-booking-details p")).not_to_be_visible()
+        globe = page.locator(".ft-panel-section").filter(has=page.locator("summary > strong", has_text="Route globe"))
+        globe.locator(":scope > summary").click()
+        globe.get_by_role("button", name="By flight", exact=True).click()
+        choices = globe.locator(".ft-map-choice")
+        expect(choices).to_have_count(4)
+        globe.get_by_role("button", name=re.compile("^Show more flights")).click()
+        expect(choices).to_have_count(5)
+        assert choices.evaluate_all("""els => els.every(el => {
+            const r=el.getBoundingClientRect();
+            return [...el.querySelectorAll('b, small')].every(n=>{
+                const c=n.getBoundingClientRect();
+                return c.bottom<=r.bottom+1 && c.top>=r.top-1 && c.right<=r.right+1;
+            });
+        })"""), f"{width}px: flight selector text escapes its rows"
+        check_width(page, f"{width}px private flight tracker")
+        page.get_by_role("navigation", name="Flight Tracker sections").get_by_role("button", name="Travel information").click()
+        search = page.locator(".travel-search")
+        search.get_by_role("button", name="Set up private travel vault").click()
+        sample = "GLOBAL ENTRY\nUsername: fixture-login@example.test\nfictional hint\nMembership number / PASSID: SAMPLE-ID\nExpiration Date: 2031-01-02\nhttps://ttp.dhs.gov/"
+        phrase = "fixture only unique test passphrase"
+        search.get_by_label("Paste travel document").fill(sample)
+        search.get_by_label("Create a separate passphrase").fill(phrase)
+        search.get_by_label("Confirm passphrase").fill(phrase)
+        search.get_by_role("button", name="Encrypt & save vault").click()
+        expect(search.get_by_text("Encrypted vault saved and unlocked.")).to_be_visible()
+        assert key + "-travel-vault" in rows
+        assert "ciphertext" in rows[key + "-travel-vault"]
+        assert "fixture-login@example.test" not in json.dumps(posts)
+        assert phrase not in json.dumps(posts)
+        query = search.get_by_role("searchbox")
+        query.fill("global entry")
+        result = search.locator(".travel-private-result")
+        expect(result.get_by_text("fixture-login@example.test", exact=True)).to_be_visible()
+        expect(result.get_by_text("fictional hint", exact=True)).to_be_visible()
+        expect(result.get_by_role("link", name=re.compile("Official Global Entry login"))).to_be_visible()
+        check_width(page, f"{width}px private search results")
+        search.get_by_role("button", name="Lock", exact=True).click()
+        expect(result).to_have_count(0)
+        search.get_by_label("Vault passphrase").fill(phrase)
+        search.get_by_role("button", name="Unlock search").click()
+        expect(search.get_by_text("Vault unlocked.", exact=True)).to_be_visible()
+        query.fill("global entry")
+        expect(result.get_by_text("fixture-login@example.test", exact=True)).to_be_visible()
+        # Reload the page to prove hydration of ciphertext, not an in-memory-only search.
+        page.reload(wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        navigate(page, "Flight Tracker")
+        page.get_by_role("navigation", name="Flight Tracker sections").get_by_role("button", name="Travel information").click()
+        expect(search.get_by_text("Encrypted vault locked", exact=True)).to_be_visible()
+        search.get_by_label("Vault passphrase").fill(phrase)
+        search.get_by_role("button", name="Unlock search").click()
+        expect(search.get_by_text("Vault unlocked.", exact=True)).to_be_visible()
+        query.fill("global entry")
+        expect(result.get_by_text("fixture-login@example.test", exact=True)).to_be_visible()
+    finally:
+        context.close()
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -176,6 +289,13 @@ def main():
                     except Exception as exc:
                         failures.append(f"{width}px My Desk: {exc}")
                     context.close()
+                for width in (390, 1440):
+                    try:
+                        check_private_travel(browser, url, width)
+                        print(f"PASS {width}px private travel layout and encrypted vault", flush=True)
+                    except Exception as exc:
+                        failures.append(f"{width}px private travel: {exc}")
+                        print(f"FAIL {failures[-1]}", flush=True)
                 browser.close()
                 if failures:
                     raise AssertionError("\n".join(failures))

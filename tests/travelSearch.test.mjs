@@ -33,12 +33,13 @@ test('ticket notes round trip through itinerary normalization',()=>{
  const desk=normalizeDesk({...emptyDesk(),trips:[{id:'sample',flights:[f]}]});
  assert.deepEqual(desk.trips[0].flights[0].ticket,f.ticket);
 });
-test('private document text, query and results are not sent to persistence or API',()=>{
+test('private document text, passphrase, query and results are not sent to persistence or API',()=>{
  const s=readFileSync(new URL('../src/TravelDesk.jsx',import.meta.url),'utf8');
  assert.match(s,/privateIndex=\{owner,blocks\}/);
- assert.match(s,/a\.state!==\x27signed-in\x27\|\|a\.user\?\.id!==privateIndex\.owner/);
+ assert.match(s,/a\.state!==\x27signed-in\x27\|\|\(privateIndex\.owner&&a\.user\?\.id!==privateIndex\.owner\)/);
  assert.match(s,/function clear\(\)\{privateIndex=\{owner:null,blocks:\[\]\}/);
  assert.doesNotMatch(s,/\b(?:fetch|localStorage\.setItem|sessionStorage\.setItem|indexedDB)\s*\(/);
  const writes=[...s.matchAll(/accountStorage\.setItem\(([^)]+)\)/g)].map(m=>m[1]);
- assert.deepEqual(writes, ['key,next',"key,''"]);
+ assert.match(s,/const encrypted=await sealTravelVault\(text,secret,owner,vaultKey\)/);
+ assert.deepEqual(writes, ['key,next',"key,''",'vaultKey,encrypted',"vaultKey,''"]);
 });
