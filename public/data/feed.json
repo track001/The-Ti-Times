@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-19T06:00:33.604566+00:00",
-  "collectionStartedAt": "2026-12-19T06:00:18.104619+00:00",
-  "latestArticleAt": "2026-12-19T04:05:01+00:00",
+  "generatedAt": "2026-12-19T17:30:14.289439+00:00",
+  "collectionStartedAt": "2026-12-19T17:29:56.343402+00:00",
+  "latestArticleAt": "2026-12-19T15:26:32+00:00",
   "successfulSources": 86,
   "totalSources": 87,
   "failedSources": [
     "UKClimbing news"
   ],
-  "rawArticleCount": 1376,
-  "clusteredStoryCount": 1302,
+  "rawArticleCount": 1374,
+  "clusteredStoryCount": 1301,
   "storyCount": 59,
   "groupedStories": 7,
-  "duplicatesConsolidated": 74,
+  "duplicatesConsolidated": 73,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 20,
@@ -23,6 +23,73 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "source": "BleepingComputer",
+      "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-19T15:26:32+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+          "source": "BleepingComputer",
+          "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-19T15:26:32+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "Director Denis Villeneuve’s planned promotional appearances in Beijing on Monday and Tuesday have been scrapped amid mounting political fallout over the revelation that one of…",
+      "category": "Entertainment",
+      "published": "2026-12-19T12:48:09+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "Director Denis Villeneuve’s planned promotional appearances in Beijing on Monday and Tuesday have been scrapped amid mounting political fallout over the revelation that one of…",
+          "category": "Entertainment",
+          "published": "2026-12-19T12:48:09+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "dune"
+    },
+    {
+      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "source": "The Hacker News",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-19T06:49:06+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+          "source": "The Hacker News",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-19T06:49:06+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
     {
       "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
       "url": "https://climbingbusinessjournal.com/la28-selects-ep-climbing-as-la28-preferred-supplier-for-the-olympic-and-paralympic-games/",
@@ -85,6 +152,31 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Miike Takashi, Sato Sakichi’s Amnesia Crime-Comedy ‘The Chain of Roses’ Boarded by Low Light Films, Clip Unveiled (EXCLUSIVE)",
+      "url": "https://variety.com/2026/film/news/miike-takashi-sato-sakichi-chain-of-roses-sales-clip-1236977982/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Japanese filmmaker Miike Takashi (“Audition,” “13 Assassins”) takes a substantial acting role in Sato Sakichi’s “The Chain of Roses,” and he appears in a new…",
+      "category": "Entertainment",
+      "published": "2026-12-19T03:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Miike Takashi, Sato Sakichi’s Amnesia Crime-Comedy ‘The Chain of Roses’ Boarded by Low Light Films, Clip Unveiled (EXCLUSIVE)",
+          "url": "https://variety.com/2026/film/news/miike-takashi-sato-sakichi-chain-of-roses-sales-clip-1236977982/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Japanese filmmaker Miike Takashi (“Audition,” “13 Assassins”) takes a substantial acting role in Sato Sakichi’s “The Chain of Roses,” and he appears in a new…",
+          "category": "Entertainment",
+          "published": "2026-12-19T03:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "amnesia boarded chain clip comedy crime exclusive light low miike roses sakichi sato takashi"
     },
     {
       "title": "Faster alerts aren’t enough for federal cyber defense",
@@ -238,31 +330,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Paul Giamatti to Receive Chairman’s Award at Palm Springs International Film Festival (Exclusive)",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/paul-giamatti-receive-chairmans-award-psiff-2027-1236779437/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "The actor is on the Oscar campaign trail for his performance in Jesse Eisenberg's 'The Debut.'",
-      "category": "Entertainment",
-      "published": "2026-12-18T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Paul Giamatti to Receive Chairman’s Award at Palm Springs International Film Festival (Exclusive)",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/paul-giamatti-receive-chairmans-award-psiff-2027-1236779437/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "The actor is on the Oscar campaign trail for his performance in Jesse Eisenberg's 'The Debut.'",
-          "category": "Entertainment",
-          "published": "2026-12-18T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "award chairman exclusive festival giamatti international palm paul receive springs"
-    },
-    {
       "title": "James Marsden Shares ‘Avengers: Doomsday’ Set Photos: ‘Proud to Bring Cyclops Back’ 26 Years After Debuting in First ‘X-Men’ Movie",
       "url": "https://variety.com/2026/film/news/james-marsden-avengers-doomsday-cyclops-x-men-1236978808/",
       "source": "Variety",
@@ -342,31 +409,6 @@
       "sourceCount": 2,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "demo extra fate ps5 today"
-    },
-    {
-      "title": "Will Smith Opens Up on AI, “Sketchy Press” and Why Jada Pinkett Smith is “Greatest Partner” During Revealing 90-Minute Interview With His Brother",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/will-smith-interview-brother-harry-youtube-series-fear-family-1236779910/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "For 'The Creative Executive,' the Oscar winner dishes on fear, family, perfectionist tendencies and rising to box office challenges: \"I want a $200 million movie…",
-      "category": "Entertainment",
-      "published": "2026-12-18T12:16:12+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Will Smith Opens Up on AI, “Sketchy Press” and Why Jada Pinkett Smith is “Greatest Partner” During Revealing 90-Minute Interview With His Brother",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/will-smith-interview-brother-harry-youtube-series-fear-family-1236779910/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "For 'The Creative Executive,' the Oscar winner dishes on fear, family, perfectionist tendencies and rising to box office challenges: \"I want a $200 million movie…",
-          "category": "Entertainment",
-          "published": "2026-12-18T12:16:12+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "brother during greatest his interview jada minute opens partner pinkett press revealing sketchy smith"
     },
     {
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
@@ -613,27 +655,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Germany sends Android device alerts to Keenadu malware victims",
-      "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
-      "source": "BleepingComputer",
-      "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T17:32:37+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Germany sends Android device alerts to Keenadu malware victims",
-          "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
-          "source": "BleepingComputer",
-          "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T17:32:37+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
       "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
       "source": "Xbox Wire",
@@ -706,27 +727,6 @@
           "category": "Finance",
           "published": "2026-12-17T16:00:00+00:00",
           "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-      "source": "The Hacker News",
-      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T14:24:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-          "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-          "source": "The Hacker News",
-          "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T14:24:20+00:00",
-          "priority": "informational"
         }
       ],
       "sourceCount": 1
