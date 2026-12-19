@@ -4,7 +4,7 @@ const foundations=[
  ['Identity and privacy','A01, A07','Google sign-in uses a short-lived authorization code and PKCE. The database independently checks record ownership; shared restaurant plans are restricted to approved members. Optional Google services require separate consent.'],
  ['Safe browser configuration','A02, A05','A Content Security Policy limits script, frame, and network destinations. Text is rendered as data, and outgoing links reject credential-bearing URLs where applicable.'],
  ['Software supply chain','A03, A08','Locked dependencies, pinned Actions, limited workflow permissions, Dependabot, and recurring audits make updates reproducible and detect vulnerable components.'],
- ['Encryption and data minimization','A04, A06','HTTPS protects requests in transit. The travel vault and private diary encrypt their contents in the browser using AES-GCM and separate passphrase-derived keys. Only ciphertext is saved; locking clears readable contents from the interface.'],
+ ['Encryption and data minimization','A04, A06','HTTPS protects requests in transit. The travel vault and private journal encrypt their contents in the browser using AES-GCM and separate passphrase-derived keys. Only ciphertext is saved; locking clears readable contents from the interface.'],
  ['Monitoring and reliability','A09, A10','CodeQL, public-content scans, unit tests, and responsive browser checks catch common regressions. Expired or unrequested sign-in callbacks are rejected, and retrieval failures preserve last known dated information.'],
 ];
 export default function SecurityOverview({accent,repository}){
