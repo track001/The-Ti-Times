@@ -8,7 +8,7 @@ export function tripDates(trip){
  const start=[firstFlight,validDate(trip.startDate)].filter(Boolean).sort()[0];
  const end=[lastFlight,validDate(trip.endDate)].filter(Boolean).sort().at(-1);
  if(!start||!end)return null;
- const format=(s,showYear)=>s.slice(5,10).replace('-','/')+(showYear?'/'+s.slice(2,4):'')+' ('+new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z')).toUpperCase()+')';
+ const format=(s,showYear)=>s.slice(5,10).replace('-','/')+(showYear?'/'+s.slice(2,4):'')+' ('+new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z'))+')';
  const days=Math.round((Date.parse(end)-Date.parse(start))/86400000)+1,cross=start.slice(0,4)!==end.slice(0,4);
  return {start,end,days:Math.max(1,days),label:format(start,cross)+' to '+format(end,cross)};
 }

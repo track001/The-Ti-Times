@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {parseTravelText,searchTravel,searchReference} from '../src/travelSearch.js';
+import {normalizeTicket,suggestedTicket} from '../src/ticketNotes.js';
+import {normalizeDesk,emptyDesk} from '../src/flightTrackerLogic.js';
+const sample='DELTA AIRLINES\nUsername: fictional@example.test\nSkyMiles: TEST-ACCOUNT\nHint: fictional clue\nPASSPORT INFORMATION\nName: Example Person\nExpiration: 1 Jan 2030\nIssued: 1 Jan 2020\nPRIORITY PASS LOGIN\nMember ID: SAMPLE-ID';
+test('search finds program synonyms, private labels and dates',()=>{
+ const blocks=parseTravelText(sample);
+ assert.equal(searchTravel(blocks,'delta username').length,1);
+ assert.match(searchTravel(blocks,'skymiles')[0].lines.join(' '),/TEST-ACCOUNT/);
+ assert.match(searchTravel(blocks,'passport expiration')[0].lines.join(' '),/2030/);
+ assert.match(searchTravel(blocks,'passport issuance')[0].lines.join(' '),/2020/);
+ assert.equal(searchTravel(blocks,'priority pass').length,1);
+ assert.deepEqual(searchTravel(blocks,''),[]);
+ assert.deepEqual(searchTravel(blocks,'missing'),[]);
+ assert.equal(searchTravel(parseTravelText('PASSPORT INFORMATION\nDriver’s License: EXAMPLE\nExpiration: 2030'),'drivers license')[0].title,'Driver’s license');
+});
+test('search filters official directory using all query words',()=>{
+ const refs=[{search:'Delta SkyMiles username'},{search:'United MileagePlus username'}];
+ assert.deepEqual(searchReference(refs,'delta username'),[refs[0]]);
+});
+test('airline and fare suggestions are conditional, not confirmation',()=>{
+ assert.match(suggestedTicket({number:'XZ123'},'Basic / Light').bags,/underseat/);
+ assert.match(suggestedTicket({number:'AF123'},'Basic / Light').requirements,/Codeshare/);
+ assert.match(suggestedTicket({number:'SQ123'}).bags,/7 kg/);
+ assert.equal(normalizeTicket({confirmed:true}).confirmed,false);
+ assert.equal(normalizeTicket({fare:'Economy / Main',bags:'One 23 kg bag',confirmed:true}).confirmed,true);
+ assert.equal(normalizeTicket({fare:'invalid',bags:'x'.repeat(400)}).bags.length,240);
+});
+test('ticket notes round trip through itinerary normalization',()=>{
+ const f={id:'mock',number:'DL90',from:'COS',to:'ATL',departure:'2027-01-02T12:00:00Z',arrival:'2027-01-02T15:00:00Z',ticket:{fare:'Economy / Main',bags:'1 bag',requirements:'Check transfer',confirmed:true}};
+ const desk=normalizeDesk({...emptyDesk(),trips:[{id:'sample',flights:[f]}]});
+ assert.deepEqual(desk.trips[0].flights[0].ticket,f.ticket);
+});
+test('private document text, query and results are not sent to persistence or API',()=>{
+ const s=readFileSync(new URL('../src/TravelDesk.jsx',import.meta.url),'utf8');
+ assert.match(s,/privateIndex=\{owner,blocks\}/);
+ assert.match(s,/a\.state!==\x27signed-in\x27\|\|a\.user\?\.id!==privateIndex\.owner/);
+ assert.match(s,/function clear\(\)\{privateIndex=\{owner:null,blocks:\[\]\}/);
+ assert.doesNotMatch(s,/\b(?:fetch|localStorage\.setItem|sessionStorage\.setItem|indexedDB)\s*\(/);
+ const writes=[...s.matchAll(/accountStorage\.setItem\(([^)]+)\)/g)].map(m=>m[1]);
+ assert.deepEqual(writes, ['key,next',"key,''"]);
+});

@@ -95,3 +95,23 @@
 .ft-globe.ft-world-map:active{cursor:default}
 .ft-world-label{text-align:center}
 @media(max-width:520px){.ft-root .ft-multi-globe .ft-globe{max-height:280px}.ft-map-trip-list{grid-template-columns:1fr}.ft-map-mode button,.ft-share .ft-actions button{flex:1 1 auto}.ft-share-status{flex-basis:100%}}
+
+/* Quiet travel itinerary: light dividers and compact typography, not a wall of cards. */
+.ft-root{gap:12px}
+.ft-root .ft-countdown-single{border:0;border-left:2px solid var(--ft-accent);box-shadow:none;border-radius:6px;padding:14px 18px;min-height:0;background:color-mix(in srgb,var(--ft-panel) 82%,transparent)}
+.ft-root .ft-countdown-right>strong{font-size:clamp(1.4rem,3vw,2rem)}
+.ft-root .ft-panel-section{border:0;border-bottom:1px solid #ffffff24;background:color-mix(in srgb,var(--ft-panel) 78%,transparent);border-radius:7px}
+.ft-root .ft-panel-section[open]{box-shadow:none;border:0;border-bottom:1px solid #ffffff24}
+.ft-root .ft-panel-section>summary{padding:12px 14px;min-height:44px}
+.ft-root .ft-panel-section>summary strong{font-size:.97rem}
+.ft-root .ft-flights{grid-template-columns:1fr;gap:0}
+.ft-root .ft-flights .ft-flight{border:0;border-bottom:1px solid #ffffff1f;border-radius:0;background:transparent;box-shadow:none;padding:12px 0;gap:8px}
+.ft-root .ft-flights .ft-flight:last-child{border-bottom:0}
+.ft-root .ft-flights .ft-flight.ft-selected{border-left:2px solid var(--ft-accent);padding-left:10px}
+.ft-root .ft-flight-head button{font-size:.78rem;padding:5px 10px}
+.ft-root .ft-flight .ft-route{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr)}
+.ft-root .ft-flight .ft-route b{font-size:clamp(1.3rem,3vw,1.7rem)}
+.ft-root .ft-flight details>summary{font-size:.82rem;padding:3px 0}
+.ft-root .ft-layover{border:0;border-bottom:1px solid #ffffff20;border-radius:0;box-shadow:none;background:transparent;padding:12px 0;gap:5px}
+.ft-root .ft-trip-choice{gap:6px}
+@media(max-width:580px){.ft-root .ft-countdown-single{padding:12px}.ft-root .ft-countdown-single .ft-countdown-nav{gap:8px}.ft-root .ft-flight-head{gap:6px}.ft-root .ft-flight .ft-route small{font-size:.72rem}}

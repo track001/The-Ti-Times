@@ -1,15 +1,37 @@
-.ft-root .travel-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:0}
-.ft-root .travel-tabs button[aria-pressed=true]{border-color:var(--ft-accent);color:var(--ft-accent);background:color-mix(in srgb,var(--ft-accent) 12%,var(--ft-panel))}
-.travel-desk,.travel-section,.travel-airport{display:grid;gap:12px;min-width:0}
-.travel-section{margin-top:8px}.travel-airport h4{font-size:.9rem;letter-spacing:.05em;margin:5px 0 0;color:var(--ft-accent)}
-.travel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;align-items:stretch}
-.ft-root .travel-grid>.ft-card{display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}.travel-grid .ft-actions{margin-top:auto}
-.travel-airline small,.travel-leg small{display:block;margin-top:4px}.travel-rating{color:var(--ft-accent)}.travel-doc{border-color:color-mix(in srgb,var(--ft-accent) 40%,transparent)!important}
-.travel-doc-form,.travel-fields,.travel-resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end}
-.travel-doc-form label,.travel-doc-form small{grid-column:1/-1}.travel-doc-form button{justify-self:start}
+.ft-root .travel-tabs{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid #ffffff20;padding:0}
+.ft-root .travel-tabs button{border:0;background:transparent;border-radius:0;padding:11px 3px;border-bottom:2px solid transparent;font-weight:500}
+.ft-root .travel-tabs button[aria-pressed=true]{border-bottom-color:var(--ft-accent);color:var(--ft-accent)}
+.travel-desk{display:grid;gap:22px;min-width:0}
+.travel-search,.travel-trip{min-width:0;display:grid;gap:10px;padding:clamp(12px,2vw,18px);background:color-mix(in srgb,var(--ft-panel) 84%,transparent);border-radius:10px}
+.travel-search-head,.travel-search-tools,.travel-section-head,.travel-result>div,.travel-site-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-width:0}
+.travel-search-head h3,.travel-section-head h3{font-size:1.15rem;letter-spacing:.01em}
+.travel-search input[type=search]{font-size:1rem;padding:12px 14px;border-radius:8px;border-color:color-mix(in srgb,var(--ft-accent) 40%,transparent);background:color-mix(in srgb,var(--ft-panel) 90%,black)}
+.travel-search-tools small{flex:1 1 155px}.travel-search-tools button,.ticket-edit,.travel-result button{font-size:.8rem;padding:5px 9px}
+.travel-import,.travel-doc-form,.travel-results,.travel-link-settings[open],.ticket-note-form,.travel-disclosure-body{display:grid;gap:10px;min-width:0}
+.travel-import,.travel-results{border-top:1px solid #ffffff18;padding-top:10px}
+.travel-result,.travel-site-row{border-bottom:1px solid #ffffff15;padding:9px 0;overflow-wrap:anywhere}
+.travel-result pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 3px;padding:12px;background:#ffffff07;border-radius:7px;font:inherit;font-size:.9rem;line-height:1.6}
+.travel-result small,.travel-site-row small,.travel-lounge-row small,.travel-ticket-route small{display:block;opacity:.78}
+.travel-link-settings summary{font-size:.8rem;opacity:.85;cursor:pointer}
+.travel-ticket-list{display:grid;gap:0;min-width:0}
+.travel-ticket-row{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;padding:12px 0;border-bottom:1px solid #ffffff1b}
+.travel-ticket-row:last-child{border-bottom:none}
+.ticket-notes{display:grid;gap:4px;min-width:0;padding-top:6px;border-top:1px solid #ffffff14;overflow-wrap:anywhere}
+.travel-ticket-row .ticket-notes{border-top:0;padding-top:0}
+.ticket-note-head{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.ticket-fare{color:var(--ft-accent);font-size:.78rem;font-weight:600}.ticket-note-head .ticket-edit{margin-left:auto;background:transparent;border:0;color:var(--ft-accent);text-decoration:underline;text-underline-offset:3px}
+.ticket-notes p{font-size:.9rem;line-height:1.4}.ticket-notes small{font-size:.77rem}
+.ticket-note-form{padding:8px 0}.ticket-note-form textarea{resize:vertical}.ticket-note-form .ticket-confirm{display:flex;align-items:center;gap:8px}
+.travel-disclosure{border-bottom:1px solid #ffffff22;border-radius:0;background:transparent;padding:0 9px 12px;min-width:0}
+.travel-disclosure>summary{cursor:pointer;font-size:1rem;font-weight:600;padding:7px 0;list-style:revert}.travel-disclosure>summary small{font-size:.8rem;opacity:.65;font-weight:400;margin-left:8px}
+.travel-airport{display:grid;gap:5px}.travel-airport h4{font-size:.8rem;letter-spacing:.05em;margin:6px 0 0;color:var(--ft-accent)}
+.travel-lounge-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,140px);gap:12px;border-bottom:1px solid #ffffff15;padding:9px 0}
+.travel-lounge-row p,.travel-risk p{font-size:.85rem}.travel-lounge-row>div:last-child{display:grid;align-content:start;gap:5px;justify-items:end;text-align:right}
+.travel-rating{color:var(--ft-accent);font-size:.85rem}.travel-resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.travel-risk{padding:9px 0;border-bottom:1px solid #ffffff15}
 .travel-desk label{display:grid;gap:5px;min-width:0}.travel-desk input,.travel-desk select{min-width:0;width:100%;max-width:100%}
-.travel-leg-list{display:grid;gap:8px}.travel-leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:10px;align-items:center;padding:10px;border:1px solid #ffffff20;border-radius:10px}
-.travel-total,.travel-risk{padding:12px;border-radius:10px;background:#ffffff08;display:grid;gap:4px}.travel-total strong{color:var(--ft-accent)}
-.travel-directory summary{font-weight:600;cursor:pointer}.travel-directory[open]>summary{margin-bottom:12px}
-.travel-desk .ft-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-@media(max-width:650px){.travel-leg{grid-template-columns:1fr}.travel-grid{grid-template-columns:1fr}.travel-desk .ft-actions a{overflow-wrap:anywhere}.travel-doc-form button{justify-self:stretch}.travel-tabs button{flex:1}}
+.travel-desk .ft-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.travel-section-head label{flex:0 1 280px}
+@media(max-width:650px){.travel-ticket-row{grid-template-columns:1fr;gap:5px}.travel-ticket-row .ticket-notes{padding-bottom:4px}.travel-lounge-row{grid-template-columns:1fr}.travel-lounge-row>div:last-child{justify-items:start;text-align:left;display:flex;flex-wrap:wrap}.travel-section-head label{flex:1 1 100%}.travel-search-tools button{flex:1 1 auto}.travel-desk{gap:16px}}
+
+.travel-desk .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
