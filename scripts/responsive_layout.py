@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT.name if ROOT.name in ("The-Ti-Times", "The-Solafliy-Times") else os.environ["GITHUB_REPOSITORY"].split("/")[-1]
 TI = SITE == "The-Ti-Times"
 TI_ROUTES = ["Feed", "Current Events", "Flight Tracker", "Cyber & Tech", "AI & Emerging Technology",
-             "DoD · Space & Cyber", "Space & Aviation", "Climbing", "Learning", "ADHD", "Finance",
+             "DoD · Space & Cyber", "Space & Aviation", "Climbing", "Learning", "Wellbeing", "Finance",
              "Restaurants of the Week", "Entertainment", "Whiteboard", "Art Gallery", "Career",
              "Systems Engineering", "Technical Overview"]
 CAM_ROUTES = ["Overview", "Current Events", "Digital Signal Processing", "Electrical Engineering",
@@ -305,6 +305,110 @@ def check_auth_navigation(browser, url):
         context.close()
 
 
+def check_private_diary(browser, url, width):
+    import base64
+    import json
+    import time
+    from urllib.parse import urlsplit, parse_qs
+    user = {"id": "00000000-0000-4000-8000-000000000002", "email": "diary-fixture@example.test"}
+    claims = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time()) + 3600}).encode()).decode()
+    session = {"access_token": "fixture." + claims + ".fixture", "user": user}
+    rows = {}
+    posts = []
+    passphrase = "fictional diary test phrase 2026"
+    note = "A fictional reflection for the responsive diary check."
+    context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce",
+                                  device_scale_factor=1, permissions=["clipboard-read", "clipboard-write"])
+    context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:ti") + "," + json.dumps(json.dumps(session)) + ")")
+    def mock(route):
+        req = route.request
+        if ".supabase.co/" not in req.url:
+            route.abort()
+            return
+        headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+                   "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
+        if req.method == "OPTIONS":
+            route.fulfill(status=204, headers=headers)
+        elif "/auth/v1/user" in req.url:
+            route.fulfill(json=user, headers=headers)
+        elif "/rest/v1/newspaper_desk" in req.url:
+            if req.method == "GET":
+                route.fulfill(json=[{"item_key": k, "payload": {"value": v}} for k, v in rows.items()], headers=headers)
+            elif req.method == "POST":
+                records = req.post_data_json
+                posts.extend(records)
+                for r in records:
+                    rows[r["item_key"]] = r["payload"]["value"]
+                route.fulfill(status=201, body="", headers=headers)
+            elif req.method == "DELETE":
+                key = parse_qs(urlsplit(req.url).query)["item_key"][0].removeprefix("eq.")
+                rows.pop(key, None)
+                route.fulfill(status=204, headers=headers)
+            else:
+                route.abort()
+        else:
+            route.abort()
+    context.route("https://**/*", mock)
+    page = context.new_page()
+    page.set_default_timeout(10000)
+    try:
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        navigate(page, "Wellbeing")
+        page.get_by_role("heading", name="Create your private diary").wait_for()
+        check_width(page, f"{width}px diary setup")
+        page.get_by_label("Diary passphrase", exact=True).fill(passphrase)
+        page.get_by_label("Confirm passphrase").fill(passphrase)
+        page.get_by_role("button", name="Create encrypted diary").click()
+        page.get_by_label("Your thoughts").fill(note)
+        page.get_by_role("button", name="Save entry", exact=True).click()
+        expect(page.locator(".diary-entry")).to_have_count(1)
+        assert len(posts) >= 2, "Diary was not saved"
+        assert all(note not in json.dumps(r) and passphrase not in json.dumps(r) for r in posts), "Plaintext diary data persisted"
+        assert all("ciphertext" in json.loads(r["payload"]["value"]) for r in posts)
+        check_width(page, f"{width}px diary entry")
+        page.get_by_role("button", name="Copy with time").click()
+        expect(page.get_by_text("Copied with its original timestamp. Nothing has been sent.")).to_be_visible()
+        clipboard = page.evaluate("navigator.clipboard.readText()")
+        assert note in clipboard and "Relationship" in clipboard and "202" in clipboard
+        timestamp = page.locator(".diary-entry time").get_attribute("datetime")
+        page.get_by_role("button", name="Edit", exact=True).click()
+        page.get_by_label("Your thoughts").fill(note + " Edited.")
+        page.get_by_role("button", name="Save changes").click()
+        expect(page.locator(".diary-full-text")).to_contain_text("Edited.")
+        assert page.locator(".diary-entry time").get_attribute("datetime") == timestamp
+        page.get_by_label("Search diary entries").fill("unmatched query")
+        expect(page.get_by_text("No matching entries.")).to_be_visible()
+        page.get_by_label("Search diary entries").fill("fictional")
+        expect(page.locator(".diary-entry")).to_have_count(1)
+        page.get_by_role("button", name="ADHD & OCD", exact=True).click()
+        check_width(page, f"{width}px ADHD & OCD subtab")
+        page.get_by_role("button", name="Diary", exact=True).click()
+        expect(page.locator(".diary-entry")).to_have_count(1)
+        page.get_by_role("button", name=re.compile("^My Desk")).first.click()
+        page.locator(".diary-desk > summary").click()
+        expect(page.locator(".diary-entry")).to_have_count(1)
+        page.get_by_role("button", name="Lock", exact=True).click()
+        expect(page.locator(".diary-entry")).to_have_count(0)
+        page.get_by_label("Diary passphrase", exact=True).fill(passphrase)
+        page.get_by_role("button", name="Unlock diary").click()
+        expect(page.locator(".diary-entry")).to_have_count(1)
+        page.get_by_role("button", name="Open Wellbeing").click()
+        page.reload(wait_until="domcontentloaded")
+        navigate(page, "Wellbeing")
+        expect(page.get_by_role("heading", name="Unlock your diary")).to_be_visible()
+        page.get_by_label("Diary passphrase", exact=True).fill(passphrase)
+        page.get_by_role("button", name="Unlock diary").click()
+        expect(page.locator(".diary-entry")).to_have_count(1)
+        page.on("dialog", lambda d: d.accept())
+        page.get_by_role("button", name="Delete", exact=True).click()
+        expect(page.locator(".diary-entry")).to_have_count(0)
+        assert len(rows) == 1 and "ti-private-diary-vault" in rows
+        assert page.evaluate("() => !JSON.stringify(localStorage).includes('fictional reflection') && !JSON.stringify(sessionStorage).includes('fictional reflection')")
+    finally:
+        context.close()
+
+
 def check_nav_disclosure(page):
     nav = page.get_by_role("navigation", name="Newspaper sections")
     trigger = nav.get_by_role("button", name=re.compile(r"^More$|more topics", re.I))
@@ -377,6 +481,14 @@ def main():
                     except Exception as exc:
                         failures.append(f"{width}px private travel: {exc}")
                         print(f"FAIL {failures[-1]}", flush=True)
+                if TI:
+                    for width in (390, 1440):
+                        try:
+                            check_private_diary(browser, url, width)
+                            print(f"PASS {width}px encrypted diary lifecycle", flush=True)
+                        except Exception as exc:
+                            failures.append(f"{width}px encrypted diary: {exc}")
+                            print(f"FAIL {failures[-1]}", flush=True)
                 try:
                     check_auth_navigation(browser, url)
                     print("PASS mobile PKCE authorization-code redirect", flush=True)

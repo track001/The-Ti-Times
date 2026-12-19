@@ -1,0 +1,171 @@
+import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {BookOpen,Brain,Lock,LockKeyhole,Plus,Search,Copy,PenLine,Trash2,RefreshCw} from 'lucide-react';
+import ADHD from './ADHD.jsx';
+import {subscribeAccount,getAccountSnapshot,signIn,loadDiaryRecords,createDiaryVaultRecord,saveDiaryRecord,deleteDiaryRecord} from './accountStorage.js';
+import {VAULT_KEY,ENTRY_PREFIX,CATEGORIES,MAX_NOTE,createDiaryVault,unlockDiaryVault,makeEntry,encryptDiaryEntry,decryptDiaryEntry,formatDiaryTime,copyEntryText,filterEntries} from './diaryVault.js';
+import './diary.css';
+
+// A single unlocked session is shared by Wellbeing and My Desk. Never persist a key or note.
+let memory={context:null,entries:[],revision:0};
+const listeners=new Set();
+const getMemory=()=>memory;
+const subscribe=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
+function publish(context,entries){memory={context,entries,revision:memory.revision+1};for(const fn of listeners)fn()}
+function lockDiary(){publish(null,[])}
+const ownerIs=owner=>getAccountSnapshot().state==='signed-in'&&getAccountSnapshot().user?.id===owner;
+subscribeAccount(()=>{if(memory.context&&!ownerIs(memory.context.owner))lockDiary()});
+window.addEventListener('pagehide',lockDiary);
+async function decodeRecords(context,records){
+ return Promise.all(records.filter(r=>r.key.startsWith(ENTRY_PREFIX)).map(r=>decryptDiaryEntry(context,r.key,r.value)));
+}
+function useMounted(){
+ const mounted=useRef(false);
+ useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[]);
+ return mounted;
+}
+
+function DiaryGate({owner}){
+ const [status,setStatus]=useState('loading'),[pass,setPass]=useState(''),[confirmPass,setConfirm]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const mounted=useMounted();
+ const operation=useRef(0);
+ async function inspect(){
+  const id=++operation.current;
+  setStatus('loading');setError('');
+  try{
+   const records=await loadDiaryRecords(owner);
+   if(!mounted.current||id!==operation.current||!ownerIs(owner))return;
+   if(records.some(r=>r.key===VAULT_KEY))setStatus('unlock');
+   else if(records.length){setStatus('blocked');setError('The diary key record is missing. Existing entries have not been changed.')}
+   else setStatus('create');
+  }catch{if(mounted.current&&id===operation.current){setStatus('blocked');setError('Could not load your private diary. Retry before creating or unlocking it.')}}
+ }
+ useEffect(()=>{inspect();return()=>{operation.current++}},[owner]);
+ useEffect(()=>{const clear=()=>{operation.current++;setPass('');setConfirm('');setBusy(false)};window.addEventListener('pagehide',clear);return()=>window.removeEventListener('pagehide',clear)},[]);
+ async function submit(event){
+  event.preventDefault();if(busy)return;
+  if(pass.length<12||pass.length>256){setError('Choose a passphrase of at least 12 characters.');return}
+  if(status==='create'&&pass!==confirmPass){setError('The passphrases do not match.');return}
+  const secret=pass,id=++operation.current,revision=memory.revision;
+  setPass('');setConfirm('');setBusy(true);setError('');
+  const active=()=>mounted.current&&id===operation.current&&ownerIs(owner)&&memory.revision===revision;
+  try{
+   const records=await loadDiaryRecords(owner);
+   if(!active())return;
+   const marker=records.find(r=>r.key===VAULT_KEY);
+   let context,entries;
+   if(status==='create'){
+    if(marker||records.length){setStatus('unlock');setError('A diary already exists. Unlock it with its original passphrase.');return}
+    const created=await createDiaryVault(secret,owner);
+    if(!active())return;
+    await createDiaryVaultRecord(owner,created.value);
+    context=created.context;entries=[];
+   }else{
+    if(!marker)throw Error('Missing diary');
+    context=await unlockDiaryVault(marker.value,secret,owner);
+    entries=await decodeRecords(context,records);
+   }
+   if(active())publish(context,entries);
+  }catch{if(active())setError(status==='create'?'Could not create your diary. Retry to check whether a vault already exists.':'Could not unlock the diary. Check your passphrase, or retry if the connection failed.')}
+  finally{if(mounted.current&&id===operation.current)setBusy(false)}
+ }
+ return <section className="diary-gate" aria-label="Encrypted diary access">
+  <LockKeyhole size={24} aria-hidden="true"/><h3>{status==='create'?'Create your private diary':status==='unlock'?'Unlock your diary':'Private diary'}</h3>
+  {status==='loading'?<p role="status">Checking your account…</p>:status==='blocked'?<button type="button" onClick={inspect}>Retry</button>:<form onSubmit={submit} className="diary-gate-form" autoComplete="off">
+   <p>{status==='create'?'Choose a separate passphrase. Your entries are encrypted before they leave this browser. There is no passphrase recovery, so keep it somewhere safe.':'Unlock once for this browser tab. The same diary is available in My Desk.'}</p>
+   <label htmlFor="diary-pass">Diary passphrase</label><input id="diary-pass" type="password" maxLength={256} minLength={12} autoComplete={status==='create'?'new-password':'off'} value={pass} onChange={e=>setPass(e.target.value)} required disabled={busy}/>
+   {status==='create'&&<><label htmlFor="diary-confirm">Confirm passphrase</label><input id="diary-confirm" type="password" maxLength={256} minLength={12} autoComplete="new-password" value={confirmPass} onChange={e=>setConfirm(e.target.value)} required disabled={busy}/></>}
+   <button type="submit" disabled={busy}>{busy?'Working…':status==='create'?'Create encrypted diary':'Unlock diary'}</button>
+   {status==='create'&&<button type="button" disabled={busy} onClick={inspect}>Check for an existing diary</button>}
+  </form>}
+  {error&&<p className="diary-feedback" role="alert">{error}</p>}
+ </section>
+}
+
+function DiaryUnlocked({context,entries}){
+ const owner=context.owner,mounted=useMounted();
+ const [draft,setDraft]=useState(''),[category,setCategory]=useState('Relationship'),[editing,setEditing]=useState(null),[query,setQuery]=useState(''),[filter,setFilter]=useState('All'),[busy,setBusy]=useState(false),[feedback,setFeedback]=useState(''),[error,setError]=useState('');
+ const [expanded,setExpanded]=useState(()=>new Set());
+ const editor=useRef(null);
+ const active=()=>mounted.current&&memory.context===context&&ownerIs(owner);
+ function message(text){setFeedback(text);setError('')}
+ function fail(text){setError(text);setFeedback('')}
+ function cancel(){setEditing(null);setDraft('')}
+ async function save(event){
+  event.preventDefault();if(busy||!draft.trim())return;
+  setBusy(true);setError('');setFeedback('');
+  try{
+   const entry=makeEntry(draft,category,editing);
+   const value=await encryptDiaryEntry(context,entry);
+   if(!active())return;
+   await saveDiaryRecord(owner,entry.id,value);
+   if(!active())return;
+   publish(context,[entry,...memory.entries.filter(e=>e.id!==entry.id)]);
+   setExpanded(old=>new Set([...old,entry.id]));setQuery('');setFilter('All');cancel();message('Saved to your private diary and My Desk.');
+  }catch{if(active())fail('Could not save this entry. Your draft is still here; try again.')}
+  finally{if(active())setBusy(false)}
+ }
+ async function refresh(){
+  if(busy)return;
+  setBusy(true);setError('');setFeedback('');
+  try{
+   const records=await loadDiaryRecords(owner);
+   const marker=records.find(r=>r.key===VAULT_KEY);
+   if(!marker)throw Error('Missing diary');
+   const next=await decodeRecords(context,records);
+   if(active()){publish(context,next);message('Diary refreshed.')}
+  }catch{if(active())fail('Could not refresh the diary. Your current entries have not been changed.')}
+  finally{if(active())setBusy(false)}
+ }
+ async function remove(entry){
+  if(busy||!window.confirm('Delete this diary entry? This cannot be undone.'))return;
+  setBusy(true);
+  try{
+   await deleteDiaryRecord(owner,entry.id);
+   if(active()){publish(context,memory.entries.filter(e=>e.id!==entry.id));if(editing?.id===entry.id)cancel();message('Entry deleted.')}
+  }catch{if(active())fail('Could not delete the entry. Try again.')}
+  finally{if(active())setBusy(false)}
+ }
+ async function copy(entry){
+  if(!active())return;
+  try{await navigator.clipboard.writeText(copyEntryText(entry));if(active())message('Copied with its original timestamp. Nothing has been sent.')}
+  catch{if(active())fail('Clipboard unavailable. Expand the entry and select the text to copy it manually.')}
+ }
+ function edit(entry){setEditing(entry);setDraft(entry.text);setCategory(entry.category);editor.current?.focus()}
+ const visible=filterEntries(entries,query,filter);
+ return <div className="diary-unlocked">
+  <div className="diary-toolbar"><span className="diary-private"><Lock size={15} aria-hidden="true"/> Encrypted · unlocked</span><div><button type="button" onClick={refresh} disabled={busy}><RefreshCw size={15} aria-hidden="true"/> Refresh</button><button type="button" onClick={()=>{if((!draft.trim()||window.confirm('Lock the diary and discard your unsaved draft?')))lockDiary()}}><Lock size={15} aria-hidden="true"/> Lock</button></div></div>
+  <form className="diary-editor" onSubmit={save}>
+   <div className="diary-editor-heading"><h3>{editing?'Edit entry':'A moment to yourself'}</h3><label>Topic <select value={category} onChange={e=>setCategory(e.target.value)} disabled={busy}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label></div>
+   {editing&&<small>Original entry: {formatDiaryTime(editing)}</small>}
+   <label htmlFor="diary-note" className="diary-visually-hidden">Your thoughts</label>
+   <textarea id="diary-note" ref={editor} value={draft} onChange={e=>setDraft(e.target.value)} maxLength={MAX_NOTE} placeholder="What's on your mind?" rows={5} disabled={busy} required/>
+   <div className="diary-editor-actions"><small>{draft.length.toLocaleString()} / {MAX_NOTE.toLocaleString()}</small><div>{editing&&<button type="button" onClick={cancel} disabled={busy}>Cancel</button>}<button className="diary-save" type="submit" disabled={busy||!draft.trim()}><Plus size={16} aria-hidden="true"/>{busy?'Saving…':editing?'Save changes':'Save entry'}</button></div></div>
+  </form>
+  <div className="diary-timeline-heading"><h3>Past entries</h3><small>{entries.length} {entries.length===1?'entry':'entries'}</small></div>
+  <div className="diary-filters"><label><Search size={16} aria-hidden="true"/><input type="search" aria-label="Search diary entries" placeholder="Find a thought…" value={query} onChange={e=>setQuery(e.target.value)}/></label><select aria-label="Filter diary topic" value={filter} onChange={e=>setFilter(e.target.value)}><option>All</option>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
+  <div aria-live="polite" className="diary-feedback">{feedback}</div>{error&&<p role="alert" className="diary-feedback">{error}</p>}
+  <div className="diary-entries">{visible.length===0?<p className="diary-empty">{entries.length?'No matching entries.':'Your diary is ready for your first thought.'}</p>:visible.map(entry=><article key={entry.id} className="diary-entry"><details open={expanded.has(entry.id)} onToggle={event=>{const open=event.currentTarget.open;setExpanded(old=>{if(old.has(entry.id)===open)return old;const next=new Set(old);open?next.add(entry.id):next.delete(entry.id);return next})}}>
+   <summary><div><span className="diary-entry-topic">{entry.category}</span><time dateTime={entry.createdAt}>{formatDiaryTime(entry)}</time></div><span className="diary-preview">{entry.text}</span></summary>
+   <div className="diary-full-text">{entry.text}</div>
+   {entry.updatedAt!==entry.createdAt&&<small>Edited {formatDiaryTime({...entry,createdAt:entry.updatedAt})}</small>}
+  </details><div className="diary-entry-actions"><button type="button" onClick={()=>copy(entry)} title="Copy the entry with its original timestamp"><Copy size={15} aria-hidden="true"/> Copy with time</button><button type="button" disabled={busy} onClick={()=>edit(entry)}><PenLine size={15} aria-hidden="true"/> Edit</button><button type="button" disabled={busy} onClick={()=>remove(entry)}><Trash2 size={15} aria-hidden="true"/> Delete</button></div></article>)}</div>
+ </div>
+}
+function Diary(){
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot),session=useSyncExternalStore(subscribe,getMemory);
+ const owner=auth.state==='signed-in'?auth.user?.id:null;
+ return <section className="private-diary" aria-label="Private diary">
+  {!owner?<div className="diary-gate"><LockKeyhole size={22} aria-hidden="true"/><h3>Your thoughts, just for you.</h3><p>Sign in to write, revisit, and copy private diary entries with their timestamps.</p><button type="button" onClick={()=>signIn(false,{returnToTab:true})}>Continue with Google</button></div>:session.context?.owner===owner?<DiaryUnlocked key={owner} context={session.context} entries={session.entries}/>:<DiaryGate key={owner} owner={owner}/>}
+ </section>
+}
+export default function Wellbeing({saved,onSave}){
+ const [tab,setTab]=useState('Diary');
+ return <section className="wellbeing"><header className="wellbeing-heading"><h2>Wellbeing</h2><p>A quiet place for reflection and everyday care.</p></header>
+  <nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Diary</button><button type="button" aria-pressed={tab==='ADHD & OCD'} onClick={()=>setTab('ADHD & OCD')}><Brain size={17} aria-hidden="true"/> ADHD &amp; OCD</button></nav>
+  {tab==='Diary'?<Diary/>:<ADHD saved={saved} onSave={onSave}/>}
+ </section>
+}
+export function DiaryDesk({openWellbeing}){
+ const [open,setOpen]=useState(false);
+ return <details className="diary-desk panel" onToggle={e=>setOpen(e.currentTarget.open)}><summary><BookOpen size={17} aria-hidden="true"/> Private diary</summary>{open&&<><button className="diary-open-wellbeing" type="button" onClick={openWellbeing}>Open Wellbeing</button><Diary/></>}</details>
+}

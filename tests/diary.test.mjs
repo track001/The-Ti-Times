@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createDiaryVault,unlockDiaryVault,encryptDiaryEntry,decryptDiaryEntry,makeEntry,formatDiaryTime,copyEntryText,filterEntries} from '../src/diaryVault.js';
+test('diary encrypts independent entries, binds them to owner and record ID, and rejects wrong passphrase',async()=>{
+ const pass='fictional diary test phrase',owner='fixture-owner';
+ const {context,value}=await createDiaryVault(pass,owner);
+ assert.equal(context.key.extractable,false);
+ const unlocked=await unlockDiaryVault(value,pass,owner);
+ const entry=makeEntry('Fictional reflection for unit testing.','Relationship');
+ const stored=await encryptDiaryEntry(unlocked,entry);
+ const second=await encryptDiaryEntry(unlocked,entry);
+ assert.notEqual(JSON.parse(stored).iv,JSON.parse(second).iv);
+ assert.ok(!stored.includes(entry.text)&&!stored.includes(entry.category)&&!stored.includes(entry.createdAt)&&!stored.includes(pass));
+ assert.deepEqual(await decryptDiaryEntry(unlocked,entry.id,stored),entry);
+ await assert.rejects(unlockDiaryVault(value,'different fixture passphrase',owner));
+ await assert.rejects(unlockDiaryVault(value,pass,'other-owner'));
+ await assert.rejects(decryptDiaryEntry(unlocked,makeEntry('Another fixture','Mental health').id,stored));
+ const altered=JSON.parse(stored);altered.ciphertext=(altered.ciphertext[0]==='A'?'B':'A')+altered.ciphertext.slice(1);
+ await assert.rejects(decryptDiaryEntry(unlocked,entry.id,JSON.stringify(altered)));
+});
+test('editing preserves original timestamp and ID; copied notes include local date, time, category and full text',()=>{
+ const first=makeEntry('First fictional thought','Relationship',null,new Date('2026-12-19T18:00:00Z'));
+ first.zone='America/Denver';
+ const next=makeEntry('Updated fictional thought\nSecond line','Mental health',first,new Date('2026-12-20T18:00:00Z'));
+ assert.equal(first.id,next.id);assert.equal(first.createdAt,next.createdAt);assert.equal(first.zone,next.zone);assert.notEqual(first.updatedAt,next.updatedAt);
+ assert.match(formatDiaryTime(next),/Sat, Dec 19, 2026.*11:00 AM MST/);
+ assert.equal(copyEntryText(next),formatDiaryTime(first)+' · Mental health\n\nUpdated fictional thought\nSecond line');
+ assert.deepEqual(filterEntries([next],'SECOND','Mental health'),[next]);
+ assert.deepEqual(filterEntries([next],'SECOND','Relationship'),[]);
+});
+test('diary storage requires ciphertext, excludes legacy local imports and cannot upsert the key marker',()=>{
+ const source=readFileSync(new URL('../src/accountStorage.js',import.meta.url),'utf8');
+ assert.match(source,/!k\.startsWith\('ti-private-diary-'\)\)/);
+ assert.match(source,/!k\.startsWith\('ti-private-diary-'\)&&!cache\.has/);
+ assert.match(source,/path==='\/rest\/v1\/newspaper_desk\?select=item_key'\?'return=minimal'/);
+ const ui=readFileSync(new URL('../src/Wellbeing.jsx',import.meta.url),'utf8');
+ assert.doesNotMatch(ui,/localStorage|sessionStorage|sendMessage|sendEmail/);
+ assert.match(ui,/window\.addEventListener\('pagehide',lockDiary\)/);
+});

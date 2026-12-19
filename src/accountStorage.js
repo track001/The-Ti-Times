@@ -2,7 +2,7 @@
 const URL='https://txlqcasoytjcczckmcps.supabase.co',KEY='sb_publishable_LSUjkUHmaKMVrkNej6wHdA_941AJc_z',SITE='ti',STORE='newspaper-session:'+SITE;
 const valid=k=>typeof k==='string'&&k.startsWith('ti-');
 // Reject accidental plaintext writes to the versioned encrypted-vault storage slot.
-const validPayload=(k,v)=>{if(!k.endsWith('-travel-vault')||v==='')return true;try{const x=JSON.parse(v);return Object.keys(x).sort().join(',')==='ciphertext,iterations,iv,kdf,salt,v'&&x.v===1&&x.kdf==='PBKDF2-SHA256'&&x.iterations===600000&&/^[A-Za-z0-9+/]{22}==$/.test(x.salt)&&/^[A-Za-z0-9+/]{16}$/.test(x.iv)&&typeof x.ciphertext==='string'&&x.ciphertext.length>=24&&x.ciphertext.length<=666688&&/^[A-Za-z0-9+/]+={0,2}$/.test(x.ciphertext)}catch{return false}};
+const validPayload=(k,v)=>{if((!k.endsWith('-travel-vault')&&!k.startsWith('ti-private-diary-'))||v==='')return true;try{const x=JSON.parse(v);return Object.keys(x).sort().join(',')==='ciphertext,iterations,iv,kdf,salt,v'&&x.v===1&&x.kdf==='PBKDF2-SHA256'&&x.iterations===600000&&/^[A-Za-z0-9+/]{22}==$/.test(x.salt)&&/^[A-Za-z0-9+/]{16}$/.test(x.iv)&&typeof x.ciphertext==='string'&&x.ciphertext.length>=24&&x.ciphertext.length<=666688&&/^[A-Za-z0-9+/]+={0,2}$/.test(x.ciphertext)}catch{return false}};
 const scopes='https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/tasks';
 let session=null,cache=new Map(),queue=Promise.resolve(),refreshJob=null,timer=null,epoch=0;
 let snapshot={state:'signed-out',user:null,googleConnected:false,message:''};
@@ -52,7 +52,7 @@ export async function signIn(connect=false,{returnToTab=false}={}){
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -63,7 +63,7 @@ async function hydrate(s,generation,importLegacy=false){
  cache.clear();
  for(const row of rows||[])if(valid(row.item_key)&&typeof row.payload?.value==='string'&&validPayload(row.item_key,row.payload.value))cache.set(row.item_key,row.payload.value);
  if(importLegacy){
- const legacy=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&valid(k)&&!k.startsWith('ti-whiteboard:')&&!cache.has(k)&&validPayload(k,localStorage.getItem(k)))legacy.push(k)}
+ const legacy=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&valid(k)&&!k.startsWith('ti-whiteboard:')&&!k.startsWith('ti-private-diary-')&&!cache.has(k)&&validPayload(k,localStorage.getItem(k)))legacy.push(k)}
  if(legacy.length&&confirm('Import existing browser progress into '+s.user.email+'? Existing account records will not be replaced.')){
  const records=legacy.map(k=>({user_id:s.user.id,newspaper:SITE,item_key:k,payload:{value:localStorage.getItem(k)},updated_at:new Date().toISOString()}));
  await raw('/rest/v1/newspaper_desk','POST',records,s.access_token);
@@ -221,4 +221,46 @@ export async function writeSharedRestaurant(key,saved){
 export async function lookupBookmarkTitle(url){
  const u=new globalThis.URL(url);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;u.search='';u.hash='';
  const data=await request('/functions/v1/newspaper-bookmark-title','POST',{url:u.href});return typeof data?.title==='string'?data.title:null;
+}
+
+// Diary records contain only encrypted envelopes, independent of other desk data.
+// Read directly from the account so another device's additions are not lost.
+const DIARY_PREFIX='ti-private-diary-',DIARY_VAULT=DIARY_PREFIX+'vault';
+const diaryFilter=owner=>'/rest/v1/newspaper_desk?newspaper=eq.'+SITE+'&user_id=eq.'+encodeURIComponent(owner);
+function requireDiaryOwner(owner){if(!owner||!accountReady()||snapshot.user?.id!==owner)throw Error('Account changed. Sign in again.')}
+export async function loadDiaryRecords(owner){
+ requireDiaryOwner(owner);const generation=epoch,records=[];
+ for(let offset=0;;offset+=200){
+  const rows=await request(diaryFilter(owner)+'&item_key=like.'+DIARY_PREFIX+'*&select=item_key,payload&order=item_key.asc&limit=200&offset='+offset);
+  if(generation!==epoch)throw Error('Account changed');
+  requireDiaryOwner(owner);
+  if(!Array.isArray(rows))throw Error('Diary could not be loaded');
+  for(const row of rows){
+   if(typeof row.item_key!=='string'||!row.item_key.startsWith(DIARY_PREFIX))continue;
+   if(typeof row.payload?.value!=='string'||!validPayload(row.item_key,row.payload.value))throw Error('Invalid encrypted diary record');
+   if(row.payload.value)records.push({key:row.item_key,value:row.payload.value});
+  }
+  if(rows.length<200)break;
+ }
+ return records;
+}
+export async function createDiaryVaultRecord(owner,value){
+ requireDiaryOwner(owner);const generation=epoch;
+ if(!value||!validPayload(DIARY_VAULT,value))throw Error('Invalid encrypted vault');
+ // Plain INSERT, not upsert: concurrent setup cannot overwrite an existing vault.
+ await request('/rest/v1/newspaper_desk?select=item_key','POST',[{user_id:owner,newspaper:SITE,item_key:DIARY_VAULT,payload:{value},updated_at:new Date().toISOString()}]);
+ if(generation!==epoch)throw Error('Account changed');
+ requireDiaryOwner(owner);cache.set(DIARY_VAULT,value);
+}
+export async function saveDiaryRecord(owner,key,value){
+ requireDiaryOwner(owner);const generation=epoch;
+ if(!/^ti-private-diary-entry:[0-9a-f-]{36}$/.test(key)||!value||!validPayload(key,value))throw Error('Invalid encrypted entry');
+ if(!await accountStorage.setItem(key,value)||generation!==epoch)throw Error('Entry was not saved. Try again.');
+}
+export async function deleteDiaryRecord(owner,key){
+ requireDiaryOwner(owner);const generation=epoch;
+ if(!/^ti-private-diary-entry:[0-9a-f-]{36}$/.test(key))throw Error('Invalid diary entry');
+ await request(diaryFilter(owner)+'&item_key=eq.'+encodeURIComponent(key),'DELETE');
+ if(generation!==epoch)throw Error('Account changed');
+ requireDiaryOwner(owner);cache.delete(key);
 }

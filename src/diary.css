@@ -1,0 +1,52 @@
+.wellbeing,.private-diary,.diary-desk{--diary-accent:#d9b6c8;min-width:0}
+.wellbeing-heading{margin:0 0 1rem}
+.wellbeing-heading h2{margin:0 0 .3rem}
+.wellbeing-heading p{margin:0;color:var(--muted,#c0bdc6);font-size:.9rem}
+.wellbeing-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.wellbeing-nav button,.private-diary button,.diary-open-wellbeing{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;max-width:100%;white-space:normal;font:inherit;font-size:.88rem}
+.wellbeing-nav button[aria-pressed=true],.diary-save{background:#d9b6c826;border-color:#d9b6c8;color:var(--diary-accent)}
+.private-diary{max-width:900px;margin:0 auto 1.25rem}
+.diary-gate,.diary-editor,.diary-entry{background:var(--panel,#1b1a22);border:1px solid var(--line,#ffffff25);border-radius:13px;padding:16px}
+.diary-gate{max-width:520px;margin:1rem auto;color:inherit}
+.diary-gate>svg{color:var(--diary-accent)}
+.diary-gate h3{margin:.5rem 0}
+.diary-gate p{font-size:.9rem;line-height:1.55}
+.diary-gate-form{display:grid;gap:8px}
+.diary-gate-form label{font-size:.85rem}
+.private-diary input,.private-diary textarea,.private-diary select{box-sizing:border-box;max-width:100%;min-width:0;width:100%;color:inherit;background:#10101855;border:1px solid var(--line,#ffffff35);border-radius:8px;padding:10px;font:inherit;font-size:16px;min-height:44px}
+.private-diary select option{background:#24232d;color:#f0eaf0}
+.private-diary textarea{display:block;resize:vertical;line-height:1.55;min-height:120px}
+.diary-toolbar,.diary-editor-heading,.diary-editor-actions,.diary-timeline-heading,.diary-entry-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.diary-toolbar{margin-bottom:12px}
+.diary-toolbar>div,.diary-editor-actions>div{display:flex;gap:6px;flex-wrap:wrap}
+.diary-private{display:inline-flex;align-items:center;gap:5px;font-size:.79rem;color:var(--diary-accent)}
+.diary-editor-heading{margin-bottom:10px}
+.diary-editor-heading h3,.diary-timeline-heading h3{margin:0;font-size:1.05rem}
+.diary-editor-heading label{display:flex;align-items:center;gap:.5rem;font-size:.85rem;min-width:0}
+.diary-editor-heading select{width:auto;max-width:100%}
+.diary-editor-actions{margin-top:10px}
+.diary-timeline-heading{margin:24px 0 10px}
+.diary-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:8px}
+.diary-filters label{position:relative;display:flex;align-items:center;min-width:0}
+.diary-filters label svg{position:absolute;left:10px;pointer-events:none;opacity:.7}
+.diary-filters input{padding-left:34px}
+.diary-entries{display:grid;gap:10px}
+.diary-entry{padding:12px 14px;overflow-wrap:anywhere;min-width:0}
+.diary-entry summary{cursor:pointer;list-style-position:outside;margin-left:14px}
+.diary-entry summary>div{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.diary-entry-topic{color:var(--diary-accent);font-size:.82rem;font-weight:600}
+.diary-entry time,.private-diary small{font-size:.78rem;opacity:.78}
+.diary-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.45}
+.diary-entry details[open] .diary-preview{display:none}
+.diary-full-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;padding:12px 0}
+.diary-entry-actions{justify-content:flex-start;margin-top:8px}
+.diary-entry-actions button{font-size:.8rem;padding:7px 10px}
+.diary-feedback{font-size:.85rem;line-height:1.5;margin:8px 0;color:var(--diary-accent);overflow-wrap:anywhere}
+.diary-feedback:empty{display:none}
+.diary-empty{font-size:.9rem;opacity:.8}
+.diary-desk{padding:14px;margin:12px 0}
+.diary-desk>summary{cursor:pointer;font-weight:600}
+.diary-desk>summary svg{vertical-align:middle;margin-right:5px;color:var(--diary-accent)}
+.diary-open-wellbeing{margin:12px 0}
+.diary-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:560px){.diary-gate,.diary-editor,.diary-entry{padding:12px}.diary-filters{grid-template-columns:1fr}.diary-editor-heading label{width:100%}.diary-editor-heading select{flex:1}.diary-toolbar{align-items:flex-start}.diary-entry-actions button{flex:0 1 auto}.diary-entry summary>div{flex-direction:column;align-items:flex-start}.diary-editor-actions small{font-size:.72rem}}
