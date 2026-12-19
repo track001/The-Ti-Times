@@ -57,7 +57,7 @@ export default function FlightDiscovery({googleConnected,allFlights,onReview}){
  <summary><span className="ft-discovery-icon" aria-hidden="true">⌕</span> Find flights in Calendar &amp; Tasks</summary>
  {expanded&&<div className="ft-discovery-body">
  <p className="ft-muted">Look for flight numbers, routes, and times in your plans. Review each suggestion before saving. Nothing is booked or changed in Google.</p>
- {!googleConnected?<button type="button" onClick={()=>signIn(true)}>Connect Google Calendar &amp; Tasks</button>:<>
+ {!googleConnected?<button type="button" onClick={()=>signIn(true,{returnToTab:true})}>Connect Google Calendar &amp; Tasks</button>:<>
  <div className="ft-discovery-options"><label className="ft-check"><input type="checkbox" checked={calendar} onChange={e=>setCalendar(e.target.checked)}/> Calendar (primary &amp; Camendar)</label><label className="ft-check"><input type="checkbox" checked={tasks} onChange={e=>setTasks(e.target.checked)}/> Open tasks</label>{calendar&&<><label className="ft-check"><input type="checkbox" checked={other} onChange={e=>setOther(e.target.checked)}/> Include other selected calendars</label><label>Calendar lookahead <select value={windowDays} onChange={e=>setWindowDays(Number(e.target.value))}>{days.map(d=><option key={d} value={d}>{d} days</option>)}</select></label></>}</div>
  <button type="button" disabled={busy||!calendar&&!tasks} onClick={scan}>{busy?'Scanning…':'Scan my plans'}</button>
  {status&&<p role="status" className="ft-muted">{status}</p>}

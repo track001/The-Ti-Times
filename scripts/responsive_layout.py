@@ -298,7 +298,7 @@ def check_auth_navigation(browser, url):
         assert flow.get("exchanged"), "PKCE code exchange did not occur"
         assert "code=" not in page.url, "authorization code not removed from the address bar"
         assert page.evaluate("() => !Object.keys(sessionStorage).some(k => k.endsWith(':pkce'))"), "PKCE proof was not removed"
-        navigate(page, "Flight Tracker")
+        expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Flight Tracker")
         expect(page.get_by_role("navigation", name="Flight Tracker sections")).to_be_visible()
         check_width(page, "390px after simulated secure sign-in")
     finally:
