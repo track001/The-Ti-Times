@@ -905,6 +905,13 @@ def main():
                             print(f"FAIL {failures[-1]}", flush=True)
                 if TI:
                     try:
+                        from toolbelt_browser import check_toolbelt
+                        check_toolbelt(browser,url,check_width)
+                    except Exception as exc:
+                        import traceback
+                        failures.append(f"Toolbelt: {exc}\n{traceback.format_exc()}")
+                        print(f"FAIL {failures[-1]}",flush=True)
+                    try:
                         check_sermon_players(browser,url)
                         print("PASS embedded sermon playback, approved frame origins, and concurrent notes",flush=True)
                     except Exception as exc:

@@ -25,7 +25,7 @@ Both newspapers offer Current Events with at most three distinct reports, a US p
 
 ## Account privacy
 
-The public newspaper is readable without sign-in. Google establishes account identity; Calendar and Tasks require a separate optional authorization. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. A private allowlist is not implemented; current access is governed by identity and row ownership. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
+The public newspaper is readable without sign-in. Google establishes account identity; Calendar and Tasks require a separate optional authorization. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. The approved-account gate and row ownership policies restrict private desk access. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
 
 ## Build and maintenance
 
@@ -38,3 +38,14 @@ Career displays up to ten individual postings independently for each geography (
 The collection includes public employer ATS boards (Greenhouse, Lever, Ashby, Workday), direct employer job pages, public Climbing Business Journal and gym job boards, and Remotive's public API with attribution. The Climbing news feed also searches CBJ, Access Fund, local gym sites, Climbing.com, 8a.nu, and regional gym news. LinkedIn, Indeed, Glassdoor, Handshake, ClearanceJobs and ZipRecruiter have separate targeted search links; restricted or authenticated sites are not automatically scraped.
 
 Optional GitHub Actions repository secrets enable broader documented APIs: `ADZUNA_APP_ID` + `ADZUNA_APP_KEY`, and `USAJOBS_EMAIL` + `USAJOBS_API_KEY`. Leave them unset if no account/API key is available. No secrets or resume data are published. Listings and pay must be confirmed with the employer; expired or ineligible roles do not become recommendations merely to fill a slot.
+
+
+### My Desk Toolbelt
+
+The signed-in Toolbelt contains 17 functional workspaces: PDF annotation, drawn signatures, form filling, page management and merging; basic Word/DOCX editing; file conversions; local English OCR and searchable PDF generation; image conversion, resizing and color removal; document text comparison; PDF sharing and QR generation; word discovery; authorized open-access article discovery; Markdown; LaTeX math; JSON; password generation; unit conversion; job watch; recipe extraction; and public television.
+
+- Files stay in browser memory unless the user explicitly uploads a PDF for a share link. The private PDF bucket has a 5 MB per-file limit, up to ten files per approved account, and owner-only list, upload, sign, and delete permissions. Links expire in one hour, one day, or seven days. Expiration does not delete the file; delete it to invalidate links.
+- The public recipe import Edge Function is authenticated, rate-limited by the shared metadata quota, limited to trusted recipe publishers, and rejects redirects outside the allowlist. Unsupported sources can be imported from pasted structured data or recipe text. No general-purpose proxy.
+- Datamuse, Europe PMC, and Greenhouse use public read-only endpoints. Job watch checks matching newspaper and employer listings while open, not permanent background push. Television uses selected public broadcaster CDN streams from the [IPTV-org collection](https://github.com/iptv-org/iptv), not unauthorized mirrors or geo-restriction bypasses.
+- PDF edits overlay existing page content; PDF/DOCX conversion reflows text rather than guaranteeing Word layout fidelity. OCR is English, and color-key background removal works best for solid backgrounds. File processing needs modern browser canvas, WebAssembly, and file APIs.
+- Dependencies are version-pinned and bundled, including the OCR worker, core, and English model. Browser tests exercise actual file downloads, local OCR, and isolated provider fixtures. Deployment checks scan source and assets and audit dependencies.
