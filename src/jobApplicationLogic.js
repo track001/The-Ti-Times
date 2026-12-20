@@ -1,4 +1,4 @@
-export const APPLICATION_STATUSES=Object.freeze(['Saved','Applied','Under Review','Interview','Offer','Rejected','Withdrawn']);
+export const APPLICATION_STATUSES=Object.freeze(['Not Started','Pending','Applied','Under Review','Interview','Offer','Rejected','Withdrawn','Expired']);
 export function mountainToday(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
  const get=type=>parts.find(p=>p.type===type)?.value;
@@ -11,7 +11,7 @@ export function validApplicationDate(value,today=mountainToday()){
  return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value;
 }
 export function applicationDetails(job={}){
- return {title:String(job.title||''),company:String(job.company||''),applicationStatus:APPLICATION_STATUSES.includes(job.applicationStatus)?job.applicationStatus:'Saved',dateApplied:String(job.dateApplied||''),requisitionId:String(job.requisitionId||''),note:String(job.note||'')};
+ return {title:String(job.title||''),company:String(job.company||''),applicationStatus:APPLICATION_STATUSES.includes(job.applicationStatus)?job.applicationStatus:'Not Started',dateApplied:String(job.dateApplied||''),requisitionId:String(job.requisitionId||''),note:String(job.note||'')};
 }
 export function updateApplication(job,fields,today=mountainToday()){
  const next=applicationDetails(fields);
@@ -25,4 +25,11 @@ export function updateApplication(job,fields,today=mountainToday()){
 export function dateAppliedLabel(date){
  if(!date||!validApplicationDate(date,'9999-12-31'))return '';
  return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}).format(new Date(date+'T00:00:00Z'));
+}
+
+export function matchesApplication(job,query='',status='All'){
+ const details=applicationDetails(job);
+ if(status!=='All'&&details.applicationStatus!==status)return false;
+ const haystack=[details.title,details.company,details.applicationStatus,details.dateApplied,details.requisitionId,details.note,job.location,job.region,job.source,job.url].map(v=>String(v??'').toLowerCase()).join(' ');
+ return String(query??'').trim().toLowerCase().split(/\s+/).filter(Boolean).every(term=>haystack.includes(term));
 }

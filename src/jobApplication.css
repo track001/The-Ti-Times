@@ -14,3 +14,23 @@
 .application-form-actions button{font-size:12px;min-height:34px;padding:7px 10px}
 .application-note,.application-feedback{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:8px 0 0!important}
 @media(max-width:500px){.job-application .application-form{grid-template-columns:minmax(0,1fr)}.application-summary .application-edit{margin-left:0}}
+
+/* Prevent native iOS date/select controls and long requisition IDs from exceeding their card. */
+.job-application,.job-application .application-form,.job-application .application-form label,.application-filters,.application-filter-fields,.application-filter-fields label{box-sizing:border-box;min-width:0;max-width:100%;width:100%;overflow-wrap:anywhere}
+.job-application .application-form input,.job-application .application-form select,.job-application .application-form textarea,.application-filters input,.application-filters select{display:block;box-sizing:border-box!important;width:100%!important;inline-size:100%!important;min-width:0!important;min-inline-size:0!important;max-width:100%!important;max-inline-size:100%!important;margin:0!important;overflow:hidden;text-overflow:ellipsis}
+.job-application .application-form input[type="date"]{-webkit-appearance:none;appearance:none;min-height:42px;text-align:left;contain:inline-size}
+.job-application .application-form input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0;max-width:100%;margin:0}
+.job-application .application-form input[type="date"]::-webkit-datetime-edit{min-width:0;max-width:100%;padding:0}
+.job-application .application-form textarea{min-height:84px!important;overflow:auto;resize:vertical;text-overflow:clip}
+.application-summary>*{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.application-summary .application-edit{flex:0 1 auto;min-width:0}
+.application-status[data-status="Pending"]{color:#e5c68d;border-color:#e5c68d66;background:#e5c68d15}
+.application-status[data-status="Expired"]{color:#c8bbc3;border-color:#a9a0ae66;background:#a9a0ae15}
+.application-filters{display:grid;gap:8px;padding:12px;margin:10px 0;border:1px solid #8d839355;border-radius:10px;background:#17171f40}
+.application-filter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.application-filter-fields label{display:grid;gap:5px;font-size:12px}
+.application-filters input,.application-filters select{font:inherit;min-height:40px;line-height:1.4;color:inherit;padding:8px;border:1px solid #8d839355;border-radius:6px;background:#17171f;color-scheme:dark}
+.application-filter-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.application-filter-summary small{font-size:12px;opacity:.8}
+.application-clear{font-size:12px;min-height:32px;padding:6px 9px;max-width:100%;white-space:normal}
+@media(max-width:500px){.application-filter-fields{grid-template-columns:minmax(0,1fr)}.job-application .application-form input,.job-application .application-form select,.job-application .application-form textarea,.application-filters input,.application-filters select{font-size:16px!important}.job-application .application-form input[type="date"]{height:44px!important;max-height:44px!important}.job-application .application-form textarea{height:auto!important}.application-summary .application-edit{margin-left:0}.application-filters{padding:9px}}

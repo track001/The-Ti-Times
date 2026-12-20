@@ -561,7 +561,7 @@ def check_job_application(browser, url):
         page.locator("main[data-topic]").wait_for()
         page.get_by_role("button", name=re.compile("^My Desk")).first.click()
         editor = page.locator(".job-application").first
-        expect(editor).to_contain_text("Saved")
+        expect(editor).to_contain_text("Not Started")
         editor.get_by_role("button", name="Edit Application").click()
         editor.get_by_label("Role Title").fill("Fixture Cyber Engineer")
         editor.get_by_label("Employer").fill("Fixture Employer")
@@ -569,7 +569,19 @@ def check_job_application(browser, url):
         editor.get_by_label("Date Applied").fill("2020-01-02")
         editor.get_by_label("Requisition ID").fill("REQ-123")
         editor.get_by_label("Notes").fill("Updated note")
-        check_width(page, "mobile saved application editor")
+        for width in (320, 390, 768):
+            page.set_viewport_size({"width": width, "height": 900})
+            check_width(page, f"{width}px saved application editor")
+            bounds = editor.locator(".application-form").evaluate("""form => {
+              const f = form.getBoundingClientRect();
+              return [...form.querySelectorAll('input,select,textarea')].map(e => {
+                const r = e.getBoundingClientRect();
+                const l = e.parentElement.getBoundingClientRect();
+                return {label:e.parentElement.innerText, left:r.left, right:r.right, valid:r.left >= Math.max(f.left,l.left)-1 && r.right <= Math.min(f.right,l.right)+1};
+              });
+            }""")
+            assert all(x["valid"] for x in bounds), f"Application controls overflow at {width}px: {bounds}"
+        page.set_viewport_size({"width":390,"height":900})
         editor.get_by_role("button", name="Save Changes").click()
         expect(editor.get_by_text("Application updated.", exact=True)).to_be_visible()
         expect(editor).to_contain_text("Applied Jan 2, 2020")
@@ -580,6 +592,21 @@ def check_job_application(browser, url):
         assert saved["url"] == job["url"] and saved["title"] == "Fixture Cyber Engineer"
         assert saved["applicationStatus"] == "Applied" and saved["dateApplied"] == "2020-01-02" and saved["note"] == "Updated note"
         assert peer == other, "Updating one application modified another saved job"
+        search = page.get_by_label("Search Applications")
+        status_filter = page.get_by_label("Filter by Status")
+        search.fill("REQ-123")
+        expect(page.locator(".job-application")).to_have_count(1)
+        expect(page.locator(".job-application").first).to_contain_text("REQ-123")
+        status_filter.select_option("Expired")
+        expect(page.locator(".job-application")).to_have_count(0)
+        status_filter.select_option("Applied")
+        expect(page.locator(".job-application")).to_have_count(1)
+        page.get_by_role("button",name="Clear Filters").click()
+        expect(page.locator(".job-application")).to_have_count(2)
+        status_filter.select_option("Not Started")
+        expect(page.locator(".job-application")).to_have_count(1)
+        expect(page.locator(".job-application").first).to_contain_text("Not Started")
+        page.get_by_role("button",name="Clear Filters").click()
         page.reload(wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
         if not page.locator(".job-application").count():
