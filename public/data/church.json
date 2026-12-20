@@ -11,7 +11,8 @@
           "reference": "Luke 2:22-38",
           "code": "LUK.2.22-38"
         }
-      ]
+      ],
+      "prompts": []
     },
     {
       "id": "805463",
@@ -23,6 +24,36 @@
         {
           "reference": "Matthew 1:18-25",
           "code": "MAT.1.18-25"
+        }
+      ],
+      "prompts": [
+        {
+          "id": "blank-1",
+          "cue": "… doesn't make ____"
+        },
+        {
+          "id": "blank-2",
+          "cue": "Don't let your ____ …"
+        },
+        {
+          "id": "blank-3",
+          "cue": "… compromise your ____"
+        },
+        {
+          "id": "blank-4",
+          "cue": "God is ____ …"
+        },
+        {
+          "id": "blank-5",
+          "cue": "Take ____ …"
+        },
+        {
+          "id": "blank-6",
+          "cue": "God gives us enough ____ …"
+        },
+        {
+          "id": "blank-7",
+          "cue": "God's ____ …"
         }
       ]
     },

@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from church_feed import episode_ids,parse_notes,match_recording,merge,references,parse_atom,CHANNEL
+from church_feed import episode_ids,parse_notes,match_recording,merge,references,parse_atom,CHANNEL,prompt_cues
 
 class ChurchFeedTests(unittest.TestCase):
     def setUp(self):
@@ -30,6 +30,15 @@ class ChurchFeedTests(unittest.TestCase):
     def test_failures_preserve_records(self):
         old={**self.sermon,"videoId":"ABCDEFGHIJK"}
         self.assertEqual(merge([old],[{"id":"809978","date":old["date"],"title":old["title"],"scriptures":[]}],[]),[old])
+
+    def test_blank_cues_are_ordered_and_word_limited(self):
+        fields=[{"before":"Private words before the blank","after":"more quoted words should not be reproduced"} for _ in range(10)]
+        result=prompt_cues(fields)
+        self.assertEqual([r["id"] for r in result],[f"blank-{i}" for i in range(1,11)])
+        self.assertTrue(all("____" in r["cue"] for r in result))
+        total=sum(len(r["cue"].replace("…","").replace("____","").split()) for r in result)
+        self.assertLessEqual(total,18)
+        self.assertNotIn("Private"," ".join(r["cue"] for r in result))
 
     def test_feed_only_accepts_official_channel(self):
         raw=f'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><entry><yt:channelId>{CHANNEL}</yt:channelId><yt:videoId>ABCDEFGHIJK</yt:videoId><title>Official</title></entry><entry><yt:channelId>other</yt:channelId><yt:videoId>12345678901</yt:videoId></entry></feed>'

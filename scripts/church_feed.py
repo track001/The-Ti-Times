@@ -1,6 +1,7 @@
 """Refresh only publicly displayed Journey episode metadata and scripture references.
 
 No accounts, note answers, full sermon notes, Bible text, or user data are collected.
+Only blank positions and brief, word-limited neighbouring cues are published.
 Use an isolated browser for the publicly rendered Church Center site, and Journey's
 official YouTube channel feed/playlist for recordings. Keep the last good records.
 """
@@ -84,6 +85,43 @@ def parse_notes(episode_id, page_title, body):
             note_title=clean(candidate[1])
             break
     return {"id":episode_id,"date":day,"title":title,"noteTitle":note_title,"speaker":speaker,"scriptures":references(notes)}
+
+
+def prompt_cues(fields):
+    """Retain blank order with no more than 18 source-context words per episode."""
+    budget=18
+    result=[]
+    for i,field in enumerate(fields[:100]):
+        before=re.findall(r"[\w’'-]+",clean(field.get("before","")))[-2:]
+        after=re.findall(r"[\w’'-]+",clean(field.get("after","")))[:2]
+        # Short neighbouring fragments only, not the entire fill-in sentence.
+        left=before[-min(len(before),budget):] if budget else []
+        budget-=len(left)
+        right=after[:budget]
+        budget-=len(right)
+        cue=("… "+" ".join(left)+" " if left else "")+"____"+(" "+" ".join(right)+" …" if right else "")
+        result.append({"id":f"blank-{i+1}","cue":cue})
+    return result
+
+
+def public_blank_fields(page):
+    """Read fields after the Notes heading, including disabled fill-ins, without values."""
+    return page.evaluate("""() => {
+      const heading=[...document.querySelectorAll('h1,h2,h3,h4,[role=heading]')].find(el=>el.textContent.trim()==='Notes');
+      if(!heading)return [];
+      const fields=[...document.querySelectorAll('input:not([type]),input[type=text],input[type=search],textarea')]
+        .filter(el=>heading.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)
+        .filter(el=>el.getClientRects().length&&el.type!=='search'&&!/email|phone|password|search|login|sign in/i.test((el.name||'')+' '+(el.getAttribute('aria-label')||'')));
+      return fields.slice(0,100).map(el=>{
+        let block=el.closest('p,li');
+        if(!block){block=el.parentElement;while(block.parentElement&&block.textContent.trim().length<5&&block.parentElement.textContent.length<350)block=block.parentElement;}
+        if(!block||block.textContent.length>350)return {before:'',after:''};
+        const left=document.createRange(),right=document.createRange();
+        left.selectNodeContents(block);left.setEndBefore(el);right.selectNodeContents(block);right.setStartAfter(el);
+        return {before:left.toString().slice(-80),after:right.toString().slice(0,80)};
+      });
+    }""")
+
 
 
 def norm(value):
@@ -181,6 +219,7 @@ def collect():
                     continue
                 parsed=parse_notes(episode_id,page.title(),page.locator("body").inner_text())
                 if parsed:
+                    parsed["prompts"]=prompt_cues(public_blank_fields(page))
                     discovered.append(parsed)
             except Exception as exc:
                 print("Episode",episode_id,"unavailable:",type(exc).__name__)

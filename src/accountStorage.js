@@ -139,6 +139,7 @@ export function requireAccount(){
 }
 export const accountStorage={
  getItem(k){return accountReady()&&valid(k)?cache.get(k)??null:null},
+ keys(prefix){return accountReady()&&valid(prefix)?[...cache.keys()].filter(k=>k.startsWith(prefix)):[]},
  setItem(k,v){
  if(!valid(k)||!accountReady())return Promise.resolve(false);v=String(v);if(!validPayload(k,v))return Promise.resolve(false);
  const generation=epoch;

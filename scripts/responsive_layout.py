@@ -473,6 +473,15 @@ def check_church(page, width):
     expect(church.get_by_role("link", name="Watch live")).to_have_attribute("href", "https://live.journeycolorado.com/")
     expect(church.get_by_role("link", name="Open sermon notes").first).to_be_visible()
     expect(church.get_by_role("link", name="Open NIV Bible")).to_have_attribute("href", re.compile(r"https://www.bible.com/bible/111/"))
+    notebook=church.get_by_role("region", name="Sermon notebook")
+    expect(notebook.get_by_label("Sermon notes", exact=True)).to_be_visible()
+    expect(notebook.get_by_role("button", name="Copy for Discord")).to_be_disabled()
+    notebook.get_by_role("button", name="Add a blank").click()
+    expect(notebook.get_by_label(re.compile("^Prompt ")).last).to_be_visible()
+    notebook.get_by_label("Sermon notes", exact=True).fill("Guest fixture note")
+    expect(notebook.get_by_role("button", name="Copy for Discord")).to_be_enabled()
+    notebook.get_by_role("button", name="Preview Discord text").click()
+    expect(notebook.locator(".church-discord-preview")).to_contain_text("Guest fixture note")
     primary = page.locator(".compact-nav-primary")
     expect(primary.get_by_role("button", name="Church", exact=True)).to_be_visible()
     check_width(page, f"{width}px Sunday church navigation")
@@ -571,6 +580,84 @@ def check_listening_player(browser, url):
         check_width(page, "390px current rotation player")
         rotation.get_by_role("button", name="Close Player").click()
         expect(frame).to_have_count(0)
+    finally:
+        context.close()
+
+
+def check_private_sermon_notes(browser, url):
+    """Use isolated account and sermon fixtures; never post to Discord."""
+    import base64
+    import json
+    import time
+    user={"id":"00000000-0000-4000-8000-000000000001","email":"church-fixture@example.test"}
+    claims=base64.urlsafe_b64encode(json.dumps({"exp":int(time.time())+3600}).encode()).decode()
+    session={"access_token":"fixture."+claims+".fixture","user":user}
+    key="ti-church-note:777777"
+    rows={}
+    sermon={"id":"777777","date":"2026-12-20","title":"Fixture message","speaker":"Fixture speaker","noteTitle":"A fixture sermon","scriptures":[{"reference":"Luke 2:22-38","code":"LUK.2.22-38"}],"prompts":[{"id":"blank-1","cue":"A ____ in the journey"}]}
+    old={"id":"777776","date":"2026-12-13","title":"Previous message","speaker":"Prior speaker","scriptures":[]}
+    context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce",device_scale_factor=1,permissions=["clipboard-read","clipboard-write"])
+    context.add_init_script("sessionStorage.setItem("+json.dumps("newspaper-session:ti")+","+json.dumps(json.dumps(session))+")")
+    headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer"}
+    def mock(route):
+        r=route.request
+        if ".supabase.co/" not in r.url:
+            route.abort()
+            return
+        if r.method=="OPTIONS":
+            route.fulfill(status=204,headers=headers)
+        elif "/rest/v1/rpc/newspaper_account_access" in r.url:
+            route.fulfill(json=True,headers=headers)
+        elif "/auth/v1/user" in r.url:
+            route.fulfill(json=user,headers=headers)
+        elif "/rest/v1/newspaper_desk" in r.url and r.method=="GET":
+            route.fulfill(json=[{"item_key":k,"payload":{"value":v}} for k,v in rows.items()],headers=headers)
+        elif "/rest/v1/newspaper_desk" in r.url and r.method=="POST":
+            for record in r.post_data_json:
+                assert record["user_id"]==user["id"] and record["newspaper"]=="ti"
+                rows[record["item_key"]]=record["payload"]["value"]
+            route.fulfill(status=201,body="",headers=headers)
+        else:
+            route.abort()
+    context.route("https://**/*",mock)
+    context.route("**/data/church.json",lambda route:route.fulfill(json={"sermons":[sermon,old]}))
+    page=context.new_page()
+    page.set_default_timeout(10000)
+    try:
+        page.clock.set_fixed_time(datetime(2026,12,20,18,tzinfo=timezone.utc))
+        page.goto(url,wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        navigate(page,"Church")
+        notebook=page.get_by_role("region",name="Sermon notebook")
+        expect(notebook.get_by_label("Speaker",exact=True)).to_have_value("Fixture speaker")
+        notebook.get_by_label("Answer 1",exact=True).fill("hope")
+        notebook.get_by_role("button",name="Add a blank").click()
+        notebook.get_by_label("Prompt 2",exact=True).fill("A user prompt")
+        notebook.get_by_label("Answer 2",exact=True).fill("grace")
+        notebook.get_by_label("Sermon notes",exact=True).fill("Fixture sermon observations")
+        notebook.get_by_label("Personal reflections",exact=True).fill("Fixture private reflections")
+        # The debounced save must persist all fields in the private row.
+        expect(notebook.get_by_text("Saved to your account.",exact=True)).to_be_visible(timeout=12000)
+        persisted=json.loads(rows[key])
+        assert persisted["date"]=="2026-12-20" and persisted["speaker"]=="Fixture speaker"
+        assert persisted["answers"][0]["answer"]=="hope" and persisted["answers"][1]["answer"]=="grace"
+        assert persisted["notes"]=="Fixture sermon observations" and persisted["reflection"]=="Fixture private reflections"
+        notebook.get_by_role("button",name="Copy for Discord").click()
+        clip=page.evaluate("navigator.clipboard.readText()")
+        for text in ("Sunday, December 20, 2026","Fixture speaker","A **hope** in the journey","A user prompt: grace","Fixture private reflections"):
+            assert text in clip, f"Missing from copy: {text}"
+        page.get_by_label("Choose a sermon").select_option("777776")
+        expect(notebook.get_by_label("Sermon notes",exact=True)).to_have_value("")
+        page.get_by_label("Choose a sermon").select_option("777777")
+        expect(notebook.get_by_label("Sermon notes",exact=True)).to_have_value("Fixture sermon observations")
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            check_width(page,f"{width}px private sermon notebook")
+        page.reload(wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        navigate(page,"Church")
+        expect(notebook.get_by_label("Answer 1",exact=True)).to_have_value("hope")
+        assert not page.evaluate("() => Object.keys(localStorage).some(k=>k.startsWith('ti-church-note:'))")
     finally:
         context.close()
 
@@ -746,6 +833,13 @@ def main():
                             import traceback
                             failures.append(f"{width}px encrypted diary: {exc}\n{traceback.format_exc()}")
                             print(f"FAIL {failures[-1]}", flush=True)
+                if TI:
+                    try:
+                        check_private_sermon_notes(browser,url)
+                        print("PASS private sermon notes, persistence, and Discord copy",flush=True)
+                    except Exception as exc:
+                        failures.append(f"Private sermon notebook: {exc}")
+                        print(f"FAIL {failures[-1]}",flush=True)
                 try:
                     check_auth_navigation(browser, url)
                     print("PASS mobile PKCE authorization-code redirect", flush=True)
