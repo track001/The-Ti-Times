@@ -278,9 +278,9 @@ export async function deleteDiaryRecord(owner,key){
 
 // Public listening data contains only provider IDs and optional display labels.
 export async function loadListeningPicks(){
- const rows=await raw('/rest/v1/newspaper_listening?newspaper=eq.'+SITE+'&select=newspaper,track_keys,track_labels,track_artists,track_notes,version,updated_at&limit=1');
+ const rows=await raw('/rest/v1/newspaper_listening?newspaper=eq.'+SITE+'&select=newspaper,track_keys,track_labels,track_artists,track_notes,track_video_matches,version,updated_at&limit=1');
  if(!Array.isArray(rows)||!rows[0])throw Error('Listening picks unavailable');return rows[0];
 }
 export const canEditListeningPicks=()=>request('/rest/v1/rpc/newspaper_music_can_edit','POST',{p_newspaper:SITE});
-export const saveListeningPicks=(keys,labels,artists,notes,version)=>request('/rest/v1/rpc/newspaper_music_save_details','POST',{p_newspaper:SITE,p_keys:keys,p_labels:labels,p_artists:artists,p_notes:notes,p_expected_version:version});
+export const saveListeningPicks=(keys,labels,artists,notes,videoIds,version)=>request('/rest/v1/rpc/newspaper_music_save_playback','POST',{p_newspaper:SITE,p_keys:keys,p_labels:labels,p_artists:artists,p_notes:notes,p_video_ids:videoIds,p_expected_version:version});
 export const lookupMusicMetadata=key=>request('/functions/v1/newspaper-music-metadata','POST',{newspaper:SITE,key});

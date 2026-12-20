@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {subscribeAccount,getAccountSnapshot,loadListeningPicks,canEditListeningPicks,saveListeningPicks,lookupMusicMetadata} from './accountStorage.js';
-import {publicEntries,parseDrafts,parseLink} from './listeningLogic.js';
+import {publicEntries,parseDrafts,parseLink,youtubeSearch} from './listeningLogic.js';
 import './listeningNow.css';
 const paths={
  Music2:<><path d="M9 18V5l12-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></>,
@@ -41,11 +41,11 @@ export default function ListeningNow({person,accent}){
  function resolve(key,force=false){
   if(!force&&cache.current.has(key))return cache.current.get(key);
   const generation=lookupGeneration.current,startOwner=currentOwner.current;
-  setLookupState(old=>({...old,[key]:'loading'}));
-  const job=lookupMusicMetadata(key).then(x=>({title:typeof x?.title==='string'?x.title.slice(0,100):'',artist:typeof x?.artist==='string'?x.artist.slice(0,120):''})).catch(()=>({title:'',artist:''})).then(result=>{
+  setLookupState(old=>({...old,[key]:{loading:true}}));
+  const job=lookupMusicMetadata(key).then(x=>({title:typeof x?.title==='string'?x.title.slice(0,100):'',artist:typeof x?.artist==='string'?x.artist.slice(0,120):'',youtubeId:/^[A-Za-z0-9_-]{11}$/.test(x?.youtubeId||'')?x.youtubeId:'',videoTitle:typeof x?.videoTitle==='string'?x.videoTitle.slice(0,180):'',videoStatus:x?.videoStatus||'unavailable'})).catch(()=>({title:'',artist:'',youtubeId:'',videoStatus:'unavailable'})).then(result=>{
    if(mounted.current&&generation===lookupGeneration.current&&currentOwner.current===startOwner){
-    setLookupState(old=>({...old,[key]:result.title&&result.artist?'complete':result.title||result.artist?'partial':'unavailable'}));
-    setDrafts(old=>old?.map(d=>parseLink(d.link)?.key===key?{...d,label:d.label||result.title,artist:d.artist||result.artist}:d)||null);
+    setLookupState(old=>({...old,[key]:result}));
+    setDrafts(old=>old?.map(d=>parseLink(d.link)?.key===key?{...d,label:d.label||result.title,artist:d.artist||result.artist,videoLink:d.videoLink||(key.startsWith('spotify:')&&result.youtubeId?'https://www.youtube.com/watch?v='+result.youtubeId:'')}:d)||null);
    }
    return result;
   });
@@ -54,7 +54,7 @@ export default function ListeningNow({person,accent}){
  // Debounce valid pasted URLs; never send incomplete or unapproved links.
  useEffect(()=>{
   if(!drafts||!allowed||saving)return;
-  const timer=setTimeout(()=>{for(const d of drafts){const key=parseLink(d.link)?.key;if(key&&(!d.label||!d.artist)&&!cache.current.has(key))resolve(key);}},650);
+  const timer=setTimeout(()=>{for(const d of drafts){const key=parseLink(d.link)?.key;if(key&&(!d.label||!d.artist||(key.startsWith('spotify:')&&!d.videoLink))&&!cache.current.has(key))resolve(key);}},650);
   return()=>clearTimeout(timer);
  },[drafts,allowed,saving]);
  const entries=publicEntries(row);
@@ -64,14 +64,14 @@ export default function ListeningNow({person,accent}){
  function edit(){
   if(!row||!allowed)return;
   lookupGeneration.current++;cache.current.clear();setLookupState({});
-  setVersion(row.version);setDrafts(Array.from({length:3},(_,i)=>({link:entries[i]?.href||'',label:entries[i]?.label||'',artist:entries[i]?.artist||'',note:entries[i]?.note||''})));setMessage('');setOpen(true);setActive(null);
+  setVersion(row.version);setDrafts(Array.from({length:3},(_,i)=>({link:entries[i]?.href||'',label:entries[i]?.label||'',artist:entries[i]?.artist||'',note:entries[i]?.note||'',videoLink:entries[i]?.provider==='Spotify'?entries[i]?.youtubeHref||'':''})));setMessage('');setOpen(true);setActive(null);
  }
  function change(i,field,value){
   setDrafts(old=>old.map((d,j)=>{
    if(i!==j)return d;
    if(field==='link'){
     const before=parseLink(d.link)?.key,after=parseLink(value)?.key;
-    if(before&&before!==after)return {...d,link:value,label:'',artist:'',note:''};
+    if(before&&before!==after)return {...d,link:value,label:'',artist:'',note:'',videoLink:''};
    }
    return {...d,[field]:value};
   }));
@@ -83,13 +83,13 @@ export default function ListeningNow({person,accent}){
    parseDrafts(drafts);setSaving(true);setMessage('');
    const completed=await Promise.all(drafts.map(async d=>{
      const key=parseLink(d.link)?.key;
-     if(!key||(d.label&&d.artist))return d;
-     const found=await resolve(key);return {...d,label:d.label||found.title,artist:d.artist||found.artist};
+     if(!key||(d.label&&d.artist&&(!key.startsWith('spotify:')||d.videoLink)))return d;
+     const found=await resolve(key);return {...d,label:d.label||found.title,artist:d.artist||found.artist,videoLink:d.videoLink||(key.startsWith('spotify:')&&found.youtubeId?'https://www.youtube.com/watch?v='+found.youtubeId:'')};
    }));
    if(!mounted.current||currentOwner.current!==startOwner)return;
-   const {keys,labels,artists,notes}=parseDrafts(completed);
+   const {keys,labels,artists,notes,videoIds}=parseDrafts(completed);
    if(labels.some(s=>!s))throw Error('A song title is missing. If lookup is unavailable, enter the title manually.');
-   const updated=await saveListeningPicks(keys,labels,artists,notes,version);
+   const updated=await saveListeningPicks(keys,labels,artists,notes,videoIds,version);
    if(!mounted.current||currentOwner.current!==startOwner)return;
    const next=Array.isArray(updated)?updated[0]:updated;
    if(next?.version!=null){serial.current++;setRow(next);setLoadError(false);}else await refresh();
@@ -104,14 +104,17 @@ export default function ListeningNow({person,accent}){
   </button>
   {open&&<div className="listening-body">
    {drafts&&allowed?<form onSubmit={publish} className="listening-form">
-    <p>Paste up to three Spotify or YouTube links. Titles, artists, and notes are public.</p>
+    <p>Paste up to three Spotify or YouTube links. Playback uses YouTube when a matching video is available. Your picks and notes are public.</p>
     {drafts.map((d,i)=>{
      const key=parseLink(d.link)?.key,status=key?lookupState[key]:null;
      return <fieldset key={i}><legend>Song {i+1}</legend>
       <label>Spotify or YouTube link<input type="text" inputMode="url" maxLength={500} value={d.link} onChange={e=>change(i,'link',e.target.value)} placeholder="https://…" disabled={saving}/></label>
-      {key&&<div className="listening-lookup"><span role="status">{status==='loading'?'Finding song details…':status==='complete'?'Song details found.':status==='partial'?'Some details were unavailable. Fill them in below.':status==='unavailable'?'Lookup unavailable. Enter details manually.':''}</span><button type="button" disabled={saving||status==='loading'} onClick={()=>resolve(key,true)}><RefreshCw size={12}/> Look Up</button></div>}
+      {key&&<div className="listening-lookup"><span role="status">{status?.loading?'Finding song and matching video…':status?.title&&status?.artist?'Song details found.':status?.title||status?.artist?'Some details were unavailable.':status?'Lookup unavailable. Enter details manually.':''}</span><button type="button" disabled={saving||status?.loading} onClick={()=>resolve(key,true)}><RefreshCw size={12}/> Look Up</button></div>}
       <label>Song Title<input value={d.label} maxLength={100} onChange={e=>change(i,'label',e.target.value)} placeholder="Song title" disabled={saving}/></label>
       <label>Artist or Channel<input value={d.artist} maxLength={120} onChange={e=>change(i,'artist',e.target.value)} placeholder="Artist name" disabled={saving}/></label>
+      {key?.startsWith('spotify:')&&<div className="listening-match"><label>YouTube Playback Link<input type="text" inputMode="url" maxLength={500} value={d.videoLink||''} onChange={e=>change(i,'videoLink',e.target.value)} placeholder="https://youtu.be/…" disabled={saving}/></label>
+        {d.videoLink?<small>{status?.videoTitle?'Suggested: '+status.videoTitle:'Video linked. You can change it if necessary.'}</small>:<small>{status?.loading?'Looking for a match…':'No automatic match yet. Find the official video, then paste its link.'}</small>}
+        <div className="listening-track-actions">{d.label&&<a className="listening-provider-link" href={youtubeSearch(d.label,d.artist)} target="_blank" rel="noopener noreferrer">Find on YouTube</a>}{parseLink(d.videoLink||'')?.provider==='YouTube'&&<a className="listening-provider-link" href={parseLink(d.videoLink).href} target="_blank" rel="noopener noreferrer">Check Match</a>}</div></div>}
       <label>Why I Like It <small>(optional)</small><textarea value={d.note} maxLength={240} rows={2} onChange={e=>change(i,'note',e.target.value)} placeholder="What makes this song special to you?" disabled={saving}/><small className="listening-count">{d.note.length}/240</small></label>
      </fieldset>;
     })}
@@ -122,11 +125,11 @@ export default function ListeningNow({person,accent}){
      {e.note&&<p className="listening-note">{e.note}</p>}
      <div className="listening-track-actions">
       <a className="listening-provider-link" href={e.href} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open {e.provider}</a>
-      <button type="button" className="listening-inline-player" aria-expanded={active===e.key} onClick={()=>{setFrameReady(false);setActive(active===e.key?null:e.key);}}>{active===e.key?<Close size={13}/>:<Play size={13}/>} {active===e.key?'Close Player':'Play Here'}</button>
+      {e.embed?<button type="button" className="listening-inline-player" aria-expanded={active===e.key} onClick={()=>{setFrameReady(false);setActive(active===e.key?null:e.key);}}>{active===e.key?<Close size={13}/>:<Play size={13}/>} {active===e.key?'Close Player':'Play Here'}</button>:e.searchHref&&<a className="listening-provider-link" href={e.searchHref} target="_blank" rel="noopener noreferrer">Find on YouTube</a>}
      </div>
-     {selected?.key===e.key&&<div className="listening-embed"><p className="listening-hint">Use the provider’s play control. Some in-app browsers block embedded playback.</p>
-      {frameReady==='timeout'?<div className="listening-fallback"><p>The embedded player did not load in time.</p><a className="listening-provider-link" href={e.href} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open {e.provider}</a></div>:<><iframe key={e.key} title={title(e,i)+' player'} src={e.embed} className={'listening-frame '+(e.provider==='YouTube'?'youtube':'spotify')} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={()=>setFrameReady(true)}/>{!frameReady&&<p className="listening-hint" role="status">Loading player…</p>}</>}
-      <p className="listening-hint">If the player is blank or will not play, choose Open {e.provider} above.</p>
+     {selected?.key===e.key&&e.embed&&<div className="listening-embed"><p className="listening-hint">YouTube player</p>
+      {frameReady==='timeout'?<div className="listening-fallback"><p>The embedded player did not load in time.</p><a className="listening-provider-link" href={e.youtubeHref} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open YouTube</a></div>:<><iframe key={e.key} title={title(e,i)+' player'} src={e.embed} className='listening-frame youtube' allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={()=>setFrameReady(true)}/>{!frameReady&&<p className="listening-hint" role="status">Loading player…</p>}</>}
+      <a className="listening-provider-link" href={e.youtubeHref} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open YouTube</a><p className="listening-hint">Some videos or in-app browsers block embedded playback.</p>
      </div>}
     </li>)}</ul>:<p>{loadError?'Song picks are temporarily unavailable.':'No songs selected yet.'}</p>}
     <div className="listening-actions">{allowed&&row&&<button type="button" onClick={edit}>Edit Picks</button>}<button type="button" onClick={refresh}><RefreshCw size={13}/> Refresh</button></div>

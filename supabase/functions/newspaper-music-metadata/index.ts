@@ -1,4 +1,4 @@
-import {getPublicMusicMetadata,providerTargets} from './metadata.mjs';
+import {getPublicMusicMetadata,providerTargets,getYouTubeMatch,getMusicBrainzMatch} from './metadata.mjs';
 const origin='https://track001.github.io';
 const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS','Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin'};
 const reply=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers});
@@ -23,6 +23,10 @@ Deno.serve(async req=>{
   const budget=await rpc('newspaper_endpoint_budget',{p_endpoint:'newspaper-bookmark-title'});
   if(!budget.ok)return reply({error:'Lookup unavailable'},503);
   const status=await budget.json();if(status!==200)return reply({error:'Lookup temporarily unavailable'},status===429?429:403);
-  return reply(await getPublicMusicMetadata(key));
+  const metadata=await getPublicMusicMetadata(key);
+  if(key.startsWith('youtube:'))return reply({...metadata,youtubeId:key.slice(8),videoStatus:'matched'});
+  const keyForSearch=Deno.env.get('YOUTUBE_DATA_API_KEY');
+  const match=keyForSearch?await getYouTubeMatch(metadata.title,metadata.artist,keyForSearch):await getMusicBrainzMatch(metadata.title,metadata.artist);
+  return reply({...metadata,...match});
  }catch{return reply({error:'Lookup unavailable'},503);}
 });
