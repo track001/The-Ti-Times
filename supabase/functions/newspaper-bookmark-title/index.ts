@@ -1,3 +1,4 @@
+import {authorizeBudget} from './accountBudget.mjs';
 import {lookupPublicTitle} from './metadata.mjs';
 const origin='https://track001.github.io';
 const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS','Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin'};
@@ -14,6 +15,7 @@ Deno.serve(async req=>{
   const user=await fetch(Deno.env.get('SUPABASE_URL')+'/auth/v1/user',{headers:{Authorization:authorization,apikey:Deno.env.get('SUPABASE_ANON_KEY')||''},signal:AbortSignal.timeout(3000)});
   if(!user.ok)return reply({title:null},401);
   const identity=await user.json();if(!identity?.id||identity.is_anonymous===true)return reply({title:null},401);
+  const admission=await authorizeBudget(Deno.env.get('SUPABASE_URL'),Deno.env.get('SUPABASE_ANON_KEY'),authorization,'newspaper-bookmark-title');if(admission!==200)return reply({title:null},admission);
   if(Number(req.headers.get('content-length')||0)>5000)return reply({title:null},413);
   const reader=req.body?.getReader();if(!reader)return reply({title:null},400);
   let size=0,body='';const decoder=new TextDecoder();
@@ -24,3 +26,4 @@ Deno.serve(async req=>{
   return reply({title});
  }catch{return reply({title:null})}
 });
+

@@ -31,6 +31,7 @@ test('gallery requests require the current account and select lightweight metada
  const calls=[];let fail=false;
  const response=(data,status=200)=>({ok:status<400,status,text:async()=>data===undefined?'':JSON.stringify(data)});
  globalThis.fetch=async(url,opts)=>{
+  if(url.includes('/rpc/newspaper_account_access'))return response(true);
   if(url.endsWith('/auth/v1/user'))return response({id:owner,email:'reader@example.com'});
   if(url.includes('/rest/v1/newspaper_desk'))return response([]);
   if(url.includes('/auth/v1/logout'))return response(undefined,204);

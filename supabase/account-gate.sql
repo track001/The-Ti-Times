@@ -1,0 +1,17 @@
+BEGIN;
+CREATE TABLE newspaper_private.account_members (email text PRIMARY KEY CHECK (email=lower(email) AND length(email)>0));
+ALTER TABLE newspaper_private.account_members ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON newspaper_private.account_members FROM PUBLIC,anon,authenticated;
+INSERT INTO newspaper_private.account_members SELECT email FROM newspaper_private.dining_members;
+DO $$ BEGIN IF (SELECT count(*) FROM newspaper_private.account_members)<>2 OR EXISTS(SELECT 1 FROM auth.users u WHERE u.email_confirmed_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM newspaper_private.account_members m WHERE m.email=lower(u.email))) THEN RAISE EXCEPTION 'Existing authorized accounts require review'; END IF; END $$;
+CREATE FUNCTION newspaper_private.is_account_member() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$ SELECT (SELECT auth.uid()) IS NOT NULL AND EXISTS(SELECT 1 FROM auth.users u JOIN newspaper_private.account_members m ON lower(u.email)=m.email WHERE u.id=(SELECT auth.uid()) AND u.email_confirmed_at IS NOT NULL AND coalesce((SELECT auth.jwt())->>'is_anonymous','false')='false') $$;
+REVOKE ALL ON FUNCTION newspaper_private.is_account_member() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION newspaper_private.is_account_member() TO authenticated;
+CREATE FUNCTION public.newspaper_account_access() RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $$ SELECT newspaper_private.is_account_member() $$;
+REVOKE ALL ON FUNCTION public.newspaper_account_access() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.newspaper_account_access() TO authenticated;
+CREATE POLICY newspaper_account_gate ON public.newspaper_desk AS RESTRICTIVE FOR ALL TO authenticated USING ((select newspaper_private.is_account_member())) WITH CHECK ((select newspaper_private.is_account_member()));
+CREATE POLICY newspaper_account_gate ON public.newspaper_whiteboard_gallery AS RESTRICTIVE FOR ALL TO authenticated USING ((select newspaper_private.is_account_member())) WITH CHECK ((select newspaper_private.is_account_member()));
+CREATE POLICY newspaper_account_gate ON public.newspaper_dining_wishlist AS RESTRICTIVE FOR ALL TO authenticated USING ((select newspaper_private.is_account_member())) WITH CHECK ((select newspaper_private.is_account_member()));
+CREATE POLICY newspaper_account_gate ON arcade_private.solafliy_scores AS RESTRICTIVE FOR ALL TO authenticated USING ((select newspaper_private.is_account_member())) WITH CHECK ((select newspaper_private.is_account_member()));
+COMMIT;

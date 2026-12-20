@@ -57,7 +57,14 @@ async function raw(path,method='GET',body,token){
  const t=await r.text();return t?JSON.parse(t):null;
 }
 const terminal=e=>[400,401,403,422].includes(e?.status);
+async function verifyAccountMember(token){
+ if(await raw('/rest/v1/rpc/newspaper_account_access','POST',{},token)!==true){
+  const error=Error('This Google account is not approved for the private newspaper desk.');error.status=403;error.accountDenied=true;throw error;
+ }
+}
 async function hydrate(s,generation,importLegacy=false){
+ await verifyAccountMember(s.access_token);
+ if(generation!==epoch)throw Error('Session changed');
  const rows=await raw('/rest/v1/newspaper_desk?newspaper=eq.'+SITE+'&user_id=eq.'+encodeURIComponent(s.user.id)+'&select=item_key,payload','GET',undefined,s.access_token);
  if(generation!==epoch)throw Error('Session changed');
  cache.clear();
@@ -91,6 +98,7 @@ async function ensureSession(force=false){
  next={access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,google_services:session?.google_services===true,user:data.user};
  session=next;persist();
  }
+ if(snapshot.state==='signed-in')await verifyAccountMember(next.access_token);
  if(snapshot.state!=='signed-in'){
  const user=await raw('/auth/v1/user','GET',undefined,next.access_token);
  if(generation!==epoch)throw Error('Session changed');
@@ -100,7 +108,7 @@ async function ensureSession(force=false){
  publish('signed-in');schedule();return session;
  }catch(e){
  if(generation!==epoch)throw e;
- if(terminal(e)){clearAccount('Your session is no longer valid. Sign in again.')}
+ if(terminal(e)){clearAccount(e.accountDenied?e.message:'Your session is no longer valid. Sign in again.')}
  else if(expiry(session?.access_token||'')<=Date.now()||snapshot.state!=='signed-in'){cache.clear();publish('unavailable','Account connection unavailable. Retrying automatically; sign in again if needed.');schedule(15000)}
  else schedule(15000);
  throw e;
@@ -142,6 +150,9 @@ export const accountStorage={
  }};
 export async function googleAccessToken(){const s=await ensureSession();if(s.google_services!==true||!s.provider_token)throw Error('Connect Google Calendar and Tasks to continue.');return s.provider_token}
 export function clearGoogleAccess(token){if(session?.provider_token===token){session={...session,provider_token:null,google_services:false};persist();if(snapshot.state==='signed-in')publish('signed-in')}}
+export function disconnectGoogleServices(){
+ if(session?.provider_token)clearGoogleAccess(session.provider_token);
+}
 export async function signOut(){
  const current=session;clearIntent(PKCE);clearIntent(ACCOUNT_RETURN);clearIntent(WHITEBOARD_RETURN);clearAccount();
  if(current?.access_token){try{await raw('/auth/v1/logout?scope=local','POST',undefined,current.access_token)}catch{publish('signed-out','Signed out on this tab. Server session revocation could not be confirmed.')}}
@@ -170,7 +181,7 @@ export async function initializeAccount(){
  if(generation!==epoch)return;
  if(!user?.id||session.user?.id&&session.user.id!==user.id){clearAccount('Account changed. Sign in again.');return}
  session={...session,user};persist();await hydrate(session,generation,returningFromOAuth&&proof?.mode==='signin'&&!notice);publish('signed-in',notice);schedule();
- }catch(e){if(generation!==epoch)return;if(e.status===401&&session?.refresh_token){await ensureSession(true);return}if(terminal(e)){clearAccount('Your session expired or was revoked. Sign in again.');return}throw e}
+ }catch(e){if(generation!==epoch)return;if(e.status===401&&session?.refresh_token){await ensureSession(true);return}if(terminal(e)){clearAccount(e.accountDenied?e.message:'Your session expired or was revoked. Sign in again.');return}throw e}
  }catch(e){if(session){cache.clear();publish('unavailable','Account connection unavailable. Retrying automatically; sign in again if needed.');schedule(15000)}}
 }
 function check(){if(session&&(snapshot.state==='unavailable'||expiry(session.access_token)<=Date.now()+60000))ensureSession().catch(()=>{})}

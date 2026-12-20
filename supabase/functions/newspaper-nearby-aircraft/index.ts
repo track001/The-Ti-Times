@@ -1,3 +1,4 @@
+import {authorizeBudget} from './accountBudget.mjs';
 // Coarse area lookup of recent public commercial passenger aircraft only.
 // No account location records, registrations, ICAO hex strings, or private-aircraft searches.
 import {matchPublicRoutes} from './routeEnrichment.mjs';
@@ -16,6 +17,7 @@ Deno.serve(async req=>{
   const auth=await fetch(base+'/auth/v1/user',{headers:{authorization,apikey},signal:AbortSignal.timeout(5000)});
   if(!auth.ok)return out({error:'Sign in required'},401);
   const user=await auth.json();if(!user.id)return out({error:'Sign in required'},401);
+  const admission=await authorizeBudget(base,apikey,authorization,'newspaper-nearby-aircraft');if(admission!==200)return out({error:admission===429?'Please wait before refreshing.':'Account access unavailable.'},admission);
   if(Number(req.headers.get('content-length')||0)>240)return out({error:'Invalid area'},400);
   const raw=await req.text();if(raw.length>240)return out({error:'Invalid area'},400);
   const data=JSON.parse(raw);
@@ -48,3 +50,4 @@ Deno.serve(async req=>{
   if(cache.size>100)cache.clear();cache.set(key,{until:now+60000,result:output});return out(output);
  }catch{return out({error:'Nearby aircraft unavailable'},503)}
 });
+

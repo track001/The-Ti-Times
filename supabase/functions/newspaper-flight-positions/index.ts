@@ -1,3 +1,4 @@
+import {authorizeBudget} from './accountBudget.mjs';
 // Read only the caller's existing private desk rows under RLS. No service role.
 const origins=new Set(['https://track001.github.io']);
 const carriers=new Set('AAL DAL UAL SWA FFT JBU ASA SKW RPA EDV ENY PDT JIA ASH QXE GJS NKS AAY HAL ACA WJA BAW VIR AFR KLM DLH SWR AUA IBE TAP SAS FIN ICE RYR EZY EJU VLG ITY AEZ UAE QTR THY SIA CPA ANA JAL EVA CAL KAL AAR THA QFA ANZ JTA ACI CCA CES CSN HDA GFA ETD LOT EIN AZU LAN TAM CMP AMX VOI AVA TSC TUI TOM JST SCO SVA PAL PIA MAS AXM XAX SXS BEL RJA MGL UAL'.split(' '));
@@ -18,6 +19,7 @@ Deno.serve(async req=>{
   const auth=await fetch(base+'/auth/v1/user',{headers:authHeaders,signal:AbortSignal.timeout(5000)});
   if(!auth.ok)return out({error:'Sign in required'},401);
   const user=await auth.json();if(!user.id)return out({error:'Sign in required'},401);
+  const admission=await authorizeBudget(base,apikey,authorization,'newspaper-flight-positions');if(admission!==200)return out({error:admission===429?'Please wait before refreshing.':'Account access unavailable.'},admission);
   if(Number(req.headers.get('content-length')||0)>1000)return out({error:'Invalid input'},400);
   const raw=await req.text();if(raw.length>1000)return out({error:'Invalid input'},400);
   const {callsigns}=JSON.parse(raw);
@@ -45,3 +47,4 @@ Deno.serve(async req=>{
   return out({positions,source:'ADSB.lol',checkedAt:now});
  }catch{return out({error:'Flight positions unavailable'},503)}
 });
+

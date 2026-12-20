@@ -45,6 +45,7 @@ def run(browser, width, height):
         if urlsplit(req.url).hostname != "txlqcasoytjcczckmcps.supabase.co": return r.abort()
         headers={"access-control-allow-origin":ORIGIN,"access-control-allow-headers":"authorization, apikey, content-type, prefer","access-control-allow-methods":"GET, POST, OPTIONS"}
         if req.method=="OPTIONS": return r.fulfill(status=204,headers=headers)
+        if "/rest/v1/rpc/newspaper_account_access" in req.url: return r.fulfill(json=True,headers=headers)
         if "/auth/v1/user" in req.url: return r.fulfill(json=IDENTITY,headers=headers)
         if "/functions/v1/newspaper-bookmark-title" in req.url:
             target=req.post_data_json["url"]; metadata_calls.append(target)

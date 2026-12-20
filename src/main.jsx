@@ -2,9 +2,9 @@ import DiningPicks,{SavedDining} from './DiningPicks.jsx';
 import {useSharedDining} from './useSharedDining.js';
 import SecurityOverview from './SecurityOverview.jsx';
 import {ART_BACKGROUNDS,backgroundArtwork} from './artBackgrounds.js';
-import FlightTracker from './FlightTracker.jsx';
+const FlightTracker=React.lazy(()=>import('./FlightTracker.jsx'));
 import Wellbeing,{DiaryDesk} from './Wellbeing.jsx';
-import Whiteboard from './Whiteboard.jsx';
+const Whiteboard=React.lazy(()=>import('./Whiteboard.jsx'));
 import CompactNavigation from './CompactNavigation.jsx';
 import {COLORS as SECTION_COLORS} from './compactNavigationLogic.js';
 import TogetherToday from './TogetherToday.jsx';
@@ -35,7 +35,7 @@ import './style.css';
 import './editorialHeaders.css';
 import ArticleInsight,{InsightPreview,InsightDetails} from './ArticleInsight.jsx';
 import {articleInsight} from './articleInsight.js';
-import Finance from './Finance.jsx';
+const Finance=React.lazy(()=>import('./Finance.jsx'));
 import CurrentEvents from './CurrentEvents.jsx';
 import {selectDefense} from './defenseBriefing.js';
 
@@ -1440,9 +1440,9 @@ function App() {
         {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Technical Overview','Restaurants of the Week'].includes(tab)&&<TabGuide tab={tab}/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
-        {tab === 'Flight Tracker' && <FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/>}
+        {tab === 'Flight Tracker' && <React.Suspense fallback={<p role="status">Loading section…</p>}><FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Wellbeing' && <Wellbeing saved={saved} onSave={toggleSaved}/>}
-        {tab === 'Whiteboard' && <Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/>}
+        {tab === 'Whiteboard' && <React.Suspense fallback={<p role="status">Loading section…</p>}><Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} openDesk={()=>navigate('My Desk')}/>}
         {tab==='My Desk'&&<DeskSync/>}
@@ -1572,7 +1572,7 @@ function App() {
 
         {tab === 'Finance' && (
           <>
-            <Finance config={config} />
+            <React.Suspense fallback={<p role="status">Loading section…</p>}><Finance config={config} /></React.Suspense>
 
             <SectionTitle
               icon={TrendingUp}
@@ -1744,7 +1744,7 @@ function App() {
           </External>
           {' '}by Karen X. Cheng.
         </p>
-      </footer>
+      <p className="muted"><a href={import.meta.env.BASE_URL+"privacy.html"}>Privacy &amp; account access</a></p></footer>
 
     </main>
   );

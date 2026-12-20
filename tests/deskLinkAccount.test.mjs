@@ -14,6 +14,7 @@ test('account storage confirms successful writes, rejects failures and blocks si
  const writes=[],titleRequests=[];let fail=false;
  const response=(data,status=200)=>({ok:status<400,status,text:async()=>data===undefined?'':JSON.stringify(data)});
  globalThis.fetch=async(url,opts)=>{
+  if(url.includes('/rpc/newspaper_account_access'))return response(true);
   if(url.endsWith('/auth/v1/user'))return response({id:'mock-reader',email:'reader@example.com'});
   if(url.includes('/rest/v1/newspaper_desk')&&opts.method==='GET')return response([]);
   if(url.includes('/rest/v1/newspaper_desk')&&opts.method==='POST'){writes.push(JSON.parse(opts.body));return response(undefined,fail?500:201)}
