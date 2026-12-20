@@ -63,3 +63,75 @@
 .piano-custom form{display:grid;gap:7px}.piano-custom label{display:grid;gap:4px}.piano-custom textarea,.piano-custom input{box-sizing:border-box;width:100%;min-width:0;border-radius:7px;border:1px solid #ffffff35;background:#201b25;color:inherit;padding:8px;font:inherit}.piano-custom form>button{justify-self:start}.piano-custom .piano-actions a{overflow-wrap:anywhere}.piano-note-pad>summary{margin:0 0 8px}.piano-note-pad:not([open]){display:block}
 @media(max-width:600px){.piano-lab-top label{flex-basis:100%}.piano-lab-buttons button{flex:1 1 105px}.piano-lab-current strong{font-size:1.2rem}.piano-lab-count{font-size:.7rem}}
 .piano-keyboard-target{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 6px;color:#e9c0d4;font-size:.9rem}.piano-keyboard-target small{font-size:.75rem;opacity:.8}
+
+/* Longer playable keyboard and intentionally scrollable registers on phones. */
+.piano-studio .piano-keyboard{height:clamp(205px,29vw,275px);min-width:calc(var(--piano-white-count,15)*46px)}
+.piano-studio .piano-keyboard-scroll.single-octave .piano-keyboard{min-width:calc(var(--piano-white-count,8)*44px);max-width:660px}
+.piano-key{touch-action:pan-x pan-y}
+.piano-keyboard-scroll{overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b98ca8 #201a24}
+.piano-keyboard-scroll::after{display:none!important}
+.piano-pan{display:grid;grid-template-columns:auto minmax(48px,1fr) auto;gap:9px;align-items:center;margin:4px 0 9px}
+.piano-pan input{width:100%;min-width:0;accent-color:var(--piano-accent)}
+.piano-pan button{padding:6px 9px!important;min-height:36px}
+.piano-live-staff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,235px);gap:12px;align-items:center;border:1px solid #e9a8b827;border-radius:10px;padding:10px 12px;margin:10px 0;background:#b98ca809}
+.piano-live-staff strong{color:#e9c4d5;font-size:14px}
+.piano-live-staff p{font-size:12px;margin:4px 0}
+.piano-live-staff .piano-score{margin:0}
+.piano-live-staff .piano-score-paper{padding:0}
+.piano-live-staff .piano-score-paper svg{width:100%;min-width:0;max-height:116px}
+.piano-academy{display:grid;gap:15px;margin:15px 0;min-width:0}
+.piano-academy-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.piano-academy-title h2{display:flex;align-items:center;gap:8px}
+.piano-academy-title h2 svg{color:var(--piano-accent);flex:none}
+.piano-academy-title p{font-size:13px;margin:4px 0 8px}
+.piano-academy-title small,.piano-chapter-nav small,.piano-score-pages small{font-size:12px;color:#d2b2c6}
+.piano-course .piano-lab-progress{margin:8px 0 13px}
+.piano-chapter-select{display:grid;gap:5px;font-size:12px;color:#e5cbd9}
+.piano-chapter-select select{width:100%;min-width:0;min-height:42px}
+.piano-chapter-nav,.piano-score-pages{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;margin:8px 0 0}
+.piano-chapter-heading{margin:20px 0 10px}
+.piano-chapter-heading h3{font-size:clamp(20px,3vw,26px);line-height:1.24;margin:0 0 6px;color:#f5e6ed}
+.piano-chapter-heading p{margin:6px 0 0;font-size:14px;color:#ddc5d0}
+.piano-chapter-heading span{display:inline-flex;align-items:center;gap:5px;color:#b8dfc5;font-size:12px}
+.piano-concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 20px}
+.piano-concepts>div{border:1px solid #e9a8b821;border-radius:10px;background:#211b25;padding:12px;min-width:0}
+.piano-concepts dt{font-size:14px;color:#f3cadc;margin:0 0 6px;font-weight:700}
+.piano-concepts dd{font-size:13.5px;line-height:1.62;color:#e3d9e2;margin:0}
+.piano-worked-example,.piano-knowledge{border-top:1px solid #ffffff18;padding:15px 0 0;margin:14px 0 0}
+.piano-worked-example h3,.piano-knowledge h3{font-size:18px;color:#f2d4e2;margin:0 0 8px}
+.piano-worked-example h4,.piano-question h4{font-size:15px;color:#f3edf0;line-height:1.4;margin:9px 0 8px}
+.piano-example-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.piano-example-tabs button[aria-pressed=true],.piano-signature-map button[aria-pressed=true]{border-color:#e9a8b8;background:#533a50;color:#fff}
+.piano-reading-toggle{display:flex!important;align-items:center;gap:6px!important;font-size:12px;color:#e5cbd9}
+.piano-reading-toggle input{accent-color:var(--piano-accent);width:17px;height:17px}
+.piano-example-analysis{margin:10px 0!important;padding:10px 12px;background:#b98ca80a;border:1px solid #e9a8b827;border-radius:9px;color:#e8dae4!important}
+.piano-score{min-width:0;margin:8px 0 10px;max-width:100%}
+.piano-score-paper{background:#f7edf0;border:1px solid #d9b8ca;border-radius:9px;color:#302638;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:7px 5px;max-width:100%}
+.piano-score-paper:focus-visible{outline:2px solid #e9a8b8;outline-offset:2px}
+.piano-score-paper svg{display:block;max-width:none;margin:0 auto;height:auto;font-family:Georgia,'Times New Roman',serif}
+.piano-score:not(.compact) .piano-score-paper svg{min-width:280px}
+.piano-score.compact .piano-score-paper svg{width:auto;min-width:0;max-width:100%}
+.piano-score-notes{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.piano-score-notes>span,.piano-score-notes>button{display:grid!important;gap:2px!important;text-align:center;min-width:44px;border:1px solid #e9a8b82a;border-radius:6px;padding:6px 8px;background:#211b25;color:#efcbdc;font-size:12px}
+.piano-score-notes small{font-size:10px;color:#c7b5c3}
+.piano-score-notes .active{border-color:#e9a8b8;background:#573b52}
+.piano-question{margin:10px 0 15px}
+.piano-question-options,.piano-answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:7px}
+.piano-question-options button,.piano-answer-grid button{min-height:44px;text-align:center}
+.piano-answer-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.piano-answer-grid button{font-size:14px;font-weight:650}
+.piano-question-options button[data-answer=correct],.piano-answer-grid button[data-answer=correct]{color:#d8f4df;background:#2c453b;border-color:#9bcbac;opacity:1}
+.piano-question-options button[data-answer=incorrect],.piano-answer-grid button[data-answer=incorrect]{color:#ffe0df;background:#4e3037;border-color:#d28c99;opacity:1}
+.piano-answer-feedback{font-size:13px;color:#edd2dd!important;margin:8px 0!important}
+.piano-reading-prompt{font-weight:650;color:#f3e7ee!important;margin:10px 0!important}
+.piano-academy-labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
+.piano-signature-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0}
+.piano-signature-map button{flex-direction:column;gap:1px!important;min-height:42px;padding:5px!important}
+.piano-signature-map small{font-size:10px;color:#d5b4c9}
+.piano-signature-summary{display:grid;gap:3px;padding:9px;border:1px solid #e9a8b827;border-radius:8px;margin:8px 0}
+.piano-signature-summary strong{color:#f3d0e0}
+.piano-signature-summary span,.piano-signature-summary small{font-size:12px;color:#d1bdcc}
+.piano-lesson-notation{padding:10px 0;border-top:1px solid #ffffff17;border-bottom:1px solid #ffffff17}
+.piano-lesson-notation>small{font-size:12px;color:#cbb5c4}
+@media(max-width:740px){.piano-academy-labs,.piano-concepts{grid-template-columns:1fr}.piano-studio .piano-keyboard{height:217px}.piano-live-staff{grid-template-columns:1fr}.piano-live-staff .piano-score-paper{max-width:235px}.piano-course .piano-chapter-nav button,.piano-score-pages button{padding:7px 8px;font-size:12px}.piano-score-paper{padding:5px 2px}}
+@media(max-width:390px){.piano-pan{gap:5px}.piano-pan button{font-size:11px!important;padding:6px!important}.piano-answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.piano-score-pages{justify-content:space-between}.piano-score-pages small{font-size:10px}.piano-score-pages button{font-size:11px!important}}

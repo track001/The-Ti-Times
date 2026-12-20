@@ -835,8 +835,8 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
           <p>Sketch ideas or draw something to share.</p><button type="button" className="small-button" onClick={openWhiteboard}>Open whiteboard</button>
         </article>
         <article className="panel puzzle-card" style={{'--game-accent':'#e9a8b8',borderColor:'#e9a8b866'}}>
-          <div style={{display:'flex',alignItems:'center',gap:12}}><div className="puzzle-symbol" style={{display:'grid',placeItems:'center',width:56,height:56,borderRadius:12,background:'#e9a8b81a',color:'#e9a8b8'}}><Music2 size={25}/></div><div><h3 style={{color:'#e9a8b8',margin:'0 0 4px'}}>Piano</h3><small>Music theory and creative tools</small></div></div>
-          <p>Play notes, build chords, and practice finding melodies by ear.</p><button type="button" className="small-button" onClick={openPiano}>Open Piano</button>
+          <div style={{display:'flex',alignItems:'center',gap:12}}><div className="puzzle-symbol" style={{display:'grid',placeItems:'center',width:56,height:56,borderRadius:12,background:'#e9a8b81a',color:'#e9a8b8'}}><Music2 size={25}/></div><div><h3 style={{color:'#e9a8b8',margin:'0 0 4px'}}>Piano</h3><small>Music theory, notation, and keyboard practice</small></div></div>
+          <p>Study 13 music-theory topics, read playable sheet music, and practice piano technique, harmony, and sight-reading.</p><button type="button" className="small-button" onClick={openPiano}>Open Piano</button>
         </article>
       </div>
 

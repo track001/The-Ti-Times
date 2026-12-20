@@ -15,7 +15,7 @@ SITE = ROOT.name if ROOT.name in ("The-Ti-Times", "The-Solafliy-Times") else os.
 TI = SITE == "The-Ti-Times"
 TI_ROUTES = ["Feed", "Current Events", "Flight Tracker", "Cyber & Tech", "AI & Emerging Technology",
              "DoD · Space & Cyber", "Space & Aviation", "Climbing", "Learning", "Wellbeing", "Finance",
-             "Restaurants of the Week", "Entertainment", "Whiteboard", "Art Gallery", "Career",
+             "Restaurants of the Week", "Entertainment", "Whiteboard", "Piano", "Art Gallery", "Career",
              "Systems Engineering", "Technical Overview"]
 CAM_ROUTES = ["Overview", "Current Events", "Digital Signal Processing", "Electrical Engineering",
               "Quantitative Finance", "AI & Emerging Technology", "Chess", "Speedcubing",
@@ -130,6 +130,43 @@ def check_entertainment(page, width):
         }""")
         assert positions["sameTop"] and positions["beside"], positions
     check_width(page, f"{width}px entertainment")
+
+def check_piano(page, width):
+    studio = page.locator(".piano-studio")
+    expect(studio.get_by_role("heading", name="Piano & Music Theory")).to_be_visible()
+    expect(studio.get_by_role("button", name="Theory & Score", exact=True)).to_have_attribute("aria-pressed", "true")
+    expect(studio.locator(".piano-key")).to_have_count(25)
+    widths = studio.locator(".piano-key").evaluate_all("""keys => ({
+        white: Math.min(...keys.filter(x=>x.classList.contains('white')).map(x=>x.getBoundingClientRect().width)),
+        black: Math.min(...keys.filter(x=>x.classList.contains('black')).map(x=>x.getBoundingClientRect().width))
+    })""")
+    assert widths["white"] >= 43 and widths["black"] >= 30, widths
+    if width <= 390:
+        studio.get_by_role("button", name="Higher keys", exact=True).click()
+        assert studio.locator(".piano-keyboard-scroll").evaluate("el=>el.scrollLeft") > 0
+        studio.get_by_role("button", name="Lower keys", exact=True).click()
+    studio.get_by_role("button", name="C3", exact=True).click()
+    expect(studio.locator(".piano-live-staff")).to_contain_text("C3")
+    expect(studio.locator(".piano-live-staff svg")).to_be_visible()
+    studio.get_by_label("Theory topic").select_option("rhythm")
+    expect(studio.get_by_role("heading", name="Rhythm, meter, and subdivision", exact=True)).to_be_visible()
+    studio.get_by_role("button", name="Compound meter: 6/8", exact=True).click()
+    expect(studio.locator(".piano-worked-example svg[role=img]")).to_be_visible()
+    studio.locator(".piano-question-options button").nth(1).click()
+    expect(studio.locator(".piano-knowledge [role=status]").first).to_contain_text("Correct.")
+    studio.locator(".piano-reading").get_by_label("Clef").select_option("bass")
+    studio.locator(".piano-reading .piano-answer-grid button").first.click()
+    expect(studio.locator(".piano-reading .piano-answer-feedback")).to_be_visible()
+    studio.locator(".piano-signature").get_by_label("Major key").select_option("E♭")
+    expect(studio.locator(".piano-signature-summary")).to_contain_text("B♭, E♭, A♭")
+    check_width(page, f"{width}px piano theory and score")
+    studio.get_by_role("button", name="Guided Lab", exact=True).click()
+    expect(studio.locator(".piano-lesson-notation svg")).to_be_visible()
+    studio.get_by_role("button", name="Free Play & Harmony", exact=True).click()
+    studio.get_by_label("Scale", exact=True).select_option("dorian")
+    studio.get_by_label("Chord type", exact=True).select_option("Diminished 7")
+    studio.get_by_label("Bass / inversion", exact=True).select_option("1")
+    check_width(page, f"{width}px advanced piano controls")
 
 def check_private_travel(browser, url, width):
     # A fake account and fictional details; no real sign-in or network writes.
@@ -650,6 +687,8 @@ def main():
                                 expect(page.locator(".ti-block-well")).to_have_count(0)
                                 if route == "Entertainment":
                                     check_entertainment(page, width)
+                                if route == "Piano":
+                                    check_piano(page, width)
                             if route == "Technical Overview":
                                 check_engineering_flow(page, width)
                             if route == "Restaurants of the Week":
