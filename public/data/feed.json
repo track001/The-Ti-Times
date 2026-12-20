@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-20T05:59:23.189094+00:00",
-  "collectionStartedAt": "2026-12-20T05:59:09.591270+00:00",
+  "collectionTrigger": "push",
+  "scheduledRuns": [],
+  "generatedAt": "2026-12-20T09:30:32.327096+00:00",
+  "collectionStartedAt": "2026-12-20T09:30:15.217056+00:00",
   "latestArticleAt": "2026-12-20T04:40:00+00:00",
-  "successfulSources": 84,
+  "successfulSources": 86,
   "totalSources": 87,
   "failedSources": [
-    "Google DeepMind",
-    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1351,
-  "clusteredStoryCount": 1287,
+  "rawArticleCount": 1369,
+  "clusteredStoryCount": 1295,
   "storyCount": 59,
-  "groupedStories": 7,
-  "duplicatesConsolidated": 64,
+  "groupedStories": 9,
+  "duplicatesConsolidated": 74,
   "categoryCounts": {
-    "AI & Emerging Technology": 5,
+    "AI & Emerging Technology": 6,
     "Cyber & Tech": 20,
     "DoD · Space & Cyber": 5,
-    "Space & Aviation": 5,
-    "Climbing": 11,
+    "Space & Aviation": 6,
+    "Climbing": 12,
     "Entertainment": 10,
-    "Finance": 3
+    "Finance": 0
   },
   "retentionDays": 30,
   "items": [
@@ -74,6 +74,36 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "aaron calorie diet extreme johnson preparation silence six taylor vow week werwulf"
+    },
+    {
+      "title": "New Utah V15 Has One of the Hardest Moves in the World",
+      "url": "https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon The post New Utah V15 Has One of the Hardest…",
+      "category": "Climbing",
+      "published": "2026-12-19T20:14:10+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New Utah V15 Has One of the Hardest Moves in the World",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPRHpTYS1MdFZGbDZaNHN3VGd2ZjZGdjZud2tyZ3dPelVGckZhejg0MHdrSFpYdFh6cGVQNWlQWjlYOGpYMWNCcV8zYnZIOGJGejNvSUljb1NfdGJ4cnUxZV9zVFBRWVJBUE5xUUw0S09vdlgzTnBfZUVMSHNXRFlZWHZfZGdnUmM?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-19T22:20:13+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "New Utah V15 Has One of the Hardest Moves in the World",
+          "url": "https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon The post New Utah V15 Has One of the Hardest…",
+          "category": "Climbing",
+          "published": "2026-12-19T20:14:10+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "Box Office: ‘Avengers: Doomsday’ Breaks Opening Day Record With $180 Million on Friday, Unseating ‘Spider-Man: Brand New Day’",
@@ -185,27 +215,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Manage Demand & Lifecycle Marketing with Sender One – Climbing Jobs Weekly 2026 December 18",
-      "url": "https://climbingbusinessjournal.com/manage-demand-lifecycle-marketing-with-sender-one-climbing-jobs-weekly-2026-december-18/",
-      "source": "Climbing Business Journal",
-      "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Marketing Manager, Demand &…",
-      "category": "Climbing",
-      "published": "2026-12-19T03:37:12+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Manage Demand & Lifecycle Marketing with Sender One – Climbing Jobs Weekly 2026 December 18",
-          "url": "https://climbingbusinessjournal.com/manage-demand-lifecycle-marketing-with-sender-one-climbing-jobs-weekly-2026-december-18/",
-          "source": "Climbing Business Journal",
-          "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Marketing Manager, Demand &…",
-          "category": "Climbing",
-          "published": "2026-12-19T03:37:12+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Faster alerts aren’t enough for federal cyber defense",
       "url": "https://federalnewsnetwork.com/commentary/2026/12/faster-alerts-arent-enough-for-federal-cyber-defense/",
       "source": "Federal News Network",
@@ -263,6 +272,27 @@
           "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
           "category": "Space & Aviation",
           "published": "2026-12-18T20:51:42+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+      "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+      "source": "NASA",
+      "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the…",
+      "category": "Space & Aviation",
+      "published": "2026-12-18T20:21:49+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+          "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+          "source": "NASA",
+          "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the…",
+          "category": "Space & Aviation",
+          "published": "2026-12-18T20:21:49+00:00",
           "priority": "developing"
         }
       ],
@@ -413,6 +443,27 @@
       "entertainmentTopic": "demo extra fate ps5 today"
     },
     {
+      "title": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
+      "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
+      "source": "Ars Technica",
+      "summary": "\"Could there be a spot that could do that without putting the population at risk?\"",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T12:00:01+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
+          "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
+          "source": "Ars Technica",
+          "summary": "\"Could there be a spot that could do that without putting the population at risk?\"",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T12:00:01+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
       "source": "OpenAI",
@@ -479,27 +530,6 @@
           "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T08:56:08+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "1Password links November security breach to fake job interview",
-      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-      "source": "BleepingComputer",
-      "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T08:13:51+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "1Password links November security breach to fake job interview",
-          "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-          "source": "BleepingComputer",
-          "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T08:13:51+00:00",
           "priority": "informational"
         }
       ],
@@ -585,6 +615,27 @@
           "category": "AI & Emerging Technology",
           "published": "2026-12-18T05:00:00+00:00",
           "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
+      "source": "Space.com",
+      "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission…",
+      "category": "Space & Aviation",
+      "published": "2026-12-18T00:04:09+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
+          "source": "Space.com",
+          "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission…",
+          "category": "Space & Aviation",
+          "published": "2026-12-18T00:04:09+00:00",
+          "priority": "developing"
         }
       ],
       "sourceCount": 1
@@ -692,43 +743,64 @@
       "entertainmentTopic": "arrive bethesda packs pass six xbox"
     },
     {
-      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-      "source": "Federal Reserve",
-      "summary": "The Federal Reserve Board on Thursday announced that it had prohibited Kevin Kavanaugh from future participation in the banking industry and fined him $125,000",
-      "category": "Finance",
-      "published": "2026-12-17T16:00:00+00:00",
+      "title": "Moog to Provide Cruise Stage Thrusters for NASA’s SkyFall Mars Mission",
+      "url": "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/",
+      "source": "SpaceNews",
+      "summary": "East Aurora, NY — Moog Inc. (NYSE: MOG.A and MOG.B) has been selected by NASA’s Jet Propulsion Laboratory (JPL) to deliver the Reaction Control System…",
+      "category": "Space & Aviation",
+      "published": "2026-12-17T15:52:56+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-          "source": "Federal Reserve",
-          "summary": "The Federal Reserve Board on Thursday announced that it had prohibited Kevin Kavanaugh from future participation in the banking industry and fined him $125,000",
-          "category": "Finance",
-          "published": "2026-12-17T16:00:00+00:00",
+          "title": "Moog to Provide Cruise Stage Thrusters for NASA’s SkyFall Mars Mission",
+          "url": "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/",
+          "source": "SpaceNews",
+          "summary": "East Aurora, NY — Moog Inc. (NYSE: MOG.A and MOG.B) has been selected by NASA’s Jet Propulsion Laboratory (JPL) to deliver the Reaction Control System…",
+          "category": "Space & Aviation",
+          "published": "2026-12-17T15:52:56+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1
     },
     {
-      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-      "source": "Federal Reserve",
-      "summary": "The Federal Reserve Board on Thursday announced the termination of the enforcement action listed below: Peoples-Marion Bancorp, Inc., Marion, Kentucky and The",
-      "category": "Finance",
-      "published": "2026-12-17T16:00:00+00:00",
+      "title": "These 10 charts show what changed in AI in 2026",
+      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+      "source": "MIT Technology Review",
+      "summary": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-17T09:40:09+00:00",
       "priority": "developing",
       "sources": [
         {
-          "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-          "source": "Federal Reserve",
-          "summary": "The Federal Reserve Board on Thursday announced the termination of the enforcement action listed below: Peoples-Marion Bancorp, Inc., Marion, Kentucky and The",
-          "category": "Finance",
-          "published": "2026-12-17T16:00:00+00:00",
+          "title": "These 10 charts show what changed in AI in 2026",
+          "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+          "source": "MIT Technology Review",
+          "summary": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-17T09:40:09+00:00",
           "priority": "developing"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Movement’s New CEO Answers Our Questions About Routesetting, Mentorship, and Unions",
+      "url": "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/",
+      "source": "Rock and Ice",
+      "summary": "We interviewed Ryan Sewell, the new CEO of Movement Climbing, Yoga, & Fitness, who took the company’s reins amid a worker strike. The post Movement’s…",
+      "category": "Climbing",
+      "published": "2026-12-17T09:17:06+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Movement’s New CEO Answers Our Questions About Routesetting, Mentorship, and Unions",
+          "url": "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/",
+          "source": "Rock and Ice",
+          "summary": "We interviewed Ryan Sewell, the new CEO of Movement Climbing, Yoga, & Fitness, who took the company’s reins amid a worker strike. The post Movement’s…",
+          "category": "Climbing",
+          "published": "2026-12-17T09:17:06+00:00",
+          "priority": "informational"
         }
       ],
       "sourceCount": 1
@@ -792,27 +864,6 @@
           "category": "Cyber & Tech",
           "published": "2026-12-17T07:14:15+00:00",
           "priority": "critical"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "SpaceX launches classified mission to orbit for the U.S. Space Force (video, photos)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission",
-      "source": "Space.com",
-      "summary": "SpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.",
-      "category": "Space & Aviation",
-      "published": "2026-12-17T06:38:48+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "SpaceX launches classified mission to orbit for the U.S. Space Force (video, photos)",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission",
-          "source": "Space.com",
-          "summary": "SpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.",
-          "category": "Space & Aviation",
-          "published": "2026-12-17T06:38:48+00:00",
-          "priority": "developing"
         }
       ],
       "sourceCount": 1
@@ -977,6 +1028,36 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Michaela Kiersch Climbs V15 in a Session",
+      "url": "https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/",
+      "source": "Gripped outdoor climbing",
+      "summary": "The American climber had a sendy 32nd birthday in Spain The post Michaela Kiersch Climbs V15 in a Session appeared first on Gripped Magazine .",
+      "category": "Climbing",
+      "published": "2026-12-16T08:21:32+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Michaela Kiersch Climbs V15 in a Session",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB5YVM2alhvLXNWNWdYNTh0SVdMLVJ0c1kwODNTeVVKM2F6NXpZTUVmYTh2Zm91LWJvaTRaNk4xcnRQZllCM0dLR2p0RFpvVXlsaG1lX2VFdTZ1MzVmVmJqOVJSdnNtODZlOWRyZHVGcGRoSDJj?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-16T09:03:52+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Michaela Kiersch Climbs V15 in a Session",
+          "url": "https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/",
+          "source": "Gripped outdoor climbing",
+          "summary": "The American climber had a sendy 32nd birthday in Spain The post Michaela Kiersch Climbs V15 in a Session appeared first on Gripped Magazine .",
+          "category": "Climbing",
+          "published": "2026-12-16T08:21:32+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
     },
     {
       "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
@@ -1151,27 +1232,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
-      "source": "Federal Reserve",
-      "summary": "The Federal Reserve Board on Friday announced the execution of the following enforcement actions listed below: Consent prohibition order against Kurtis S. Wil",
-      "category": "Finance",
-      "published": "2026-12-11T16:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
-          "source": "Federal Reserve",
-          "summary": "The Federal Reserve Board on Friday announced the execution of the following enforcement actions listed below: Consent prohibition order against Kurtis S. Wil",
-          "category": "Finance",
-          "published": "2026-12-11T16:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Pentagon reportedly approves revised cyber strategy",
       "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
       "source": "Defense One",
@@ -1239,48 +1299,6 @@
           "category": "Climbing",
           "published": "2026-12-10T19:13:00+00:00",
           "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Traveling Wall Installer Opportunity with Experiential Systems Inc. – Climbing Jobs Weekly 2026 December 10",
-      "url": "https://climbingbusinessjournal.com/traveling-wall-installer-opportunity-with-experiential-systems-inc-climbing-jobs-weekly-2026-december-10/",
-      "source": "Climbing Business Journal",
-      "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Traveling Challenge Course/Climbing Wall…",
-      "category": "Climbing",
-      "published": "2026-12-10T18:58:16+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Traveling Wall Installer Opportunity with Experiential Systems Inc. – Climbing Jobs Weekly 2026 December 10",
-          "url": "https://climbingbusinessjournal.com/traveling-wall-installer-opportunity-with-experiential-systems-inc-climbing-jobs-weekly-2026-december-10/",
-          "source": "Climbing Business Journal",
-          "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Traveling Challenge Course/Climbing Wall…",
-          "category": "Climbing",
-          "published": "2026-12-10T18:58:16+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "A new test for Space Force acquisition",
-      "url": "https://spacenews.com/a-new-test-for-space-force-acquisition/",
-      "source": "SpaceNews",
-      "summary": "In this episode, SpaceNews’ Mike Gruss talks with Space Force acquisition chief Erich Hernandez-Baquero at the Spacepower conference. He describes the bottlenecks to moving faster,…",
-      "category": "Space & Aviation",
-      "published": "2026-12-10T15:03:03+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "A new test for Space Force acquisition",
-          "url": "https://spacenews.com/a-new-test-for-space-force-acquisition/",
-          "source": "SpaceNews",
-          "summary": "In this episode, SpaceNews’ Mike Gruss talks with Space Force acquisition chief Erich Hernandez-Baquero at the Spacepower conference. He describes the bottlenecks to moving faster,…",
-          "category": "Space & Aviation",
-          "published": "2026-12-10T15:03:03+00:00",
-          "priority": "informational"
         }
       ],
       "sourceCount": 1

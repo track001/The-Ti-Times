@@ -1,7 +1,63 @@
 {
   "checkedAt": "2026-12-20",
-  "status": "reviewed",
+  "status": "verified",
   "items": [
+    {
+      "id": "43211556",
+      "title": "Sensory processing sensitivity and autism spectrum disorder in adult women without intellectual disability: An exploratory pilot study.",
+      "date": "2026-12-18",
+      "journal": "Acta psychologica",
+      "type": "Journal Article",
+      "topic": "Women & autism/ADHD"
+    },
+    {
+      "id": "43210255",
+      "title": "Clinical characteristics and prenatal factors associated with autism spectrum disorder severity in the United Arab Emirates: a retrospective cohort study.",
+      "date": "2026-12-18",
+      "journal": "Child neuropsychology : a journal on normal and abnormal development in childhood and adolescence",
+      "type": "Journal Article",
+      "topic": "Women & autism/ADHD"
+    },
+    {
+      "id": "43209664",
+      "title": "Motor impairments and clinical characteristics in Brazilian individuals with autism spectrum disorder: a cross-sectional study.",
+      "date": "2026-12-18",
+      "journal": "Revista paulista de pediatria : orgao oficial da Sociedade de Pediatria de Sao Paulo",
+      "type": "Journal Article",
+      "topic": "Women & autism/ADHD"
+    },
+    {
+      "id": "43197150",
+      "title": "Inform - Discuss - Act: a 15 year retrospective on the German Versorgungsatlas (Health Care Atlas).",
+      "date": "2026-12-16",
+      "journal": "Research in health services & regions",
+      "type": "research-article, Journal Article",
+      "topic": "Women & autism/ADHD"
+    },
+    {
+      "id": "43197124",
+      "title": "The Relationship Between Low Registration and Mood States in Autistic Adults Without Co-Occurring Intellectual Disabilities.",
+      "date": "2026-12-16",
+      "journal": "Journal of autism and developmental disorders",
+      "type": "Journal Article",
+      "topic": "Masking & everyday life"
+    },
+    {
+      "id": "43190787",
+      "title": "Factor structure and clinical correlates of ADHD-like symptoms in adults with mood disorders.",
+      "date": "2026-12-15",
+      "journal": "European archives of psychiatry and clinical neuroscience",
+      "type": "Journal Article",
+      "topic": "Masking & everyday life"
+    },
+    {
+      "id": "43194988",
+      "title": "Recognizing Under-Recognized Autism in Adult Chronic Pain Care: Toward a Neurodiversity-Affirming Framework.",
+      "date": "2026-12-14",
+      "journal": "Autism in adulthood",
+      "type": "Journal Article",
+      "topic": "Masking & everyday life"
+    },
     {
       "id": "43162152",
       "title": "ADHD masking: foundational research questions to inform clinical practice",
@@ -12,6 +68,30 @@
       "note": "A discussion of questions that research on ADHD masking needs to address, rather than a new clinical trial."
     },
     {
+      "id": "43156904",
+      "title": "Co-occurring neurodevelopmental and mental health conditions and timing of recorded autism diagnosis in pediatric patients: A retrospective electronic health record cohort study.",
+      "date": "2026-12-07",
+      "journal": "PCN reports : psychiatry and clinical neurosciences",
+      "type": "Journal Article",
+      "topic": "ADHD & autism"
+    },
+    {
+      "id": "43172048",
+      "title": "Explore the sexual dimorphism in thalamocortical connectivity linked to auditory sensory features and social difficulties in autistic adults.",
+      "date": "2026-12-04",
+      "journal": "Psychiatry research. Neuroimaging",
+      "type": "Journal Article",
+      "topic": "Masking & everyday life"
+    },
+    {
+      "id": "43127604",
+      "title": "Autism and ADHD prevalence estimates: balancing concerns about overdiagnosis with a history of under-detection.",
+      "date": "2026-12-03",
+      "journal": "BMC medicine",
+      "type": "brief-report, Journal Article",
+      "topic": "ADHD & autism"
+    },
+    {
       "id": "43123286",
       "title": "From female adolescents to adult women: gender-related factors in the late diagnosis of autism spectrum disorder",
       "date": "2026-12-02",
@@ -19,24 +99,6 @@
       "type": "Integrative review",
       "topic": "Women & autism",
       "note": "A review of 16 studies examined factors connected with later recognition in women. Evidence varies across settings."
-    },
-    {
-      "id": "43178052",
-      "title": "The effects of conscious camouflaging on first impressions and autism identification of autistic adults",
-      "date": "2026-11-23",
-      "journal": "Autism in Adulthood",
-      "type": "Research article",
-      "topic": "Autism & masking",
-      "note": "Examines whether intentional camouflaging changes first impressions and recognition; observed differences varied."
-    },
-    {
-      "id": "42454461",
-      "title": "Autism and autism features in a young adult ADHD population, gender differences and use of the RAADS-14",
-      "date": "2026-07-15",
-      "journal": "Irish Journal of Psychological Medicine",
-      "type": "Research article",
-      "topic": "ADHD & autism",
-      "note": "Examines overlap and gender differences in a specialist referral population. Findings are not population prevalence estimates."
     }
   ]
 }
