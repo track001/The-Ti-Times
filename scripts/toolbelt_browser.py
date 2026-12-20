@@ -66,12 +66,41 @@ def check_toolbelt(browser,url,check_width):
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
             check_width(page,f"{width}px toolbelt menu")
+            layout=tb.locator(".tb-tool").evaluate_all("""cards=>cards.map(card=>{
+              const svg=card.querySelector('svg'),copy=card.querySelector('.tb-tool-copy'),
+               title=copy.querySelector('strong'),desc=copy.querySelector('small');
+              const b=card.getBoundingClientRect(),i=svg.getBoundingClientRect(),t=title.getBoundingClientRect(),d=desc.getBoundingClientRect();
+              return {iconInset:i.left-b.left,textInset:t.left-b.left,descriptionInset:d.left-b.left,
+               textTop:t.top-b.top,iconTop:i.top-b.top,description:desc.textContent.trim(),
+               fits:d.right<=b.right&&t.right<=b.right};
+            })""")
+            assert len(layout)==17, f"Missing tool cards at {width}px"
+            for prop in ("iconInset","textInset","descriptionInset","textTop","iconTop"):
+                values=[r[prop] for r in layout]
+                assert max(values)-min(values)<=1.1, f"Toolbelt alignment {prop} at {width}px: {values}"
+            assert all(r["fits"] and len(r["description"])>20 for r in layout),f"Description overflow or missing description at {width}px"
         page.set_viewport_size({"width":390,"height":900})
+        search=tb.get_by_role("searchbox",name="Find a tool")
+        search.fill("pdf to docx")
+        expect(tb.get_by_role("button",name=re.compile("^File converter"))).to_be_visible()
+        expect(tb.get_by_role("button",name=re.compile("^Live television"))).to_have_count(0)
+        search.fill("first2apply")
+        expect(tb.locator(".tb-tool")).to_have_count(1)
+        expect(tb.get_by_role("button",name=re.compile("^Job watch"))).to_be_visible()
+        search.fill("no-match-test")
+        expect(tb.get_by_text("No tools match.",exact=False)).to_be_visible()
+        tb.get_by_role("button",name="Clear tool search").click()
+        expect(tb.locator(".tb-tool")).to_have_count(17)
+        first=tb.get_by_role("button",name=re.compile("^PDF editor"))
+        first.click()
+        expect(tb.get_by_role("heading",name="PDF editor",exact=True)).to_be_focused()
+        tb.get_by_role("button",name="All tools",exact=True).click()
+        expect(first).to_be_focused()
         def choose(name):
             back=tb.get_by_role("button",name="All tools",exact=True)
             if back.count(): back.click()
             tb.get_by_role("button",name=re.compile("^"+re.escape(name))).click()
-            tb.get_by_role("heading",name=name,exact=True).wait_for()
+            expect(tb.get_by_role("heading",name=name,exact=True)).to_be_focused()
         def get_download(label):
             with page.expect_download(timeout=25000) as info:
                 tb.get_by_role("button",name=label,exact=True).click()

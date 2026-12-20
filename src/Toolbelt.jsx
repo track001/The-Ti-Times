@@ -1,25 +1,63 @@
-import React,{useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {Wrench,FileText,FilePenLine,FileStack,ScanText,Image,FileDiff,KeyRound,Braces,BookOpen,Calculator,Briefcase,Utensils,QrCode,Newspaper,Tv,Code2,Sigma} from 'lucide-react';
 import './toolbelt/toolbelt.css';
+
 const lazy=(load,key)=>React.lazy(()=>load().then(m=>({default:m[key]})));
 const docs=()=>import('./toolbelt/Documents.jsx'),images=()=>import('./toolbelt/Images.jsx'),utils=()=>import('./toolbelt/Utilities.jsx'),online=()=>import('./toolbelt/Online.jsx');
 const tools=[
- ['pdf','PDF editor','Annotate, sign, fill, merge, and split',FilePenLine,lazy(docs,'PDFStudio'),'Files & documents'],
- ['word','Word editor','Open and edit DOCX files',FileText,lazy(docs,'WordStudio'),'Files & documents'],
- ['convert','File converter','Convert, extract, and compress',FileStack,lazy(docs,'FileConverter'),'Files & documents'],
- ['ocr','OCR & searchable PDFs','Recognize scanned text',ScanText,lazy(images,'OCRStudio'),'Files & documents'],
- ['image','Image studio','Convert, resize, and remove solid backgrounds',Image,lazy(images,'ImageStudio'),'Files & documents'],
- ['compare','Document comparison','Compare original and revised text',FileDiff,lazy(utils,'CompareTool'),'Files & documents'],
- ['share','PDF sharing & QR','Create expiring links and QR codes',QrCode,lazy(online,'ShareTool'),'Files & documents'],
- ['dictionary','Word finder','Reverse dictionary and thesaurus',BookOpen,lazy(online,'WordFinder'),'Writing & research'],
- ['articles','Open article finder','Find open-access research and related news',Newspaper,lazy(online,'OpenArticles'),'Writing & research'],
- ['markdown','Markdown editor','Write and preview Markdown',Code2,lazy(utils,'MarkdownTool'),'Writing & research'],
- ['latex','LaTeX math editor','Preview and export equations',Sigma,lazy(utils,'LatexTool'),'Writing & research'],
- ['json','JSON formatter','Validate, format, and minify',Braces,lazy(utils,'JSONTool'),'Everyday utilities'],
- ['password','Password generator','Create random passwords locally',KeyRound,lazy(utils,'PasswordTool'),'Everyday utilities'],
- ['units','Unit converter','Convert measurements and data',Calculator,lazy(utils,'UnitTool'),'Everyday utilities'],
- ['jobs','Job watch','Monitor matching roles and employer boards',Briefcase,lazy(online,'JobWatch'),'Everyday utilities'],
- ['recipe','Recipe reader','Extract recipes and check off ingredients',Utensils,lazy(online,'RecipeReader'),'Everyday utilities'],
- ['tv','Live television','Watch public broadcaster streams',Tv,lazy(online,'TVPlayer'),'Everyday utilities']
+ ['pdf','PDF editor','Fill forms, sign, add notes, merge, split, or reorder pages.',FilePenLine,lazy(docs,'PDFStudio'),'Files & documents','acrobat dochub annotate form signature combine rotate extract page'],
+ ['word','Word editor','Write a document, revise DOCX text, and export to Word or PDF.',FileText,lazy(docs,'WordStudio'),'Files & documents','microsoft docx document text resume letter'],
+ ['convert','File converter','Convert PDF, Word, text, and images, or compress a PDF.',FileStack,lazy(docs,'FileConverter'),'Files & documents','docx txt png jpeg jpg export compress transform reduce file size'],
+ ['ocr','OCR & searchable PDFs','Turn scanned pages and photos into searchable text.',ScanText,lazy(images,'OCRStudio'),'Files & documents','scan scanned image screenshot copy extract text recognition tesseract'],
+ ['image','Image studio','Resize and convert photos, compress images, or remove solid backgrounds.',Image,lazy(images,'ImageStudio'),'Files & documents','jpg jpeg png webp transparent background photo compression'],
+ ['compare','Document comparison','See added, removed, or changed text between two versions.',FileDiff,lazy(utils,'CompareTool'),'Files & documents','diff compare document revision versions text docx pdf'],
+ ['share','PDF sharing & QR','Create an expiring PDF link or generate a QR code for any text or URL.',QrCode,lazy(online,'ShareTool'),'Files & documents','pdf to link qrcode qr code generate share upload url'],
+ ['dictionary','Word finder','Describe a forgotten word, or find synonyms, rhymes, and antonyms.',BookOpen,lazy(online,'WordFinder'),'Writing & research','onelook reverse dictionary thesaurus vocabulary spelling word meaning'],
+ ['articles','Open article finder','Find authorized free copies of research and related reporting.',Newspaper,lazy(online,'OpenArticles'),'Writing & research','open access research paper article title doi public source news'],
+ ['markdown','Markdown editor','Draft formatted notes with a live preview, then save Markdown or HTML.',Code2,lazy(utils,'MarkdownTool'),'Writing & research','md readme github notes html formatting'],
+ ['latex','LaTeX math editor','Write equations, preview the notation, and export LaTeX source.',Sigma,lazy(utils,'LatexTool'),'Writing & research','tex math formula equation notation mathematical'],
+ ['json','JSON formatter','Format messy JSON, check its validity, or minify an API response.',Braces,lazy(utils,'JSONTool'),'Everyday utilities','json validate validator formatter minify pretty print api response'],
+ ['password','Password generator','Generate strong random passwords locally, without uploading them.',KeyRound,lazy(utils,'PasswordTool'),'Everyday utilities','password passcode random secure credential'],
+ ['units','Unit converter','Convert measurements, temperatures, data sizes, and more.',Calculator,lazy(utils,'UnitTool'),'Everyday utilities','metric imperial feet meters inches pounds kilograms celsius fahrenheit bytes distance speed'],
+ ['jobs','Job watch','Find matching openings by role and location, with alerts while open.',Briefcase,lazy(online,'JobWatch'),'Everyday utilities','first2apply career jobs employment hiring job alerts greenhouse openings'],
+ ['recipe','Recipe reader','Paste a recipe link, extract the steps, and check off ingredients.',Utensils,lazy(online,'RecipeReader'),'Everyday utilities','justtherecipe cooking meal ingredient instructions recipe url'],
+ ['tv','Live television','Select a free public broadcaster and watch it in the newspaper.',Tv,lazy(online,'TVPlayer'),'Everyday utilities','iptv live tv television channels news stream broadcaster']
 ];
-export default function Toolbelt(props){const [open,O]=useState(false),[selected,S]=useState(null),[query,Q]=useState('');const active=tools.find(t=>t[0]===selected);const matches=tools.filter(t=>(t[1]+' '+t[2]).toLowerCase().includes(query.toLowerCase()));const Active=active?.[4];return <section className="panel tb-shell" aria-label="Toolbelt"><div className="tb-head"><div><h2><Wrench size={20} aria-hidden="true"/> Toolbelt</h2><p className="tb-muted">Free browser tools for documents, writing, research, and everyday tasks.</p></div><button type="button" aria-expanded={open} onClick={()=>O(v=>!v)}>{open?'Collapse Toolbelt':'Open Toolbelt'}</button></div>{open&&<div className="tb-content">{!active?<><label className="tb-field">Find a tool<input value={query} onChange={e=>Q(e.target.value)} placeholder="PDF, OCR, recipes, jobs…"/></label>{[...new Set(matches.map(t=>t[5]))].map(group=><section key={group} className="tb-group"><h3>{group}</h3><div className="tb-tool-grid">{matches.filter(t=>t[5]===group).map(([id,title,description,Icon])=><button type="button" key={id} onClick={()=>S(id)} className="tb-tool"><Icon size={21} aria-hidden="true"/><span><strong>{title}</strong><small>{description}</small></span></button>)}</div></section>)}{!matches.length&&<p>No matching tools.</p>}</>:<div className="tb-workspace" key={selected}><div className="tb-head"><div><h3>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><button onClick={()=>S(null)}>All tools</button></div><React.Suspense fallback={<p role="status">Loading tool…</p>}><Active {...props}/></React.Suspense></div>}</div>}</section>}
+const groups=['Files & documents','Writing & research','Everyday utilities'];
+const searchTerms=value=>value.toLowerCase().trim().split(/[^a-z0-9]+/).filter(term=>term&&!['to','a','an','the','and','for','of','in'].includes(term));
+const searchable=t=>[t[1],t[2],t[5],t[6]].join(' ').toLowerCase();
+
+export default function Toolbelt(props){
+ const [open,O]=useState(false),[selected,S]=useState(null),[query,Q]=useState('');
+ const root=useRef(null),heading=useRef(null),searchInput=useRef(null),lastTool=useRef(null),navigate=useRef(false);
+ const active=tools.find(t=>t[0]===selected),terms=searchTerms(query);
+ const matches=tools.filter(t=>terms.every(term=>searchable(t).includes(term))),Active=active?.[4];
+ function choose(id){lastTool.current=id;navigate.current=true;S(id)}
+ function allTools(){navigate.current=true;S(null)}
+ function clearSearch(){Q('');searchInput.current?.focus()}
+ function toggleOpen(){if(open){navigate.current=false;S(null)}O(v=>!v)}
+ useEffect(()=>{
+   if(!open||!navigate.current)return;
+   navigate.current=false;
+   const target=selected?heading.current:root.current?.querySelector('[data-tool-id="'+lastTool.current+'"]')||searchInput.current;
+   if(target){target.focus({preventScroll:true});target.scrollIntoView({block:selected?'start':'nearest',behavior:'auto'})}
+ },[selected,open]);
+ return <section ref={root} className="panel tb-shell" aria-label="Toolbelt">
+   <div className="tb-head">
+     <div><h2><Wrench size={20} aria-hidden="true"/> Toolbelt</h2><p className="tb-muted">Free browser tools for documents, writing, research, and everyday tasks.</p></div>
+     <button type="button" aria-expanded={open} onClick={toggleOpen}>{open?'Collapse Toolbelt':'Open Toolbelt'}</button>
+   </div>
+   {open&&<div className="tb-content">{!active?<>
+     <div className="tb-search"><label className="tb-field">Find a tool<input ref={searchInput} type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Try sign PDF, QR code, scan text, or recipes" /></label>{query&&<button type="button" onClick={clearSearch} aria-label="Clear tool search">Clear</button>}</div>
+     {query.trim()&&<p className="tb-small" role="status">{matches.length} matching {matches.length===1?'tool':'tools'}</p>}
+     {groups.filter(group=>matches.some(t=>t[5]===group)).map(group=><section key={group} className="tb-group">
+       <h3>{group}</h3>
+       <div className="tb-tool-grid">{matches.filter(t=>t[5]===group).map(([id,title,description,Icon])=><button type="button" key={id} data-tool-id={id} onClick={()=>choose(id)} className="tb-tool"><Icon size={21} aria-hidden="true"/><span className="tb-tool-copy"><strong>{title}</strong><small>{description}</small></span></button>)}</div>
+     </section>)}
+     {!matches.length&&<p className="tb-muted">No tools match. Try a file type, task, or shorter search.</p>}
+   </>:<div className="tb-workspace" key={selected}>
+     <div className="tb-head tb-workspace-head"><div><h3 ref={heading} tabIndex={-1}>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><button type="button" onClick={allTools}>All tools</button></div>
+     <React.Suspense fallback={<p role="status">Loading tool…</p>}><Active {...props}/></React.Suspense>
+   </div>}</div>}
+ </section>
+}
