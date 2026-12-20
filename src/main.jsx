@@ -61,7 +61,8 @@ const DEFAULT_CONFIG = {
     GitHub: 'https://github.com/track001',
     VSCO: 'https://vsco.co/tischwarz/gallery',
     Linktree: 'https://linktr.ee/tischwarz',
-    Spotify: 'https://open.spotify.com/user/tianas.17'
+    Spotify: 'https://open.spotify.com/user/tianas.17',
+    Queue: 'https://www.link.queue.co/N0kxVklmbi10'
   }
 };
 
@@ -480,7 +481,7 @@ function dateLabel(value) {
 // SHARED COMPONENTS
 // ============================================================
 
-function External({ href, children }) {
+function External({ href, children, title }) {
   if (!href) {
     return <span className="muted">{children}</span>;
   }
@@ -490,6 +491,7 @@ function External({ href, children }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      title={title}
     >
       {children}
       <ExternalLink size={12} />
@@ -1410,7 +1412,7 @@ function App() {
             {Object.entries(config.links)
               .filter(([, url]) => url)
               .map(([name, url]) => (
-                <External key={name} href={url}>
+                <External key={name} href={url} title={name==='Queue' ? 'My movie and TV show reviews, ratings, and watchlist.' : undefined}>
                   <QuickLinkIcon name={name}/>{name}
                 </External>
               ))}
@@ -1721,7 +1723,7 @@ function App() {
           {Object.entries(config.links)
             .filter(([, url]) => url)
             .map(([name, url]) => (
-              <External key={name} href={url}>
+              <External key={name} href={url} title={name==='Queue' ? 'My movie and TV show reviews, ratings, and watchlist.' : undefined}>
                 <QuickLinkIcon name={name}/>{name}
               </External>
             ))}
