@@ -1,17 +1,19 @@
 {
-  "generatedAt": "2026-12-19T17:30:14.289439+00:00",
-  "collectionStartedAt": "2026-12-19T17:29:56.343402+00:00",
-  "latestArticleAt": "2026-12-19T15:26:32+00:00",
-  "successfulSources": 86,
+  "generatedAt": "2026-12-20T05:59:23.189094+00:00",
+  "collectionStartedAt": "2026-12-20T05:59:09.591270+00:00",
+  "latestArticleAt": "2026-12-20T04:40:00+00:00",
+  "successfulSources": 84,
   "totalSources": 87,
   "failedSources": [
+    "Google DeepMind",
+    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1374,
-  "clusteredStoryCount": 1301,
+  "rawArticleCount": 1351,
+  "clusteredStoryCount": 1287,
   "storyCount": 59,
   "groupedStories": 7,
-  "duplicatesConsolidated": 73,
+  "duplicatesConsolidated": 64,
   "categoryCounts": {
     "AI & Emerging Technology": 5,
     "Cyber & Tech": 20,
@@ -23,6 +25,81 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "‘Dan Da Dan’ Heads to Theaters With ‘Zuma Arc’ Movie in 2028, Sets July Launch for Season 3",
+      "url": "https://variety.com/2026/film/news/dan-da-dan-zuma-arc-movie-2028-season-3-july-2027-1236979000/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Hit occult anime “Dan Da Dan” is getting its first standalone feature film, an adaptation of the manga’s fan-favorite “Zuma Arc,” which will reach theaters…",
+      "category": "Entertainment",
+      "published": "2026-12-20T04:40:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "‘Dan Da Dan’ Heads to Theaters With ‘Zuma Arc’ Movie in 2028, Sets July Launch for Season 3",
+          "url": "https://variety.com/2026/film/news/dan-da-dan-zuma-arc-movie-2028-season-3-july-2027-1236979000/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Hit occult anime “Dan Da Dan” is getting its first standalone feature film, an adaptation of the manga’s fan-favorite “Zuma Arc,” which will reach theaters…",
+          "category": "Entertainment",
+          "published": "2026-12-20T04:40:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "arc dan heads july sets theaters zuma"
+    },
+    {
+      "title": "Aaron Taylor-Johnson Reveals Extreme ‘Werwulf’ Preparation: 500-Calorie Diet, Six-Week Vow of Silence and More",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/aaron-taylor-johnson-werwulf-preparation-diet-silence-1236780760/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "The actor detailed the physical and psychological transformation behind his starring role in Robert Eggers' horror film, releasing in theaters on Christmas Day.",
+      "category": "Entertainment",
+      "published": "2026-12-20T01:31:08+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Aaron Taylor-Johnson Reveals Extreme ‘Werwulf’ Preparation: 500-Calorie Diet, Six-Week Vow of Silence and More",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/aaron-taylor-johnson-werwulf-preparation-diet-silence-1236780760/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "The actor detailed the physical and psychological transformation behind his starring role in Robert Eggers' horror film, releasing in theaters on Christmas Day.",
+          "category": "Entertainment",
+          "published": "2026-12-20T01:31:08+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "aaron calorie diet extreme johnson preparation silence six taylor vow week werwulf"
+    },
+    {
+      "title": "Box Office: ‘Avengers: Doomsday’ Breaks Opening Day Record With $180 Million on Friday, Unseating ‘Spider-Man: Brand New Day’",
+      "url": "https://variety.com/2026/film/news/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "The Avengers have assembled once again, and the result was a record-breaking opening day. “Avengers: Doomsday,” Marvel and Disney’s long-awaited blockbuster, took the top spot…",
+      "category": "Entertainment",
+      "published": "2026-12-19T16:39:13+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Box Office: ‘Avengers: Doomsday’ Breaks Opening Day Record With $180 Million on Friday, Unseating ‘Spider-Man: Brand New Day’",
+          "url": "https://variety.com/2026/film/news/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "The Avengers have assembled once again, and the result was a record-breaking opening day. “Avengers: Doomsday,” Marvel and Disney’s long-awaited blockbuster, took the top spot…",
+          "category": "Entertainment",
+          "published": "2026-12-19T16:39:13+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
+    },
     {
       "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
       "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
@@ -43,31 +120,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "Director Denis Villeneuve’s planned promotional appearances in Beijing on Monday and Tuesday have been scrapped amid mounting political fallout over the revelation that one of…",
-      "category": "Entertainment",
-      "published": "2026-12-19T12:48:09+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "Director Denis Villeneuve’s planned promotional appearances in Beijing on Monday and Tuesday have been scrapped amid mounting political fallout over the revelation that one of…",
-          "category": "Entertainment",
-          "published": "2026-12-19T12:48:09+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "dune"
     },
     {
       "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
@@ -152,31 +204,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "Miike Takashi, Sato Sakichi’s Amnesia Crime-Comedy ‘The Chain of Roses’ Boarded by Low Light Films, Clip Unveiled (EXCLUSIVE)",
-      "url": "https://variety.com/2026/film/news/miike-takashi-sato-sakichi-chain-of-roses-sales-clip-1236977982/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Japanese filmmaker Miike Takashi (“Audition,” “13 Assassins”) takes a substantial acting role in Sato Sakichi’s “The Chain of Roses,” and he appears in a new…",
-      "category": "Entertainment",
-      "published": "2026-12-19T03:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Miike Takashi, Sato Sakichi’s Amnesia Crime-Comedy ‘The Chain of Roses’ Boarded by Low Light Films, Clip Unveiled (EXCLUSIVE)",
-          "url": "https://variety.com/2026/film/news/miike-takashi-sato-sakichi-chain-of-roses-sales-clip-1236977982/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Japanese filmmaker Miike Takashi (“Audition,” “13 Assassins”) takes a substantial acting role in Sato Sakichi’s “The Chain of Roses,” and he appears in a new…",
-          "category": "Entertainment",
-          "published": "2026-12-19T03:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "amnesia boarded chain clip comedy crime exclusive light low miike roses sakichi sato takashi"
     },
     {
       "title": "Faster alerts aren’t enough for federal cyber defense",
@@ -328,31 +355,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "James Marsden Shares ‘Avengers: Doomsday’ Set Photos: ‘Proud to Bring Cyclops Back’ 26 Years After Debuting in First ‘X-Men’ Movie",
-      "url": "https://variety.com/2026/film/news/james-marsden-avengers-doomsday-cyclops-x-men-1236978808/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "It took 26 years, but James Marsden is finally getting to show off how cool Cyclops is in “Avengers: Doomsday.” Marsden debuted as the laser-shooting…",
-      "category": "Entertainment",
-      "published": "2026-12-18T16:26:08+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "James Marsden Shares ‘Avengers: Doomsday’ Set Photos: ‘Proud to Bring Cyclops Back’ 26 Years After Debuting in First ‘X-Men’ Movie",
-          "url": "https://variety.com/2026/film/news/james-marsden-avengers-doomsday-cyclops-x-men-1236978808/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "It took 26 years, but James Marsden is finally getting to show off how cool Cyclops is in “Avengers: Doomsday.” Marsden debuted as the laser-shooting…",
-          "category": "Entertainment",
-          "published": "2026-12-18T16:26:08+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
     },
     {
       "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
