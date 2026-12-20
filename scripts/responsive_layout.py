@@ -432,6 +432,37 @@ def check_nav_disclosure(page):
     expect(trigger).to_be_focused()
 
 
+def check_engineering_flow(page, width):
+    flow = page.locator(".engineering-flow")
+    expect(flow).to_have_count(1)
+    expect(flow.locator(".engineering-flow-box strong")).to_have_text(
+        ["INPUT", "CONDITION", "PROCESS", "OUTPUT", "VERIFY"])
+    expect(flow.locator(".engineering-flow-link")).to_have_count(4)
+    flow.scroll_into_view_if_needed()
+    # The guest audit uses reduced motion; do not autoplay.
+    expect(flow).to_have_attribute("data-phase", "-1")
+    check_width(page, f"{width}px engineering flow")
+    cards = flow.locator(".engineering-flow-box")
+    first, second = cards.nth(0).bounding_box(), cards.nth(1).bounding_box()
+    assert first and second
+    if width <= 390:
+        assert second["y"] > first["y"], "Mobile flow must read vertically"
+    elif width == 1440:
+        assert second["x"] > first["x"], "Desktop flow must read left-to-right"
+    if width in (390, 1440):
+        flow.get_by_role("button", name="Run flow").click()
+        expect(cards.nth(0)).to_have_attribute("data-state", "active")
+        expect(flow.locator(".engineering-flow-link").nth(0)).to_have_attribute("data-state", "active")
+        expect(cards.nth(1)).to_have_attribute("data-state", "active")
+        expect(cards.nth(0)).to_have_attribute("data-state", "complete")
+        flow.get_by_role("button", name="Pause flow").click()
+        expect(flow).to_have_attribute("data-running", "false")
+        flow.get_by_role("button", name="Resume flow").click()
+        expect(flow).to_have_attribute("data-phase", "10", timeout=10000)
+        expect(flow.get_by_role("button", name="Replay flow")).to_be_visible()
+        expect(cards.nth(4)).to_have_attribute("data-state", "complete")
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -466,6 +497,8 @@ def main():
                                 expect(page.locator(".ti-block-well")).to_have_count(0)
                                 if route == "Entertainment":
                                     check_entertainment(page, width)
+                            if route == "Technical Overview":
+                                check_engineering_flow(page, width)
                             if route == "Restaurants of the Week":
                                 check_dining(page, width)
                             print(f"PASS {width}px {route}", flush=True)
