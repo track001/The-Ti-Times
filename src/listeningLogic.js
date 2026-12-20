@@ -1,7 +1,13 @@
 const spotify=/^[A-Za-z0-9]{22}$/;
 const youtube=/^[A-Za-z0-9_-]{11}$/;
 const youtubeURL=id=>'https://www.youtube.com/watch?v='+id;
-const youtubeEmbed=id=>'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
+export function youtubeEmbed(id,{origin='',alternate=false}={}){
+ if(!youtube.test(id||''))return '';
+ const url=new URL('https://'+(alternate?'www.youtube.com':'www.youtube-nocookie.com')+'/embed/'+id);
+ url.searchParams.set('autoplay','0');url.searchParams.set('playsinline','1');
+ try{const parent=new URL(origin);if(['https:','http:'].includes(parent.protocol)&&!parent.username&&!parent.password)url.searchParams.set('origin',parent.origin);}catch{}
+ return url.href;
+}
 export const youtubeSearch=(title,artist)=>'https://www.youtube.com/results?search_query='+encodeURIComponent([title,artist,'official audio'].filter(Boolean).join(' '));
 export function entryFromKey(key,label='',artist='',note='',videoId=''){
  if(typeof key!=='string')return null;

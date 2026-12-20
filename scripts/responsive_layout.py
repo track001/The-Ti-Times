@@ -472,6 +472,52 @@ def check_engineering_flow(page, width):
         expect(cards.nth(4)).to_have_attribute("data-state", "complete")
 
 
+def check_listening_player(browser, url):
+    """Exercise production CSP with a mock public pick and both allowed player hosts."""
+    from urllib.parse import urlparse, parse_qs
+    context = browser.new_context(viewport={"width": 390, "height": 900}, reduced_motion="reduce", device_scale_factor=1)
+    requested = []
+    def mock(route):
+        request = route.request
+        parts = urlparse(request.url)
+        if request.method == "OPTIONS" and ".supabase.co" in parts.netloc:
+            route.fulfill(status=204, headers={"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"})
+        elif "/rest/v1/newspaper_listening?" in request.url:
+            route.fulfill(json=[{"newspaper": "ti" if TI else "solafliy", "track_keys": ["spotify:7hMBSsxqLhQi2stjZn9pVz"], "track_labels": ["Example song"], "track_artists": ["Example artist"], "track_notes": [""], "track_video_matches": {"spotify:7hMBSsxqLhQi2stjZn9pVz": "abcdefghijk"}, "version": 1}], headers={"Access-Control-Allow-Origin": "*"})
+        elif parts.netloc in ("www.youtube-nocookie.com", "www.youtube.com") and parts.path == "/embed/abcdefghijk":
+            requested.append(parts)
+            route.fulfill(status=200, content_type="text/html", body="<html><body>Mock video controls</body></html>")
+        else:
+            route.abort()
+    context.route("https://**/*", mock)
+    page = context.new_page()
+    try:
+        page.goto(url, wait_until="domcontentloaded")
+        rotation = page.locator(".listening-now")
+        expect(rotation.locator(".listening-toggle")).to_contain_text("Example song")
+        rotation.locator(".listening-toggle").click()
+        rotation.get_by_role("button", name="Play Here", exact=True).click()
+        frame = rotation.locator("iframe")
+        expect(frame).to_be_visible()
+        expect(page.frame_locator(".listening-now iframe").get_by_text("Mock video controls")).to_be_visible()
+        assert requested and requested[-1].netloc == "www.youtube-nocookie.com", "Production CSP blocked privacy-enhanced YouTube"
+        assert parse_qs(requested[-1].query)["playsinline"] == ["1"]
+        assert parse_qs(requested[-1].query)["origin"] == [urlparse(url).scheme + "://" + urlparse(url).netloc]
+        assert frame.get_attribute("referrerpolicy") == "strict-origin-when-cross-origin"
+        assert frame.bounding_box()["height"] >= 200, "YouTube frame is too small"
+        expect(rotation.get_by_role("link", name="Open YouTube", exact=True)).to_have_count(1)
+        rotation.get_by_role("button", name="Retry Player").click()
+        expect(frame).to_have_attribute("src", re.compile(r"^https://www\.youtube\.com/embed/"))
+        expect(page.frame_locator(".listening-now iframe").get_by_text("Mock video controls")).to_be_visible()
+        assert requested[-1].netloc == "www.youtube.com", "Production CSP blocked alternate YouTube"
+        expect(rotation.get_by_role("link", name="Open YouTube", exact=True)).to_have_count(1)
+        check_width(page, "390px current rotation player")
+        rotation.get_by_role("button", name="Close Player").click()
+        expect(frame).to_have_count(0)
+    finally:
+        context.close()
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -546,6 +592,12 @@ def main():
                     print("PASS mobile PKCE authorization-code redirect", flush=True)
                 except Exception as exc:
                     failures.append(f"PKCE browser flow: {exc}")
+                    print(f"FAIL {failures[-1]}", flush=True)
+                try:
+                    check_listening_player(browser, url)
+                    print("PASS mobile current rotation player, CSP, and retry", flush=True)
+                except Exception as exc:
+                    failures.append(f"Listening player: {exc}")
                     print(f"FAIL {failures[-1]}", flush=True)
                 browser.close()
                 if failures:

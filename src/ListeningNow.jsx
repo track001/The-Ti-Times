@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {subscribeAccount,getAccountSnapshot,loadListeningPicks,canEditListeningPicks,saveListeningPicks,lookupMusicMetadata} from './accountStorage.js';
-import {publicEntries,parseDrafts,parseLink,youtubeSearch} from './listeningLogic.js';
+import {publicEntries,parseDrafts,parseLink,youtubeSearch,youtubeEmbed} from './listeningLogic.js';
 import './listeningNow.css';
 const paths={
  Music2:<><path d="M9 18V5l12-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></>,
@@ -13,12 +13,32 @@ const paths={
 const icon=name=>({size=16,...props})=><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
 const Music2=icon('Music2'),Play=icon('Play'),Close=icon('Close'),ChevronDown=icon('ChevronDown'),ExternalLink=icon('ExternalLink'),RefreshCw=icon('RefreshCw');
 
+// Keep slow frames mounted: an in-app browser can take longer than a normal browser.
+function YoutubePlayer({entry,title}){
+ const [attempt,setAttempt]=useState(0),[loaded,setLoaded]=useState(false),[slow,setSlow]=useState(false);
+ useEffect(()=>{
+  const timer=setTimeout(()=>setSlow(true),15000);
+  return()=>clearTimeout(timer);
+ },[attempt]);
+ const alternate=attempt%2===1;
+ const src=youtubeEmbed(entry.youtubeId,{origin:window.location.origin,alternate});
+ return <div className="listening-embed">
+  <iframe key={attempt} title={title+' player'} src={src} className="listening-frame youtube" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={()=>setLoaded(true)}/>
+  {!loaded&&<p className="listening-hint" role="status">{slow?'Player is taking longer than usual. You can retry or open YouTube.':'Loading player…'}</p>}
+  <div className="listening-track-actions">
+   {entry.provider!=='YouTube'&&<a className="listening-provider-link" href={entry.youtubeHref} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open YouTube</a>}
+   <button type="button" onClick={()=>{setLoaded(false);setSlow(false);setAttempt(n=>n+1);}}><RefreshCw size={13}/> Retry Player</button>
+  </div>
+  <p className="listening-hint">Tap play in the video. If it shows an error, retry or open it on YouTube.</p>
+ </div>;
+}
+
 export default function ListeningNow({person,accent}){
  const account=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
  const owner=account.user?.id;
  const [row,setRow]=useState(null),[loadError,setLoadError]=useState(false),[allowed,setAllowed]=useState(false);
  const [open,setOpen]=useState(false),[active,setActive]=useState(null),[drafts,setDrafts]=useState(null),[version,setVersion]=useState(0),[saving,setSaving]=useState(false),[message,setMessage]=useState('');
- const [lookupState,setLookupState]=useState({}),[frameReady,setFrameReady]=useState(false);
+ const [lookupState,setLookupState]=useState({});
  const mounted=useRef(false),serial=useRef(0),currentOwner=useRef(owner),cache=useRef(new Map()),lookupGeneration=useRef(0);
  currentOwner.current=owner;
  async function refresh(){
@@ -37,7 +57,6 @@ export default function ListeningNow({person,accent}){
   if(owner)canEditListeningPicks().then(ok=>{if(live)setAllowed(ok===true);}).catch(()=>{});
   return()=>{live=false;};
  },[owner]);
- useEffect(()=>{setFrameReady(false);if(!active)return;const timer=setTimeout(()=>{setFrameReady(v=>v||'timeout');},10000);return()=>clearTimeout(timer);},[active]);
  function resolve(key,force=false){
   if(!force&&cache.current.has(key))return cache.current.get(key);
   const generation=lookupGeneration.current,startOwner=currentOwner.current;
@@ -125,12 +144,9 @@ export default function ListeningNow({person,accent}){
      {e.note&&<p className="listening-note">{e.note}</p>}
      <div className="listening-track-actions">
       <a className="listening-provider-link" href={e.href} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open {e.provider}</a>
-      {e.embed?<button type="button" className="listening-inline-player" aria-expanded={active===e.key} onClick={()=>{setFrameReady(false);setActive(active===e.key?null:e.key);}}>{active===e.key?<Close size={13}/>:<Play size={13}/>} {active===e.key?'Close Player':'Play Here'}</button>:e.searchHref&&<a className="listening-provider-link" href={e.searchHref} target="_blank" rel="noopener noreferrer">Find on YouTube</a>}
+      {e.embed?<button type="button" className="listening-inline-player" aria-expanded={active===e.key} onClick={()=>setActive(active===e.key?null:e.key)}>{active===e.key?<Close size={13}/>:<Play size={13}/>} {active===e.key?'Close Player':'Play Here'}</button>:e.searchHref&&<a className="listening-provider-link" href={e.searchHref} target="_blank" rel="noopener noreferrer">Find on YouTube</a>}
      </div>
-     {selected?.key===e.key&&e.embed&&<div className="listening-embed"><p className="listening-hint">YouTube player</p>
-      {frameReady==='timeout'?<div className="listening-fallback"><p>The embedded player did not load in time.</p><a className="listening-provider-link" href={e.youtubeHref} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open YouTube</a></div>:<><iframe key={e.key} title={title(e,i)+' player'} src={e.embed} className='listening-frame youtube' allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={()=>setFrameReady(true)}/>{!frameReady&&<p className="listening-hint" role="status">Loading player…</p>}</>}
-      <a className="listening-provider-link" href={e.youtubeHref} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open YouTube</a><p className="listening-hint">Some videos or in-app browsers block embedded playback.</p>
-     </div>}
+     {selected?.key===e.key&&e.embed&&<YoutubePlayer key={e.youtubeId} entry={e} title={title(e,i)}/>} 
     </li>)}</ul>:<p>{loadError?'Song picks are temporarily unavailable.':'No songs selected yet.'}</p>}
     <div className="listening-actions">{allowed&&row&&<button type="button" onClick={edit}>Edit Picks</button>}<button type="button" onClick={refresh}><RefreshCw size={13}/> Refresh</button></div>
    </>}
