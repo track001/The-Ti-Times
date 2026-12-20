@@ -17,7 +17,7 @@ export function normalizeJobs(rows){const map=new Map();for(const row of rows){c
 export const TV_CHANNELS=[
  {name:'France 24 English',country:'France',language:'English',url:'https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8',source:'https://www.france24.com/en/live'},
  {name:'France 24 Arabic',country:'France',language:'Arabic',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8',source:'https://www.france24.com/ar/live'},
- {name:'DW English',country:'Germany',language:'English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8',source:'https://www.dw.com/en/live-tv/s-100825'},
+ {name:'DW English',country:'Germany',language:'English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8',alternates:['https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8','https://dwamdstream102.akamaized.net/hls/live/2015525-b/dwstream102/master.m3u8'],source:'https://www.dw.com/en/live-tv/s-100825'},
  {name:'DW Español',country:'Germany',language:'Spanish',url:'https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/master.m3u8',source:'https://www.dw.com/es/tv-en-vivo/s-100817'},
  {name:'DW Arabic',country:'Germany',language:'Arabic',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8',source:'https://www.dw.com/ar/live-tv/s-100826'},
  {name:'NHK World Japan',country:'Japan',language:'English',url:'https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8',source:'https://www3.nhk.or.jp/nhkworld/en/live/'},

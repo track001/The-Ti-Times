@@ -8,3 +8,5 @@
 .tb-subpanel[aria-label="Background job notifications"] h4{margin:0 0 8px}
 
 .tb-alert-editor{display:grid;gap:2px;min-width:0}.tb-alert-editor .tb-field{margin:8px 0 2px}.tb-alert-editor textarea{line-height:1.5}.tb-alert-choices{margin:4px 0 9px}.tb-alert-choices summary{cursor:pointer;padding:5px 0}.tb-alert-chips{display:flex;flex-wrap:wrap;gap:6px;padding:5px 0}.tb-alert-chips button{font-size:.8rem;min-height:38px;padding:6px 9px}.tb-alert-preview{min-width:0;margin:8px 0}.tb-alert-panel .tb-small{overflow-wrap:anywhere}
+
+.tb-tv-player{min-width:0;margin:10px 0 14px}.tb-tv-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin:8px 0}.tb-tv-heading small{opacity:.75}.tb-tv-player .tb-video{display:block;max-width:100%;object-fit:contain}.tb-tv-player .tb-actions button{min-height:42px}.tb-tv-player .tb-status{margin-top:8px}

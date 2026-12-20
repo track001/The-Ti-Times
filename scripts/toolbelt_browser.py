@@ -1,5 +1,6 @@
 """Real browser file transforms, isolated account fixtures, and mocked external providers."""
 import base64
+import gzip
 import json
 import re
 import time
@@ -19,6 +20,9 @@ def check_toolbelt(browser,url,check_width):
     uploaded={}
     push_config={}
     push_actions=[]
+    tv_fail=False
+    tv_requests=[]
+    tv_segment=gzip.decompress(base64.b64decode((Path(__file__).parent/"fixtures"/"tv-test-segment.ts.gz.b64").read_text()))
     context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce",accept_downloads=True)
     context.add_init_script("sessionStorage.setItem("+json.dumps("newspaper-session:solafliy" if camera else "newspaper-session:ti")+","+json.dumps(json.dumps(session))+")")
     context.add_init_script("""(() => {
@@ -84,8 +88,11 @@ def check_toolbelt(browser,url,check_width):
         elif "/rest/v1/newspaper_desk" in r.url and r.method=="POST":
             for item in r.post_data_json: rows[item["item_key"]]=item["payload"]["value"]
             route.fulfill(status=201,body="",headers=cors)
-        elif "dwamdstream102.akamaized.net" in r.url:
-            route.fulfill(status=200,body="#EXTM3U\n#EXT-X-VERSION:3\n",headers={**cors,"Content-Type":"application/vnd.apple.mpegurl"})
+        elif "dwamdstream102.akamaized.net" in r.url or "amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv" in r.url:
+            tv_requests.append(r.url)
+            if tv_fail: route.fulfill(status=403,headers=cors)
+            elif r.url.endswith("fixture.ts"): route.fulfill(body=tv_segment,headers={**cors,"Content-Type":"video/mp2t"})
+            else: route.fulfill(status=200,body="#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:5.0,\nfixture.ts\n#EXT-X-ENDLIST\n",headers={**cors,"Content-Type":"application/vnd.apple.mpegurl"})
         else: route.abort()
     context.route("https://**/*",mock)
     context.route("**/data/careers.json*",lambda r:r.fulfill(json={"updated":"2026-12-20T12:00:00Z","jobs":[]}))
@@ -228,10 +235,26 @@ def check_toolbelt(browser,url,check_width):
         check_width(page,"390px job notification controls")
         assert page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.active?.scriptURL.includes('job-watch-sw.js')}"), "worker not active"
         choose("Open article finder");tb.get_by_label("Article title or DOI").fill("Fixture open article");tb.get_by_role("button",name="Find open articles").click();expect(tb.get_by_text("Fixture open article",exact=True)).to_be_visible()
-        choose("Live television");tb.get_by_role("button",name=re.compile("^DW English")).click();expect(tb.locator("video")).to_be_visible()
+        choose("Live television");tb.get_by_role("button",name=re.compile("^DW English")).click();video=tb.locator("video");expect(video).to_be_visible()
+        expect(tb.get_by_text("Playing live",exact=False)).to_be_visible(timeout=25000)
+        page.wait_for_function("() => {const v=document.querySelector('.tb-video');return v&&v.videoWidth>0&&v.currentTime>0.15&&!v.paused}",timeout=20000)
+        assert any(x.endswith("fixture.ts") for x in tv_requests),"No media segments loaded"
+        tb.get_by_role("button",name="Turn on sound").click()
+        page.wait_for_function("() => !document.querySelector('.tb-video').muted")
+        expect(tb.get_by_text("Playing live",exact=True)).to_be_visible()
+        tb.get_by_role("button",name="Try alternate feed").click()
+        expect(tb.get_by_text("Alternate feed 1",exact=True)).to_be_visible()
+        expect(tb.get_by_text("Playing live",exact=False)).to_be_visible(timeout=25000)
+        assert any("amagi.tv" in x for x in tv_requests),"Alternate source not requested"
+        page.wait_for_function("() => {const v=document.querySelector('.tb-video');return v&&v.videoWidth>0&&v.currentTime>0.1&&!v.paused}",timeout=10000)
+        tv_fail=True
+        tb.get_by_role("button",name="Reconnect").click()
+        expect(tb.get_by_text("The stream did not start.",exact=False)).to_be_visible(timeout=30000)
+        tb.get_by_role("button",name="Close player").click()
+        expect(tb.locator("video")).to_have_count(0)
         check_width(page,"390px TV tool")
         page.goto(url+"?jobwatch=1",wait_until="domcontentloaded")
         expect(page.get_by_role("region",name="Toolbelt").get_by_role("heading",name="Job watch",exact=True)).to_be_visible(timeout=20000)
-        print("PASS Toolbelt browser file transforms, OCR, QR sharing, online providers, and job notification opt-in/deep link",flush=True)
+        print("PASS Toolbelt browser file transforms, OCR, QR sharing, online providers, video decoding, stream fallback, and job notification opt-in/deep link",flush=True)
     finally:
         context.close()
