@@ -1059,7 +1059,6 @@ function App() {
   const [events, setEvents] = useState([]);
 
   const [updated, setUpdated] = useState('');
-  const [runMeta,setRunMeta]=useState(null);
 
   const [feedStatus, setFeedStatus] =
     useState('loading');
@@ -1142,7 +1141,6 @@ function App() {
               setFeed(curateBriefing(Array.isArray(data.items) ? data.items : []));
 
               setUpdated(data.generatedAt || '');
-              setRunMeta({scheduledRuns:data.scheduledRuns,collectionTrigger:data.collectionTrigger});
               setFeedStatus('ready');
             })
             .catch(() => {
@@ -1429,7 +1427,7 @@ function App() {
           <div style={{padding:'9px 12px'}}><small style={{display:'block',opacity:.8}}>Collected stories</small><strong style={{fontSize:23,fontVariantNumeric:'tabular-nums'}}>{feed.length}</strong></div>
           <div style={{padding:'9px 12px'}}><small style={{display:'block',opacity:.8}}>Saved articles</small><strong style={{fontSize:23,fontVariantNumeric:'tabular-nums'}}>{getAccountSnapshot().user?saved.length:<span style={{fontSize:14}}>Sign in to save</span>}</strong></div>
         </div>
-        <EditionRunStatus data={runMeta} updated={updated}/>
+        <EditionRunStatus updated={updated}/>
         <details className="edition-source-details"><summary>Sources & edition freshness</summary><FeedFreshness updated={updated} feed={feed}/></details>
       </section>}
       
