@@ -6,7 +6,12 @@
       "title": "Part 4 - God With Us",
       "noteTitle": "In the Waiting",
       "speaker": "Justin Terry",
-      "scriptures": [{"reference": "Luke 2:22-38", "code": "LUK.2.22-38"}]
+      "scriptures": [
+        {
+          "reference": "Luke 2:22-38",
+          "code": "LUK.2.22-38"
+        }
+      ]
     },
     {
       "id": "805463",
@@ -14,7 +19,37 @@
       "title": "God With Us - Part 3",
       "noteTitle": "In the Dark",
       "speaker": "Geoff Surratt",
-      "scriptures": [{"reference": "Matthew 1:18-25", "code": "MAT.1.18-25"}]
+      "scriptures": [
+        {
+          "reference": "Matthew 1:18-25",
+          "code": "MAT.1.18-25"
+        }
+      ]
+    },
+    {
+      "id": "795379",
+      "date": "2026-11-29",
+      "title": "God With Us - Part 1",
+      "noteTitle": "The God Who Sees Me",
+      "speaker": "Rachel Cool",
+      "scriptures": [
+        {
+          "reference": "Genesis 16:7-11",
+          "code": "GEN.16.7-11"
+        },
+        {
+          "reference": "Genesis 16:13",
+          "code": "GEN.16.13"
+        },
+        {
+          "reference": "Genesis 21:15-19",
+          "code": "GEN.21.15-19"
+        },
+        {
+          "reference": "Matthew 1:22-23",
+          "code": "MAT.1.22-23"
+        }
+      ]
     }
   ]
 }
