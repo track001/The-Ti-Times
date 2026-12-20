@@ -16,7 +16,7 @@
     "dompurify": "3.5.2",
     "hls.js": "1.6.15",
     "katex": "0.19.1",
-    "lucide-react": "^0.468.0",
+    "lucide-react": "^1.94.0",
     "mammoth": "1.13.1",
     "marked": "15.0.12",
     "pdf-lib": "1.17.1",
