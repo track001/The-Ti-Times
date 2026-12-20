@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
-  "updated": "2026-12-20T02:30:37.956407-07:00",
-  "checked": 92,
+  "updated": "2026-12-20T02:47:34.842448-07:00",
+  "checked": 63,
   "total": 173,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -1035,6 +1035,76 @@
       "projectMatches": [],
       "growthSkills": [
         "MATLAB / STK"
+      ],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "Voice and Hardware Systems Engineer - TS/SCI with Poly",
+      "company": "Leidos",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "location": "Colorado Springs, CO",
+      "workplace": "",
+      "url": "https://leidos.wd5.myworkdayjobs.com/en-US/External/job/Colorado-Springs-CO/Voice-and-Hardware-Systems-Engineer---TS-SCI-with-Poly_R-00193132",
+      "track": "Systems / Test",
+      "about": "The National Solutions Sector at Leidos has an opening for a Voice and Hardware Systems Engineer to support a client\u2019s requirements in a challenging and dynamic setting located at Schriever SFB. The successful candidate will be required to execute, refine, and supervise the processes and procedures of Voice System/Hardware Engineering operations in a purpose-built enterprise environment throughout the operational lifecycle of customer directed mission applications. The VS/HW Engineer will work in a highly collaborative environment with teammates, key stakeholders and the Government customer to ensure mission continuity and support to the IC c",
+      "salary": "$71,650.00 - $129,250.00",
+      "clearance": [
+        "active TS/SCI",
+        "Polygraph"
+      ],
+      "experience": [
+        "Requires BS and 2+ years of prior relevant experience or Masters with less than 2 years of prior relevant experience."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "The National Solutions Sector at Leidos has an opening for a Voice and Hardware Systems Engineer to support a client\u2019s requirements in a challenging and dynamic setting located at Schriever SFB. The successful candidate will be required to execute, refine, and supervise the proce",
+        "Basic Qualifications:",
+        "Requires BS and 2+ years of prior relevant experience or Masters with less than 2 years of prior relevant experience. Additional experience can be considered in lieu of a degree.",
+        "Current DoD 8570 certification applicable to the position (typically Security+)",
+        "Requires Launch or mission operations experience",
+        "Experience performing voice systems engineering on mission critical systems",
+        "Experience supporting configuration management, change management and service transition",
+        "Must be willing to perform call-in support as required",
+        "Preferred Qualifications:",
+        "ITIL Foundations certification"
+      ],
+      "skills": [
+        "Security+",
+        "DoD",
+        "Polygraph",
+        "Configuration management"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-20",
+      "requiredYears": 2,
+      "score": 87,
+      "profileScore": 87,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Verify polygraph requirement",
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Security+",
+        "DoD",
+        "Configuration management"
+      ],
+      "professionalMatches": [
+        "Security+",
+        "DoD",
+        "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Polygraph"
       ],
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",

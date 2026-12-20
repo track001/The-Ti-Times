@@ -1,30 +1,98 @@
 {
   "collectionTrigger": "push",
   "scheduledRuns": [],
-  "generatedAt": "2026-12-20T09:30:32.327096+00:00",
-  "collectionStartedAt": "2026-12-20T09:30:15.217056+00:00",
-  "latestArticleAt": "2026-12-20T04:40:00+00:00",
-  "successfulSources": 86,
-  "totalSources": 87,
+  "generatedAt": "2026-12-20T09:47:28.261152+00:00",
+  "collectionStartedAt": "2026-12-20T09:47:07.600835+00:00",
+  "latestArticleAt": "2026-12-20T05:00:00+00:00",
+  "successfulSources": 94,
+  "totalSources": 95,
   "failedSources": [
     "UKClimbing news"
   ],
-  "rawArticleCount": 1369,
-  "clusteredStoryCount": 1295,
-  "storyCount": 59,
-  "groupedStories": 9,
-  "duplicatesConsolidated": 74,
+  "rawArticleCount": 1496,
+  "clusteredStoryCount": 1407,
+  "storyCount": 87,
+  "groupedStories": 19,
+  "duplicatesConsolidated": 89,
   "categoryCounts": {
-    "AI & Emerging Technology": 6,
-    "Cyber & Tech": 20,
+    "AI & Emerging Technology": 10,
+    "Cyber & Tech": 24,
     "DoD · Space & Cyber": 5,
-    "Space & Aviation": 6,
-    "Climbing": 12,
+    "Space & Aviation": 10,
+    "Climbing": 18,
     "Entertainment": 10,
-    "Finance": 0
+    "Finance": 10
+  },
+  "editorialLaneCounts": {
+    "AI & Emerging Technology": {
+      "Research & evaluations": 5,
+      "AI safety & governance": 3,
+      "Industry & tools": 2
+    },
+    "Cyber & Tech": {
+      "Vulnerabilities": 8,
+      "Threat intelligence": 6,
+      "Security engineering": 5,
+      "Computing & systems": 5
+    },
+    "DoD · Space & Cyber": {
+      "General": 5
+    },
+    "Space & Aviation": {
+      "Missions & launches": 6,
+      "Aviation & safety": 2,
+      "Space systems": 2
+    },
+    "Climbing": {
+      "Elite ascents": 7,
+      "Competitions": 3,
+      "Routesetting": 2,
+      "Access & local": 1,
+      "Coaching & culture": 5
+    },
+    "Entertainment": {
+      "gaming": 6,
+      "film": 4
+    },
+    "Finance": {
+      "Inflation & rates": 5,
+      "Economy & employment": 3,
+      "Financial literacy & markets": 2
+    }
+  },
+  "editorialBudget": {
+    "Cyber & Tech": 24,
+    "Climbing": 24,
+    "DoD · Space & Cyber": 10,
+    "AI & Emerging Technology": 10,
+    "Space & Aviation": 10,
+    "Finance": 10,
+    "Entertainment": 10
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
+      "source": "Space.com",
+      "summary": "SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever Starship…",
+      "category": "Space & Aviation",
+      "published": "2026-12-20T05:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
+          "source": "Space.com",
+          "summary": "SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever Starship…",
+          "category": "Space & Aviation",
+          "published": "2026-12-20T05:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
     {
       "title": "‘Dan Da Dan’ Heads to Theaters With ‘Zuma Arc’ Movie in 2028, Sets July Launch for Season 3",
       "url": "https://variety.com/2026/film/news/dan-da-dan-zuma-arc-movie-2028-season-3-july-2027-1236979000/",
@@ -49,31 +117,6 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "arc dan heads july sets theaters zuma"
-    },
-    {
-      "title": "Aaron Taylor-Johnson Reveals Extreme ‘Werwulf’ Preparation: 500-Calorie Diet, Six-Week Vow of Silence and More",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/aaron-taylor-johnson-werwulf-preparation-diet-silence-1236780760/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "The actor detailed the physical and psychological transformation behind his starring role in Robert Eggers' horror film, releasing in theaters on Christmas Day.",
-      "category": "Entertainment",
-      "published": "2026-12-20T01:31:08+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Aaron Taylor-Johnson Reveals Extreme ‘Werwulf’ Preparation: 500-Calorie Diet, Six-Week Vow of Silence and More",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/aaron-taylor-johnson-werwulf-preparation-diet-silence-1236780760/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "The actor detailed the physical and psychological transformation behind his starring role in Robert Eggers' horror film, releasing in theaters on Christmas Day.",
-          "category": "Entertainment",
-          "published": "2026-12-20T01:31:08+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "aaron calorie diet extreme johnson preparation silence six taylor vow week werwulf"
     },
     {
       "title": "New Utah V15 Has One of the Hardest Moves in the World",
@@ -103,7 +146,30 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission (photos)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos",
+      "source": "Space.com",
+      "summary": "SpaceX has stacked its Starship megarocket ahead of a test flight tomorrow (Dec. 20) that will attempt to recover both of the vehicle's stages.",
+      "category": "Space & Aviation",
+      "published": "2026-12-19T17:45:09+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission (photos)",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos",
+          "source": "Space.com",
+          "summary": "SpaceX has stacked its Starship megarocket ahead of a test flight tomorrow (Dec. 20) that will attempt to recover both of the vehicle's stages.",
+          "category": "Space & Aviation",
+          "published": "2026-12-19T17:45:09+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
     },
     {
       "title": "Box Office: ‘Avengers: Doomsday’ Breaks Opening Day Record With $180 Million on Friday, Unseating ‘Spider-Man: Brand New Day’",
@@ -131,6 +197,28 @@
       "entertainmentTopic": "avengers-marvel"
     },
     {
+      "title": "SpaceX Starship Flight 16 live updates: Starship prepares for Sunday launch, double-landing try",
+      "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-19-2026-starship-launch-double-landing-attempt",
+      "source": "Space.com",
+      "summary": "Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.",
+      "category": "Space & Aviation",
+      "published": "2026-12-19T15:41:30+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "SpaceX Starship Flight 16 live updates: Starship prepares for Sunday launch, double-landing try",
+          "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-19-2026-starship-launch-double-landing-attempt",
+          "source": "Space.com",
+          "summary": "Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.",
+          "category": "Space & Aviation",
+          "published": "2026-12-19T15:41:30+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
       "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
       "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
       "source": "BleepingComputer",
@@ -149,7 +237,99 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "source": "BleepingComputer",
+      "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-19T15:17:34+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+          "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+          "source": "BleepingComputer",
+          "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-19T15:17:34+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-amazon-leo-internet-satellites-lf-4-launch",
+      "source": "Space.com",
+      "summary": "SpaceX gave one of its competitors a lift today (Dec. 19), launching 24 of Amazon's internet satellites to orbit on a Falcon 9 rocket.",
+      "category": "Space & Aviation",
+      "published": "2026-12-19T15:07:51+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-amazon-leo-internet-satellites-lf-4-launch",
+          "source": "Space.com",
+          "summary": "SpaceX gave one of its competitors a lift today (Dec. 19), launching 24 of Amazon's internet satellites to orbit on a Falcon 9 rocket.",
+          "category": "Space & Aviation",
+          "published": "2026-12-19T15:07:51+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
+      "source": "Space.com",
+      "summary": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
+      "category": "Space & Aviation",
+      "published": "2026-12-19T13:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
+          "source": "Space.com",
+          "summary": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
+          "category": "Space & Aviation",
+          "published": "2026-12-19T13:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "Director Denis Villeneuve’s planned promotional appearances in Beijing on Monday and Tuesday have been scrapped amid mounting political fallout over the revelation that one of…",
+      "category": "Entertainment",
+      "published": "2026-12-19T12:48:09+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "Director Denis Villeneuve’s planned promotional appearances in Beijing on Monday and Tuesday have been scrapped amid mounting political fallout over the revelation that one of…",
+          "category": "Entertainment",
+          "published": "2026-12-19T12:48:09+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "dune"
     },
     {
       "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
@@ -170,7 +350,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
@@ -191,7 +372,30 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Competitions"
+    },
+    {
+      "title": "Artline Achieves Platinum Status",
+      "url": "https://climbingbusinessjournal.com/artline-achieves-platinum-status/",
+      "source": "Climbing Business Journal",
+      "summary": "News that truly warms the heart! For the 2027-2028 season, the international federation World Climbing has awarded Artline its highest level of international recognition, the…",
+      "category": "Climbing",
+      "published": "2026-12-19T03:55:37+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Artline Achieves Platinum Status",
+          "url": "https://climbingbusinessjournal.com/artline-achieves-platinum-status/",
+          "source": "Climbing Business Journal",
+          "summary": "News that truly warms the heart! For the 2027-2028 season, the international federation World Climbing has awarded Artline its highest level of international recognition, the…",
+          "category": "Climbing",
+          "published": "2026-12-19T03:55:37+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Routesetting"
     },
     {
       "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
@@ -212,7 +416,30 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Access & local"
+    },
+    {
+      "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
+      "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+      "source": "NASA",
+      "summary": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging…",
+      "category": "Space & Aviation",
+      "published": "2026-12-19T03:21:02+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
+          "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+          "source": "NASA",
+          "summary": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging…",
+          "category": "Space & Aviation",
+          "published": "2026-12-19T03:21:02+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Aviation & safety"
     },
     {
       "title": "Faster alerts aren’t enough for federal cyber defense",
@@ -236,46 +463,26 @@
       "sourceCount": 1
     },
     {
-      "title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-year mission to study our home planet from space",
-      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
-      "source": "Space.com",
-      "summary": "On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate. Here's why it mattered.",
-      "category": "Space & Aviation",
-      "published": "2026-12-18T21:02:34+00:00",
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "source": "BleepingComputer",
+      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T22:41:27+00:00",
       "priority": "developing",
       "sources": [
         {
-          "title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-year mission to study our home planet from space",
-          "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
-          "source": "Space.com",
-          "summary": "On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate. Here's why it mattered.",
-          "category": "Space & Aviation",
-          "published": "2026-12-18T21:02:34+00:00",
+          "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+          "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+          "source": "BleepingComputer",
+          "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T22:41:27+00:00",
           "priority": "developing"
         }
       ],
-      "sourceCount": 1
-    },
-    {
-      "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
-      "source": "Space.com",
-      "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
-      "category": "Space & Aviation",
-      "published": "2026-12-18T20:51:42+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline)",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
-          "source": "Space.com",
-          "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
-          "category": "Space & Aviation",
-          "published": "2026-12-18T20:51:42+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
     },
     {
       "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
@@ -296,7 +503,8 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
     },
     {
       "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
@@ -342,7 +550,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "Accelerating the transition to stronger cryptography",
@@ -363,7 +572,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
     },
     {
       "title": "MDASH helps teams strengthen cryptography in source code",
@@ -384,7 +594,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
     },
     {
       "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
@@ -406,6 +617,28 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+      "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+      "source": "NASA",
+      "summary": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from…",
+      "category": "Space & Aviation",
+      "published": "2026-12-18T15:42:24+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+          "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+          "source": "NASA",
+          "summary": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from…",
+          "category": "Space & Aviation",
+          "published": "2026-12-18T15:42:24+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Aviation & safety"
     },
     {
       "title": "Fate/Extra Record demo launches on PS5 today",
@@ -443,27 +676,6 @@
       "entertainmentTopic": "demo extra fate ps5 today"
     },
     {
-      "title": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
-      "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
-      "source": "Ars Technica",
-      "summary": "\"Could there be a spot that could do that without putting the population at risk?\"",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T12:00:01+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
-          "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
-          "source": "Ars Technica",
-          "summary": "\"Could there be a spot that could do that without putting the population at risk?\"",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T12:00:01+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
       "source": "OpenAI",
@@ -491,7 +703,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 2,
+      "editorialLane": "AI safety & governance"
     },
     {
       "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
@@ -512,7 +725,30 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "source": "The Hacker News",
+      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T11:13:35+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+          "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+          "source": "The Hacker News",
+          "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T11:13:35+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
@@ -533,7 +769,30 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
+    {
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "OpenAI",
+      "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T08:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Introducing GPT-Live-1.2 with full-duplex video",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "source": "OpenAI",
+          "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T08:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
     },
     {
       "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
@@ -554,7 +813,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
@@ -575,7 +835,8 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression",
@@ -596,7 +857,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
     },
     {
       "title": "Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models",
@@ -617,28 +879,39 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
     },
     {
-      "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
-      "source": "Space.com",
-      "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission…",
-      "category": "Space & Aviation",
-      "published": "2026-12-18T00:04:09+00:00",
-      "priority": "developing",
+      "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
+      "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
+      "source": "Gripped outdoor climbing",
+      "summary": "\"Learning to place my gear while climbing in this crack roof was a pretty good adventure!\" – Le Nevé The post Mélissa Le Nevé Climbs…",
+      "category": "Climbing",
+      "published": "2026-12-18T01:19:26+00:00",
+      "priority": "informational",
       "sources": [
         {
-          "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
-          "source": "Space.com",
-          "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission…",
-          "category": "Space & Aviation",
-          "published": "2026-12-18T00:04:09+00:00",
-          "priority": "developing"
+          "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5zRmFFLWtHMVBxcHdlVXhINTBmLTRsT19lcDZKdGtFMHZiOFNZVmNYQWRLNWpCeDJ1WF9BYVlUaUczNE84WjVTX0wzY3RzUjZJd3NBb2NkM0NobllTbG95VG5NU3ppcUVwNGxDWHV6SU1OX2RDNkFlYw?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-18T09:03:52+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
+          "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
+          "source": "Gripped outdoor climbing",
+          "summary": "\"Learning to place my gear while climbing in this crack roof was a pretty good adventure!\" – Le Nevé The post Mélissa Le Nevé Climbs…",
+          "category": "Climbing",
+          "published": "2026-12-18T01:19:26+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
     },
     {
       "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
@@ -659,7 +932,52 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "From better models to faster inference with Etched",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "source": "OpenAI",
+      "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-18T00:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "From better models to faster inference with Etched",
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "source": "OpenAI",
+          "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T00:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
+      "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
+      "source": "Ars Technica",
+      "summary": "Memory production for Apple's in-house modems is expected to begin in 2028.",
+      "category": "Cyber & Tech",
+      "published": "2026-12-17T19:51:27+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
+          "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
+          "source": "Ars Technica",
+          "summary": "Memory production for Apple's in-house modems is expected to begin in 2028.",
+          "category": "Cyber & Tech",
+          "published": "2026-12-17T19:51:27+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "Fell & Sell’s Console Release Brings Player-Driven Updates and More",
@@ -705,7 +1023,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Competitions"
     },
     {
       "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
@@ -761,7 +1080,83 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Space systems"
+    },
+    {
+      "title": "ClimbingCoaches.com Launches Global Directory",
+      "url": "https://climbingbusinessjournal.com/climbingcoaches-com-launches-global-directory/",
+      "source": "Climbing Business Journal",
+      "summary": "Exciting news for the global climbing community! I’m thrilled to announce the launch of ClimbingCoaches.com — a global directory of climbing coaches, guides, physical therapists,…",
+      "category": "Climbing",
+      "published": "2026-12-17T15:46:27+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "ClimbingCoaches.com Launches Global Directory",
+          "url": "https://climbingbusinessjournal.com/climbingcoaches-com-launches-global-directory/",
+          "source": "Climbing Business Journal",
+          "summary": "Exciting news for the global climbing community! I’m thrilled to announce the launch of ClimbingCoaches.com — a global directory of climbing coaches, guides, physical therapists,…",
+          "category": "Climbing",
+          "published": "2026-12-17T15:46:27+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "Will Bosi Says V19 or V20 Could be Possible",
+      "url": "https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/",
+      "source": "Gripped outdoor climbing",
+      "summary": "\"I think we still have the potential to push the hardest grade quite a bit maybe to V19 or even V20 in the years to…",
+      "category": "Climbing",
+      "published": "2026-12-17T15:36:03+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Will Bosi Says V19 or V20 Could be Possible",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1NbHl6NGkwTTRNZE9QTFdBZWJBSlVuUkJsSHcyd1RWMnJPMEd1bVVuU0lXeHlJREE5MEJLZnBCaGtBNTJEM0ZpOE5MVTVmUTE4dGRoWlEzaFA3WlZwLXNRNTNfWGxvTFBjUHJVSklrb3VSU2g2NDJFdw?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-17T20:48:23+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Will Bosi Says V19 or V20 Could be Possible",
+          "url": "https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/",
+          "source": "Gripped outdoor climbing",
+          "summary": "\"I think we still have the potential to push the hardest grade quite a bit maybe to V19 or even V20 in the years to…",
+          "category": "Climbing",
+          "published": "2026-12-17T15:36:03+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "source": "The Hacker News",
+      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-17T14:24:20+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+          "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+          "source": "The Hacker News",
+          "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-17T14:24:20+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
     },
     {
       "title": "These 10 charts show what changed in AI in 2026",
@@ -782,7 +1177,8 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
     },
     {
       "title": "Movement’s New CEO Answers Our Questions About Routesetting, Mentorship, and Unions",
@@ -803,28 +1199,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
-      "source": "The Hacker News",
-      "summary": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries,…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T08:36:28+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
-          "source": "The Hacker News",
-          "summary": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries,…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T08:36:28+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Routesetting"
     },
     {
       "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
@@ -845,7 +1221,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
     },
     {
       "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
@@ -866,28 +1243,30 @@
           "priority": "critical"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
-      "source": "The Hacker News",
-      "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8),…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T05:16:22+00:00",
-      "priority": "critical",
+      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "source": "Hugging Face",
+      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-17T00:00:00+00:00",
+      "priority": "informational",
       "sources": [
         {
-          "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
-          "source": "The Hacker News",
-          "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8),…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T05:16:22+00:00",
-          "priority": "critical"
+          "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+          "source": "Hugging Face",
+          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-17T00:00:00+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
     },
     {
       "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
@@ -935,6 +1314,15 @@
       "sources": [
         {
           "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM25Jc0NQR050M1c5T3FneFFFeEtRbm5HRWtFcnlGajBZYWVGTEEtcjEwcy1FNkg3V0phb2Nyc1QxWHpHaTZFdW8tcHJLSE1iSTAzd1ByTGVNV056Ymg2Mldtb0hEM0xPTndZWU4xcXNQUkszb1ZwWHlWbFBTU25mR0lTZS1qbGxQWXh3bHVR?oc=5",
+          "source": "The Record from Recorded Future News",
+          "summary": "",
+          "category": "Cyber & Tech",
+          "published": "2026-12-16T21:05:50+00:00",
+          "priority": "developing"
+        },
+        {
+          "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
           "url": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS",
           "source": "The Record",
           "summary": "Cybersecurity researchers said they've found hacking groups that have been able to deploy ransomware within a minute of their initial intrusion by exploiting the NemesIIS bug.",
@@ -943,70 +1331,83 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "editorialLane": "Threat intelligence"
     },
     {
-      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-      "source": "BleepingComputer",
-      "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-16T20:42:34+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-          "source": "BleepingComputer",
-          "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-16T20:42:34+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning that attackers are exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to gain unauthenticated access and execute arbitrary commands. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-16T15:28:51+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-          "source": "BleepingComputer",
-          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning that attackers are exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to gain unauthenticated access and execute arbitrary commands. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-16T15:28:51+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "All-LED Bouldering Gym Opening in Berlin",
-      "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
-      "source": "Climbing Business Journal",
-      "summary": "Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app…",
+      "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
+      "url": "https://gripped.com/news/jakob-schubert-talks-about-his-send-of-dna-5-15d/",
+      "source": "Gripped outdoor climbing",
+      "summary": "A new 4K video of Schubert's 5.15d ascent has been released with his added full commentary The post Jakob Schubert Talks About His Send of…",
       "category": "Climbing",
-      "published": "2026-12-16T10:35:51+00:00",
+      "published": "2026-12-16T20:15:10+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "All-LED Bouldering Gym Opening in Berlin",
-          "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
-          "source": "Climbing Business Journal",
-          "summary": "Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app…",
+          "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBnRHpkS3ZDRHB1aWhhLVhJa3FlbHFFTTRSVDNNME5INExDWGJGdE1LZ1hrQVdKV01mOTZid3pvQlpYVkY0cXFjMVNwT1VTenZwUGU4bnI0NGcyeWZCNnllQWdIQWV3U3pPbXVLdUY4c182M19uaWd0UkZmV01kOHM?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
           "category": "Climbing",
-          "published": "2026-12-16T10:35:51+00:00",
+          "published": "2026-12-16T20:51:39+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
+          "url": "https://gripped.com/news/jakob-schubert-talks-about-his-send-of-dna-5-15d/",
+          "source": "Gripped outdoor climbing",
+          "summary": "A new 4K video of Schubert's 5.15d ascent has been released with his added full commentary The post Jakob Schubert Talks About His Send of…",
+          "category": "Climbing",
+          "published": "2026-12-16T20:15:10+00:00",
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "The Space Industry’s Next Giant Leap Starts at Purdue",
+      "url": "https://spacenews.com/the-space-industrys-next-giant-leap-starts-at-purdue/",
+      "source": "SpaceNews",
+      "summary": "For generations, Purdue University has helped educate and train the professionals at the heart of America’s space program. The post The Space Industry’s Next Giant…",
+      "category": "Space & Aviation",
+      "published": "2026-12-16T15:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The Space Industry’s Next Giant Leap Starts at Purdue",
+          "url": "https://spacenews.com/the-space-industrys-next-giant-leap-starts-at-purdue/",
+          "source": "SpaceNews",
+          "summary": "For generations, Purdue University has helped educate and train the professionals at the heart of America’s space program. The post The Space Industry’s Next Giant…",
+          "category": "Space & Aviation",
+          "published": "2026-12-16T15:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Space systems"
+    },
+    {
+      "title": "Mountaineer Survives Night Out After 150-Foot Fall",
+      "url": "https://gripped.com/news/mountaineer-survives-night-out-after-150-foot-fall/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Climber lucky to be alive after suffering an injury and experiencing a shiver bivy The post Mountaineer Survives Night Out After 150-Foot Fall appeared first…",
+      "category": "Climbing",
+      "published": "2026-12-16T14:37:45+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Mountaineer Survives Night Out After 150-Foot Fall",
+          "url": "https://gripped.com/news/mountaineer-survives-night-out-after-150-foot-fall/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Climber lucky to be alive after suffering an injury and experiencing a shiver bivy The post Mountaineer Survives Night Out After 150-Foot Fall appeared first…",
+          "category": "Climbing",
+          "published": "2026-12-16T14:37:45+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Coaching & culture"
     },
     {
       "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
@@ -1027,7 +1428,8 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
     },
     {
       "title": "Michaela Kiersch Climbs V15 in a Session",
@@ -1057,28 +1459,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
-    },
-    {
-      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
-      "source": "The Hacker News",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are...",
-      "category": "Cyber & Tech",
-      "published": "2026-12-16T05:46:48+00:00",
-      "priority": "critical",
-      "sources": [
-        {
-          "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
-          "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
-          "source": "The Hacker News",
-          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are...",
-          "category": "Cyber & Tech",
-          "published": "2026-12-16T05:46:48+00:00",
-          "priority": "critical"
-        }
-      ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
     },
     {
       "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
@@ -1108,7 +1490,8 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
     },
     {
       "title": "December Cyber AB town hall reviews CMMC reform status",
@@ -1157,25 +1540,79 @@
       "entertainmentTopic": "roblox"
     },
     {
-      "title": "The satellite launch market is broken—how might we fix it?",
-      "url": "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/",
-      "source": "Ars Technica",
-      "summary": "Despite a glut of satellites, no one is ready to step in for SpaceX.",
-      "category": "Cyber & Tech",
-      "published": "2026-12-15T14:55:42+00:00",
-      "priority": "developing",
+      "title": "Week 2 of My Journey to 5.12: How I Energize My Mind, Body, and Spirit During a Busy Week",
+      "url": "https://www.climbing.com/community/journey-to-512-week-2/",
+      "source": "Rock and Ice",
+      "summary": "In week two of Nikki DeCarlo’s journey to send 5.12, the New York climber adjusts to an exhausting week with a three-step framework to reset.…",
+      "category": "Climbing",
+      "published": "2026-12-15T23:54:40+00:00",
+      "priority": "informational",
       "sources": [
         {
-          "title": "The satellite launch market is broken—how might we fix it?",
-          "url": "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/",
-          "source": "Ars Technica",
-          "summary": "Despite a glut of satellites, no one is ready to step in for SpaceX.",
-          "category": "Cyber & Tech",
-          "published": "2026-12-15T14:55:42+00:00",
-          "priority": "developing"
+          "title": "Week 2 of My Journey to 5.12: How I Energize My Mind, Body, and Spirit During a Busy Week",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1IZU1XWUEtVlptcVRQRGxqUklsbFBRaU5DLWVQTG5pLWgxaXV1RmstM01tOEtXOFdrdTdNOU93VHp2TXVqdUNqOENWeDJqU1huYnBfYWRHN1EyZHp4QVRkeWhjQTRjbXot?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-15T23:56:31+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Week 2 of My Journey to 5.12: How I Energize My Mind, Body, and Spirit During a Busy Week",
+          "url": "https://www.climbing.com/community/journey-to-512-week-2/",
+          "source": "Rock and Ice",
+          "summary": "In week two of Nikki DeCarlo’s journey to send 5.12, the New York climber adjusts to an exhausting week with a three-step framework to reset.…",
+          "category": "Climbing",
+          "published": "2026-12-15T23:54:40+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "A Climber’s Guide to Wadi Rum, the Moab of the Middle East",
+      "url": "https://www.climbing.com/travel/climbing-wadi-rum/",
+      "source": "Rock and Ice",
+      "summary": "Jordan’s cinematic sandstone desert offers sport climbing, bouldering, trad, and seemingly endless first-ascent potential. Did we mention the camping is free? The post A Climber’s…",
+      "category": "Climbing",
+      "published": "2026-12-15T13:12:10+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "A Climber’s Guide to Wadi Rum, the Moab of the Middle East",
+          "url": "https://www.climbing.com/travel/climbing-wadi-rum/",
+          "source": "Rock and Ice",
+          "summary": "Jordan’s cinematic sandstone desert offers sport climbing, bouldering, trad, and seemingly endless first-ascent potential. Did we mention the camping is free? The post A Climber’s…",
+          "category": "Climbing",
+          "published": "2026-12-15T13:12:10+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
+      "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/",
+      "source": "Rock and Ice",
+      "summary": "James Pearson had all but given up on the line before Herson showed him the way. The post Connor Herson and James Pearson Establish Bold…",
+      "category": "Climbing",
+      "published": "2026-12-15T01:20:35+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
+          "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/",
+          "source": "Rock and Ice",
+          "summary": "James Pearson had all but given up on the line before Herson showed him the way. The post Connor Herson and James Pearson Establish Bold…",
+          "category": "Climbing",
+          "published": "2026-12-15T01:20:35+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Elite ascents"
     },
     {
       "title": "Toronto Film Critics Association names You Can See Everything best picture",
@@ -1211,25 +1648,110 @@
       "entertainmentTopic": "you-can-see-everything"
     },
     {
-      "title": "On this day in space! Dec. 12, 1967: NASA preps Pioneer 8 spacecraft to launch on a mission to study the sun",
-      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-12-2026",
-      "source": "Space.com",
-      "summary": "On Dec. 12, 1967, NASA was counting down to launch the Pioneer 8 spacecraft on a mission to study the sun. Liftoff occurred on Dec. 13. Here's why it mattered.",
-      "category": "Space & Aviation",
-      "published": "2026-12-12T14:28:24+00:00",
-      "priority": "developing",
+      "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
+      "source": "Federal Reserve research notes",
+      "summary": "Ekaterina Peneva , Nadia Sadée , and Daniel Vine The presence of a predictable seasonal pattern in time series data after seasonal adjustment has been…",
+      "category": "Finance",
+      "published": "2026-12-11T18:00:00+00:00",
+      "priority": "informational",
       "sources": [
         {
-          "title": "On this day in space! Dec. 12, 1967: NASA preps Pioneer 8 spacecraft to launch on a mission to study the sun",
-          "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-12-2026",
-          "source": "Space.com",
-          "summary": "On Dec. 12, 1967, NASA was counting down to launch the Pioneer 8 spacecraft on a mission to study the sun. Liftoff occurred on Dec. 13. Here's why it mattered.",
-          "category": "Space & Aviation",
-          "published": "2026-12-12T14:28:24+00:00",
-          "priority": "developing"
+          "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
+          "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
+          "source": "Federal Reserve research notes",
+          "summary": "Ekaterina Peneva , Nadia Sadée , and Daniel Vine The presence of a predictable seasonal pattern in time series data after seasonal adjustment has been…",
+          "category": "Finance",
+          "published": "2026-12-11T18:00:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "The Fed - Residual Seasonality in Core Consumer Price Inflation: An Update",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQVGdHV0pmS0xWQzlaaEJxSFVKX1lmejlkSUxqLUFwOE41aWJRdWxTb2JKS0l2T1Z4TXpOejBNN0xIblVZWVpVN0hMTUhqZnU3bm9EYXpKOWd6aGJ5bEwyMzVtLWNPb1NVNzVoRm9pdmc2V292WmRyYmZxUnk0YVdzVTB2OEhVQWRZcjd4dHAxNUltVUhBbnRvTnJiWFVJZnZYSUpRV1FGNjR0T2Z4SmRhNjBHUTE3UmhDSTNrNnJqU25DS2R5NFRUZ1RQTnMxQQ?oc=5",
+          "source": "Federal Reserve (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-11T08:00:00+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "editorialLane": "Inflation & rates"
+    },
+    {
+      "title": "FEDS Note: Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html",
+      "source": "Federal Reserve research notes",
+      "summary": "Yannick Timmer Prices of refined petroleum products have risen sharply since the beginning of 2026, and by considerably more than the price of crude oil,…",
+      "category": "Finance",
+      "published": "2026-12-11T18:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "FEDS Note: Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
+          "url": "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html",
+          "source": "Federal Reserve research notes",
+          "summary": "Yannick Timmer Prices of refined petroleum products have risen sharply since the beginning of 2026, and by considerably more than the price of crude oil,…",
+          "category": "Finance",
+          "published": "2026-12-11T18:00:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
+          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNc2M3X25LdjNDR2NybWlXQ3FqdWRVNGhKOUNsMlB0ZE84eEY1RFZFcVI1aU5KRUVUZGtXS1ZFR2RXMUk1NDVHeElzT1d4d1lJeG1wczE5Z0NuWlM2ZWd2b1pWYk5OdHdvMDVvdEs1SnotMWNDV2xPTkJCdTl4dkhXY3k3SkN6ZDNkNlFoUzFEMEZHUWhwXzdJUmRoUFZ1cG0zZHpmYTF3NWNaZVdZSElrOU8zWkNxQ0I5UDBSaWZhUTVjUGQ2a0VZS0tWbWdtUnk1R1NkLWZSLXl2em02bGZleUg3eTN5cXBkV0Nja2R0eWJIT28?oc=5",
+          "source": "Federal Reserve (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-11T08:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Inflation & rates"
+    },
+    {
+      "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+      "source": "Microsoft Security",
+      "summary": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-11T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+          "source": "Microsoft Security",
+          "summary": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-11T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
+    {
+      "title": "Bill Atkinson, Gunks Climber and Mentor, Was “A Role Model for All of Us”",
+      "url": "https://www.climbing.com/community/william-atkinson/",
+      "source": "Rock and Ice",
+      "summary": "A Climber We Lost: William \"Bill\" Atkinson passed away on October 26, 2026. The post Bill Atkinson, Gunks Climber and Mentor, Was “A Role Model…",
+      "category": "Climbing",
+      "published": "2026-12-11T08:38:56+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Bill Atkinson, Gunks Climber and Mentor, Was “A Role Model for All of Us”",
+          "url": "https://www.climbing.com/community/william-atkinson/",
+          "source": "Rock and Ice",
+          "summary": "A Climber We Lost: William \"Bill\" Atkinson passed away on October 26, 2026. The post Bill Atkinson, Gunks Climber and Mentor, Was “A Role Model…",
+          "category": "Climbing",
+          "published": "2026-12-11T08:38:56+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Coaching & culture"
     },
     {
       "title": "Pentagon reportedly approves revised cyber strategy",
@@ -1280,49 +1802,145 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 2,
+      "editorialLane": "Competitions"
     },
     {
-      "title": "Introducing Spark: Your Climbing Gym Now Has Its Own Business Analyst",
-      "url": "https://climbingbusinessjournal.com/introducing-spark-your-climbing-gym-now-has-its-own-business-analyst/",
-      "source": "Climbing Business Journal",
-      "summary": "December 2026 —Redpoint HQ announces the launch of Spark Analyst, the first business analyst built specifically for climbing gyms, and Spark Support, your very own…",
-      "category": "Climbing",
-      "published": "2026-12-10T19:13:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Introducing Spark: Your Climbing Gym Now Has Its Own Business Analyst",
-          "url": "https://climbingbusinessjournal.com/introducing-spark-your-climbing-gym-now-has-its-own-business-analyst/",
-          "source": "Climbing Business Journal",
-          "summary": "December 2026 —Redpoint HQ announces the launch of Spark Analyst, the first business analyst built specifically for climbing gyms, and Spark Support, your very own…",
-          "category": "Climbing",
-          "published": "2026-12-10T19:13:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Bouldering, Fitness and Pizza in South Bali",
-      "url": "https://climbingbusinessjournal.com/bouldering-fitness-and-pizza-in-south-bali/",
-      "source": "Climbing Business Journal",
-      "summary": "Toko Bloc Pandak Gede, Bali Specs: In late April, Toko Bloc—a bouldering gym owned by Linnea Kransén, her husband, Dimitri Tran, Paco Tran Tien and…",
-      "category": "Climbing",
-      "published": "2026-12-09T10:05:59+00:00",
+      "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+      "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+      "source": "Bureau of Economic Analysis",
+      "summary": "Real personal consumption expenditures (PCE) by state increased in 47 states and the District of Columbia in 2025, with the percent change ranging from 5.6…",
+      "category": "Finance",
+      "published": "2026-12-10T13:30:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Bouldering, Fitness and Pizza in South Bali",
-          "url": "https://climbingbusinessjournal.com/bouldering-fitness-and-pizza-in-south-bali/",
-          "source": "Climbing Business Journal",
-          "summary": "Toko Bloc Pandak Gede, Bali Specs: In late April, Toko Bloc—a bouldering gym owned by Linnea Kransén, her husband, Dimitri Tran, Paco Tran Tien and…",
-          "category": "Climbing",
-          "published": "2026-12-09T10:05:59+00:00",
+          "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+          "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+          "source": "Bureau of Economic Analysis",
+          "summary": "Real personal consumption expenditures (PCE) by state increased in 47 states and the District of Columbia in 2025, with the percent change ranging from 5.6…",
+          "category": "Finance",
+          "published": "2026-12-10T13:30:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeVpSY01faDhiVGs4U1dMWDk2a2p1VW1QNHBnX3Zvc19GM0lQelc2WHFVT2tQYkRURUxfRXVCMWRSb1FKS2NMWURIMWpHNF9lQS1qWU1mcUs3QTBHOHZLS3lhZlZwRWhfVG5UbVRna2hDdjd5TV96SVRwbENvVWZyYUNmai1PUUw4UGpWRjBvaU91OWdEc0RvQnZrTXpmc1lTLWtRUE9FV2llelVOdHA0?oc=5",
+          "source": "Bureau of Economic Analysis (BEA) (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-10T08:00:00+00:00",
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2,
+      "editorialLane": "Economy & employment"
+    },
+    {
+      "title": "Additional privacy information for Australian users",
+      "url": "https://openai.com/policies/au-privacy-information",
+      "source": "OpenAI",
+      "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-10T12:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Additional privacy information for Australian users",
+          "url": "https://openai.com/policies/au-privacy-information",
+          "source": "OpenAI",
+          "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-10T12:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "AI safety & governance"
+    },
+    {
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "source": "Federal Reserve",
+      "summary": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the…",
+      "category": "Finance",
+      "published": "2026-12-09T19:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "source": "Federal Reserve",
+          "summary": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the…",
+          "category": "Finance",
+          "published": "2026-12-09T19:00:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wamxGaTFqZGJOdUVLNTl3M1lvZ0w3dVo0MUw1Sk1UNEdhbkJseXZJbFJ6T0M0MmhOUEM2eXhHem1sX0ZDcmRsX3BsMXFMNlc5VGFES1kwMTQ0V05nUkdpS1phTUY4MW1jLUlUUVczakFwMWJxM3pxOE5EU2J5d00?oc=5",
+          "source": "Federal Reserve (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-09T08:00:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOR1g4ZWZjektJY1BLS1Zsd2ZKM0xucGs0ZW9yMEE5Q3p5enFyM1k1dkU0WUsxazJmaHBPZDl6Q2xlV0RQT3ExenFPM2hOc1IzamNUbVFCZGRQN21nUVhTV3FOWEpGekEyT0ZwRlVXeGlDUE5URTQyQ0k2R0hRX3Fkc2l0cw?oc=5",
+          "source": "Federal Reserve (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-09T08:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 3,
+      "editorialLane": "Inflation & rates"
+    },
+    {
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "source": "Federal Reserve",
+      "summary": "The attached tables and charts released on Wednesday summarize the economic projections made by Federal Open Market Committee participants in conjunction with",
+      "category": "Finance",
+      "published": "2026-12-09T19:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+          "source": "Federal Reserve",
+          "summary": "The attached tables and charts released on Wednesday summarize the economic projections made by Federal Open Market Committee participants in conjunction with",
+          "category": "Finance",
+          "published": "2026-12-09T19:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Inflation & rates"
+    },
+    {
+      "title": "New Data Center Demos an Energy-Saving Mode",
+      "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
+      "source": "IEEE Spectrum",
+      "summary": "As power- grid operators scramble to meet the skyrocketing electricity needs of AI data centers, one data center is being built the other way around:…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-09T14:00:01+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New Data Center Demos an Energy-Saving Mode",
+          "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
+          "source": "IEEE Spectrum",
+          "summary": "As power- grid operators scramble to meet the skyrocketing electricity needs of AI data centers, one data center is being built the other way around:…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-09T14:00:01+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
@@ -1343,28 +1961,162 @@
           "priority": "critical"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "AI safety & governance"
     },
     {
-      "title": "The 9 Best Gloves for Every Type of Climbing (Updated for 2027)",
-      "url": "https://www.climbing.com/gear/9-best-climbing-gloves/",
-      "source": "Rock and Ice",
-      "summary": "Through extensive testing on three continents, these are the 9 best pairs for ice climbing, mixed climbing, crack climbing, belaying, and rappelling. The post The…",
-      "category": "Climbing",
-      "published": "2026-12-08T20:30:10+00:00",
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "source": "Krebs on Security",
+      "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-09T00:42:14+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+          "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+          "source": "Krebs on Security",
+          "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-09T00:42:14+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "source": "NVIDIA",
+      "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-08T16:12:03+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "The 9 Best Gloves for Every Type of Climbing (Updated for 2027)",
-          "url": "https://www.climbing.com/gear/9-best-climbing-gloves/",
-          "source": "Rock and Ice",
-          "summary": "Through extensive testing on three continents, these are the 9 best pairs for ice climbing, mixed climbing, crack climbing, belaying, and rappelling. The post The…",
-          "category": "Climbing",
-          "published": "2026-12-08T20:30:10+00:00",
+          "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+          "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+          "source": "NVIDIA",
+          "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-08T16:12:03+00:00",
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+      "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+      "source": "NVIDIA",
+      "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-07T23:05:46+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+          "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+          "source": "NVIDIA",
+          "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-07T23:05:46+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "source": "NVIDIA",
+      "summary": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-07T22:09:17+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+          "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+          "source": "NVIDIA",
+          "summary": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-07T22:09:17+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "Federal Reserve Board announces approval of application by First Bancorp",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+      "source": "Federal Reserve",
+      "summary": "The Federal Reserve Board on Friday announced its approval of the application by First Bancorp, of Southern Pines, North Carolina, to merge with First Carolina",
+      "category": "Finance",
+      "published": "2026-12-04T21:30:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Federal Reserve Board announces approval of application by First Bancorp",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+          "source": "Federal Reserve",
+          "summary": "The Federal Reserve Board on Friday announced its approval of the application by First Bancorp, of Southern Pines, North Carolina, to merge with First Carolina",
+          "category": "Finance",
+          "published": "2026-12-04T21:30:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Inflation & rates"
+    },
+    {
+      "title": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+      "source": "SEC press releases",
+      "summary": "The Securities and Exchange Commission today announced that The Nasdaq Stock Market LLC, a national securities exchange, will pay an $8 million civil penalty to…",
+      "category": "Finance",
+      "published": "2026-12-04T13:55:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+          "source": "SEC press releases",
+          "summary": "The Securities and Exchange Commission today announced that The Nasdaq Stock Market LLC, a national securities exchange, will pay an $8 million civil penalty to…",
+          "category": "Finance",
+          "published": "2026-12-04T13:55:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Financial literacy & markets"
+    },
+    {
+      "title": "GDP by County and Personal Income by County, 2025",
+      "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+      "source": "Bureau of Economic Analysis",
+      "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from…",
+      "category": "Finance",
+      "published": "2026-12-02T13:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "GDP by County and Personal Income by County, 2025",
+          "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+          "source": "Bureau of Economic Analysis",
+          "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from…",
+          "category": "Finance",
+          "published": "2026-12-02T13:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Economy & employment"
     },
     {
       "title": "Pentagon outlines cybersecurity and IT modernization priorities",
@@ -1386,6 +2138,59 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+      "source": "Federal Reserve",
+      "summary": "The Federal Reserve Board and the Consumer Financial Protection Bureau today announced the dollar thresholds used to determine whether certain consumer credit",
+      "category": "Finance",
+      "published": "2026-11-25T20:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+          "source": "Federal Reserve",
+          "summary": "The Federal Reserve Board and the Consumer Financial Protection Bureau today announced the dollar thresholds used to determine whether certain consumer credit",
+          "category": "Finance",
+          "published": "2026-11-25T20:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Financial literacy & markets"
+    },
+    {
+      "title": "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+      "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+      "source": "Bureau of Economic Analysis",
+      "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to…",
+      "category": "Finance",
+      "published": "2026-11-25T13:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+          "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+          "source": "Bureau of Economic Analysis",
+          "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to…",
+          "category": "Finance",
+          "published": "2026-11-25T13:30:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbWhYV0xKaDBoUXFlVlpaOU1HWTU3R2drZHV1RUVTTlVnQ1Y0bTdUeS1VazF0eVNCd0g3dFAzVVcyQ21NTUZnY1BId2ZIaS1XalZSZ2xLMml4ZzljTmhTMDBudkNTa1Q3UVBFaHJMRjFhN3REOFFZWEhRNlFzU0lqb1ZEUnJrX2hrN2RNSmFZXzlwdw?oc=5",
+          "source": "Bureau of Economic Analysis (BEA) (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-11-25T08:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Economy & employment"
     }
   ]
 }
