@@ -1,33 +1,34 @@
 {
   "collectionTrigger": "push",
   "scheduledRuns": [],
-  "generatedAt": "2026-12-20T09:47:28.261152+00:00",
-  "collectionStartedAt": "2026-12-20T09:47:07.600835+00:00",
+  "generatedAt": "2026-12-20T09:49:30.320615+00:00",
+  "collectionStartedAt": "2026-12-20T09:49:14.172232+00:00",
   "latestArticleAt": "2026-12-20T05:00:00+00:00",
-  "successfulSources": 94,
+  "successfulSources": 93,
   "totalSources": 95,
   "failedSources": [
+    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1496,
-  "clusteredStoryCount": 1407,
-  "storyCount": 87,
-  "groupedStories": 19,
-  "duplicatesConsolidated": 89,
+  "rawArticleCount": 1490,
+  "clusteredStoryCount": 1402,
+  "storyCount": 84,
+  "groupedStories": 20,
+  "duplicatesConsolidated": 88,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
     "DoD · Space & Cyber": 5,
     "Space & Aviation": 10,
-    "Climbing": 18,
+    "Climbing": 15,
     "Entertainment": 10,
     "Finance": 10
   },
   "editorialLaneCounts": {
     "AI & Emerging Technology": {
       "Research & evaluations": 5,
-      "AI safety & governance": 3,
-      "Industry & tools": 2
+      "AI safety & governance": 1,
+      "Industry & tools": 4
     },
     "Cyber & Tech": {
       "Vulnerabilities": 8,
@@ -39,16 +40,16 @@
       "General": 5
     },
     "Space & Aviation": {
-      "Missions & launches": 6,
-      "Aviation & safety": 2,
+      "Missions & launches": 5,
+      "Aviation & safety": 3,
       "Space systems": 2
     },
     "Climbing": {
       "Elite ascents": 7,
-      "Competitions": 3,
-      "Routesetting": 2,
+      "Competitions": 2,
+      "Routesetting": 1,
       "Access & local": 1,
-      "Coaching & culture": 5
+      "Coaching & culture": 4
     },
     "Entertainment": {
       "gaming": 6,
@@ -56,8 +57,8 @@
     },
     "Finance": {
       "Inflation & rates": 5,
-      "Economy & employment": 3,
-      "Financial literacy & markets": 2
+      "Economy & employment": 4,
+      "Financial literacy & markets": 1
     }
   },
   "editorialBudget": {
@@ -150,28 +151,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission (photos)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos",
-      "source": "Space.com",
-      "summary": "SpaceX has stacked its Starship megarocket ahead of a test flight tomorrow (Dec. 20) that will attempt to recover both of the vehicle's stages.",
-      "category": "Space & Aviation",
-      "published": "2026-12-19T17:45:09+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission (photos)",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos",
-          "source": "Space.com",
-          "summary": "SpaceX has stacked its Starship megarocket ahead of a test flight tomorrow (Dec. 20) that will attempt to recover both of the vehicle's stages.",
-          "category": "Space & Aviation",
-          "published": "2026-12-19T17:45:09+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "Box Office: ‘Avengers: Doomsday’ Breaks Opening Day Record With $180 Million on Friday, Unseating ‘Spider-Man: Brand New Day’",
       "url": "https://variety.com/2026/film/news/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/",
       "source": "Variety",
@@ -195,28 +174,6 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "avengers-marvel"
-    },
-    {
-      "title": "SpaceX Starship Flight 16 live updates: Starship prepares for Sunday launch, double-landing try",
-      "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-19-2026-starship-launch-double-landing-attempt",
-      "source": "Space.com",
-      "summary": "Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.",
-      "category": "Space & Aviation",
-      "published": "2026-12-19T15:41:30+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "SpaceX Starship Flight 16 live updates: Starship prepares for Sunday launch, double-landing try",
-          "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-19-2026-starship-launch-double-landing-attempt",
-          "source": "Space.com",
-          "summary": "Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.",
-          "category": "Space & Aviation",
-          "published": "2026-12-19T15:41:30+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
@@ -285,28 +242,6 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
-      "source": "Space.com",
-      "summary": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
-      "category": "Space & Aviation",
-      "published": "2026-12-19T13:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
-          "source": "Space.com",
-          "summary": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
-          "category": "Space & Aviation",
-          "published": "2026-12-19T13:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
       "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
       "source": "The Hollywood Reporter",
@@ -352,50 +287,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
-      "url": "https://climbingbusinessjournal.com/la28-selects-ep-climbing-as-la28-preferred-supplier-for-the-olympic-and-paralympic-games/",
-      "source": "Climbing Business Journal",
-      "summary": "LOS ANGELES (December 15, 2026) – The LA28 Olympic and Paralympic Games announced that EP CLIMBING (Entre-Prises) has been selected as a LA28 Preferred Supplier…",
-      "category": "Climbing",
-      "published": "2026-12-19T04:05:01+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
-          "url": "https://climbingbusinessjournal.com/la28-selects-ep-climbing-as-la28-preferred-supplier-for-the-olympic-and-paralympic-games/",
-          "source": "Climbing Business Journal",
-          "summary": "LOS ANGELES (December 15, 2026) – The LA28 Olympic and Paralympic Games announced that EP CLIMBING (Entre-Prises) has been selected as a LA28 Preferred Supplier…",
-          "category": "Climbing",
-          "published": "2026-12-19T04:05:01+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Competitions"
-    },
-    {
-      "title": "Artline Achieves Platinum Status",
-      "url": "https://climbingbusinessjournal.com/artline-achieves-platinum-status/",
-      "source": "Climbing Business Journal",
-      "summary": "News that truly warms the heart! For the 2027-2028 season, the international federation World Climbing has awarded Artline its highest level of international recognition, the…",
-      "category": "Climbing",
-      "published": "2026-12-19T03:55:37+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Artline Achieves Platinum Status",
-          "url": "https://climbingbusinessjournal.com/artline-achieves-platinum-status/",
-          "source": "Climbing Business Journal",
-          "summary": "News that truly warms the heart! For the 2027-2028 season, the international federation World Climbing has awarded Artline its highest level of international recognition, the…",
-          "category": "Climbing",
-          "published": "2026-12-19T03:55:37+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Routesetting"
     },
     {
       "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
@@ -483,6 +374,50 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment (video)",
+      "url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
+      "source": "Space.com",
+      "summary": "SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.",
+      "category": "Space & Aviation",
+      "published": "2026-12-18T21:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment (video)",
+          "url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
+          "source": "Space.com",
+          "summary": "SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.",
+          "category": "Space & Aviation",
+          "published": "2026-12-18T21:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
+      "source": "Space.com",
+      "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
+      "category": "Space & Aviation",
+      "published": "2026-12-18T20:51:42+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline)",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
+          "source": "Space.com",
+          "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
+          "category": "Space & Aviation",
+          "published": "2026-12-18T20:51:42+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
     },
     {
       "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
@@ -914,6 +849,28 @@
       "editorialLane": "Elite ascents"
     },
     {
+      "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
+      "source": "Space.com",
+      "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission…",
+      "category": "Space & Aviation",
+      "published": "2026-12-18T00:04:09+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
+          "source": "Space.com",
+          "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission…",
+          "category": "Space & Aviation",
+          "published": "2026-12-18T00:04:09+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Aviation & safety"
+    },
+    {
       "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
       "source": "Hugging Face",
@@ -1269,6 +1226,28 @@
       "editorialLane": "Research & evaluations"
     },
     {
+      "title": "PerfectTed is making AI everyone’s advantage",
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "source": "OpenAI",
+      "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-17T00:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "PerfectTed is making AI everyone’s advantage",
+          "url": "https://openai.com/business/customer-stories/perfectted",
+          "source": "OpenAI",
+          "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-17T00:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
+    },
+    {
       "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
       "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
       "source": "Epic Games / Fortnite",
@@ -1388,26 +1367,26 @@
       "editorialLane": "Space systems"
     },
     {
-      "title": "Mountaineer Survives Night Out After 150-Foot Fall",
-      "url": "https://gripped.com/news/mountaineer-survives-night-out-after-150-foot-fall/",
-      "source": "Gripped outdoor climbing",
-      "summary": "Climber lucky to be alive after suffering an injury and experiencing a shiver bivy The post Mountaineer Survives Night Out After 150-Foot Fall appeared first…",
-      "category": "Climbing",
-      "published": "2026-12-16T14:37:45+00:00",
+      "title": "Modernizing enterprise infrastructure for AI",
+      "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+      "source": "MIT Technology Review",
+      "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-16T13:30:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Mountaineer Survives Night Out After 150-Foot Fall",
-          "url": "https://gripped.com/news/mountaineer-survives-night-out-after-150-foot-fall/",
-          "source": "Gripped outdoor climbing",
-          "summary": "Climber lucky to be alive after suffering an injury and experiencing a shiver bivy The post Mountaineer Survives Night Out After 150-Foot Fall appeared first…",
-          "category": "Climbing",
-          "published": "2026-12-16T14:37:45+00:00",
+          "title": "Modernizing enterprise infrastructure for AI",
+          "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+          "source": "MIT Technology Review",
+          "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-16T13:30:00+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Coaching & culture"
+      "editorialLane": "Industry & tools"
     },
     {
       "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
@@ -1538,59 +1517,6 @@
       "sourceCount": 1,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "roblox"
-    },
-    {
-      "title": "Week 2 of My Journey to 5.12: How I Energize My Mind, Body, and Spirit During a Busy Week",
-      "url": "https://www.climbing.com/community/journey-to-512-week-2/",
-      "source": "Rock and Ice",
-      "summary": "In week two of Nikki DeCarlo’s journey to send 5.12, the New York climber adjusts to an exhausting week with a three-step framework to reset.…",
-      "category": "Climbing",
-      "published": "2026-12-15T23:54:40+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Week 2 of My Journey to 5.12: How I Energize My Mind, Body, and Spirit During a Busy Week",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1IZU1XWUEtVlptcVRQRGxqUklsbFBRaU5DLWVQTG5pLWgxaXV1RmstM01tOEtXOFdrdTdNOU93VHp2TXVqdUNqOENWeDJqU1huYnBfYWRHN1EyZHp4QVRkeWhjQTRjbXot?oc=5",
-          "source": "Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-15T23:56:31+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Week 2 of My Journey to 5.12: How I Energize My Mind, Body, and Spirit During a Busy Week",
-          "url": "https://www.climbing.com/community/journey-to-512-week-2/",
-          "source": "Rock and Ice",
-          "summary": "In week two of Nikki DeCarlo’s journey to send 5.12, the New York climber adjusts to an exhausting week with a three-step framework to reset.…",
-          "category": "Climbing",
-          "published": "2026-12-15T23:54:40+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Coaching & culture"
-    },
-    {
-      "title": "A Climber’s Guide to Wadi Rum, the Moab of the Middle East",
-      "url": "https://www.climbing.com/travel/climbing-wadi-rum/",
-      "source": "Rock and Ice",
-      "summary": "Jordan’s cinematic sandstone desert offers sport climbing, bouldering, trad, and seemingly endless first-ascent potential. Did we mention the camping is free? The post A Climber’s…",
-      "category": "Climbing",
-      "published": "2026-12-15T13:12:10+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "A Climber’s Guide to Wadi Rum, the Moab of the Middle East",
-          "url": "https://www.climbing.com/travel/climbing-wadi-rum/",
-          "source": "Rock and Ice",
-          "summary": "Jordan’s cinematic sandstone desert offers sport climbing, bouldering, trad, and seemingly endless first-ascent potential. Did we mention the camping is free? The post A Climber’s…",
-          "category": "Climbing",
-          "published": "2026-12-15T13:12:10+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Coaching & culture"
     },
     {
       "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
@@ -1775,6 +1701,37 @@
       "sourceCount": 1
     },
     {
+      "title": "Canadian Alpinist Vincent Landry Dies in Avalanche on Mount Alberta",
+      "url": "https://www.climbing.com/news/canadian-alpinist-vincent-landry-dies-in-avalanche-on-mount-alberta/",
+      "source": "Rock and Ice",
+      "summary": "Will Gadd pays tribute to the 27-year-old climber, and the imprint he left on the Canadian climbing community. The post Canadian Alpinist Vincent Landry Dies…",
+      "category": "Climbing",
+      "published": "2026-12-10T21:02:56+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Canadian Alpinist Vincent Landry Dies in Avalanche on Mount Alberta",
+          "url": "https://www.climbing.com/news/canadian-alpinist-vincent-landry-dies-in-avalanche-on-mount-alberta/",
+          "source": "Rock and Ice",
+          "summary": "Will Gadd pays tribute to the 27-year-old climber, and the imprint he left on the Canadian climbing community. The post Canadian Alpinist Vincent Landry Dies…",
+          "category": "Climbing",
+          "published": "2026-12-10T21:02:56+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Canadian Alpinist Vincent Landry Dies in Avalanche on Mount Alberta",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUURIclZnZlR5RERkdDFaeDVTcFRpUnNLajUzSk1acHh2XzIzNUlzNF8walk4eFlqNmJqSHlmUnhTLUVueGE2VkxRdHkwaWNaMkNFaGJpZmhnZFBqQUgxLXRVcG9QU0txYlRmMFV4dDltd3lUWWpKMGgwc0EtU3laM3IzazBlbmpzLUFESjE3RGpGX3RhMXR2NTJzbVNQamc?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-10T08:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Coaching & culture"
+    },
+    {
       "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
       "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
       "source": "Climbing Business Journal",
@@ -1835,28 +1792,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Economy & employment"
-    },
-    {
-      "title": "Additional privacy information for Australian users",
-      "url": "https://openai.com/policies/au-privacy-information",
-      "source": "OpenAI",
-      "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-10T12:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Additional privacy information for Australian users",
-          "url": "https://openai.com/policies/au-privacy-information",
-          "source": "OpenAI",
-          "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-10T12:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "AI safety & governance"
     },
     {
       "title": "Federal Reserve issues FOMC statement",
@@ -1943,26 +1878,26 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTTRGV0hqUWFUYmZ2WWtmODJ0S3kxYnpOM3g4TUkyaHhKOUc1OXdxNXZwbWhSVngyUkhud2JvZ2k0WUJtUkdMX3ZPM0lya05RVl9lM2xBYkZVamxlMlRQdElZdGc4TkZTazYtV3preTJnejlWejA5NmZGNUpQd0hIQ0pqaC1nQWp0Z1NmQkZRbzNiSWJNVWdFNi10TzkzdzAxMkQ0X0JuYw?oc=5",
-      "source": "CISA (.gov)",
-      "summary": "",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-09T08:00:00+00:00",
-      "priority": "critical",
+      "title": "An Interview With Steph Abegg on Her New Book: ‘70 Select Climbs’",
+      "url": "https://www.climbing.com/culture-climbing/steph-abegg-seventy-select-book/",
+      "source": "Rock and Ice",
+      "summary": "Climbers have been using Steph Abegg’s trip reports for years. In early 2027, she’s releasing her first book of favorites. The post An Interview With…",
+      "category": "Climbing",
+      "published": "2026-12-09T03:13:32+00:00",
+      "priority": "informational",
       "sources": [
         {
-          "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTTRGV0hqUWFUYmZ2WWtmODJ0S3kxYnpOM3g4TUkyaHhKOUc1OXdxNXZwbWhSVngyUkhud2JvZ2k0WUJtUkdMX3ZPM0lya05RVl9lM2xBYkZVamxlMlRQdElZdGc4TkZTazYtV3preTJnejlWejA5NmZGNUpQd0hIQ0pqaC1nQWp0Z1NmQkZRbzNiSWJNVWdFNi10TzkzdzAxMkQ0X0JuYw?oc=5",
-          "source": "CISA (.gov)",
-          "summary": "",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-09T08:00:00+00:00",
-          "priority": "critical"
+          "title": "An Interview With Steph Abegg on Her New Book: ‘70 Select Climbs’",
+          "url": "https://www.climbing.com/culture-climbing/steph-abegg-seventy-select-book/",
+          "source": "Rock and Ice",
+          "summary": "Climbers have been using Steph Abegg’s trip reports for years. In early 2027, she’s releasing her first book of favorites. The post An Interview With…",
+          "category": "Climbing",
+          "published": "2026-12-09T03:13:32+00:00",
+          "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "AI safety & governance"
+      "editorialLane": "Coaching & culture"
     },
     {
       "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
@@ -2009,28 +1944,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
-      "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
-      "source": "NVIDIA",
-      "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-07T23:05:46+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
-          "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
-          "source": "NVIDIA",
-          "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-07T23:05:46+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
       "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
       "source": "NVIDIA",
@@ -2053,48 +1966,26 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "Federal Reserve Board announces approval of application by First Bancorp",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
-      "source": "Federal Reserve",
-      "summary": "The Federal Reserve Board on Friday announced its approval of the application by First Bancorp, of Southern Pines, North Carolina, to merge with First Carolina",
-      "category": "Finance",
-      "published": "2026-12-04T21:30:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Federal Reserve Board announces approval of application by First Bancorp",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
-          "source": "Federal Reserve",
-          "summary": "The Federal Reserve Board on Friday announced its approval of the application by First Bancorp, of Southern Pines, North Carolina, to merge with First Carolina",
-          "category": "Finance",
-          "published": "2026-12-04T21:30:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Inflation & rates"
-    },
-    {
-      "title": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
-      "source": "SEC press releases",
-      "summary": "The Securities and Exchange Commission today announced that The Nasdaq Stock Market LLC, a national securities exchange, will pay an $8 million civil penalty to…",
-      "category": "Finance",
-      "published": "2026-12-04T13:55:00+00:00",
+      "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
+      "source": "NVIDIA",
+      "summary": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs,…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-03T23:53:06+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications",
-          "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
-          "source": "SEC press releases",
-          "summary": "The Securities and Exchange Commission today announced that The Nasdaq Stock Market LLC, a national securities exchange, will pay an $8 million civil penalty to…",
-          "category": "Finance",
-          "published": "2026-12-04T13:55:00+00:00",
+          "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
+          "source": "NVIDIA",
+          "summary": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs,…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-03T23:53:06+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Financial literacy & markets"
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "GDP by County and Personal Income by County, 2025",
@@ -2191,6 +2082,68 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Economy & employment"
+    },
+    {
+      "title": "Personal Income and Outlays, October 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "source": "Bureau of Economic Analysis",
+      "summary": "Personal income increased $201.8 billion (0.7 percent at a monthly rate) in October, according to estimates released today by the U.S. Bureau of Economic Analysis…",
+      "category": "Finance",
+      "published": "2026-11-25T13:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Personal Income and Outlays, October 2026",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+          "source": "Bureau of Economic Analysis",
+          "summary": "Personal income increased $201.8 billion (0.7 percent at a monthly rate) in October, according to estimates released today by the U.S. Bureau of Economic Analysis…",
+          "category": "Finance",
+          "published": "2026-11-25T13:30:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Personal Income and Outlays, October 2026",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBNRkZQa2pxcWxkY2QzQW4ybUFSSmRMSEc1dVdPeWhNSTR6Snd5R1RCWWZCNE5weXhlR0NybXJtOGZuZV9GQlVlRGlqYU44V2Foal83NjZFNFNsdENsenFZM2s5NHd2WjgtUXp6c0VQRGh4S2RSeEpfVVJR?oc=5",
+          "source": "Bureau of Economic Analysis (BEA) (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-11-25T08:00:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Personal Income and Outlays, October 2026",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE50Zlg1ZVFpbVVORFpOUk5tWHZrVlVOLXU1di1KU2hIU0pfZ2ZvR2JHYV9jeVM1TENPV1FuWVpkMGZDT3dlMUd4Zy1HNnRoN1dTbFhyZUFmdkZ2bnRzTHlWZGR1ZVZkR19ib1E?oc=5",
+          "source": "Bureau of Economic Analysis (BEA) (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-11-25T08:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 3,
+      "editorialLane": "Economy & employment"
+    },
+    {
+      "title": "Federal Reserve announces College Fed Challenge winners",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+      "source": "Federal Reserve",
+      "summary": "The University of California, Los Angeles (UCLA) won the 23rd annual national College Fed Challenge on Friday, a team competition that encourages undergradua",
+      "category": "Finance",
+      "published": "2026-11-20T21:15:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Federal Reserve announces College Fed Challenge winners",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+          "source": "Federal Reserve",
+          "summary": "The University of California, Los Angeles (UCLA) won the 23rd annual national College Fed Challenge on Friday, a team competition that encourages undergradua",
+          "category": "Finance",
+          "published": "2026-11-20T21:15:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Inflation & rates"
     }
   ]
 }

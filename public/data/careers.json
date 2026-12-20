@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
-  "updated": "2026-12-20T02:47:34.842448-07:00",
-  "checked": 63,
+  "updated": "2026-12-20T02:49:35.880280-07:00",
+  "checked": 108,
   "total": 173,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -1111,6 +1111,162 @@
       "payReference": null
     },
     {
+      "title": "Systems Engineer",
+      "company": "Parsons",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "location": "US - CO, Colorado Springs",
+      "workplace": "Office",
+      "url": "https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/US---CO-Colorado-Springs/Systems-Engineer_R189677",
+      "track": "Systems / Test",
+      "about": "In a world of possibilities, pursue one with endless opportunities. Imagine Next! At Parsons, you can imagine a career where you thrive, work with exceptional people, and be yourself. Guided by our leadership vision of valuing people, embracing agility, and fostering growth, we cultivate an innovative culture that empowers you to achieve your full potential. Unleash your talent and redefine what\u2019s possible. Job Description: Parsons has emerged as a leader in the development of cutting-edge solutions for the Department of Defense and Intelligence Community. Our tremendous success can be attributed to our people and our priorities. We hire the ",
+      "salary": "$112,200.00 - $196,400.00",
+      "clearance": [
+        "security clearance",
+        "Polygraph",
+        "Security Clearance",
+        "active Top Secret"
+      ],
+      "experience": [
+        "Bachelor's degree in Computer Science, Engineering, or related technical field with minimum 15 years of relevant experience."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Required Qualifications",
+        "Bachelor's degree in Computer Science, Engineering, or related technical field with minimum 15 years of relevant experience.",
+        "Experience supporting enterprise environments with high-availability requirements.",
+        "Top Secret (TS) security clearance with eligibility for Secret Compartmented Information (SCI)",
+        "Ability to obtain an SAP clearance and complete a Counterintelligence Polygraph upon hire.",
+        "DoD 8140.03/8570.01 Information Assurance Technical Level II certification (or ability to obtain upon hire).",
+        "Strong communication skills and experience working with DoD, military, civilian, and industry stakeholders.",
+        "Desired Qualifications",
+        "Experience with cloud technologies, including AWS and Microsoft Azure.",
+        "Security Clearance Requirement:"
+      ],
+      "skills": [
+        "Technical writing",
+        "SOPs",
+        "DoD",
+        "Cloud",
+        "Polygraph",
+        "Kubernetes"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-20",
+      "requiredYears": null,
+      "score": 81,
+      "profileScore": 81,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Verify polygraph requirement",
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Technical writing",
+        "SOPs",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "Technical writing",
+        "SOPs",
+        "DoD"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Cloud",
+        "Polygraph",
+        "Kubernetes"
+      ],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "Software Engineer, Junior - TS/SCI",
+      "company": "Parsons",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "location": "US - CO, Colorado Springs",
+      "workplace": "Office",
+      "url": "https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/US---CO-Colorado-Springs/Software-Engineer--Junior---TS-SCI_R189570",
+      "track": "Software / Front-end",
+      "about": "In a world of possibilities, pursue one with endless opportunities. Imagine Next! At Parsons, you can imagine a career where you thrive, work with exceptional people, and be yourself. Guided by our leadership vision of valuing people, embracing agility, and fostering growth, we cultivate an innovative culture that empowers you to achieve your full potential. Unleash your talent and redefine what\u2019s possible. Job Description: Parsons is looking for an amazingly talented Junior Software Engineer to join our team in Colorado Springs, CO. In this role you will get to support a high visibility Navy Program. You will be involved in the design, devel",
+      "salary": "$74,800.00 - $130,900.00",
+      "clearance": [
+        "active TS/SCI",
+        "security clearance",
+        "Security Clearance",
+        "active Top Secret"
+      ],
+      "experience": [
+        "Minimum of 2 years experience with designing, developing, and maintaining scalable, high-performance back-end services and APIs."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Required Qualifications:",
+        "Must have an active TS/SCI level security clearance",
+        "B.S. in Computer Science, Software Engineering, Information Technology, or a related field, or equivalent experience. Additional years of experience may be considered in lieu of degree.",
+        "Minimum of 2 years experience with designing, developing, and maintaining scalable, high-performance back-end services and APIs.",
+        "Experience with modern programming languages (Java, Python, C++, TypeScript)",
+        "Desired Qualifications:",
+        "Experience with creating web applications (Angular)",
+        "Experience with source control systems (Git, Bitbucket)",
+        "Security Clearance Requirement:",
+        "An active Top Secret SCI security clearance is required for this position.\u200b"
+      ],
+      "skills": [
+        "Python",
+        "TypeScript",
+        "Git",
+        "DoD",
+        "C/C++",
+        "Kubernetes",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-20",
+      "requiredYears": 2,
+      "score": 86,
+      "profileScore": 86,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Two years requested; confirm projects can count toward professional development experience",
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Python",
+        "Git",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "Python",
+        "Git",
+        "DoD"
+      ],
+      "projectMatches": [
+        "TypeScript"
+      ],
+      "growthSkills": [
+        "C/C++",
+        "Kubernetes",
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null
+    },
+    {
       "title": "2027 Early Career Software Engineer ",
       "company": "Anduril",
       "state": "COS",
@@ -2061,7 +2217,7 @@
       ],
       "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
       "workplace": "",
-      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5226943007?gh_jid=5226943007",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5275463007?gh_jid=5275463007",
       "track": "Software / Front-end",
       "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
       "salary": "",
@@ -2533,6 +2689,167 @@
       ],
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Northrop Grumman",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "United States-Florida-Orlando; 2 Locations; United States-Nebraska-Bellevue",
+      "workplace": "",
+      "url": "https://ngc.wd1.myworkdayjobs.com/en-US/Northrop_Grumman_External_Site/job/United-States-Florida-Orlando/Software-Engineer_R10262581-1",
+      "track": "Software / Front-end",
+      "about": "RELOCATION ASSISTANCE: Relocation assistance may be available CLEARANCE REQUIRED FOR START: No CLEARANCE TYPE: Secret TRAVEL: Yes, 10% of the Time Description At Northrop Grumman, our employees have incredible opportunities to work on revolutionary systems that impact people's lives around the world today, and for generations to come. Our pioneering and inventive spirit has enabled us to be at the forefront of many technological advancements in our nation's history - from the first flight across the Atlantic Ocean, to stealth bombers, to landing on the moon. We look for people who have bold new ideas, courage and a pioneering spirit to join f",
+      "salary": "$81,500.00 - $122,000.00",
+      "clearance": [
+        "CLEARANCE TYPE: Secret",
+        "security clearance",
+        "Secret Clearance"
+      ],
+      "experience": [
+        "Bachelors of Science in Engineering, Computer Science or other STEM discipline, and 2 years of related technical experience;",
+        "Master\u2019s degree in a STEM field and 0 years of related technical experience"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "CLEARANCE REQUIRED FOR START: No",
+        "CLEARANCE TYPE: Secret",
+        "The successful candidate shall have experience with creating specific input to the software components of system design to include hardware/software tradeoffs, software reuse, use of Commercial Off-the-Shelf (COTS)/ Government Off-the Shelf (GOTS) in place of new development, and",
+        "Basic Qualifications:",
+        "Bachelors of Science in Engineering, Computer Science or other STEM discipline, and 2 years of related technical experience; Master\u2019s degree in a STEM field and 0 years of related technical experience",
+        "Must be a US Citizen with the ability to obtain and maintain a DoD Secret security clearance",
+        "Demonstrated experience developing software using Java, Rust, C, C++, C#, or Python",
+        "Demonstrated experience with debugging existing software and correcting defects",
+        "Demonstrated experience with the SDLC and agile methodologies",
+        "Development experience in Linux environment, preferably RHEL"
+      ],
+      "skills": [
+        "Requirements traceability",
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "DoD",
+        "C/C++",
+        "Configuration management",
+        "CI/CD",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-20",
+      "requiredYears": 2,
+      "score": 78,
+      "profileScore": 78,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm entry-level development requirements and relevant stack",
+        "Two years requested; confirm projects can count toward professional development experience",
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Requirements traceability",
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "DoD",
+        "Configuration management"
+      ],
+      "professionalMatches": [
+        "Requirements traceability",
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "DoD",
+        "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "C/C++",
+        "CI/CD",
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null
+    },
+    {
+      "title": "Launch Communications IT Support Analyst II",
+      "company": "Blue Origin",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Greater Seattle Area",
+      "workplace": "",
+      "url": "https://blueorigin.wd5.myworkdayjobs.com/en-US/BlueOrigin/job/Greater-Seattle-Area/Launch-Communications-IT-Support-Analyst-II_R73236",
+      "track": "IT / Infrastructure",
+      "about": "Application close date: Applications will be accepted on an ongoing basis until the requisition is closed. At Blue Origin, we envision millions of people living and working in space for the benefit of Earth. We\u2019re working to develop reusable, safe, and low-cost space vehicles and systems within a culture of safety, collaboration, and inclusion. Join our team of problem solvers as we add new chapters to the history of spaceflight! This role supports the development and operations of New Glenn, a single-configuration, heavy-lift orbital launch vehicle capable of routinely carrying people and payloads to low-Earth orbit, geostationary transfer o",
+      "salary": "$29.91 - $41.87",
+      "clearance": [],
+      "experience": [
+        "2+ years of desktop support or NOC experience."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Minimum Qualifications:",
+        "2+ years of desktop support or NOC experience.",
+        "Practical knowledge and experience with standard network protocols (DHCP, DNS, NPS, SQL, SMTP, NFS, etc.)",
+        "Prior experience operating and maintaining AV systems.",
+        "Experience with Windows and Linux command line interface.",
+        "Prior experience utilizing IT support documentation and workflow automation tools (JIRA, Confluence, ServiceNow, Remedy, SalesForce, etc.)",
+        "Preferred Qualifications:",
+        "Experience with launch vehicle, aircraft, or spacecraft manufacturing, integration, and test.",
+        "Experience with simple scripting in Powershell, bash, VBA, python, etc.",
+        "Don\u2019t meet all desired requirements? Studies have shown that some people are less likely to apply to jobs unless they meet every single desired qualification. At Blue Origin, we are dedicated to building an authentic workplace, so if you\u2019re excited about this role but your past e"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "PowerShell",
+        "SQL",
+        "Linux",
+        "Windows",
+        "Configuration management"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-20",
+      "requiredYears": 2,
+      "score": 84,
+      "profileScore": 84,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "PowerShell",
+        "SQL",
+        "Linux",
+        "Windows",
+        "Configuration management"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "Python",
+        "PowerShell",
+        "SQL",
+        "Linux",
+        "Windows",
+        "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Adjacent pathway",
+      "applicationFocus": "Lead with Windows/Linux, troubleshooting, security configuration and scripting.",
       "payReference": null
     },
     {
