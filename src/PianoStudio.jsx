@@ -1,0 +1,109 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {Volume2,Play,Square,Trash2,Copy,Music2,Keyboard} from 'lucide-react';
+import {ROOTS,CHORDS,PROGRESSIONS,mod,noteName,frequency,scale,triad,chordTones} from './pianoTheory.js';
+import './pianoStudio.css';
+const KEYMAP='awsedftgyhujkolp;'.split('');
+const black=n=>[1,3,6,8,10].includes(mod(n));
+const formatNotes=notes=>notes.map(noteName).join(', ');
+
+function soundEngine(){
+  let context=null,bus=null,volume=.55;
+  const voices=new Map();
+  function release(id){
+    const v=voices.get(id);if(!v)return;
+    voices.delete(id);
+    const t=context.currentTime;v.gain.gain.cancelAndHoldAtTime?.(t);
+    if(!v.gain.gain.cancelAndHoldAtTime){v.gain.gain.cancelScheduledValues(t);v.gain.gain.setValueAtTime(v.gain.gain.value,t);}
+    v.gain.gain.setTargetAtTime(0,t,.055);
+    v.osc.forEach(o=>{try{o.stop(t+.22)}catch{}});
+  }
+  async function start(midi,id){
+    if(!context){
+      const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Audio is not supported in this browser.');
+      context=new C();bus=context.createGain();bus.gain.value=volume*.30;bus.connect(context.destination);
+    }
+    if(context.state==='suspended')await context.resume();
+    if(voices.has(id))release(id);
+    if(voices.size>=24)release(voices.keys().next().value);
+    const t=context.currentTime,f=frequency(midi),gain=context.createGain(),osc=[];
+    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.34,t+.012);gain.gain.exponentialRampToValueAtTime(.075,t+.55);gain.gain.setTargetAtTime(.025,t+.55,.7);gain.connect(bus);
+    for(const [ratio,amplitude,type] of [[1,.85,'triangle'],[2,.18,'sine'],[3,.07,'sine']]){
+      const o=context.createOscillator(),g=context.createGain();o.type=type;o.frequency.value=f*ratio;g.gain.value=amplitude;o.connect(g);g.connect(gain);o.start(t);osc.push(o);
+      o.onended=()=>{o.disconnect();g.disconnect();if(o===osc[0])gain.disconnect();};
+    }
+    voices.set(id,{gain,osc});
+  }
+  return {start,release,stop(){[...voices.keys()].forEach(release);},volume(value){volume=value;if(bus)bus.gain.setTargetAtTime(value*.30,context.currentTime,.03);},close(){this.stop();if(context&&context.state!=='closed')context.close().catch(()=>{});}};
+}
+export default function PianoStudio(){
+  const [span,setSpan]=useState(()=>window.matchMedia('(max-width: 700px)').matches?1:2);
+  const [octave,setOctave]=useState(4),[root,setRoot]=useState('C'),[mode,setMode]=useState('major'),[chordRoot,setChordRoot]=useState('C'),[chordType,setChordType]=useState('Major');
+  const [pressed,setPressed]=useState([]),[last,setLast]=useState(null),[volume,setVolume]=useState(.55),[capture,setCapture]=useState(false),[notes,setNotes]=useState([]),[error,setError]=useState(''),[playing,setPlaying]=useState(false),[copied,setCopied]=useState(false),[quiz,setQuiz]=useState(null),[quizResult,setQuizResult]=useState('');
+  const engine=useRef(null),held=useRef(new Map()),timers=useRef([]),generation=useRef(0),state=useRef({}),counter=useRef(0);
+  state.current={octave,capture,quiz,volume,span};
+  const base=12*(octave+1),all=Array.from({length:span*12+1},(_,i)=>base+i),whites=all.filter(n=>!black(n)),blacks=all.filter(black);
+  const chosenScale=scale(root,mode,octave),scalePitches=new Set(chosenScale.map(n=>mod(n.midi)));
+  const chordLabels=chordTones(chordRoot,chordType,octave),chordNotes=chordLabels.map(n=>n.midi);
+  function updatePressed(){setPressed([...held.current.values()]);}
+  function strike(midi,id,record=false,hidden=false){
+    if(held.current.has(id))return;
+    held.current.set(id,hidden?null:midi);updatePressed();if(!hidden)setLast(midi);
+    if(record&&state.current.capture)setNotes(old=>[...old.slice(-63),midi]);
+    if(record&&state.current.quiz){setQuizResult(mod(midi)===mod(state.current.quiz.midi)?'Correct: '+noteName(state.current.quiz.midi)+'.':'Not quite. Listen again, then try another key.');}
+    if(!engine.current)engine.current=soundEngine();
+    engine.current.volume(state.current.volume);
+    engine.current.start(midi,id).then(()=>{if(!held.current.has(id))engine.current?.release(id);}).catch(e=>{setError(e.message||'Could not start audio.');held.current.delete(id);updatePressed();});
+  }
+  function release(id){held.current.delete(id);engine.current?.release(id);updatePressed();}
+  function stop(){
+    generation.current++;timers.current.forEach(clearTimeout);timers.current=[];held.current.clear();engine.current?.stop();setPressed([]);setPlaying(false);
+  }
+  function later(fn,ms){const t=setTimeout(fn,ms);timers.current.push(t);}
+  function playSequence(groups,step=650,hidden=false){
+    stop();const gen=generation.current;setPlaying(true);
+    groups.forEach((group,i)=>{
+      const next=()=>{
+        if(gen!==generation.current)return;
+        group.forEach(midi=>{const id='demo-'+(++counter.current);strike(midi,id,false,hidden);later(()=>release(id),Math.max(140,step-90));});
+      };
+      if(i===0)next();else later(next,i*step);
+    });
+    later(()=>{if(gen===generation.current)setPlaying(false);},groups.length*step);
+  }
+  useEffect(()=>{
+    function down(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target?.closest?.('input,textarea,select,button,[contenteditable="true"]'))return;const i=KEYMAP.indexOf(e.key.toLowerCase());if(i<0||i>state.current.span*12)return;e.preventDefault();strike(12*(state.current.octave+1)+i,'key-'+e.code,true);}
+    function up(e){if(held.current.has('key-'+e.code))release('key-'+e.code);}
+    function blur(){stop();}
+    window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);
+    return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',blur);generation.current++;timers.current.forEach(clearTimeout);held.current.clear();engine.current?.close();engine.current=null;};
+  },[]);
+  useEffect(()=>{engine.current?.volume(volume);},[volume]);
+  function pointerProps(midi){return {onPointerDown:e=>{e.preventDefault();e.currentTarget.setPointerCapture?.(e.pointerId);strike(midi,'pointer-'+e.pointerId,true);},onPointerUp:e=>release('pointer-'+e.pointerId),onPointerCancel:e=>release('pointer-'+e.pointerId),onLostPointerCapture:e=>release('pointer-'+e.pointerId),onClick:e=>{if(e.detail===0){const id='click-'+(++counter.current);strike(midi,id,true);later(()=>release(id),380);}}};}
+  function keyButton(midi,isBlack,index){
+    const x=all.indexOf(midi),classes=['piano-key',isBlack?'black':'white',pressed.includes(midi)?'sounding':'',scalePitches.has(mod(midi))?'in-scale':''].join(' ');
+    return <button key={midi} type="button" className={classes} aria-label={noteName(midi)} aria-pressed={pressed.includes(midi)} style={isBlack?{width:(.62/whites.length*100)+'%',left:`${whites.filter(w=>w<midi).length/whites.length*100}%`}:undefined} {...pointerProps(midi)}><span>{noteName(midi)}</span>{KEYMAP[x]&&<kbd>{KEYMAP[x].toUpperCase()}</kbd>}</button>;
+  }
+  function newQuiz(){const n=chosenScale[Math.floor(Math.random()*7)].midi;setQuiz({midi:n});setQuizResult('Listen, then choose a piano key.');playSequence([[n]],850,true);}
+  async function copyNotes(){try{await navigator.clipboard.writeText(formatNotes(notes));setCopied(true);}catch{setError('Clipboard unavailable. You can select and copy the note names.');}}
+  const chordDescription={Major:'Root, major third, and perfect fifth. Four, then three semitones.',Minor:'Root, minor third, and perfect fifth. Three, then four semitones.',Diminished:'Two stacked minor thirds.',Augmented:'Two stacked major thirds.',Sus2:'Replace the third with a major second.',Sus4:'Replace the third with a perfect fourth.','Dominant 7':'Major triad with a minor seventh.','Major 7':'Major triad with a major seventh.','Minor 7':'Minor triad with a minor seventh.'};
+  return <section className="piano-studio">
+    <header className="piano-heading"><div><h1>Piano</h1><p>Find notes by ear, sketch a melody, or learn how chords and keys work.</p></div><Music2 size={28} aria-hidden="true"/></header>
+    <div className="piano-card">
+      <div className="piano-controls"><label>Starting octave<select value={octave} onChange={e=>{stop();setOctave(+e.target.value);}}>{[2,3,4,5].map(n=><option key={n} value={n}>C{n}</option>)}</select></label><label>Keyboard range<select value={span} onChange={e=>{stop();setSpan(+e.target.value);}}><option value={1}>1 octave</option><option value={2}>2 octaves</option></select></label><label className="piano-volume"><Volume2 size={16}/> Volume <input aria-label="Piano volume" type="range" min="0" max="1" step=".05" value={volume} onChange={e=>setVolume(+e.target.value)}/></label><div className="piano-last"><small>Last note</small><strong>{last===null?'None':noteName(last)}</strong>{last!==null&&<small>{frequency(last).toFixed(1)} Hz</small>}</div><button type="button" onClick={stop}><Square size={14}/> Stop</button></div>
+      <div className={'piano-keyboard-scroll'+(span===1?' single-octave':'')}><div className="piano-keyboard"><div className="piano-whites">{whites.map((n,i)=>keyButton(n,false,i))}</div>{blacks.map((n,i)=>keyButton(n,true,i))}</div></div>
+      <p className="piano-tip"><Keyboard size={15}/> Tap keys or use your computer keyboard (A, W, S, E, D, F, T, G, and so on). Pink dots mark notes in the selected key.</p>
+      {error&&<p role="alert" className="piano-error">{error}</p>}
+      <div className="piano-note-pad"><div><h2>Note Sketchpad</h2><p>Capture the notes you play in order. Replay them, or copy the note names for later.</p></div><label className="piano-capture"><input type="checkbox" checked={capture} onChange={e=>{setCapture(e.target.checked);setCopied(false);}}/> Capture Notes</label>
+        <div className="piano-note-list" aria-live="polite">{notes.length?notes.map((n,i)=><span key={i}>{noteName(n)}</span>):<span className="piano-empty">Turn on Capture Notes and start playing.</span>}</div>
+        <div className="piano-actions"><button type="button" disabled={!notes.length||playing} onClick={()=>playSequence(notes.map(n=>[n]),350)}><Play size={14}/> Replay</button><button type="button" disabled={!notes.length} onClick={copyNotes}><Copy size={14}/> {copied?'Copied':'Copy Notes'}</button><button type="button" disabled={!notes.length} onClick={()=>{setNotes([]);setCopied(false);}}><Trash2 size={14}/> Clear</button></div>
+      </div>
+    </div>
+    <div className="piano-learning-grid">
+      <article className="piano-card"><h2>Notes and Keys</h2><p>A note is a pitch. An octave repeats the same note name at twice the frequency. A semitone is the distance between neighboring keys, including black keys. A whole step is two semitones.</p><div className="piano-controls"><label>Root note<select value={root} onChange={e=>{setRoot(e.target.value);setQuiz(null);setQuizResult('');}}>{ROOTS.map(n=><option key={n}>{n}</option>)}</select></label><label>Scale<select value={mode} onChange={e=>{setMode(e.target.value);setQuiz(null);setQuizResult('');}}><option value="major">Major</option><option value="minor">Natural minor</option></select></label></div><div className="piano-scale">{chosenScale.map(n=><button type="button" key={n.name} onClick={()=>playSequence([[n.midi]],500)}>{n.name}</button>)}</div><p><strong>{root} {mode}</strong> uses these seven notes. {mode==='major'?'Whole, whole, half, whole, whole, whole, half.':'Whole, half, whole, whole, half, whole, whole.'}</p><button type="button" onClick={()=>playSequence([...chosenScale.map(n=>[n.midi]),[chosenScale[0].midi+12]],350)}><Play size={14}/> Play Scale</button></article>
+      <article className="piano-card"><h2>Build a Chord</h2><p>A chord is a group of notes played together. A triad has three notes: the root, third, and fifth.</p><div className="piano-controls"><label>Root note<select value={chordRoot} onChange={e=>setChordRoot(e.target.value)}>{ROOTS.map(n=><option key={n}>{n}</option>)}</select></label><label>Chord type<select value={chordType} onChange={e=>setChordType(e.target.value)}>{Object.keys(CHORDS).map(n=><option key={n}>{n}</option>)}</select></label></div><div className="piano-scale">{chordLabels.map(n=><span key={n.midi}>{n.name}</span>)}</div><p>{chordDescription[chordType]}</p><div className="piano-actions"><button type="button" onClick={()=>playSequence([chordNotes],1000)}><Play size={14}/> Play Chord</button><button type="button" onClick={()=>playSequence(chordNotes.map(n=>[n]),350)}>Play Separately</button></div></article>
+      <article className="piano-card"><h2>Common Progressions</h2><p>A progression is a sequence of chords. Roman numerals identify chords by their scale degree; lowercase indicates minor chords.</p><p className="piano-subtle">Using {root} {mode} from Notes and Keys.</p>{PROGRESSIONS[mode].map(p=>{const chords=p.degrees.map(n=>triad(root,mode,n,octave));return <div className="piano-progression" key={p.name}><div><strong>{p.name}</strong><small>{p.detail}</small></div><div className="piano-scale">{chords.map((c,i)=><button type="button" key={i} onClick={()=>playSequence([c.tones],800)}>{c.name}</button>)}</div><button type="button" onClick={()=>playSequence(chords.map(c=>c.tones),850)}><Play size={14}/> Play Progression</button></div>;})}</article>
+      <article className="piano-card"><h2>Train Your Ear</h2><p>Listen to one note from the selected scale, then find the matching note on the keyboard. Octave equivalents count as correct.</p><div className="piano-actions"><button type="button" onClick={newQuiz}><Play size={14}/> New Note</button><button type="button" disabled={!quiz} onClick={()=>playSequence([[quiz.midi]],850,true)}>Hear Again</button><button type="button" disabled={!quiz} onClick={()=>setQuizResult('The note was '+noteName(quiz.midi)+'.')}>Reveal Note</button></div>{quizResult&&<p role="status" className="piano-feedback">{quizResult}</p>}<p className="piano-subtle">Start in C major. It uses only white keys. Change keys once you feel comfortable.</p></article>
+    </div>
+    <details className="piano-card piano-reference"><summary>Music Theory at a Glance</summary><ul><li><strong>Pitch:</strong> how high or low a sound is. A4 is 440 Hz in standard tuning.</li><li><strong>Key:</strong> a tonal home and a family of related notes and chords.</li><li><strong>Scale:</strong> the ordered notes in a key.</li><li><strong>Interval:</strong> the distance between two pitches.</li><li><strong>Chord:</strong> notes sounding together. A progression moves between chords.</li><li><strong>Enharmonic notes:</strong> C♯ and D♭ sound the same on a standard piano.</li></ul></details>
+  </section>;
+}

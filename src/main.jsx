@@ -1,3 +1,4 @@
+import ListeningNow from './ListeningNow.jsx';
 import DiningPicks,{SavedDining} from './DiningPicks.jsx';
 import {useSharedDining} from './useSharedDining.js';
 import SecurityOverview from './SecurityOverview.jsx';
@@ -6,6 +7,7 @@ import {ART_BACKGROUNDS,backgroundArtwork} from './artBackgrounds.js';
 const FlightTracker=React.lazy(()=>import('./FlightTracker.jsx'));
 import Wellbeing,{DiaryDesk} from './Wellbeing.jsx';
 const Whiteboard=React.lazy(()=>import('./Whiteboard.jsx'));
+const PianoStudio=React.lazy(()=>import('./PianoStudio.jsx'));
 import CompactNavigation from './CompactNavigation.jsx';
 import {COLORS as SECTION_COLORS} from './compactNavigationLogic.js';
 import TogetherToday from './TogetherToday.jsx';
@@ -29,7 +31,7 @@ import {
   Mountain, Gamepad2, BookOpen, Newspaper,
   Star, CalendarDays, Radio, Search,
   ChevronRight, ExternalLink, Terminal,
-  Brain, TrendingUp, Pencil, Utensils
+  Brain, TrendingUp, Pencil, Utensils, Music2
 } from 'lucide-react';
 
 import './style.css';
@@ -92,6 +94,7 @@ const TABS = [
   { name: 'Restaurants of the Week', icon: Utensils },
   { name: 'Entertainment', icon: Gamepad2 },
   { name: 'Whiteboard', icon: Pencil },
+  { name: 'Piano', icon: Music2 },
   { name: 'Art Gallery', icon: BookOpen },
   { name: 'Career', icon: Shield },
   { name: 'Systems Engineering', icon: BookOpen },
@@ -694,7 +697,7 @@ function ComputerScienceLab(){
  return <><SectionTitle icon={Cpu} title="Computer Science Lab" subtitle="Daily degree refresher · core computing concepts"/><article className="panel learning-panel"><div className="eyebrow">{domain} · {index+1} / {CS_LESSONS.length}</div><h2>{name}</h2><label>Browse concepts <select value={index} onChange={e=>choose(Number(e.target.value))}>{CS_LESSONS.map((l,i)=><option key={l[0]} value={i}>{l[0]}</option>)}</select></label><h3>Concept summary</h3><p>{concept}</p><svg viewBox="0 0 360 100" width="100%" role="img" aria-label={diagram.join(' to ')} style={{maxWidth:540,display:'block',margin:'12px auto'}}>{diagram.map((d,i)=><g key={i}><rect x={i*120+4} y="23" width="110" height="54" rx="8" fill="#281720" stroke="#d77b91"/>{d.split(' ').reduce((lines,w)=>{if(!lines.length||lines[lines.length-1].length+w.length>16)lines.push(w);else lines[lines.length-1]+=' '+w;return lines},[]).map((line,j)=><text key={j} x={i*120+59} y={45+j*14} textAnchor="middle" fontSize="10" fill="#f2c4d0">{line}</text>)}{i<2&&<path d={`M${i*120+114} 50h10`} stroke="#e8bc69" strokeWidth="2"/>}</g>)}</svg><h3>TL;DR · Three key takeaways</h3><ul>{[b1,b2,b3].map(b=><li key={b}>{displayProse(b)}</li>)}</ul><h3>Engineering relevance</h3><p>{application}</p><h3>Knowledge check</h3><p>{question}</p><div style={{display:'grid',gap:8}}>{options.map((o,i)=><button key={o} className="small-button" aria-pressed={answer===i} onClick={()=>setAnswer(i)} style={{textAlign:'left',borderColor:answer===i?(i===correct?'#86b69a':'#f05c6e'):undefined}}>{o}</button>)}</div>{answer!==null&&<p role="status">{answer===correct?'Correct. ':'Not quite. '}{explanation}</p>}<div style={{display:'flex',gap:8,marginTop:16}}><button className="small-button" onClick={()=>choose(index-1)}>Previous concept</button><button className="small-button" onClick={()=>choose(index+1)}>Next concept</button></div></article></>
 }
 
-function LearningSection({ papers,saved,onSave,openWhiteboard }) {
+function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
   const dayIndex = Math.floor(
     Date.now() / 86400000
   ) % LESSONS.length;
@@ -826,6 +829,10 @@ function LearningSection({ papers,saved,onSave,openWhiteboard }) {
         <article className="panel puzzle-card" style={{'--game-accent':'#e9a8b8',borderColor:'#e9a8b866'}}>
           <div style={{display:'flex',alignItems:'center',gap:12}}><div className="puzzle-symbol" style={{display:'grid',placeItems:'center',width:56,height:56,borderRadius:12,background:'#e9a8b81a',color:'#e9a8b8'}}><Pencil size={25}/></div><div><h3 style={{color:'#e9a8b8',margin:'0 0 4px'}}>Whiteboard</h3><small>Creative tools</small></div></div>
           <p>Sketch ideas or draw something to share.</p><button type="button" className="small-button" onClick={openWhiteboard}>Open whiteboard</button>
+        </article>
+        <article className="panel puzzle-card" style={{'--game-accent':'#e9a8b8',borderColor:'#e9a8b866'}}>
+          <div style={{display:'flex',alignItems:'center',gap:12}}><div className="puzzle-symbol" style={{display:'grid',placeItems:'center',width:56,height:56,borderRadius:12,background:'#e9a8b81a',color:'#e9a8b8'}}><Music2 size={25}/></div><div><h3 style={{color:'#e9a8b8',margin:'0 0 4px'}}>Piano</h3><small>Music theory and creative tools</small></div></div>
+          <p>Play notes, build chords, and practice finding melodies by ear.</p><button type="button" className="small-button" onClick={openPiano}>Open Piano</button>
         </article>
       </div>
 
@@ -1400,7 +1407,7 @@ function App() {
       {/* MASTHEAD */}
       {tab === 'Feed' && <DailyVerse saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote}/>}
 
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><div className="masthead-left" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:12,minWidth:0,maxWidth:'100%'}}><div className="ti-masthead-brief"><StorybookLamp/><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left',display:'block'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button></div><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #e9a8b877',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#e9a8b813',boxShadow:'0 0 12px #e9a8b855',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk <span aria-hidden="true">↗</span></button></div><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount hideGuest={tab==='My Desk'}/><ShootingStars sheepEnabled={sheepEnabled} setSheepEnabled={setSheepEnabled} active={activeAtmosphere} setActive={setActiveAtmosphere}/></div></div>{!(tab==='My Desk')&&<><header className={"hero"+(tab==="Feed"?"":" hero-compact")}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><div className="masthead-left" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:12,minWidth:0,maxWidth:'100%'}}><div className="ti-masthead-brief"><StorybookLamp/><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left',display:'block'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button></div><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #e9a8b877',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#e9a8b813',boxShadow:'0 0 12px #e9a8b855',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk <span aria-hidden="true">↗</span></button></div><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount hideGuest={tab==='My Desk'}/><ListeningNow person="Ti" accent="#e9a8b8"/><ShootingStars sheepEnabled={sheepEnabled} setSheepEnabled={setSheepEnabled} active={activeAtmosphere} setActive={setActiveAtmosphere}/></div></div>{!(tab==='My Desk')&&<><header className={"hero"+(tab==="Feed"?"":" hero-compact")}>
         <div className="hero-content">
           {tab==="Feed"&&<div className="eyebrow masthead-label">PERSONAL PROJECT / EST. 2026</div>}
 
@@ -1440,11 +1447,12 @@ function App() {
       <CompactNavigation tabs={TABS} active={tab} navigate={navigate}/>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>← Back to briefing</button></div>}<div className="page-content" id="reading-start">
-        {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Technical Overview','Restaurants of the Week'].includes(tab)&&<TabGuide tab={tab}/>}
+        {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Technical Overview','Restaurants of the Week'].includes(tab)&&<TabGuide tab={tab}/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
         {tab === 'Flight Tracker' && <React.Suspense fallback={<p role="status">Loading section…</p>}><FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Wellbeing' && <Wellbeing saved={saved} onSave={toggleSaved}/>}
+        {tab === 'Piano' && <React.Suspense fallback={<p role="status">Loading piano…</p>}><PianoStudio/></React.Suspense>}
         {tab === 'Whiteboard' && <React.Suspense fallback={<p role="status">Loading section…</p>}><Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} openDesk={()=>navigate('My Desk')}/>}
@@ -1692,7 +1700,7 @@ function App() {
         
 
         {tab === 'Learning' && (
-          <LearningSection papers={papers} saved={saved} onSave={toggleSaved} openWhiteboard={()=>navigate('Whiteboard')}/>
+          <LearningSection papers={papers} saved={saved} onSave={toggleSaved} openWhiteboard={()=>navigate('Whiteboard')} openPiano={()=>navigate('Piano')}/>
         )}
 
         {/* PERSONAL DESK */}

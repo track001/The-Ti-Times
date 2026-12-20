@@ -1,0 +1,50 @@
+.piano-studio{--piano-accent:#e9a8b8;max-width:1080px;margin:14px auto 42px;color:var(--text,#f3edf0);min-width:0}
+.piano-studio *{box-sizing:border-box}
+.piano-heading{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:16px}
+.piano-heading h1{font-size:clamp(28px,5vw,42px);margin:0 0 5px;line-height:1.15}
+.piano-heading p,.piano-card p{margin:0 0 12px;color:#c9c1cb;font-size:14px;line-height:1.6}
+.piano-heading>svg{color:var(--piano-accent);margin-top:5px;flex-shrink:0}
+.piano-card{background:rgba(27,23,29,.93);border:1px solid #e9a8b82c;border-radius:15px;padding:clamp(12px,2.5vw,23px);min-width:0}
+.piano-card h2{font-size:19px;color:#f2e7ed;margin:0 0 7px}
+.piano-controls{display:flex;align-items:flex-end;gap:10px 18px;flex-wrap:wrap;margin:0 0 13px}
+.piano-controls label{display:grid;gap:4px;min-width:0;font-size:12px;color:#d9cdd8}
+.piano-studio select,.piano-studio button:not(.piano-key){font:inherit;background:#251f29;color:#f7edf2;border:1px solid #ffffff27;border-radius:8px;padding:8px 11px;cursor:pointer;font-size:13px;max-width:100%}
+.piano-studio button:not(.piano-key){display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.piano-studio button:not(.piano-key):hover,.piano-studio button:not(.piano-key):focus-visible{border-color:var(--piano-accent);box-shadow:0 0 12px #e9a8b827}
+.piano-studio button:disabled{opacity:.45;cursor:not-allowed}
+.piano-volume{display:flex!important;flex-wrap:wrap;align-items:center;gap:5px!important}
+.piano-volume input{width:100px;accent-color:var(--piano-accent)}
+.piano-last{margin-left:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.piano-last strong{font-size:20px;color:var(--piano-accent)}.piano-last small{font-size:11px;color:#c6bac7}
+.piano-keyboard-scroll{overflow-x:auto;padding:4px 2px 8px;max-width:100%;border-radius:7px}
+.piano-keyboard{position:relative;min-width:590px;height:clamp(165px,26vw,245px);user-select:none;-webkit-user-select:none}
+.piano-whites{display:flex;gap:1px;height:100%}
+.piano-key{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;padding:0 0 10px;border-radius:0 0 7px 7px;border:1px solid #b7aeb6;touch-action:none;cursor:pointer;min-width:0;font:inherit;outline-offset:-3px;box-shadow:inset 0 -5px 0 #c4b9c6;transition:background .08s}
+.piano-key.white{flex:1;background:linear-gradient(#f9f6f3,#e8e1e9);color:#332e3a}
+.piano-key.black{position:absolute;top:0;z-index:2;transform:translateX(-50%);width:4.1%;height:61%;background:linear-gradient(#342c3a,#17141b);border-color:#131318;color:#f1ebf1;box-shadow:inset 0 -4px 0 #07070b}
+.piano-key span{font-size:11px;font-weight:700;line-height:1.1}.piano-key kbd{font:10px system-ui;opacity:.65}
+.piano-key.in-scale::after{content:'';position:absolute;bottom:38px;border-radius:50%;width:6px;height:6px;background:#b75f81}
+.piano-key.black.in-scale::after{background:#f3b4cd}
+.piano-key.sounding{background:#e6a2b7;color:#291c29;box-shadow:0 0 14px #e9a8b866,inset 0 -3px 0 #9e5972}
+.piano-tip{display:flex;gap:6px;align-items:flex-start;font-size:12px!important;margin:6px 0 17px!important}
+.piano-tip svg{flex-shrink:0;margin-top:2px;color:var(--piano-accent)}
+.piano-note-pad{border-top:1px solid #ffffff15;padding-top:14px;display:grid;gap:6px}
+.piano-capture{display:flex;align-items:center;gap:7px;font-size:13px}.piano-capture input{accent-color:#e9a8b8}
+.piano-note-list{display:flex;gap:6px;flex-wrap:wrap;min-height:44px;padding:8px;background:#151219;border:1px solid #ffffff16;border-radius:9px}
+.piano-note-list span,.piano-scale span{border-radius:6px;background:#e9a8b81a;border:1px solid #e9a8b82e;color:#f1c5d2;font-size:13px;padding:5px 9px}
+.piano-note-list .piano-empty{background:none;border:0;color:#b0a6b2;padding-left:3px}
+.piano-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.piano-learning-grid{margin:14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.piano-scale{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.piano-scale button{color:#f1c5d2!important;padding:6px 10px!important}
+.piano-progression{padding:12px 0;border-top:1px solid #ffffff15;display:grid;justify-items:start}
+.piano-progression>div:first-child{display:grid;gap:3px}
+.piano-progression small,.piano-subtle{color:#bdb1c2;font-size:12px}
+.piano-feedback,.piano-error{color:var(--piano-accent)!important;margin-top:9px!important}
+.piano-reference summary{font-weight:650;color:#f1c5d2;cursor:pointer}
+.piano-reference ul{margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.6;color:#c9c1cb}
+@media(max-width:700px){.piano-learning-grid{grid-template-columns:1fr}.piano-last{margin-left:0}.piano-controls{gap:9px}.piano-keyboard{height:185px;min-width:570px}.piano-keyboard-scroll{padding-bottom:10px}.piano-keyboard-scroll::after{content:'Swipe sideways for all 25 keys';font-size:11px;color:#bdb1c2;display:block;margin-top:6px}.piano-key span{font-size:10px}.piano-heading{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.piano-key{transition:none}}
+
+.piano-keyboard-scroll.single-octave .piano-keyboard{min-width:0;max-width:660px;margin:auto}
+.piano-keyboard-scroll.single-octave::after{display:none}
