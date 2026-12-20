@@ -1,5 +1,6 @@
 """Exercise every newspaper route at real browser viewport widths; never sign in or book anything."""
 import functools
+from datetime import datetime, timezone
 import http.server
 import os
 from pathlib import Path
@@ -15,7 +16,7 @@ SITE = ROOT.name if ROOT.name in ("The-Ti-Times", "The-Solafliy-Times") else os.
 TI = SITE == "The-Ti-Times"
 TI_ROUTES = ["Feed", "Current Events", "Flight Tracker", "Cyber & Tech", "AI & Emerging Technology",
              "DoD · Space & Cyber", "Space & Aviation", "Climbing", "Learning", "Wellbeing", "Finance",
-             "Restaurants of the Week", "Entertainment", "Whiteboard", "Piano", "Art Gallery", "Career",
+             "Restaurants of the Week", "Entertainment", "Whiteboard", "Piano", "Church", "Art Gallery", "Career",
              "Systems Engineering", "Technical Overview"]
 CAM_ROUTES = ["Overview", "Current Events", "Digital Signal Processing", "Electrical Engineering",
               "Quantitative Finance", "AI & Emerging Technology", "Chess", "Speedcubing",
@@ -464,6 +465,25 @@ def check_private_diary(browser, url, width):
         context.close()
 
 
+def check_church(page, width):
+    page.clock.set_fixed_time(datetime(2026, 12, 20, 16, tzinfo=timezone.utc))
+    page.evaluate("window.dispatchEvent(new Event('focus'))")
+    church = page.get_by_role("region", name="Church", exact=True)
+    expect(church.get_by_role("heading", name="YouVersion Bible")).to_be_visible()
+    expect(church.get_by_role("link", name="Watch live")).to_have_attribute("href", "https://live.journeycolorado.com/")
+    expect(church.get_by_role("link", name="Open sermon notes").first).to_be_visible()
+    expect(church.get_by_role("link", name="Open NIV Bible")).to_have_attribute("href", re.compile(r"https://www.bible.com/bible/111/"))
+    primary = page.locator(".compact-nav-primary")
+    expect(primary.get_by_role("button", name="Church", exact=True)).to_be_visible()
+    check_width(page, f"{width}px Sunday church navigation")
+    page.clock.set_fixed_time(datetime(2026, 12, 21, 16, tzinfo=timezone.utc))
+    page.evaluate("window.dispatchEvent(new Event('focus'))")
+    expect(primary.get_by_role("button", name="Church", exact=True)).to_have_count(0)
+    check_width(page, f"{width}px weekday church navigation")
+    page.clock.set_fixed_time(datetime.now(timezone.utc))
+    page.evaluate("window.dispatchEvent(new Event('focus'))")
+
+
 def check_nav_disclosure(page):
     nav = page.get_by_role("navigation", name="Newspaper sections")
     trigger = nav.get_by_role("button", name=re.compile(r"^More$|more topics", re.I))
@@ -689,6 +709,8 @@ def main():
                                     check_entertainment(page, width)
                                 if route == "Piano":
                                     check_piano(page, width)
+                                if route == "Church":
+                                    check_church(page, width)
                             if route == "Technical Overview":
                                 check_engineering_flow(page, width)
                             if route == "Restaurants of the Week":

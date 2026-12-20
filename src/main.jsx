@@ -11,6 +11,7 @@ import Wellbeing,{DiaryDesk} from './Wellbeing.jsx';
 const Whiteboard=React.lazy(()=>import('./Whiteboard.jsx'));
 const PianoStudio=React.lazy(()=>import('./PianoStudio.jsx'));
 import CompactNavigation from './CompactNavigation.jsx';
+import ChurchSection from './Church.jsx';
 import {COLORS as SECTION_COLORS} from './compactNavigationLogic.js';
 import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
@@ -33,7 +34,7 @@ import {
   Mountain, Gamepad2, BookOpen, Newspaper,
   Star, CalendarDays, Radio, Search,
   ChevronRight, ExternalLink, Terminal,
-  Brain, TrendingUp, Pencil, Utensils, Music2
+  Brain, TrendingUp, Pencil, Utensils, Music2, Church
 } from 'lucide-react';
 
 import './style.css';
@@ -85,6 +86,7 @@ function ClimbingReference({topic}){
 }
 const TABS = [
   { name: 'Feed', icon: Newspaper },
+  { name: 'Church', icon: Church },
   { name: 'Current Events', icon: Newspaper },
   { name: 'Flight Tracker', icon: Plane },
   { name: 'Cyber & Tech', icon: Cpu },
@@ -1453,7 +1455,8 @@ function App() {
       <CompactNavigation tabs={TABS} active={tab} navigate={navigate}/>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start">
-        {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Technical Overview','Restaurants of the Week'].includes(tab)&&<TabGuide tab={tab}/>}
+        {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Church','Technical Overview','Restaurants of the Week'].includes(tab)&&<TabGuide tab={tab}/>}
+        {tab === 'Church' && <ChurchSection/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
         {tab === 'Flight Tracker' && <React.Suspense fallback={<p role="status">Loading section…</p>}><FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/></React.Suspense>}

@@ -2,12 +2,13 @@ import React,{useEffect,useRef,useState} from 'react';
 import {ChevronDown} from 'lucide-react';
 import './compactNavigation.css';
 import {COLORS,SHORT_LABELS,primaryTopics,groupedRemaining} from './compactNavigationLogic.js';
-const primaryNames=()=>primaryTopics(window.innerWidth);
+import {isChurchSunday} from './churchLogic.js';
+const primaryNames=()=>primaryTopics(window.innerWidth,isChurchSunday());
 export default function CompactNavigation({tabs,active,navigate}){
  const [primary,setPrimary]=useState(primaryNames),[pinned,setPinned]=useState(false);
  const menu=useRef(null),trigger=useRef(null);const open=pinned,activeHidden=!primary.includes(active)&&active!=='My Desk';
  const close=()=>setPinned(false);
- useEffect(()=>{const update=()=>setPrimary(primaryNames());const sizes=['(min-width: 1150px)','(min-width: 880px)','(min-width: 580px)'].map(x=>window.matchMedia(x));sizes.forEach(x=>x.addEventListener('change',update));return()=>sizes.forEach(x=>x.removeEventListener('change',update))},[]);
+ useEffect(()=>{const update=()=>setPrimary(primaryNames());const sizes=['(min-width: 1150px)','(min-width: 880px)','(min-width: 580px)'].map(x=>window.matchMedia(x));sizes.forEach(x=>x.addEventListener('change',update));const timer=setInterval(update,30000);window.addEventListener('focus',update);return()=>{sizes.forEach(x=>x.removeEventListener('change',update));clearInterval(timer);window.removeEventListener('focus',update)}},[]);
  useEffect(()=>{const outside=e=>{if(!menu.current?.contains(e.target))close()};const esc=e=>{if(e.key==='Escape'){close();if(menu.current?.contains(document.activeElement))trigger.current?.focus()}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc)}},[]);
  const byName=new Map(tabs.map(t=>[t.name,t]));
  const choose=name=>{const fromMenu=menu.current?.contains(document.activeElement);navigate(name);close();if(fromMenu)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}))};

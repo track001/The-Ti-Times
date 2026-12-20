@@ -1,0 +1,20 @@
+{
+  "sermons": [
+    {
+      "id": "809978",
+      "date": "2026-12-20",
+      "title": "Part 4 - God With Us",
+      "noteTitle": "In the Waiting",
+      "speaker": "Justin Terry",
+      "scriptures": [{"reference": "Luke 2:22-38", "code": "LUK.2.22-38"}]
+    },
+    {
+      "id": "805463",
+      "date": "2026-12-13",
+      "title": "God With Us - Part 3",
+      "noteTitle": "In the Dark",
+      "speaker": "Geoff Surratt",
+      "scriptures": [{"reference": "Matthew 1:18-25", "code": "MAT.1.18-25"}]
+    }
+  ]
+}

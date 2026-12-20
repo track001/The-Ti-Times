@@ -1,0 +1,38 @@
+export const CHURCH_TIME_ZONE='America/Denver';
+export const SOURCES=Object.freeze({
+  archive:'https://journeycolorado.churchcenter.com/channels/27740',
+  live:'https://live.journeycolorado.com/',
+  schedule:'https://journeycolorado.com/locations/',
+  messages:'https://journeycolorado.com/messages/',
+  youtube:'https://www.youtube.com/@JourneyColorado',
+  bible:'https://www.bible.com/bible/111/JHN.1.NIV',
+  plans:'https://www.bible.com/reading-plans',
+  christmas:'https://journeycolorado.com/christmas/'
+});
+const formatter=new Intl.DateTimeFormat('en-US',{timeZone:CHURCH_TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+export function mountainTime(now=new Date()){
+  const p=Object.fromEntries(formatter.formatToParts(now).map(({type,value})=>[type,value]));
+  return {date:`${p.year}-${p.month}-${p.day}`,sunday:p.weekday==='Sun',minute:Number(p.hour)*60+Number(p.minute)};
+}
+export function isChurchSunday(now=new Date()){return mountainTime(now).sunday}
+const normal=[{label:'8:00 AM',minute:480},{label:'9:30 AM',minute:570},{label:'11:15 AM',minute:675}];
+const christmas=[{label:'11:00 AM',minute:660},{label:'1:00 PM',minute:780},{label:'3:00 PM',minute:900},{label:'5:00 PM',minute:1020}];
+export function churchSchedule(now=new Date()){
+  const {sunday,date,minute}=mountainTime(now),special=date==='2026-12-24';
+  const times=special?christmas:normal;
+  return {sunday,special,times,source:special?SOURCES.christmas:SOURCES.schedule,next:sunday||special?times.find(t=>t.minute>=minute)||null:null,showChristmas:date>='2026-12-20'&&date<'2026-12-24'};
+}
+export function sermonDate(date){return new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'))}
+export function latestSermons(items,now=new Date()){
+  const {date}=mountainTime(now);
+  return (Array.isArray(items)?items:[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.date<=date&&/^\d+$/.test(e.id)&&typeof e.title==='string').sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id));
+}
+export function isThisWeek(date,now=new Date()){
+  const today=mountainTime(now).date;
+  const elapsed=(Date.parse(today)-Date.parse(date))/86400000;
+  return elapsed>=0&&elapsed<7;
+}
+export const notesURL=id=>`https://journeycolorado.churchcenter.com/episodes/${id}/notes?return_to_episode=true`;
+export const episodeURL=id=>`https://journeycolorado.churchcenter.com/episodes/${id}`;
+export const youtubeURL=id=>/^[\w-]{11}$/.test(id||'')?`https://www.youtube.com/watch?v=${id}`:null;
+export const passageURL=code=>/^[1-3]?[A-Z]{2,3}\.\d{1,3}(?:\.\d{1,3}(?:-\d{1,3})?)?$/.test(code||'')?`https://www.bible.com/bible/111/${code}.NIV`:null;
