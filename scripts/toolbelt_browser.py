@@ -17,8 +17,17 @@ def check_toolbelt(browser,url,check_width):
     session={"access_token":"fixture."+claims+".fixture","user":user}
     rows={}
     uploaded={}
+    push_config={}
+    push_actions=[]
     context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce",accept_downloads=True)
     context.add_init_script("sessionStorage.setItem("+json.dumps("newspaper-session:solafliy" if camera else "newspaper-session:ti")+","+json.dumps(json.dumps(session))+")")
+    context.add_init_script("""(() => {
+        if(!window.PushManager)return;
+        const json={endpoint:'https://fcm.googleapis.com/fcm/send/toolbelt-fixture',keys:{p256dh:'BAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc',auth:'AQEBAQEBAQEBAQEBAQEBAQ'}};
+        const fixture={toJSON:()=>json,unsubscribe:async()=>{window.__fixturePush=false;return true}};
+        PushManager.prototype.getSubscription=async()=>window.__fixturePush?fixture:null;
+        PushManager.prototype.subscribe=async()=>{window.__fixturePush=true;return fixture};
+    })()""")
     cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, DELETE, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer, x-upsert"}
     def mock(route):
         r=route.request
@@ -34,6 +43,21 @@ def check_toolbelt(browser,url,check_width):
             route.fulfill(json={"jobs":[{"title":job_title,"location":{"name":"Colorado Springs"},"absolute_url":"https://example.test/fixture-job","updated_at":"2026-12-20"}]},headers=cors)
         elif "www.ebi.ac.uk/europepmc" in r.url:
             route.fulfill(json={"resultList":{"result":[{"title":"Fixture open article","isOpenAccess":"Y","pmcid":"PMC1234","authorString":"Researcher","pubYear":"2026"}]}},headers=cors)
+        elif "newspaper-job-watch" in r.url:
+            body=r.post_data_json
+            action=body["action"]; push_actions.append(action)
+            assert body["newspaper"]==("solafliy" if camera else "ti")
+            if action=="key": route.fulfill(json={"publicKey":"BAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"},headers=cors)
+            elif action=="status": route.fulfill(json={"enabled":bool(push_config),**push_config},headers=cors)
+            elif action=="enable":
+                assert body["subscription"]["endpoint"].startswith("https://fcm.googleapis.com/")
+                push_config.update(q=body["q"],location=body["location"],live=body["live"],status="Waiting for first check")
+                route.fulfill(json={"enabled":True,**push_config},headers=cors)
+            elif action=="test": route.fulfill(json={"ok":True},headers=cors)
+            elif action=="disable":
+                push_config.clear()
+                route.fulfill(json={"enabled":False},headers=cors)
+            else: route.fulfill(status=400,headers=cors)
         elif "newspaper-toolbelt-recipe" in r.url:
             route.fulfill(json={"recipe":{"name":"Fixture rice","ingredients":["1 cup rice"],"steps":["Cook rice"],"yield":"2","time":"PT15M"},"source":"https://www.recipetineats.com/rice/"},headers=cors)
         elif "/storage/v1/object/list/" in r.url:
@@ -173,9 +197,27 @@ def check_toolbelt(browser,url,check_width):
         choose("Word finder");tb.get_by_label("Word or description").fill("longing for the past");tb.get_by_role("button",name="Find words").click();expect(tb.get_by_text("nostalgia",exact=True)).to_be_visible()
         choose("Recipe reader");tb.get_by_label("Recipe URL").fill("https://www.recipetineats.com/rice/");tb.get_by_role("button",name="Extract recipe",exact=True).click();expect(tb.get_by_text("1 cup rice",exact=True)).to_be_visible();expect(tb.get_by_text("Cook rice",exact=True)).to_be_visible()
         choose("Job watch");expect(tb.get_by_text(job_title,exact=True).first).to_be_visible(timeout=30000);expect(tb.get_by_text(re.compile("Live boards reached: 13/13"))).to_be_visible()
+        push=tb.get_by_role("region",name="Background job notifications")
+        expect(push.get_by_role("button",name="Enable background alerts")).to_be_enabled(timeout=20000)
+        assert "enable" not in push_actions, "No opt-in until a user clicks"
+        push.get_by_role("button",name="Enable background alerts").click()
+        expect(push.get_by_text("Enabled on this device",exact=False)).to_be_visible()
+        assert push_config["q"]==("electrical" if camera else "cyber")
+        push.get_by_role("button",name="Send test notification").click()
+        expect(push.get_by_text("Test accepted",exact=False)).to_be_visible()
+        tb.get_by_label("Role or keyword").fill("fixture changed")
+        push.get_by_role("button",name="Update alert filters").click()
+        expect(push.get_by_text("Watching: fixture changed",exact=False)).to_be_visible()
+        push.get_by_role("button",name="Disable on this device").click()
+        expect(push.get_by_text("Off on this device",exact=True)).to_be_visible()
+        assert not push_config and "test" in push_actions and "disable" in push_actions
+        check_width(page,"390px job notification controls")
+        assert page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.active?.scriptURL.includes('job-watch-sw.js')}"), "worker not active"
         choose("Open article finder");tb.get_by_label("Article title or DOI").fill("Fixture open article");tb.get_by_role("button",name="Find open articles").click();expect(tb.get_by_text("Fixture open article",exact=True)).to_be_visible()
         choose("Live television");tb.get_by_role("button",name=re.compile("^DW English")).click();expect(tb.locator("video")).to_be_visible()
         check_width(page,"390px TV tool")
-        print("PASS Toolbelt browser file transforms, OCR, QR sharing, and online providers",flush=True)
+        page.goto(url+"?jobwatch=1",wait_until="domcontentloaded")
+        expect(page.get_by_role("region",name="Toolbelt").get_by_role("heading",name="Job watch",exact=True)).to_be_visible(timeout=20000)
+        print("PASS Toolbelt browser file transforms, OCR, QR sharing, online providers, and job notification opt-in/deep link",flush=True)
     finally:
         context.close()

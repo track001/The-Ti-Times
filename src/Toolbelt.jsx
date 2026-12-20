@@ -19,7 +19,7 @@ const tools=[
  ['json','JSON formatter','Format messy JSON, check its validity, or minify an API response.',Braces,lazy(utils,'JSONTool'),'Everyday utilities','json validate validator formatter minify pretty print api response'],
  ['password','Password generator','Generate strong random passwords locally, without uploading them.',KeyRound,lazy(utils,'PasswordTool'),'Everyday utilities','password passcode random secure credential'],
  ['units','Unit converter','Convert measurements, temperatures, data sizes, and more.',Calculator,lazy(utils,'UnitTool'),'Everyday utilities','metric imperial feet meters inches pounds kilograms celsius fahrenheit bytes distance speed'],
- ['jobs','Job watch','Find matching openings by role and location, with alerts while open.',Briefcase,lazy(online,'JobWatch'),'Everyday utilities','first2apply career jobs employment hiring job alerts greenhouse openings'],
+ ['jobs','Job watch','Find matching openings by role and location, with optional background alerts.',Briefcase,lazy(online,'JobWatch'),'Everyday utilities','first2apply career jobs employment hiring job alerts greenhouse openings push notifications background'],
  ['recipe','Recipe reader','Paste a recipe link, extract the steps, and check off ingredients.',Utensils,lazy(online,'RecipeReader'),'Everyday utilities','justtherecipe cooking meal ingredient instructions recipe url'],
  ['tv','Live television','Select a free public broadcaster and watch it in the newspaper.',Tv,lazy(online,'TVPlayer'),'Everyday utilities','iptv live tv television channels news stream broadcaster']
 ];
@@ -28,14 +28,16 @@ const searchTerms=value=>value.toLowerCase().trim().split(/[^a-z0-9]+/).filter(t
 const searchable=t=>[t[1],t[2],t[5],t[6]].join(' ').toLowerCase();
 
 export default function Toolbelt(props){
- const [open,O]=useState(false),[selected,S]=useState(null),[query,Q]=useState('');
- const root=useRef(null),heading=useRef(null),searchInput=useRef(null),lastTool=useRef(null),navigate=useRef(false);
+ const fromPush=new URLSearchParams(window.location.search).get('jobwatch')==='1';
+ const [open,O]=useState(fromPush),[selected,S]=useState(fromPush?'jobs':null),[query,Q]=useState('');
+ const root=useRef(null),heading=useRef(null),searchInput=useRef(null),lastTool=useRef(null),navigate=useRef(fromPush);
+ function clearPushLink(){const url=new URL(window.location.href);if(url.searchParams.has('jobwatch')){url.searchParams.delete('jobwatch');window.history.replaceState(null,'',url.href)}}
  const active=tools.find(t=>t[0]===selected),terms=searchTerms(query);
  const matches=tools.filter(t=>terms.every(term=>searchable(t).includes(term))),Active=active?.[4];
- function choose(id){lastTool.current=id;navigate.current=true;S(id)}
- function allTools(){navigate.current=true;S(null)}
+ function choose(id){clearPushLink();lastTool.current=id;navigate.current=true;S(id)}
+ function allTools(){clearPushLink();navigate.current=true;S(null)}
  function clearSearch(){Q('');searchInput.current?.focus()}
- function toggleOpen(){if(open){navigate.current=false;S(null)}O(v=>!v)}
+ function toggleOpen(){if(open){clearPushLink();navigate.current=false;S(null)}O(v=>!v)}
  useEffect(()=>{
    if(!open||!navigate.current)return;
    navigate.current=false;

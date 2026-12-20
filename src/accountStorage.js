@@ -154,8 +154,19 @@ export function clearGoogleAccess(token){if(session?.provider_token===token){ses
 export function disconnectGoogleServices(){
  if(session?.provider_token)clearGoogleAccess(session.provider_token);
 }
+async function stopJobWatchOnSignOut(current){
+ if(!current?.access_token||!('serviceWorker' in navigator))return;
+ try{
+  const registration=await navigator.serviceWorker.getRegistration(new URL(import.meta.env.BASE_URL,location.href).href);
+  const subscription=await registration?.pushManager.getSubscription();
+  if(!subscription)return;
+  try{await Promise.race([raw('/functions/v1/newspaper-job-watch','POST',{newspaper:SITE,action:'disable',subscription:subscription.toJSON()},current.access_token),new Promise(resolve=>setTimeout(resolve,2500))])}
+  finally{await subscription.unsubscribe()}
+ }catch{}
+}
 export async function signOut(){
  const current=session;clearIntent(PKCE);clearIntent(ACCOUNT_RETURN);clearIntent(WHITEBOARD_RETURN);clearAccount();
+ await stopJobWatchOnSignOut(current);
  if(current?.access_token){try{await raw('/auth/v1/logout?scope=local','POST',undefined,current.access_token)}catch{publish('signed-out','Signed out on this tab. Server session revocation could not be confirmed.')}}
 }
 export async function initializeAccount(){
@@ -298,3 +309,5 @@ export async function uploadToolbeltPDF(file){const owner=toolbeltOwner(),genera
 }
 export async function signToolbeltPDF(name,expiresIn){const owner=toolbeltOwner();if(!/^[A-Za-z0-9._-]{1,150}\.pdf$/.test(name)||![3600,86400,604800].includes(expiresIn))throw Error('Invalid document or expiration.');const result=await request('/storage/v1/object/sign/'+toolbeltPath(owner,name),'POST',{expiresIn});if(typeof result?.signedURL!=='string'||!result.signedURL.startsWith('/object/sign/'+TOOLBELT_BUCKET+'/'))throw Error('Signed link was not returned.');return URL+'/storage/v1'+result.signedURL}
 export async function deleteToolbeltPDF(name){const owner=toolbeltOwner();if(!/^[A-Za-z0-9._-]{1,150}\.pdf$/.test(name))throw Error('Invalid document.');return request('/storage/v1/object/'+TOOLBELT_BUCKET,'DELETE',{prefixes:[owner+'/'+name]})}
+
+export function jobWatchPush(body){return request('/functions/v1/newspaper-job-watch','POST',{...body,newspaper:SITE})}
