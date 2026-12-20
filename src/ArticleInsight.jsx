@@ -7,13 +7,13 @@ export function InsightPreview({insight,compact=false}){
   return <p className={'ti-insight-preview'+(compact?' ti-insight-preview-compact':'')}>
     <strong>{insight.result?'Authors report:':insight.alternate?'From '+(insight.previewSource||'another source')+':':'In brief:'}</strong>{' '}
     {displayProse(insight.preview)}
-    {insight.alternate&&insight.previewUrl&&<> <a href={insight.previewUrl} target="_blank" rel="noopener noreferrer">Source ↗</a></>}
+    {insight.alternate&&insight.previewUrl&&<> <a href={insight.previewUrl} target="_blank" rel="noopener noreferrer">Source</a></>}
   </p>;
 }
 export function InsightDetails({item,insight,children,sourceLink=true}){
   const bullets=Array.isArray(item.bullets)?item.bullets:[];
   const more=insight.body&&insight.body!==insight.preview&&!bullets.length;
-  const source=sourceLink&&item.url&&<a className="ti-insight-source" href={item.url} target="_blank" rel="noopener noreferrer">Read original source ↗</a>;
+  const source=sourceLink&&item.url&&<a className="ti-insight-source" href={item.url} target="_blank" rel="noopener noreferrer">Read original source</a>;
   const related=(item.sourceCount||item.sources?.length||0)>1;
   if(!insight.context&&!insight.question&&!bullets.length&&!more&&!related)return source||null;
   return <details className="ti-insight-details">

@@ -73,7 +73,7 @@ export default function CurrentEvents({saved=[],onSave}) {
           <div className="current-events-context" style={{padding:'10px 12px',background:tone.color+'10',border:'1px solid '+tone.color+'33',borderRadius:9,margin:'10px 0 12px'}}><strong style={{color:tone.color,fontSize:13}}>Why it matters</strong><p style={{margin:'5px 0 0',lineHeight:1.55,fontSize:14}}>{displayProse(storyContext(story))}</p></div>
           <div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
-            <a href={story.url} target="_blank" rel="noopener noreferrer">Read source ↗</a>
+            <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
           </div>
         </article>;
       })}

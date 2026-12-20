@@ -1,3 +1,4 @@
+import DirectionIcon from './DirectionIcon.jsx';
 import React from 'react';
 import './securityOverview.css';
 const foundations=[
@@ -10,7 +11,7 @@ const foundations=[
 export default function SecurityOverview({accent,repository}){
  return <section className="security-overview" aria-labelledby="cyber-posture-heading" style={{'--security-accent':accent}}>
   <header><h3 id="cyber-posture-heading">Cybersecurity posture</h3><small>Engineering review · December 2026</small></header>
-  <div className="security-estimate"><div><small>Initial estimate</small><strong>68/100</strong></div><span aria-hidden="true">→</span><div><small>Prior hardening estimate</small><strong>~82/100</strong></div></div>
+  <div className="security-estimate"><div><small>Initial estimate</small><strong>68/100</strong></div><span aria-hidden="true"><DirectionIcon/></span><div><small>Prior hardening estimate</small><strong>~82/100</strong></div></div>
   <p>These are qualitative project estimates, not an OWASP rating or a penetration-test result. The December 19 review tested the approved-account gate against approved and simulated unauthorized identities, tested per-account request quotas, added privacy controls, and moved browser checks before release; the numerical estimate remains unchanged until independently measured.</p>
   <details open><summary>How the controls work <small>OWASP Top 10 (2025)</small></summary><div className="security-controls">
    {foundations.map(([title,risk,description])=><article key={title}><div><strong>{title}</strong><small>OWASP {risk}</small></div><p>{description}</p></article>)}

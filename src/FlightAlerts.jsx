@@ -3,7 +3,7 @@ import {lookupFlightAlerts} from './accountStorage.js';
 import {airport,TRACKER_LINK,tripEnd} from './flightTrackerLogic.js';
 import {tripAlerts} from './flightAlertLogic.js';
 import FlightShare from './FlightShare.jsx';
-const link=(href,label)=><a href={href} target="_blank" rel="noreferrer">{label} ↗</a>;
+const link=(href,label)=><a href={href} target="_blank" rel="noreferrer">{label}</a>;
 const statusLabels={green:'NORMAL',yellow:'REVIEW',red:'HIGH PRIORITY'};
 const stamp=value=>value?new Date(value).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):null;
 function AlertCard({title,status,headline,children}){
@@ -45,7 +45,7 @@ export default function FlightAlerts({trip,now}){
  </AlertCard>
  <AlertCard title="Airline, aircraft & airspace" status="yellow" headline="Flight-specific confirmation needed">
  <p>Aircraft assignments, mechanical issues, cancellations, gate changes, airline IT outages, international airport disruption and overflight restrictions require confirmation for the actual service and operating date.</p>
- {trip.flights.filter(f=>Date.parse(f.arrival)>=now).map(f=><div key={f.id} className="ft-alert-row"><b>{f.number} · {f.from} → {f.to}</b>{link(TRACKER_LINK(f),'Flight status / history')}</div>)}
+ {trip.flights.filter(f=>Date.parse(f.arrival)>=now).map(f=><div key={f.id} className="ft-alert-row"><b>{f.number} · {f.from} to {f.to}</b>{link(TRACKER_LINK(f),'Flight status / history')}</div>)}
  {intl.length>0&&<p>International airports to check: {intl.map(c=>c+' ('+airport(c)?.name+')').join(', ')}.</p>}
  <p className="ft-muted">Live aircraft position does not establish aircraft condition. The airline is the source for flight-specific confirmation.</p>{link('https://www.faa.gov/air_traffic/publications/us_restrictions','FAA airspace restrictions and notices')}
  </AlertCard>

@@ -31,12 +31,12 @@ function DiningCard({pick,saved,toggle,result,checked,shared=false,blocked=false
       <div className="dining-menu">
         {pick.dishes.map(([name,desc,price])=><div className="dining-dish" key={name}><div><strong>{name}</strong><p>{desc}</p></div>{price&&<span className="dining-dish-price">{price}</span>}</div>)}
       </div>
-      {offers.length?offers.map(offer=><div className="dining-special" key={offer.title}><strong>{offer.title}</strong><div className="dining-special-timing">{offer.timing}</div><p>{offer.detail}</p><a href={offer.url} target="_blank" rel="noreferrer">Offer details ↗</a></div>):<div className="dining-special dining-no-special"><strong>Specials</strong><p>No current offer confirmed. Check the official menu or ask the restaurant.</p></div>}
+      {offers.length?offers.map(offer=><div className="dining-special" key={offer.title}><strong>{offer.title}</strong><div className="dining-special-timing">{offer.timing}</div><p>{offer.detail}</p><a href={offer.url} target="_blank" rel="noreferrer">Offer details</a></div>):<div className="dining-special dining-no-special"><strong>Specials</strong><p>No current offer confirmed. Check the official menu or ask the restaurant.</p></div>}
       <DiningReservation pick={pick} result={result} checked={checked}/>
       <div className="dining-address">{pick.address}</div>
       <div className="dining-actions">
-        <a href={pick.menu} target="_blank" rel="noreferrer">Menu ↗</a>
-        <a href={maps} target="_blank" rel="noreferrer">Map & reviews ↗</a>
+        <a href={pick.menu} target="_blank" rel="noreferrer">Menu</a>
+        <a href={maps} target="_blank" rel="noreferrer">Map & reviews</a>
         <button type="button" aria-pressed={isSaved} disabled={blocked} onClick={()=>toggle(key,diningRecord(pick))}>{pending===key?'Saving…':isSaved?(shared?'★ Remove from both':'★ Remove saved'):(shared?'☆ Save together':'☆ Save')}</button>
       </div>
     </div>

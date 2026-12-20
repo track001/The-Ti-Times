@@ -33,7 +33,7 @@ export default function TogetherToday({accent='#cf9290'}){
     <label htmlFor="together-response">Your notes (not saved)</label>
     <textarea id="together-response" value={response} onChange={e=>{setResponse(e.target.value);setMessage('')}} rows={3} maxLength={1200} placeholder="Write a note…"/>
     {card.sources.includes('review')&&<p className="together-evidence">The Enneagram is a personality framework; research on its reliability and validity is mixed.</p>}
-    <p className="together-source-title">Sources</p><ul>{card.sources.map(id=><li key={id}><a href={SOURCES[id].url} target="_blank" rel="noopener noreferrer">{SOURCES[id].name} ↗</a></li>)}</ul>
+    <p className="together-source-title">Sources</p><ul>{card.sources.map(id=><li key={id}><a href={SOURCES[id].url} target="_blank" rel="noopener noreferrer">{SOURCES[id].name}</a></li>)}</ul>
    </details>
    <div className="together-actions"><button className="together-copy" type="button" onClick={copy}>{response.trim()?'Copy reading and note':'Copy reading'}</button><button type="button" onClick={()=>browse((offset+1)%TOGETHER_CARDS.length)}>Next reading ›</button>{offset!==0&&<button type="button" onClick={()=>browse(0)}>Back to today</button>}</div>
    {message&&<p className="together-feedback" role="status">{message}</p>}

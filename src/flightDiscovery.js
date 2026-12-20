@@ -58,7 +58,7 @@ export function parseTravelHint(row,kind){
   if(row.due&&!dateHint)timeHint='Task due date '+String(row.due).slice(0,10)+' is a reminder, not a flight date.';
  }
  const calendarUrl=kind==='calendar'?safeCalendarURL(row.htmlLink):'';
- const label=[effectiveNumber||'Flight number unknown',from&&to?from+' → '+to:from||to||'Route unknown',dateHint].filter(Boolean).join(' · ');
+ const label=[effectiveNumber||'Flight number unknown',from&&to?from+' to '+to:from||to||'Route unknown',dateHint].filter(Boolean).join(' · ');
  return {id:kind+':'+String(row.id||title),kind,source:String(row.source||kind).slice(0,100),title,label,number:effectiveNumber,from,to,dep,arr,dateHint,timeHint,calendarUrl};
 }
 export function hintSaved(h,flights){

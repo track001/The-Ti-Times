@@ -1,3 +1,4 @@
+import DirectionIcon from './DirectionIcon.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import {COLS,ROWS,newGarden,gardenAction,ghostPiece,levelFor,PIECES} from './blockGarden.js';
 import './entertainmentDigest.css';
@@ -33,7 +34,7 @@ export default function BlockGarden(){
   </div>
   <div className="block-garden-next"><span>Next</span><span className="block-next-pieces" aria-hidden="true">{(PIECES[state.queue[0]]?.cells||[]).map(([x,y])=><i key={x+','+y} className={'tile-'+PIECES[state.queue[0]].color} style={{gridColumn:x+1,gridRow:y+1}}/>)}</span></div>
   <div className="block-garden-controls">
-   {[['left','←','Move block left'],['rotate','↻','Rotate block'],['right','→','Move block right'],['drop','↓','Drop block']].map(([a,caption,label])=><button type="button" disabled={state.mode!=='playing'} key={a} aria-label={label} onClick={()=>action(a)}>{caption}</button>)}
+   {[['left','left','Move block left'],['rotate','clockwise','Rotate block'],['right','right','Move block right'],['drop','down','Drop block']].map(([a,caption,label])=><button type="button" disabled={state.mode!=='playing'} key={a} aria-label={label} onClick={()=>action(a)}><DirectionIcon direction={caption} size={20}/></button>)}
   </div>
   <div className="block-garden-actions"><button type="button" disabled={state.mode!=='playing'} onClick={()=>action('toggle')}>Pause</button><button type="button" onClick={()=>action('new')}>Restart</button></div>
   <p>Fit the falling shapes into full rows to clear them.</p>

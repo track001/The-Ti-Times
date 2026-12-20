@@ -111,8 +111,8 @@ export function DiningReservation({pick,result,checked}) {
     </div>}
     {!hasMatch&&<p className="dining-helper">{checked?(result?.complete?'No matching event found in the calendars checked.':'Calendar check incomplete.'):'Check shared calendars above before booking to reduce duplicate plans.'}</p>}
     {(!hasMatch||override)?<div className="dining-booking-links">
-      <a className="dining-reserve-link" href={info.online?info.url:'tel:+'+'1'+info.phone} target={info.online?'_blank':undefined} rel="noreferrer">{info.online?'Make a reservation ↗':'Call to request a reservation'}</a>
-      {!info.online&&<a href={info.url} target="_blank" rel="noreferrer">Restaurant contact ↗</a>}
+      <a className="dining-reserve-link" href={info.online?info.url:'tel:+'+'1'+info.phone} target={info.online?'_blank':undefined} rel="noreferrer">{info.online?'Make a reservation':'Call to request a reservation'}</a>
+      {!info.online&&<a href={info.url} target="_blank" rel="noreferrer">Restaurant contact</a>}
     </div>:<p className="dining-helper">Reservation links are available after you acknowledge the existing plan.</p>}
     <details className="dining-calendar-form">
       <summary>Add to Google Calendar</summary>
@@ -124,7 +124,7 @@ export function DiningReservation({pick,result,checked}) {
         <label>Duration<select value={duration} onChange={e=>setDuration(e.target.value)}>{[[60,'1 hour'],[90,'1.5 hours'],[120,'2 hours'],[150,'2.5 hours'],[180,'3 hours']].map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>
       </div>
       <label className="dining-confirm"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> The restaurant confirmed this reservation.</label>
-      {url&&(!hasMatch||override)?<a className="dining-reserve-link" href={url} target="_blank" rel="noreferrer">Open Google Calendar ↗</a>:<button type="button" disabled>Open Google Calendar</button>}
+      {url&&(!hasMatch||override)?<a className="dining-reserve-link" href={url} target="_blank" rel="noreferrer">Open Google Calendar</a>:<button type="button" disabled>Open Google Calendar</button>}
     </details>
   </div>;
 }
