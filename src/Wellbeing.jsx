@@ -161,7 +161,7 @@ function Diary(){
 export default function Wellbeing({saved,onSave}){
  const [tab,setTab]=useState('Diary');
  return <section className="wellbeing"><header className="wellbeing-heading"><h2>Wellbeing</h2><p>A quiet place for reflection and everyday care.</p></header>
-  <nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='ADHD & OCD'} onClick={()=>setTab('ADHD & OCD')}><Brain size={17} aria-hidden="true"/> ADHD &amp; OCD</button></nav>
+  <nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
   {tab==='Diary'?<Diary/>:<ADHD saved={saved} onSave={onSave}/>}
  </section>
 }

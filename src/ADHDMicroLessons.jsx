@@ -11,7 +11,7 @@ export default function ADHDMicroLessons({date,saved=[],onSave}){
  const index=ADHD_MICRO_LESSONS.indexOf(lesson);
  function step(direction){setChosen(ADHD_MICRO_LESSONS[(index+direction+ADHD_MICRO_LESSONS.length)%ADHD_MICRO_LESSONS.length].id)}
  return <section className="adhd-panel adhd-micro" aria-labelledby="adhd-micro-heading">
-  <div className="adhd-heading"><div><h3 id="adhd-micro-heading"><BookOpen size={19} aria-hidden="true"/> Understanding ADHD</h3><p>One short lesson a day, with a focus on women and adult experiences.</p></div></div>
+  <div className="adhd-heading"><div><h3 id="adhd-micro-heading"><BookOpen size={19} aria-hidden="true"/> Daily Neurodiversity Lesson</h3><p>One short lesson a day, with a focus on women and adult experiences.</p></div></div>
   <div className="adhd-micro-toolbar">
    <label>Browse Topics<select value={lesson.id} onChange={e=>setChosen(e.target.value)}>{ADHD_MICRO_LESSONS.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
    <div className="adhd-micro-actions">

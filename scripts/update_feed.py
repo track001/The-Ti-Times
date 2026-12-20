@@ -4,6 +4,7 @@ import datetime as dt
 import email.utils
 import html
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -11,6 +12,7 @@ import xml.etree.ElementTree as ET
 
 from html.parser import HTMLParser
 from pathlib import Path
+from edition_runs import edition_run_metadata
 from story_tools import cluster_articles, expand_stories
 from entertainment_tools import select_entertainment
 from article_quality import usable_summary, excerpt, recover_missing, digest_candidates
@@ -764,7 +766,7 @@ def briefing_pick(items, category, limit=5):
     from email.utils import parsedate_to_datetime
     routine = r'\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|weekly update|minor update|driver update)\b'
     impact = r'\b(exploited|zero.day|breach|ransomware|critical|emergency|outage|recall|contract award|awarded|launch|mission|breakthrough|first ascent|world record|championship|major release|regulation|sanction|deadline|vulnerability|exploit|acquisition|benchmark|research|study|demonstrat\w*|architecture|prototype)\b'
-    topics = r'\b(space force|usspacecom|satellite|ground system|missile defense|cybersecurity|cisa|nist|pki|cryptograph\w*|network security|reverse engineering|malware|rmf|systems engineering|threat intelligence|climbing|bouldering|federal reserve|inflation|artificial intelligence|llm)\b'
+    topics = r'\b(space force|usspacecom|satellite|ground system|missile defense|cybersecurity|cisa|nist|pki|cryptograph\w*|network security|reverse engineering|malware|rmf|systems engineering|threat intelligence|climbing|bouldering|routesetting|olympic|competition|first ascent|v1[4-8]|5\\.1[45]|federal reserve|inflation|interest rate|monetary policy|consumer price|employment|jobs report|gdp|artificial intelligence|llm|nasa|spacecraft|airspace|aviation|aerospace|rocket|faa|launch|mission|vulnerabilit\\w*|exploit\\w*|encryption|security research)\b'
     ranked=[]
     seen=[]
     for a in items:
@@ -789,6 +791,7 @@ def briefing_pick(items, category, limit=5):
             if re.search(r'\b(?:hiring|webinar|sponsored|discount|conference registration)\b',title,re.I): continue
             if re.search(r'\b(?:AI|LLMs?|GPT|Gemini|Claude|model[s]?|benchmark|inference|machine learning|neural|reasoning|multimodal|agent[s]?)\b',title,re.I):
                 score+=5
+        if category == 'Finance' and re.search(r'\b(enforcement actions?|individual employee)\b',title,re.I): continue
         if score<5: continue
         ranked.append((score,stamp,a,research))
     out=[]
@@ -848,9 +851,8 @@ def update_news():
     # Expand previously grouped stories so that their
     # individual source articles can be matched again.
 
-    existing = expand_stories(
-        read_json(path).get("items", [])
-    )
+    previous_feed = read_json(path) or {}
+    existing = expand_stories(previous_feed.get("items", []))
 
     combined = {}
 
@@ -890,7 +892,7 @@ def update_news():
     def climbing_job(item):
         title = item.get("title", "")
         url = item.get("url", "")
-        return bool(re.search(r"\b(job board|job posting|job listing|now hiring|we are hiring|is hiring|hiring alert|help wanted|apply now|career opportunity|employment opportunity)\b|/jobs?/|/job-listings?/|/classifieds/", title+" "+url, re.I))
+        return bool(re.search(r"\b(climbing jobs weekly|job board|job posting|job listing|now hiring|we are hiring|is hiring|hiring alert|help wanted|apply now|career opportunity|employment opportunity)\b|/jobs?/|/job-listings?/|/classifieds/", title+" "+url, re.I))
 
     raw_articles = [a for a in raw_articles if a.get("category") != "Climbing" or not climbing_job(a)]
 
@@ -933,7 +935,7 @@ def update_news():
             if item["category"] == category
         ]
 
-        limited = briefing_pick(digest_candidates(category_items), category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 10 if category == 'Entertainment' else 8 if category == 'DoD · Space & Cyber' else 5)
+        limited = briefing_pick(digest_candidates(category_items), category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 10 if category == 'Entertainment' else 8 if category == 'DoD · Space & Cyber' else 6)
 
         selected.extend(limited)
 
@@ -952,10 +954,10 @@ def update_news():
         if item.get("sourceCount", 1) > 1
     )
 
+    finished = dt.datetime.now(dt.timezone.utc)
     write_json(path, {
-        "generatedAt": dt.datetime.now(
-            dt.timezone.utc
-        ).isoformat(),
+        **edition_run_metadata(previous_feed, NOW, finished, os.environ.get("GITHUB_EVENT_NAME", "unknown")),
+        "generatedAt": finished.isoformat(),
 
         "collectionStartedAt": NOW.isoformat(),
 

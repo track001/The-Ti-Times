@@ -165,6 +165,33 @@ export const ADHD_MICRO_LESSONS = [
     nuance:'The research relies in part on self-report and cannot establish why any particular purchase happened. Shopping behavior is not an ADHD diagnosis.',
     reflection:'What need or feeling am I hoping this purchase will address? Would waiting give me more information?',
     sources:[pubmed('33044961','Financial Decision-Making in Adults With and Without Current ADHD Symptoms','Bangma et al.',2020,'Cross-sectional community study','Adults; not women-specific'),reward]
+  },
+  {
+    id:'audhd',group:'Autism & AuDHD',title:'When ADHD and Autism Co-occur',level:'Expert consensus',
+    meaning:'Autism and ADHD can co-occur. Some characteristics overlap, while the two conditions have distinct diagnostic criteria.',
+    example:'A person may seek novelty while also relying on predictable plans. Those needs can coexist without indicating a diagnosis on their own.',
+    research:'An expert consensus describes the need to consider both developmental histories, functional effects, and possible co-occurring conditions.',
+    nuance:'AuDHD is informal shorthand; neither a list of relatable traits nor a combined questionnaire can diagnose it.',
+    reflection:'Which experiences have been present since childhood, and how do they affect different areas of life?',
+    sources:[pubmed('32448170','Guidance for Identification and Treatment of Individuals with ADHD and Autism Spectrum Disorder','Young et al.',2020,'Expert consensus','Children and adults with co-occurring ADHD and autism')]
+  },
+  {
+    id:'autistic-masking',group:'Autism & AuDHD',title:'Camouflaging and Social Energy',level:'Validation study',
+    meaning:'Camouflaging can include hiding, compensating for, or adjusting behaviors in social settings. People may do this consciously or automatically.',
+    example:'Someone may prepare conversation scripts and feel tired afterward, even if the interaction appears effortless.',
+    research:'The CAT-Q validation study developed a measure of self-reported social camouflaging in autistic and non-autistic adults.',
+    nuance:'Camouflaging is not unique to autism, and the CAT-Q is not a diagnostic test.',
+    reflection:'When does managing social expectations take effort, and what helps me recover?',
+    sources:[{url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6394586/',title:'Development and Validation of the Camouflaging Autistic Traits Questionnaire',authors:'Hull et al.',year:2019,type:'Validation study',scope:'Autistic and non-autistic adults'}]
+  },
+  {
+    id:'audhd-women',group:'Autism & AuDHD',title:'Late Recognition in Women',level:'Women-focused qualitative evidence',
+    meaning:'Some people recognize autism and ADHD in adulthood after years of compensating or being understood through only one diagnosis.',
+    example:'A person might find that a previous explanation describes attention difficulties but not all of their sensory or social experiences.',
+    research:'A qualitative study explored the experiences of six women who received both diagnoses in adulthood.',
+    nuance:'This small study provides individual perspectives, not population prevalence estimates or a template for every woman.',
+    reflection:'What parts of my experience remain difficult to explain, and what examples would help a clinician understand them?',
+    sources:[pubmed('39025117','Experiences of Women Diagnosed with Autism and ADHD in Adulthood','Qualitative research team',2024,'Qualitative study','Six late-diagnosed women')]
   }
 ];
 

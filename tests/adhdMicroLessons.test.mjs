@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ADHD_MICRO_LESSONS,dailyADHDLesson,researchBookmark} from '../src/adhdMicroLessons.js';
 
-test('daily lessons rotate for fifteen days before repeating',()=>{
+test('daily lessons rotate through every topic before repeating',()=>{
  const ids=Array.from({length:ADHD_MICRO_LESSONS.length+1},(_,i)=>dailyADHDLesson(new Date(Date.UTC(2026,11,20+i)).toISOString().slice(0,10)).id);
  assert.equal(ids[0],'emotion-regulation');
  assert.equal(new Set(ids.slice(0,-1)).size,ADHD_MICRO_LESSONS.length);
@@ -22,7 +22,7 @@ test('every lesson has a unique identifier, evidence context, and sourced readin
  }
 });
 test('requested concepts and women-focused lessons are explicitly present',()=>{
- for(const id of ['emotion-regulation','rejection','reward-anticipation','anhedonia','cycle','masking','late-diagnosis','relationships'])assert.ok(ADHD_MICRO_LESSONS.find(i=>i.id===id));
+ for(const id of ['emotion-regulation','rejection','reward-anticipation','anhedonia','cycle','masking','late-diagnosis','relationships','audhd','autistic-masking','audhd-women'])assert.ok(ADHD_MICRO_LESSONS.find(i=>i.id===id));
  assert.ok(ADHD_MICRO_LESSONS.filter(i=>i.group==='ADHD in Women').length>=4);
  assert.match(ADHD_MICRO_LESSONS.find(i=>i.id==='rejection').meaning,/not a standalone recognized diagnosis/);
 });

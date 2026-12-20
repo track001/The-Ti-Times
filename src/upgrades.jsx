@@ -130,7 +130,7 @@ export function FeedFreshness({ updated, feed }) {
 
   const collected = Date.parse(updated);
   const stale = Number.isFinite(collected) &&
-    Date.now() - collected > 6 * 3600000;
+    Date.now() - collected > 14 * 3600000;
 
   return (
     <div className="feed-freshness">

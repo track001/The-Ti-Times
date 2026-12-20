@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-20",
+  "status": "reviewed",
+  "items": [
+    {
+      "id": "43162152",
+      "title": "ADHD masking: foundational research questions to inform clinical practice",
+      "date": "2026-12-10",
+      "journal": "British Journal of Psychiatry",
+      "type": "Editorial",
+      "topic": "ADHD & masking",
+      "note": "A discussion of questions that research on ADHD masking needs to address, rather than a new clinical trial."
+    },
+    {
+      "id": "43123286",
+      "title": "From female adolescents to adult women: gender-related factors in the late diagnosis of autism spectrum disorder",
+      "date": "2026-12-02",
+      "journal": "Trends in Psychiatry and Psychotherapy",
+      "type": "Integrative review",
+      "topic": "Women & autism",
+      "note": "A review of 16 studies examined factors connected with later recognition in women. Evidence varies across settings."
+    },
+    {
+      "id": "43178052",
+      "title": "The effects of conscious camouflaging on first impressions and autism identification of autistic adults",
+      "date": "2026-11-23",
+      "journal": "Autism in Adulthood",
+      "type": "Research article",
+      "topic": "Autism & masking",
+      "note": "Examines whether intentional camouflaging changes first impressions and recognition; observed differences varied."
+    },
+    {
+      "id": "42454461",
+      "title": "Autism and autism features in a young adult ADHD population, gender differences and use of the RAADS-14",
+      "date": "2026-07-15",
+      "journal": "Irish Journal of Psychological Medicine",
+      "type": "Research article",
+      "topic": "ADHD & autism",
+      "note": "Examines overlap and gender differences in a specialist referral population. Findings are not population prevalence estimates."
+    }
+  ]
+}
