@@ -1696,3 +1696,5 @@ details.section-guide details{background:transparent!important;box-shadow:none!i
 /* Match the height of neighboring reading cards without truncating content. */
 .news-grid>.news-card.ti-reading-card{align-self:stretch;min-width:0;overflow-wrap:anywhere}
 .news-grid>.ti-reading-card>.ti-insight-details{margin-top:auto!important;padding-top:3px!important}
+
+.edition-category-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:5px 14px;margin:10px 0;padding:8px 0;border-top:1px solid #ffffff20}.edition-category-counts>div{display:flex;gap:8px;align-items:baseline;justify-content:space-between;min-width:0;font-size:.8rem}.edition-category-counts strong{font-variant-numeric:tabular-nums}

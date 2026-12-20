@@ -15,7 +15,8 @@ from pathlib import Path
 from edition_runs import edition_run_metadata
 from story_tools import cluster_articles, expand_stories
 from entertainment_tools import select_entertainment
-from article_quality import usable_summary, excerpt, recover_missing, digest_candidates
+from article_quality import usable_summary, excerpt, recover_missing
+from briefing_editorial import choose, LIMITS, SETTING
 
 
 # ============================================================
@@ -45,7 +46,7 @@ DOD_CUTOFF = NOW - dt.timedelta(days=30)
 SETTING_CUTOFF = NOW - dt.timedelta(days=180)
 
 def setting_topic(title):
-    return bool(re.search(r"routesett|route setting|hold shaping|climbing holds|climbing macros|climbing volumes|hold brands|flathold|secret holds|kilter grips|crux forged|teknik handholds", title or "", re.I))
+    return bool(SETTING.search(title or ''))
 
 
 # ============================================================
@@ -165,6 +166,10 @@ FEEDS = [
     ),
 
     # Finance and economics
+    ("Federal Reserve monetary policy", "Finance", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
+    ("Federal Reserve research notes", "Finance", "https://www.federalreserve.gov/feeds/feds_notes.xml"),
+    ("Bureau of Labor Statistics", "Finance", "https://www.bls.gov/feed/bls_latest.rss"),
+    ("Bureau of Economic Analysis", "Finance", "https://apps.bea.gov/rss/rss.xml"),
 
     (
         "Federal Reserve",
@@ -234,6 +239,10 @@ DISCOVERY_FEEDS = [
     ("Routesetting news", "Climbing", google_news_feed("(routesetting OR \"route setting\" OR routesetter OR \"hold shaping\" OR \"climbing holds\") (clinic OR technique OR competition OR design OR safety OR interview OR workshop) -hiring -jobs when:90d")),
     ("AI Breakthroughs", "AI & Emerging Technology", google_news_feed("(site:openai.com OR site:anthropic.com OR site:deepmind.google OR site:ai.meta.com OR site:mistral.ai OR site:arxiv.org) (AI OR model OR reasoning OR multimodal) (release OR research OR benchmark OR capability) when:30d")),
     ("AI Risks & alerts", "AI & Emerging Technology", google_news_feed("(site:cisa.gov OR site:nist.gov OR site:owasp.org OR site:aisi.gov.uk OR site:anthropic.com) (AI OR LLM) (vulnerability OR prompt injection OR safety OR advisory OR evaluation) when:30d")),
+    ("Cyber specialist reporting", "Cyber & Tech", google_news_feed("(site:securityweek.com OR site:darkreading.com OR site:therecord.media) (cybersecurity OR vulnerability OR malware OR breach OR encryption OR NIST OR privacy) when:21d")),
+    ("Computer engineering research", "Cyber & Tech", google_news_feed("(site:spectrum.ieee.org OR site:arstechnica.com OR site:theregister.com) (semiconductor OR architecture OR compiler OR network OR cryptography OR quantum OR Linux) when:21d")),
+    ("Consumer finance education", "Finance", google_news_feed("(site:investor.gov OR site:consumerfinance.gov OR site:consumer.ftc.gov) (saving OR investing OR credit OR retirement OR fraud OR budgeting) when:30d")),
+    ("Economic releases", "Finance", google_news_feed("(site:bls.gov OR site:bea.gov OR site:federalreserve.gov) (inflation OR GDP OR employment OR consumer spending OR rates) when:30d")),
     ("AI Leadership & benchmarks", "AI & Emerging Technology", google_news_feed("(site:artificialanalysis.ai OR site:lmarena.ai OR site:epoch.ai OR site:metr.org) (model OR benchmark OR evaluation OR ranking) when:30d")),
     ("AI Barriers & priorities", "AI & Emerging Technology", google_news_feed("(AI OR LLM) (inference cost OR compute OR hallucination OR energy OR reliability OR regulation OR data center) (site:ieee.org OR site:arxiv.org OR site:epoch.ai OR site:reuters.com) when:30d")),
     (
@@ -609,7 +618,7 @@ def collect_feed(feed):
                     "title": item.findtext("title"),
                     "url": item.findtext("link"),
                     "summary": item.findtext("description"),
-                    "published": item.findtext("pubDate"),
+                    "published": item.findtext("pubDate") or item.findtext("{http://purl.org/dc/elements/1.1/}date"),
                     "source": item.findtext("source")
                 })
 
@@ -754,56 +763,6 @@ def write_json(path, data):
 
 
 
-from defense_briefing import select_defense
-
-def briefing_pick(items, category, limit=5):
-    if category == 'DoD · Space & Cyber':
-        return select_defense(items, NOW, limit=limit)
-    if category == 'Entertainment':
-        return select_entertainment(items, limit=limit, now=NOW)
-    import re
-    from datetime import datetime, timezone
-    from email.utils import parsedate_to_datetime
-    routine = r'\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|weekly update|minor update|driver update)\b'
-    impact = r'\b(exploited|zero.day|breach|ransomware|critical|emergency|outage|recall|contract award|awarded|launch|mission|breakthrough|first ascent|world record|championship|major release|regulation|sanction|deadline|vulnerability|exploit|acquisition|benchmark|research|study|demonstrat\w*|architecture|prototype)\b'
-    topics = r'\b(space force|usspacecom|satellite|ground system|missile defense|cybersecurity|cisa|nist|pki|cryptograph\w*|network security|reverse engineering|malware|rmf|systems engineering|threat intelligence|climbing|bouldering|routesetting|olympic|competition|first ascent|v1[4-8]|5\\.1[45]|federal reserve|inflation|interest rate|monetary policy|consumer price|employment|jobs report|gdp|artificial intelligence|llm|nasa|spacecraft|airspace|aviation|aerospace|rocket|faa|launch|mission|vulnerabilit\\w*|exploit\\w*|encryption|security research)\b'
-    ranked=[]
-    seen=[]
-    for a in items:
-        title=a.get('title','')
-        if not title: continue
-        body=title+' '+str(a.get('summary',''))[:500]
-        if re.search(routine,title,re.I) and not re.search(r'\b(exploited|zero.day|critical|security advisory|emergency)\b',title,re.I): continue
-        raw=a.get('published') or a.get('date') or ''
-        try:
-            stamp=datetime.fromisoformat(raw.replace('Z','+00:00'))
-        except Exception:
-            try: stamp=parsedate_to_datetime(raw)
-            except Exception: continue
-        if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
-        age=(datetime.now(timezone.utc)-stamp).total_seconds()/86400
-        if age>14 or age < -1: continue
-        hits=len(re.findall(impact,title,re.I))
-        relevance=len(re.findall(topics,title,re.I))
-        research='arxiv' in str(a.get('source','')).lower()
-        score=hits*4+relevance*3+min(2,len(re.findall(topics,body,re.I)))+ (2 if research else 0)
-        if category == 'AI & Emerging Technology':
-            if re.search(r'\b(?:hiring|webinar|sponsored|discount|conference registration)\b',title,re.I): continue
-            if re.search(r'\b(?:AI|LLMs?|GPT|Gemini|Claude|model[s]?|benchmark|inference|machine learning|neural|reasoning|multimodal|agent[s]?)\b',title,re.I):
-                score+=5
-        if category == 'Finance' and re.search(r'\b(enforcement actions?|individual employee)\b',title,re.I): continue
-        if score<5: continue
-        ranked.append((score,stamp,a,research))
-    out=[]
-    papers=0
-    for score,stamp,a,research in sorted(ranked,key=lambda x:(x[0],x[1]),reverse=True):
-        words=set(re.findall(r'[a-z0-9]{3,}',a['title'].lower()))
-        if any(len(words & prior)/max(1,len(words | prior))>=.55 for prior in seen): continue
-        if research and papers>=2: continue
-        seen.append(words);out.append(a);papers+=int(research)
-        if len(out)>=limit: break
-    return out
-
 def update_news():
     results = []
     successes = 0
@@ -899,7 +858,7 @@ def update_news():
     # Second pass: consolidate different articles
     # reporting the same event.
 
-    recover_missing(raw_articles)
+    recover_missing(raw_articles, max_requests=48)
     articles = cluster_articles(raw_articles)
     for article in articles:
         if not usable_summary(article):
@@ -928,6 +887,7 @@ def update_news():
     ]
 
     category_counts = {}
+    lane_counts = {}
 
     for category in categories:
         category_items = [
@@ -935,11 +895,12 @@ def update_news():
             if item["category"] == category
         ]
 
-        limited = briefing_pick(digest_candidates(category_items), category, limit=20 if category in ('Cyber & Tech', 'Climbing') else 10 if category == 'Entertainment' else 8 if category == 'DoD · Space & Cyber' else 6)
+        limited = choose(category_items, category, NOW, limit=LIMITS[category])
 
         selected.extend(limited)
 
         category_counts[category] = len(limited)
+        lane_counts[category] = dict(__import__("collections").Counter(item.get("editorialLane", item.get("entertainmentLane", "General")) for item in limited))
 
     selected.sort(
         key=lambda item: (
@@ -985,6 +946,8 @@ def update_news():
         ),
 
         "categoryCounts": category_counts,
+        "editorialLaneCounts": lane_counts,
+        "editorialBudget": LIMITS,
 
         "retentionDays": WINDOW,
 

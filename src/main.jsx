@@ -1428,7 +1428,7 @@ function App() {
           <div style={{padding:'9px 12px'}}><small style={{display:'block',opacity:.8}}>Saved articles</small><strong style={{fontSize:23,fontVariantNumeric:'tabular-nums'}}>{getAccountSnapshot().user?saved.length:<span style={{fontSize:14}}>Sign in to save</span>}</strong></div>
         </div>
         <EditionRunStatus updated={updated}/>
-        <details className="edition-source-details"><summary>Sources & edition freshness</summary><FeedFreshness updated={updated} feed={feed}/></details>
+        <details className="edition-source-details"><summary>Sources & edition freshness</summary><FeedFreshness updated={updated} feed={feed}/><div className="edition-category-counts" aria-label="Stories by topic">{['Cyber & Tech','Climbing','DoD · Space & Cyber','AI & Emerging Technology','Space & Aviation','Finance','Entertainment'].map(category=><div key={category}><span>{category}</span><strong>{feed.filter(a=>a.category===category).length}</strong></div>)}</div><small className="muted">Counts reflect distinct news stories, not the number of source articles or separate learning and research resources.</small></details>
       </section>}
       
       {tab === 'Feed' && <RenewalBanner config={config} />}

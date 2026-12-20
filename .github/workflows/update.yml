@@ -10,6 +10,8 @@ on:
       - 'tests/test_career_feed.py'
       - 'public/data/career-leads.json'
       - 'scripts/update_feed.py'
+      - 'scripts/briefing_editorial.py'
+      - 'tests/test_briefing_editorial.py'
       - 'scripts/edition_runs.py'
       - 'scripts/neurodiversity_research.py'
       - 'tests/test_neurodiversity_research.py'

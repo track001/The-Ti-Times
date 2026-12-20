@@ -1,20 +1,18 @@
-import {selectDefense} from './defenseBriefing.js';
-// The collector already clusters sources and ranks topical stories. Avoid a second narrow headline whitelist.
-const limits={'Cyber & Tech':20,'Climbing':20,'AI & Emerging Technology':6,'Space & Aviation':6,'Finance':5,'Entertainment':8};
+// The backend applies topic balance, quality, and grouping. Do not impose a second headline whitelist.
+const limits={'Cyber & Tech':24,'Climbing':24,'DoD · Space & Cyber':10,'AI & Emerging Technology':10,'Space & Aviation':10,'Finance':10,'Entertainment':10};
+const noise=/\b(patch notes|changelog|hotfix|minor update|maintenance update|driver update|job board|job posting|job listing|climbing jobs weekly|now hiring|gear deals|best gloves|on this day in space|calorie diet|extreme diet|enforcement actions? with|termination of enforcement action)\b/i;
+const setting=/\b(routesett\w*|route setting|hold shaping|climbing holds|climbing macros|climbing volumes|hold brands|flathold|secret holds|kilter grips|crux forged|teknik handholds|setting team|setting clinic)\b/i;
 const urgent=/\b(exploit\w*|zero.day|critical|emergency|ransomware|breach|security directive|world record|first ascent|breakthrough)\b/i;
-const lowValue=/\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|minor update|driver update|job board|job posting|job listing|climbing jobs weekly|now hiring|gear deals|best gloves|on this day in space|calorie diet|enforcement actions? with (?:a |former )?employee|termination of enforcement action)\b/i;
-const words=t=>new Set((t.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(w=>!['the','and','for','with','from','over','after','through','that','into','using','attacks','hackers','critical','flaw','vulnerability','exploit','exploited','warns','flags'].includes(w)));
 export function curateBriefing(items,now=Date.now()){
- const articles=items.map(a=>a.category==='Gaming'?{...a,category:'Entertainment'}:a);
- const result=selectDefense(articles,now);
- const seenUrls=new Set(result.map(a=>a.url));
+ const rows=items.map(a=>a.category==='Gaming'?{...a,category:'Entertainment'}:a), result=[],seen=new Set();
  for(const [category,limit] of Object.entries(limits)){
-  const seen=[];let count=0;
-  const rows=articles.filter(a=>{const age=(now-Date.parse(a.published||a.date))/86400000;return a.category===category&&a.title&&a.url&&age>=-1&&age<=14&&!lowValue.test(a.title)}).sort((a,b)=>Number(urgent.test(b.title))-Number(urgent.test(a.title))||Date.parse(b.published||b.date)-Date.parse(a.published||a.date));
-  for(const a of rows){
-   const w=words(a.title);
-   if(seenUrls.has(a.url)||seen.some(s=>[...w].filter(x=>s.has(x)).length/Math.max(1,new Set([...w,...s]).size)>=.64))continue;
-   result.push(a);seen.push(w);seenUrls.add(a.url);if(++count>=limit)break;
+  let count=0;
+  for(const a of rows.filter(a=>a.category===category).sort((a,b)=>Number(urgent.test(b.title||''))-Number(urgent.test(a.title||''))||Date.parse(b.published||b.date)-Date.parse(a.published||a.date))){
+   const age=(now-Date.parse(a.published||a.date))/86400000;
+   const window=category==='Climbing'&&setting.test(a.title||'')?90:['Climbing','Finance','DoD · Space & Cyber'].includes(category)?30:category==='Entertainment'?14:21;
+   const key=a.url;
+   if(!a.title||!key||seen.has(key)||!Number.isFinite(age)||age< -1||age>window||noise.test(a.title))continue;
+   result.push(a);seen.add(key);if(++count===limit)break;
   }
  }
  return result;
