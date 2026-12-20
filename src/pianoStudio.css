@@ -48,3 +48,5 @@
 
 .piano-keyboard-scroll.single-octave .piano-keyboard{min-width:0;max-width:660px;margin:auto}
 .piano-keyboard-scroll.single-octave::after{display:none}
+
+.piano-sound-controls{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:2px 0 12px}.piano-sound-controls label{display:flex;align-items:center;gap:6px;font-size:12px}.piano-sound-controls input{accent-color:var(--piano-accent)}.piano-sound-controls small{font-size:12px;color:#c9c1cb}

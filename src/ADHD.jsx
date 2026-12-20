@@ -46,7 +46,7 @@ function WeeklyKitchen({date,saved,onSave}){
     <h4 className="adhd-recipe-title">{recipe.title}</h4><p>{recipe.description}</p>
     <p><strong>Key ingredients:</strong> {recipe.ingredients.join(', ')}</p>
     <p><strong>Serving idea:</strong> {recipe.serveWith}</p>
-    <div className="adhd-source-link"><a href={recipe.url} target="_blank" rel="noreferrer">View full recipe ↗</a><small>{recipe.source}</small></div>
+    <div className="adhd-source-link"><a href={recipe.url} target="_blank" rel="noreferrer">View full recipe</a><small>{recipe.source}</small></div>
    </article>
   })}</div>
  </section>
@@ -58,12 +58,12 @@ export default function ADHD({saved,onSave}){
  return <section className="adhd-page" aria-label="ADHD and OCD"><div className="adhd-page-heading"><Brain size={24} strokeWidth={1.5}/><div><h2>ADHD &amp; OCD</h2><p>Understanding how the two can interact, with everyday insights and practical ideas.</p></div></div>
  <ADHDMicroLessons key={date} date={date} saved={saved} onSave={onSave}/>
  <RechargeCheckIn key={auth.user?.id||'guest'}/>
- <section className="adhd-panel adhd-reads adhd-coffee"><div className="adhd-heading"><div><h3><BookOpen size={19}/> Over coffee</h3><p>Three short reads: understanding both conditions, everyday life and a community perspective.</p></div><a href="https://www.reddit.com/r/ADHD/" target="_blank" rel="noreferrer">r/ADHD ↗</a></div>
+ <section className="adhd-panel adhd-reads adhd-coffee"><div className="adhd-heading"><div><h3><BookOpen size={19}/> Over coffee</h3><p>Three short reads: understanding both conditions, everyday life and a community perspective.</p></div><a href="https://www.reddit.com/r/ADHD/" target="_blank" rel="noreferrer">r/ADHD</a></div>
  <div className="adhd-reads-grid">{reads.map((item,index)=>{const starred=saved.some(x=>sameDeskURL(x.url,item.url));return <article className={'adhd-read'+(index===0?' adhd-lead-read':'')} key={item.url}>
   <div className="adhd-heading"><small>{item.readingKind==='community'?(item.archived?'Community archive':'Community discussion'):item.topic} · {item.source}</small><button type="button" aria-label={starred?'Remove saved article':'Save article'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button></div>
   <a className="adhd-read-title" href={item.url} target="_blank" rel="noreferrer">{displayTitle(item.headline||item.title)}</a><p>{item.summary||'A discussion from the ADHD community about everyday strategies.'}</p>
   {item.tip&&<div className="adhd-coffee-tip"><strong>Something to keep in mind</strong><p>{item.tip}</p></div>}
-  {item.readingKind==='community'?<small>Personal experiences, not clinical guidance.{item.published?' · '+item.published.slice(0,10):''}</small>:<div className="adhd-source-link"><a href={item.url} target="_blank" rel="noreferrer">Read the {item.perspective?'personal account':'original article'} ↗</a>{item.perspective&&<small>{item.perspective}</small>}</div>}
+  {item.readingKind==='community'?<small>Personal experiences, not clinical guidance.{item.published?' · '+item.published.slice(0,10):''}</small>:<div className="adhd-source-link"><a href={item.url} target="_blank" rel="noreferrer">Read the {item.perspective?'personal account':'original article'}</a>{item.perspective&&<small>{item.perspective}</small>}</div>}
   </article>})}</div><p className="adhd-muted">{peer.archived?(status==='checking'?'Checking for a recent community discussion.':'No recent suitable Reddit post available. An archived discussion is shown instead.'):(status==='cached'?'Recent discussion from the last available public feed.':'Recent discussion from the public subreddit feed.')} These are educational reads, not individual treatment instructions.</p></section>
  {auth.user?<DailyCheckIn key={auth.user.id} userId={auth.user.id}/>:<section className="adhd-panel adhd-signin"><div><h3>Daily check-in</h3><p>Sign in to access your existing private, device-local tracker.</p></div><button type="button" onClick={()=>signIn()}>Sign in with Google</button></section>}
  <WeeklyKitchen date={date} saved={saved} onSave={onSave}/>

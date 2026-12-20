@@ -7,9 +7,40 @@ const black=n=>[1,3,6,8,10].includes(mod(n));
 const formatNotes=notes=>notes.map(noteName).join(', ');
 
 function soundEngine(){
-  let context=null,bus=null,volume=.55;
+  let context=null,bus=null,volume=.75,resuming=null,mediaMode=false;
+  const media=new Map();
+  const samples=new Map();
+  function sample(midi){
+    if(samples.has(midi))return samples.get(midi);
+    const rate=22050,length=Math.round(rate*1.35),buffer=new ArrayBuffer(44+length*2),v=new DataView(buffer);
+    const s=(offset,value)=>[...value].forEach((c,i)=>v.setUint8(offset+i,c.charCodeAt(0)));
+    s(0,'RIFF');v.setUint32(4,36+length*2,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,length*2,true);
+    for(let i=0;i<length;i++){const t=i/rate,f=2*Math.PI*frequency(midi)*t,env=Math.min(1,t/.012)*Math.exp(-3.6*t)*Math.min(1,(length-i)/400);v.setInt16(44+2*i,Math.round(19000*env*(.8*Math.sin(f)+.14*Math.sin(2*f)+.06*Math.sin(3*f))),true);}
+    const url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));samples.set(midi,url);return url;
+  }
+  function startMedia(midi,id){
+    const audio=new Audio(sample(midi));audio.volume=volume;media.set(id,audio);
+    audio.addEventListener('ended',()=>{if(media.get(id)===audio)media.delete(id);},{once:true});
+    return audio.play().catch(e=>{media.delete(id);throw e;});
+  }
+  function setPlaybackSession(){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}}
+  function unlock(){
+    setPlaybackSession();
+    if(!context||context.state==='closed'){
+      const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is unavailable. Try compatibility audio.');
+      context=new C();bus=context.createGain();bus.gain.value=volume*.60;bus.connect(context.destination);
+    }
+    if(context.state==='running')return Promise.resolve();
+    if(!resuming){
+      // Call resume directly in the tap/click handler, including iOS interrupted state.
+      const ctx=context;let timeout;
+      resuming=Promise.race([ctx.resume(),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Sound is blocked. Tap Test Sound or try compatibility audio.')),1800);})]).then(()=>{if(ctx.state!=='running')throw Error('Audio is interrupted. Tap Test Sound again.');}).finally(()=>{clearTimeout(timeout);resuming=null;});
+    }
+    return resuming;
+  }
   const voices=new Map();
   function release(id){
+    const a=media.get(id);if(a){a.pause();media.delete(id);}
     const v=voices.get(id);if(!v)return;
     voices.delete(id);
     const t=context.currentTime;v.gain.gain.cancelAndHoldAtTime?.(t);
@@ -18,11 +49,8 @@ function soundEngine(){
     v.osc.forEach(o=>{try{o.stop(t+.22)}catch{}});
   }
   async function start(midi,id){
-    if(!context){
-      const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Audio is not supported in this browser.');
-      context=new C();bus=context.createGain();bus.gain.value=volume*.30;bus.connect(context.destination);
-    }
-    if(context.state==='suspended')await context.resume();
+    if(mediaMode){setPlaybackSession();return startMedia(midi,id);}
+    await unlock();
     if(voices.has(id))release(id);
     if(voices.size>=24)release(voices.keys().next().value);
     const t=context.currentTime,f=frequency(midi),gain=context.createGain(),osc=[];
@@ -33,26 +61,27 @@ function soundEngine(){
     }
     voices.set(id,{gain,osc});
   }
-  return {start,release,stop(){[...voices.keys()].forEach(release);},volume(value){volume=value;if(bus)bus.gain.setTargetAtTime(value*.30,context.currentTime,.03);},close(){this.stop();if(context&&context.state!=='closed')context.close().catch(()=>{});}};
+  return {start,release,stop(){[...voices.keys(),...media.keys()].forEach(release);},mode(value){mediaMode=value;},volume(value){volume=value;if(bus&&context.state!=='closed')bus.gain.setTargetAtTime(value*.60,context.currentTime,.03);for(const a of media.values())a.volume=value;},close(){this.stop();if(context&&context.state!=='closed')context.close().catch(()=>{});for(const url of samples.values())URL.revokeObjectURL(url);samples.clear();}};
 }
 export default function PianoStudio(){
   const [span,setSpan]=useState(()=>window.matchMedia('(max-width: 700px)').matches?1:2);
   const [octave,setOctave]=useState(4),[root,setRoot]=useState('C'),[mode,setMode]=useState('major'),[chordRoot,setChordRoot]=useState('C'),[chordType,setChordType]=useState('Major');
-  const [pressed,setPressed]=useState([]),[last,setLast]=useState(null),[volume,setVolume]=useState(.55),[capture,setCapture]=useState(false),[notes,setNotes]=useState([]),[error,setError]=useState(''),[playing,setPlaying]=useState(false),[copied,setCopied]=useState(false),[quiz,setQuiz]=useState(null),[quizResult,setQuizResult]=useState('');
+  const [pressed,setPressed]=useState([]),[last,setLast]=useState(null),[volume,setVolume]=useState(.75),[compatibility,setCompatibility]=useState(false),[soundStatus,setSoundStatus]=useState('Tap a key or Test Sound.'),[capture,setCapture]=useState(false),[notes,setNotes]=useState([]),[error,setError]=useState(''),[playing,setPlaying]=useState(false),[copied,setCopied]=useState(false),[quiz,setQuiz]=useState(null),[quizResult,setQuizResult]=useState('');
   const engine=useRef(null),held=useRef(new Map()),timers=useRef([]),generation=useRef(0),state=useRef({}),counter=useRef(0);
-  state.current={octave,capture,quiz,volume,span};
+  state.current={octave,capture,quiz,volume,span,compatibility};
   const base=12*(octave+1),all=Array.from({length:span*12+1},(_,i)=>base+i),whites=all.filter(n=>!black(n)),blacks=all.filter(black);
   const chosenScale=scale(root,mode,octave),scalePitches=new Set(chosenScale.map(n=>mod(n.midi)));
   const chordLabels=chordTones(chordRoot,chordType,octave),chordNotes=chordLabels.map(n=>n.midi);
   function updatePressed(){setPressed([...held.current.values()]);}
-  function strike(midi,id,record=false,hidden=false){
+  function strike(midi,id,record=false,hidden=false,duration=0){
     if(held.current.has(id))return;
     held.current.set(id,hidden?null:midi);updatePressed();if(!hidden)setLast(midi);
     if(record&&state.current.capture){setCopied(false);setNotes(old=>[...old.slice(-63),midi]);}
     if(record&&state.current.quiz){setQuizResult(mod(midi)===mod(state.current.quiz.midi)?'Correct: '+noteName(state.current.quiz.midi)+'.':'Not quite. Listen again, then try another key.');}
     if(!engine.current)engine.current=soundEngine();
-    engine.current.volume(state.current.volume);
-    engine.current.start(midi,id).then(()=>{if(!held.current.has(id))engine.current?.release(id);}).catch(e=>{setError(e.message||'Could not start audio.');held.current.delete(id);updatePressed();});
+    const audio=engine.current;audio.mode(state.current.compatibility);audio.volume(state.current.volume);
+    setError('');
+    audio.start(midi,id).then(()=>{if(engine.current!==audio){audio.release(id);return;}setSoundStatus(state.current.volume===0?'Piano volume is muted.':'Audio started.');if(!held.current.has(id))audio.release(id);else if(duration)later(()=>release(id),duration);}).catch(()=>{setSoundStatus('Sound unavailable');setError('Tap Test Sound again, enable compatibility audio, or open this page directly in Safari.');held.current.delete(id);updatePressed();});
   }
   function release(id){held.current.delete(id);engine.current?.release(id);updatePressed();}
   function stop(){
@@ -78,7 +107,8 @@ export default function PianoStudio(){
     return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',blur);generation.current++;timers.current.forEach(clearTimeout);held.current.clear();engine.current?.close();engine.current=null;};
   },[]);
   useEffect(()=>{engine.current?.volume(volume);},[volume]);
-  function pointerProps(midi){return {onPointerDown:e=>{e.preventDefault();e.currentTarget.setPointerCapture?.(e.pointerId);strike(midi,'pointer-'+e.pointerId,true);},onPointerUp:e=>release('pointer-'+e.pointerId),onPointerCancel:e=>release('pointer-'+e.pointerId),onLostPointerCapture:e=>release('pointer-'+e.pointerId),onClick:e=>{if(e.detail===0){const id='click-'+(++counter.current);strike(midi,id,true);later(()=>release(id),380);}}};}
+  function tap(midi,record=true){const id='tap-'+(++counter.current);strike(midi,id,record,false,500);}
+  function pointerProps(midi){return {onPointerDown:e=>{if(e.pointerType!=='mouse')return;e.preventDefault();e.currentTarget.setPointerCapture?.(e.pointerId);strike(midi,'pointer-'+e.pointerId,true);},onPointerUp:e=>{if(e.pointerType==='mouse')release('pointer-'+e.pointerId);else tap(midi);},onPointerCancel:e=>release('pointer-'+e.pointerId),onLostPointerCapture:e=>release('pointer-'+e.pointerId),onClick:e=>{if(e.detail===0)tap(midi);}};}
   function keyButton(midi,isBlack,index){
     const x=all.indexOf(midi),classes=['piano-key',isBlack?'black':'white',pressed.includes(midi)?'sounding':'',scalePitches.has(mod(midi))?'in-scale':''].join(' ');
     return <button key={midi} type="button" className={classes} aria-label={noteName(midi)} aria-pressed={pressed.includes(midi)} style={isBlack?{width:(.62/whites.length*100)+'%',left:`${whites.filter(w=>w<midi).length/whites.length*100}%`}:undefined} {...pointerProps(midi)}><span>{noteName(midi)}</span>{KEYMAP[x]&&<kbd>{KEYMAP[x].toUpperCase()}</kbd>}</button>;
@@ -90,8 +120,10 @@ export default function PianoStudio(){
     <header className="piano-heading"><div><h1>Piano</h1><p>Find notes by ear, sketch a melody, or learn how chords and keys work.</p></div><Music2 size={28} aria-hidden="true"/></header>
     <div className="piano-card">
       <div className="piano-controls"><label>Starting octave<select value={octave} onChange={e=>{stop();setOctave(+e.target.value);}}>{[2,3,4,5].map(n=><option key={n} value={n}>C{n}</option>)}</select></label><label>Keyboard range<select value={span} onChange={e=>{stop();setSpan(+e.target.value);}}><option value={1}>1 octave</option><option value={2}>2 octaves</option></select></label><label className="piano-volume"><Volume2 size={16}/> Volume <input aria-label="Piano volume" type="range" min="0" max="1" step=".05" value={volume} onChange={e=>setVolume(+e.target.value)}/></label><div className="piano-last"><small>Last note</small><strong>{last===null?'None':noteName(last)}</strong>{last!==null&&<small>{frequency(last).toFixed(1)} Hz</small>}</div><button type="button" onClick={stop}><Square size={14}/> Stop</button></div>
+      <div className="piano-sound-controls"><button type="button" onClick={()=>{stop();tap(69,false);}}><Volume2 size={15}/> Test Sound</button><label><input type="checkbox" checked={compatibility} onChange={e=>{stop();setCompatibility(e.target.checked);setError('');setSoundStatus('Tap Test Sound to try this audio mode.');}}/> Compatibility Audio</label><small role="status">{soundStatus}</small></div>
       <div className={'piano-keyboard-scroll'+(span===1?' single-octave':'')}><div className="piano-keyboard"><div className="piano-whites">{whites.map((n,i)=>keyButton(n,false,i))}</div>{blacks.map((n,i)=>keyButton(n,true,i))}</div></div>
       <p className="piano-tip"><Keyboard size={15}/> Tap keys or use your computer keyboard (A, W, S, E, D, F, T, G, and so on). Pink dots mark notes in the selected key.</p>
+      {compatibility&&<p className="piano-tip">Uses your browser’s media playback. If sound is still muted, check the device’s silent mode, audio output, or open in Safari.</p>}
       {error&&<p role="alert" className="piano-error">{error}</p>}
       <div className="piano-note-pad"><div><h2>Note Sketchpad</h2><p>Capture the notes you play in order. Replay them, or copy the note names for later.</p></div><label className="piano-capture"><input type="checkbox" checked={capture} onChange={e=>{setCapture(e.target.checked);setCopied(false);}}/> Capture Notes</label>
         <div className="piano-note-list" aria-live="polite">{notes.length?notes.map((n,i)=><span key={i}>{noteName(n)}</span>):<span className="piano-empty">{capture?'Play a note to start capturing.':'Turn on Capture Notes and start playing.'}</span>}</div>
