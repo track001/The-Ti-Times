@@ -15,7 +15,7 @@ const tools=[
  ['dictionary','Word finder','Describe a forgotten word, or find synonyms, rhymes, and antonyms.',BookOpen,lazy(online,'WordFinder'),'Writing & research','onelook reverse dictionary thesaurus vocabulary spelling word meaning'],
  ['articles','Open article finder','Find authorized free copies of research and related reporting.',Newspaper,lazy(online,'OpenArticles'),'Writing & research','open access research paper article title doi public source news'],
  ['markdown','Markdown editor','Draft formatted notes with a live preview, then save Markdown or HTML.',Code2,lazy(utils,'MarkdownTool'),'Writing & research','md readme github notes html formatting'],
- ['latex','LaTeX math editor','Write equations, preview the notation, and export LaTeX source.',Sigma,lazy(utils,'LatexTool'),'Writing & research','tex math formula equation notation mathematical'],
+ ['latex','LaTeX math editor','Preview equations, edit TeX documents, or open a project in Overleaf.',Sigma,lazy(utils,'LatexTool'),'Writing & research','tex math formula equation notation mathematical overleaf document compile'],
  ['json','JSON formatter','Format messy JSON, check its validity, or minify an API response.',Braces,lazy(utils,'JSONTool'),'Everyday utilities','json validate validator formatter minify pretty print api response'],
  ['password','Password generator','Generate strong random passwords locally, without uploading them.',KeyRound,lazy(utils,'PasswordTool'),'Everyday utilities','password passcode random secure credential'],
  ['units','Unit converter','Convert measurements, temperatures, data sizes, and more.',Calculator,lazy(utils,'UnitTool'),'Everyday utilities','metric imperial feet meters inches pounds kilograms celsius fahrenheit bytes distance speed'],

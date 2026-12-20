@@ -4,26 +4,34 @@ import json
 import re
 import time
 import zipfile
+from urllib.parse import parse_qs
 from pathlib import Path
 from playwright.sync_api import expect
 
 def check_toolbelt(browser,url,check_width):
+    camera = "The-Solafliy-Times" in url
+    job_title = "Electrical Engineer" if camera else "Cyber Engineer"
+    overleaf_posts=[]
     user={"id":"00000000-0000-4000-8000-000000000001","email":"toolbelt-fixture@example.test"}
     claims=base64.urlsafe_b64encode(json.dumps({"exp":int(time.time())+3600}).encode()).decode()
     session={"access_token":"fixture."+claims+".fixture","user":user}
     rows={}
     uploaded={}
     context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce",accept_downloads=True)
-    context.add_init_script("sessionStorage.setItem("+json.dumps("newspaper-session:ti")+","+json.dumps(json.dumps(session))+")")
+    context.add_init_script("sessionStorage.setItem("+json.dumps("newspaper-session:solafliy" if camera else "newspaper-session:ti")+","+json.dumps(json.dumps(session))+")")
     cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, DELETE, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer, x-upsert"}
     def mock(route):
         r=route.request
         if r.method=="OPTIONS":
             route.fulfill(status=204,headers=cors)
+        elif r.url=="https://www.overleaf.com/docs":
+            assert r.method=="POST", r.method
+            overleaf_posts.append(parse_qs(r.post_data)["snip"][0])
+            route.fulfill(status=200,body="<html>Overleaf import fixture</html>",content_type="text/html")
         elif "api.datamuse.com/words" in r.url:
             route.fulfill(json=[{"word":"nostalgia","defs":["n\tlonging for the past"]}],headers=cors)
         elif "boards-api.greenhouse.io" in r.url:
-            route.fulfill(json={"jobs":[{"title":"Cyber Engineer","location":{"name":"Colorado Springs"},"absolute_url":"https://example.test/fixture-job","updated_at":"2026-12-20"}]},headers=cors)
+            route.fulfill(json={"jobs":[{"title":job_title,"location":{"name":"Colorado Springs"},"absolute_url":"https://example.test/fixture-job","updated_at":"2026-12-20"}]},headers=cors)
         elif "www.ebi.ac.uk/europepmc" in r.url:
             route.fulfill(json={"resultList":{"result":[{"title":"Fixture open article","isOpenAccess":"Y","pmcid":"PMC1234","authorString":"Researcher","pubYear":"2026"}]}},headers=cors)
         elif "newspaper-toolbelt-recipe" in r.url:
@@ -56,6 +64,8 @@ def check_toolbelt(browser,url,check_width):
         else: route.abort()
     context.route("https://**/*",mock)
     context.route("**/data/careers.json*",lambda r:r.fulfill(json={"updated":"2026-12-20T12:00:00Z","jobs":[]}))
+    if camera:
+        context.route("**/data/edition.json?refresh=*",lambda r:r.fulfill(json={"updated":"2026-12-20T12:00:00Z","careerFeed":{"jobs":[]}}))
     page=context.new_page();page.set_default_timeout(15000)
     try:
         page.goto(url,wait_until="domcontentloaded")
@@ -84,6 +94,8 @@ def check_toolbelt(browser,url,check_width):
         search.fill("pdf to docx")
         expect(tb.get_by_role("button",name=re.compile("^File converter"))).to_be_visible()
         expect(tb.get_by_role("button",name=re.compile("^Live television"))).to_have_count(0)
+        search.fill("overleaf")
+        expect(tb.get_by_role("button",name=re.compile("^LaTeX math editor"))).to_be_visible()
         search.fill("first2apply")
         expect(tb.locator(".tb-tool")).to_have_count(1)
         expect(tb.get_by_role("button",name=re.compile("^Job watch"))).to_be_visible()
@@ -112,6 +124,28 @@ def check_toolbelt(browser,url,check_width):
         choose("JSON formatter");tb.get_by_role("textbox",name="JSON",exact=True).fill('{"a":1}');tb.get_by_role("button",name="Validate and format").click();expect(tb.get_by_role("textbox",name="JSON",exact=True)).to_have_value('{\n  "a": 1\n}')
         choose("Markdown editor");tb.get_by_label("Markdown source").fill("**Fixture bold**");expect(tb.locator(".tb-preview strong")).to_contain_text("Fixture bold")
         choose("LaTeX math editor");expect(tb.locator(".katex")).to_be_visible()
+        tb.get_by_label("LaTeX expression").fill(r"V=IR")
+        source=get_download("Download main.tex").decode()
+        assert r"\documentclass" in source and "V=IR" in source and r"\end{document}" in source
+        assert not overleaf_posts, "Source must stay local until the user opens Overleaf"
+        with context.expect_page() as new_tab:
+            tb.get_by_role("button",name="Open in Overleaf",exact=True).click()
+        popup=new_tab.value
+        popup.wait_for_load_state("domcontentloaded")
+        assert len(overleaf_posts)==1 and overleaf_posts[0].replace("\r\n","\n")==source, overleaf_posts
+        popup.close()
+        tb.get_by_role("button",name="Full document",exact=True).click()
+        doc=tb.get_by_label("Document source")
+        expect(doc).to_have_value(source)
+        custom=source.replace("V=IR","E=mc^2")
+        doc.fill(custom)
+        assert get_download("Download main.tex").decode()==custom
+        with context.expect_page() as new_tab:
+            tb.get_by_role("button",name="Open in Overleaf",exact=True).click()
+        popup=new_tab.value
+        popup.wait_for_load_state("domcontentloaded")
+        assert overleaf_posts[-1].replace("\r\n","\n")==custom
+        popup.close()
         choose("Word editor");tb.get_by_role("textbox",name="Document editor").fill("Fixture document created in Toolbelt");docx=get_download("Download DOCX")
         import io
         with zipfile.ZipFile(io.BytesIO(docx)) as z: assert b"Fixture document created in Toolbelt" in z.read("word/document.xml")
@@ -138,7 +172,7 @@ def check_toolbelt(browser,url,check_width):
         page.once("dialog",lambda d:d.accept());tb.get_by_role("button",name="Delete and revoke").click();expect(tb.get_by_role("button",name="Delete and revoke")).to_have_count(0);assert not uploaded
         choose("Word finder");tb.get_by_label("Word or description").fill("longing for the past");tb.get_by_role("button",name="Find words").click();expect(tb.get_by_text("nostalgia",exact=True)).to_be_visible()
         choose("Recipe reader");tb.get_by_label("Recipe URL").fill("https://www.recipetineats.com/rice/");tb.get_by_role("button",name="Extract recipe",exact=True).click();expect(tb.get_by_text("1 cup rice",exact=True)).to_be_visible();expect(tb.get_by_text("Cook rice",exact=True)).to_be_visible()
-        choose("Job watch");expect(tb.get_by_text("Cyber Engineer",exact=True).first).to_be_visible(timeout=30000);expect(tb.get_by_text(re.compile("Live boards reached: 13/13"))).to_be_visible()
+        choose("Job watch");expect(tb.get_by_text(job_title,exact=True).first).to_be_visible(timeout=30000);expect(tb.get_by_text(re.compile("Live boards reached: 13/13"))).to_be_visible()
         choose("Open article finder");tb.get_by_label("Article title or DOI").fill("Fixture open article");tb.get_by_role("button",name="Find open articles").click();expect(tb.get_by_text("Fixture open article",exact=True)).to_be_visible()
         choose("Live television");tb.get_by_role("button",name=re.compile("^DW English")).click();expect(tb.locator("video")).to_be_visible()
         check_width(page,"390px TV tool")

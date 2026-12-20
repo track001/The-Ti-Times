@@ -23,3 +23,12 @@ export const TV_CHANNELS=[
  {name:'NHK World Japan',country:'Japan',language:'English',url:'https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8',source:'https://www3.nhk.or.jp/nhkworld/en/live/'},
  {name:'Al Jazeera English',country:'Qatar',language:'English',url:'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8',source:'https://www.aljazeera.com/live'}
 ];
+
+// Provide a compilable single-file document for the official Overleaf import form.
+export function latexDocument(expression,display=true){
+ const original=String(expression??'');
+ // Do not add a second document preamble if a complete document was pasted.
+ if(/\\documentclass\b/.test(original)&&/\\begin\s*\{document\}/.test(original))return original;
+ const math=display?'\\[\n'+original+'\n\\]':'\\('+original+'\\)';
+ return '\\documentclass[11pt]{article}\n\\usepackage{amsmath,amssymb}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n'+math+'\n\\end{document}\n';
+}

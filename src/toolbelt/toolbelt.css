@@ -2,3 +2,5 @@
 @media(max-width:600px){.tb-grid2{grid-template-columns:1fr;gap:0}.tb-workspace{padding:9px}.tb-shell button{min-height:44px}.tb-actions>button{flex:1 1 auto}.tb-tool-grid{grid-template-columns:1fr}.tb-shell .tb-tool{min-height:78px}.tb-head{align-items:flex-start}.tb-pdf-preview canvas{max-height:460px}.tb-results{max-height:520px}}
 
 .tb-search{display:flex;align-items:flex-end;gap:8px;min-width:0}.tb-search .tb-field{flex:1;min-width:0;margin-bottom:8px}.tb-search>button{flex:none;margin-bottom:8px}.tb-workspace-head h3{scroll-margin-top:100px}.tb-tool-copy strong{line-height:1.35}.tb-recipe .tb-check{align-items:flex-start}
+
+.tb-overleaf{margin-top:18px}.tb-overleaf h4{margin:0 0 6px}.tb-overleaf form{margin:10px 0}.tb-overleaf input[type=hidden]{display:none}

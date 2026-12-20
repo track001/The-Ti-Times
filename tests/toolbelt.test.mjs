@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {PDFDocument,StandardFonts} from 'pdf-lib';
-import {convertUnits,parsePages,password,findRecipe,cleanRecipe,jobMatches,normalizeJobs,safeHttps,TV_CHANNELS} from '../src/toolbelt/logic.js';
+import {convertUnits,parsePages,password,findRecipe,cleanRecipe,jobMatches,normalizeJobs,safeHttps,TV_CHANNELS,latexDocument} from '../src/toolbelt/logic.js';
 import {extractRecipe,recipeURL,retrieveRecipe} from '../supabase/functions/newspaper-toolbelt-recipe/recipe.mjs';
 test('page extraction validates ranges and preserves requested order',()=>{assert.deepEqual(parsePages('3, 1-2, 3',4),[2,0,1]);for(const x of ['0','3-1','2-5','a',''])assert.throws(()=>parsePages(x,4))});
 test('conversion units cover exact values and temperature bounds',()=>{assert.equal(convertUnits('Length',1,'in','cm'),2.54);assert.equal(convertUnits('Temperature',212,'F','C'),100);assert.equal(convertUnits('Data',1,'MiB','B'),1048576);assert.throws(()=>convertUnits('Temperature',-1,'K','C'))});
@@ -9,3 +9,12 @@ test('nested recipe data produces ingredients and instructions',()=>{const value
 test('recipe URL fetch is bounded, rejects external redirects and credentials',async()=>{assert.equal(recipeURL('https://www.recipetineats.com/chicken/?secret=123').href,'https://www.recipetineats.com/chicken/');for(const u of ['http://www.recipetineats.com/a','https://localhost/a','https://www.recipetineats.com.evil.test/a','https://user@www.recipetineats.com/a','https://www.recipetineats.com:8080/a'])assert.equal(recipeURL(u),null);const r=await retrieveRecipe('https://www.recipetineats.com/chicken/',async()=>new Response(null,{status:302,headers:{location:'https://127.0.0.1/'}}));assert.match(r.error,/outside/);const ok=await retrieveRecipe('https://www.recipetineats.com/chicken/',async()=>new Response('<script type="application/ld+json">'+JSON.stringify(recipe)+'</script>',{headers:{'content-type':'text/html'}}));assert.equal(ok.recipe.name,'Test meal')});
 test('job filtering deduplicates without accepting unsafe URLs',()=>{const row={title:'Junior Cyber Engineer',company:'Fixture',location:'Colorado Springs',url:'https://example.com/job?utm_source=a'};assert.equal(jobMatches(row,'cyber engineer','colorado'),true);assert.equal(jobMatches(row,'piano','colorado'),false);assert.equal(normalizeJobs([row,{...row,url:'https://example.com/job'},{...row,url:'javascript:alert(1)'}]).length,1);assert.equal(safeHttps('http://example.com'),null);assert.ok(TV_CHANNELS.every(c=>safeHttps(c.url)&&safeHttps(c.source)))});
 test('PDF operations produce valid output via pinned library',async()=>{const d=await PDFDocument.create(),font=await d.embedFont(StandardFonts.Helvetica);d.addPage().drawText('Fixture test',{font});d.addPage();const bytes=await d.save();const reread=await PDFDocument.load(bytes);assert.equal(reread.getPageCount(),2);const next=await PDFDocument.create();for(const p of await next.copyPages(reread,parsePages('2',2)))next.addPage(p);assert.equal((await PDFDocument.load(await next.save())).getPageCount(),1)});
+
+test('Overleaf exports a compilable math document and preserves complete TeX',()=>{
+ const eq=String.raw`V=IR`, doc=latexDocument(eq);
+ assert.ok(doc.startsWith(String.raw`\documentclass`));
+ assert.ok(doc.includes(String.raw`\begin{document}`));
+ assert.ok(doc.includes('\\[\nV=IR\n\\]'));
+ assert.ok(latexDocument(eq,false).includes(String.raw`\(V=IR\)`));
+ assert.equal(latexDocument(doc),doc);
+});
