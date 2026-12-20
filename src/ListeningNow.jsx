@@ -1,70 +1,137 @@
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
-import {Music2,Play,ChevronDown,ExternalLink,Pause,RefreshCw} from 'lucide-react';
-import {subscribeAccount,getAccountSnapshot,loadListeningPicks,canEditListeningPicks,saveListeningPicks} from './accountStorage.js';
-import {publicEntries,parseDrafts} from './listeningLogic.js';
+import {subscribeAccount,getAccountSnapshot,loadListeningPicks,canEditListeningPicks,saveListeningPicks,lookupMusicMetadata} from './accountStorage.js';
+import {publicEntries,parseDrafts,parseLink} from './listeningLogic.js';
 import './listeningNow.css';
+const paths={
+ Music2:<><path d="M9 18V5l12-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></>,
+ Play:<path d="m8 5 12 7-12 7z"/>,
+ Close:<path d="m6 6 12 12M18 6 6 18"/>,
+ ChevronDown:<path d="m6 9 6 6 6-6"/>,
+ ExternalLink:<><path d="M13 5h6v6m0-6-9 9"/><path d="M19 13v6H5V5h6"/></>,
+ RefreshCw:<><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 10a7 7 0 0 1 12-5l3 3M4 16l3 3a7 7 0 0 0 12-5"/></>
+};
+const icon=name=>({size=16,...props})=><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
+const Music2=icon('Music2'),Play=icon('Play'),Close=icon('Close'),ChevronDown=icon('ChevronDown'),ExternalLink=icon('ExternalLink'),RefreshCw=icon('RefreshCw');
 
 export default function ListeningNow({person,accent}){
-  const account=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
-  const owner=account.user?.id;
-  const [row,setRow]=useState(null),[loadError,setLoadError]=useState(false),[allowed,setAllowed]=useState(false);
-  const [open,setOpen]=useState(false),[active,setActive]=useState(null),[drafts,setDrafts]=useState(null),[version,setVersion]=useState(0),[saving,setSaving]=useState(false),[message,setMessage]=useState('');
-  const mounted=useRef(false), serial=useRef(0),currentOwner=useRef(owner);
-  currentOwner.current=owner;
-  async function refresh(){
-    const id=++serial.current;
-    try{const next=await loadListeningPicks();if(mounted.current&&serial.current===id){setRow(next);setLoadError(false);}}
-    catch{if(mounted.current&&serial.current===id)setLoadError(true);}
-  }
-  useEffect(()=>{
-    mounted.current=true;refresh();
-    const update=()=>{if(document.visibilityState==='visible')refresh();};
-    window.addEventListener('focus',update);const timer=setInterval(update,60000);
-    return()=>{mounted.current=false;serial.current++;clearInterval(timer);window.removeEventListener('focus',update);};
-  },[]);
-  useEffect(()=>{
-    let live=true;setAllowed(false);setDrafts(null);setMessage('');
-    if(owner)canEditListeningPicks().then(ok=>{if(live)setAllowed(ok===true);}).catch(()=>{});
-    return()=>{live=false;};
-  },[owner]);
-  const entries=publicEntries(row);
-  const selected=entries.find(e=>e.key===active);
-  const label=(e,i)=>e.label||e.provider+' pick '+(i+1);
-  function edit(){
-    if(!row||!allowed)return;
-    setVersion(row.version);setDrafts(Array.from({length:3},(_,i)=>({link:entries[i]?.href||'',label:entries[i]?.label||''})));setMessage('');setOpen(true);setActive(null);
-  }
-  function change(i,field,value){setDrafts(old=>old.map((d,j)=>i===j?{...d,[field]:value}:d));}
-  async function publish(e){
-    e.preventDefault();if(!drafts||saving||!allowed)return;
-    const startOwner=owner;
-    try{
-      const {keys,labels}=parseDrafts(drafts);setSaving(true);setMessage('');
-      const updated=await saveListeningPicks(keys,labels,version);
-      if(!mounted.current||currentOwner.current!==startOwner)return;
-      const next=Array.isArray(updated)?updated[0]:updated;
-      if(next?.version!=null){serial.current++;setRow(next);setLoadError(false);}
-      else await refresh();
-      setDrafts(null);setMessage('Picks published.');
-    }catch(error){if(mounted.current&&currentOwner.current===startOwner)setMessage(error.status?'Could not publish. Refresh picks and try again if they changed elsewhere.':error.message);}
-    finally{if(mounted.current)setSaving(false);}
-  }
-  function toggle(){setOpen(v=>!v);setActive(null);setDrafts(null);setMessage('');}
-  return <section className="listening-now" style={{'--listening-accent':accent}} aria-label={person+'’s current song picks'}>
-    <button type="button" className="listening-toggle" aria-expanded={open} onClick={toggle}>
-      <Music2 size={15} aria-hidden="true"/><span className="listening-toggle-text"><strong>{person}’s Current Rotation</strong><small>{entries.length?label(entries[0],0)+(entries.length>1?' · +'+(entries.length-1):''):loadError?'Unable to load picks':row?'No songs selected yet':'Loading picks…'}</small></span><ChevronDown className={open?'listening-chevron open':'listening-chevron'} size={15} aria-hidden="true"/>
-    </button>
-    {open&&<div className="listening-body">
-      {drafts&&allowed?<form onSubmit={publish} className="listening-form">
-        <p>Choose up to three songs. Your links and labels will be visible to anyone visiting this newspaper.</p>
-        {drafts.map((d,i)=><fieldset key={i}><legend>Song {i+1}</legend><label>Spotify or YouTube link<input type="text" inputMode="url" maxLength={500} value={d.link} onChange={e=>change(i,'link',e.target.value)} placeholder="https://…" disabled={saving}/></label><label>Song and artist (optional)<input value={d.label} maxLength={100} onChange={e=>change(i,'label',e.target.value)} placeholder="Title · Artist" disabled={saving}/></label></fieldset>)}
-        <div className="listening-actions"><button type="submit" disabled={saving}>{saving?'Publishing…':'Publish Picks'}</button><button type="button" disabled={saving} onClick={()=>{setDrafts(null);setMessage('');}}>Cancel</button></div>
-      </form>:<>
-        {entries.length?<ul>{entries.map((e,i)=><li key={e.key}><button type="button" className="listening-play" aria-label={(active===e.key?'Close player for ':'Play ')+label(e,i)} onClick={()=>setActive(active===e.key?null:e.key)}>{active===e.key?<Pause size={16}/>:<Play size={16}/>}</button><span><strong>{label(e,i)}</strong><small>{e.provider}</small></span><a href={e.href} target="_blank" rel="noopener noreferrer" aria-label={'Open '+label(e,i)+' on '+e.provider}><ExternalLink size={15}/></a></li>)}</ul>:<p>{loadError?'Song picks are temporarily unavailable.':'No songs selected yet.'}</p>}
-        {selected&&<><iframe key={selected.key} title={label(selected,entries.indexOf(selected))+' player'} src={selected.embed} className={'listening-frame '+(selected.provider==='YouTube'?'youtube':'spotify')} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><p className="listening-hint">If playback is unavailable here, open the song on {selected.provider}.</p></>}
-        <div className="listening-actions">{allowed&&row&&<button type="button" onClick={edit}>Edit Picks</button>}<button type="button" onClick={refresh}><RefreshCw size={13}/> Refresh</button></div>
-      </>}
-      {message&&<p role="status" className="listening-message">{message}</p>}
-    </div>}
-  </section>;
+ const account=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ const owner=account.user?.id;
+ const [row,setRow]=useState(null),[loadError,setLoadError]=useState(false),[allowed,setAllowed]=useState(false);
+ const [open,setOpen]=useState(false),[active,setActive]=useState(null),[drafts,setDrafts]=useState(null),[version,setVersion]=useState(0),[saving,setSaving]=useState(false),[message,setMessage]=useState('');
+ const [lookupState,setLookupState]=useState({}),[frameReady,setFrameReady]=useState(false);
+ const mounted=useRef(false),serial=useRef(0),currentOwner=useRef(owner),cache=useRef(new Map()),lookupGeneration=useRef(0);
+ currentOwner.current=owner;
+ async function refresh(){
+  const id=++serial.current;
+  try{const next=await loadListeningPicks();if(mounted.current&&serial.current===id){setRow(next);setLoadError(false);}}
+  catch{if(mounted.current&&serial.current===id)setLoadError(true);}
+ }
+ useEffect(()=>{
+  mounted.current=true;refresh();
+  const update=()=>{if(document.visibilityState==='visible')refresh();};
+  window.addEventListener('focus',update);const timer=setInterval(update,60000);
+  return()=>{mounted.current=false;serial.current++;clearInterval(timer);window.removeEventListener('focus',update);};
+ },[]);
+ useEffect(()=>{
+  let live=true;setAllowed(false);setDrafts(null);setMessage('');cache.current.clear();setLookupState({});lookupGeneration.current++;
+  if(owner)canEditListeningPicks().then(ok=>{if(live)setAllowed(ok===true);}).catch(()=>{});
+  return()=>{live=false;};
+ },[owner]);
+ useEffect(()=>{setFrameReady(false);if(!active)return;const timer=setTimeout(()=>{setFrameReady(v=>v||'timeout');},10000);return()=>clearTimeout(timer);},[active]);
+ function resolve(key,force=false){
+  if(!force&&cache.current.has(key))return cache.current.get(key);
+  const generation=lookupGeneration.current,startOwner=currentOwner.current;
+  setLookupState(old=>({...old,[key]:'loading'}));
+  const job=lookupMusicMetadata(key).then(x=>({title:typeof x?.title==='string'?x.title.slice(0,100):'',artist:typeof x?.artist==='string'?x.artist.slice(0,120):''})).catch(()=>({title:'',artist:''})).then(result=>{
+   if(mounted.current&&generation===lookupGeneration.current&&currentOwner.current===startOwner){
+    setLookupState(old=>({...old,[key]:result.title&&result.artist?'complete':result.title||result.artist?'partial':'unavailable'}));
+    setDrafts(old=>old?.map(d=>parseLink(d.link)?.key===key?{...d,label:d.label||result.title,artist:d.artist||result.artist}:d)||null);
+   }
+   return result;
+  });
+  cache.current.set(key,job);return job;
+ }
+ // Debounce valid pasted URLs; never send incomplete or unapproved links.
+ useEffect(()=>{
+  if(!drafts||!allowed||saving)return;
+  const timer=setTimeout(()=>{for(const d of drafts){const key=parseLink(d.link)?.key;if(key&&(!d.label||!d.artist)&&!cache.current.has(key))resolve(key);}},650);
+  return()=>clearTimeout(timer);
+ },[drafts,allowed,saving]);
+ const entries=publicEntries(row);
+ const selected=entries.find(e=>e.key===active);
+ const title=(e,i)=>e.label||e.provider+' pick '+(i+1);
+ const summary=(e,i)=>title(e,i)+(e.artist?' · '+e.artist:'');
+ function edit(){
+  if(!row||!allowed)return;
+  lookupGeneration.current++;cache.current.clear();setLookupState({});
+  setVersion(row.version);setDrafts(Array.from({length:3},(_,i)=>({link:entries[i]?.href||'',label:entries[i]?.label||'',artist:entries[i]?.artist||'',note:entries[i]?.note||''})));setMessage('');setOpen(true);setActive(null);
+ }
+ function change(i,field,value){
+  setDrafts(old=>old.map((d,j)=>{
+   if(i!==j)return d;
+   if(field==='link'){
+    const before=parseLink(d.link)?.key,after=parseLink(value)?.key;
+    if(before&&before!==after)return {...d,link:value,label:'',artist:'',note:''};
+   }
+   return {...d,[field]:value};
+  }));
+ }
+ async function publish(e){
+  e.preventDefault();if(!drafts||saving||!allowed)return;
+  const startOwner=owner;
+  try{
+   parseDrafts(drafts);setSaving(true);setMessage('');
+   const completed=await Promise.all(drafts.map(async d=>{
+     const key=parseLink(d.link)?.key;
+     if(!key||(d.label&&d.artist))return d;
+     const found=await resolve(key);return {...d,label:d.label||found.title,artist:d.artist||found.artist};
+   }));
+   if(!mounted.current||currentOwner.current!==startOwner)return;
+   const {keys,labels,artists,notes}=parseDrafts(completed);
+   if(labels.some(s=>!s))throw Error('A song title is missing. If lookup is unavailable, enter the title manually.');
+   const updated=await saveListeningPicks(keys,labels,artists,notes,version);
+   if(!mounted.current||currentOwner.current!==startOwner)return;
+   const next=Array.isArray(updated)?updated[0]:updated;
+   if(next?.version!=null){serial.current++;setRow(next);setLoadError(false);}else await refresh();
+   setDrafts(null);setMessage('Picks published.');
+  }catch(error){if(mounted.current&&currentOwner.current===startOwner)setMessage(error.status?'Could not publish. Refresh picks if they changed elsewhere, then try again.':error.message);}
+  finally{if(mounted.current)setSaving(false);}
+ }
+ function toggle(){if(saving)return;setOpen(v=>!v);setActive(null);setDrafts(null);setMessage('');lookupGeneration.current++;}
+ return <section className="listening-now" style={{'--listening-accent':accent}} aria-label={person+'’s current song picks'}>
+  <button type="button" className="listening-toggle" aria-expanded={open} onClick={toggle}>
+   <Music2 size={16}/><span className="listening-toggle-text"><strong>{person}’s Current Rotation</strong><small>{entries.length?summary(entries[0],0)+(entries.length>1?' · +'+(entries.length-1):''):loadError?'Unable to load picks':row?'No songs selected yet':'Loading picks…'}</small></span><ChevronDown className={open?'listening-chevron open':'listening-chevron'} size={15}/>
+  </button>
+  {open&&<div className="listening-body">
+   {drafts&&allowed?<form onSubmit={publish} className="listening-form">
+    <p>Paste up to three Spotify or YouTube links. Titles, artists, and notes are public.</p>
+    {drafts.map((d,i)=>{
+     const key=parseLink(d.link)?.key,status=key?lookupState[key]:null;
+     return <fieldset key={i}><legend>Song {i+1}</legend>
+      <label>Spotify or YouTube link<input type="text" inputMode="url" maxLength={500} value={d.link} onChange={e=>change(i,'link',e.target.value)} placeholder="https://…" disabled={saving}/></label>
+      {key&&<div className="listening-lookup"><span role="status">{status==='loading'?'Finding song details…':status==='complete'?'Song details found.':status==='partial'?'Some details were unavailable. Fill them in below.':status==='unavailable'?'Lookup unavailable. Enter details manually.':''}</span><button type="button" disabled={saving||status==='loading'} onClick={()=>resolve(key,true)}><RefreshCw size={12}/> Look Up</button></div>}
+      <label>Song Title<input value={d.label} maxLength={100} onChange={e=>change(i,'label',e.target.value)} placeholder="Song title" disabled={saving}/></label>
+      <label>Artist or Channel<input value={d.artist} maxLength={120} onChange={e=>change(i,'artist',e.target.value)} placeholder="Artist name" disabled={saving}/></label>
+      <label>Why I Like It <small>(optional)</small><textarea value={d.note} maxLength={240} rows={2} onChange={e=>change(i,'note',e.target.value)} placeholder="What makes this song special to you?" disabled={saving}/><small className="listening-count">{d.note.length}/240</small></label>
+     </fieldset>;
+    })}
+    <div className="listening-actions"><button type="submit" disabled={saving}>{saving?'Publishing…':'Publish Picks'}</button><button type="button" disabled={saving} onClick={()=>{setDrafts(null);setMessage('');lookupGeneration.current++;}}>Cancel</button></div>
+   </form>:<>
+    {entries.length?<ul>{entries.map((e,i)=><li key={e.key} className="listening-track">
+     <div className="listening-track-main"><div className="listening-track-icon"><Music2 size={17}/></div><div className="listening-track-details"><strong>{title(e,i)}</strong><small>{e.artist||e.provider}{e.artist?' · '+e.provider:''}</small></div></div>
+     {e.note&&<p className="listening-note">{e.note}</p>}
+     <div className="listening-track-actions">
+      <a className="listening-provider-link" href={e.href} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open {e.provider}</a>
+      <button type="button" className="listening-inline-player" aria-expanded={active===e.key} onClick={()=>{setFrameReady(false);setActive(active===e.key?null:e.key);}}>{active===e.key?<Close size={13}/>:<Play size={13}/>} {active===e.key?'Close Player':'Play Here'}</button>
+     </div>
+     {selected?.key===e.key&&<div className="listening-embed"><p className="listening-hint">Use the provider’s play control. Some in-app browsers block embedded playback.</p>
+      {frameReady==='timeout'?<div className="listening-fallback"><p>The embedded player did not load in time.</p><a className="listening-provider-link" href={e.href} target="_blank" rel="noopener noreferrer"><ExternalLink size={13}/> Open {e.provider}</a></div>:<><iframe key={e.key} title={title(e,i)+' player'} src={e.embed} className={'listening-frame '+(e.provider==='YouTube'?'youtube':'spotify')} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={()=>setFrameReady(true)}/>{!frameReady&&<p className="listening-hint" role="status">Loading player…</p>}</>}
+      <p className="listening-hint">If the player is blank or will not play, choose Open {e.provider} above.</p>
+     </div>}
+    </li>)}</ul>:<p>{loadError?'Song picks are temporarily unavailable.':'No songs selected yet.'}</p>}
+    <div className="listening-actions">{allowed&&row&&<button type="button" onClick={edit}>Edit Picks</button>}<button type="button" onClick={refresh}><RefreshCw size={13}/> Refresh</button></div>
+   </>}
+   {message&&<p role="status" className="listening-message">{message}</p>}
+  </div>}
+ </section>;
 }

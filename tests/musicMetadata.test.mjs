@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {providerTargets,spotifyMetadata,getPublicMusicMetadata} from '../supabase/functions/newspaper-music-metadata/metadata.mjs';
+test('metadata provider lookups only use canonical fixed targets',()=>{assert.equal(providerTargets('spotify:https://evil.test'),null);assert.equal(providerTargets('youtube:abcdefghijk').oembed,'https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dabcdefghijk');});
+test('Spotify uses title and verified artist from public track metadata',()=>{assert.deepEqual(spotifyMetadata('<title>Example - song and lyrics by Artist &amp; Friend | Spotify</title>',{title:'Example'}),{title:'Example',artist:'Artist & Friend'});assert.deepEqual(spotifyMetadata('<meta property="og:description" content="Artist · Song · 2026">',{title:'Example'}),{title:'Example',artist:'Artist'});});
+test('YouTube exposes the uploader and tolerates unavailable metadata',async()=>{assert.deepEqual(await getPublicMusicMetadata('youtube:abcdefghijk',async()=>new Response(JSON.stringify({title:'Song',author_name:'Channel'}))),{title:'Song',artist:'Channel'});assert.deepEqual(await getPublicMusicMetadata('youtube:abcdefghijk',async()=>{throw Error('unavailable')}),{title:'',artist:''});});

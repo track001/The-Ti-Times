@@ -27,3 +27,23 @@
 .listening-form input{font:inherit;width:100%;min-width:0;border:1px solid #ffffff25;border-radius:6px;background:#111116;color:#f3eaf0;padding:8px;outline-offset:2px}
 .listening-message{color:var(--listening-accent)}
 @media(max-width:650px){.listening-now{width:min(100%,302px)}.listening-body{position:relative;top:auto;right:auto;width:100%;margin-top:6px}}
+.listening-now .listening-track{display:grid;gap:8px;padding:9px 0;min-width:0}
+.listening-track-main{display:flex;gap:9px;align-items:center;min-width:0}
+.listening-track-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:8px;color:var(--listening-accent);background:color-mix(in srgb,var(--listening-accent) 10%,#25232a);flex-shrink:0}
+.listening-track-details{display:grid;gap:2px;min-width:0;flex:1}
+.listening-track-details strong{font-size:13px;overflow-wrap:anywhere}.listening-track-details small{overflow-wrap:anywhere}
+.listening-note{margin:0!important;color:#e2d4e1;font-size:12px;line-height:1.5;white-space:pre-wrap}
+.listening-track-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.listening-now .listening-provider-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;color:var(--listening-accent);border:1px solid color-mix(in srgb,var(--listening-accent) 40%,transparent);border-radius:8px;text-decoration:none;font-size:11px}
+.listening-now .listening-provider-link:hover,.listening-now .listening-provider-link:focus-visible{box-shadow:0 0 10px color-mix(in srgb,var(--listening-accent) 24%,transparent)}
+.listening-now .listening-inline-player{font-size:11px}
+.listening-embed{min-width:0}.listening-embed .listening-frame{margin:2px 0 8px;background:#19171d}
+.listening-now .listening-embed p{font-size:11px;margin:5px 0}
+.listening-form textarea{font:inherit;width:100%;min-width:0;max-width:100%;border:1px solid #ffffff25;border-radius:6px;background:#111116;color:#f3eaf0;padding:8px;resize:vertical;outline-offset:2px}
+.listening-form label small{font-size:10px;color:#c9bdc8}
+.listening-count{text-align:right}
+.listening-lookup{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;color:#c9bdc8;font-size:10px}
+.listening-lookup span{flex:1;min-width:90px}
+.listening-lookup button{font-size:10px!important;padding:5px 7px!important}
+.listening-body{max-height:min(76vh,660px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:650px){.listening-body{max-height:none;overflow-y:visible}.listening-now .listening-provider-link{font-size:12px;min-height:34px}.listening-now .listening-inline-player{font-size:12px;min-height:34px}}
