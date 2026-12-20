@@ -1,17 +1,25 @@
 {
-  "collectionTrigger": "push",
-  "scheduledRuns": [],
-  "generatedAt": "2026-12-20T09:49:30.320615+00:00",
-  "collectionStartedAt": "2026-12-20T09:49:14.172232+00:00",
-  "latestArticleAt": "2026-12-20T05:00:00+00:00",
-  "successfulSources": 93,
+  "collectionTrigger": "schedule",
+  "scheduledRuns": [
+    {
+      "day": "2026-12-20",
+      "run": 1,
+      "scheduledAt": "2026-12-20T13:00:00+00:00",
+      "completedAt": "2026-12-20T17:39:39.665996+00:00"
+    }
+  ],
+  "generatedAt": "2026-12-20T17:39:39.665996+00:00",
+  "collectionStartedAt": "2026-12-20T17:39:24.461004+00:00",
+  "latestArticleAt": "2026-12-20T15:26:44+00:00",
+  "successfulSources": 92,
   "totalSources": 95,
   "failedSources": [
+    "Climbing Business Journal",
     "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1490,
-  "clusteredStoryCount": 1402,
+  "rawArticleCount": 1491,
+  "clusteredStoryCount": 1403,
   "storyCount": 84,
   "groupedStories": 20,
   "duplicatesConsolidated": 88,
@@ -72,6 +80,28 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "source": "BleepingComputer",
+      "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-20T15:26:44+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+          "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+          "source": "BleepingComputer",
+          "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-20T15:26:44+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
     {
       "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)",
       "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
@@ -134,7 +164,7 @@
           "source": "Gripped Climbing Magazine",
           "summary": "",
           "category": "Climbing",
-          "published": "2026-12-19T22:20:13+00:00",
+          "published": "2026-12-20T09:03:52+00:00",
           "priority": "informational"
         },
         {
@@ -235,6 +265,28 @@
           "summary": "SpaceX gave one of its competitors a lift today (Dec. 19), launching 24 of Amazon's internet satellites to orbit on a Falcon 9 rocket.",
           "category": "Space & Aviation",
           "published": "2026-12-19T15:07:51+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Watch SpaceX launch its Starship megarocket on Flight 16 test today (livestream schedule)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
+      "source": "Space.com",
+      "summary": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
+      "category": "Space & Aviation",
+      "published": "2026-12-19T13:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Watch SpaceX launch its Starship megarocket on Flight 16 test today (livestream schedule)",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
+          "source": "Space.com",
+          "summary": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
+          "category": "Space & Aviation",
+          "published": "2026-12-19T13:00:00+00:00",
           "priority": "developing"
         }
       ],
@@ -354,28 +406,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-      "source": "BleepingComputer",
-      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T22:41:27+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-          "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-          "source": "BleepingComputer",
-          "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T22:41:27+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment (video)",
       "url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
       "source": "Space.com",
@@ -392,28 +422,6 @@
           "category": "Space & Aviation",
           "published": "2026-12-18T21:00:00+00:00",
           "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
-      "source": "Space.com",
-      "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
-      "category": "Space & Aviation",
-      "published": "2026-12-18T20:51:42+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline)",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
-          "source": "Space.com",
-          "summary": "SpaceX's last Starship flight of 2026 will launch on Dec. 20 to attempt a historic double landing. Here's what time to see it.",
-          "category": "Space & Aviation",
-          "published": "2026-12-18T20:51:42+00:00",
-          "priority": "developing"
         }
       ],
       "sourceCount": 1,
