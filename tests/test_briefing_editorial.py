@@ -30,6 +30,13 @@ class TestEditorial(unittest.TestCase):
         out=choose(a,"Cyber & Tech",NOW)
         self.assertLessEqual(len(out),LIMITS["Cyber & Tech"])
         self.assertGreaterEqual(len({x["editorialLane"] for x in out}),4)
+    def test_space_mission_updates_are_consolidated(self):
+        a=article("SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission","Space & Aviation")
+        b=article("SpaceX launching Starship Flight 16: Watch it live","Space & Aviation")
+        self.assertEqual(len(choose([a,b],"Space & Aviation",NOW)),1)
+    def test_promotions_and_bank_notices(self):
+        self.assertEqual(choose([article("Artline Achieves Platinum Status","Climbing")],"Climbing",NOW),[])
+        self.assertEqual(choose([article("Federal Reserve Board announces approval of application by First Bancorp","Finance")],"Finance",NOW),[])
     def test_no_unverified_title_only(self):
         a=article("New ransomware campaign targets enterprise networks",url="https://example.com/news")
         self.assertEqual(choose([a],"Cyber & Tech",NOW),[])

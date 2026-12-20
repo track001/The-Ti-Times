@@ -9,7 +9,7 @@ from entertainment_tools import select_entertainment
 from story_tools import tokens, cve_ids
 
 LIMITS = {"Cyber & Tech":24,"Climbing":24,"DoD · Space & Cyber":10,"AI & Emerging Technology":10,"Space & Aviation":10,"Finance":10,"Entertainment":10}
-NOISE = re.compile(r"\b(climbing jobs weekly|job boards?|job listings?|job postings?|now hiring|is hiring|apply now|help wanted|climb insider|sponsored|advertorial|discount|coupon|best deals|best gloves|buy now|pre.order|product review|gift guide|patch notes|hotfix|changelog|minor update|maintenance update|driver update|on this day in space|calorie diet|extreme diet|termination of enforcement action|enforcement actions? with|former employee|photo gallery|rumou?rs?|conference registration|webinar registration)\b",re.I)
+NOISE = re.compile(r"\b(climbing jobs weekly|job boards?|job listings?|job postings?|now hiring|is hiring|apply now|help wanted|climb insider|sponsored|advertorial|discount|coupon|best deals|best gloves|buy now|pre.order|product review|gift guide|patch notes|hotfix|changelog|minor update|maintenance update|driver update|on this day in space|calorie diet|extreme diet|termination of enforcement action|enforcement actions? with|former employee|photo gallery|rumou?rs?|conference registration|webinar registration|platinum status|preferred supplier|suppliers say|launch(?:es|ed)? .* live updates)\b",re.I)
 SETTING = re.compile(r"\b(routesett\w*|route setting|hold shaping|climbing holds|climbing macros|climbing volumes|hold brands|flathold|secret holds|kilter grips|crux forged|teknik handholds|setting team|setting clinic)\b",re.I)
 LANES = {
  "Cyber & Tech": [
@@ -89,6 +89,15 @@ def duplicate(item,old):
     if ca and cb and ca & cb:return True
     # Avoid merging separate vulnerability IDs on the same product.
     if ca and cb and not ca & cb:return False
+    if item.get("category")=="Space & Aviation":
+        flight=re.compile(r"\b(?:starship|spacex).*?\bflight\s*(\d+)\b",re.I)
+        fa,fb=flight.search(a),flight.search(b)
+        if fa and fb and fa.group(1)==fb.group(1):return True
+        # Prelaunch stacking/fueling headlines are updates on the same mission.
+        prelaunch=re.compile(r"\b(fuels up|stacks|prepares|ahead of|launching|live updates)\b",re.I)
+        if "starship" in a.lower() and "starship" in b.lower() and prelaunch.search(a) and prelaunch.search(b):
+            da,db=stamp(item),stamp(old)
+            if da and db and abs((da-db).total_seconds())<=3*86400:return True
     if item.get("category")=="Cyber & Tech" and VULN.search(a) and VULN.search(b):
         pa,pb=PRODUCTS.search(a),PRODUCTS.search(b)
         da,db=stamp(item),stamp(old)
@@ -114,7 +123,9 @@ def choose(items,category,now,limit=None):
         # Generic gym-opening and industry promotions are not useful by
         # themselves; include meaningful access, education, or setting context.
         if category=="Climbing" and lane=="Coaching & culture" and re.search(r"\b(opening|opens?|rebrand|business analyst|market analysis|pizza|platinum status|podcast)\b",title,re.I) and not re.search(r"\b(coaching|training|safety|access|routesetting|first.time)\b",title,re.I):continue
-        if category=="Finance" and re.search(r"\b(enforcement|individual employee|bank application|bank merger|cease and desist)\b",title,re.I):continue
+        if category=="Finance" and re.search(r"\b(enforcement|individual employee|bank application|approval of application|bank merger|cease and desist|sec charges|sec settles)\b",title,re.I):continue
+        if category=="Climbing" and re.search(r"\b(my journey|climber.s guide|mountaineer survives)\b",title,re.I):continue
+        if category=="AI & Emerging Technology" and not re.search(r"\b(ai|artificial intelligence|llm|language model|gpt|agentic|agent[s]?|machine learning|inference|qwen\w*|deep learning|neural|model[s]?|openai|anthropic|gemini|claude|multimodal)\b",title,re.I):continue
         research="arxiv" in str(a.get("source","")).lower()
         score=(6 if title_match else 2)+(3 if summary else 0)+(2 if direct(a) else 0)+(4 if URGENT.search(title) else 0)+(1 if age<=7 else 0)
         admitted.append((score,date,lane,research,a))
