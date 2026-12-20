@@ -12,7 +12,9 @@
           "code": "LUK.2.22-38"
         }
       ],
-      "prompts": []
+      "prompts": [],
+      "livePlayerId": "2a71382e-8978-4dca-8ab0-ebb0fa4b8868",
+      "liveEpisodeTimeId": "501167"
     },
     {
       "id": "805463",
@@ -55,7 +57,9 @@
           "id": "blank-7",
           "cue": "… God's ____ is greater …"
         }
-      ]
+      ],
+      "videoId": "meT5XdoK33I",
+      "videoSource": "church-center"
     },
     {
       "id": "801046",
@@ -90,7 +94,9 @@
           "id": "blank-5",
           "cue": "… through a ____ life …"
         }
-      ]
+      ],
+      "videoId": "Lob0z8eSrks",
+      "videoSource": "church-center"
     },
     {
       "id": "795379",
@@ -129,7 +135,9 @@
           "id": "blank-3",
           "cue": "… God came ____ to me …"
         }
-      ]
+      ],
+      "videoId": "3o7i9ou4rZg",
+      "videoSource": "church-center"
     }
   ]
 }

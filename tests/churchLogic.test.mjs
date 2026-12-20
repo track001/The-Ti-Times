@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isChurchSunday,churchSchedule,latestSermons,isThisWeek,passageURL,youtubeURL} from '../src/churchLogic.js';
+import {isChurchSunday,churchSchedule,latestSermons,isThisWeek,passageURL,youtubeURL,youtubeEmbedURL,resiEmbedURL,sermonMedia,playlistEmbedURL} from '../src/churchLogic.js';
 
 test('Sunday uses Mountain time, including DST and midnight rollover',()=>{
  for(const date of ['2026-12-20T07:00:00Z','2026-12-21T06:59:59Z','2027-07-04T06:00:00Z'])assert.equal(isChurchSunday(new Date(date)),true);
@@ -21,4 +21,17 @@ test('latest published message excludes future dates and labels stale notes hone
  assert.equal(passageURL('LUK.2.22-38'),'https://www.bible.com/bible/111/LUK.2.22-38.NIV');
  assert.equal(passageURL('https://example.com'),null);
  assert.equal(youtubeURL('https://example.com'),null);
+});
+
+test('recording and same-day live player are validated, with no stale stream substitution',()=>{
+ const now=new Date('2026-12-20T18:00:00Z');
+ const live={id:'809978',date:'2026-12-20',livePlayerId:'2a71382e-8978-4dca-8ab0-ebb0fa4b8868',liveEpisodeTimeId:'501167'};
+ assert.equal(sermonMedia(live,now).mode,'live');
+ assert.ok(sermonMedia(live,now).src.startsWith('https://control.resi.io/webplayer/video.html?'));
+ assert.equal(sermonMedia(live,new Date('2026-12-21T18:00:00Z')),null);
+ assert.equal(sermonMedia({...live,videoId:'meT5XdoK33I'},now).mode,'recording');
+ assert.equal(youtubeEmbedURL('meT5XdoK33I'),'https://www.youtube-nocookie.com/embed/meT5XdoK33I?autoplay=0&playsinline=1&rel=0');
+ assert.equal(youtubeEmbedURL('https://example.test/'),null);
+ assert.equal(resiEmbedURL('javascript:alert(1)'),null);
+ assert.match(playlistEmbedURL,/^https:\/\/www\.youtube-nocookie\.com\/embed\/videoseries\?list=/);
 });

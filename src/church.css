@@ -20,3 +20,8 @@
 .church-journey-logo[hidden],.church-youtube-logo[hidden]{display:none}
 
 .church-prompt-edit>summary{cursor:pointer;color:#c9b095;font-size:12px;min-height:36px;display:list-item;padding:6px 0;box-sizing:border-box}.church-prompt-edit[open]>.church-field{margin-top:6px}
+
+.church-player{position:relative;min-width:0;border:1px solid #e6c59d4d;background:#19151eea;border-radius:11px;padding:12px;margin:14px 0 0}.church-player-pinned{position:sticky;top:68px;z-index:15;background:#19151efa;box-shadow:0 8px 20px #0006}.church-player-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}.church-player-head h3{margin:0;line-height:1.4}.church-player-pin{min-height:40px;font-size:12px;padding:7px 9px}.church-video-frame{width:min(100%,720px);margin:8px auto;aspect-ratio:16/9;background:#100e13;border-radius:8px;overflow:hidden}.church-video-frame iframe{display:block;width:100%;height:100%;border:0}.church-player-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.church-player-controls .church-note-button,.church-player-controls .church-link{font-size:12px;min-height:36px;padding:5px 9px}.church-player .church-muted{margin:7px 0 0}
+@media(min-width:720px){.church-player-pinned .church-video-frame{max-width:min(720px,65vh)}}
+@media(max-width:600px){.church-player{padding:9px}.church-player-pinned{top:62px}.church-player-controls{gap:4px}.church-player-controls .church-note-button,.church-player-controls .church-link{min-height:44px;flex:1 1 auto}.church-player-pin{min-height:44px}.church-player-head h3{font-size:14px}}
+@media(max-height:480px){.church-player-pinned{position:relative;top:auto;z-index:auto}}

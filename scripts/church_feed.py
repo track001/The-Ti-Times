@@ -3,7 +3,7 @@
 No accounts, note answers, full sermon notes, Bible text, or user data are collected.
 Only blank positions and brief, word-limited neighbouring cues are published.
 Use an isolated browser for the publicly rendered Church Center site, and Journey's
-official YouTube channel feed/playlist for recordings. Keep the last good records.
+official episode player, YouTube channel feed, and playlist for recordings. Keep the last good records.
 """
 from datetime import datetime
 import json
@@ -161,6 +161,66 @@ def match_recording(sermon, videos):
     return next(iter(unique)) if len(unique)==1 else None
 
 
+def player_from_iframes(links, live=False):
+    """Use only documented public player IDs from the exact publisher episode."""
+    found=set()
+    for href in links:
+        try:
+            parts=urlsplit(href)
+        except (ValueError,TypeError):
+            continue
+        if parts.scheme!="https" or parts.username or parts.password:
+            continue
+        if not live and parts.netloc in ("www.youtube.com","youtube.com","www.youtube-nocookie.com","youtube-nocookie.com"):
+            match=re.fullmatch(r"/embed/([A-Za-z0-9_-]{11})/?",parts.path)
+            if match:
+                found.add(match[1])
+        elif live and parts.netloc=="control.resi.io" and parts.path=="/webplayer/video.html":
+            player_id=parse_qs(parts.query).get("id",[""])[0]
+            if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",player_id):
+                found.add(player_id)
+    if len(found)!=1:
+        return {}
+    player_id=next(iter(found))
+    return {"livePlayerId":player_id} if live else {"videoId":player_id,"videoSource":"church-center"}
+
+
+def exact_episode(url, episode_id):
+    parts=urlsplit(url)
+    return parts.scheme=="https" and parts.netloc==urlsplit(CHURCH).netloc and parts.path==f"/episodes/{episode_id}"
+
+
+def collect_episode_player(page,episode_id):
+    """Open the public episode's own Play video or Join the livestream control."""
+    page.goto(f"{CHURCH}/episodes/{episode_id}",wait_until="domcontentloaded",timeout=25000)
+    play=page.get_by_role("button",name="Play video",exact=True)
+    live=page.get_by_role("link",name="Join the livestream",exact=True)
+    play.or_(live).first.wait_for(timeout=9000)
+    if not exact_episode(page.url,episode_id):
+        return {}
+    is_live=not play.is_visible() and live.is_visible()
+    time_id=None
+    if is_live:
+        target=urljoin(CHURCH,live.get_attribute("href") or "")
+        if not exact_episode(target,episode_id):
+            return {}
+        time_id=parse_qs(urlsplit(target).query).get("episode_time_id",[""])[0]
+        if not re.fullmatch(r"[0-9]+",time_id):
+            return {}
+        live.click(timeout=5000)
+    else:
+        play.click(timeout=5000)
+    selector='iframe[src*="control.resi.io/webplayer/video.html"]' if is_live else 'iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]'
+    page.locator(selector).first.wait_for(timeout=9000)
+    if not exact_episode(page.url,episode_id):
+        return {}
+    links=page.locator(selector).evaluate_all("(els)=>els.map(el=>el.src)")
+    result=player_from_iframes(links,is_live)
+    if is_live and result:
+        result["liveEpisodeTimeId"]=time_id
+    return result
+
+
 def parse_atom(payload):
     ns={"a":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015"}
     root=ET.fromstring(payload)
@@ -189,8 +249,9 @@ def merge(existing, discovered, videos):
         records[entry["id"]]={**old,**{k:v for k,v in entry.items() if v}}
     for sermon in records.values():
         video=match_recording(sermon,videos)
-        if video:
+        if video and sermon.get("videoSource")!="church-center":
             sermon["videoId"]=video
+            sermon["videoSource"]="official-youtube-listing"
     return sorted(records.values(),key=lambda s:(s["date"],int(s["id"])),reverse=True)[:12]
 
 
@@ -227,6 +288,25 @@ def collect():
                     discovered.append(parsed)
             except Exception as exc:
                 print("Episode",episode_id,"unavailable:",type(exc).__name__)
+        # The original episode page provides a more precise association than
+        # publication dates. Discover its public iframe without downloading video.
+        known={item["id"]:item for item in seed}
+        fresh={item["id"]:item for item in discovered}
+        for episode_id in list(dict.fromkeys(ids[:7]+[s["id"] for s in seed[:2]])):
+            previous=known.get(episode_id,{})
+            if previous.get("videoSource")=="church-center" and previous.get("videoId"):
+                continue
+            if episode_id not in fresh and episode_id not in known:
+                continue
+            try:
+                player=collect_episode_player(page,episode_id)
+                if player:
+                    if episode_id in fresh:
+                        fresh[episode_id].update(player)
+                    else:
+                        discovered.append({**previous,**player})
+            except Exception as exc:
+                print("Episode player",episode_id,"not yet exposed:",type(exc).__name__)
         # The church embeds this playlist on its official messages page. Use the
         # rendered public listing if RSS is unavailable or has not indexed a sermon.
         try:

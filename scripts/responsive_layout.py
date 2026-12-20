@@ -584,6 +584,73 @@ def check_listening_player(browser, url):
         context.close()
 
 
+def check_sermon_players(browser,url):
+    """Verify both approved embeds load under production CSP while the notebook remains usable."""
+    from urllib.parse import urlparse,parse_qs
+    context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce",device_scale_factor=1)
+    live_id="2a71382e-8978-4dca-8ab0-ebb0fa4b8868"
+    fixture={"sermons":[
+        {"id":"777777","date":"2026-12-20","title":"Fixture live service","speaker":"Fixture speaker","scriptures":[],"livePlayerId":live_id,"liveEpisodeTimeId":"123"},
+        {"id":"777776","date":"2026-12-13","title":"Fixture recorded message","speaker":"Prior speaker","scriptures":[],"videoId":"abcdefghijk","prompts":[{"id":"blank-1","cue":"A ____ in the journey"}]},
+        {"id":"777775","date":"2026-12-06","title":"Fixture unpublished recording","speaker":"Prior speaker","scriptures":[]}
+    ]}
+    requests=[]
+    def mock(route):
+        parts=urlparse(route.request.url)
+        if (parts.netloc=="control.resi.io" and parts.path=="/webplayer/video.html") or (parts.netloc in ("www.youtube-nocookie.com","www.youtube.com") and parts.path in ("/embed/abcdefghijk","/embed/videoseries")):
+            requests.append(parts)
+            route.fulfill(status=200,content_type="text/html",body="<html><body>Mock sermon video controls</body></html>")
+        else:
+            route.abort()
+    context.route("https://**/*",mock)
+    context.route("**/data/church.json",lambda route:route.fulfill(json=fixture))
+    page=context.new_page()
+    page.set_default_timeout(10000)
+    try:
+        page.clock.set_fixed_time(datetime(2026,12,20,18,tzinfo=timezone.utc))
+        page.goto(url,wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        navigate(page,"Church")
+        player=page.get_by_role("region",name="Sermon video")
+        notebook=page.get_by_role("region",name="Sermon notebook")
+        expect(player.locator("iframe")).to_have_count(0)
+        page.get_by_role("button",name="Watch live in Ti Times").click()
+        expect(player.locator("iframe")).to_be_visible()
+        expect(page.frame_locator(".church-video-frame iframe").get_by_text("Mock sermon video controls")).to_be_visible()
+        assert requests[-1].netloc=="control.resi.io" and parse_qs(requests[-1].query)["id"]==[live_id], "Resi player was not requested under CSP"
+        assert player.locator("iframe").get_attribute("referrerpolicy")=="strict-origin-when-cross-origin"
+        before=len(requests)
+        notebook.get_by_label("Sermon notes",exact=True).fill("Writing while watching live")
+        expect(player.locator("iframe")).to_be_visible()
+        assert len(requests)==before,"Typing restarted the service player"
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            check_width(page,f"{width}px embedded church service")
+        player.get_by_role("button",name="Unpin player").click()
+        expect(player.get_by_role("button",name="Pin player")).to_be_visible()
+        assert player.evaluate("e=>getComputedStyle(e).position")!="sticky"
+        page.get_by_label("Choose a sermon").select_option("777776")
+        player.get_by_role("button",name="Play sermon here").click()
+        expect(page.frame_locator(".church-video-frame iframe").get_by_text("Mock sermon video controls")).to_be_visible()
+        assert requests[-1].netloc=="www.youtube-nocookie.com" and requests[-1].path=="/embed/abcdefghijk"
+        notebook.get_by_label("Answer 1",exact=True).fill("hope")
+        player.get_by_role("button",name="Retry player").click()
+        expect(player.locator("iframe")).to_have_attribute("src",re.compile(r"https://www.youtube.com/embed/abcdefghijk"))
+        expect(page.frame_locator(".church-video-frame iframe").get_by_text("Mock sermon video controls")).to_be_visible()
+        expect(notebook.get_by_label("Answer 1",exact=True)).to_have_value("hope")
+        player.get_by_role("button",name="Close player").click()
+        expect(player.locator("iframe")).to_have_count(0)
+        expect(notebook.get_by_label("Answer 1",exact=True)).to_have_value("hope")
+        page.get_by_label("Choose a sermon").select_option("777775")
+        player.get_by_role("button",name="Browse sermon playlist here").click()
+        expect(player.get_by_text("This is not a verified recording",exact=False)).to_be_visible()
+        expect(page.frame_locator(".church-video-frame iframe").get_by_text("Mock sermon video controls")).to_be_visible()
+        assert requests[-1].path=="/embed/videoseries"
+        expect(page.locator("main[data-topic]")).to_have_attribute("data-topic","Church")
+    finally:
+        context.close()
+
+
 def check_private_sermon_notes(browser, url):
     """Use isolated account and sermon fixtures; never post to Discord."""
     import base64
@@ -837,6 +904,12 @@ def main():
                             failures.append(f"{width}px encrypted diary: {exc}\n{traceback.format_exc()}")
                             print(f"FAIL {failures[-1]}", flush=True)
                 if TI:
+                    try:
+                        check_sermon_players(browser,url)
+                        print("PASS embedded sermon playback, approved frame origins, and concurrent notes",flush=True)
+                    except Exception as exc:
+                        failures.append(f"Sermon player: {exc}")
+                        print(f"FAIL {failures[-1]}",flush=True)
                     try:
                         check_private_sermon_notes(browser,url)
                         print("PASS private sermon notes, persistence, and Discord copy",flush=True)

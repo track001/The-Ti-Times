@@ -36,3 +36,18 @@ export const notesURL=id=>`https://journeycolorado.churchcenter.com/episodes/${i
 export const episodeURL=id=>`https://journeycolorado.churchcenter.com/episodes/${id}`;
 export const youtubeURL=id=>/^[\w-]{11}$/.test(id||'')?`https://www.youtube.com/watch?v=${id}`:null;
 export const passageURL=code=>/^[1-3]?[A-Z]{2,3}\.\d{1,3}(?:\.\d{1,3}(?:-\d{1,3})?)?$/.test(code||'')?`https://www.bible.com/bible/111/${code}.NIV`:null;
+
+// Only IDs from verified publisher embeds enter the frame. Never accept arbitrary feed URLs.
+export const YOUTUBE_SERMON_PLAYLIST='PLMX0k6phwK88RJFA912QEa7SUpymUMz1U';
+export const youtubeEmbedURL=id=>youtubeURL(id)?`https://www.youtube-nocookie.com/embed/${id}?autoplay=0&playsinline=1&rel=0`:null;
+export const resiEmbedURL=id=>/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(id||'')?`https://control.resi.io/webplayer/video.html?id=${id}&autoplay=0&playsinline=1`:null;
+export const playlistEmbedURL=`https://www.youtube-nocookie.com/embed/videoseries?list=${YOUTUBE_SERMON_PLAYLIST}&autoplay=0&playsinline=1`;
+export const playlistURL=`https://www.youtube.com/playlist?list=${YOUTUBE_SERMON_PLAYLIST}`;
+export function sermonMedia(sermon,now=new Date()){
+ const recording=youtubeEmbedURL(sermon?.videoId);
+ if(recording)return {mode:'recording',src:recording,link:youtubeURL(sermon.videoId),label:'Sermon recording'};
+ // A livestream player can be reused by its publisher. Do not attach later services to an old notebook.
+ const live=sermon?.date===mountainTime(now).date&&resiEmbedURL(sermon.livePlayerId);
+ if(live)return {mode:'live',src:live,link:/^\d+$/.test(sermon.liveEpisodeTimeId||'')?episodeURL(sermon.id)+'?episode_time_id='+sermon.liveEpisodeTimeId:SOURCES.live,label:'Journey livestream'};
+ return null;
+}

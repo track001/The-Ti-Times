@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from church_feed import episode_ids,parse_notes,match_recording,merge,references,parse_atom,CHANNEL,prompt_cues
+from church_feed import episode_ids,parse_notes,match_recording,merge,references,parse_atom,CHANNEL,prompt_cues,player_from_iframes,exact_episode
 
 class ChurchFeedTests(unittest.TestCase):
     def setUp(self):
@@ -39,6 +39,23 @@ class ChurchFeedTests(unittest.TestCase):
         total=sum(len(r["cue"].replace("…","").replace("____","").split()) for r in result)
         self.assertLessEqual(total,18)
         self.assertNotIn("Private"," ".join(r["cue"] for r in result))
+
+    def test_verified_episode_player_ids_only(self):
+        self.assertEqual(player_from_iframes(["https://www.youtube.com/embed/meT5XdoK33I?origin=https%3A%2F%2Fjourneycolorado.churchcenter.com"]),{"videoId":"meT5XdoK33I","videoSource":"church-center"})
+        self.assertEqual(player_from_iframes(["https://www.youtube-nocookie.com/embed/Lob0z8eSrks"]),{"videoId":"Lob0z8eSrks","videoSource":"church-center"})
+        self.assertEqual(player_from_iframes(["https://www.youtube.com/embed/meT5XdoK33I","https://www.youtube.com/embed/Lob0z8eSrks"]),{})
+        self.assertEqual(player_from_iframes(["https://www.youtube.com.evil.test/embed/meT5XdoK33I","http://www.youtube.com/embed/meT5XdoK33I","https://user@www.youtube.com/embed/meT5XdoK33I"]),{})
+        resi="https://control.resi.io/webplayer/video.html?autoplay=1&id=2a71382e-8978-4dca-8ab0-ebb0fa4b8868"
+        self.assertEqual(player_from_iframes([resi],True),{"livePlayerId":"2a71382e-8978-4dca-8ab0-ebb0fa4b8868"})
+        self.assertEqual(player_from_iframes([resi]),{})
+        self.assertTrue(exact_episode("https://journeycolorado.churchcenter.com/episodes/805463?media_intent=video","805463"))
+        self.assertFalse(exact_episode("https://other.test/episodes/805463","805463"))
+        self.assertFalse(exact_episode("https://journeycolorado.churchcenter.com/episodes/801046","805463"))
+
+    def test_official_episode_embed_takes_priority_over_feed_match(self):
+        direct={**self.sermon,"videoId":"ABCDEFGHIJK","videoSource":"church-center"}
+        conflicting={"title":"God With Us - Part 4 - December 20, 2026 - Justin Terry - Journey Church","id":"12345678901"}
+        self.assertEqual(merge([direct],[],[conflicting])[0]["videoId"],"ABCDEFGHIJK")
 
     def test_feed_only_accepts_official_channel(self):
         raw=f'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><entry><yt:channelId>{CHANNEL}</yt:channelId><yt:videoId>ABCDEFGHIJK</yt:videoId><title>Official</title></entry><entry><yt:channelId>other</yt:channelId><yt:videoId>12345678901</yt:videoId></entry></feed>'

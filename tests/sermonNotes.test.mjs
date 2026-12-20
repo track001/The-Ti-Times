@@ -33,3 +33,10 @@ test('Discord pieces retain all text without exceeding the conservative length',
  assert.ok(chunks.every(p=>p.length<=100));
  assert.equal(chunks.join(''),value);
 });
+
+test('saved archive retains a verified video ID for playback after feed rotation',()=>{
+ const note=setupNote({...sermon,videoId:'meT5XdoK33I'});
+ assert.equal(readNote(JSON.stringify(note)).videoId,'meT5XdoK33I');
+ assert.equal(setupNote(sermon,note).videoId,'meT5XdoK33I');
+ assert.equal(setupNote({...sermon,videoId:'https://example.test'}).videoId,undefined);
+});

@@ -10,7 +10,8 @@ export function setupNote(sermon,prior=null){
  const existing=(Array.isArray(old?.answers)?old.answers:[]).filter(p=>p&&typeof p.id==='string');
  const synced=sourcePrompts(sermon).map(p=>({...p,answer:safeText(existing.find(e=>e.id===p.id)?.answer,2000),customCue:safeText(existing.find(e=>e.id===p.id)?.customCue,500)}));
  const retained=existing.filter(p=>!synced.some(q=>q.id===p.id)).map(p=>({id:p.id,cue:safeText(p.cue,140),answer:safeText(p.answer,2000),...(p.id.startsWith('blank-')?{customCue:safeText(p.customCue,500)}:{})}));
- return {id:String(sermon.id),date:sermon.date,title:sermon.title,noteTitle:sermon.noteTitle||'',speaker:old?.speaker??sermon.speaker??'',scriptures:(sermon.scriptures||[]).map(s=>({reference:s.reference,code:s.code})),prompts:sourcePrompts(sermon).map(({id,cue})=>({id,cue})),answers:[...synced,...retained],notes:safeText(old?.notes),reflection:safeText(old?.reflection),updatedAt:old?.updatedAt||''};
+ const videoId=sermon.videoId||old?.videoId;
+ return {id:String(sermon.id),date:sermon.date,title:sermon.title,...(/^[\w-]{11}$/.test(videoId||'')?{videoId}:{}),noteTitle:sermon.noteTitle||'',speaker:old?.speaker??sermon.speaker??'',scriptures:(sermon.scriptures||[]).map(s=>({reference:s.reference,code:s.code})),prompts:sourcePrompts(sermon).map(({id,cue})=>({id,cue})),answers:[...synced,...retained],notes:safeText(old?.notes),reflection:safeText(old?.reflection),updatedAt:old?.updatedAt||''};
 }
 export function readNote(raw){
  try{const x=JSON.parse(raw);if(!x||!/^\d+$/.test(x.id)||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||typeof x.title!=='string')return null;return setupNote(x,x)}catch{return null}
