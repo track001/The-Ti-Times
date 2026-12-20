@@ -560,7 +560,7 @@ def check_job_application(browser, url):
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
         page.get_by_role("button", name=re.compile("^My Desk")).first.click()
-        editor = page.locator(".job-application").filter(has=page.get_by_role("button",name="Edit Application")).first
+        editor = page.locator(".job-application").first
         expect(editor).to_contain_text("Saved")
         editor.get_by_role("button", name="Edit Application").click()
         editor.get_by_label("Role Title").fill("Fixture Cyber Engineer")
