@@ -1,0 +1,16 @@
+.job-application{border-top:1px solid #ffffff20;padding-top:12px;margin-top:5px;min-width:0;color:inherit}
+.application-summary{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.application-status{align-self:flex-start;display:inline-flex;align-items:center;border:1px solid #b5b5c055;border-radius:6px;color:#d8d6e4;background:#b5b5c014;font-size:11px;font-weight:650;line-height:1.4;padding:4px 7px;max-width:100%}
+.application-status[data-status="Applied"],.application-status[data-status="Offer"]{color:#a9ddbc;border-color:#79c79a66;background:#79c79a15}
+.application-status[data-status="Under Review"],.application-status[data-status="Interview"]{color:#e5c68d;border-color:#e5c68d66;background:#e5c68d15}
+.application-status[data-status="Rejected"],.application-status[data-status="Withdrawn"]{color:#e9acaf;border-color:#e9acaf55;background:#e9acaf13}
+.application-summary small{font-size:11px;overflow-wrap:anywhere;opacity:.85}
+.application-summary .application-edit{margin-left:auto;font-size:12px;padding:6px 9px;min-height:32px}
+.job-application .application-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.application-form label{display:grid;gap:4px;font-size:12px;min-width:0}
+.application-form input,.application-form select,.application-form textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:inherit;line-height:1.4;color:inherit;padding:8px;border:1px solid #8d839355;border-radius:6px;background:#17171f;color-scheme:dark}
+.application-form textarea{resize:vertical}.application-wide{grid-column:1/-1}
+.application-form-actions{display:flex;gap:7px;flex-wrap:wrap}
+.application-form-actions button{font-size:12px;min-height:34px;padding:7px 10px}
+.application-note,.application-feedback{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:8px 0 0!important}
+@media(max-width:500px){.job-application .application-form{grid-template-columns:minmax(0,1fr)}.application-summary .application-edit{margin-left:0}}

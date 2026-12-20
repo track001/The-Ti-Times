@@ -1,3 +1,4 @@
+import {updateApplication,applicationDetails} from './jobApplicationLogic.js';
 import ListeningNow from './ListeningNow.jsx';
 import DiningPicks,{SavedDining} from './DiningPicks.jsx';
 import {useSharedDining} from './useSharedDining.js';
@@ -1217,6 +1218,19 @@ function App() {
   const [savedJobs,setSavedJobs]=useState(()=>{const items=loadLocal('ti-saved-jobs',[]);return Array.isArray(items)?items:[]});
   useEffect(()=>saveLocal('ti-saved-jobs',savedJobs),[savedJobs]);
   function toggleJob(job){if(!requireAccount())return;setSavedJobs(old=>old.some(x=>sameDeskURL(x.url,job.url,'job'))?old.filter(x=>!sameDeskURL(x.url,job.url,'job')):[...old,job])}
+  async function updateSavedApplication(url,fields){
+    if(!requireAccount())return {ok:false,message:'Sign in to edit this application.'};
+    const owner=getAccountSnapshot().user?.id,key='ti-saved-jobs';
+    const current=loadLocal(key,savedJobs);
+    const job=Array.isArray(current)&&current.find(item=>sameDeskURL(item.url,url,'job'));
+    if(!job)return {ok:false,message:'This job is no longer saved.'};
+    let next;try{next=updateApplication(job,fields)}catch(error){return {ok:false,message:error.message}}
+    const ok=await accountStorage.setItem(key,JSON.stringify(current.map(item=>item===job?next:item)));
+    if(!ok||getAccountSnapshot().user?.id!==owner)return {ok:false,message:'Could not confirm account sync. Please try again.'};
+    const patch=applicationDetails(next);
+    setSavedJobs(old=>old.map(item=>sameDeskURL(item.url,url,'job')?{...item,...patch}:item));
+    return {ok:true};
+  }
   async function refreshDeskTitles(updates){
     if(!requireAccount())return {ok:false,message:'Sign in to refresh titles.'};
     const owner=getAccountSnapshot().user?.id,key='ti-saved-articles';
@@ -1697,7 +1711,7 @@ function App() {
         {/* PERSONAL DESK */}
 
         {tab === 'My Desk' && getAccountSnapshot().user && (
-          <><DiaryDesk openWellbeing={()=>navigate('Wellbeing')}/><SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} onRefresh={refreshDeskTitles} savedBookmarks={saved} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
+          <><DiaryDesk openWellbeing={()=>navigate('Wellbeing')}/><SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} onUpdate={updateSavedApplication} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} onRefresh={refreshDeskTitles} savedBookmarks={saved} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
             saved={saved}
             onSave={toggleSaved}
             onRename={renameDeskLink}

@@ -518,6 +518,77 @@ def check_listening_player(browser, url):
         context.close()
 
 
+def check_job_application(browser, url):
+    """Verify saved-job editing and account persistence with a fictional account."""
+    import base64
+    import json
+    import time
+    site = "ti" if TI else "solafliy"
+    key = "ti-saved-jobs" if TI else "solafliy:saved"
+    user = {"id": "00000000-0000-4000-8000-000000000001", "email": "fixture@example.test"}
+    claims = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time()) + 3600}).encode()).decode()
+    session = {"access_token": "fixture." + claims + ".fixture", "user": user}
+    job = {"title": "Fixture Engineer", "url": "https://example.test/role", "kind": "job", "manual": True, "note": "Original note"}
+    other = {"title": "Another job", "url": "https://example.test/other", "kind": "job", "manual": True}
+    rows = {key: json.dumps([job, other] if TI else {"job:fixture": job, "job:other": other})}
+    context = browser.new_context(viewport={"width": 390, "height": 900}, reduced_motion="reduce", device_scale_factor=1)
+    context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:" + site) + "," + json.dumps(json.dumps(session)) + ")")
+    def mock(route):
+        request = route.request
+        if ".supabase.co/" not in request.url:
+            route.abort()
+            return
+        headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
+        if request.method == "OPTIONS":
+            route.fulfill(status=204, headers=headers)
+        elif "/rest/v1/rpc/newspaper_account_access" in request.url:
+            route.fulfill(json=True, headers=headers)
+        elif "/auth/v1/user" in request.url:
+            route.fulfill(json=user, headers=headers)
+        elif "/rest/v1/newspaper_desk" in request.url and request.method == "GET":
+            route.fulfill(json=[{"item_key": k, "payload": {"value": v}} for k, v in rows.items()], headers=headers)
+        elif "/rest/v1/newspaper_desk" in request.url and request.method == "POST":
+            for record in request.post_data_json:
+                rows[record["item_key"]] = record["payload"]["value"]
+            route.fulfill(status=201, body="", headers=headers)
+        else:
+            route.abort()
+    context.route("https://**/*", mock)
+    page = context.new_page()
+    page.set_default_timeout(10000)
+    try:
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        page.get_by_role("button", name=re.compile("^My Desk")).first.click()
+        editor = page.locator(".job-application").filter(has=page.get_by_role("button",name="Edit Application")).first
+        expect(editor).to_contain_text("Saved")
+        editor.get_by_role("button", name="Edit Application").click()
+        editor.get_by_label("Role Title").fill("Fixture Cyber Engineer")
+        editor.get_by_label("Employer").fill("Fixture Employer")
+        editor.get_by_label("Status").select_option("Applied")
+        editor.get_by_label("Date Applied").fill("2020-01-02")
+        editor.get_by_label("Requisition ID").fill("REQ-123")
+        editor.get_by_label("Notes").fill("Updated note")
+        check_width(page, "mobile saved application editor")
+        editor.get_by_role("button", name="Save Changes").click()
+        expect(editor.get_by_text("Application updated.", exact=True)).to_be_visible()
+        expect(editor).to_contain_text("Applied Jan 2, 2020")
+        expect(editor).to_contain_text("REQ-123")
+        persisted = json.loads(rows[key])
+        saved = persisted[0] if TI else persisted["job:fixture"]
+        peer = persisted[1] if TI else persisted["job:other"]
+        assert saved["url"] == job["url"] and saved["title"] == "Fixture Cyber Engineer"
+        assert saved["applicationStatus"] == "Applied" and saved["dateApplied"] == "2020-01-02" and saved["note"] == "Updated note"
+        assert peer == other, "Updating one application modified another saved job"
+        page.reload(wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        if not page.locator(".job-application").count():
+            page.get_by_role("button", name=re.compile("^My Desk")).first.click()
+        expect(page.locator(".job-application").first).to_contain_text("REQ-123")
+    finally:
+        context.close()
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -598,6 +669,12 @@ def main():
                     print("PASS mobile current rotation player, CSP, and retry", flush=True)
                 except Exception as exc:
                     failures.append(f"Listening player: {exc}")
+                    print(f"FAIL {failures[-1]}", flush=True)
+                try:
+                    check_job_application(browser, url)
+                    print("PASS mobile saved job application editing and account persistence", flush=True)
+                except Exception as exc:
+                    failures.append(f"Job application tracker: {exc}")
                     print(f"FAIL {failures[-1]}", flush=True)
                 browser.close()
                 if failures:
