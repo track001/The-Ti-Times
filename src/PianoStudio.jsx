@@ -48,7 +48,7 @@ export default function PianoStudio(){
   function strike(midi,id,record=false,hidden=false){
     if(held.current.has(id))return;
     held.current.set(id,hidden?null:midi);updatePressed();if(!hidden)setLast(midi);
-    if(record&&state.current.capture)setNotes(old=>[...old.slice(-63),midi]);
+    if(record&&state.current.capture){setCopied(false);setNotes(old=>[...old.slice(-63),midi]);}
     if(record&&state.current.quiz){setQuizResult(mod(midi)===mod(state.current.quiz.midi)?'Correct: '+noteName(state.current.quiz.midi)+'.':'Not quite. Listen again, then try another key.');}
     if(!engine.current)engine.current=soundEngine();
     engine.current.volume(state.current.volume);
@@ -71,7 +71,7 @@ export default function PianoStudio(){
     later(()=>{if(gen===generation.current)setPlaying(false);},groups.length*step);
   }
   useEffect(()=>{
-    function down(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target?.closest?.('input,textarea,select,button,[contenteditable="true"]'))return;const i=KEYMAP.indexOf(e.key.toLowerCase());if(i<0||i>state.current.span*12)return;e.preventDefault();strike(12*(state.current.octave+1)+i,'key-'+e.code,true);}
+    function down(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;const i=KEYMAP.indexOf(e.key.toLowerCase());if(i<0||i>state.current.span*12)return;e.preventDefault();strike(12*(state.current.octave+1)+i,'key-'+e.code,true);}
     function up(e){if(held.current.has('key-'+e.code))release('key-'+e.code);}
     function blur(){stop();}
     window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);
@@ -94,7 +94,7 @@ export default function PianoStudio(){
       <p className="piano-tip"><Keyboard size={15}/> Tap keys or use your computer keyboard (A, W, S, E, D, F, T, G, and so on). Pink dots mark notes in the selected key.</p>
       {error&&<p role="alert" className="piano-error">{error}</p>}
       <div className="piano-note-pad"><div><h2>Note Sketchpad</h2><p>Capture the notes you play in order. Replay them, or copy the note names for later.</p></div><label className="piano-capture"><input type="checkbox" checked={capture} onChange={e=>{setCapture(e.target.checked);setCopied(false);}}/> Capture Notes</label>
-        <div className="piano-note-list" aria-live="polite">{notes.length?notes.map((n,i)=><span key={i}>{noteName(n)}</span>):<span className="piano-empty">Turn on Capture Notes and start playing.</span>}</div>
+        <div className="piano-note-list" aria-live="polite">{notes.length?notes.map((n,i)=><span key={i}>{noteName(n)}</span>):<span className="piano-empty">{capture?'Play a note to start capturing.':'Turn on Capture Notes and start playing.'}</span>}</div>
         <div className="piano-actions"><button type="button" disabled={!notes.length||playing} onClick={()=>playSequence(notes.map(n=>[n]),350)}><Play size={14}/> Replay</button><button type="button" disabled={!notes.length} onClick={copyNotes}><Copy size={14}/> {copied?'Copied':'Copy Notes'}</button><button type="button" disabled={!notes.length} onClick={()=>{setNotes([]);setCopied(false);}}><Trash2 size={14}/> Clear</button></div>
       </div>
     </div>
