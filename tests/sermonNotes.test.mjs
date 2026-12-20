@@ -15,10 +15,12 @@ test('note entry binds date, speaker, scripture, and individual blank answers',(
  assert.deepEqual(readNote(JSON.stringify(n)),n);
 });
 test('new public cues do not erase answers or a user-entered speaker',()=>{
- const n=setupNote(sermon);n.answers[0].answer='My answer';n.speaker='My correction';n.answers.push({id:'custom-1',cue:'Own prompt',answer:'Own answer'});
+ const n=setupNote(sermon);n.answers[0].answer='My answer';n.answers[0].customCue='My wording ____';n.speaker='My correction';n.answers.push({id:'custom-1',cue:'Own prompt',answer:'Own answer'});
  const updated=setupNote({...sermon,prompts:[{id:'blank-1',cue:'New short cue ____'},{id:'blank-2',cue:'____'}]},n);
  assert.equal(updated.speaker,'My correction');
  assert.equal(updated.answers[0].answer,'My answer');
+ assert.equal(updated.answers[0].customCue,'My wording ____');
+ assert.ok(discordText(updated).includes('My wording **My answer**'));
  assert.equal(updated.answers[1].id,'blank-2');
  assert.equal(updated.answers[2].answer,'Own answer');
  assert.equal(noteFingerprint({...updated,updatedAt:'2026-12-21'}),noteFingerprint(updated));

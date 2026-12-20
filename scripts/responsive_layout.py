@@ -631,6 +631,8 @@ def check_private_sermon_notes(browser, url):
         notebook=page.get_by_role("region",name="Sermon notebook")
         expect(notebook.get_by_label("Speaker",exact=True)).to_have_value("Fixture speaker")
         notebook.get_by_label("Answer 1",exact=True).fill("hope")
+        notebook.get_by_text("Add your own wording",exact=True).click()
+        notebook.get_by_label("Own wording for blank 1",exact=True).fill("A ____ in my own words")
         notebook.get_by_role("button",name="Add a blank").click()
         notebook.get_by_label("Prompt 2",exact=True).fill("A user prompt")
         notebook.get_by_label("Answer 2",exact=True).fill("grace")
@@ -641,10 +643,11 @@ def check_private_sermon_notes(browser, url):
         persisted=json.loads(rows[key])
         assert persisted["date"]=="2026-12-20" and persisted["speaker"]=="Fixture speaker"
         assert persisted["answers"][0]["answer"]=="hope" and persisted["answers"][1]["answer"]=="grace"
+        assert persisted["answers"][0]["customCue"]=="A ____ in my own words"
         assert persisted["notes"]=="Fixture sermon observations" and persisted["reflection"]=="Fixture private reflections"
         notebook.get_by_role("button",name="Copy for Discord").click()
         clip=page.evaluate("navigator.clipboard.readText()")
-        for text in ("Sunday, December 20, 2026","Fixture speaker","A **hope** in the journey","A user prompt: grace","Fixture private reflections"):
+        for text in ("Sunday, December 20, 2026","Fixture speaker","A **hope** in my own words","A user prompt: grace","Fixture private reflections"):
             assert text in clip, f"Missing from copy: {text}"
         page.get_by_label("Choose a sermon").select_option("777776")
         expect(notebook.get_by_label("Sermon notes",exact=True)).to_have_value("")

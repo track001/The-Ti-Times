@@ -91,14 +91,18 @@ def prompt_cues(fields):
     """Retain blank order with no more than 18 source-context words per episode."""
     budget=18
     result=[]
-    for i,field in enumerate(fields[:100]):
+    fields=fields[:100]
+    for i,field in enumerate(fields):
         before=re.findall(r"[\w’'-]+",clean(field.get("before","")))[-2:]
         after=re.findall(r"[\w’'-]+",clean(field.get("after","")))[:2]
         # Short neighbouring fragments only, not the entire fill-in sentence.
-        left=before[-min(len(before),budget):] if budget else []
-        budget-=len(left)
-        right=after[:budget]
-        budget-=len(right)
+        quota=min(4,budget,max(1,budget//(len(fields)-i)))
+        left_count=min(len(before),max(1,quota-1) if after else quota,quota)
+        right_count=min(len(after),quota-left_count)
+        left_count=min(len(before),quota-right_count)
+        left=before[-left_count:] if left_count else []
+        right=after[:right_count]
+        budget-=len(left)+len(right)
         cue=("… "+" ".join(left)+" " if left else "")+"____"+(" "+" ".join(right)+" …" if right else "")
         result.append({"id":f"blank-{i+1}","cue":cue})
     return result

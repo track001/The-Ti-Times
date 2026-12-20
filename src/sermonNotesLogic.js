@@ -8,8 +8,8 @@ export function sourcePrompts(sermon){
 export function setupNote(sermon,prior=null){
  const old=prior&&prior.id===sermon.id?prior:null;
  const existing=(Array.isArray(old?.answers)?old.answers:[]).filter(p=>p&&typeof p.id==='string');
- const synced=sourcePrompts(sermon).map(p=>({...p,answer:safeText(existing.find(e=>e.id===p.id)?.answer,2000)}));
- const retained=existing.filter(p=>!synced.some(q=>q.id===p.id)).map(p=>({id:p.id,cue:safeText(p.cue,140),answer:safeText(p.answer,2000)}));
+ const synced=sourcePrompts(sermon).map(p=>({...p,answer:safeText(existing.find(e=>e.id===p.id)?.answer,2000),customCue:safeText(existing.find(e=>e.id===p.id)?.customCue,500)}));
+ const retained=existing.filter(p=>!synced.some(q=>q.id===p.id)).map(p=>({id:p.id,cue:safeText(p.cue,140),answer:safeText(p.answer,2000),...(p.id.startsWith('blank-')?{customCue:safeText(p.customCue,500)}:{})}));
  return {id:String(sermon.id),date:sermon.date,title:sermon.title,noteTitle:sermon.noteTitle||'',speaker:old?.speaker??sermon.speaker??'',scriptures:(sermon.scriptures||[]).map(s=>({reference:s.reference,code:s.code})),prompts:sourcePrompts(sermon).map(({id,cue})=>({id,cue})),answers:[...synced,...retained],notes:safeText(old?.notes),reflection:safeText(old?.reflection),updatedAt:old?.updatedAt||''};
 }
 export function readNote(raw){
@@ -26,7 +26,7 @@ export function discordText(note){
  const answers=note.answers.filter(p=>p.answer.trim());
  if(answers.length){
   lines.push('','**Fill-in notes**');
-  answers.forEach((p,i)=>lines.push('- '+(p.cue.trim()?p.cue.includes('____')?p.cue.replace('____','**'+p.answer.trim()+'**'):p.cue+': '+p.answer.trim():'Answer '+(i+1)+': '+p.answer.trim())));
+  answers.forEach((p,i)=>{const cue=(p.customCue||p.cue).trim();lines.push('- '+(cue?cue.includes('____')?cue.replace('____','**'+p.answer.trim()+'**'):cue+': '+p.answer.trim():'Answer '+(i+1)+': '+p.answer.trim()))});
  }
  if(note.notes.trim())lines.push('','**Sermon notes**',note.notes.trim());
  if(note.reflection.trim())lines.push('','**Personal reflections**',note.reflection.trim());
