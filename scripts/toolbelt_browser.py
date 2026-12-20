@@ -51,7 +51,8 @@ def check_toolbelt(browser,url,check_width):
             elif action=="status": route.fulfill(json={"enabled":bool(push_config),**push_config},headers=cors)
             elif action=="enable":
                 assert body["subscription"]["endpoint"].startswith("https://fcm.googleapis.com/")
-                push_config.update(q=body["q"],location=body["location"],live=body["live"],status="Waiting for first check")
+                prefs=body["preferences"]
+                push_config.update(q=prefs["roles"][0],location=prefs["locations"][0],preferences=prefs,live=body["live"],status="Waiting for first check",pendingCount=0)
                 route.fulfill(json={"enabled":True,**push_config},headers=cors)
             elif action=="test": route.fulfill(json={"ok":True},headers=cors)
             elif action=="disable":
@@ -200,14 +201,27 @@ def check_toolbelt(browser,url,check_width):
         push=tb.get_by_role("region",name="Background job notifications")
         expect(push.get_by_role("button",name="Enable background alerts")).to_be_enabled(timeout=20000)
         assert "enable" not in push_actions, "No opt-in until a user clicks"
+        roles=job_title+"\n"+("FPGA" if camera else "Technical writer")
+        push.get_by_label("Alert roles").fill(roles)
+        push.get_by_label("Alert locations").fill("Colorado Springs\nSeattle metro")
+        push.get_by_label("Exclude titles containing").fill("Director\nSenior")
+        push.get_by_label("Notification frequency").select_option("120")
+        push.get_by_role("button",name="Preview matching jobs").click()
+        expect(push.get_by_text(re.compile(r"1 of \d+ loaded listings match"))).to_be_visible()
         push.get_by_role("button",name="Enable background alerts").click()
         expect(push.get_by_text("Enabled on this device",exact=False)).to_be_visible()
-        assert push_config["q"]==("electrical" if camera else "cyber")
+        assert push_config["preferences"]=={"roles":roles.splitlines(),"locations":["Colorado Springs","Seattle metro"],"exclude":["Director","Senior"],"interval":120}
         push.get_by_role("button",name="Send test notification").click()
         expect(push.get_by_text("Test accepted",exact=False)).to_be_visible()
         tb.get_by_label("Role or keyword").fill("fixture changed")
-        push.get_by_role("button",name="Update alert filters").click()
-        expect(push.get_by_text("Watching: fixture changed",exact=False)).to_be_visible()
+        expect(push.get_by_label("Alert roles")).to_have_value(roles)
+        expect(push.get_by_role("button",name="Save alert preferences")).to_be_disabled()
+        push.get_by_label("Alert roles").fill("fixture changed\nCybersecurity")
+        push.get_by_label("Notification frequency").select_option("1440")
+        push.get_by_role("button",name="Save alert preferences").click()
+        expect(push.get_by_text(re.compile("Watching 2 roles across 2 locations.*Daily digest"))).to_be_visible()
+        assert push_config["preferences"]["roles"]==["fixture changed","Cybersecurity"]
+        assert push_config["preferences"]["interval"]==1440
         push.get_by_role("button",name="Disable on this device").click()
         expect(push.get_by_text("Off on this device",exact=True)).to_be_visible()
         assert not push_config and "test" in push_actions and "disable" in push_actions

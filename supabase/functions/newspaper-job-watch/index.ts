@@ -1,5 +1,6 @@
 import webpush from 'npm:web-push@3.6.7';
 import {BOARDS,SITES,validSubscription,reconcile} from './logic.mjs';
+import {normalizePreferences,queueDigest} from './preferences.mjs';
 const ORIGIN='https://track001.github.io';
 const BASE=Deno.env.get('SUPABASE_URL')!, SERVICE=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, ANON=Deno.env.get('SUPABASE_ANON_KEY')!;
 const cors={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Headers':'authorization, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS','Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin'};
@@ -66,17 +67,23 @@ async function scheduled(cfg:any){
   try{
    const now=new Date().toISOString();
    if(row.last_checked&&Date.now()-Date.parse(row.last_checked)<8*60000)continue;
-   const next=reconcile(row.seen,selectSources(cache,row),row.q,row.location);
-   const claim=await db(table+filter(row)+(row.last_checked?'&last_checked=eq.'+encodeURIComponent(row.last_checked):'&last_checked=is.null'),'PATCH',{last_checked:now,status:next.reached===0?'Sources unavailable; retrying':next.broad?'Search too broad for one or more feeds; narrow your search':'Checked '+next.reached+' sources'});
+   const preferences=normalizePreferences(row.preferences);
+   const next=reconcile(row.seen,selectSources(cache,row),row.q,row.location,preferences);
+   const interval=preferences?.interval??15;
+   const queue=queueDigest(row.pending,row.pending_since,next.newIDs,interval,row.last_sent,now);
+   const status=next.reached===0?'Sources unavailable; retrying':next.broad?'Search too broad for one or more feeds; narrow your search':'Checked '+next.reached+' sources';
+   // Persist the new baseline and digest queue before delivery, so failed pushes or source outages
+   // cannot lose discovered matches. Revision and previous-check filters guard concurrent edits.
+   const claim=await db(table+filter(row)+(row.last_checked?'&last_checked=eq.'+encodeURIComponent(row.last_checked):'&last_checked=is.null'),'PATCH',{last_checked:now,status,seen:next.seen,pending:queue.ids,pending_since:queue.since});
    if(!claim?.length)continue;
    checked++;
-   if(next.count){
-    const result=await ping(row,cfg,next.count);
+   if(queue.due){
+    const result=await ping(row,cfg,queue.ids.length);
     if(result==='expired')continue;
     if(result==='retry'){await db(table+filter(row),'PATCH',{status:'Notification delivery will retry'});continue}
     notified++;
+    await db(table+filter(row),'PATCH',{pending:[],pending_since:null,last_sent:now});
    }
-   await db(table+filter(row),'PATCH',{seen:next.seen,...(next.count?{last_sent:now}:{})});
   }catch{/* Continue with other devices; never log subscription URLs or search terms. */}
  }
  return {checked,notified};
@@ -99,7 +106,7 @@ Deno.serve(async(req:Request)=>{
   const found=await db(path);
   const row=found?.[0];
   if(row&&(row.user_id!==owner||row.newspaper!==site))return reply({error:'This browser subscription belongs to a different account. Disable it on that account first.'},409);
-  if(body.action==='status')return reply({enabled:!!row,...(row?{q:row.q,location:row.location,live:row.live,lastChecked:row.last_checked,lastSent:row.last_sent,status:row.status}:{})});
+  if(body.action==='status')return reply({enabled:!!row,...(row?{q:row.q,location:row.location,live:row.live,lastChecked:row.last_checked,lastSent:row.last_sent,status:row.status,preferences:row.preferences,pendingCount:row.pending?.length??0,pendingSince:row.pending_since}:{})});
   if(body.action==='disable'){if(row)await db(table+filter(row),'DELETE');return reply({enabled:false})}
   if(body.action==='test'){
    if(!row)return reply({error:'Enable background notifications first.'},400);
@@ -110,12 +117,20 @@ Deno.serve(async(req:Request)=>{
    return result==='sent'?reply({ok:true}):reply({error:'Push provider did not accept the test; try re-enabling notifications.'},502);
   }
   if(body.action!=='enable')return reply({},400);
-  const q=typeof body.q==='string'?body.q.trim():'',location=typeof body.location==='string'?body.location.trim():'',live=body.live===true;
+  // Preserve compatibility for devices created by the previous newspaper release, but never
+  // allow an old client to overwrite an existing structured preference profile.
+  const prefs=body.preferences===undefined?null:normalizePreferences(body.preferences);
+  if(body.preferences!==undefined&&!prefs)return reply({error:'Choose one or more roles and locations, and a valid alert frequency.'},400);
+  if(row?.preferences&&!prefs)return reply({error:'Refresh the newspaper to update your saved alert preferences.'},409);
+  const q=prefs?prefs.roles[0]:typeof body.q==='string'?body.q.trim():'';
+  const location=prefs?prefs.locations[0]:typeof body.location==='string'?body.location.trim():'',live=body.live===true;
   if(q.length<2||q.length>100||location.length>100)return reply({error:'Enter a role keyword of 2 to 100 characters.'},400);
   if(!row){const count=await db(table+'?user_id=eq.'+owner+'&select=endpoint_id&limit=8');if(count.length>=8)return reply({error:'Device limit reached. Disable notifications on an older device.'},429)}
-  const changed=!row||q!==row.q||location!==row.location||live!==row.live;
-  const data={q,location,live,subscription:sub,revision:crypto.randomUUID(),updated_at:new Date().toISOString(),...(changed?{seen:{},last_checked:null,status:'Waiting for first check'}:{})};
-  if(row)await db(table+filter(row),'PATCH',data);else await db(table,'POST',{...data,user_id:owner,newspaper:site,endpoint_id});
-  return reply({enabled:true,q,location,live,status:changed?'Waiting for first check':row.status});
+  const fingerprint=(p:any)=>p?JSON.stringify({roles:p.roles.map((x:string)=>x.toLowerCase()).sort(),locations:p.locations.map((x:string)=>x.toLowerCase()).sort(),exclude:p.exclude.map((x:string)=>x.toLowerCase()).sort()}):null;
+  const changed=!row||fingerprint(prefs)!==fingerprint(row.preferences)||(!prefs&&(q!==row.q||location!==row.location))||live!==row.live;
+  const data={q,location,live,preferences:prefs,subscription:sub,revision:crypto.randomUUID(),updated_at:new Date().toISOString(),...(changed?{seen:{},pending:[],pending_since:null,last_checked:null,status:'Waiting for first check'}:{})};
+  if(row){const updated=await db(table+filter(row),'PATCH',data);if(!updated?.length)return reply({error:'Preferences changed on another device. Reload and retry.'},409)}
+  else await db(table,'POST',{...data,user_id:owner,newspaper:site,endpoint_id});
+  return reply({enabled:true,q,location,live,preferences:prefs,pendingCount:changed?0:(row.pending?.length??0),pendingSince:changed?null:row.pending_since,status:changed?'Waiting for first check':row.status,lastChecked:changed?null:row.last_checked,lastSent:row?.last_sent});
  }catch{return reply({error:'Job notification service temporarily unavailable.'},503)}
 });

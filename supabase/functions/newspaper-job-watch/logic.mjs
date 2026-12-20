@@ -1,3 +1,4 @@
+import {matchesPreferences} from './preferences.mjs';
 export const BOARDS={
  ti:[['andurilindustries','Anduril'],['palantir','Palantir'],['rocketlab','Rocket Lab'],['trueanomaly','True Anomaly'],['redwire','Redwire'],['sierraware','Sierra Space'],['shieldai','Shield AI'],['lunaroutpost','Lunar Outpost'],['bluestaq','Bluestaq'],['cloudflare','Cloudflare'],['huntress','Huntress'],['tenable','Tenable'],['crowdstrike','CrowdStrike']],
  solafliy:[['andurilindustries','Anduril'],['palantir','Palantir'],['rocketlab','Rocket Lab'],['trueanomaly','True Anomaly'],['redwire','Redwire'],['sierraware','Sierra Space'],['shieldai','Shield AI'],['lunaroutpost','Lunar Outpost'],['bluestaq','Bluestaq'],['spacex','SpaceX'],['astranis','Astranis'],['relativity','Relativity Space'],['ionq','IonQ']]
@@ -26,18 +27,18 @@ export function canonical(value){
 }
 // Two independent 32-bit hashes are compact non-secret listing identities.
 export function listingID(url){let a=2166136261,b=0x9e3779b9;for(let i=0;i<url.length;i++){const c=url.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519)}return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')}
-export function reconcile(previous,sources,q,location){
+export function reconcile(previous,sources,q,location,preferences=null){
  const seen={...previous},known=new Set(Object.values(previous).flat()),newIDs=new Set();
  let reached=0,broad=0;
  for(const [source,rows] of Object.entries(sources)){
   if(!Array.isArray(rows))continue;
   reached++;
-  const ids=new Set();for(const j of rows){if(!j?.title||!matches(j,q,location))continue;const url=canonical(j.url);if(url)ids.add(listingID(url))}
+  const ids=new Set();for(const j of rows){if(!j?.title||!(preferences?matchesPreferences(j,preferences):matches(j,q,location)))continue;const url=canonical(j.url);if(url)ids.add(listingID(url))}
   if(ids.size>1500){broad++;continue}
   // First successful scan of each source is a silent baseline. Failed sources keep their baseline.
   if(Object.hasOwn(previous,source))for(const id of ids)if(!known.has(id))newIDs.add(id);
   // Keep the current matches plus a bounded history of recently disappeared listings.
   seen[source]=[...ids,...(previous[source]||[]).filter(id=>!ids.has(id))].slice(0,1500);
  }
- return {seen,count:newIDs.size,reached,broad};
+ return {seen,count:newIDs.size,newIDs:[...newIDs],reached,broad};
 }
