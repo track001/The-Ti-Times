@@ -238,11 +238,26 @@ def check_private_travel(browser, url, width):
     desk = {"version": 1, "trips": [{"id": "fixture", "name": "Long fictional itinerary name for a mobile wrapping check",
             "traveler": "Fixture traveler", "status": "Booked", "bookingNote": note, "flights": flights}]}
     rows = {key: json.dumps(desk)}
+    if TI:
+        rows["ti-traffic-routes"]=json.dumps({"places":[{"id":"a","name":"Fixture start","address":"100 Fiction Street, Denver, CO","region":"CO","point":[-104.8,39]},{"id":"b","name":"Fixture finish","address":"200 Fiction Street, Denver, CO","region":"CO","point":[-104.8,39.01]}],"routes":[{"id":"r","name":"Fixture commute","from":"a","to":"b","corridor":"Fixture road","region":"CO"}]})
+    traffic_calls=[]
     posts = []
     context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce", device_scale_factor=1)
     context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:" + site) + "," + json.dumps(json.dumps(session)) + ")")
     def mock(route):
         request = route.request
+        if TI and "photon.komoot.io/api/" in request.url:
+            traffic_calls.append("address")
+            route.fulfill(json={"features":[{"geometry":{"coordinates":[-104.8,39.005]},"properties":{"countrycode":"US","state":"Colorado","housenumber":"300","street":"Fixture Road","city":"Denver","postcode":"80000"}}]}, headers={"Access-Control-Allow-Origin":"*"})
+            return
+        if TI and "routing.openstreetmap.de/" in request.url:
+            traffic_calls.append("route")
+            route.fulfill(json={"code":"Ok","routes":[{"geometry":{"coordinates":[[-104.8,39],[-104.8,39.01]]},"distance":1100,"duration":90}]},headers={"Access-Control-Allow-Origin":"*"})
+            return
+        if TI and "api-511x-co.carsprogram.org/" in request.url:
+            traffic_calls.append("cameras")
+            route.fulfill(json={"features":[{"geometry":{"coordinates":[-104.8,39.004]},"properties":{"id":1,"name":"Fixture route camera","public":True,"route":"Fixture road","views":[]}},{"geometry":{"coordinates":[-105,39.004]},"properties":{"id":2,"name":"Off route camera","public":True,"views":[]}}]},headers={"Access-Control-Allow-Origin":"*"})
+            return
         if ".supabase.co/" not in request.url:
             route.abort()
             return
@@ -270,6 +285,23 @@ def check_private_travel(browser, url, width):
     try:
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
+        if TI:
+            page.get_by_role("button",name="Traffic cameras & routes").click()
+            traffic=page.locator(".private-traffic")
+            expect(traffic.get_by_text("1 saved routes · 2 saved locations")).to_be_visible()
+            assert not traffic_calls, "Private locations transmitted before request"
+            traffic.get_by_text("Fixture commute",exact=True).click()
+            traffic.get_by_role("button",name="Match cameras to driving route").click()
+            expect(traffic.get_by_text("Fixture route camera",exact=True)).to_be_visible(timeout=20000)
+            expect(traffic.get_by_text("Off route camera",exact=True)).to_have_count(0)
+            assert traffic_calls==["route","cameras"],traffic_calls
+            traffic.get_by_label("Address",exact=True).fill("300 Fixture Road")
+            assert "address" not in traffic_calls
+            traffic.get_by_label(re.compile("Enable online address autocomplete")).check()
+            traffic.get_by_role("button",name=re.compile("300 Fixture Road")).click(timeout=15000)
+            expect(traffic.get_by_text("Address coordinates confirmed.")).to_be_visible()
+            check_width(page,f"{width}px private traffic routes and autocomplete")
+            print(f"PASS {width}px private traffic address opt-in, automatic ordered camera matching, route exclusion and responsive layout",flush=True)
         navigate(page, "Flight Tracker")
         expect(page.locator(".ft-journey-route time")).to_have_count(10)
         expect(page.locator(".ft-booking-details")).not_to_have_attribute("open", "")
