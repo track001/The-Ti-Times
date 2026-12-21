@@ -6,6 +6,7 @@ import './toolbelt/toolbelt.css';
 const lazy=(load,key)=>React.lazy(()=>load().then(m=>({default:m[key]})));
 const docs=()=>import('./toolbelt/Documents.jsx'),images=()=>import('./toolbelt/Images.jsx'),utils=()=>import('./toolbelt/Utilities.jsx'),online=()=>import('./toolbelt/Online.jsx');
 const tools=[
+ ['qr','QR code maker','Create a free static QR code with colors, optional center icon, and printable PNG or SVG.',QrCode,React.lazy(()=>import('./toolbelt/QRStudio.jsx')),'Sharing & QR','qrcode qr code generate maker logo icon url static free svg png print scorecard'],
  ['pdf','PDF editor','Edit visible text, fill forms, sign, and organize pages.',FilePenLine,lazy(docs,'PDFStudio'),'Files & documents','acrobat dochub edit replace text form signature combine rotate extract page'],
  ['word','Word editor','Write a document, revise DOCX text, and export to Word or PDF.',FileText,lazy(docs,'WordStudio'),'Files & documents','microsoft docx document text resume letter'],
  ['convert','File converter','Convert PDF, Word, text, and images, or compress a PDF.',FileStack,lazy(docs,'FileConverter'),'Files & documents','docx txt png jpeg jpg export compress transform reduce file size'],

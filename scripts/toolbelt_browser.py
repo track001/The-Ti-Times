@@ -116,7 +116,7 @@ def check_toolbelt(browser,url,check_width):
                textTop:t.top-b.top,iconTop:i.top-b.top,description:desc.textContent.trim(),
                fits:d.right<=b.right&&t.right<=b.right};
             })""")
-            assert len(layout)==16, f"Missing tool cards at {width}px"
+            assert len(layout)==17, f"Missing tool cards at {width}px"
             for prop in ("iconInset","textInset","descriptionInset","textTop","iconTop"):
                 values=[r[prop] for r in layout]
                 assert max(values)-min(values)<=1.1, f"Toolbelt alignment {prop} at {width}px: {values}"
@@ -134,7 +134,7 @@ def check_toolbelt(browser,url,check_width):
         search.fill("no-match-test")
         expect(tb.get_by_text("No tools match.",exact=False)).to_be_visible()
         tb.get_by_role("button",name="Clear tool search").click()
-        expect(tb.locator(".tb-tool")).to_have_count(16)
+        expect(tb.locator(".tb-tool")).to_have_count(17)
         first=tb.get_by_role("button",name=re.compile("^PDF editor"))
         first.click()
         expect(tb.get_by_role("heading",name="PDF editor",exact=True)).to_be_focused()
@@ -214,6 +214,30 @@ def check_toolbelt(browser,url,check_width):
         choose("OCR & searchable PDFs");upload("Choose scan or photo",png,"scan.png","image/png");tb.get_by_role("button",name="Recognize text").click();expect(tb.get_by_role("textbox",name="Recognized text")).to_have_value(re.compile(r"TOOLBELT\s+TEST",re.I),timeout=85000)
         tb.get_by_text("Generate a searchable PDF",exact=True).click();searchable=get_download("Recognize text");assert searchable.startswith(b"%PDF-")
         choose("PDF editor");upload("Open PDF",searchable,"searchable.pdf","application/pdf");expect(tb.get_by_text("Page 1 of 1",exact=True)).to_be_visible();assert re.search(r"TOOLBELT\s+TEST",get_download("Extract text").decode(),re.I)
+        choose("QR code maker")
+        maker=tb.get_by_role("region",name="QR code maker workspace")
+        expect(maker.get_by_role("button",name="Download PNG")).to_be_disabled()
+        maker.get_by_role("textbox",name="Link or text").fill("https://example.test/scorecard")
+        expect(maker.get_by_alt_text("Live QR code preview")).to_be_visible()
+        assert b"<svg" in get_download("Download SVG")
+        upload("Center icon (optional)",png,"fixture.png","image/png")
+        expect(maker.get_by_alt_text("Uploaded center icon")).to_be_visible()
+        assert b"data:image/png;base64," in get_download("Download SVG")
+        code=get_download("Download PNG")
+        assert code.startswith(b"\\x89PNG") and int.from_bytes(code[16:20],"big")==1024 and int.from_bytes(code[20:24],"big")==1024
+        expect(tb.get_by_role("region",name="Export options")).to_be_visible()
+        maker.get_by_label("Code color").fill("#ffffff")
+        expect(maker.get_by_role("alert")).to_contain_text("contrast")
+        expect(maker.get_by_role("button",name="Download PNG")).to_be_disabled()
+        maker.get_by_role("button",name="Reset colors").click()
+        expect(maker.get_by_role("button",name="Download PNG")).to_be_enabled()
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            check_width(page,f"{width}px QR code maker")
+        page.set_viewport_size({"width":390,"height":900})
+        maker.get_by_role("button",name="Remove icon").click()
+        assert b"<image " not in get_download("Download SVG")
+        print("PASS QR code maker local logo, PNG/SVG export, contrast and mobile/desktop layout",flush=True)
         choose("PDF sharing & QR");tb.get_by_role("textbox",name="Link or text for QR code").fill("https://example.test/document");tb.get_by_role("button",name="Generate QR code").click();expect(tb.get_by_alt_text("Generated QR code")).to_be_visible();assert get_download("Download QR image").startswith(b"\x89PNG")
         upload("Choose PDF to share",pdf,"fixture.pdf","application/pdf");tb.get_by_text("I intend to upload this file",exact=False).click();tb.get_by_role("button",name="Upload PDF and create link").click();expect(tb.get_by_role("textbox",name="Link or text for QR code")).to_have_value(re.compile("storage/v1/object/sign/"));assert len(uploaded)==1
         page.once("dialog",lambda d:d.accept());tb.get_by_role("button",name="Delete and revoke").click();expect(tb.get_by_role("button",name="Delete and revoke")).to_have_count(0);assert not uploaded
