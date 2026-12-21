@@ -62,22 +62,16 @@ async function verifyAccountMember(token){
   const error=Error('This Google account is not approved for the private newspaper desk.');error.status=403;error.accountDenied=true;throw error;
  }
 }
-async function hydrate(s,generation,importLegacy=false){
+async function hydrate(s,generation){
  await verifyAccountMember(s.access_token);
  if(generation!==epoch)throw Error('Session changed');
  const rows=await raw('/rest/v1/newspaper_desk?newspaper=eq.'+SITE+'&user_id=eq.'+encodeURIComponent(s.user.id)+'&select=item_key,payload','GET',undefined,s.access_token);
  if(generation!==epoch)throw Error('Session changed');
  cache.clear();
  for(const row of rows||[])if(valid(row.item_key)&&typeof row.payload?.value==='string'&&validPayload(row.item_key,row.payload.value))cache.set(row.item_key,row.payload.value);
- if(importLegacy){
- const legacy=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&valid(k)&&!k.startsWith('ti-whiteboard:')&&!k.startsWith('ti-private-diary-')&&!cache.has(k)&&validPayload(k,localStorage.getItem(k)))legacy.push(k)}
- if(legacy.length&&confirm('Import existing browser progress into '+s.user.email+'? Existing account records will not be replaced.')){
- const records=legacy.map(k=>({user_id:s.user.id,newspaper:SITE,item_key:k,payload:{value:localStorage.getItem(k)},updated_at:new Date().toISOString()}));
- await raw('/rest/v1/newspaper_desk','POST',records,s.access_token);
- if(generation!==epoch)throw Error('Session changed');
- for(const row of records){cache.set(row.item_key,row.payload.value);localStorage.removeItem(row.item_key)}
- }}
+ // Legacy unowned browser records are intentionally never imported into an account.
 }
+
 async function ensureSession(force=false){
  if(!session)throw Error('Sign in to continue.');
  if(refreshJob)return refreshJob;
@@ -120,14 +114,15 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- try{return await raw(path,method,body,s.access_token)}
+ const checked=async token=>{const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
  if(e.status!==401)throw e;
  // A concurrent request may already have rotated the token.
  const next=session?.access_token!==s.access_token?await ensureSession():await ensureSession(true);
  if(generation!==epoch)throw Error('Session changed');
- try{return await raw(path,method,body,next.access_token)}catch(err){if(err.status===401&&generation===epoch)clearAccount('Your session is no longer valid. Sign in again.');throw err}
+ try{return await checked(next.access_token)}catch(err){if(err.status===401&&generation===epoch)clearAccount('Your session is no longer valid. Sign in again.');throw err}
  }
 }
 export const accountReady=()=>snapshot.state==='signed-in'&&!!session&&expiry(session.access_token)>Date.now();
@@ -192,7 +187,7 @@ export async function initializeAccount(){
  const user=await raw('/auth/v1/user','GET',undefined,session.access_token);
  if(generation!==epoch)return;
  if(!user?.id||session.user?.id&&session.user.id!==user.id){clearAccount('Account changed. Sign in again.');return}
- session={...session,user};persist();await hydrate(session,generation,returningFromOAuth&&proof?.mode==='signin'&&!notice);publish('signed-in',notice);schedule();
+ session={...session,user};persist();await hydrate(session,generation);publish('signed-in',notice);schedule();
  }catch(e){if(generation!==epoch)return;if(e.status===401&&session?.refresh_token){await ensureSession(true);return}if(terminal(e)){clearAccount(e.accountDenied?e.message:'Your session expired or was revoked. Sign in again.');return}throw e}
  }catch(e){if(session){cache.clear();publish('unavailable','Account connection unavailable. Retrying automatically; sign in again if needed.');schedule(15000)}}
 }

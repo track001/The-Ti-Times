@@ -50,3 +50,17 @@ test('disconnecting Google services retains the authenticated newspaper account'
  const app=await load('disconnect');await app.initializeAccount();assert.equal(app.getAccountSnapshot().googleConnected,true);
  app.disconnectGoogleServices();assert.equal(app.getAccountSnapshot().state,'signed-in');assert.equal(app.getAccountSnapshot().googleConnected,false);assert.equal(JSON.parse(sessionStorage.getItem(key)).provider_token,null);await app.signOut();
 });
+
+
+test('unowned legacy browser records are not imported during sign-in',async()=>{
+ setup();const legacyKey="ti-saved";localStorage.setItem(legacyKey,'private legacy fixture');
+ const app=await load('privacy-legacy-start');await app.signIn();location.search='?code=privacy-fixture';
+ const callback=await load('privacy-legacy-callback');await callback.initializeAccount();
+ assert.equal(callback.getAccountSnapshot().state,'signed-in');assert.equal(callback.accountStorage.getItem(legacyKey),null);assert.equal(localStorage.getItem(legacyKey),'private legacy fixture');await callback.signOut();
+});
+test('private request response is discarded if sign-out happens in flight',async()=>{
+ setup();sessionStorage.setItem(key,JSON.stringify({access_token:token,refresh_token:'test-refresh',provider_token:null,user:{id:'test-user',email:'reader@example.test'}}));
+ const app=await load('privacy-late-response');await app.initializeAccount();const original=fetch;let release,started;const waiting=new Promise(r=>{started=r});
+ globalThis.fetch=async(url,opts)=>{if(url.includes('/rpc/newspaper_dining_access')){started();return new Promise(r=>{release=()=>r(new Response('true',{status:200}))})}return original(url,opts)};
+ const pending=app.loadDiningAccess();await waiting;await app.signOut();release();await assert.rejects(pending,/Session changed/);assert.equal(app.getAccountSnapshot().state,'signed-out');
+});
