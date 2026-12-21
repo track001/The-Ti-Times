@@ -1,3 +1,5 @@
+import PrivateTraffic from './PrivateTraffic.jsx';
+import {getAccountSnapshot,subscribeAccount} from './accountStorage.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Sun,Moon,CloudSun,CloudRain,CloudSnow,CloudLightning,CloudFog,Cloud,Clock,MapPin,Search,RefreshCw,Wind,Droplets} from 'lucide-react';
 import {HOME_ZONE,weatherPresets,formatClock,relativeTime,weatherKind,weatherLabel,loadForecasts,searchPlaces,dayLabel,numberLabel} from './weatherLogic.js';
@@ -64,4 +66,4 @@ function CityWeather({edition='ti'}){
  </section>;
 }
 
-export default function Weather({edition='ti'}){const [tab,setTab]=useState('cities');return <div className="wx-outer"><nav className="wx-subtabs" aria-label="Weather sections"><button aria-pressed={tab==='cities'} onClick={()=>setTab('cities')}>City weather & clocks</button><button aria-pressed={tab==='climbing'} onClick={()=>setTab('climbing')}>Climbing</button></nav>{tab==='cities'?<CityWeather edition={edition}/>:<div className="panel wx-panel"><ClimbingWeather/></div>}</div>}
+export default function Weather({edition='ti'}){const [tab,setTab]=useState('cities');const account=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const signed=account.state==='signed-in';return <div className="wx-outer"><nav className="wx-subtabs" aria-label="Weather sections"><button aria-pressed={tab==='cities'} onClick={()=>setTab('cities')}>City weather & clocks</button><button aria-pressed={tab==='climbing'} onClick={()=>setTab('climbing')}>Climbing</button>{signed&&<button aria-pressed={tab==='traffic'} onClick={()=>setTab('traffic')}>Traffic cameras</button>}</nav>{tab==='traffic'&&signed?<PrivateTraffic/>:tab==='cities'||tab==='traffic'?<CityWeather edition={edition}/>:<div className="panel wx-panel"><ClimbingWeather/></div>}</div>}

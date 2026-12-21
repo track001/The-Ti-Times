@@ -1,28 +1,47 @@
 import React from 'react';
-import TVPlayer from './toolbelt/TVPlayer.jsx';
+import {providers,videos,events,todayMountain,eventState,filteredCatalog,videoId} from './streamingData.js';
 import './toolbelt/toolbelt.css';
 import './streaming.css';
-
-const services=[
- {name:'Netflix',logo:'netflix.svg',url:'https://www.netflix.com/browse'},
- {name:'Hulu',logo:'hulu.svg',url:'https://www.hulu.com/'},
- {name:'Prime Video',logo:'primevideo.svg',url:'https://www.primevideo.com/'},
- {name:'YouTube',logo:'youtube.svg',url:'https://www.youtube.com/'}
-];
-
+const TVPlayer=React.lazy(()=>import('./toolbelt/TVPlayer.jsx'));
+const external={target:'_blank',rel:'noopener noreferrer'};
+class PlayerBoundary extends React.Component{
+ constructor(p){super(p);this.state={failed:false}}
+ static getDerivedStateFromError(){return {failed:true}}
+ render(){return this.state.failed?<div className="stream-error" role="alert"><p>The in-page television player could not load. The streaming directory still works.</p><button type="button" onClick={()=>this.setState({failed:false})}>Retry player</button><a href="https://www.dw.com/en/live-tv/s-100825" {...external}>DW live</a><a href="https://www.france24.com/en/live" {...external}>France 24 live</a></div>:this.props.children}
+}
+function useVideoFeed(){
+ const [data,setData]=React.useState(null);
+ React.useEffect(()=>{const c=new AbortController();fetch(import.meta.env.BASE_URL+'data/climbing-video-feed.json',{signal:c.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(Array.isArray(v.videos))setData(v)}).catch(()=>{});return()=>c.abort()},[]);
+ return data;
+}
+function feedRows(data){const freshLive=!!data?.liveCheckedAt&&Date.now()-Date.parse(data.liveCheckedAt)<15*60*1000;return (data?.videos||[]).filter(v=>videoId(v.id)&&typeof v.title==='string').map(v=>({title:v.title,platform:'YouTube',type:'Climbing',access:v.live&&freshLive?'Live at recent YouTube check':'Publisher upload',tags:v.live?'live, climbing':'climbing, video',description:v.description||'Watch the original publisher video.',video:v.id,url:'https://www.youtube.com/watch?v='+v.id,source:v.channel,published:v.published,live:!!v.live&&freshLive}))}
+export function StreamingBrief({open}){
+ const data=useVideoFeed(),latest=feedRows(data).find(v=>v.source==='Tension Climbing'), upcoming=events.find(e=>e.start>=todayMountain());
+ const fresh=latest?.published&&Date.now()-Date.parse(latest.published)<7*86400000;
+ return <section className="panel stream-brief"><h3>Climbing watch</h3>{latest?<p><strong>{fresh?'New Tension upload:':'Latest collected Tension upload:'}</strong> <a href={latest.url} {...external}>{latest.title}</a></p>:<p><a href="https://www.youtube.com/watch?v=aqaxWaEgu9c" {...external}>Bay Baes: Quinn and Michael Learn to Comp Climb</a> · shared video; latest upload not verified.</p>}{todayMountain()<='2026-12-25'&&<p>Board Lords · December 25 watch reminder (anticipated, not confirmed).</p>}{upcoming&&<p>Next scheduled: {upcoming.title} · {upcoming.start} · {upcoming.location}</p>}<button type="button" onClick={open}>Open streaming & climbing guide</button></section>
+}
+function VideoCard({row,play}){
+ const id=videoId(row.video);
+ return <article className="stream-card">{id&&<img className="stream-thumb" src={'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'} alt="" loading="lazy" onError={e=>{e.currentTarget.hidden=true}}/>}<div className="stream-card-content"><div className="stream-card-label">{row.platform} · {row.type}</div><h3>{row.title}</h3><span className={'stream-access'+(row.live?' stream-live-badge':'')}>{row.access}</span>{row.tags&&<p className="muted">{row.tags}</p>}{row.description&&<p>{row.description}</p>}{row.published&&<small>Published {new Date(row.published).toLocaleDateString()}</small>}{row.source&&<small>Source: {row.source}</small>}<div className="stream-links">{id&&<button type="button" onClick={()=>play(row)}>Watch here</button>}<a href={row.url} {...external}>{row.type==='Platform'?'Open platform':'Watch / browse original'}</a>{row.alternate&&<a href={row.alternate} {...external}>Your original link (unverified)</a>}</div></div></article>
+}
+function Calendar(){
+ const [status,setStatus]=React.useState('Upcoming'),[organizer,setOrganizer]=React.useState('All'),today=todayMountain();
+ const list=events.filter(e=>(organizer==='All'||e.organizer===organizer)&&(status==='All'||(status==='Past'?e.end<today:e.end>=today))).sort((a,b)=>status==='Past'?b.start.localeCompare(a.start):a.start.localeCompare(b.start));
+ return <section className="panel stream-calendar"><h3>Competition broadcast calendar</h3><p>Dates are local to the host city. Check the official event for session times and broadcast rights. An event date is not proof that a stream is live.</p><div className="stream-filters"><label>Events<select value={status} onChange={e=>setStatus(e.target.value)}>{['Upcoming','Past','All'].map(v=><option key={v}>{v}</option>)}</select></label><label>Organizer<select value={organizer} onChange={e=>setOrganizer(e.target.value)}>{['All','USA Climbing','World Climbing'].map(v=><option key={v}>{v}</option>)}</select></label></div>{list.map(e=><details key={e.title} className="stream-event"><summary><strong>{e.title}</strong><small>{e.start} – {e.end} · {e.location} · {e.discipline}</small><span>{eventState(e,today)}</span></summary><p><a href={e.official} {...external}>Official calendar / event details</a> · <a href={e.watch} {...external}>Official YouTube live / replays</a></p>{e.results?<a href={e.results} {...external}>Official results</a>:<p className="muted">{e.end<today?'Results link not verified; look up the event on the organizer calendar.':'Results not yet published or verified.'}</p>}</details>)}<p className="muted">Source: <a href="https://www.worldclimbing.com/news/world-climbing-unveils-2027-international-competition-calendar" {...external}>World Climbing's 2027 announcement</a> and <a href="https://usaclimbing.org/elite-series/" {...external}>USA Climbing Elite Series</a>. Reviewed Dec 21, 2026; schedules can change.</p></section>
+}
 export default function Streaming(){
+ const [query,setQuery]=React.useState(''),[platform,setPlatform]=React.useState('All'),[type,setType]=React.useState('All'),[playing,setPlaying]=React.useState(null);
+ const data=useVideoFeed(),recent=feedRows(data),known=new Set(recent.map(v=>v.video));
+ const rows=filteredCatalog([...providers,...recent,...videos.filter(v=>!known.has(v.video))],query,platform,type),climbing=type==='Climbing'||type==='All';
  return <section className="streaming-section" aria-label="Streaming">
-  <div className="topic-heading streaming-heading"><h2>Streaming</h2><p className="muted">Our usual spots for movies, shows, and nights in.</p></div>
-  <div className="streaming-services" aria-label="Streaming services">
-   {services.map(service=><a className="streaming-service" key={service.name} href={service.url} target="_blank" rel="noopener noreferrer" aria-label={'Open '+service.name}>
-    <span className="streaming-mark"><img src={import.meta.env.BASE_URL+'streaming/'+service.logo} alt="" width="48" height="48"/></span>
-    <strong>{service.name}</strong>
-   </a>)}
-  </div>
-  <p className="streaming-note muted">Services open separately and may require your usual subscription.</p>
-  <section className="panel tb-shell streaming-live" aria-label="Live television">
-   <h3>Live television</h3>
-   <TVPlayer/>
-  </section>
+  <div className="streaming-heading"><h2>Streaming</h2><p>Find a free movie, cartoon, live broadcaster, or climbing competition.</p></div>
+  <div className="stream-filters"><label>Search streaming<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Movie, platform, channel, climbing…"/></label><label>Platform<select value={platform} onChange={e=>setPlatform(e.target.value)}>{['All',...providers.map(p=>p.platform)].map(v=><option key={v}>{v}</option>)}</select></label><label>Type<select value={type} onChange={e=>setType(e.target.value)}>{['All','Platform','Cartoon','Movie catalog','Live','Climbing'].map(v=><option key={v}>{v}</option>)}</select></label></div>
+  <div className="streaming-services" aria-label="Streaming services">{providers.filter(p=>filteredCatalog([p],query,platform,type).length).map(p=><a className="streaming-service" key={p.title} href={p.url} {...external} aria-label={'Open '+p.title}><span className="streaming-mark">{p.logo?<img src={import.meta.env.BASE_URL+'streaming/'+p.logo} alt="" width="48" height="48"/>:<span>{p.title.slice(0,2)}</span>}</span><strong>{p.title}</strong><small>{p.access}</small></a>)}</div>
+  {playing&&<section className="panel stream-video" aria-label="Selected video"><div><h3>{playing.title}</h3><button type="button" onClick={()=>setPlaying(null)}>Close video</button></div><iframe key={playing.video} title={playing.title} src={'https://www.youtube-nocookie.com/embed/'+videoId(playing.video)} allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><p>Some publishers block embedding or require age verification or a Google sign-in. <a href={playing.url} {...external}>Open directly on YouTube</a> if playback fails.</p></section>}
+  {climbing&&<section className="panel stream-alerts"><h3>Climbing stream alerts</h3>{recent.filter(v=>v.live).length?recent.filter(v=>v.live).map(v=><p key={v.video}><strong className="stream-live-badge">Live at last check:</strong> <a href={v.url} {...external}>{v.title}</a> <button onClick={()=>setPlaying(v)}>Watch here</button></p>):<p>No verified live broadcasts in the last collected data. Check the official channels for immediate coverage.</p>}{todayMountain()<='2026-12-25'&&<p><strong>Dec 25 · Board Lords watch reminder</strong> · expected by you, not confirmed by Tension.</p>}<small>{data?.checkedAt?'Video feed last checked '+new Date(data.checkedAt).toLocaleString():'Automatic channel feed not checked yet.'} {data?.liveCheckedAt?'Live status checked '+new Date(data.liveCheckedAt).toLocaleString():'Live status requires an authorized YouTube Data API feed; channel upload dates alone do not prove live playback.'}</small></section>}
+  <div className="stream-grid">{rows.filter(r=>r.type!=='Platform').map(r=><VideoCard key={r.url} row={r} play={setPlaying}/>)}</div>{!rows.length&&<p>No matching listings.</p>}
+  {climbing&&<Calendar/>}
+  {(type==='All'||type==='Live')&&(platform==='All')&&<section className="panel tb-shell streaming-live" aria-label="Live television"><h3>Live television</h3><PlayerBoundary><React.Suspense fallback={<p role="status">Loading television player…</p>}><TVPlayer/></React.Suspense></PlayerBoundary></section>}
+  <p className="streaming-note muted">Free catalogs rotate; no account details are stored here. Subscription services require your own login. Horror titles are excluded from listed recommendations; provider storefronts may still contain them. Future feature: private, account-specific username hints, not passwords.</p>
  </section>
 }

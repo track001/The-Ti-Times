@@ -13,7 +13,7 @@ import Wellbeing,{DiaryDesk} from './Wellbeing.jsx';
 const Whiteboard=React.lazy(()=>import('./Whiteboard.jsx'));
 const PianoStudio=React.lazy(()=>import('./PianoStudio.jsx'));
 const Toolbelt=React.lazy(()=>import('./Toolbelt.jsx'));
-const Streaming=React.lazy(()=>import('./Streaming.jsx'));
+import Streaming,{StreamingBrief} from './Streaming.jsx';
 const Weather=React.lazy(()=>import('./Weather.jsx'));
 import CompactNavigation from './CompactNavigation.jsx';
 import ChurchSection from './Church.jsx';
@@ -1479,7 +1479,7 @@ function App() {
 
         {/* MAIN FEED */}
 
-        {tab === 'Feed' && <DailyBriefing feed={feed} navigate={navigate} saved={saved} onSave={toggleSaved} savedJobs={savedJobs} toggleJob={toggleJob}/>}
+        {tab === 'Feed' && <><DailyBriefing feed={feed} navigate={navigate} saved={saved} onSave={toggleSaved} savedJobs={savedJobs} toggleJob={toggleJob}/><StreamingBrief open={()=>navigate('Streaming')}/></>}
         
         {/* CYBERSECURITY AND TECHNOLOGY */}
 
