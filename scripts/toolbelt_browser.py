@@ -224,7 +224,7 @@ def check_toolbelt(browser,url,check_width):
         expect(maker.get_by_alt_text("Uploaded center icon")).to_be_visible()
         assert b"data:image/png;base64," in get_download("Download SVG")
         code=get_download("Download PNG")
-        assert code.startswith(b"\\x89PNG") and int.from_bytes(code[16:20],"big")==1024 and int.from_bytes(code[20:24],"big")==1024
+        assert code.startswith(b"\x89PNG") and int.from_bytes(code[16:20],"big")==1024 and int.from_bytes(code[20:24],"big")==1024
         expect(tb.get_by_role("region",name="Export options")).to_be_visible()
         maker.get_by_label("Code color").fill("#ffffff")
         expect(maker.get_by_role("alert")).to_contain_text("contrast")
