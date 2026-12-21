@@ -16,12 +16,12 @@ SITE = ROOT.name if ROOT.name in ("The-Ti-Times", "The-Solafliy-Times") else os.
 TI = SITE == "The-Ti-Times"
 TI_ROUTES = ["Feed", "Current Events", "Flight Tracker", "Cyber & Tech", "AI & Emerging Technology",
              "DoD · Space & Cyber", "Space & Aviation", "Climbing", "Learning", "Wellbeing", "Finance",
-             "Restaurants of the Week", "Entertainment", "Streaming", "Whiteboard", "Piano", "Church", "Art Gallery", "Career",
+             "Restaurants of the Week", "Entertainment", "Streaming", "Weather", "Whiteboard", "Piano", "Church", "Art Gallery", "Career",
              "Systems Engineering", "Technical Overview"]
 CAM_ROUTES = ["Overview", "Current Events", "Digital Signal Processing", "Electrical Engineering",
               "Quantitative Finance", "AI & Emerging Technology", "Chess", "Speedcubing",
               "Daily Games", "Whiteboard", "Competition Climbing", "Gaming", "Learning",
-              "Career Opportunities", "The Human Element", "Restaurants of the Week", "Streaming",
+              "Career Opportunities", "The Human Element", "Restaurants of the Week", "Streaming", "Weather",
               "Flight Tracker", "Technical Overview"]
 LABELS = {"Overview": ["Feed"], "Digital Signal Processing": ["DSP", "Digital Signal Processing"],
           "Electrical Engineering": ["EE", "Electrical Engineering"],
@@ -58,6 +58,33 @@ def navigate(page, route):
     page.wait_for_timeout(120)
 
 
+def check_streaming(page, width):
+    region = page.get_by_role("region", name="Streaming", exact=True)
+    search = region.get_by_role("textbox", name="Search streaming")
+    search.fill("Gravity Falls")
+    expect(region.get_by_role("heading", name=re.compile("Gravity Falls"))).to_be_visible()
+    expect(region.get_by_role("heading", name="The Family Holiday")).to_have_count(0)
+    search.fill("")
+    region.get_by_role("combobox", name="Platform", exact=True).select_option("YouTube")
+    region.get_by_role("combobox", name="Type", exact=True).select_option("Movies")
+    expect(region.get_by_role("heading", name="The Family Holiday")).to_be_visible()
+    expect(region.get_by_role("heading", name=re.compile("Gravity Falls"))).to_have_count(0)
+    region.get_by_role("combobox", name="Platform", exact=True).select_option("All")
+    region.get_by_role("combobox", name="Type", exact=True).select_option("Climbing")
+    expect(region.get_by_role("heading", name="Competition broadcast calendar")).to_be_visible()
+    check_width(page, f"{width}px streaming filters")
+
+
+def check_weather(page, width):
+    nav = page.get_by_role("navigation", name="Weather sections")
+    expect(page.get_by_role("heading", name="Weather & world clocks")).to_be_visible()
+    expect(nav.get_by_role("button", name="Traffic cameras")).to_have_count(0)
+    nav.get_by_role("button", name="Climbing", exact=True).click()
+    expect(page.get_by_role("heading", name="Climbing conditions")).to_be_visible()
+    expect(page.get_by_role("group", name="State")).to_be_visible()
+    check_width(page, f"{width}px climbing weather")
+
+
 def check_width(page, label):
     metrics = page.evaluate("""() => ({
         width: document.documentElement.clientWidth,
@@ -73,6 +100,15 @@ def check_width(page, label):
     })""")
     assert metrics["scroll"] <= metrics["width"] + 1, f"{label}: horizontal page overflow {metrics}"
     assert not metrics["navOverflow"], f"{label}: navigation extends beyond its container"
+    if TI and page.locator(".masthead-quicklinks").count():
+        quicklinks = page.locator(".masthead-quicklinks").evaluate("""el => ({
+            width: el.clientWidth, scroll: el.scrollWidth, wrap: getComputedStyle(el).flexWrap,
+            allVisible: [...el.querySelectorAll("a")].every(link => {
+                const r=link.getBoundingClientRect(), bounds=el.getBoundingClientRect();
+                return r.left >= bounds.left-1 && r.right <= bounds.right+1;
+            })
+        })""")
+        assert quicklinks["wrap"] == "wrap" and quicklinks["scroll"] <= quicklinks["width"]+1 and quicklinks["allVisible"], f"{label}: quick links clipped or scrolling: {quicklinks}"
 
 
 def check_dining(page, width):
@@ -953,6 +989,10 @@ def main():
                         try:
                             navigate(page, route)
                             check_width(page, f"{width}px {route}")
+                            if route == "Streaming":
+                                check_streaming(page, width)
+                            if route == "Weather":
+                                check_weather(page, width)
                             if TI:
                                 expect(page.locator(".ti-block-well")).to_have_count(0)
                                 if route == "Entertainment":
