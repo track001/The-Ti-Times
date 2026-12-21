@@ -16,12 +16,12 @@ SITE = ROOT.name if ROOT.name in ("The-Ti-Times", "The-Solafliy-Times") else os.
 TI = SITE == "The-Ti-Times"
 TI_ROUTES = ["Feed", "Current Events", "Flight Tracker", "Cyber & Tech", "AI & Emerging Technology",
              "DoD · Space & Cyber", "Space & Aviation", "Climbing", "Learning", "Wellbeing", "Finance",
-             "Restaurants of the Week", "Entertainment", "Whiteboard", "Piano", "Church", "Art Gallery", "Career",
+             "Restaurants of the Week", "Entertainment", "Streaming", "Whiteboard", "Piano", "Church", "Art Gallery", "Career",
              "Systems Engineering", "Technical Overview"]
 CAM_ROUTES = ["Overview", "Current Events", "Digital Signal Processing", "Electrical Engineering",
               "Quantitative Finance", "AI & Emerging Technology", "Chess", "Speedcubing",
               "Daily Games", "Whiteboard", "Competition Climbing", "Gaming", "Learning",
-              "Career Opportunities", "The Human Element", "Restaurants of the Week",
+              "Career Opportunities", "The Human Element", "Restaurants of the Week", "Streaming",
               "Flight Tracker", "Technical Overview"]
 LABELS = {"Overview": ["Feed"], "Digital Signal Processing": ["DSP", "Digital Signal Processing"],
           "Electrical Engineering": ["EE", "Electrical Engineering"],

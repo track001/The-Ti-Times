@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Wrench,FileText,FilePenLine,FileStack,ScanText,Image,FileDiff,KeyRound,Braces,BookOpen,Calculator,Briefcase,Utensils,QrCode,Newspaper,Tv,Code2,Sigma} from 'lucide-react';
+import {Wrench,FileText,FilePenLine,FileStack,ScanText,Image,FileDiff,KeyRound,Braces,BookOpen,Calculator,Briefcase,Utensils,QrCode,Newspaper,Code2,Sigma} from 'lucide-react';
 import './toolbelt/toolbelt.css';
 
 const lazy=(load,key)=>React.lazy(()=>load().then(m=>({default:m[key]})));
@@ -20,8 +20,7 @@ const tools=[
  ['password','Password generator','Generate strong random passwords locally, without uploading them.',KeyRound,lazy(utils,'PasswordTool'),'Everyday utilities','password passcode random secure credential'],
  ['units','Unit converter','Convert measurements, temperatures, data sizes, and more.',Calculator,lazy(utils,'UnitTool'),'Everyday utilities','metric imperial feet meters inches pounds kilograms celsius fahrenheit bytes distance speed'],
  ['jobs','Job watch','Find matching openings by role and location, with optional background alerts.',Briefcase,lazy(online,'JobWatch'),'Everyday utilities','first2apply career jobs employment hiring job alerts greenhouse openings push notifications background'],
- ['recipe','Recipe reader','Paste a recipe link, extract the steps, and check off ingredients.',Utensils,lazy(online,'RecipeReader'),'Everyday utilities','justtherecipe cooking meal ingredient instructions recipe url'],
- ['tv','Live television','Select a free public broadcaster and watch it in the newspaper.',Tv,lazy(online,'TVPlayer'),'Everyday utilities','iptv live tv television channels news stream broadcaster']
+ ['recipe','Recipe reader','Paste a recipe link, extract the steps, and check off ingredients.',Utensils,lazy(online,'RecipeReader'),'Everyday utilities','justtherecipe cooking meal ingredient instructions recipe url']
 ];
 const groups=['Files & documents','Writing & research','Everyday utilities'];
 const searchTerms=value=>value.toLowerCase().trim().split(/[^a-z0-9]+/).filter(term=>term&&!['to','a','an','the','and','for','of','in'].includes(term));
@@ -57,6 +56,7 @@ export default function Toolbelt(props){
        <div className="tb-tool-grid">{matches.filter(t=>t[5]===group).map(([id,title,description,Icon])=><button type="button" key={id} data-tool-id={id} onClick={()=>choose(id)} className="tb-tool"><Icon size={21} aria-hidden="true"/><span className="tb-tool-copy"><strong>{title}</strong><small>{description}</small></span></button>)}</div>
      </section>)}
      {!matches.length&&<p className="tb-muted">No tools match. Try a file type, task, or shorter search.</p>}
+     {props.openStreaming&&(!terms.length||terms.some(word=>/^(iptv|tv|television|stream|streaming|live|netflix|hulu|youtube|prime)$/.test(word)))&&<button className="tb-streaming-shortcut" type="button" onClick={props.openStreaming}>Live television is in Streaming</button>}
    </>:<div className="tb-workspace" key={selected}>
      <div className="tb-head tb-workspace-head"><div><h3 ref={heading} tabIndex={-1}>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><button type="button" onClick={allTools}>All tools</button></div>
      <React.Suspense fallback={<p role="status">Loading tool…</p>}><Active {...props}/></React.Suspense>

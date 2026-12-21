@@ -116,7 +116,7 @@ def check_toolbelt(browser,url,check_width):
                textTop:t.top-b.top,iconTop:i.top-b.top,description:desc.textContent.trim(),
                fits:d.right<=b.right&&t.right<=b.right};
             })""")
-            assert len(layout)==17, f"Missing tool cards at {width}px"
+            assert len(layout)==16, f"Missing tool cards at {width}px"
             for prop in ("iconInset","textInset","descriptionInset","textTop","iconTop"):
                 values=[r[prop] for r in layout]
                 assert max(values)-min(values)<=1.1, f"Toolbelt alignment {prop} at {width}px: {values}"
@@ -125,7 +125,7 @@ def check_toolbelt(browser,url,check_width):
         search=tb.get_by_role("searchbox",name="Find a tool")
         search.fill("pdf to docx")
         expect(tb.get_by_role("button",name=re.compile("^File converter"))).to_be_visible()
-        expect(tb.get_by_role("button",name=re.compile("^Live television"))).to_have_count(0)
+        expect(tb.locator("[data-tool-id=tv]")).to_have_count(0)
         search.fill("overleaf")
         expect(tb.get_by_role("button",name=re.compile("^LaTeX math editor"))).to_be_visible()
         search.fill("first2apply")
@@ -134,7 +134,7 @@ def check_toolbelt(browser,url,check_width):
         search.fill("no-match-test")
         expect(tb.get_by_text("No tools match.",exact=False)).to_be_visible()
         tb.get_by_role("button",name="Clear tool search").click()
-        expect(tb.locator(".tb-tool")).to_have_count(17)
+        expect(tb.locator(".tb-tool")).to_have_count(16)
         first=tb.get_by_role("button",name=re.compile("^PDF editor"))
         first.click()
         expect(tb.get_by_role("heading",name="PDF editor",exact=True)).to_be_focused()
@@ -235,7 +235,20 @@ def check_toolbelt(browser,url,check_width):
         check_width(page,"390px job notification controls")
         assert page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.active?.scriptURL.includes('job-watch-sw.js')}"), "worker not active"
         choose("Open article finder");tb.get_by_label("Article title or DOI").fill("Fixture open article");tb.get_by_role("button",name="Find open articles").click();expect(tb.get_by_text("Fixture open article",exact=True)).to_be_visible()
-        choose("Live television");tb.get_by_role("button",name=re.compile("^DW English")).click();video=tb.locator("video");expect(video).to_be_visible()
+        tb.get_by_role("button",name="All tools",exact=True).click()
+        tb.get_by_role("button",name="Live television is in Streaming").click()
+        expect(page.locator("main[data-topic]")).to_have_attribute("data-topic","Streaming")
+        stream=page.get_by_role("region",name="Streaming",exact=True)
+        expect(stream.get_by_role("heading",name="Streaming",exact=True)).to_be_visible()
+        for name,url in [("Netflix","https://www.netflix.com/browse"),("Hulu","https://www.hulu.com/"),("Prime Video","https://www.primevideo.com/"),("YouTube","https://www.youtube.com/")]:
+            link=stream.get_by_role("link",name="Open "+name,exact=True)
+            expect(link).to_have_attribute("href",url)
+            page.wait_for_function("(name)=>{const a=[...document.querySelectorAll('.streaming-service')].find(x=>x.getAttribute('aria-label')===name);const i=a?.querySelector('img');return i?.complete&&i.naturalWidth>0}",arg="Open "+name)
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":900});check_width(page,f"{width}px streaming")
+        page.set_viewport_size({"width":390,"height":900})
+        tb=stream.get_by_role("region",name="Live television",exact=True)
+        tb.get_by_role("button",name=re.compile("^DW English")).click();video=tb.locator("video");expect(video).to_be_visible()
         expect(tb.get_by_text("Playing live",exact=False)).to_be_visible(timeout=25000)
         page.wait_for_function("() => {const v=document.querySelector('.tb-video');return v&&v.videoWidth>0&&v.currentTime>0.15&&!v.paused}",timeout=20000)
         assert any(x.endswith("fixture.ts") for x in tv_requests),"No media segments loaded"
