@@ -191,10 +191,10 @@ def check_toolbelt(browser,url,check_width):
         extracted=get_download("Extract text").decode();assert "Fixture annotation" in extracted and "Fixture document" in extracted, extracted
         expect(tb.get_by_role("region",name="Export options")).to_be_visible()
         tb.get_by_role("button",name="Find editable text on page",exact=True).click()
-        text_picker=tb.get_by_label("Existing text",exact=True)
+        text_picker=tb.get_by_role("combobox",name="Existing text",exact=True)
         expect(text_picker).to_be_visible(timeout=15000)
         text_picker.select_option(label="Fixture document created in Toolbelt")
-        tb.get_by_label("Replacement text",exact=True).fill("Updated fixture line")
+        tb.get_by_role("textbox",name="Replacement text",exact=True).fill("Updated fixture line")
         tb.get_by_role("button",name="Add replacement to list",exact=True).click()
         tb.get_by_role("button",name="Apply text changes to page",exact=True).click()
         expect(tb.get_by_role("button",name="Download edited PDF",exact=True)).to_be_enabled(timeout=20000)
