@@ -1,3 +1,4 @@
+import DeskOrganizer from './DeskOrganizer.jsx';
 import SharedCompetitions from './SharedCompetitions.jsx';
 import DirectionIcon from './DirectionIcon.jsx';
 import {updateApplication,applicationDetails} from './jobApplicationLogic.js';
@@ -44,7 +45,6 @@ import {
 
 import './style.css';
 import './editorialHeaders.css';
-import PrivateTraffic from './PrivateTraffic.jsx';
 import ArticleInsight,{InsightPreview,InsightDetails,InsightContext} from './ArticleInsight.jsx';
 import {articleInsight} from './articleInsight.js';
 const Finance=React.lazy(()=>import('./Finance.jsx'));
@@ -1423,7 +1423,7 @@ function App() {
       {/* MASTHEAD */}
       {tab === 'Feed' && <DailyVerse saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote}/>}
 
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><div className="masthead-left" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:12,minWidth:0,maxWidth:'100%'}}><div className="ti-masthead-brief"><StorybookLamp/><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left',display:'block'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button></div><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #e9a8b877',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#e9a8b813',boxShadow:'0 0 12px #e9a8b855',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk</button>{getAccountSnapshot().state==='signed-in'&&<button className="traffic-shortcut" aria-pressed={tab==='Traffic cameras'} onClick={()=>navigate('Traffic cameras')}>Traffic cameras &amp; routes</button>}</div><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount hideGuest={tab==='My Desk'}/><ListeningNow person="Ti" accent="#e9a8b8"/><ShootingStars sheepEnabled={sheepEnabled} setSheepEnabled={setSheepEnabled} active={activeAtmosphere} setActive={setActiveAtmosphere} wallpaper={wallpaper} savedArt={curated}/></div></div>{!(tab==='My Desk')&&<><header className={"hero"+(tab==="Feed"?"":" hero-compact")}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,margin:'12px 0 18px',padding:'10px 0',borderBottom:'1px solid #ef646f44'}}><div className="masthead-left" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:12,minWidth:0,maxWidth:'100%'}}><div className="ti-masthead-brief"><StorybookLamp/><button onClick={()=>navigate('Feed')} style={{background:'transparent',border:0,padding:'10px 4px',color:'inherit',textAlign:'left',display:'block'}}><strong style={{display:'block',fontSize:15}}>Daily Briefing</strong><small style={{opacity:.7}}>News, research, and topics</small></button></div><button aria-pressed={tab==='My Desk'} onClick={()=>navigate('My Desk')} title="Calendar, tasks, and saved items" style={{border:'1px solid #e9a8b877',borderRadius:16,padding:'11px 20px',color:'#f0b2bf',background:'#e9a8b813',boxShadow:'0 0 12px #e9a8b855',display:'inline-flex',alignItems:'center',gap:8,fontSize:16,fontWeight:700,minHeight:48,maxWidth:'100%'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>My Desk</button></div><div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:7,marginLeft:'auto',maxWidth:'100%',minWidth:0}}><MastheadAccount hideGuest={tab==='My Desk'}/><ListeningNow person="Ti" accent="#e9a8b8"/><ShootingStars sheepEnabled={sheepEnabled} setSheepEnabled={setSheepEnabled} active={activeAtmosphere} setActive={setActiveAtmosphere} wallpaper={wallpaper} savedArt={curated}/></div></div>{!(tab==='My Desk')&&<><header className={"hero"+(tab==="Feed"?"":" hero-compact")}>
         <div className="hero-content">
           {tab==="Feed"&&<div className="eyebrow masthead-label">PERSONAL PROJECT / EST. 2026</div>}
 
@@ -1464,8 +1464,8 @@ function App() {
       <CompactNavigation tabs={TABS} active={tab} navigate={navigate}/>
 
       </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start">
-        {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Church','Technical Overview','Restaurants of the Week','Traffic cameras'].includes(tab)&&<TabGuide tab={tab}/>}
-        {tab === 'Traffic cameras' && <PrivateTraffic/>}
+        {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Church','Technical Overview','Restaurants of the Week'].includes(tab)&&<TabGuide tab={tab}/>}
+        
         {tab === 'Church' && <ChurchSection/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
@@ -1475,7 +1475,7 @@ function App() {
         {tab === 'Whiteboard' && <React.Suspense fallback={<p role="status">Loading section…</p>}><Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Technical Overview' && <TechnicalOverview/>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} setWallpaper={chooseSavedArt} wallpaperKey={wallpaper.current.key} openDesk={()=>navigate('My Desk')}/>}
-        {tab==='My Desk'&&<DeskSync/>}
+        
         {tab === 'Career' && <CareerBoard saved={savedJobs} toggle={toggleJob}/>}
         {tab === 'Systems Engineering' && <><Academy/><SystemsLab/></>}
 
@@ -1722,13 +1722,11 @@ function App() {
 
         {/* PERSONAL DESK */}
 
-        {tab === 'My Desk' && getAccountSnapshot().user && (
-          <><React.Suspense fallback={<p role="status">Loading Toolbelt…</p>}><Toolbelt feed={feed} savedJobs={savedJobs} toggleJob={toggleJob} openStreaming={()=>navigate('Streaming')}/></React.Suspense><DiaryDesk openWellbeing={()=>navigate('Wellbeing')}/><SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/><SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/><CuratedArt saved={curated} toggle={toggleArt} setWallpaper={chooseSavedArt} wallpaperKey={wallpaper.current.key} openGallery={()=>navigate('Art Gallery')}/><SavedJobs saved={savedJobs} toggle={toggleJob} onUpdate={updateSavedApplication} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} onRefresh={refreshDeskTitles} savedBookmarks={saved} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/><MyDesk
+        {tab === 'My Desk' && (getAccountSnapshot().user ? <DeskOrganizer key={getAccountSnapshot().user.id} storageKey="ti-desk-layout-v1" sections={[{id:"career",title:"Saved jobs & applications",keywords:"career application",searchText:Object.values(savedJobs||{}).map(a=>a?.title||'').join(' '),content:<SavedJobs saved={savedJobs} toggle={toggleJob} onUpdate={updateSavedApplication} openCareer={()=>navigate('Career')} addLink={<ManualDeskLink onAdd={addDeskLink} onRefresh={refreshDeskTitles} savedBookmarks={saved} articles={feed} careerUrl={import.meta.env.BASE_URL+'data/careers.json'} topics={['Recipes',...TABS.map(t=>t.name).filter(t=>!['Feed','Career','My Desk','Technical Overview'].includes(t))]} accent="#e9a8b8"/>}/>},{id:"reading",title:"Saved reading & bookmarks",keywords:"articles links personal",searchText:Object.values(saved||{}).map(a=>a?.title||'').join(' '),content:<MyDesk
             saved={saved}
             onSave={toggleSaved}
             onRename={renameDeskLink}
-                      /></>
-        )}
+                      />},{id:"toolbelt",title:"Toolbelt",keywords:"PDF QR utilities tools",content:<React.Suspense fallback={<p role="status">Loading Toolbelt…</p>}><Toolbelt feed={feed} savedJobs={savedJobs} toggleJob={toggleJob} openStreaming={()=>navigate('Streaming')}/></React.Suspense>},{id:"journal",title:"Journal",keywords:"diary wellbeing",content:<DiaryDesk openWellbeing={()=>navigate('Wellbeing')}/>},{id:"dining",title:"Shared restaurants",keywords:"restaurant dining wishlist",content:<SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/>},{id:"verses",title:"Saved Bible verses",keywords:"scripture church",content:<SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/>},{id:"art",title:"Curated art",keywords:"gallery wallpaper",content:<CuratedArt saved={curated} toggle={toggleArt} setWallpaper={chooseSavedArt} wallpaperKey={wallpaper.current.key} openGallery={()=>navigate('Art Gallery')}/>}]}><DeskSync/></DeskOrganizer>:<DeskSync/>)}
 
       </div>
 

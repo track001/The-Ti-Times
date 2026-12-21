@@ -80,3 +80,43 @@
 .meadow-tools{position:absolute;bottom:8px;left:12px;z-index:3}.meadow-tools button{padding:5px 10px;background:#20332ad9;border:1px solid #abc6a57a;color:#e8edce;border-radius:20px;font-size:.72rem}
 @media(max-width:600px){.ti-puppy-meadow{height:154px}.meadow-puppies{width:90px;height:90px}.meadow-puppies img{width:112px;height:112px;transform:translate(-8px,-9px)}.meadow-puppies[data-pose="3"]{left:64%}.meadow-tree{right:9%;transform:scale(.8);transform-origin:bottom center}}
 @media(prefers-reduced-motion:reduce){.meadow-stars i{animation:none}.meadow-puppies{transition:none}}
+
+/* Original articulated Maltese puppets: position, gait, ears, paws and expressions are separate. */
+.meadow-actors{position:absolute;inset:0;pointer-events:none;z-index:2}
+.meadow-dog{--fur:#fbf6ed;--shade:#dfd4c3;--ear:#eee3d3;--inner:#e9c6bd;--collar:#82bad1;position:absolute;left:clamp(46px,var(--dog-x),calc(100% - 46px));bottom:20px;width:88px;height:104px;transform:translateX(-50%);transition:left var(--dog-travel) ease-in-out;isolation:isolate}
+.meadow-dog-honey{--fur:#ffe3a9;--shade:#eabb83;--ear:#f0ce92;--inner:#efbd9c;--collar:#d7978c}
+.dog-ground-shadow{position:absolute;bottom:1px;left:13px;width:62px;height:10px;background:#0a282e66;border-radius:50%;filter:blur(2px)}
+.dog-rig{position:absolute;inset:0;transform-origin:50% 96%;filter:drop-shadow(0 2px 2px #14242d44)}
+.dog-rig>span,.dog-head>span,.dog-head i,.dog-face>span,.dog-face>i,.dog-muzzle>i{position:absolute;display:block}
+.dog-tail{z-index:0;left:60px;top:59px;width:22px;height:19px;background:linear-gradient(145deg,var(--fur),var(--shade));border-radius:75% 40% 70% 30%;transform:rotate(-25deg);transform-origin:5px 15px;animation:dog-wag .65s ease-in-out infinite}
+.dog-back-leg{top:78px;width:17px;height:22px;border-radius:45%;background:linear-gradient(var(--shade),var(--fur) 75%);transform-origin:50% 4px;z-index:1}
+.dog-leg-left{left:26px}.dog-leg-right{left:47px}.dog-back-leg i,.dog-front-leg i{position:absolute;bottom:-2px;left:-1px;width:19px;height:10px;background:var(--fur);border-radius:58%;box-shadow:inset 0 -2px var(--shade)}
+.dog-torso{top:55px;left:23px;width:43px;height:39px;border-radius:44% 46% 49% 49%;background:radial-gradient(ellipse at 32% 25%,#fff8,transparent 62%),linear-gradient(145deg,var(--fur) 46%,var(--shade));z-index:2;box-shadow:inset -3px -3px 7px #68472c18}
+.dog-chest{position:absolute;top:9px;left:11px;width:22px;height:23px;background:#fff5;border-radius:48%}
+.dog-front-leg{top:58px;width:16px;height:27px;border-radius:50%;background:linear-gradient(90deg,var(--fur),var(--shade));transform-origin:50% 4px;z-index:3}.dog-arm-left{left:17px;transform:rotate(12deg)}.dog-arm-right{left:56px;transform:rotate(-12deg)}
+.dog-collar{top:55px;left:27px;width:34px;height:8px;border-radius:7px;background:var(--collar);z-index:4;box-shadow:inset 0 -2px #0002}.dog-collar i{position:absolute;left:14px;top:5px;width:7px;height:8px;border-radius:50%;background:#f6d789;border:1px solid #b49b64}
+.dog-head{width:78px;height:65px;top:3px;left:5px;z-index:5;transform-origin:50% 83%}
+.dog-ear{width:22px;height:32px;top:8px;border-radius:55% 55% 62% 62%;background:radial-gradient(ellipse at 48% 70%,var(--inner),transparent 43%),linear-gradient(140deg,var(--fur),var(--ear) 75%);z-index:0;transform-origin:50% 18%}.dog-ear-left{left:1px;transform:rotate(24deg)}.dog-ear-right{right:1px;transform:rotate(-24deg)}
+.dog-face{position:absolute;inset:6px 8px 1px;border-radius:46% 48% 43% 44%;background:radial-gradient(ellipse at 30% 17%,#fff9,transparent 58%),linear-gradient(145deg,var(--fur) 65%,var(--shade));box-shadow:inset -2px -2px 4px #a87e5220;z-index:2}
+.dog-fluff{width:20px;height:20px;background:var(--fur);top:25px;border-radius:52%;z-index:1}.dog-fluff-left{left:4px}.dog-fluff-right{right:4px}
+.dog-eye{top:25px;width:6px;height:7px;background:#34282a;border-radius:50%;animation:dog-blink 5.2s infinite}.dog-eye:after{content:'';position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;left:1px;top:1px}.dog-eye-left{left:17px}.dog-eye-right{right:17px}.meadow-dog-honey .dog-eye{animation-delay:1.3s}
+.dog-cheek{top:34px;width:8px;height:4px;border-radius:50%;background:#e9a4a1;opacity:.52}.dog-cheek-left{left:9px}.dog-cheek-right{right:9px}
+.dog-muzzle{top:32px;left:20px;width:22px;height:14px;border-radius:50%;background:#fff5}
+.dog-nose{width:7px;height:5px;left:8px;top:0;border-radius:55% 55% 70% 70%;background:#382d2a}
+.dog-smile{left:6px;top:5px;width:12px;height:6px;border-bottom:1.8px solid #443333;border-radius:0 0 60% 60%}
+.meadow-dog[data-running=true] .dog-rig{animation:dog-run-hop .42s ease-in-out infinite}
+.meadow-dog[data-running=true] .dog-back-leg{animation:dog-run-leg .42s ease-in-out infinite}
+.meadow-dog[data-running=true] .dog-front-leg{animation:dog-run-arm .42s ease-in-out infinite}
+.meadow-dog[data-running=true] .dog-leg-right,.meadow-dog[data-running=true] .dog-arm-left{animation-delay:-.21s}
+.meadow-dog[data-running=true] .dog-ear-left{animation:dog-ear-left .42s ease-in-out infinite}.meadow-dog[data-running=true] .dog-ear-right{animation:dog-ear-right .42s ease-in-out infinite}
+.meadow-dog[data-running=true] .dog-head{animation:dog-look .84s ease-in-out infinite}
+.meadow-dog-honey[data-running=true] .dog-rig{animation-delay:-.12s}
+@keyframes dog-run-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes dog-run-leg{0%,100%{transform:rotate(-29deg) translateY(-1px)}50%{transform:rotate(27deg) translateY(0)}}@keyframes dog-run-arm{0%,100%{transform:rotate(27deg)}50%{transform:rotate(-27deg)}}
+@keyframes dog-ear-left{0%,100%{transform:rotate(24deg)}50%{transform:rotate(41deg) translateY(-2px)}}@keyframes dog-ear-right{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-41deg) translateY(-2px)}}@keyframes dog-look{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}@keyframes dog-wag{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(14deg)}}@keyframes dog-blink{0%,43%,48%,100%{transform:scaleY(1)}45%,46%{transform:scaleY(.1)}}
+.meadow-dog[data-scene=hug] .dog-rig{animation:dog-hug-sway 2.4s ease-in-out infinite;--lean:10deg}.meadow-dog-honey[data-scene=hug] .dog-rig{--lean:-10deg}
+.meadow-dog-snow[data-scene=hug] .dog-arm-right{transform:rotate(-77deg);transition:transform .4s}.meadow-dog-honey[data-scene=hug] .dog-arm-left{transform:rotate(77deg);transition:transform .4s}.meadow-dog[data-scene=hug] .dog-eye{animation:none;height:3px;background:transparent;border-bottom:2px solid #493833}.meadow-love{position:absolute;left:55.5%;bottom:119px;color:#ffc1b9;font-size:23px;animation:dog-heart 1.7s ease-in-out infinite;z-index:3}
+@keyframes dog-hug-sway{0%,100%{transform:rotate(var(--lean))}50%{transform:rotate(calc(var(--lean) * .7)) translateY(-2px)}}@keyframes dog-heart{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-7px);opacity:1}}
+.meadow-dog[data-scene=rest]{bottom:25px}.meadow-dog[data-scene=rest] .dog-rig{transform:translateY(9px) rotate(13deg);animation:dog-breathe 3.4s ease-in-out infinite}.meadow-dog-honey[data-scene=rest] .dog-rig{--rest-lean:-13deg;animation-delay:-1s}.meadow-dog-snow[data-scene=rest] .dog-rig{--rest-lean:13deg}.meadow-dog[data-scene=rest] .dog-back-leg{transform:rotate(65deg) translateY(-4px)}.meadow-dog[data-scene=rest] .dog-eye{animation:none;background:none;border-bottom:2px solid #4d3b33;height:3px}.meadow-dog[data-scene=rest] .dog-tail{animation-duration:3s}.meadow-dog[data-scene=eat] .dog-head{animation:dog-nibble .68s ease-in-out infinite}.meadow-dog-snow[data-scene=eat] .dog-arm-right{transform:rotate(-65deg)}.meadow-dog-honey[data-scene=eat] .dog-arm-left{transform:rotate(65deg)}.meadow-treat-apple{bottom:32px;left:calc(50% - 7px);z-index:4}.meadow-treat-apple[data-eating=true]{animation:dog-eat-apple 3s linear forwards}
+@keyframes dog-breathe{0%,100%{transform:translateY(9px) rotate(var(--rest-lean))}50%{transform:translateY(7px) rotate(var(--rest-lean))}}@keyframes dog-nibble{0%,100%{transform:rotate(-4deg) translateY(3px)}50%{transform:rotate(4deg) translateY(6px)}}@keyframes dog-eat-apple{0%,45%{opacity:1}100%{opacity:0;transform:scale(.5)}}
+@media(max-width:600px){.meadow-dog{width:88px;height:104px;bottom:10px;transform:translateX(-50%) scale(.77);transform-origin:50% 100%}.meadow-dog[data-scene=rest]{bottom:14px}.meadow-love{bottom:88px;font-size:18px}.meadow-treat-apple{bottom:20px}}
+@media(prefers-reduced-motion:reduce){.meadow-dog,.meadow-dog *,.meadow-love,.meadow-treat-apple{animation:none!important;transition:none!important}.meadow-dog[data-scene=rest] .dog-rig{transform:translateY(9px) rotate(var(--rest-lean))}}

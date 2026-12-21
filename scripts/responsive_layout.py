@@ -120,6 +120,9 @@ def check_width(page, label):
                 return r.left >= bounds.left-1 && r.right <= bounds.right+1;
             })
         })""")
+        if page.viewport_size["width"] >= 1200:
+            tops=page.locator(".masthead-quicklinks a").evaluate_all("els=>els.map(el=>el.getBoundingClientRect().top)")
+            assert max(tops)-min(tops)<3, f"{label}: links not on one row: {tops}"
         assert quicklinks["wrap"] == "wrap" and quicklinks["scroll"] <= quicklinks["width"]+1 and quicklinks["allVisible"], f"{label}: quick links clipped or scrolling: {quicklinks}"
 
 
@@ -286,7 +289,9 @@ def check_private_travel(browser, url, width):
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
         if TI:
-            page.get_by_role("button",name="Traffic cameras & routes").click()
+            expect(page.get_by_role("button",name="Traffic cameras & routes")).to_have_count(0)
+            navigate(page, "Streaming")
+            page.get_by_role("navigation",name="Streaming sections").get_by_role("button",name="Traffic cameras & routes").click()
             traffic=page.locator(".private-traffic")
             expect(traffic.get_by_text("1 saved routes · 2 saved locations")).to_be_visible()
             assert not traffic_calls, "Private locations transmitted before request"
