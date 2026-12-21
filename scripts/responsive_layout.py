@@ -187,6 +187,16 @@ def check_piano(page, width):
     studio = page.locator(".piano-studio")
     expect(studio.get_by_role("heading", name="Piano & Music Theory")).to_be_visible()
     expect(studio.get_by_role("button", name="Theory & Score", exact=True)).to_have_attribute("aria-pressed", "true")
+    expect(studio.locator(".piano-key")).to_have_count(88)
+    studio.get_by_role("button", name="C8 · Highest").click()
+    assert studio.locator(".piano-full-scroll").evaluate("el=>el.scrollTop") > 0
+    studio.get_by_role("button", name="C8", exact=True).click()
+    expect(studio.locator(".piano-live-staff")).to_contain_text("C8")
+    studio.get_by_role("combobox", name="Tone", exact=True).select_option("strings")
+    studio.get_by_role("button", name="Test Sound").click()
+    studio.get_by_role("combobox", name="Tone", exact=True).select_option("layer")
+    studio.get_by_role("combobox", name="Keyboard layout").select_option("compact")
+    studio.get_by_role("combobox", name="Starting octave").select_option("3")
     expect(studio.locator(".piano-key")).to_have_count(25)
     widths = studio.locator(".piano-key").evaluate_all("""keys => ({
         white: Math.min(...keys.filter(x=>x.classList.contains('white')).map(x=>x.getBoundingClientRect().width)),
