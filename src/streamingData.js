@@ -2,17 +2,17 @@ export const providers=[
  ['Netflix','Subscription','Movies, series, animation','https://www.netflix.com/browse','netflix.svg'],
  ['Hulu','Subscription','Movies, series, animation, live (eligible plan)','https://www.hulu.com/','hulu.svg'],
  ['Prime Video','Subscription / rentals','Movies, series, animation','https://www.primevideo.com/','primevideo.svg'],
- ['Peacock','Subscription','Movies, series, sports, live','https://www.peacocktv.com/',''],
- ['Disney+','Subscription','Cartoon, movies, series','https://www.disneyplus.com/',''],
+ ['Peacock','Subscription','Movies, series, sports, live','https://www.peacocktv.com/','peacock.svg'],
+ ['Disney+','Subscription','Cartoon, movies, series','https://www.disneyplus.com/','disneyplus.svg'],
  ['YouTube','Free / rentals','Cartoon, movies, live, climbing','https://www.youtube.com/','youtube.svg'],
- ['The Roku Channel','Free with ads','Movies, series, live','https://therokuchannel.roku.com/',''],
- ['Tubi','Free with ads','Movies, series, cartoon','https://tubitv.com/',''],
- ['Pluto TV','Free with ads','Movies, series, live','https://pluto.tv/',''],
- ['Plex','Free with ads','Movies, series, live','https://watch.plex.tv/',''],
- ['Internet Archive','Free archive','Classic films, television, public-domain media','https://archive.org/details/feature_films',''],
- ['Red Bull TV','Free / availability varies','Live, sports, climbing','https://www.redbull.tv/',''],
- ['beIN SPORTS','TV provider / subscription','Live, sports, climbing','https://www.beinsports.com/en-us',''],
- ['Olympics.com','Free account / rights vary','Sports, climbing','https://www.olympics.com/en/','']
+ ['The Roku Channel','Free with ads','Movies, series, live','https://therokuchannel.roku.com/','roku.svg'],
+ ['Tubi','Free with ads','Movies, series, cartoon','https://tubitv.com/','tubi.svg'],
+ ['Pluto TV','Free with ads','Movies, series, live','https://pluto.tv/','plutotv.svg'],
+ ['Plex','Free with ads','Movies, series, live','https://watch.plex.tv/','plex.svg'],
+ ['Internet Archive','Free archive','Classic films, television, public-domain media','https://archive.org/details/feature_films','internetarchive.svg'],
+ ['Red Bull TV','Free / availability varies','Live, sports, climbing','https://www.redbull.tv/','redbull.svg'],
+ ['beIN SPORTS','TV provider / subscription','Live, sports, climbing','https://www.beinsports.com/en-us','beinsports.svg'],
+ ['Olympics.com','Free account / rights vary','Sports, climbing','https://www.olympics.com/en/','olympics.svg']
 ].map(([platform,access,tags,url,logo])=>({platform,title:platform,access,tags,url,logo,type:'Platform'}));
 export const videos=[
  {title:'My Brother the Pig',platform:'YouTube',type:'Movie',access:'Free official publisher upload',tags:'Family, comedy, fantasy, adventure',description:'When magic turns Kathy’s little brother into a pig, she and their nanny head to Mexico to try to reverse the spell.',video:'WfrO3fLP8zc',url:'https://www.youtube.com/watch?v=WfrO3fLP8zc',source:'FilmRise Movies'},
