@@ -6,37 +6,59 @@
       "run": 1,
       "scheduledAt": "2026-12-20T13:00:00+00:00",
       "completedAt": "2026-12-20T17:39:39.665996+00:00"
+    },
+    {
+      "day": "2026-12-20",
+      "run": 2,
+      "scheduledAt": "2026-12-21T01:00:00+00:00",
+      "completedAt": "2026-12-21T07:01:50.008085+00:00"
     }
   ],
-  "generatedAt": "2026-12-20T17:39:39.665996+00:00",
-  "collectionStartedAt": "2026-12-20T17:39:24.461004+00:00",
-  "latestArticleAt": "2026-12-20T15:26:44+00:00",
-  "successfulSources": 92,
+  "generatedAt": "2026-12-21T07:01:50.008085+00:00",
+  "collectionStartedAt": "2026-12-21T07:01:34.296576+00:00",
+  "latestArticleAt": "2026-12-21T05:00:00+00:00",
+  "successfulSources": 76,
   "totalSources": 95,
   "failedSources": [
-    "Climbing Business Journal",
-    "Gripped outdoor climbing",
-    "UKClimbing news"
+    "Google DeepMind",
+    "Official defense cybersecurity",
+    "Defense cyber compliance",
+    "Space command",
+    "FAA news discovery",
+    "Access Fund",
+    "Climbing magazine and 8a.nu",
+    "UKClimbing news",
+    "Competition highlights",
+    "Competition setting",
+    "Computer engineering research",
+    "AI Barriers & priorities",
+    "Battle of Brawn discovery",
+    "You Can See Everything film discovery",
+    "Hunger Games film discovery",
+    "Gaming official announcements",
+    "Gaming releases and expansions",
+    "Film and television premieres",
+    "Stock market discovery"
   ],
-  "rawArticleCount": 1491,
-  "clusteredStoryCount": 1403,
-  "storyCount": 84,
-  "groupedStories": 20,
-  "duplicatesConsolidated": 88,
+  "rawArticleCount": 1164,
+  "clusteredStoryCount": 1095,
+  "storyCount": 86,
+  "groupedStories": 22,
+  "duplicatesConsolidated": 69,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
     "DoD · Space & Cyber": 5,
     "Space & Aviation": 10,
-    "Climbing": 15,
+    "Climbing": 17,
     "Entertainment": 10,
     "Finance": 10
   },
   "editorialLaneCounts": {
     "AI & Emerging Technology": {
-      "Research & evaluations": 5,
+      "Research & evaluations": 6,
       "AI safety & governance": 1,
-      "Industry & tools": 4
+      "Industry & tools": 3
     },
     "Cyber & Tech": {
       "Vulnerabilities": 8,
@@ -53,7 +75,7 @@
       "Space systems": 2
     },
     "Climbing": {
-      "Elite ascents": 7,
+      "Elite ascents": 9,
       "Competitions": 2,
       "Routesetting": 1,
       "Access & local": 1,
@@ -81,6 +103,197 @@
   "retentionDays": 30,
   "items": [
     {
+      "title": "Consilient persona induction from observed behaviour for user simulation by language models",
+      "url": "https://arxiv.org/abs/2612.29581",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.29581v1 Announce Type: new Abstract: Language models are nowadays used to generate so-called silicon samples by simulating users from personas which are short textual descriptions…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-21T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Consilient persona induction from observed behaviour for user simulation by language models",
+          "url": "https://arxiv.org/abs/2612.29581",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.29581v1 Announce Type: new Abstract: Language models are nowadays used to generate so-called silicon samples by simulating users from personas which are short textual descriptions…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
+      "url": "https://arxiv.org/abs/2612.29645",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.29645v1 Announce Type: new Abstract: Computer-use agents operate a machine through its graphical interface, browser, and shell, which lets them complete workflows that no application…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-21T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
+          "url": "https://arxiv.org/abs/2612.29645",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.29645v1 Announce Type: new Abstract: Computer-use agents operate a machine through its graphical interface, browser, and shell, which lets them complete workflows that no application…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "From Passive Observation to Natural Conversation with a Multimodal fMRI Foundation Model",
+      "url": "https://arxiv.org/abs/2612.29697",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.29697v1 Announce Type: new Abstract: In live conversation, people alternate between listening and speaking, and what they say influences what they hear next. Whole-brain fMRI…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-21T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "From Passive Observation to Natural Conversation with a Multimodal fMRI Foundation Model",
+          "url": "https://arxiv.org/abs/2612.29697",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.29697v1 Announce Type: new Abstract: In live conversation, people alternate between listening and speaking, and what they say influences what they hear next. Whole-brain fMRI…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "source": "BleepingComputer",
+      "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-21T03:53:54+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+          "source": "BleepingComputer",
+          "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-21T03:53:54+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Randeep Hooda Makes South Indian Debut With Kannada Film ‘Paraak’ Opposite Sriimurali (EXCLUSIVE)",
+      "url": "https://variety.com/2026/film/news/randeep-hooda-south-indian-debut-kannada-film-paraak-1236980507/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Randeep Hooda is set to make his first South Indian film with “Paraak,” a Kannada-language feature in which he plays a character inspired by Ashwatthama,…",
+      "category": "Entertainment",
+      "published": "2026-12-21T03:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Randeep Hooda Makes South Indian Debut With Kannada Film ‘Paraak’ Opposite Sriimurali (EXCLUSIVE)",
+          "url": "https://variety.com/2026/film/news/randeep-hooda-south-indian-debut-kannada-film-paraak-1236980507/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Randeep Hooda is set to make his first South Indian film with “Paraak,” a Kannada-language feature in which he plays a character inspired by Ashwatthama,…",
+          "category": "Entertainment",
+          "published": "2026-12-21T03:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "debut exclusive hooda indian kannada makes opposite paraak randeep south sriimurali"
+    },
+    {
+      "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
+      "source": "Space.com",
+      "summary": "SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading system nixed…",
+      "category": "Space & Aviation",
+      "published": "2026-12-20T21:29:41+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
+          "source": "Space.com",
+          "summary": "SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading system nixed…",
+          "category": "Space & Aviation",
+          "published": "2026-12-20T21:29:41+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
+      "url": "https://gripped.com/news/joe-kinder-46-climbs-death-of-villains-5-15a/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Joe Kinder has repeated Death of Villains, a route he originally bolted and for which Kai Lightner made the first ascent The post Joe Kinder,…",
+      "category": "Climbing",
+      "published": "2026-12-20T21:16:20+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9aMXltX0dvZ1NZMmVDNmJXaFNHcXBqVjBLSUV0MHlwalBld1lpNktXNmpjUXZmRjE0WXBFc0ZoaUNNNlVpS3ZScU5BVEJxQzE4Yk5abUd3bzZmeTBGTF93eC00a3lhdjM3LW9kNkVMQldXYTR3RUExU3JB?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-20T21:20:56+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
+          "url": "https://gripped.com/news/joe-kinder-46-climbs-death-of-villains-5-15a/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Joe Kinder has repeated Death of Villains, a route he originally bolted and for which Kai Lightner made the first ascent The post Joe Kinder,…",
+          "category": "Climbing",
+          "published": "2026-12-20T21:16:20+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "The Witcher 4's director says there are clues about the new Lynx School in its latest trailer you'd have to watch '20 times' to even notice",
+      "url": "https://www.pcgamer.com/games/the-witcher/the-witcher-4s-director-says-there-are-clues-about-the-new-lynx-school-in-its-latest-trailer-youd-have-to-watch-20-times-to-even-notice/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "",
+      "category": "Entertainment",
+      "published": "2026-12-20T19:59:36+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The Witcher 4's director says there are clues about the new Lynx School in its latest trailer you'd have to watch '20 times' to even notice",
+          "url": "https://www.pcgamer.com/games/the-witcher/the-witcher-4s-director-says-there-are-clues-about-the-new-lynx-school-in-its-latest-trailer-youd-have-to-watch-20-times-to-even-notice/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-20T19:59:36+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "witcher"
+    },
+    {
       "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
       "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
       "source": "BleepingComputer",
@@ -103,6 +316,28 @@
       "editorialLane": "Threat intelligence"
     },
     {
+      "title": "Jérôme St-Michel Climbs Cobra Crack in Squamish",
+      "url": "https://gripped.com/news/jerome-st-michel-climbs-cobra-crack-in-squamish/",
+      "source": "Gripped outdoor climbing",
+      "summary": "La Sportiva has dropped a new video featuring Jérôme St-Michel's ascent of Cobra Crack 5.14 trad earlier this year The post Jérôme St-Michel Climbs Cobra…",
+      "category": "Climbing",
+      "published": "2026-12-20T14:56:49+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Jérôme St-Michel Climbs Cobra Crack in Squamish",
+          "url": "https://gripped.com/news/jerome-st-michel-climbs-cobra-crack-in-squamish/",
+          "source": "Gripped outdoor climbing",
+          "summary": "La Sportiva has dropped a new video featuring Jérôme St-Michel's ascent of Cobra Crack 5.14 trad earlier this year The post Jérôme St-Michel Climbs Cobra…",
+          "category": "Climbing",
+          "published": "2026-12-20T14:56:49+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Elite ascents"
+    },
+    {
       "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)",
       "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
       "source": "Space.com",
@@ -123,31 +358,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "‘Dan Da Dan’ Heads to Theaters With ‘Zuma Arc’ Movie in 2028, Sets July Launch for Season 3",
-      "url": "https://variety.com/2026/film/news/dan-da-dan-zuma-arc-movie-2028-season-3-july-2027-1236979000/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Hit occult anime “Dan Da Dan” is getting its first standalone feature film, an adaptation of the manga’s fan-favorite “Zuma Arc,” which will reach theaters…",
-      "category": "Entertainment",
-      "published": "2026-12-20T04:40:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "‘Dan Da Dan’ Heads to Theaters With ‘Zuma Arc’ Movie in 2028, Sets July Launch for Season 3",
-          "url": "https://variety.com/2026/film/news/dan-da-dan-zuma-arc-movie-2028-season-3-july-2027-1236979000/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Hit occult anime “Dan Da Dan” is getting its first standalone feature film, an adaptation of the manga’s fan-favorite “Zuma Arc,” which will reach theaters…",
-          "category": "Entertainment",
-          "published": "2026-12-20T04:40:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "arc dan heads july sets theaters zuma"
     },
     {
       "title": "New Utah V15 Has One of the Hardest Moves in the World",
@@ -272,51 +482,26 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "Watch SpaceX launch its Starship megarocket on Flight 16 test today (livestream schedule)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
-      "source": "Space.com",
-      "summary": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
-      "category": "Space & Aviation",
-      "published": "2026-12-19T13:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Watch SpaceX launch its Starship megarocket on Flight 16 test today (livestream schedule)",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
-          "source": "Space.com",
-          "summary": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
-          "category": "Space & Aviation",
-          "published": "2026-12-19T13:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "Director Denis Villeneuve’s planned promotional appearances in Beijing on Monday and Tuesday have been scrapped amid mounting political fallout over the revelation that one of…",
-      "category": "Entertainment",
-      "published": "2026-12-19T12:48:09+00:00",
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "source": "The Hacker News",
+      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-19T07:23:54+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "‘Dune: Part Three’ China Release Plunged Into Deeper Doubt as Beijing Premiere Is Canceled",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-release-deeper-doubt-beijing-premiere-canceled-1236780674/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "Director Denis Villeneuve’s planned promotional appearances in Beijing on Monday and Tuesday have been scrapped amid mounting political fallout over the revelation that one of…",
-          "category": "Entertainment",
-          "published": "2026-12-19T12:48:09+00:00",
+          "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+          "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+          "source": "The Hacker News",
+          "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-19T07:23:54+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "dune"
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
@@ -760,72 +945,6 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-      "source": "The Hacker News",
-      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T05:21:26+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-          "source": "The Hacker News",
-          "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T05:21:26+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression",
-      "url": "https://arxiv.org/abs/2612.27983",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.27983v1 Announce Type: new Abstract: Smartphones, laptops, and embedded GPUs run LLM inference alongside other applications, including games, cameras, and computer vision pipelines, all of…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-18T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression",
-          "url": "https://arxiv.org/abs/2612.27983",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.27983v1 Announce Type: new Abstract: Smartphones, laptops, and embedded GPUs run LLM inference alongside other applications, including games, cameras, and computer vision pipelines, all of…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-18T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models",
-      "url": "https://arxiv.org/abs/2612.27557",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.27557v1 Announce Type: new Abstract: Multi-agent path finding (MAPF) algorithms assume agents that occupy one cell, whereas warehouse robots differ in size, occupy several cells…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-18T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models",
-          "url": "https://arxiv.org/abs/2612.27557",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.27557v1 Announce Type: new Abstract: Multi-agent path finding (MAPF) algorithms assume agents that occupy one cell, whereas warehouse robots differ in size, occupy several cells…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-18T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
       "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
       "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
       "source": "Gripped outdoor climbing",
@@ -921,6 +1040,37 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "source": "Federal Reserve",
+      "summary": "",
+      "category": "Finance",
+      "published": "2026-12-17T20:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1DUzcyN1ZUcG94Q3dZckRXNm9BVVNWSS1pcVVINlA1ZVZQT0hFZ0NYLXp2UGRsbUZDR0dpNklCU18yektfU200LXJ3U2Iway1vMnlJb25aNkZSQlUzU3RsVEFleWNkcE5ET29KdW1uejlvU0VkNWZOVGwyTl9DX0k?oc=5",
+          "source": "Federal Reserve (.gov)",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-17T20:31:48+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+          "source": "Federal Reserve",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-17T20:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Inflation & rates"
     },
     {
       "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
@@ -1373,28 +1523,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Space systems"
-    },
-    {
-      "title": "Modernizing enterprise infrastructure for AI",
-      "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
-      "source": "MIT Technology Review",
-      "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-16T13:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Modernizing enterprise infrastructure for AI",
-          "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
-          "source": "MIT Technology Review",
-          "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-16T13:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
     },
     {
       "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
@@ -1974,28 +2102,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
-      "source": "NVIDIA",
-      "summary": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs,…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-03T23:53:06+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
-          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
-          "source": "NVIDIA",
-          "summary": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs,…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-03T23:53:06+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "GDP by County and Personal Income by County, 2025",
       "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
       "source": "Bureau of Economic Analysis",
@@ -2130,28 +2236,6 @@
       ],
       "sourceCount": 3,
       "editorialLane": "Economy & employment"
-    },
-    {
-      "title": "Federal Reserve announces College Fed Challenge winners",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
-      "source": "Federal Reserve",
-      "summary": "The University of California, Los Angeles (UCLA) won the 23rd annual national College Fed Challenge on Friday, a team competition that encourages undergradua",
-      "category": "Finance",
-      "published": "2026-11-20T21:15:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Federal Reserve announces College Fed Challenge winners",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
-          "source": "Federal Reserve",
-          "summary": "The University of California, Los Angeles (UCLA) won the 23rd annual national College Fed Challenge on Friday, a team competition that encourages undergradua",
-          "category": "Finance",
-          "published": "2026-11-20T21:15:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Inflation & rates"
     }
   ]
 }
