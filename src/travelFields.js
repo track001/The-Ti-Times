@@ -32,7 +32,7 @@ export function travelFields(blocks){
   flush();
  }
  const rank=f=>/username|email \/ login/i.test(f.label)?0:/password|hint|authentication/i.test(f.label)?1:/member|passid|known traveler|account id|rewards number/i.test(f.label)?2:/issuance|expiration|expiry/i.test(f.label)?3:f.url?4:/^note$/i.test(f.label)?6:5;
- const seen=new Set();const result=fields.filter(f=>{const k=f.label+'\0'+f.value;if(seen.has(k))return false;seen.add(k);return true});return blocks.some(b=>/passport|license/i.test(b.title))?result:result.sort((a,b)=>rank(a)-rank(b));
+ const seen=new Set();const result=fields.filter(f=>{const k=f.label+'\0'+f.value;if(seen.has(k))return false;seen.add(k);return true});return blocks.some(b=>/passport|license|vehicle/i.test(b.title))?result:result.sort((a,b)=>rank(a)-rank(b));
 }
 export function combineTravelHits(hits){
  const groups=new Map();for(const b of hits){if(!groups.has(b.title))groups.set(b.title,[]);groups.get(b.title).push(b)}

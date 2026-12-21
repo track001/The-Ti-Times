@@ -12,6 +12,7 @@ const CATEGORIES=[
  ['Singapore / KrisFlyer',/\b(?:singapore airlines|krisflyer)\b/i,'singapore krisflyer airline account membership miles login username password hint'],
  ['Priority Pass',/\bpriority pass\b/i,'priority pass lounge airport login membership number expiration'],
  ['Capital One / Venture X',/\b(?:capital one|venture x)\b/i,'capital one venture x lounge account travel card login membership'],
+ ['Vehicle',/\b(?:vehicle information|license plate|registration)\b/i,'vehicle car license plate registration number automobile tesla toyota'],
  ['Passport',/\bpassport\b/i,'passport travel identity number issuance issue issued expiration expiry expiration date'],
  ['Driver’s license',/\b(?:driver.s licen[cs]e|driver licen[cs]e|drivers licen[cs]e)\b/i,'driver drivers license dl identification number issued issuance expiration expiry date'],
  ['Global Entry',/\b(?:global entry|trusted traveler program|passid)\b/i,'global entry trusted traveler passid ktn known traveler issued expiration expiry date'],
@@ -25,12 +26,14 @@ export function parseTravelText(text){
  const blocks=[];let block={title:'Travel information',aliases:'travel information',lines:[]};
  const flush=()=>{if(block.lines.length)blocks.push(block)};
  for(const line of lines){
+  const person=line.match(/^(.{1,45}?)[’']s\s+(passport(?:\s+document)?\s+number|vehicle)\s*:/i);
+  if(person){flush();const passport=/passport/i.test(person[2]);block={title:person[1]+' · '+(passport?'Passport':'Vehicle'),aliases:person[1]+' '+(passport?'passport travel identity number issuance issue issued expiration expiry date':'vehicle car license plate registration number automobile'),lines:[line]};continue}
   const label=line.match(/^([^:]{1,110}):\s*(.*)$/), candidate=label?label[1]:line;
   const hit=CATEGORIES.find(c=>c[1].test(candidate));
-  const changed=!!hit&&hit[0]!==block.title;
+  const changed=!!hit&&hit[0]!==block.title&&!block.title.endsWith(' · '+hit[0]);
   // Inspect labels, never values: "Includes: TSA PreCheck" belongs to Global Entry.
   // A loyalty-number label can be misnamed in an existing airline section; retain that section.
-  const explicit=/\b(?:airlines?|global entry|trusted traveler program|tsa precheck|drivers? licen[cs]e|driver.s licen[cs]e|passport information|priority pass login|capital one|concur)\b/i.test(candidate);
+  const explicit=/\b(?:airlines?|global entry|trusted traveler program|tsa precheck|drivers? licen[cs]e|driver.s licen[cs]e|passport information|vehicle information|priority pass login|capital one|concur)\b/i.test(candidate);
   const isHeading=changed&&!label&&line.length<=110&&!/https?:\/\/|@|\d{4,}/i.test(line)&&hit[1].exec(candidate)?.index<=12&&(!/\b(?:number|account id|rewards id|passid|ktn)\b/i.test(candidate)||explicit||block.title==='Travel information');
   const labeledField=changed&&!!label&&hit[1].exec(candidate)?.index<=12&&!/^https?$/i.test(candidate)&&(explicit||block.title==='Travel information')&&!/^includes?\b/i.test(candidate);
   if(isHeading||labeledField){flush();block={title:hit[0],aliases:hit[2],lines:[line]};}

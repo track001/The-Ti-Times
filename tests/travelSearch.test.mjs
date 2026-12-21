@@ -43,3 +43,5 @@ test('private document text, passphrase, query and results are not sent to persi
  assert.match(s,/const encrypted=await sealTravelVault\(text,secret,owner,vaultKey\)/);
  assert.deepEqual(writes, ['key,next',"key,''",'vaultKey,encrypted',"vaultKey,''"]);
 });
+
+test('person-specific passport and vehicle searches keep dates and plates together',()=>{const text='PASSPORT INFORMATION\nExample One’s Passport Document Number: FICTIONAL-1\nDate of Issuance: 2020\nExpiration Date: 2030\nExample Two’s Passport Document Number: FICTIONAL-2\nDate of Issuance: 2021\nExpiration Date: 2031\nVEHICLE INFORMATION\nExample One’s Vehicle: Sample car\nLicense Plate: MOCK-ONE\nExample Two’s Vehicle: Sample car\nLicense Plate: MOCK-TWO';const b=parseTravelText(text);assert.match(searchTravel(b,'example two passport expiration')[0].lines.join(' '),/2031/);assert.equal(searchTravel(b,'example two license plate').length,1);assert.match(searchTravel(b,'example two license plate')[0].lines.join(' '),/MOCK-TWO/);assert.doesNotMatch(searchTravel(b,'example two license plate')[0].lines.join(' '),/MOCK-ONE/)});

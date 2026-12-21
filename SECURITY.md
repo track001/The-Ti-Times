@@ -55,3 +55,11 @@ Report a suspected disclosure privately to the repository owner. Rotate affected
 - Apply `supabase/account-ownership-boundaries.sql` once to the common Supabase project, not once per newspaper. The migration resolves the two existing approved accounts without embedding their addresses. The rollback-only `supabase/test-account-ownership-boundaries.sql` checks public reads, owner and nonowner writes, outsider access, shared dining, and recipient scope using database roles and simulated JWT claims. Run only from an administrator SQL session. It never commits fixture data.
 - Client requests discard responses from obsolete sessions; unowned legacy browser records are no longer automatically imported into an authenticated account. Legacy data is left untouched for deliberate recovery. The account-keyed React root remounts on account changes.
 - Verified: the live SQL role test passed after migration and the seven local OAuth/account tests passed in each repository. A real two-account Google OAuth/HTTPS smoke test still requires the second owner to complete sign-in. The database role test is not an HTTP transport test. No private invitation payload, journal content, or personal account addresses are committed.
+
+
+## December 21 ownership and refresh review
+
+- Desk, journals, personal saved items and travel vault records are account-owned. Public song picks are readable without authentication but mutations require ownership. Shared dining, competition and grocery records use explicit membership; surprise gifts use separate access controls.
+- Shared grocery snapshots use a version check on writes and authenticated reads on focus, an interval, and manual refresh. Consumer Google Keep does not automatically synchronize with this snapshot.
+- Optional read-only Google Docs authorization permits a direct request to Google for the configured restricted document. The response is indexed in browser memory; explicitly saving an encrypted travel vault stores ciphertext, not the document's plaintext. A failed refresh does not overwrite the prior encrypted vault.
+- Remaining verification: live Google Docs consent and API availability, real two-account browser/API isolation, independent-origin deployment, and independent penetration testing. Database role tests do not substitute for real OAuth sessions.

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {textFromGoogleDoc,fetchTravelDocument} from '../src/travelDocRefresh.js';
+test('refresh reads all tabs, nested tables and child tabs without writing to the source',async()=>{
+ const para=s=>({paragraph:{elements:[{textRun:{content:s+'\n'}}]}});
+ const doc={tabs:[{documentTab:{body:{content:[para('EXAMPLE PASSPORT'),{table:{tableRows:[{tableCells:[{content:[para('Date: fictional')]}]}]}}]}},childTabs:[{documentTab:{body:{content:[para('VEHICLE INFORMATION')]}}}]}]};
+ let called=false;const text=await fetchTravelDocument('https://docs.google.com/document/d/fixture_document_id123/edit','fixture-token',async(url,opts)=>{called=true;assert.equal(url,'https://docs.googleapis.com/v1/documents/fixture_document_id123?includeTabsContent=true');assert.equal(opts.method,'GET');assert.equal(opts.cache,'no-store');assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'error');assert.equal(opts.headers.Authorization,'Bearer fixture-token');return {ok:true,text:async()=>JSON.stringify(doc)}});
+ assert.ok(called);assert.match(text,/EXAMPLE PASSPORT/);assert.match(text,/Date: fictional/);assert.match(text,/VEHICLE INFORMATION/);
+ await assert.rejects(()=>fetchTravelDocument('https://evil.test/document/d/fixture_document_id123/edit','fixture-token',()=>{throw Error('must not call')}),/Connect Google Docs/);
+ await assert.rejects(()=>fetchTravelDocument('https://docs.google.com/document/d/fixture_document_id123/edit','fixture-token',async()=>({status:403,ok:false})),/Google Docs access/);
+ assert.throws(()=>textFromGoogleDoc({tabs:[]}),/No readable text/);
+});
