@@ -7,7 +7,8 @@ test('headline-only publisher summary is not repeated as an insight',()=>{
  const insight=articleInsight(item);
  assert.equal(insight.preview,'');
  assert.equal(insight.concept,'Acquisition and contracts');
- assert.equal(insight.context,'');
+ assert.equal(insight.contextIsEditorial,true);
+ assert.match(insight.context,/acquisition/i);
  assert.equal(insight.question,'');
 });
 test('substantive source preview and specific context stay distinct',()=>{
@@ -51,6 +52,7 @@ test('same-story alternative has its own attribution and no invented question',(
 test('empty evidence does not expose even a supplied question',()=>{
  const result=articleInsight({title:'New announcement',summary:'Subscribe to our newsletter for breaking stories and analysis every day.',question:'What is new?',whyItMatters:'Something important.'});
  assert.equal(result.preview,'');
- assert.equal(result.context,'');
+ assert.equal(result.contextIsEditorial,true);
+ assert.notEqual(result.context,'Something important.');
  assert.equal(result.question,'');
 });

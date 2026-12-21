@@ -43,7 +43,7 @@ import {
 
 import './style.css';
 import './editorialHeaders.css';
-import ArticleInsight,{InsightPreview,InsightDetails} from './ArticleInsight.jsx';
+import ArticleInsight,{InsightPreview,InsightDetails,InsightContext} from './ArticleInsight.jsx';
 import {articleInsight} from './articleInsight.js';
 const Finance=React.lazy(()=>import('./Finance.jsx'));
 import CurrentEvents from './CurrentEvents.jsx';
@@ -611,7 +611,7 @@ function NewsCard({ item, saved, onSave, deskTopic, onRename }) {
         <span>{item.manual?'Saved '+dateLabel(item.savedAt):dateLabel(item.published)}</span>
       </div>
 
-      {item.manual?<><p>{item.summary&&displayProse(item.summary)}</p><External href={item.url}>{deskTopic==='Recipes'?'Open recipe':'Read original article'}</External></>:<><InsightPreview insight={insight}/><InsightDetails item={item} insight={insight}><StorySources item={item}/></InsightDetails></>}
+      {item.manual?<><p>{item.summary&&displayProse(item.summary)}</p><External href={item.url}>{deskTopic==='Recipes'?'Open recipe':'Read original article'}</External></>:<><InsightPreview insight={insight}/><InsightContext insight={insight}/><InsightDetails item={item} insight={insight}><StorySources item={item}/></InsightDetails></>}
       {saved&&item.note&&<p><strong>Note:</strong> {item.note}</p>}
       {saved&&onRename&&<BookmarkTitleEditor item={item} onRename={title=>onRename(item.url,title)}/>}
     </article>
@@ -685,7 +685,7 @@ function ResearchSection({papers,saved,onSave}) {
             <div className="ti-reading-meta"><span className="ti-reading-topic">Research</span><span>{insight.concept}</span></div>
             <h3><a href={paper.url} target="_blank" rel="noopener noreferrer">{displayTitle(paper.title)}</a></h3>
             <div className="article-meta"><span>{paper.source||'arXiv'}</span><span>{dateLabel(paper.published)}</span></div>
-            <InsightPreview insight={insight}/><InsightDetails item={item} insight={insight}/>
+            <InsightPreview insight={insight}/><InsightContext insight={insight}/><InsightDetails item={item} insight={insight}/>
           </article>;
         })}
       </div>

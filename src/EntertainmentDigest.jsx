@@ -1,3 +1,4 @@
+import ArticleInsight from './ArticleInsight.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {Star} from 'lucide-react';
 import {displayTitle,displayProse} from './editorialTypography.js';
@@ -47,7 +48,7 @@ export default function EntertainmentDigest({articles,isSaved,onSave,renderFilm}
       <div className="ti-game-story-top"><span>{a.game}{a.official&&<small>Official update</small>}</span><button type="button" className={'icon-button'+(saved?' starred':'')} aria-label={(saved?'Remove saved article: ':'Save article: ')+a.title} aria-pressed={saved} onClick={()=>onSave(item)}><Star size={16} fill={saved?'currentColor':'none'}/></button></div>
       <h3><a href={a.url} target="_blank" rel="noreferrer">{displayTitle(a.title)}</a></h3>
       <div className="ti-game-meta">{a.source||'Publisher'} · {dateLabel(a.published||a.date)}</div>
-      {a.summary&&<p>{displayProse(a.summary)}</p>}
+      <ArticleInsight item={a} category="Entertainment" sourceLink={false}/>
      </article>
     })}</div>
     {!chosen.length&&<p className="empty-state">{loading?'Loading game updates…':'No dated updates collected for this selection yet. Check the publisher links above.'}</p>}

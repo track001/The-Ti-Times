@@ -100,6 +100,8 @@ export function articleInsight(item, categoryOverride){
   const preview=shortPreview(result?result.replace(/^Author.reported result:\s*/i,''):body);
   // A question is appropriate only when explicitly authored for a substantive source.
   const question=(preview&&typeof item.question==='string')?text(item.question):'';
-  const context=preview&&supplied&&supplied!==body?supplied:'';
-  return {category,concept,context,question,preview,body,result:!!result,previewSource:previewSource?.source,previewUrl:previewSource?.url,alternate:!!(!ownBody&&alternate&&!result),accent:topicAccent[category]||'#d98999'};
+  const hasSourceContext=!!(preview&&supplied&&supplied!==body);
+  const context=hasSourceContext?supplied:lens[2];
+  const contextIsEditorial=!hasSourceContext;
+  return {category,concept,context,contextIsEditorial,question,preview,body,result:!!result,previewSource:previewSource?.source,previewUrl:previewSource?.url,alternate:!!(!ownBody&&alternate&&!result),accent:topicAccent[category]||'#d98999'};
 }
