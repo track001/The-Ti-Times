@@ -135,3 +135,18 @@
 .piano-lesson-notation>small{font-size:12px;color:#cbb5c4}
 @media(max-width:740px){.piano-academy-labs,.piano-concepts{grid-template-columns:1fr}.piano-studio .piano-keyboard{height:217px}.piano-live-staff{grid-template-columns:1fr}.piano-live-staff .piano-score-paper{max-width:235px}.piano-course .piano-chapter-nav button,.piano-score-pages button{padding:7px 8px;font-size:12px}.piano-score-paper{padding:5px 2px}}
 @media(max-width:390px){.piano-pan{gap:5px}.piano-pan button{font-size:11px!important;padding:6px!important}.piano-answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.piano-score-pages{justify-content:space-between}.piano-score-pages small{font-size:10px}.piano-score-pages button{font-size:11px!important}}
+
+/* Full-range piano: a vertically scrollable octave stack, without horizontal clipping. */
+.piano-full-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.piano-full-nav button{flex:1 1 auto;min-height:38px}
+.piano-full-scroll{position:relative;max-height:clamp(300px,49vh,510px);overflow-y:auto;overflow-x:hidden;padding:8px 9px 12px;border:1px solid #e9a8b83b;border-radius:10px;scrollbar-width:auto;scrollbar-color:#b98ca8 #201a24;overscroll-behavior-y:contain;background:#17141a}
+.piano-register{padding-bottom:12px}
+.piano-register small{display:block;color:#e8b9cf;font-size:12px;font-weight:650;margin:2px 0 5px}
+.piano-studio .piano-full-scroll .piano-keyboard{height:clamp(112px,22vw,180px);min-width:0;max-width:100%}
+.piano-full-scroll .piano-key{touch-action:pan-y}
+.piano-full-scroll .piano-key span{font-size:clamp(9px,2.3vw,12px)}
+.piano-full-scroll .piano-key kbd{font-size:9px}
+.piano-full-scroll .piano-key.in-scale::after{bottom:32px}
+.piano-full-scroll .piano-register:last-child{padding-bottom:0}
+.piano-full-scroll:focus-visible{outline:2px solid var(--piano-accent);outline-offset:2px}
+@media(max-width:450px){.piano-full-scroll{padding:6px 5px 8px}.piano-full-nav button{font-size:11px!important;padding:6px!important}.piano-full-scroll .piano-key{padding-bottom:7px}.piano-full-scroll .piano-key.in-scale::after{bottom:27px}}
