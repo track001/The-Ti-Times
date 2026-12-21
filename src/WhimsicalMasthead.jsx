@@ -89,11 +89,19 @@ export function pastureDecor(effects=[]){
 }
 
 export function SheepProcession({effects=[]}){
- const trackRef=useRef(null);
- const decor=pastureDecor(effects);
- return <div ref={trackRef} className="ti-sheep-track" data-pasture={decor} aria-hidden="true">
-  {decor==='lanterns'&&[0,1,2,3].map(i=><PastureLantern key={i} index={i}/>)}
-  {[0,1,2].map(i=><Sheep key={i} variant={i} trackRef={trackRef} winter={decor==='winter'}/>)}
+ const [phase,setPhase]=useState(0),[treat,setTreat]=useState(false);
+ useEffect(()=>{const motion=window.matchMedia('(prefers-reduced-motion: reduce)');if(motion.matches)return;const timer=setInterval(()=>setPhase(p=>(p+1)%4),8500);return()=>clearInterval(timer)},[]);
+ useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(false),4500);return()=>clearTimeout(timer)},[treat]);
+ const poses=['handPuppies.png','parkviewPuppies.png','heartPuppies.png','handPuppies.png'];
+ return <div className="ti-puppy-meadow" data-pasture={pastureDecor(effects)}>
+  <div className="meadow-stars" aria-hidden="true">{Array.from({length:38},(_,i)=><i key={i} style={{left:((i*29+3)%98)+'%',top:((i*13+7)%62)+'%','--twinkle':(-i*.29)+'s'}}/>)}</div>
+  <span className="meadow-moon" aria-hidden="true"/><span className="meadow-hill meadow-hill-back" aria-hidden="true"/><span className="meadow-hill meadow-hill-front" aria-hidden="true"/>
+  <div className="meadow-tree" aria-hidden="true"><i/><i/><i/><b/></div>
+  <span className="meadow-puppies" data-pose={treat?'treat':phase} aria-label={treat?'Two happy Maltese puppies receiving a treat':phase===2?'Two Maltese puppies cuddling':phase===3?'Two Maltese puppies sharing a quiet moment under the tree':'Two Maltese puppies wandering together'}>
+    <img src={import.meta.env.BASE_URL+'meadow/'+(treat?'heartPuppies.png':poses[phase])} alt="Two little Maltese puppies from Bubby’s Wayback Machine"/>
+    {treat&&<span className="meadow-treat-apple" aria-hidden="true"/>}
+  </span>
+  <div className="meadow-tools"><button type="button" onClick={()=>setTreat(true)} disabled={treat}>{treat?'Enjoying a treat':'Give a treat'}</button></div>
  </div>;
 }
 

@@ -5,6 +5,7 @@ import SermonPlayer from './SermonPlayer.jsx';
 import {churchSchedule,latestSermons,isThisWeek,notesURL,episodeURL,youtubeURL,passageURL,sermonDate,sermonMedia,SOURCES} from './churchLogic.js';
 import {displayTitle} from './editorialTypography.js';
 import './church.css';
+import BibleButtonLog from './BibleButtonLog.jsx';
 
 const JOURNEY_LOGO='https://journeycolorado.com/wp-content/uploads/2018/08/Journey-Church-HORIZONTAL.png';
 const YOUTUBE_LOGO='https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg';
@@ -50,6 +51,7 @@ export default function Church(){
      </article>
      <article className="church-panel"><h3><BookOpen size={19} aria-hidden="true"/> YouVersion Bible</h3><p>Read the NIV, explore devotional plans, or continue your reading in the Bible app.</p><div className="church-actions"><ChurchLink href={SOURCES.bible} icon={BookOpen} primary>Open NIV Bible</ChurchLink><ChurchLink href={SOURCES.plans}>Reading plans</ChurchLink></div><p className="church-muted">Your YouVersion account and reading history remain in YouVersion.</p></article>
    </div>
+   <BibleButtonLog/>
    <section className="church-panel"><h3>{current?'This week’s message':'Latest published message'}</h3>
     {latest?<><Sermon sermon={latest} featured choose={choose} now={now}/>{!current&&<p className="church-muted">This is the most recent message collected, not necessarily this week’s service.</p>}</>:<p role="status">{failed?'Sermon feed unavailable. Open Journey’s archive for the latest notes.':data?'No published sermon has been collected yet.':'Loading weekly message…'}</p>}
     <p className="church-muted">Take notes directly below. The original worksheet is available when you want to check its full wording.</p>

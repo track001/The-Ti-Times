@@ -9,7 +9,7 @@ export default function ThinkThrough({title='',id='',question,context='',answer}
  const [rev,setRev]=React.useState(0),[busy,setBusy]=React.useState(false);
  React.useEffect(()=>{const change=()=>setRev(v=>v+1);window.addEventListener('desk-status',change);return()=>window.removeEventListener('desk-status',change)},[]);
  const signed=account.state==='signed-in',reviewed=signed&&accountStorage.getItem(key)==='reviewed',count=signed?accountStorage.keys(prefix).length:0;
- return <div className="article-question"><strong>Think it through:</strong> {displayProse(question)}
+ return <details className="article-question"><summary><strong>Think it through:</strong></summary><p>{displayProse(question)}</p>
  <details key={owner+'|'+key} className="article-answer"><summary>Reveal a possible answer</summary><p><strong>One way to think about it:</strong> {displayProse(answer||sampleAnswer(question,context,title))}</p><small>This is a suggested learning response, not a definitive answer or verified article finding.</small>
- <div className="article-review-controls">{signed?<><button disabled={busy||reviewed} onClick={async()=>{setBusy(true);try{await accountStorage.setItem(key,'reviewed');setRev(v=>v+1)}finally{setBusy(false)}}}>{reviewed?'Reviewed':'Mark as reviewed'}</button><small>{count} prompts reviewed on this newspaper</small></>:<small>Sign in to track your reviewed prompts privately.</small>}</div></details></div>
+ <div className="article-review-controls">{signed?<><button disabled={busy||reviewed} onClick={async()=>{setBusy(true);try{await accountStorage.setItem(key,'reviewed');setRev(v=>v+1)}finally{setBusy(false)}}}>{reviewed?'Reviewed':'Mark as reviewed'}</button><small>{count} prompts reviewed on this newspaper</small></>:<small>Sign in to track your reviewed prompts privately.</small>}</div></details></details>
 }

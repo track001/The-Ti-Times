@@ -25,3 +25,5 @@
 @media(min-width:720px){.church-player-pinned .church-video-frame{max-width:min(720px,65vh)}}
 @media(max-width:600px){.church-player{padding:9px}.church-player-pinned{top:62px}.church-player-controls{gap:4px}.church-player-controls .church-note-button,.church-player-controls .church-link{min-height:44px;flex:1 1 auto}.church-player-pin{min-height:44px}.church-player-head h3{font-size:14px}}
 @media(max-height:480px){.church-player-pinned{position:relative;top:auto;z-index:auto}}
+
+.bible-button-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}.bible-button-form label{display:grid;gap:6px;color:#eac8d9;font-weight:650}.bible-button-form .bible-check{display:flex;align-items:center;align-self:center;gap:9px}.bible-button-form input:not([type=checkbox]),.bible-button-form textarea{box-sizing:border-box;width:100%;padding:9px;border:1px solid #a7a1b766;border-radius:8px;color:inherit;background:#17212b}.bible-button-form button{justify-self:start}.bible-button-log details{margin-top:12px}.bible-button-log summary{cursor:pointer;color:#b4dfce}.bible-button-log li{margin:6px 0}

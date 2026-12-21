@@ -22,3 +22,9 @@
 .app[data-topic="Technical Overview"] .page-content>section h2:first-of-type{
   font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.17;color:#f2e6ed;
 }
+
+/* Optional learning layers keep the daily edition easy to scan. */
+details.article-why,details.article-question{padding:9px 12px;margin:7px 0;border-radius:8px}
+details.article-why>summary,details.article-question>summary{cursor:pointer;font-weight:750;line-height:1.5}
+details.article-why>summary{color:#a5e5c5}details.article-why.article-inferred>summary{color:#f5b18e}details.article-question>summary{color:#f1d283}
+details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.55}

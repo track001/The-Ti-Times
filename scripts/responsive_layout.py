@@ -71,7 +71,19 @@ def check_streaming(page, width):
     expect(region.get_by_role("heading", name=re.compile("Gravity Falls"))).to_have_count(0)
     region.get_by_role("combobox", name="Platform", exact=True).select_option("All")
     region.get_by_role("combobox", name="Type", exact=True).select_option("Climbing")
+    calendar = region.locator(".stream-calendar-shelf")
+    calendar.locator(":scope > summary").click()
     expect(region.get_by_role("heading", name="Competition broadcast calendar")).to_be_visible()
+    calendar.locator(":scope > summary").click()
+    expect(region.get_by_role("heading", name="Competition broadcast calendar")).to_have_count(0)
+    card = region.locator(".stream-card").first
+    expect(card).to_be_visible()
+    detail = card.locator(".stream-card-details")
+    expect(detail).not_to_have_attribute("open", "")
+    detail.locator("summary").click()
+    expect(detail).to_have_attribute("open", "")
+    detail.locator("summary").click()
+    expect(detail).not_to_have_attribute("open", "")
     check_width(page, f"{width}px streaming filters")
 
 

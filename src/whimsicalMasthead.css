@@ -65,3 +65,18 @@
 @keyframes ti-pasture-glimmer{0%,100%{opacity:.75}45%{opacity:.93}65%{opacity:.82}}
 @media(max-width:650px){.ti-pasture-lantern:nth-child(4){display:none}}
 @media(prefers-reduced-motion:reduce){.ti-pasture-lantern-glow{animation:none}}
+
+.ti-puppy-meadow{position:relative;isolation:isolate;overflow:hidden;height:190px;margin:12px 0 14px;border-radius:14px;background:radial-gradient(ellipse at 76% 5%,#5b648b55 0,transparent 45%),linear-gradient(180deg,#132340,#273d56 62%,#264945);border:1px solid #b2c6d340}
+.meadow-stars{position:absolute;inset:0}.meadow-stars i{position:absolute;width:2px;height:2px;background:#f9eec9;border-radius:50%;box-shadow:0 0 7px #f1d898;animation:meadowTwinkle 4s infinite alternate;animation-delay:var(--twinkle)}@keyframes meadowTwinkle{0%,30%{opacity:.32}100%{opacity:1}}
+.meadow-moon{position:absolute;top:15px;right:18%;width:37px;height:37px;border-radius:50%;background:#ffeab6;box-shadow:0 0 20px #ffe7a87a,0 0 50px #e5cb9e55}
+.meadow-hill{position:absolute;width:115%;height:112px;left:-7%;bottom:-36px;transform:rotate(-2deg);border-radius:52% 64% 0 0}
+.meadow-hill-back{background:#35564b;bottom:5px;transform:rotate(5deg);box-shadow:inset 0 4px 30px #adc4a022}
+.meadow-hill-front{background:radial-gradient(ellipse at 22% 15%,#78956b66,transparent 40%),linear-gradient(160deg,#46704c,#1d453e 78%);box-shadow:inset 0 4px 18px #9db48330}
+.meadow-tree{position:absolute;right:12%;bottom:35px;width:78px;height:95px}.meadow-tree b{position:absolute;left:36px;bottom:0;width:12px;height:60px;background:#5a453c;border-radius:30%}.meadow-tree i{position:absolute;width:50px;height:53px;background:#264f42;border-radius:55%;box-shadow:inset 3px 4px 14px #92ad7a44;z-index:1}.meadow-tree i:nth-child(1){left:1px;top:13px}.meadow-tree i:nth-child(2){right:0;top:16px}.meadow-tree i:nth-child(3){left:17px;top:0}
+.meadow-puppies{position:absolute;bottom:20px;left:18%;width:114px;height:100px;transition:left 6s ease-in-out,bottom 6s ease-in-out;filter:drop-shadow(0 7px 8px #0b172e88);z-index:2;display:grid;place-items:center}
+.meadow-puppies img{width:148px;height:148px;object-fit:contain;max-width:none;transform:translate(-14px,-19px)}
+.meadow-puppies[data-pose="1"]{left:42%;bottom:29px}.meadow-puppies[data-pose="2"]{left:57%;bottom:17px}.meadow-puppies[data-pose="3"]{left:74%;bottom:35px}.meadow-puppies[data-pose="treat"]{left:49%;transition:left 1s ease}
+.meadow-treat-apple{position:absolute;left:46%;bottom:19px;width:13px;height:12px;border-radius:48% 48% 50% 50%;background:#e99079;box-shadow:0 0 9px #fac9a5}.meadow-treat-apple:before{content:'';position:absolute;width:7px;height:3px;background:#9acb84;left:6px;top:-3px;border-radius:80% 0;transform:rotate(-22deg)}
+.meadow-tools{position:absolute;bottom:8px;left:12px;z-index:3}.meadow-tools button{padding:5px 10px;background:#20332ad9;border:1px solid #abc6a57a;color:#e8edce;border-radius:20px;font-size:.72rem}
+@media(max-width:600px){.ti-puppy-meadow{height:154px}.meadow-puppies{width:90px;height:90px}.meadow-puppies img{width:112px;height:112px;transform:translate(-8px,-9px)}.meadow-puppies[data-pose="3"]{left:64%}.meadow-tree{right:9%;transform:scale(.8);transform-origin:bottom center}}
+@media(prefers-reduced-motion:reduce){.meadow-stars i{animation:none}.meadow-puppies{transition:none}}
