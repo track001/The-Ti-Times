@@ -830,6 +830,99 @@ def check_job_application(browser, url):
         context.close()
 
 
+def check_art_wallpaper(browser, url, width):
+    """Exercise bundled artist presets and account-saved wallpaper selection without real account writes."""
+    import base64
+    import json
+    import time
+    user = {"id": "00000000-0000-4000-8000-000000000001", "email": "fixture@example.test"}
+    claims = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time()) + 3600}).encode()).decode()
+    session = {"access_token": "fixture." + claims + ".fixture", "user": user}
+    art = {"id": "fixture-poet", "title": "The Poet’s Garden", "artist": "Vincent van Gogh",
+           "source": "https://www.artic.edu/artworks/14586",
+           "url": "https://www.artic.edu/iiif/2/fixture/full/843,/0/default.jpg"}
+    rows = {"ti-curated-art": json.dumps([art])}
+    context = browser.new_context(viewport={"width": width, "height": 900},
+                                  reduced_motion="reduce", device_scale_factor=1)
+    context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:ti") + "," + json.dumps(json.dumps(session)) + ")")
+
+    def mock(route):
+        request = route.request
+        headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+                   "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
+        if request.method == "OPTIONS" and ".supabase.co/" in request.url:
+            route.fulfill(status=204, headers=headers)
+        elif "/rest/v1/rpc/newspaper_account_access" in request.url:
+            route.fulfill(json=True, headers=headers)
+        elif "/auth/v1/user" in request.url:
+            route.fulfill(json=user, headers=headers)
+        elif "/rest/v1/newspaper_desk" in request.url and request.method == "GET":
+            route.fulfill(json=[{"item_key": k, "payload": {"value": v}} for k, v in rows.items()], headers=headers)
+        elif "/rest/v1/newspaper_desk" in request.url and request.method == "POST":
+            for record in request.post_data_json:
+                rows[record["item_key"]] = record["payload"]["value"]
+            route.fulfill(status=201, body="", headers=headers)
+        elif request.resource_type == "image" and ("www.artic.edu/" in request.url or "wikimedia.org/" in request.url):
+            route.fulfill(path=str(ROOT / "dist/art-backgrounds/monet-water-lilies.webp"), content_type="image/webp")
+        else:
+            route.abort()
+
+    context.route("https://**/*", mock)
+    page = context.new_page()
+    page.set_default_timeout(8000)
+    try:
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        atmosphere = page.locator(".ti-atmosphere")
+        layer = page.locator("body > .ti-art-background")
+        def check_layer(key, asset=None):
+            expect(layer).to_have_attribute("data-artwork", key)
+            page.wait_for_function("""asset => {
+              const img=document.querySelector('body > .ti-art-background img');
+              return img?.complete && img.naturalWidth>0 && (!asset||img.src.includes(asset));
+            }""", arg=asset)
+
+        check_layer("Monet · Impressionist:2", "monet-artist-house.webp")
+        atmosphere.locator("summary").first.click()
+        for theme, names in [
+            ("Van Gogh · Post-Impressionist", ["gogh-starry-rhone", "gogh-poets-garden", "gogh-fishing-in-spring", "gogh-night-cafe", "gogh-drinkers"]),
+            ("The New Yorker · Editorial", ["editorial-chap-book", "editorial-divan-japonais", "editorial-englishman", "editorial-jockey", "editorial-simpson-chain"]),
+            ("Monet · Impressionist", ["monet-water-lilies", "monet-stacks-of-wheat", "monet-artist-house", "monet-cliff-walk", "monet-waterloo-bridge"]),
+        ]:
+            atmosphere.get_by_role("radio", name=theme, exact=True).check()
+            for index, name in enumerate(names):
+                atmosphere.get_by_role("button", name=f"Artwork {index+1}", exact=True).click()
+                check_layer(f"{theme}:{index}", name+".webp")
+        check_width(page, f"{width}px wallpaper picker")
+        atmosphere.get_by_label("Saved art", exact=True).select_option("saved:fixture-poet")
+        check_layer("saved:fixture-poet", "gogh-poets-garden.webp")
+        page.reload(wait_until="domcontentloaded")
+        check_layer("saved:fixture-poet", "gogh-poets-garden.webp")
+        navigate(page, "Art Gallery")
+        save = page.locator(".museum-card").get_by_role("button", name=re.compile("^Save ")).first
+        save.click()
+        expect(layer).to_have_attribute("data-artwork", re.compile("^saved:(?!fixture-poet$).+"))
+        new_key = layer.get_attribute("data-artwork")
+        check_layer(new_key)
+        for _ in range(40):
+            if len(json.loads(rows["ti-curated-art"])) == 2:
+                break
+            page.wait_for_timeout(50)
+        assert len(json.loads(rows["ti-curated-art"])) == 2, "Gallery save did not persist"
+        page.get_by_role("button", name=re.compile("^My Desk")).first.click()
+        expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "My Desk")
+        card = page.locator(".museum-card").filter(has_text="The Poet’s Garden")
+        card.get_by_role("button", name="Set wallpaper", exact=True).click()
+        check_layer("saved:fixture-poet", "gogh-poets-garden.webp")
+        atmosphere.locator("summary").first.click()
+        atmosphere.get_by_role("radio", name="Original", exact=True).check()
+        expect(layer).to_have_count(0)
+        atmosphere.get_by_role("button", name="Restore defaults", exact=True).click()
+        check_layer("Monet · Impressionist:2", "monet-artist-house.webp")
+    finally:
+        context.close()
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -895,6 +988,14 @@ def main():
                         failures.append(f"{width}px private travel: {exc}")
                         print(f"FAIL {failures[-1]}", flush=True)
                 if TI:
+                    for width in (390, 1440):
+                        try:
+                            check_art_wallpaper(browser, url, width)
+                            print(f"PASS {width}px artist presets and saved artwork wallpapers", flush=True)
+                        except Exception as exc:
+                            import traceback
+                            failures.append(f"{width}px art wallpaper: {exc}\n{traceback.format_exc()}")
+                            print(f"FAIL {failures[-1]}", flush=True)
                     for width in (390, 1440):
                         try:
                             check_private_diary(browser, url, width)

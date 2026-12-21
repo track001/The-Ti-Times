@@ -1698,3 +1698,23 @@ details.section-guide details{background:transparent!important;box-shadow:none!i
 .news-grid>.ti-reading-card>.ti-insight-details{margin-top:auto!important;padding-top:3px!important}
 
 .edition-category-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:5px 14px;margin:10px 0;padding:8px 0;border-top:1px solid #ffffff20}.edition-category-counts>div{display:flex;gap:8px;align-items:baseline;justify-content:space-between;min-width:0;font-size:.8rem}.edition-category-counts strong{font-variant-numeric:tabular-nums}
+
+/* One viewport wallpaper layer, independent of the masthead stacking context. */
+body:has(> .ti-art-background){isolation:isolate;background:#100e16}
+.ti-art-background{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:#100e16}
+.ti-art-background::after{content:'';position:absolute;inset:0;background:linear-gradient(#100d1875,#100d18a3)}
+.ti-art-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:ti-art-fade .28s ease-out both}
+@keyframes ti-art-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ti-art-layer{animation:none}}
+.ti-wallpaper-heading,.ti-wallpaper-saved{border-top:1px solid #d9899944;padding-top:8px;margin-top:5px}
+.ti-wallpaper-heading,.ti-wallpaper-saved>label{color:#e8bd85}
+.ti-wallpaper-saved select{width:100%;max-width:100%;min-width:0;padding:6px;border:1px solid #d9899955;border-radius:6px;background:#211a25;color:inherit}
+.ti-wallpaper-saved small,.ti-wallpaper-selected small{display:block;line-height:1.4;margin:5px 0;color:#c9bbc5}
+.ti-wallpaper-selected{padding:8px 2px;text-align:center;overflow-wrap:anywhere}
+.ti-wallpaper-controls{display:flex;gap:6px;margin:6px 0}
+.ti-wallpaper-pages{justify-content:center}
+.ti-atmosphere-options .ti-wallpaper-pages button{width:32px}
+.ti-wallpaper-pages button[aria-pressed=true]{color:#f3c58e;border-color:#f3c58e;box-shadow:0 0 8px #f3c58e40}
+.ti-wallpaper-about{text-align:left;margin:8px 0}
+.ti-wallpaper-about>div{padding:8px 4px;line-height:1.5}
+.ti-wallpaper-about p{margin:6px 0}

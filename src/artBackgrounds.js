@@ -87,3 +87,49 @@ export function backgroundArtwork(theme,index){
   const artworks=ART_BACKGROUNDS[theme];
   return artworks?.[Number.isInteger(index)&&index>=0&&index<artworks.length?index:0]??null;
 }
+
+export const DEFAULT_TI_BACKGROUND='Monet · Impressionist';
+export const DEFAULT_TI_MONET_ARTWORK=2;
+export const savedWallpaperValue=id=>'saved:'+String(id);
+export function wallpaperIndex(index,length){
+ return Number.isInteger(index)&&length>0?((index%length)+length)%length:0;
+}
+export function resolveWallpaper(selection,saved=[],picks={},day=0){
+ if(typeof selection==='string'&&selection.startsWith('saved:')){
+   const art=saved.find(item=>item?.id!=null&&savedWallpaperValue(item.id)===selection);
+   if(art)return {theme:'Saved art',key:selection,art,index:0};
+ }
+ if(selection==='Original')return {theme:'Original',key:'Original',art:null,index:0};
+ const theme=Object.hasOwn(ART_BACKGROUNDS,selection)?selection:DEFAULT_TI_BACKGROUND;
+ const artworks=ART_BACKGROUNDS[theme];
+ const raw=picks[theme]??(theme===DEFAULT_TI_BACKGROUND?DEFAULT_TI_MONET_ARTWORK:wallpaperIndex(day,artworks.length));
+ const index=Number.isInteger(raw)&&raw>=0&&raw<artworks.length?raw:0;
+ return {theme,key:theme+':'+index,art:artworks[index],index};
+}
+function sourceIdentity(value){
+ try{const u=new URL(value);return u.origin+decodeURIComponent(u.pathname)}catch{return ''}
+}
+// Keep bundled paintings available offline and use the artwork's actual image for
+// every other saved piece. Only allow the public art providers in the catalog.
+export function artworkImageCandidates(art,base){
+ if(!art)return [];
+ const candidates=[];
+ const source=sourceIdentity(art.source);
+ const local=Object.values(ART_BACKGROUNDS).flat().find(item=>item.path===art.path||(source&&sourceIdentity(item.source)===source));
+ if(local)candidates.push(new URL(local.path,base).href);
+ try{
+   const u=new URL(art.url);
+   if(u.protocol!=='https:'||u.username||u.password||u.port)return candidates;
+   if(u.hostname==='thumb.wikimedia.org'||u.hostname==='upload.wikimedia.org'){
+     // Wikimedia thumbnails normally live on upload.wikimedia.org. Keep the
+     // catalog's original URL as a fallback, then try the original image.
+     const canonical=new URL(u.href);canonical.hostname='upload.wikimedia.org';
+     candidates.push(canonical.href,u.href);
+     const thumbnail=canonical.pathname.match(/^\/wikipedia\/commons\/thumb\/(.+)\/[^/]+$/);
+     if(thumbnail)candidates.push(canonical.origin+'/wikipedia/commons/'+thumbnail[1]);
+   }else if(u.hostname==='www.artic.edu'&&/^\/iiif\/2\//.test(u.pathname)){
+     candidates.push(u.href);
+   }
+ }catch{}
+ return [...new Set(candidates)];
+}
