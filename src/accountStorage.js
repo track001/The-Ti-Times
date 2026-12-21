@@ -52,7 +52,7 @@ export async function signIn(connect=false,{returnToTab=false}={}){
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&path.startsWith('/rest/v1/newspaper_shared_competitions')?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -313,3 +313,7 @@ export async function updateSharedCompetition(id,row,version){
  const result=await request('/rest/v1/newspaper_shared_competitions?id=eq.'+encodeURIComponent(id)+'&updated_at=eq.'+encodeURIComponent(version),'PATCH',row);
  if(!Array.isArray(result)||result.length!==1)throw Error('Competition changed');
 }
+
+// Explicitly shared only with the approved dining/account pair (server RLS).
+export async function getSharedGrocery(){const rows=await request('/rest/v1/newspaper_shared_grocery?id=eq.1&select=version,payload');if(!Array.isArray(rows)||rows.length!==1)throw Error('Shared grocery access unavailable.');return rows[0]}
+export async function saveSharedGrocery(version,payload){if(!Number.isSafeInteger(version)||version<0)throw Error('Refresh before publishing.');const rows=await request('/rest/v1/newspaper_shared_grocery?id=eq.1&version=eq.'+version+'&select=version,payload','PATCH',{version:version+1,payload});if(!Array.isArray(rows)||rows.length!==1)throw Error('The shared copy changed. Refresh and review before publishing again.');return rows[0]}
