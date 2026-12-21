@@ -32,7 +32,7 @@ test('editing preserves original timestamp and ID; copied notes include local da
 test('diary storage requires ciphertext, excludes legacy local imports and cannot upsert the key marker',()=>{
  const source=readFileSync(new URL('../src/accountStorage.js',import.meta.url),'utf8');
  assert.match(source,/!k\.startsWith\('ti-private-diary-'\)\)/);
- assert.match(source,/!k\.startsWith\('ti-private-diary-'\)&&!cache\.has/);
+ assert.doesNotMatch(source,/localStorage\s*\.(?:getItem|key|length)/);
  assert.match(source,/path==='\/rest\/v1\/newspaper_desk\?select=item_key'\?'return=minimal'/);
  const ui=readFileSync(new URL('../src/Wellbeing.jsx',import.meta.url),'utf8');
  assert.doesNotMatch(ui,/localStorage|sessionStorage|sendMessage|sendEmail/);
