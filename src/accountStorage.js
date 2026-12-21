@@ -52,7 +52,7 @@ export async function signIn(connect=false,{returnToTab=false}={}){
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&path.startsWith('/rest/v1/newspaper_shared_competitions')?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -306,3 +306,10 @@ export async function signToolbeltPDF(name,expiresIn){const owner=toolbeltOwner(
 export async function deleteToolbeltPDF(name){const owner=toolbeltOwner();if(!/^[A-Za-z0-9._-]{1,150}\.pdf$/.test(name))throw Error('Invalid document.');return request('/storage/v1/object/'+TOOLBELT_BUCKET,'DELETE',{prefixes:[owner+'/'+name]})}
 
 export function jobWatchPush(body){return request('/functions/v1/newspaper-job-watch','POST',{...body,newspaper:SITE})}
+
+export function loadSharedCompetitions(){return request('/rest/v1/newspaper_shared_competitions?select=*&order=event_date.asc.nullslast')}
+export async function createSharedCompetition(row){await request('/rest/v1/newspaper_shared_competitions','POST',row)}
+export async function updateSharedCompetition(id,row,version){
+ const result=await request('/rest/v1/newspaper_shared_competitions?id=eq.'+encodeURIComponent(id)+'&updated_at=eq.'+encodeURIComponent(version),'PATCH',row);
+ if(!Array.isArray(result)||result.length!==1)throw Error('Competition changed');
+}

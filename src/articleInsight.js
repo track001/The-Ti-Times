@@ -104,5 +104,5 @@ export function articleInsight(item, categoryOverride){
   const hasSourceContext=!!(preview&&supplied&&supplied!==body);
   const context=hasSourceContext?supplied:lens[2];
   const contextIsEditorial=!hasSourceContext;
-  return {title,category,concept,context,contextIsEditorial,question,preview,body,result:!!result,previewSource:previewSource?.source,previewUrl:previewSource?.url,alternate:!!(!ownBody&&alternate&&!result),accent:topicAccent[category]||'#d98999'};
+  return {title,category,concept,context,contextIsEditorial,contextIsInferred:!(hasSourceContext&&item.whyItMattersSource==='source'),question,preview,body,result:!!result,previewSource:previewSource?.source,previewUrl:previewSource?.url,alternate:!!(!ownBody&&alternate&&!result),accent:topicAccent[category]||'#d98999'};
 }

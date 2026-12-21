@@ -1,3 +1,4 @@
+import SharedCompetitions from './SharedCompetitions.jsx';
 import DirectionIcon from './DirectionIcon.jsx';
 import {updateApplication,applicationDetails} from './jobApplicationLogic.js';
 import ListeningNow from './ListeningNow.jsx';
@@ -1554,6 +1555,7 @@ function App() {
               subtitle="Open and community climbing competitions in Colorado."
             />
 
+            <SharedCompetitions/>
             {events.length > 0 ? (
               <div className="news-grid">
                 {events.map((event, index) => (
@@ -1563,13 +1565,7 @@ function App() {
                   />
                 ))}
               </div>
-            ) : (
-              <div className="empty-state">
-                No verified competition listings have been
-                added yet. Check the discovery sources below
-                for upcoming registration announcements.
-              </div>
-            )}
+            ) : null}
 
             <article className="panel">
               <h3>Competition discovery</h3>
