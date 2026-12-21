@@ -1,6 +1,9 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Sun,Moon,CloudSun,CloudRain,CloudSnow,CloudLightning,CloudFog,Cloud,Clock,MapPin,Search,RefreshCw,Wind,Droplets} from 'lucide-react';
 import {HOME_ZONE,weatherPresets,formatClock,relativeTime,weatherKind,weatherLabel,loadForecasts,searchPlaces,dayLabel,numberLabel} from './weatherLogic.js';
+import WeatherGlobe from './WeatherGlobe.jsx';
+import CitySkyline from './CitySkyline.jsx';
+import ClimbingWeather from './ClimbingWeather.jsx';
 import './weather.css';
 const temp=(v,units)=>Number.isFinite(v)?Math.round(units==='C'?(v-32)*5/9:v)+'°':'Unavailable';
 const icons={clear:Sun,cloud:CloudSun,rain:CloudRain,snow:CloudSnow,storm:CloudLightning,fog:CloudFog};
@@ -11,7 +14,7 @@ function Detail({place,forecast,now,deviceZone,units,busy}){
  const tz=forecast?.timezone||place.tz,actual={...place,tz};
  return <section className="wx-detail" aria-label={'Forecast for '+place.name}>
   <div className="wx-detail-heading"><div><small className="wx-muted">{place.region}</small><h3>{place.name}</h3><ClockText place={actual} now={now} deviceZone={deviceZone}/><small className="wx-muted">{tz}</small></div>
-   <div className="wx-hero-condition"><Condition code={c?.weather_code} day={c?.is_day!==0} size={52}/><strong>{temp(c?.temperature_2m,units)}{Number.isFinite(c?.temperature_2m)?units:''}</strong><span>{weatherLabel(c?.weather_code)}</span></div></div>
+   <CitySkyline place={place}/><div className="wx-hero-condition"><Condition code={c?.weather_code} day={c?.is_day!==0} size={52}/><strong>{temp(c?.temperature_2m,units)}{Number.isFinite(c?.temperature_2m)?units:''}</strong><span>{weatherLabel(c?.weather_code)}</span></div></div>
   {c?<><div className="wx-metrics">
     <div><span>Feels like</span><strong>{temp(c.apparent_temperature,units)}{Number.isFinite(c.apparent_temperature)?units:''}</strong></div>
     <div><span><Wind size={15}/> Wind</span><strong>{numberLabel(c.wind_speed_10m,' mph')}</strong><small className="wx-muted">Gusts {numberLabel(c.wind_gusts_10m,' mph')}</small></div>
@@ -21,7 +24,7 @@ function Detail({place,forecast,now,deviceZone,units,busy}){
   <p className="wx-muted wx-observed">Conditions at {c.time.replace('T',' ')} (local time). Temperatures in °{units}; wind in mph.</p></>:<p role="status" className="wx-muted">{busy?'Loading forecast…':'Forecast unavailable. Try Refresh.'}</p>}
  </section>;
 }
-export default function Weather({edition='ti'}){
+function CityWeather({edition='ti'}){
  const presets=useMemo(()=>weatherPresets(edition),[edition]);
  const [selected,setSelected]=useState(presets[0]),[now,setNow]=useState(()=>new Date()),[units,setUnits]=useState('F');
  const [forecasts,setForecasts]=useState({}),[batchBusy,setBatchBusy]=useState(true),[customBusy,setCustomBusy]=useState(false),[batchError,setBatchError]=useState(''),[customError,setCustomError]=useState(''),[updated,setUpdated]=useState(null);
@@ -52,6 +55,7 @@ export default function Weather({edition='ti'}){
   <form className="wx-search" onSubmit={search}><label htmlFor="wx-location"><MapPin size={16}/> Search any city, ZIP/postal code, or airport</label><div><input id="wx-location" type="search" maxLength={100} placeholder="e.g. 80903, Copenhagen, FCO" value={query} onChange={e=>{searchController.current?.abort();searchSerial.current++;setSearchBusy(false);setMatches([]);setSearchError('');setQuery(e.target.value)}}/><button type="submit" disabled={searchBusy||query.trim().length<2}><Search size={16}/> {searchBusy?'Searching…':'Search'}</button></div><small className="wx-muted">Airport codes use the newspaper's flight airport catalog. Other places use GeoNames search.</small></form>
   {searchError&&<p role="status" className="wx-feedback">{searchError}</p>}
   {!!matches.length&&<div className="wx-results" aria-label="Matching locations">{matches.map(p=><button type="button" key={p.id} onClick={()=>pick(p)}><strong>{p.name}</strong><small>{p.region} · {p.tz}</small></button>)}</div>}
+  <WeatherGlobe places={isPreset?presets:[...presets,selected]} selected={selected} onPick={pick}/>
   <Detail place={selected} forecast={forecasts[selected.id]} now={now} deviceZone={deviceZone} units={units} busy={isPreset?batchBusy:customBusy}/>
   {customError&&<p role="status" className="wx-feedback">{customError}</p>}
   {batchError&&<p role="status" className="wx-feedback">{batchError}</p>}
@@ -59,3 +63,5 @@ export default function Weather({edition='ti'}){
   <footer className="wx-footer"><span>{batchBusy?'Updating locations…':updated?'Preset forecasts retrieved '+formatClock(HOME_ZONE,updated):'No weather data retrieved'}.</span><span>Forecasts, not official warnings. <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo.com</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">License</a> · <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></span></footer>
  </section>;
 }
+
+export default function Weather({edition='ti'}){const [tab,setTab]=useState('cities');return <div className="wx-outer"><nav className="wx-subtabs" aria-label="Weather sections"><button aria-pressed={tab==='cities'} onClick={()=>setTab('cities')}>City weather & clocks</button><button aria-pressed={tab==='climbing'} onClick={()=>setTab('climbing')}>Climbing</button></nav>{tab==='cities'?<CityWeather edition={edition}/>:<div className="panel wx-panel"><ClimbingWeather/></div>}</div>}

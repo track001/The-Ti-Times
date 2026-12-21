@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {CRAGS,STATES} from '../src/cragCatalog.js';
+import {hourStatus,analyzeCrag,climbingURL,loadCragWeather,windowLabel} from '../src/climbingWeatherLogic.js';
+const rock=CRAGS.find(c=>c.id==='garden'),hard=CRAGS.find(c=>c.id==='index'),hold=CRAGS.find(c=>c.id==='vantage');
+function sample(){const time=Array.from({length:180},(_,i)=>1700000000+i*3600),a=v=>time.map(()=>v);return {timezone:'America/Denver',hourly:{time,temperature_2m:a(55),relative_humidity_2m:a(40),dew_point_2m:a(30),precipitation:a(0),precipitation_probability:a(5),snowfall:a(0),weather_code:a(0),wind_gusts_10m:a(8),is_day:a(1)}}}
+test('catalog covers all five states and unique ids',()=>{assert.equal(new Set(CRAGS.map(c=>c.id)).size,CRAGS.length);for(const st of STATES)assert.ok(CRAGS.filter(c=>c.state===st).length>=3)});
+test('dry conditions are candidates, never assurances',()=>assert.equal(hourStatus(rock,sample().hourly,90).kind,'candidate'));
+test('wet sandstone has longer delay than granite',()=>{const {hourly:h}=sample();h.precipitation[60]=1;assert.equal(hourStatus(rock,h,90).kind,'avoid');assert.equal(hourStatus(hard,h,90).kind,'candidate')});
+test('recent snow suppresses candidate for both',()=>{const {hourly:h}=sample();h.snowfall[35]=1;assert.equal(hourStatus(rock,h,90).kind,'avoid');assert.equal(hourStatus(hard,h,90).kind,'avoid')});
+test('active rain, thunderstorms, frost, and high precipitation risk are avoided',()=>{for(const [field,val] of [['precipitation',1],['weather_code',95],['temperature_2m',32],['precipitation_probability',40]]){const {hourly:h}=sample();h[field][90]=val;assert.equal(hourStatus(hard,h,90).kind,'avoid')}});
+test('high humidity, low dew point spread, nighttime, gusts suppress rank',()=>{for(const [field,val] of [['relative_humidity_2m',90],['dew_point_2m',53],['is_day',0],['wind_gusts_10m',30]]){const {hourly:h}=sample();h[field][90]=val;assert.equal(hourStatus(hard,h,90).kind,'caution')}});
+test('incomplete history and missing current values fail closed',()=>{const {hourly:h}=sample();assert.equal(hourStatus(hard,h,10).kind,'unknown');h.precipitation[85]=null;assert.equal(hourStatus(hard,h,90).kind,'unknown');h.temperature_2m[90]=null;assert.equal(hourStatus(hard,h,90).kind,'unknown')});
+test('known access concern never ranks',()=>{const f=sample();assert.equal(hourStatus(hold,f.hourly,90).kind,'hold');assert.equal(analyzeCrag(hold,f,f.hourly.time[90]).windows.length,0)});
+test('windows are consecutive and at least two daylight hours, inside 72h',()=>{const f=sample(),h=f.hourly;h.is_day.fill(0);for(const i of [91,95,96,97,101,102])h.is_day[i]=1;const a=analyzeCrag(hard,f,h.time[90]);assert.deepEqual(a.windows.map(w=>w.hours).sort(),[2,3]);assert.ok(a.windows.every(w=>w.start>h.time[90]&&w.end<=h.time[90]+73*3600));assert.match(windowLabel(a.windows[0],f.timezone),/to/)});
+test('API uses epoch times, historical precipitation, and batched coordinates',async()=>{const u=new URL(climbingURL([rock,hard]));assert.equal(u.searchParams.get('past_days'),'3');assert.equal(u.searchParams.get('timeformat'),'unixtime');assert.ok(u.searchParams.get('hourly').includes('dew_point_2m'));const r=await loadCragWeather([rock,hard],null,async()=>({ok:true,json:async()=>[sample(),sample()]}));assert.ok(r[rock.id]);assert.ok(r[hard.id])});
