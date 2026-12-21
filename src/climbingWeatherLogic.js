@@ -11,10 +11,11 @@ export async function loadCragWeather(crags,signal,fetcher=fetch){
 const wetCodes=[51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,99];
 const knownCodes=[0,1,2,3,45,48,...wetCodes];
 export function hourStatus(crag,h,i){
- if(crag.accessHold)return {kind:'hold',reason:'Verify road/access before planning'};
- if(!h?.time||!FIELDS.every(f=>Number.isFinite(h[f]?.[i]))||!knownCodes.includes(h.weather_code[i]))return {kind:'unknown',reason:'Incomplete forecast'};
+ const hold={kind:'hold',reason:'Verify road/access before planning'};
+ if(!h?.time||!FIELDS.every(f=>Number.isFinite(h[f]?.[i]))||!knownCodes.includes(h.weather_code[i]))return crag.accessHold?hold:{kind:'unknown',reason:'Incomplete forecast'};
  const t=h.temperature_2m[i],rh=h.relative_humidity_2m[i],spread=t-h.dew_point_2m[i],gust=h.wind_gusts_10m[i],pop=h.precipitation_probability[i];
  const read={t,rh,spread,gust,pop};
+ if(crag.accessHold)return {...hold,...read};
  const result=(kind,reason)=>({kind,reason,...read});
  if([95,96,99].includes(h.weather_code[i]))return result('avoid','Thunderstorm forecast');
  if(h.precipitation[i]>0||h.snowfall[i]>0||wetCodes.includes(h.weather_code[i]))return result('avoid','Rain, snow, or freezing precipitation');
@@ -32,6 +33,7 @@ export function hourStatus(crag,h,i){
 }
 export function analyzeCrag(crag,forecast,now=Date.now()/1000){
  const h=forecast?.hourly;if(!h?.time?.length)return {current:{kind:crag.accessHold?'hold':'unknown',reason:crag.accessHold?'Verify road/access before planning':'No forecast'},windows:[]};
+ if(now<h.time[0]||now>=h.time.at(-1)+3600)return {current:{kind:crag.accessHold?'hold':'unknown',reason:crag.accessHold?'Verify road/access before planning':'Forecast does not cover current time'},windows:[]};
  let i=h.time.findIndex(t=>t>now)-1;if(i<0&&h.time.at(-1)<=now)i=h.time.length-1;
  const current=hourStatus(crag,h,i),windows=[];let run=null;
  function finish(){if(run&&run.hours>=2)windows.push({...run,score:run.total/run.hours});run=null;}
