@@ -1,75 +1,68 @@
 {
-  "generatedAt": "2026-12-20T17:39:40.065598+00:00",
+  "generatedAt": "2026-12-21T20:40:06.182320+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Privacy-Preserving Stream Joins",
-      "url": "http://arxiv.org/abs/2612.29270v1",
+      "title": "Performance- and Memory-Aware GPU Acceleration of HEALPix Spherical Convolution",
+      "url": "http://arxiv.org/abs/2612.31001v1",
       "source": "arXiv preprint",
-      "published": "2026-12-17T17:58:13+00:00",
+      "published": "2026-12-18T15:44:42+00:00",
       "authors": [
-        "Kajetan Maliszewski",
-        "Ioannis Demertzis",
-        "Volker Markl"
+        "Dimitrios Aletras",
+        "Anastasios Delopoulos"
       ],
       "bullets": [
-        "Problem / context: A growing number of cloud applications process sensitive streaming data.",
-        "Method: We formally define the unexplored problem of oblivious stream joins in secure environments and introduce the first configurable leakage framework for such operators over encrypted data.",
-        "Author-reported result: Compared to an ORAM-based instantiation of our framework, we achieve a significant performance improvement."
+        "Problem / context: Omnidirectional signals appear in a variety of applications, including immersive imaging, robotics and cosmological data processing, and are costly when processed at high resolution on memory-limited GPUs.",
+        "Method: We propose two fused backends and evaluate them alongside a third dense matrix implementation.",
+        "Author-reported result: We demonstrate the memory-aware selector in an end-to-end omnidirectional image denoising scenario, as a means of controlling the speed-to-memory tradeoff: under a ceiling of 1152 MiB we obtain $1.95\\times$ speedup at no extra peak memory,..."
       ],
-      "summary": "A growing number of cloud applications process sensitive streaming data. Yet, the existing stream processing systems lack privacy-preserving operators, particularly joins. Despite using trusted hardware, these systems are vulnerable to access pattern attacks when executing on cloud infrastructure. We formally define the unexplored problem of oblivious...",
+      "summary": "Omnidirectional signals appear in a variety of applications, including immersive imaging, robotics and cosmological data processing, and are costly when processed at high resolution on memory-limited GPUs. We study the acceleration of GPU spherical convolution on HEALPix graphs. We derive an analytical arithmetic intensity model and use it to identify three...",
       "summaryType": "Extractive abstract highlights",
-      "score": 4
+      "score": 3
     },
     {
-      "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
-      "url": "http://arxiv.org/abs/2612.29160v1",
+      "title": "Discovery of Adversarial Endgame Chess Positions",
+      "url": "http://arxiv.org/abs/2612.31237v1",
       "source": "arXiv preprint",
-      "published": "2026-12-17T17:08:15+00:00",
+      "published": "2026-12-18T17:59:10+00:00",
       "authors": [
-        "Zhixuan Liu",
-        "Ziyue Xu",
-        "Yixing Zhang",
-        "Zhuoyu Wu",
-        "Yufan Deng",
-        "Ruiyang Si",
-        "Kewei Zhang",
-        "Zhen Dong",
-        "Yuqi Su",
-        "Daquan Zhou"
+        "Jonathan Rosenthal",
+        "Ananth Shreekumar",
+        "Ruoyu Song",
+        "Raymond Muller",
+        "Zengxiang Lei",
+        "Z. Berkay Celik"
       ],
       "bullets": [
-        "Problem / context: Personal AI assistants boost productivity, but cloud inference raises privacy concerns.",
-        "Method: Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data...",
-        "Author-reported result: These results show that large-scale personal AI can run locally while users retain control of their data."
+        "Problem / context: Modern chess engines are widely treated as ground-truth oracles, yet in specific adversarial positions they choose moves that change the game-theoretic outcome.",
+        "Method: Guided by this structure, we introduce Adversarial Search via Local Exploration (AS-LE), a hybrid sampling algorithm that combines global exploration with targeted local search.",
+        "Author-reported result: We further show that discovery does not require a tablebase, or any engine stronger than the one under audit: a proxy oracle built from the target engine's own per-move win/draw/loss labels, computed with a larger search budget, retains..."
       ],
-      "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory...",
+      "summary": "Modern chess engines are widely treated as ground-truth oracles, yet in specific adversarial positions they choose moves that change the game-theoretic outcome. Because the state space is vast and errors are sparse, we study query-efficient discovery and analysis of such errors using endgame tablebases as a mathematical ground truth. Our core contribution...",
       "summaryType": "Extractive abstract highlights",
       "score": 2
     },
     {
-      "title": "Minimizing Thermal Variation Across System Components",
-      "url": "http://arxiv.org/abs/2612.29235v1",
+      "title": "Silent Self-Stabilizing Low Treedepth Coloring",
+      "url": "http://arxiv.org/abs/2612.31074v1",
       "source": "arXiv preprint",
-      "published": "2026-12-17T17:42:17+00:00",
+      "published": "2026-12-18T16:15:44+00:00",
       "authors": [
-        "Kaicheng Zhang",
-        "Seda Ogrenci-Memik",
-        "Gokhan Memik",
-        "Kazutomo Yoshii",
-        "Rajesh Sankaran",
-        "Pete Beckman"
+        "Lélia Blin",
+        "Pierre Fraigniaud",
+        "Sylvain Gay",
+        "Ioan Todinca"
       ],
       "bullets": [
-        "Problem / context: Thermal overheating is a serious concern in modern supercomputing systems.",
-        "Method: We then develop a model to characterize the thermal behavior of a complex system using various machine learning methods.",
-        "Author-reported result: On a two node configuration, these models achieve 72.5% and 78.8% success rates in their predictions, respectively."
+        "Problem / context: As demonstrated recently by Blin et al.",
+        "Method: It enables to extend distributed algorithms from the rather limited framework of graphs with bounded treedepth to the much larger setting of graphs with bounded expansion.",
+        "Author-reported result: We show how to make the latter algorithm self-stabilizing with small time and space complexities, thanks to novel techniques that may be of independent interest."
       ],
-      "summary": "Thermal overheating is a serious concern in modern supercomputing systems. Elevated temperature levels reduce the reliability and the lifetime of the underlying hardware and increase their power consumption. Previous studies on mitigating thermal hotspots at the hardware and runtime system levels have typically used approaches that trade off performance for...",
+      "summary": "As demonstrated recently by Blin et al. (STOC 2026), low treedepth coloring is a central and essential tool, not only in sequential but also distributed computing. It enables to extend distributed algorithms from the rather limited framework of graphs with bounded treedepth to the much larger setting of graphs with bounded expansion. The latter includes,...",
       "summaryType": "Extractive abstract highlights",
-      "score": 1
+      "score": 2
     }
   ]
 }

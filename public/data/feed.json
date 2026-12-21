@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "schedule",
+  "collectionTrigger": "push",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -14,51 +14,34 @@
       "completedAt": "2026-12-21T07:01:50.008085+00:00"
     }
   ],
-  "generatedAt": "2026-12-21T07:01:50.008085+00:00",
-  "collectionStartedAt": "2026-12-21T07:01:34.296576+00:00",
-  "latestArticleAt": "2026-12-21T05:00:00+00:00",
-  "successfulSources": 76,
+  "generatedAt": "2026-12-21T20:40:05.760989+00:00",
+  "collectionStartedAt": "2026-12-21T20:39:47.300671+00:00",
+  "latestArticleAt": "2026-12-21T19:56:24+00:00",
+  "successfulSources": 93,
   "totalSources": 95,
   "failedSources": [
     "Google DeepMind",
-    "Official defense cybersecurity",
-    "Defense cyber compliance",
-    "Space command",
-    "FAA news discovery",
-    "Access Fund",
-    "Climbing magazine and 8a.nu",
-    "UKClimbing news",
-    "Competition highlights",
-    "Competition setting",
-    "Computer engineering research",
-    "AI Barriers & priorities",
-    "Battle of Brawn discovery",
-    "You Can See Everything film discovery",
-    "Hunger Games film discovery",
-    "Gaming official announcements",
-    "Gaming releases and expansions",
-    "Film and television premieres",
-    "Stock market discovery"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1164,
-  "clusteredStoryCount": 1095,
-  "storyCount": 86,
-  "groupedStories": 22,
-  "duplicatesConsolidated": 69,
+  "rawArticleCount": 1532,
+  "clusteredStoryCount": 1446,
+  "storyCount": 89,
+  "groupedStories": 24,
+  "duplicatesConsolidated": 86,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
-    "DoD · Space & Cyber": 5,
+    "DoD · Space & Cyber": 7,
     "Space & Aviation": 10,
-    "Climbing": 17,
+    "Climbing": 18,
     "Entertainment": 10,
     "Finance": 10
   },
   "editorialLaneCounts": {
     "AI & Emerging Technology": {
-      "Research & evaluations": 6,
+      "Research & evaluations": 5,
       "AI safety & governance": 1,
-      "Industry & tools": 3
+      "Industry & tools": 4
     },
     "Cyber & Tech": {
       "Vulnerabilities": 8,
@@ -67,7 +50,7 @@
       "Computing & systems": 5
     },
     "DoD · Space & Cyber": {
-      "General": 5
+      "General": 7
     },
     "Space & Aviation": {
       "Missions & launches": 5,
@@ -79,7 +62,7 @@
       "Competitions": 2,
       "Routesetting": 1,
       "Access & local": 1,
-      "Coaching & culture": 4
+      "Coaching & culture": 5
     },
     "Entertainment": {
       "gaming": 6,
@@ -102,6 +85,482 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
+      "url": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+      "source": "NASA",
+      "summary": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The…",
+      "category": "Space & Aviation",
+      "published": "2026-12-21T19:56:24+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
+          "url": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+          "source": "NASA",
+          "summary": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The…",
+          "category": "Space & Aviation",
+          "published": "2026-12-21T19:56:24+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Michaela Kiersch Sending Juneru V15",
+      "url": "https://gripped.com/news/michaela-kiersch-sending-juneru-v15/",
+      "source": "Gripped outdoor climbing",
+      "summary": "The American climber sent the Spanish problem in a single session on her 32nd birthday The post Michaela Kiersch Sending Juneru V15 appeared first on…",
+      "category": "Climbing",
+      "published": "2026-12-21T19:54:06+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Michaela Kiersch Sending Juneru V15",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBIcnBfN0lqVk9KbUJYRGxROGNXalJudkF0eTRoRjI4SmYtR2FyUm45WW53NERQWGZvd3BHcXZIbzJlalljREd4dms3dTg3QkZEa3NXU2R5cmFQQVROSVBjV3JUci1iMkcyX21rWlFB?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-21T20:00:10+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Michaela Kiersch Sending Juneru V15",
+          "url": "https://gripped.com/news/michaela-kiersch-sending-juneru-v15/",
+          "source": "Gripped outdoor climbing",
+          "summary": "The American climber sent the Spanish problem in a single session on her 32nd birthday The post Michaela Kiersch Sending Juneru V15 appeared first on…",
+          "category": "Climbing",
+          "published": "2026-12-21T19:54:06+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "Why biologists sense an AI reckoning ahead",
+      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+      "source": "MIT Technology Review",
+      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-21T19:26:41+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Why biologists sense an AI reckoning ahead",
+          "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+          "source": "MIT Technology Review",
+          "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T19:26:41+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
+    },
+    {
+      "title": "Ben Affleck Says Lawyers Told Him to ‘Take All the AI Out’ of His ‘Animals’ Movie, but Netflix Changed Course Two Weeks Before Release",
+      "url": "https://variety.com/2026/film/news/ben-affleck-netflix-ai-animals-interpositive-deal-1236981463/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Ben Affleck has heralded his use of AI in his Netflix thriller movie “Animals” as “a good example” of how to ethically use AI in…",
+      "category": "Entertainment",
+      "published": "2026-12-21T18:46:06+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Ben Affleck Says Lawyers Told Him to ‘Take All the AI Out’ of His ‘Animals’ Movie, but Netflix Changed Course Two Weeks Before Release",
+          "url": "https://variety.com/2026/film/news/ben-affleck-netflix-ai-animals-interpositive-deal-1236981463/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Ben Affleck has heralded his use of AI in his Netflix thriller movie “Animals” as “a good example” of how to ethically use AI in…",
+          "category": "Entertainment",
+          "published": "2026-12-21T18:46:06+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "affleck all animals ben but changed course him his lawyers netflix out says take told two weeks"
+    },
+    {
+      "title": "A new Senate bill protects critical infrastructure from AI powered cyber attacks",
+      "url": "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/",
+      "source": "Federal News Network",
+      "summary": "Sen. King’s bill would require AI developers to contribute to a $1 billion recovery fund for AI-powered hacks into critical infrastructure systems.",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-21T18:23:27+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "A new Senate bill protects critical infrastructure from AI powered cyber attacks",
+          "url": "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/",
+          "source": "Federal News Network",
+          "summary": "Sen. King’s bill would require AI developers to contribute to a $1 billion recovery fund for AI-powered hacks into critical infrastructure systems.",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-21T18:23:27+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Robert Pattinson’s ‘Primetime’ Sets HBO Max Streaming Release Date",
+      "url": "https://variety.com/2026/film/news/primetime-hbo-max-release-date-streaming-robert-pattinson-1236930314/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "You see how this looks, right? “Primetime” will be available to stream on HBO Max starting Jan. 29. Directed by Lance Oppenheim, A24’s “Primetime” follows…",
+      "category": "Entertainment",
+      "published": "2026-12-21T18:08:03+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Robert Pattinson’s ‘Primetime’ Sets HBO Max Streaming Release Date",
+          "url": "https://variety.com/2026/film/news/primetime-hbo-max-release-date-streaming-robert-pattinson-1236930314/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "You see how this looks, right? “Primetime” will be available to stream on HBO Max starting Jan. 29. Directed by Lance Oppenheim, A24’s “Primetime” follows…",
+          "category": "Entertainment",
+          "published": "2026-12-21T18:08:03+00:00",
+          "priority": "developing"
+        },
+        {
+          "title": "'Primetime' Sets HBO Max Streaming Date for Robert Pattinson Movie",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRGZOOUZNUUYtR2s2QVNBQnlYOXRXMzNRZ1FDX2J0Ykl2ZGVxXzYtWnZ0cjdLZl8zWXhMM3g3MmxoSFE3b09JbVpCNXJvcEVORXJvN01kbUxrNmcxcGxNM3o1ZTNBRVkzM0hvQXNiZTdzMThXb3E1TUVKd29PZUxQNnpRSFNZSUtlYVBiS3pjamNkcUh1RDVHbU1MeGE0cHVTTXFfVWwxaw?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and television premieres",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-21T18:08:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "hbo max pattinson primetime robert sets streaming"
+    },
+    {
+      "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
+      "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
+      "source": "The Hacker News",
+      "summary": "A threat actor known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group's victimology footprint.…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-21T17:56:57+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
+          "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
+          "source": "The Hacker News",
+          "summary": "A threat actor known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group's victimology footprint.…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-21T17:56:57+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "What's the real story behind the infamous 'Face on Mars'?",
+      "url": "https://www.space.com/astronomy/mars/whats-the-real-story-behind-the-infamous-face-on-mars",
+      "source": "Space.com",
+      "summary": "In 1976, NASA's Viking 1 probe spotted what appeared to resemble a human face peering back at it from the surface of Mars. How did…",
+      "category": "Space & Aviation",
+      "published": "2026-12-21T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "What's the real story behind the infamous 'Face on Mars'?",
+          "url": "https://www.space.com/astronomy/mars/whats-the-real-story-behind-the-infamous-face-on-mars",
+          "source": "Space.com",
+          "summary": "In 1976, NASA's Viking 1 probe spotted what appeared to resemble a human face peering back at it from the surface of Mars. How did…",
+          "category": "Space & Aviation",
+          "published": "2026-12-21T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+      "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+      "source": "NASA",
+      "summary": "For 25 years, NASA’s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup, and elements of the Red Planet’s surface, providing data that scientists still…",
+      "category": "Space & Aviation",
+      "published": "2026-12-21T16:36:57+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+          "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+          "source": "NASA",
+          "summary": "For 25 years, NASA’s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup, and elements of the Red Planet’s surface, providing data that scientists still…",
+          "category": "Space & Aviation",
+          "published": "2026-12-21T16:36:57+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people",
+      "url": "https://therecord.media/quest-cyberattack-data-sec",
+      "source": "The Record",
+      "summary": "Nearly two-and-a-half million people had sensitive data stolen during a cyberattack on a key system used by Quest Diagnostics to manage medical test results, the…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-21T16:15:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people",
+          "url": "https://therecord.media/quest-cyberattack-data-sec",
+          "source": "The Record",
+          "summary": "Nearly two-and-a-half million people had sensitive data stolen during a cyberattack on a key system used by Quest Diagnostics to manage medical test results, the…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-21T16:15:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "LastPass warns of new phishing attacks targeting master passwords",
+      "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+      "source": "BleepingComputer",
+      "summary": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-21T16:01:21+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "LastPass warns of new phishing attacks targeting master passwords",
+          "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+          "source": "BleepingComputer",
+          "summary": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-21T16:01:21+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Cyber Force study fails the assignment",
+      "url": "https://defensescoop.com/2026/12/21/cyber-force-study-fails-the-assignment/",
+      "source": "DefenseScoop",
+      "summary": "None of the report’s proposed recommendations would address the biggest problems in the current force generation model: the fact that five different services organize, train,…",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-21T15:35:47+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Cyber Force study fails the assignment",
+          "url": "https://defensescoop.com/2026/12/21/cyber-force-study-fails-the-assignment/",
+          "source": "DefenseScoop",
+          "summary": "None of the report’s proposed recommendations would address the biggest problems in the current force generation model: the fact that five different services organize, train,…",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-21T15:35:47+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
+      "url": "https://blog.playstation.com/2026/12/21/s-t-a-l-k-e-r-2-mods-arrive-on-ps5-ready-to-install-today/",
+      "source": "PlayStation Blog",
+      "feedSource": "PlayStation Blog",
+      "summary": "Today, we’re launching official mod support for S.T.A.L.K.E.R. 2: Heart of Chornobyl on PS5 through the in-game Mod Browser. You can expect: Plus, a first…",
+      "category": "Entertainment",
+      "published": "2026-12-21T15:00:28+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
+          "url": "https://blog.playstation.com/2026/12/21/s-t-a-l-k-e-r-2-mods-arrive-on-ps5-ready-to-install-today/",
+          "source": "PlayStation Blog",
+          "feedSource": "PlayStation Blog",
+          "summary": "Today, we’re launching official mod support for S.T.A.L.K.E.R. 2: Heart of Chornobyl on PS5 through the in-game Mod Browser. You can expect: Plus, a first…",
+          "category": "Entertainment",
+          "published": "2026-12-21T15:00:28+00:00",
+          "priority": "developing"
+        },
+        {
+          "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVnRrRlNxdS1oSTFFSUlvemJSMzRLMnp4MUNDNEpYbGV2dFJMODE3VUpRcy1JZXJZb1VtNDVZZlczZEtKMWlNY1BFT0l6dW5HWUhrRF9oMVpCZkN1eUc4SEp0SzV6cU9WVTAzNlZPZGtIeVVzdnI1WlZQZ2ZvcEJzeEZFbFFOQnZpbmxWaDFqM1ZOcWtiXzFsZzUzT1NzdzQ?oc=5",
+          "source": "PlayStation.Blog",
+          "feedSource": "Gaming official announcements",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-21T15:00:28+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "arrive install mods ps5 ready today"
+    },
+    {
+      "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
+      "url": "https://spectrum.ieee.org/chinese-memory-industry",
+      "source": "IEEE Spectrum",
+      "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-21T15:00:02+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
+          "url": "https://spectrum.ieee.org/chinese-memory-industry",
+          "source": "IEEE Spectrum",
+          "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-21T15:00:02+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "Introducing OpenAI Voyager",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI",
+      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-21T14:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager",
+          "source": "OpenAI",
+          "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T14:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
+    },
+    {
+      "title": "“The answer is no”: What comes next after Americans voted against data centers?",
+      "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
+      "source": "Ars Technica",
+      "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
+      "category": "Cyber & Tech",
+      "published": "2026-12-21T12:00:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "“The answer is no”: What comes next after Americans voted against data centers?",
+          "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
+          "source": "Ars Technica",
+          "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
+          "category": "Cyber & Tech",
+          "published": "2026-12-21T12:00:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "Artidoro “Arti” Salas Gaytán “Knew How to Share Whatever Little He Had”",
+      "url": "https://www.climbing.com/community/artidoro-salas-gaytan/",
+      "source": "Rock and Ice",
+      "summary": "A Climber We Lost: Artidoro “Arti” Salas Gaytán passed away on July 14. The post Artidoro “Arti” Salas Gaytán “Knew How to Share Whatever Little…",
+      "category": "Climbing",
+      "published": "2026-12-21T11:33:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Artidoro “Arti” Salas Gaytán “Knew How to Share Whatever Little He Had”",
+          "url": "https://www.climbing.com/community/artidoro-salas-gaytan/",
+          "source": "Rock and Ice",
+          "summary": "A Climber We Lost: Artidoro “Arti” Salas Gaytán passed away on July 14. The post Artidoro “Arti” Salas Gaytán “Knew How to Share Whatever Little…",
+          "category": "Climbing",
+          "published": "2026-12-21T11:33:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "Your Post-Quantum Migration Needs Five Deadlines",
+      "url": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
+      "source": "The Hacker News",
+      "summary": "Your post-quantum deadline is not 2030. NIST says it will set an earlier date, and Chrome has already set one for March 15, 2027. Both…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-21T11:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Your Post-Quantum Migration Needs Five Deadlines",
+          "url": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
+          "source": "The Hacker News",
+          "summary": "Your post-quantum deadline is not 2030. NIST says it will set an earlier date, and Chrome has already set one for March 15, 2027. Both…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-21T11:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
+    {
+      "title": "Alejandro “Chicho” Ugarte Jordán Was “Spontaneous, Genuine, and an Absolute Laugh”",
+      "url": "https://www.climbing.com/community/alejandro-manuel-ugarte-jordan/",
+      "source": "Rock and Ice",
+      "summary": "A Climber We Lost: Alejandro \"Chicho\" Ugarte Jordán passed away on July 14. The post Alejandro “Chicho” Ugarte Jordán Was “Spontaneous, Genuine, and an Absolute…",
+      "category": "Climbing",
+      "published": "2026-12-21T11:25:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Alejandro “Chicho” Ugarte Jordán Was “Spontaneous, Genuine, and an Absolute Laugh”",
+          "url": "https://www.climbing.com/community/alejandro-manuel-ugarte-jordan/",
+          "source": "Rock and Ice",
+          "summary": "A Climber We Lost: Alejandro \"Chicho\" Ugarte Jordán passed away on July 14. The post Alejandro “Chicho” Ugarte Jordán Was “Spontaneous, Genuine, and an Absolute…",
+          "category": "Climbing",
+          "published": "2026-12-21T11:25:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "source": "OpenAI",
+      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-21T06:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "GPT-Ada helps physicists make progress on decades-old problems",
+          "url": "https://openai.com/index/gpt-ada-physics",
+          "source": "OpenAI",
+          "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T06:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
+    },
     {
       "title": "Consilient persona induction from observed behaviour for user simulation by language models",
       "url": "https://arxiv.org/abs/2612.29581",
@@ -191,31 +650,6 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "Randeep Hooda Makes South Indian Debut With Kannada Film ‘Paraak’ Opposite Sriimurali (EXCLUSIVE)",
-      "url": "https://variety.com/2026/film/news/randeep-hooda-south-indian-debut-kannada-film-paraak-1236980507/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Randeep Hooda is set to make his first South Indian film with “Paraak,” a Kannada-language feature in which he plays a character inspired by Ashwatthama,…",
-      "category": "Entertainment",
-      "published": "2026-12-21T03:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Randeep Hooda Makes South Indian Debut With Kannada Film ‘Paraak’ Opposite Sriimurali (EXCLUSIVE)",
-          "url": "https://variety.com/2026/film/news/randeep-hooda-south-indian-debut-kannada-film-paraak-1236980507/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Randeep Hooda is set to make his first South Indian film with “Paraak,” a Kannada-language feature in which he plays a character inspired by Ashwatthama,…",
-          "category": "Entertainment",
-          "published": "2026-12-21T03:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "debut exclusive hooda indian kannada makes opposite paraak randeep south sriimurali"
-    },
-    {
       "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)",
       "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
       "source": "Space.com",
@@ -266,75 +700,6 @@
         }
       ],
       "sourceCount": 2,
-      "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "The Witcher 4's director says there are clues about the new Lynx School in its latest trailer you'd have to watch '20 times' to even notice",
-      "url": "https://www.pcgamer.com/games/the-witcher/the-witcher-4s-director-says-there-are-clues-about-the-new-lynx-school-in-its-latest-trailer-youd-have-to-watch-20-times-to-even-notice/",
-      "source": "PC Gamer",
-      "feedSource": "PC Gamer",
-      "summary": "",
-      "category": "Entertainment",
-      "published": "2026-12-20T19:59:36+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "The Witcher 4's director says there are clues about the new Lynx School in its latest trailer you'd have to watch '20 times' to even notice",
-          "url": "https://www.pcgamer.com/games/the-witcher/the-witcher-4s-director-says-there-are-clues-about-the-new-lynx-school-in-its-latest-trailer-youd-have-to-watch-20-times-to-even-notice/",
-          "source": "PC Gamer",
-          "feedSource": "PC Gamer",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-20T19:59:36+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "witcher"
-    },
-    {
-      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
-      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-      "source": "BleepingComputer",
-      "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-20T15:26:44+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
-          "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-          "source": "BleepingComputer",
-          "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-20T15:26:44+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Jérôme St-Michel Climbs Cobra Crack in Squamish",
-      "url": "https://gripped.com/news/jerome-st-michel-climbs-cobra-crack-in-squamish/",
-      "source": "Gripped outdoor climbing",
-      "summary": "La Sportiva has dropped a new video featuring Jérôme St-Michel's ascent of Cobra Crack 5.14 trad earlier this year The post Jérôme St-Michel Climbs Cobra…",
-      "category": "Climbing",
-      "published": "2026-12-20T14:56:49+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Jérôme St-Michel Climbs Cobra Crack in Squamish",
-          "url": "https://gripped.com/news/jerome-st-michel-climbs-cobra-crack-in-squamish/",
-          "source": "Gripped outdoor climbing",
-          "summary": "La Sportiva has dropped a new video featuring Jérôme St-Michel's ascent of Cobra Crack 5.14 trad earlier this year The post Jérôme St-Michel Climbs Cobra…",
-          "category": "Climbing",
-          "published": "2026-12-20T14:56:49+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
       "editorialLane": "Elite ascents"
     },
     {
@@ -414,94 +779,6 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "avengers-marvel"
-    },
-    {
-      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-      "source": "BleepingComputer",
-      "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-19T15:26:32+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-          "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-          "source": "BleepingComputer",
-          "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-19T15:26:32+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-      "source": "BleepingComputer",
-      "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-19T15:17:34+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-          "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-          "source": "BleepingComputer",
-          "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-19T15:17:34+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-amazon-leo-internet-satellites-lf-4-launch",
-      "source": "Space.com",
-      "summary": "SpaceX gave one of its competitors a lift today (Dec. 19), launching 24 of Amazon's internet satellites to orbit on a Falcon 9 rocket.",
-      "category": "Space & Aviation",
-      "published": "2026-12-19T15:07:51+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-amazon-leo-internet-satellites-lf-4-launch",
-          "source": "Space.com",
-          "summary": "SpaceX gave one of its competitors a lift today (Dec. 19), launching 24 of Amazon's internet satellites to orbit on a Falcon 9 rocket.",
-          "category": "Space & Aviation",
-          "published": "2026-12-19T15:07:51+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-      "source": "The Hacker News",
-      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-19T07:23:54+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-          "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-          "source": "The Hacker News",
-          "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-19T07:23:54+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
@@ -589,50 +866,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment (video)",
-      "url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
-      "source": "Space.com",
-      "summary": "SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.",
-      "category": "Space & Aviation",
-      "published": "2026-12-18T21:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment (video)",
-          "url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
-          "source": "Space.com",
-          "summary": "SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.",
-          "category": "Space & Aviation",
-          "published": "2026-12-18T21:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
-      "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
-      "source": "NASA",
-      "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the…",
-      "category": "Space & Aviation",
-      "published": "2026-12-18T20:21:49+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
-          "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
-          "source": "NASA",
-          "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the…",
-          "category": "Space & Aviation",
-          "published": "2026-12-18T20:21:49+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
@@ -1142,41 +1375,6 @@
       "editorialLane": "Competitions"
     },
     {
-      "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
-      "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
-      "source": "Xbox Wire",
-      "feedSource": "Xbox Wire",
-      "summary": "This holiday season, Game Pass subscribers are getting a little something extra in their stockings. Starting today, a collection of Bethesda DLC is coming to…",
-      "category": "Entertainment",
-      "published": "2026-12-17T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAzRms4ZUpqdFZKZXcyNFNfVXRCRk1HbzRNX2g4RVV2b3lJeXpzLXB3el9UbDFZV2ZEZlE4VTczMHRybHJiZ05ocnItbzVlbS1vYUhaTjNXVi1taHZwcE9VN1VOZ3hyZld5X29kSExGQXpvNVg2OEHSAXtBVV95cUxObWZuUkhtQmhfbzU5VnFJcGJsdm85Um1UYVl1dS1fU3Vab2hiTThRSzA3UExGX2RqaFpsUW9wbVU3NU0zUXJxVUYwRG10SnJ3Tnl1M0VYcXVfcG1uaXhtdjdpdVRtNEs4SFVFTXh5aE9VM1pfNEJ0ZHN4RXc?oc=5",
-          "source": "XBOX Wire",
-          "feedSource": "Gaming official announcements",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-17T17:04:02+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Six Bethesda DLC Packs Arrive for XBOX Game Pass",
-          "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
-          "source": "Xbox Wire",
-          "feedSource": "Xbox Wire",
-          "summary": "This holiday season, Game Pass subscribers are getting a little something extra in their stockings. Starting today, a collection of Bethesda DLC is coming to…",
-          "category": "Entertainment",
-          "published": "2026-12-17T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "arrive bethesda packs pass six xbox"
-    },
-    {
       "title": "Moog to Provide Cruise Stage Thrusters for NASA’s SkyFall Mars Mission",
       "url": "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/",
       "source": "SpaceNews",
@@ -1252,50 +1450,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-      "source": "The Hacker News",
-      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T14:24:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-          "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-          "source": "The Hacker News",
-          "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T14:24:20+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
-    },
-    {
-      "title": "These 10 charts show what changed in AI in 2026",
-      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
-      "source": "MIT Technology Review",
-      "summary": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-17T09:40:09+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "These 10 charts show what changed in AI in 2026",
-          "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
-          "source": "MIT Technology Review",
-          "summary": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-17T09:40:09+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
-    },
-    {
       "title": "Movement’s New CEO Answers Our Questions About Routesetting, Mentorship, and Unions",
       "url": "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/",
       "source": "Rock and Ice",
@@ -1360,50 +1514,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-      "source": "Hugging Face",
-      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-17T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-          "source": "Hugging Face",
-          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-17T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "PerfectTed is making AI everyone’s advantage",
-      "url": "https://openai.com/business/customer-stories/perfectted",
-      "source": "OpenAI",
-      "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-17T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "PerfectTed is making AI everyone’s advantage",
-          "url": "https://openai.com/business/customer-stories/perfectted",
-          "source": "OpenAI",
-          "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-17T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
     },
     {
       "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
@@ -2014,28 +2124,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "An Interview With Steph Abegg on Her New Book: ‘70 Select Climbs’",
-      "url": "https://www.climbing.com/culture-climbing/steph-abegg-seventy-select-book/",
-      "source": "Rock and Ice",
-      "summary": "Climbers have been using Steph Abegg’s trip reports for years. In early 2027, she’s releasing her first book of favorites. The post An Interview With…",
-      "category": "Climbing",
-      "published": "2026-12-09T03:13:32+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "An Interview With Steph Abegg on Her New Book: ‘70 Select Climbs’",
-          "url": "https://www.climbing.com/culture-climbing/steph-abegg-seventy-select-book/",
-          "source": "Rock and Ice",
-          "summary": "Climbers have been using Steph Abegg’s trip reports for years. In early 2027, she’s releasing her first book of favorites. The post An Interview With…",
-          "category": "Climbing",
-          "published": "2026-12-09T03:13:32+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Coaching & culture"
-    },
-    {
       "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
       "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
       "source": "Krebs on Security",
@@ -2073,28 +2161,6 @@
           "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
           "category": "Cyber & Tech",
           "published": "2026-12-08T16:12:03+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
-      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
-      "source": "NVIDIA",
-      "summary": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-07T22:09:17+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
-          "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
-          "source": "NVIDIA",
-          "summary": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-07T22:09:17+00:00",
           "priority": "informational"
         }
       ],

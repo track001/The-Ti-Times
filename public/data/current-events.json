@@ -1,16 +1,15 @@
 {
   "status": "collected",
-  "updated": "2026-12-21T07:02:01.443398+00:00",
+  "updated": "2026-12-21T20:40:07.004659+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Gulf security tensions continue amid missile interceptions and shipping disruptions",
-      "summary": "Saudi authorities reported intercepting missiles, and a maritime monitor reported another tanker incident in the Strait of Hormuz. The monitor said that tanker’s crew was safe; the wider regional situation remains uncertain.",
-      "source": "Associated Press",
-      "published": "2026-12-17T07:14:16Z",
-      "url": "https://apnews.com/article/fe52ff71767eec4d6bbf1ddc672993aa",
-      "whyItMatters": "Disruptions near the Strait of Hormuz can influence marine shipping, energy prices, and diplomatic coordination. Regional headlines alone do not establish risk to any individual."
+      "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+      "summary": "Israel's military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.",
+      "source": "BBC",
+      "published": "2026-12-21T19:58:49+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "United States",
@@ -24,12 +23,12 @@
     {
       "region": "Europe",
       "kind": "security",
-      "title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
-      "summary": "Services across the bridge have been suspended as officials inspect the structure for damage.",
+      "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
+      "summary": "Zaporizhzhia is closer to the front line than any other major Ukrainian city, and has recently seen a sharp increase in deadly attacks.",
       "source": "BBC",
-      "published": "2026-12-21T06:32:34+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss"
+      "published": "2026-12-21T18:35:49+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss"
     }
   ],
-  "attemptedAt": "2026-12-21T07:02:01.443398+00:00"
+  "attemptedAt": "2026-12-21T20:40:07.004659+00:00"
 }

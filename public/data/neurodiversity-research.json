@@ -1,7 +1,15 @@
 {
-  "checkedAt": "2026-12-20",
-  "status": "retained",
+  "checkedAt": "2026-12-21",
+  "status": "verified",
   "items": [
+    {
+      "id": "43216941",
+      "title": "Therapeutic Directions and Priorities for an Autism Mental Health Group: A Qualitative Study of Multidisciplinary Mental Health Professionals.",
+      "date": "2026-12-19",
+      "journal": "Autism : the international journal of research and practice",
+      "type": "Journal Article",
+      "topic": "Masking & everyday life"
+    },
     {
       "id": "43211556",
       "title": "Sensory processing sensitivity and autism spectrum disorder in adult women without intellectual disability: An exploratory pilot study.",
@@ -23,7 +31,7 @@
       "title": "Motor impairments and clinical characteristics in Brazilian individuals with autism spectrum disorder: a cross-sectional study.",
       "date": "2026-12-18",
       "journal": "Revista paulista de pediatria : orgao oficial da Sociedade de Pediatria de Sao Paulo",
-      "type": "Journal Article",
+      "type": "research-article, Journal Article",
       "topic": "Women & autism/ADHD"
     },
     {
@@ -90,15 +98,6 @@
       "journal": "BMC medicine",
       "type": "brief-report, Journal Article",
       "topic": "ADHD & autism"
-    },
-    {
-      "id": "43123286",
-      "title": "From female adolescents to adult women: gender-related factors in the late diagnosis of autism spectrum disorder",
-      "date": "2026-12-02",
-      "journal": "Trends in Psychiatry and Psychotherapy",
-      "type": "Integrative review",
-      "topic": "Women & autism",
-      "note": "A review of 16 studies examined factors connected with later recognition in women. Evidence varies across settings."
     }
   ]
 }
