@@ -1,6 +1,6 @@
 export const FIELDS=['temperature_2m','relative_humidity_2m','dew_point_2m','precipitation','precipitation_probability','snowfall','weather_code','wind_gusts_10m','is_day'];
 export function climbingURL(crags){
- if(!crags.length||crags.length>5||crags.some(c=>!Number.isFinite(c.lat)||!Number.isFinite(c.lon)||Math.abs(c.lat)>90||Math.abs(c.lon)>180))throw Error('Invalid crags');
+ if(!crags.length||crags.length>12||crags.some(c=>!Number.isFinite(c.lat)||!Number.isFinite(c.lon)||Math.abs(c.lat)>90||Math.abs(c.lon)>180))throw Error('Invalid crags');
  return 'https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:crags.map(c=>c.lat).join(','),longitude:crags.map(c=>c.lon).join(','),timezone:'auto',timeformat:'unixtime',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'mm',past_days:'3',forecast_days:'7',hourly:FIELDS.join(',')});
 }
 export async function loadCragWeather(crags,signal,fetcher=fetch){
@@ -20,9 +20,9 @@ export function hourStatus(crag,h,i){
  if(h.precipitation[i]>0||h.snowfall[i]>0||wetCodes.includes(h.weather_code[i]))return result('avoid','Rain, snow, or freezing precipitation');
  if(t<=32||h.weather_code[i]===48)return result('avoid','Freezing or ice possible');
  if(pop>=30)return result('avoid','Elevated precipitation chance');
- const hours=crag.porous?48:24;
+ const hours=crag.dryHours||(crag.porous?48:24);
  if(i<72||h.time[i]-h.time[i-72]!==72*3600)return result('unknown','Insufficient drying history');
- for(let j=i-72;j<i;j++){if(!Number.isFinite(h.snowfall?.[j])||!Number.isFinite(h.precipitation?.[j])||!Number.isFinite(h.temperature_2m?.[j])||!knownCodes.includes(h.weather_code?.[j]))return result('unknown','Missing recent weather history');if(h.snowfall[j]>0)return result('avoid','Recent snow; inspect for snowmelt and ice');if(j>=i-hours&&(h.precipitation[j]>0||wetCodes.includes(h.weather_code?.[j])))return result('avoid',crag.porous?'Recent wetting; minimum 48 dry hours not met':'Recent wetting; inspect rock and seepage');if(crag.porous&&j>=i-48&&h.temperature_2m[j]<=32)return result('caution','Recent freezing; drying uncertain');}
+ for(let j=i-72;j<i;j++){if(!Number.isFinite(h.snowfall?.[j])||!Number.isFinite(h.precipitation?.[j])||!Number.isFinite(h.temperature_2m?.[j])||!knownCodes.includes(h.weather_code?.[j]))return result('unknown','Missing recent weather history');if(h.snowfall[j]>0)return result('avoid','Recent snow; inspect for snowmelt and ice');if(j>=i-hours&&(h.precipitation[j]>0||wetCodes.includes(h.weather_code?.[j])))return result('avoid',crag.porous?'Recent wetting; minimum '+hours+' dry hours not met':'Recent wetting; inspect rock and seepage');if(crag.porous&&j>=i-hours&&h.temperature_2m[j]<=32)return result('caution','Recent freezing; drying uncertain');}
  if(h.is_day[i]!==1)return result('caution','Outside daylight');
  if(t<40||t>75)return result('caution','Outside preferred 40–75°F range');
  if(rh>70||spread<5||h.weather_code[i]===45)return result('caution','Humidity, fog, or condensation risk');
