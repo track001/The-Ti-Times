@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {plainTerms,currentQuestion,defaultQuestion} from '../src/plainLanguage.js';
+test('plain language glossary only explains matching technical terms',()=>{const r=plainTerms('EEG signal analysis and FFT');assert.deepEqual(r.map(x=>x.term),['EEG','Fourier transform']);assert.equal(plainTerms('A community announcement').length,0);assert.ok(r.every(x=>x.meaning.length>25))});
+test('a question exists for every current events context',()=>{for(const k of ['policy','diplomacy','humanitarian','security','disaster','other'])assert.match(currentQuestion(k),/\?/);assert.match(defaultQuestion,/\?/)});

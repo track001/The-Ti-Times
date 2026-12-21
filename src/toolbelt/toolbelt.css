@@ -12,3 +12,16 @@
 .tb-tv-player{min-width:0;margin:10px 0 14px}.tb-tv-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin:8px 0}.tb-tv-heading small{opacity:.75}.tb-tv-player .tb-video{display:block;max-width:100%;object-fit:contain}.tb-tv-player .tb-actions button{min-height:42px}.tb-tv-player .tb-status{margin-top:8px}
 
 .tb-shell .tb-streaming-shortcut{margin-top:12px;background:transparent;text-align:left;min-height:44px}
+
+/* Tool directory and output controls */
+.tb-group{--tool-color:#c7b3ef;border:1px solid color-mix(in srgb,var(--tool-color) 24%,transparent);background:color-mix(in srgb,var(--tool-color) 5%,transparent);border-radius:14px;padding:13px;margin:14px 0}
+.tb-group h3{display:flex;align-items:center;gap:8px;color:var(--tool-color)!important;margin:0 0 12px;font-size:1.02rem}
+.tb-shell .tb-tool{border-color:color-mix(in srgb,var(--tool-color) 37%,transparent);background:linear-gradient(125deg,color-mix(in srgb,var(--tool-color) 12%,#171521),#211d29);grid-template-columns:38px minmax(0,1fr);min-height:105px;padding:14px;gap:11px;border-radius:12px}
+.tb-shell .tb-tool:hover:not(:disabled){border-color:var(--tool-color);box-shadow:0 0 13px color-mix(in srgb,var(--tool-color) 25%,transparent)}
+.tb-tool svg{width:38px;height:38px;padding:8px;box-sizing:border-box;border-radius:11px;color:var(--tool-color);background:color-mix(in srgb,var(--tool-color) 20%,transparent);margin:0}
+.tb-tool strong{color:var(--tool-color);font-weight:750;font-size:.98rem}.tb-tool small{color:#ded5e3}
+.tb-export-shelf{padding:14px;margin-top:18px;background:#1b312b;border:1px solid #83d2b16b;border-radius:12px;overflow-wrap:anywhere}.tb-export-shelf h4{color:#a4e8ce;margin:0}
+.tb-text-edit{padding:14px;border:1px solid #b9a7ec66;background:#252034;border-radius:12px;margin:14px 0}
+.tb-text-edit h4{color:#d1c0ff;margin:0 0 6px}.tb-text-edit .tb-small{color:#ded6eb}
+.tb-edit-colors{display:flex;gap:18px;flex-wrap:wrap}.tb-edit-colors label{display:grid;gap:4px}
+@media(max-width:600px){.tb-group{padding:9px}.tb-shell .tb-tool{min-height:85px}.tb-export-shelf{padding:10px}}

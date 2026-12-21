@@ -703,10 +703,10 @@ const CS_LESSONS=[["Big O notation","Algorithm analysis","Big O describes how re
 function ComputerScienceLab(){
  const day=Math.floor(Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Denver'}).format(new Date())+'T00:00:00Z')/86400000);
  const [index,setIndex]=useState(((day%CS_LESSONS.length)+CS_LESSONS.length)%CS_LESSONS.length);
- const [answer,setAnswer]=useState(null);
+ const [answer,setAnswer]=useState(null),[activeStep,setActiveStep]=useState(0);
  const [name,domain,concept,b1,b2,b3,application,question,options,correct,explanation,diagram]=CS_LESSONS[index];
- function choose(i){setIndex((i+CS_LESSONS.length)%CS_LESSONS.length);setAnswer(null)}
- return <><SectionTitle icon={Cpu} title="Computer Science Lab" subtitle="Daily degree refresher · core computing concepts"/><article className="panel learning-panel"><div className="eyebrow">{domain} · {index+1} / {CS_LESSONS.length}</div><h2>{name}</h2><label>Browse concepts <select value={index} onChange={e=>choose(Number(e.target.value))}>{CS_LESSONS.map((l,i)=><option key={l[0]} value={i}>{l[0]}</option>)}</select></label><h3>Concept summary</h3><p>{concept}</p><svg viewBox="0 0 360 100" width="100%" role="img" aria-label={diagram.join(' to ')} style={{maxWidth:540,display:'block',margin:'12px auto'}}>{diagram.map((d,i)=><g key={i}><rect x={i*120+4} y="23" width="110" height="54" rx="8" fill="#281720" stroke="#d77b91"/>{d.split(' ').reduce((lines,w)=>{if(!lines.length||lines[lines.length-1].length+w.length>16)lines.push(w);else lines[lines.length-1]+=' '+w;return lines},[]).map((line,j)=><text key={j} x={i*120+59} y={45+j*14} textAnchor="middle" fontSize="10" fill="#f2c4d0">{line}</text>)}{i<2&&<path d={`M${i*120+114} 50h10`} stroke="#e8bc69" strokeWidth="2"/>}</g>)}</svg><h3>TL;DR · Three key takeaways</h3><ul>{[b1,b2,b3].map(b=><li key={b}>{displayProse(b)}</li>)}</ul><h3>Engineering relevance</h3><p>{application}</p><h3>Knowledge check</h3><p>{question}</p><div style={{display:'grid',gap:8}}>{options.map((o,i)=><button key={o} className="small-button" aria-pressed={answer===i} onClick={()=>setAnswer(i)} style={{textAlign:'left',borderColor:answer===i?(i===correct?'#86b69a':'#f05c6e'):undefined}}>{o}</button>)}</div>{answer!==null&&<p role="status">{answer===correct?'Correct. ':'Not quite. '}{explanation}</p>}<div style={{display:'flex',gap:8,marginTop:16}}><button className="small-button" onClick={()=>choose(index-1)}>Previous concept</button><button className="small-button" onClick={()=>choose(index+1)}>Next concept</button></div></article></>
+ function choose(i){setIndex((i+CS_LESSONS.length)%CS_LESSONS.length);setAnswer(null);setActiveStep(0)}
+ return <><SectionTitle icon={Cpu} title="Computer Science Lab" subtitle="Daily degree refresher · core computing concepts"/><article className="panel learning-panel cs-lab"><div className="eyebrow">{domain} · {index+1} / {CS_LESSONS.length}</div><h2>{name}</h2><label>Browse concepts <select value={index} onChange={e=>choose(Number(e.target.value))}>{CS_LESSONS.map((l,i)=><option key={l[0]} value={i}>{l[0]}</option>)}</select></label><div className="lab-study-grid"><section className="lab-block lab-concept"><h3>Concept summary</h3><p>{concept}</p><svg viewBox="0 0 360 100" width="100%" role="img" aria-label={diagram.join(' to ')} style={{maxWidth:540,display:'block',margin:'12px auto'}}>{diagram.map((d,i)=><g key={i}><rect x={i*120+4} y="23" width="110" height="54" rx="8" fill="#281720" stroke="#d77b91"/>{d.split(' ').reduce((lines,w)=>{if(!lines.length||lines[lines.length-1].length+w.length>16)lines.push(w);else lines[lines.length-1]+=' '+w;return lines},[]).map((line,j)=><text key={j} x={i*120+59} y={45+j*14} textAnchor="middle" fontSize="10" fill="#f2c4d0">{line}</text>)}{i<2&&<path d={`M${i*120+114} 50h10`} stroke="#e8bc69" strokeWidth="2"/>}</g>)}</svg><div className="lab-focus" aria-label="Diagram steps">{diagram.map((label,i)=><button type="button" key={i} aria-pressed={activeStep===i} onClick={()=>setActiveStep(i)}>{label}</button>)}</div><p className="muted" role="status">{diagram[activeStep]}: {activeStep===0?'What information or inputs does this step need?':'How does this step connect to '+diagram[activeStep-1]+'?'}</p></section><section className="lab-block lab-recall"><h3>TL;DR · Three key takeaways</h3><ul>{[b1,b2,b3].map(b=><li key={b}>{displayProse(b)}</li>)}</ul></section><section className="lab-block lab-practice"><h3>Engineering relevance</h3><p>{application}</p></section><section className="lab-block lab-quiz"><h3>Knowledge check</h3><p>{question}</p><div style={{display:'grid',gap:8}}>{options.map((o,i)=><button key={o} className="small-button" aria-pressed={answer===i} onClick={()=>setAnswer(i)} style={{textAlign:'left',borderColor:answer===i?(i===correct?'#86b69a':'#f05c6e'):undefined}}>{o}</button>)}</div>{answer!==null&&<p role="status">{answer===correct?'Correct. ':'Not quite. '}{explanation}</p>}</section></div><div style={{display:'flex',gap:8,marginTop:16,flexWrap:'wrap'}}><button className="small-button" onClick={()=>choose(index-1)}>Previous concept</button><button className="small-button" onClick={()=>choose(index+1)}>Next concept</button></div></article></>
 }
 
 function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
@@ -718,6 +718,8 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
     useState(dayIndex);
 
   const [answer, setAnswer] = useState(null);
+  const [focus,setFocus]=useState('all');
+  const [revealed,setRevealed]=useState({});
 
   const [progress, setProgress] = useState(() =>
     loadLocal('ti-learning-progress', {})
@@ -766,7 +768,7 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
       (index + LESSONS.length) % LESSONS.length
     );
 
-    setAnswer(null);
+    setAnswer(null);setRevealed({});setFocus('all');
   }
 
   function reviewMissed() {
@@ -854,7 +856,7 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
         subtitle="Security+ review with practical engineering context."
       />
 
-      <div className="panel learning-panel">
+      <div className="panel learning-panel guided-lab">
         <div className="card-top">
           <Priority type="learning" />
 
@@ -879,30 +881,20 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
           {lesson.domain}
         </div>
 
-        <h2>{displayTitle(lesson.title)}</h2>
-        <strong>Concept summary</strong><p>{lesson.concept}</p>
-        <strong>TL;DR · Key takeaways</strong>
+        <h2>{displayTitle(lesson.title)}</h2><label className="lab-picker">Choose a topic <select value={lessonIndex} onChange={e=>changeLesson(Number(e.target.value))}>{LESSONS.map((l,i)=><option value={i} key={l.id}>{l.title}{progress[l.id]?.correct?' (reviewed)':''}</option>)}</select></label><nav className="lab-focus" aria-label="Lesson reading mode">{[['all','Full lesson'],['concept','Understand'],['takeaways','Recall'],['practice','Apply'],['quiz','Quiz']].map(([id,label])=><button type="button" key={id} aria-pressed={focus===id} onClick={()=>setFocus(id)}>{label}</button>)}</nav><div className="lab-study-grid"><section className="lab-block lab-concept" hidden={focus!=='all'&&focus!=='concept'}><h3>Concept summary</h3><p>{lesson.concept}</p><div className="lab-flow" aria-label="Study sequence"><span>Understand the concept</span><span>Apply it to a system</span><span>Test your recall</span></div><button className="small-button" onClick={()=>setFocus('takeaways')}>Practice recall</button></section><section className="lab-block lab-recall" hidden={focus!=='all'&&focus!=='takeaways'}><h3>TL;DR · Key takeaways</h3><p className="muted">Reveal each point, then try to explain it in your own words.</p>
 
-        <ul className="research-bullets">
-          {lesson.bullets.map(bullet => (
-            <li key={bullet}>{displayProse(bullet)}</li>
-          ))}
-        </ul>
+        <div className="lab-recall-list">{lesson.bullets.map((bullet,i)=><button type="button" key={bullet} aria-expanded={revealed[i]??focus==='all'} onClick={()=>setRevealed(v=>({...v,[i]:!(v[i]??focus==='all')}))}><strong>{(revealed[i]??focus==='all')?'Takeaway '+(i+1):'Reveal takeaway '+(i+1)}</strong>{(revealed[i]??focus==='all')&&<span>{displayProse(bullet)}</span>}</button>)}</div><button className="small-button" onClick={()=>setRevealed(Object.fromEntries(lesson.bullets.map((_,i)=>[i,true])))}>Reveal all</button></section>
 
-        <div className="technical-note">
+        <section className="technical-note lab-block lab-practice" hidden={focus!=='all'&&focus!=='practice'}>
           <Terminal size={17} />
 
           <div>
             <strong>Why it matters · Security+ and engineering</strong><p>{LESSON_WHY[lesson.id]}</p><strong>Practical application</strong>
             <p>{lesson.application}</p>
-          </div>
-        </div>
+          <p><External href={lesson.techniqueUrl}>{lesson.technique}</External></p><button className="small-button" onClick={()=>setFocus('quiz')}>Try the knowledge check</button></div>
+        </section>
 
-        <External href={lesson.techniqueUrl}>
-          {lesson.technique}
-        </External>
-
-        <div className="quiz">
+        <div className="quiz lab-block lab-quiz" hidden={focus!=='all'&&focus!=='quiz'}>
           <div className="eyebrow">
             KNOWLEDGE CHECK
           </div>
@@ -947,6 +939,7 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
           )}
         </div>
 
+        </div>
         <div className="lesson-controls">
           <button
             onClick={() =>

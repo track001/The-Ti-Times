@@ -189,6 +189,21 @@ def check_toolbelt(browser,url,check_width):
         expect(tb.get_by_role("button",name="Download edited PDF")).to_be_enabled()
         edited=get_download("Download edited PDF");assert edited.startswith(b"%PDF-")
         extracted=get_download("Extract text").decode();assert "Fixture annotation" in extracted and "Fixture document" in extracted, extracted
+        expect(tb.get_by_role("region",name="Export options")).to_be_visible()
+        tb.get_by_role("button",name="Find editable text on page",exact=True).click()
+        text_picker=tb.get_by_label("Existing text",exact=True)
+        expect(text_picker).to_be_visible(timeout=15000)
+        text_picker.select_option(label="Fixture document created in Toolbelt")
+        tb.get_by_label("Replacement text",exact=True).fill("Updated fixture line")
+        tb.get_by_role("button",name="Add replacement to list",exact=True).click()
+        tb.get_by_role("button",name="Apply text changes to page",exact=True).click()
+        expect(tb.get_by_role("button",name="Download edited PDF",exact=True)).to_be_enabled(timeout=20000)
+        rewritten=get_download("Extract text").decode()
+        assert "Updated fixture line" in rewritten and "Fixture document" not in rewritten, rewritten
+        tb.get_by_role("button",name="Undo last PDF change",exact=True).click()
+        expect(tb.get_by_role("button",name="Download edited PDF",exact=True)).to_be_enabled(timeout=20000)
+        assert "Fixture document" in get_download("Extract text").decode()
+
         choose("File converter");tb.get_by_label("Conversion").select_option("pdf-docx");upload("Select files",edited,"fixture.pdf","application/pdf")
         converted=get_download("Convert and download")
         with zipfile.ZipFile(io.BytesIO(converted)) as z: assert b"Fixture annotation" in z.read("word/document.xml")

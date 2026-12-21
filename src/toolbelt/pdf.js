@@ -13,3 +13,46 @@ export async function imageCanvas(file){checkFile(file);const bitmap=await creat
 export async function imagesPDF(files){const d=await PDFDocument.create();for(const f of files.slice(0,MAX_PAGES)){const c=await imageCanvas(f);const pic=await d.embedPng(await (await canvasBlob(c)).arrayBuffer());const scale=Math.min(1,540/c.width,720/c.height);const w=c.width*scale,h=c.height*scale;const p=d.addPage([w+36,h+36]);p.drawImage(pic,{x:18,y:18,width:w,height:h})}return d.save()}
 export async function rasterPDF(bytes,quality=.65,recognize=null,progress=()=>{}){const doc=await readPDF(bytes),out=await PDFDocument.create(),font=recognize?await out.embedFont(StandardFonts.Helvetica):null;try{for(let i=0;i<doc.numPages;i++){progress(i+1,doc.numPages);const c=document.createElement('canvas');const vp=await renderPDFPage(doc,i,c,2);const img=await out.embedJpg(await (await canvasBlob(c,'image/jpeg',quality)).arrayBuffer());const page=out.addPage([vp.width/vp.scale,vp.height/vp.scale]);page.drawImage(img,{x:0,y:0,width:page.getWidth(),height:page.getHeight()});if(recognize){const data=await recognize(c);for(const w of (data.blocks||[]).flatMap(b=>b.paragraphs||[]).flatMap(p=>p.lines||[]).flatMap(l=>l.words||[])){const text=String(w.text||'').replace(/[^\x20-\x7e]/g,'');if(!text||!w.bbox)continue;const b=w.bbox;page.drawText(text,{x:b.x0/c.width*page.getWidth(),y:page.getHeight()-b.y1/c.height*page.getHeight(),size:Math.max(4,(b.y1-b.y0)/c.height*page.getHeight()),font,opacity:0})}}c.width=1;c.height=1}return await out.save()}finally{await doc.destroy()}}
 export {PDFDocument,StandardFonts,rgb,degrees};
+
+/* Text replacement is intentionally page-local and visual. No font or PDF-content
+   stream rewriting, and no claim of secure redaction. */
+export async function pdfTextRuns(bytes,index){
+ const reader=await readPDF(bytes);
+ try{
+  const p=await reader.getPage(index+1),vp=p.getViewport({scale:1}),content=await p.getTextContent(),engine=await pdfEngine();
+  return content.items.flatMap((item,i)=>{
+   if(!item.str?.trim()||!item.transform||item.dir==='ttb')return [];
+   const [a,b,c,d,x,y]=engine.Util.transform(vp.transform,item.transform);
+   const height=Math.hypot(c,d),width=item.width*vp.scale;
+   if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1||a<=0||Math.abs(b)>Math.abs(a)*.05||Math.abs(c)>height*.05)return [];
+   const style=content.styles[item.fontName]||{},ascent=Number.isFinite(style.ascent)?style.ascent:.85,descent=Number.isFinite(style.descent)?style.descent:-.2;
+   return [{id:i,text:item.str,x,y,top:y-height*ascent,bottom:y-height*descent,width,height,pageWidth:vp.width,pageHeight:vp.height}];
+  });
+ }finally{await reader.destroy()}
+}
+const hexRgb=hex=>{if(!/^#[0-9a-f]{6}$/i.test(hex))throw Error('Choose a valid color.');return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)};
+export async function replaceVisiblePDFText(doc,bytes,index,edits){
+ if(!Array.isArray(edits)||!edits.length||edits.length>300)throw Error('Choose at least one text line.');
+ if(doc.getForm().getFields().length)throw Error('This PDF contains interactive form fields. Use form filling or editable-text export instead, to avoid damaging the form.');
+ const reader=await readPDF(bytes);
+ try{
+  const canvas=document.createElement('canvas'),vp=await renderPDFPage(reader,index,canvas,2),pageWidth=vp.width/vp.scale,pageHeight=vp.height/vp.scale;
+  const font=await doc.embedFont(StandardFonts.Helvetica),prepared=[];
+  for(const {run,replacement,bg='#ffffff',ink='#111111'} of edits){
+   if(!run||typeof replacement!=='string'||replacement.length>500||/[\r\n]/.test(replacement))throw Error('Choose a text line and enter up to 500 characters on one line.');
+   if(Math.abs(pageWidth-run.pageWidth)>.1||Math.abs(pageHeight-run.pageHeight)>.1)throw Error('The page changed. Reload the editable text first.');
+   let fontSize=Math.max(3,run.height),width=0;
+   const color=rgb(...hexRgb(ink));hexRgb(bg);
+   if(replacement){try{width=font.widthOfTextAtSize(replacement,fontSize)}catch{throw Error('This replacement contains characters unsupported by the embedded font. Use editable-text export for other text.')}}
+   if(width>run.width)fontSize*=run.width/width;
+   if(fontSize<3)throw Error('The replacement does not fit. Use a shorter line or editable-text export.');
+   prepared.push({run,replacement,bg,color,fontSize});
+  }
+  const g=canvas.getContext('2d');
+  for(const {run,bg} of prepared){g.fillStyle=bg;g.fillRect(Math.max(0,run.x*vp.scale-1),Math.max(0,run.top*vp.scale-1),run.width*vp.scale+2,(run.bottom-run.top)*vp.scale+2)}
+  const img=await doc.embedPng(await (await canvasBlob(canvas)).arrayBuffer());
+  doc.removePage(index);const p=doc.insertPage(index,[pageWidth,pageHeight]);
+  p.drawImage(img,{x:0,y:0,width:pageWidth,height:pageHeight});
+  for(const {run,replacement,fontSize,color} of prepared)if(replacement)p.drawText(replacement,{x:run.x,y:pageHeight-run.y,size:fontSize,font,color});
+ }finally{await reader.destroy()}
+}

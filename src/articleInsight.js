@@ -1,3 +1,4 @@
+import {defaultQuestion} from './plainLanguage.js';
 // Editorial context is a reading lens, not a report of additional facts.
 // Use the collected publisher summary only for source-specific claims.
 const lenses = {
@@ -99,9 +100,9 @@ export function articleInsight(item, categoryOverride){
   const result=(item.bullets||[]).find(b=>/^Author.reported result:/i.test(b));
   const preview=shortPreview(result?result.replace(/^Author.reported result:\s*/i,''):body);
   // A question is appropriate only when explicitly authored for a substantive source.
-  const question=(preview&&typeof item.question==='string')?text(item.question):'';
+  const question=(preview&&typeof item.question==='string'&&text(item.question))||lens[3]||defaultQuestion;
   const hasSourceContext=!!(preview&&supplied&&supplied!==body);
   const context=hasSourceContext?supplied:lens[2];
   const contextIsEditorial=!hasSourceContext;
-  return {category,concept,context,contextIsEditorial,question,preview,body,result:!!result,previewSource:previewSource?.source,previewUrl:previewSource?.url,alternate:!!(!ownBody&&alternate&&!result),accent:topicAccent[category]||'#d98999'};
+  return {title,category,concept,context,contextIsEditorial,question,preview,body,result:!!result,previewSource:previewSource?.source,previewUrl:previewSource?.url,alternate:!!(!ownBody&&alternate&&!result),accent:topicAccent[category]||'#d98999'};
 }
