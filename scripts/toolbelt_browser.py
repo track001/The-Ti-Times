@@ -240,9 +240,9 @@ def check_toolbelt(browser,url,check_width):
         expect(page.locator("main[data-topic]")).to_have_attribute("data-topic","Streaming")
         stream=page.get_by_role("region",name="Streaming",exact=True)
         expect(stream.get_by_role("heading",name="Streaming",exact=True)).to_be_visible()
-        for name,url in [("Netflix","https://www.netflix.com/browse"),("Hulu","https://www.hulu.com/"),("Prime Video","https://www.primevideo.com/"),("YouTube","https://www.youtube.com/")]:
+        for name,service_url in [("Netflix","https://www.netflix.com/browse"),("Hulu","https://www.hulu.com/"),("Prime Video","https://www.primevideo.com/"),("YouTube","https://www.youtube.com/")]:
             link=stream.get_by_role("link",name="Open "+name,exact=True)
-            expect(link).to_have_attribute("href",url)
+            expect(link).to_have_attribute("href",service_url)
             page.wait_for_function("(name)=>{const a=[...document.querySelectorAll('.streaming-service')].find(x=>x.getAttribute('aria-label')===name);const i=a?.querySelector('img');return i?.complete&&i.naturalWidth>0}",arg="Open "+name)
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900});check_width(page,f"{width}px streaming")
