@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "push",
+  "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -12,22 +12,27 @@
       "run": 2,
       "scheduledAt": "2026-12-21T01:00:00+00:00",
       "completedAt": "2026-12-21T07:01:50.008085+00:00"
+    },
+    {
+      "day": "2026-12-21",
+      "run": 1,
+      "scheduledAt": "2026-12-21T13:00:00+00:00",
+      "completedAt": "2026-12-21T21:35:00.895134+00:00"
     }
   ],
-  "generatedAt": "2026-12-21T20:40:05.760989+00:00",
-  "collectionStartedAt": "2026-12-21T20:39:47.300671+00:00",
-  "latestArticleAt": "2026-12-21T19:56:24+00:00",
-  "successfulSources": 93,
+  "generatedAt": "2026-12-21T21:35:00.895134+00:00",
+  "collectionStartedAt": "2026-12-21T21:34:43.011444+00:00",
+  "latestArticleAt": "2026-12-21T21:05:16+00:00",
+  "successfulSources": 94,
   "totalSources": 95,
   "failedSources": [
-    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1532,
-  "clusteredStoryCount": 1446,
+  "rawArticleCount": 1546,
+  "clusteredStoryCount": 1462,
   "storyCount": 89,
   "groupedStories": 24,
-  "duplicatesConsolidated": 86,
+  "duplicatesConsolidated": 84,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -85,6 +90,50 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "NASA Looks Ahead to Moon Base Mission Control",
+      "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+      "source": "NASA",
+      "summary": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
+      "category": "Space & Aviation",
+      "published": "2026-12-21T21:05:16+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA Looks Ahead to Moon Base Mission Control",
+          "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+          "source": "NASA",
+          "summary": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
+          "category": "Space & Aviation",
+          "published": "2026-12-21T21:05:16+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "source": "Federal Reserve",
+      "summary": "",
+      "category": "Finance",
+      "published": "2026-12-21T21:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+          "source": "Federal Reserve",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-21T21:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Inflation & rates"
+    },
     {
       "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
       "url": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
@@ -540,6 +589,31 @@
       "editorialLane": "Coaching & culture"
     },
     {
+      "title": "Korea Box Office: ‘Avengers: Doomsday’ Captures 75% Market Share Ahead of ‘Dune: Part Three’",
+      "url": "https://variety.com/2026/film/news/korea-box-office-avengers-doomsday-75-percent-market-share-1236981164/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Marvel Studios’ tentpole “Avengers: Doomsday” stormed into South Korean cinemas over the weekend of Dec. 18–20, claiming a massive 75.52% share of theatrical receipts in…",
+      "category": "Entertainment",
+      "published": "2026-12-21T08:19:53+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Korea Box Office: ‘Avengers: Doomsday’ Captures 75% Market Share Ahead of ‘Dune: Part Three’",
+          "url": "https://variety.com/2026/film/news/korea-box-office-avengers-doomsday-75-percent-market-share-1236981164/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Marvel Studios’ tentpole “Avengers: Doomsday” stormed into South Korean cinemas over the weekend of Dec. 18–20, claiming a massive 75.52% share of theatrical receipts in…",
+          "category": "Entertainment",
+          "published": "2026-12-21T08:19:53+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
+    },
+    {
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
       "url": "https://openai.com/index/gpt-ada-physics",
       "source": "OpenAI",
@@ -650,6 +724,37 @@
       "editorialLane": "Vulnerabilities"
     },
     {
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI",
+      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-21T00:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBHQktmdDhocEszSDlCc0tFUXZ5R3RlOHF6X0dKamVDTjhnbzBmUGZJb1ZFSHI5TGZ2S0pibUZNSEVmclFLSDI0dDBuUEpDSjdkNlVMSHJaUnFUazZHTkk1Ng?oc=5",
+          "source": "OpenAI",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T20:37:25+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+          "source": "OpenAI",
+          "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T00:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Research & evaluations"
+    },
+    {
       "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)",
       "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
       "source": "Space.com",
@@ -703,28 +808,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
-      "source": "Space.com",
-      "summary": "SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever Starship…",
-      "category": "Space & Aviation",
-      "published": "2026-12-20T05:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
-          "source": "Space.com",
-          "summary": "SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever Starship…",
-          "category": "Space & Aviation",
-          "published": "2026-12-20T05:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "New Utah V15 Has One of the Hardest Moves in the World",
       "url": "https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/",
       "source": "Gripped outdoor climbing",
@@ -754,31 +837,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "Box Office: ‘Avengers: Doomsday’ Breaks Opening Day Record With $180 Million on Friday, Unseating ‘Spider-Man: Brand New Day’",
-      "url": "https://variety.com/2026/film/news/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "The Avengers have assembled once again, and the result was a record-breaking opening day. “Avengers: Doomsday,” Marvel and Disney’s long-awaited blockbuster, took the top spot…",
-      "category": "Entertainment",
-      "published": "2026-12-19T16:39:13+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Box Office: ‘Avengers: Doomsday’ Breaks Opening Day Record With $180 Million on Friday, Unseating ‘Spider-Man: Brand New Day’",
-          "url": "https://variety.com/2026/film/news/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "The Avengers have assembled once again, and the result was a record-breaking opening day. “Avengers: Doomsday,” Marvel and Disney’s long-awaited blockbuster, took the top spot…",
-          "category": "Entertainment",
-          "published": "2026-12-19T16:39:13+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
     },
     {
       "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
@@ -1251,59 +1309,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "From better models to faster inference with Etched",
-      "url": "https://openai.com/index/faster-inference-with-etched",
-      "source": "OpenAI",
-      "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-18T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "From better models to faster inference with Etched",
-          "url": "https://openai.com/index/faster-inference-with-etched",
-          "source": "OpenAI",
-          "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-18T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-      "source": "Federal Reserve",
-      "summary": "",
-      "category": "Finance",
-      "published": "2026-12-17T20:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1DUzcyN1ZUcG94Q3dZckRXNm9BVVNWSS1pcVVINlA1ZVZQT0hFZ0NYLXp2UGRsbUZDR0dpNklCU18yektfU200LXJ3U2Iway1vMnlJb25aNkZSQlUzU3RsVEFleWNkcE5ET29KdW1uejlvU0VkNWZOVGwyTl9DX0k?oc=5",
-          "source": "Federal Reserve (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-17T20:31:48+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-          "source": "Federal Reserve",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-17T20:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Inflation & rates"
     },
     {
       "title": "Apple and Micron announce $8.5 billion deal for American-made memory",

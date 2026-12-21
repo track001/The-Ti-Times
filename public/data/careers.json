@@ -1,7 +1,7 @@
 {
   "date": "2026-12-21",
-  "updated": "2026-12-21T13:40:11.446889-07:00",
-  "checked": 52,
+  "updated": "2026-12-21T14:35:12.834949-07:00",
+  "checked": 74,
   "total": 173,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -1555,41 +1555,33 @@
       "title": "Route Setter",
       "company": "G1 Climbing + Fitness",
       "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "location": "Broomfield, CO, US",
-      "workplace": "",
+      "location": "Broomfield, CO",
       "url": "https://climbingbusinessjournal.com/job/route-setter-15/",
+      "about": "Commercial setting in both rope and bouldering areas, with forerunning and competition event support.",
       "track": "Climbing industry",
-      "about": "Route Setter G1 Climbing + Fitness | Broomfield, Colorado Full-Time or Part-Time | $24.50/hour About G1 G1 Climbing + Fitness is an employee-centric climbing gym in Broomfield, Colorado. We believe that when employees are supported, challenged, and excited to come to work, they create a better experience for our members and guests. We value people who take pride in their work, communicate well, support their teammates, and are motivated to continually improve their skills. We want G1 to be a place where people can build a career, develop their craft, and enjoy coming to work. The Position We are looking for an experienced, creative, and team-",
+      "source": "Climbing Business Journal \u00b7 individual posting",
+      "checked": "2026-12-17",
       "salary": "$24.50/hour",
-      "clearance": [],
-      "experience": [],
-      "preferredExperience": [],
-      "requirements": [
-        "G1 Climbing + Fitness is an employee-centric climbing gym in Broomfield, Colorado. We believe that when employees are supported, challenged, and excited to come to work, they create a better experience for our members and guests.",
-        "The ideal candidate takes pride in their work, enjoys collaborating with other setters, is receptive to constructive feedback, and understands that great routesetting means creating a positive climbing experience for everyone\u2014from first-time climbers to experienced athletes.",
-        "Safely set from ladders, ropes, lifts, and other equipment as required.",
-        "Qualifications",
-        "Required:",
-        "At least one year of commercial routesetting experience.",
-        "Experience setting in both bouldering and roped climbing environments.",
-        "Ability to set for a wide range of climbing abilities, ages, heights, and experience levels.",
-        "Experience setting for youth and competitive climbing programs.",
-        "USA Climbing routesetting certification or competition setting experience."
+      "workplace": "On-site",
+      "experience": [
+        "1+ year commercial setting"
       ],
-      "skills": [],
-      "source": "Climbing jobs \u00b7 Climbing Business Journal",
-      "posted": "2026-10-30",
       "deadline": "2026-12-29",
-      "checked": "2026-12-21",
-      "requiredYears": null,
+      "requirements": [
+        "Commercial setting experience",
+        "Forerun around V5 and 5.12",
+        "Roped and bouldering setting"
+      ],
+      "requiredYears": 1,
       "score": 88,
-      "profileScore": 88,
       "fitBand": "watch",
       "fitCautions": [],
       "matchedSkills": [],
+      "states": [
+        "DEN"
+      ],
+      "skills": [],
+      "profileScore": 88,
       "professionalMatches": [],
       "projectMatches": [],
       "growthSkills": [],
@@ -2362,7 +2354,7 @@
       ],
       "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
       "workplace": "",
-      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5226943007?gh_jid=5226943007",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5275463007?gh_jid=5275463007",
       "track": "Software / Front-end",
       "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
       "salary": "",
