@@ -14,16 +14,16 @@ function soundEngine(){
   let context=null,bus=null,volume=.75,resuming=null,mediaMode=false;
   const media=new Map();
   const samples=new Map();
-  function sample(midi){
-    if(samples.has(midi))return samples.get(midi);
-    const rate=22050,length=Math.round(rate*1.35),buffer=new ArrayBuffer(44+length*2),v=new DataView(buffer);
+  function sample(midi,tone){
+    const cacheKey=midi+':'+tone;if(samples.has(cacheKey))return samples.get(cacheKey);
+    const rate=22050,length=Math.round(rate*(tone==='piano'?1.35:3.2)),buffer=new ArrayBuffer(44+length*2),v=new DataView(buffer);
     const s=(offset,value)=>[...value].forEach((c,i)=>v.setUint8(offset+i,c.charCodeAt(0)));
     s(0,'RIFF');v.setUint32(4,36+length*2,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,length*2,true);
-    for(let i=0;i<length;i++){const t=i/rate,f=2*Math.PI*frequency(midi)*t,env=Math.min(1,t/.012)*Math.exp(-3.6*t)*Math.min(1,(length-i)/400);v.setInt16(44+2*i,Math.round(19000*env*(.8*Math.sin(f)+.14*Math.sin(2*f)+.06*Math.sin(3*f))),true);}
-    const url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));samples.set(midi,url);return url;
+    for(let i=0;i<length;i++){const t=i/rate,f=2*Math.PI*frequency(midi)*t,env=Math.min(1,t/.012)*Math.exp(-3.6*t)*Math.min(1,(length-i)/400),piano=env*(.8*Math.sin(f)+.14*Math.sin(2*f)+.06*Math.sin(3*f)),stringEnv=Math.min(1,t/.24)*Math.min(1,(length-i)/(rate*.35)),vib=.12*Math.sin(2*Math.PI*5*t),strings=stringEnv*(.48*Math.sin(f+vib)+.24*Math.sin(f*1.002-vib)+.16*Math.sin(f*2+vib)+.08*Math.sin(f*3)+.04*Math.sin(f*4));v.setInt16(44+2*i,Math.round(17000*(tone==='piano'?piano:tone==='strings'?strings:.60*piano+.55*strings)),true);}
+    const url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));samples.set(cacheKey,url);return url;
   }
-  function startMedia(midi,id){
-    const audio=new Audio(sample(midi));audio.volume=volume;media.set(id,audio);
+  function startMedia(midi,id,tone){
+    const audio=new Audio(sample(midi,tone));audio.volume=volume;media.set(id,audio);
     audio.addEventListener('ended',()=>{if(media.get(id)===audio)media.delete(id);},{once:true});
     return audio.play().catch(e=>{media.delete(id);throw e;});
   }
@@ -49,26 +49,36 @@ function soundEngine(){
     voices.delete(id);
     const t=context.currentTime;v.gain.gain.cancelAndHoldAtTime?.(t);
     if(!v.gain.gain.cancelAndHoldAtTime){v.gain.gain.cancelScheduledValues(t);v.gain.gain.setValueAtTime(v.gain.gain.value,t);}
-    v.gain.gain.setTargetAtTime(0,t,.055);
-    v.osc.forEach(o=>{try{o.stop(t+.22)}catch{}});
+    v.gain.gain.setTargetAtTime(0,t,v.tone==='piano'?.055:.16);
+    v.osc.forEach(o=>{try{o.stop(t+(v.tone==='piano'?.22:.65))}catch{}});
   }
-  async function start(midi,id){
-    if(mediaMode){setPlaybackSession();return startMedia(midi,id);}
+  async function start(midi,id,tone='piano'){
+    if(mediaMode){setPlaybackSession();return startMedia(midi,id,tone);}
     await unlock();
     if(voices.has(id))release(id);
     if(voices.size>=24)release(voices.keys().next().value);
     const t=context.currentTime,f=frequency(midi),gain=context.createGain(),osc=[];
-    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.34,t+.012);gain.gain.exponentialRampToValueAtTime(.075,t+.55);gain.gain.setTargetAtTime(.025,t+.55,.7);gain.connect(bus);
-    for(const [ratio,amplitude,type] of [[1,.85,'triangle'],[2,.18,'sine'],[3,.07,'sine']]){
-      const o=context.createOscillator(),g=context.createGain();o.type=type;o.frequency.value=f*ratio;g.gain.value=amplitude;o.connect(g);g.connect(gain);o.start(t);osc.push(o);
-      o.onended=()=>{o.disconnect();g.disconnect();if(o===osc[0])gain.disconnect();};
+    gain.gain.setValueAtTime(1,t);gain.connect(bus);
+    function layer(kind,level){
+      const envelope=context.createGain();envelope.gain.setValueAtTime(0,t);
+      if(kind==='piano'){envelope.gain.linearRampToValueAtTime(.34*level,t+.012);envelope.gain.exponentialRampToValueAtTime(.075*level,t+.55);envelope.gain.setTargetAtTime(.025*level,t+.55,.7)}
+      else{envelope.gain.linearRampToValueAtTime(.21*level,t+.19);envelope.gain.setTargetAtTime(.16*level,t+.25,.7)}
+      envelope.connect(gain);
+      const filter=context.createBiquadFilter();filter.type='lowpass';filter.frequency.value=Math.min(4800,Math.max(850,f*7));filter.Q.value=.55;filter.connect(envelope);
+      const partials=kind==='piano'?[[1,.85,'triangle',0],[2,.18,'sine',0],[3,.07,'sine',0]]:[[1,.48,'sawtooth',-6],[1,.42,'sawtooth',6],[1,.22,'triangle',0]];
+      for(const [ratio,amplitude,type,detune] of partials){
+        const o=context.createOscillator(),g=context.createGain();o.type=type;o.frequency.value=f*ratio;o.detune.value=detune;g.gain.value=amplitude;o.connect(g);g.connect(filter);o.start(t);osc.push(o);
+        o.onended=()=>{o.disconnect();g.disconnect();if(o===osc[0])gain.disconnect();};
+      }
     }
-    voices.set(id,{gain,osc});
+    if(tone!=='strings')layer('piano',tone==='layer'?.7:1);
+    if(tone!=='piano')layer('strings',tone==='layer'?.7:1);
+    voices.set(id,{gain,osc,tone});
   }
   return {start,release,stop(){[...voices.keys(),...media.keys()].forEach(release);},mode(value){mediaMode=value;},volume(value){volume=value;if(bus&&context.state!=='closed')bus.gain.setTargetAtTime(value*.60,context.currentTime,.03);for(const a of media.values())a.volume=value;},close(){this.stop();if(context&&context.state!=='closed')context.close().catch(()=>{});for(const url of samples.values())URL.revokeObjectURL(url);samples.clear();}};
 }
 export default function PianoStudio(){
-  const [span,setSpan]=useState(2);
+  const [span,setSpan]=useState(2),[layout,setLayout]=useState('full'),[tone,setTone]=useState('piano');
   const [octave,setOctave]=useState(3),[root,setRoot]=useState('C'),[mode,setMode]=useState('major'),[chordRoot,setChordRoot]=useState('C'),[chordType,setChordType]=useState('Major'),[inversion,setInversion]=useState(0);
   const [pressed,setPressed]=useState([]),[last,setLast]=useState(null),[volume,setVolume]=useState(.75),[compatibility,setCompatibility]=useState(false),[soundStatus,setSoundStatus]=useState('Tap a key or Test Sound.'),[capture,setCapture]=useState(false),[notes,setNotes]=useState([]),[error,setError]=useState(''),[playing,setPlaying]=useState(false),[copied,setCopied]=useState(false),[quiz,setQuiz]=useState(null),[quizResult,setQuizResult]=useState('');
   const engine=useRef(null),held=useRef(new Map()),timers=useRef([]),generation=useRef(0),state=useRef({}),counter=useRef(0);
@@ -78,8 +88,8 @@ export default function PianoStudio(){
   const [scoreCursor,setScoreCursor]=useState(null),[playedNote,setPlayedNote]=useState(null),[keyboardOffset,setKeyboardOffset]=useState(0);
   const practiceRef=useRef({step:0,matched:[],done:new Set()});
   const lesson=lessonId==='custom'&&custom?custom:LESSONS.find(l=>l.id===lessonId)||LESSONS[0];
-  const guided=labMode==='guided',academy=labMode==='academy',target=guided?(lesson.steps[demoStep??step]?.notes||[]):[];
-  state.current={octave,capture,quiz,volume,span,compatibility,guided,lesson,playing};
+  const guided=labMode==='guided',academy=labMode==='academy',full=layout==='full'&&!guided,target=guided?(lesson.steps[demoStep??step]?.notes||[]):[];
+  state.current={octave,capture,quiz,volume,span,compatibility,guided,lesson,playing,tone};
   useEffect(()=>{
     const container=keyboardScroll.current;if(!guided||!container||!target.length)return;
     const key=container.querySelector('.lesson-target:not(.lesson-matched)')||container.querySelector('.lesson-target');
@@ -87,6 +97,7 @@ export default function PianoStudio(){
     const rect=key.getBoundingClientRect(),outer=container.getBoundingClientRect();
     if(rect.left<outer.left||rect.right>outer.right)container.scrollLeft+=rect.left-outer.left-(outer.width-rect.width)/2;
   },[guided,step,demoStep,lesson,octave,span,matched]);
+  useEffect(()=>{if(full){const el=keyboardScroll.current,row=el?.querySelector('[data-register="'+octave+'"]');if(row)el.scrollTop=row.offsetTop;}},[full,octave]);
   useEffect(()=>{if(guided){setOctave(lesson.octave);setSpan(lesson.span);setRoot(lesson.root);setMode('major');}},[guided,lesson]);
   useEffect(()=>{try{localStorage.setItem('ti-piano-completed-v1',JSON.stringify(completed));}catch{}},[completed]);
   function goStep(index,reset=false){
@@ -106,7 +117,7 @@ export default function PianoStudio(){
       else setFeedback('End of phrase. Restart to practice the whole lesson.');
     }else setFeedback('Correct! Try the next highlighted note or chord.');
   }
-  const base=12*(octave+1),all=Array.from({length:span*12+1},(_,i)=>base+i),whites=all.filter(n=>!black(n)),blacks=all.filter(black);
+  const base=12*(octave+1),all=Array.from({length:span*12+1},(_,i)=>base+i).filter(n=>n>=21&&n<=108),whites=all.filter(n=>!black(n)),blacks=all.filter(black);
   const chosenScale=scale(root,mode,octave),scalePitches=new Set(chosenScale.map(n=>mod(n.midi)));
   const chordLabels=invertVoicing(chordTones(chordRoot,chordType,octave),inversion),chordNotes=chordLabels.map(n=>n.midi);
   function updatePressed(){setPressed([...held.current.values()]);}
@@ -119,7 +130,7 @@ export default function PianoStudio(){
     if(!engine.current)engine.current=soundEngine();
     const audio=engine.current;audio.mode(state.current.compatibility);audio.volume(state.current.volume);
     setError('');
-    audio.start(midi,id).then(()=>{if(engine.current!==audio){audio.release(id);return;}setSoundStatus(state.current.volume===0?'Piano volume is muted.':'Audio started.');if(!held.current.has(id))audio.release(id);else if(duration)later(()=>release(id),duration);}).catch(()=>{setSoundStatus('Sound unavailable');setError('Tap Test Sound again, enable compatibility audio, or open this page directly in Safari.');held.current.delete(id);updatePressed();});
+    audio.start(midi,id,state.current.tone).then(()=>{if(engine.current!==audio){audio.release(id);return;}setSoundStatus(state.current.volume===0?'Piano volume is muted.':'Audio started.');if(!held.current.has(id))audio.release(id);else if(duration)later(()=>release(id),duration);}).catch(()=>{setSoundStatus('Sound unavailable');setError('Tap Test Sound again, enable compatibility audio, or open this page directly in Safari.');held.current.delete(id);updatePressed();});
   }
   function release(id){held.current.delete(id);engine.current?.release(id);updatePressed();}
   function stop(){
@@ -138,10 +149,10 @@ export default function PianoStudio(){
     later(()=>{if(gen===generation.current)setPlaying(false);},groups.length*step);
   }
   function fitKeyboard(pitches,onlyIfOutside=false){
-    const valid=pitches.filter(n=>Number.isInteger(n)&&n>=36&&n<=96);if(!valid.length)return;
+    const valid=pitches.filter(n=>Number.isInteger(n)&&n>=21&&n<=108);if(!valid.length)return;
     const low=Math.min(...valid),high=Math.max(...valid),b=12*(state.current.octave+1);
     if(onlyIfOutside&&low>=b&&high<=b+12*state.current.span)return;
-    const nextOctave=Math.max(2,Math.min(5,Math.floor(low/12)-1));
+    const nextOctave=Math.max(0,Math.min(8,Math.floor(low/12)-1));
     const nextSpan=Math.max(1,Math.min(3,Math.ceil((high-12*(nextOctave+1))/12)));
     setOctave(nextOctave);setSpan(nextSpan);
     if(keyboardScroll.current)keyboardScroll.current.scrollLeft=0;
@@ -165,6 +176,7 @@ export default function PianoStudio(){
     stop();setLabMode(next);setQuiz(null);setQuizResult('');
     if(next!=='guided'){setOctave(3);setSpan(2);setRoot('C');setMode('major');}
   }
+  function jumpRegister(register){setOctave(register);const el=keyboardScroll.current,row=el?.querySelector('[data-register="'+register+'"]');if(row)el.scrollTop=row.offsetTop;}
   function panKeyboard(fraction){
     const el=keyboardScroll.current;if(!el)return;
     el.scrollLeft=Math.max(0,Math.min(1,fraction))*(el.scrollWidth-el.clientWidth);
@@ -183,18 +195,18 @@ export default function PianoStudio(){
     later(()=>{if(gen===generation.current){setPlaying(false);setDemoStep(null);}},elapsed);
   }
   useEffect(()=>{
-    function down(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;const i=KEYMAP.indexOf(e.key.toLowerCase());if(i<0||i>state.current.span*12)return;e.preventDefault();strike(12*(state.current.octave+1)+i,'key-'+e.code,true);}
+    function down(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;const i=KEYMAP.indexOf(e.key.toLowerCase());if(i<0||i>state.current.span*12||12*(state.current.octave+1)+i<21||12*(state.current.octave+1)+i>108)return;e.preventDefault();strike(12*(state.current.octave+1)+i,'key-'+e.code,true);}
     function up(e){if(held.current.has('key-'+e.code))release('key-'+e.code);}
     function blur(){stop();}
     window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);
     return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',blur);generation.current++;timers.current.forEach(clearTimeout);held.current.clear();engine.current?.close();engine.current=null;};
   },[]);
   useEffect(()=>{engine.current?.volume(volume);},[volume]);
-  function tap(midi,record=true){const id='tap-'+(++counter.current);strike(midi,id,record,false,500);}
+  function tap(midi,record=true){const id='tap-'+(++counter.current);strike(midi,id,record,false,state.current.tone==='piano'?500:900);}
   function pointerProps(midi){return {onPointerDown:e=>{if(e.pointerType!=='mouse')return;e.preventDefault();e.currentTarget.setPointerCapture?.(e.pointerId);strike(midi,'pointer-'+e.pointerId,true);},onPointerUp:e=>{if(e.pointerType==='mouse')release('pointer-'+e.pointerId);else tap(midi);},onPointerCancel:e=>release('pointer-'+e.pointerId),onLostPointerCapture:e=>release('pointer-'+e.pointerId),onClick:e=>{if(e.detail===0)tap(midi);}};}
-  function keyButton(midi,isBlack,index){
-    const x=all.indexOf(midi),classes=['piano-key',isBlack?'black':'white',pressed.includes(midi)?'sounding':'',!guided&&scalePitches.has(mod(midi))?'in-scale':'',guided&&target.includes(midi)?'lesson-target':'',guided&&matched.includes(midi)?'lesson-matched':''].join(' ');
-    return <button key={midi} type="button" className={classes} aria-label={noteName(midi)+(guided&&target.includes(midi)?", practice target":"")} aria-pressed={pressed.includes(midi)} style={isBlack?{width:(.70/whites.length*100)+'%',left:`${whites.filter(w=>w<midi).length/whites.length*100}%`}:undefined} {...pointerProps(midi)}><span>{noteName(midi)}</span>{KEYMAP[x]&&<kbd>{KEYMAP[x].toUpperCase()}</kbd>}</button>;
+  function keyButton(midi,isBlack,index,rowWhites=whites){
+    const x=midi-base,classes=['piano-key',isBlack?'black':'white',pressed.includes(midi)?'sounding':'',!guided&&scalePitches.has(mod(midi))?'in-scale':'',guided&&target.includes(midi)?'lesson-target':'',guided&&matched.includes(midi)?'lesson-matched':''].join(' ');
+    return <button key={midi} type="button" className={classes} aria-label={noteName(midi)+(guided&&target.includes(midi)?", practice target":"")} aria-pressed={pressed.includes(midi)} style={isBlack?{width:(.70/rowWhites.length*100)+'%',left:`${rowWhites.filter(w=>w<midi).length/rowWhites.length*100}%`}:undefined} {...pointerProps(midi)}><span>{noteName(midi)}</span>{KEYMAP[x]&&<kbd>{KEYMAP[x].toUpperCase()}</kbd>}</button>;
   }
   function newQuiz(){const n=chosenScale[Math.floor(Math.random()*7)].midi;setQuiz({midi:n});setQuizResult('Listen, then choose a piano key.');playSequence([[n]],850,true);}
   async function copyNotes(){try{await navigator.clipboard.writeText(formatNotes(notes));setCopied(true);}catch{setError('Clipboard unavailable. You can select and copy the note names.');}}
@@ -204,12 +216,12 @@ export default function PianoStudio(){
     <div className="piano-mode" aria-label="Piano mode"><button type="button" aria-pressed={academy} onClick={()=>changeMode('academy')}>Theory &amp; Score</button><button type="button" aria-pressed={guided} onClick={()=>changeMode('guided')}>Guided Lab</button><button type="button" aria-pressed={labMode==='free'} onClick={()=>changeMode('free')}>Free Play &amp; Harmony</button></div>
     {guided&&<PianoLessonPanel lesson={lesson} selected={lessonId} step={step} demoStep={demoStep} playing={playing} matched={matched} feedback={feedback} bpm={bpm} setBpm={setBpm} completed={completed} onSelect={switchLesson} onPrevious={()=>goStep(step-1)} onNext={goStep} onRestart={()=>{stop();goStep(0,true);}} onDemo={()=>playGuided(false)} onHear={()=>playGuided(true)} onCustom={l=>{setCustom(l);switchLesson('custom');}}/>}
     <div className="piano-card" id="piano-practice-keyboard">
-      <div className="piano-controls"><label>Starting octave<select value={octave} disabled={guided} onChange={e=>{stop();setOctave(+e.target.value);}}>{[2,3,4,5].map(n=><option key={n} value={n}>C{n}</option>)}</select></label><label>Keyboard range<select value={span} disabled={guided} onChange={e=>{stop();setSpan(+e.target.value);setKeyboardOffset(0);if(keyboardScroll.current)keyboardScroll.current.scrollLeft=0;}}><option value={1}>1 octave</option><option value={2}>2 octaves</option><option value={3}>3 octaves</option></select></label><label className="piano-volume"><Volume2 size={16}/> Volume <input aria-label="Piano volume" type="range" min="0" max="1" step=".05" value={volume} onChange={e=>setVolume(+e.target.value)}/></label><div className="piano-last"><small>Last note</small><strong>{last===null?'None':noteName(last)}</strong>{last!==null&&<small>{frequency(last).toFixed(1)} Hz</small>}</div><button type="button" onClick={stop}><Square size={14}/> Stop</button></div>
-      <div className="piano-sound-controls"><button type="button" onClick={()=>{stop();tap(69,false);}}><Volume2 size={15}/> Test Sound</button><label><input type="checkbox" checked={compatibility} onChange={e=>{stop();setCompatibility(e.target.checked);setError('');setSoundStatus('Tap Test Sound to try this audio mode.');}}/> Compatibility Audio</label><small role="status">{soundStatus}</small></div>
+      <div className="piano-controls"><label>Keyboard layout<select aria-label="Keyboard layout" value={guided?'compact':layout} disabled={guided} onChange={e=>{stop();setLayout(e.target.value);setKeyboardOffset(0);}}><option value="full">Full 88 keys · vertical</option><option value="compact">Practice range · sideways</option></select></label><label>Starting octave<select value={octave} disabled={guided} onChange={e=>{stop();setOctave(+e.target.value);}}>{[0,1,2,3,4,5,6,7,8].map(n=><option key={n} value={n}>C{n}</option>)}</select></label><label>Keyboard range<select value={span} disabled={guided||full} onChange={e=>{stop();setSpan(+e.target.value);setKeyboardOffset(0);if(keyboardScroll.current)keyboardScroll.current.scrollLeft=0;}}><option value={1}>1 octave</option><option value={2}>2 octaves</option><option value={3}>3 octaves</option></select></label><label className="piano-volume"><Volume2 size={16}/> Volume <input aria-label="Piano volume" type="range" min="0" max="1" step=".05" value={volume} onChange={e=>setVolume(+e.target.value)}/></label><div className="piano-last"><small>Last note</small><strong>{last===null?'None':noteName(last)}</strong>{last!==null&&<small>{frequency(last).toFixed(1)} Hz</small>}</div><button type="button" onClick={stop}><Square size={14}/> Stop</button></div>
+      <div className="piano-sound-controls"><label>Tone<select aria-label="Tone" value={tone} onChange={e=>{stop();setTone(e.target.value);setSoundStatus('Play a key to hear the selected tone.');}}><option value="piano">Piano</option><option value="strings">Soft strings</option><option value="layer">Piano + strings</option></select></label><button type="button" onClick={()=>{stop();tap(69,false);}}><Volume2 size={15}/> Test Sound</button><label><input type="checkbox" checked={compatibility} onChange={e=>{stop();setCompatibility(e.target.checked);setError('');setSoundStatus('Tap Test Sound to try this audio mode.');}}/> Compatibility Audio</label><small role="status">{soundStatus}</small></div>
       {guided&&<div className="piano-keyboard-target" aria-live="polite"><strong>{step>=lesson.steps.length&&!playing?'Phrase complete':`Play ${target.map(noteName).join(' + ')}`}</strong><small>{playing?'Demo':`${Math.min(step,lesson.steps.length)}/${lesson.steps.length} steps`}</small></div>}
-      <div ref={keyboardScroll} className={'piano-keyboard-scroll'+(span===1?' single-octave':'')} onScroll={e=>{const el=e.currentTarget,max=el.scrollWidth-el.clientWidth;setKeyboardOffset(max>0?el.scrollLeft/max:0);}}><div className="piano-keyboard" style={{'--piano-white-count':whites.length}}><div className="piano-whites">{whites.map((n,i)=>keyButton(n,false,i))}</div>{blacks.map((n,i)=>keyButton(n,true,i))}</div></div>
-      {span>1&&<div className="piano-pan"><button type="button" onClick={()=>panKeyboard(0)}>Lower keys</button><input type="range" min="0" max="1" step=".01" value={keyboardOffset} onChange={e=>panKeyboard(+e.target.value)} aria-label="Scroll piano keyboard"/><button type="button" onClick={()=>panKeyboard(1)}>Higher keys</button></div>}
-      <p className="piano-tip"><Keyboard size={15}/> Tap a key to play, or use A, W, S, E, D, and the remaining computer keyboard shortcuts. {guided?"Highlighted keys are practice targets.":"Pink dots mark notes in the selected scale."} {span>1?'Swipe horizontally or use the register controls to reach more keys.':''}</p>
+      {full?<><div className="piano-full-nav"><button type="button" onClick={()=>jumpRegister(0)}>A0 · Lowest</button><button type="button" onClick={()=>jumpRegister(4)}>C4 · Middle C</button><button type="button" onClick={()=>jumpRegister(8)}>C8 · Highest</button></div><div ref={keyboardScroll} className="piano-full-scroll" aria-label="Full piano keyboard, scroll vertically" tabIndex={0}>{Array.from({length:9},(_,register)=>{const range=Array.from({length:12},(_,i)=>12*(register+1)+i).filter(n=>n>=21&&n<=108),white=range.filter(n=>!black(n));return <div key={register} data-register={register} className="piano-register"><small>{noteName(range[0])}–{noteName(range[range.length-1])}</small><div className="piano-keyboard" style={{'--piano-white-count':white.length,width:(white.length/7*100)+'%'}}><div className="piano-whites">{white.map((n,i)=>keyButton(n,false,i,white))}</div>{range.filter(black).map((n,i)=>keyButton(n,true,i,white))}</div></div>})}</div></>:<div ref={keyboardScroll} className={'piano-keyboard-scroll'+(span===1?' single-octave':'')} onScroll={e=>{const el=e.currentTarget,max=el.scrollWidth-el.clientWidth;setKeyboardOffset(max>0?el.scrollLeft/max:0);}}><div className="piano-keyboard" style={{'--piano-white-count':whites.length}}><div className="piano-whites">{whites.map((n,i)=>keyButton(n,false,i))}</div>{blacks.map((n,i)=>keyButton(n,true,i))}</div></div>}
+      {!full&&span>1&&<div className="piano-pan"><button type="button" onClick={()=>panKeyboard(0)}>Lower keys</button><input type="range" min="0" max="1" step=".01" value={keyboardOffset} onChange={e=>panKeyboard(+e.target.value)} aria-label="Scroll piano keyboard"/><button type="button" onClick={()=>panKeyboard(1)}>Higher keys</button></div>}
+      <p className="piano-tip"><Keyboard size={15}/> Tap a key to play, or use A, W, S, E, D, and the remaining computer keyboard shortcuts. {guided?"Highlighted keys are practice targets.":"Pink dots mark notes in the selected scale."} {full?'Scroll up and down through all 88 keys, from A0 to C8.':span>1?'Swipe horizontally or use the register controls to reach more keys.':''}</p>
       {academy&&<div className="piano-live-staff"><div><strong>Last note on the staff</strong><p>{last===null?'Play any note to connect its pitch to written music.':noteName(last)+' · '+frequency(last).toFixed(1)+' Hz. The staff shows its written position.'}</p></div>{last!==null&&<PianoScore steps={[{notes:[last],beats:1}]} clef={last<60?'bass':'treble'} compact showNames={false} label={noteName(last)+' on the staff'}/>}</div>}
       {compatibility&&<p className="piano-tip">Uses your browser’s media playback. If sound is still muted, check the device’s silent mode, audio output, or open in Safari.</p>}
       {error&&<p role="alert" className="piano-error">{error}</p>}
