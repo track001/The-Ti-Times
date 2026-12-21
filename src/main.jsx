@@ -605,7 +605,7 @@ function NewsCard({ item, saved, onSave, deskTopic, onRename }) {
       </div>
 
       <div className="ti-reading-meta"><span className="ti-reading-topic">{deskTopic||item.category||"Saved reading"}</span>{!item.manual&&<span>{insight.concept}</span>}</div>
-      <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.deskTitleOverride||item.titleSource==='publisher'?item.title:displayTitle(item.title)}</a></h3>
+      <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.deskTitleOverride?item.title:displayTitle(item.title)}</a></h3>
 
       <div className="article-meta">
         <span>{item.source}</span>

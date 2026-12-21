@@ -1,3 +1,4 @@
+import ThinkThrough from './ThinkThrough.jsx';
 import PlainTerms from './PlainTerms.jsx';
 import React from 'react';
 import {displayProse} from './editorialTypography.js';
@@ -29,7 +30,7 @@ export function InsightDetails({item,insight,children,sourceLink=true}){
     </div>
   </details>;
 }
-export function InsightContext({insight}){return <><div className={'article-why'+(insight.contextIsInferred?' article-inferred':'')}><strong>{insight.contextIsInferred?'Why it matters (educated guess)':'Why it matters (source-supported)'}:</strong> {displayProse(insight.context)}{insight.contextIsInferred&&<small className="article-inference-note">The available source does not establish this significance directly. This is an editorial interpretation.</small>}</div><div className="article-question"><strong>Think it through:</strong> {displayProse(insight.question)}</div><PlainTerms text={[insight.title,insight.preview,insight.context].filter(Boolean).join(' ')}/></>;}
+export function InsightContext({insight}){return <><div className={'article-why'+(insight.contextIsInferred?' article-inferred':'')}><strong>{insight.contextIsInferred?'Why it matters (educated guess)':'Why it matters (source-supported)'}:</strong> {displayProse(insight.context)}{insight.contextIsInferred&&<small className="article-inference-note">The available source does not establish this significance directly. This is an editorial interpretation.</small>}</div><ThinkThrough title={insight.title} id={insight.id} question={insight.question} context={insight.context} answer={insight.answer}/><PlainTerms text={[insight.title,insight.preview,insight.context].filter(Boolean).join(' ')}/></>;}
 export default function ArticleInsight({item,category,compact=false,children,sourceLink=true}){
   const insight=articleInsight(item,category);
   return <div className="ti-article-insight" style={{'--insight-accent':insight.accent}}>
