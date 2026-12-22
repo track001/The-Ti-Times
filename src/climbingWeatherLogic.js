@@ -57,5 +57,5 @@ export function analyzeCrag(crag,forecast,now=Date.now()/1000){
  }finish();return {current,windows:windows.sort((a,b)=>b.score-a.score||a.start-b.start).slice(0,3)};
 }
 export function windowLabel(w,tz){
- try{const day=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric'}),clock=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',timeZoneName:'short'});return day.format(w.start*1000)+' · '+clock.format(w.start*1000)+' to '+clock.format(w.end*1000)}catch{return 'Time unavailable'}
+ try{const day=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric'}),clock=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',hourCycle:'h23',minute:'2-digit',timeZoneName:'short'});return day.format(w.start*1000)+' · '+clock.format(w.start*1000)+' to '+clock.format(w.end*1000)}catch{return 'Time unavailable'}
 }

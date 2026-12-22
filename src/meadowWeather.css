@@ -65,3 +65,82 @@
 .meadow-precip[data-type=hail] i{width:var(--flake-size);height:var(--flake-size);border-radius:45%;background:radial-gradient(circle at 28% 28%,#f5fcff,#b0c5d9 60%,#829eb5);animation-name:meadow-hail}
 @keyframes meadow-hail{0%{transform:translate(0,0);opacity:1}85%{transform:translate(-10px,260px)}92%{transform:translate(-14px,246px)}100%{transform:translate(-18px,290px);opacity:0}}
 @media(max-width:600px){.meadow-wrap .meadow-clock-board{left:5px;top:7px;min-width:90px;font-size:9px}.meadow-wrap .meadow-dog[data-ice=false]{left:clamp(31px,var(--dog-x),calc(68% - 35px))}.meadow-wrap .meadow-dog[data-ice=true]{bottom:17px;transform:translateX(-50%) scale(.62)}.meadow-wrap .meadow-pond{height:37px}.meadow-wrap .meadow-snowman{left:57%;transform:scale(.8)}}
+/* The landscape faces south: east at left, west at right. */
+.meadow-wrap .ti-puppy-meadow{height:clamp(224px,25vw,290px);--mountain-back:#6d8495;--mountain-front:#536c7f;--mountain-snow:#e1edf0}
+.meadow-wrap [data-light=night]{--mountain-back:#38485f;--mountain-front:#303c53;--mountain-snow:#8797aa}
+.meadow-wrap [data-light=sunrise],.meadow-wrap [data-light=sunset]{--mountain-back:#9b839a;--mountain-front:#746c88;--mountain-snow:#f6d5c3;background:linear-gradient(#777eac,#eeaa87 73%,#f6d9a5)}
+.meadow-wrap [data-light=sunrise] .meadow-stars{opacity:0}
+.meadow-mountains{position:absolute;right:0;bottom:46px;width:70%;height:68%;z-index:0;pointer-events:none}
+.meadow-mountains svg{width:100%;height:100%;display:block}
+.meadow-compass{position:absolute;z-index:4;right:8px;top:8px;padding:4px 8px;border:1px solid #f1e6c04d;border-radius:7px;background:#25384ac9;color:#f9edcc;text-align:center;line-height:1.2;font-size:11px}
+.meadow-compass>span{display:flex;justify-content:space-between;gap:10px}.meadow-compass small{display:block;font-size:9px;margin-top:3px;color:#fff2db}
+.meadow-wrap .meadow-clock-board{left:5%;top:auto;bottom:49px;z-index:2;min-width:132px;padding:7px 9px;font-size:12px;line-height:1.3;gap:3px;box-shadow:0 2px 4px #16262955}
+.meadow-wrap .meadow-clock-board>span{display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap}
+.meadow-wrap .meadow-clock-board b{font-size:12px;color:#fff5d0;font-variant-numeric:tabular-nums}
+.meadow-wrap .meadow-clock-board:after{height:33px;width:6px;background:#705641;border-radius:0 0 2px 2px}
+.meadow-wrap .meadow-bench{left:calc(33% - 65px);width:130px;height:36px;bottom:33px}.meadow-wrap .meadow-bench span{box-shadow:108px 0 #493e38}.meadow-wrap .meadow-bench i{height:20px}
+.meadow-wrap .meadow-snowman{left:calc(56% - 18px);bottom:12px;z-index:2}
+.meadow-wrap .meadow-pond{left:68%;width:29%;height:46px}
+.meadow-duck{--duck-scale:1;position:absolute;width:26px;height:25px;transform:translate(-50%,-50%) scale(var(--duck-scale));transform-origin:50% 80%;animation:duck-float 7s var(--duck-offset) ease-in-out infinite alternate;z-index:1}
+.meadow-duck[data-baby=true]{--duck-scale:.68}
+.meadow-duck span{position:absolute;display:block;box-sizing:border-box}
+.duck-body{left:2px;bottom:2px;width:21px;height:13px;background:#f7d68b;border:1px solid #b28b57;border-radius:60% 44% 50% 55%;box-shadow:inset -4px -2px #e7b76b}
+.duck-body:after{content:"";position:absolute;left:4px;top:3px;width:10px;height:6px;border-radius:60% 0 70% 60%;background:#ffe4ab;transform:rotate(-12deg)}
+.duck-neck{right:0;bottom:8px;width:13px;height:14px;transform-origin:4px 12px;animation:duck-dip 13s var(--duck-offset) ease-in-out infinite}
+.duck-head{right:1px;top:0;width:12px;height:12px;background:#f8dc97;border:1px solid #b28b57;border-radius:50%}
+.duck-head:before{content:"";position:absolute;width:2px;height:2px;top:4px;right:3px;background:#493828;border-radius:50%}
+.duck-head:after{content:"";position:absolute;right:-4px;top:6px;width:6px;height:3px;background:#e9a34f;border-radius:25% 65% 65% 25%}
+.duck-scarf{right:0;bottom:1px;width:12px;height:4px;background:var(--duck-color);border-radius:3px;z-index:2;box-shadow:inset 0 -1px #fff3}
+.duck-scarf:after{content:"";position:absolute;right:2px;top:3px;width:4px;height:7px;background:var(--duck-color);border-radius:1px;transform:rotate(-20deg)}
+.duck-hat{right:1px;top:-3px;width:12px;height:7px;background:var(--duck-color);border-bottom:2px solid #f2e5ca;border-radius:8px 8px 2px 2px}
+.duck-hat:before{content:"";position:absolute;top:-3px;left:4px;width:4px;height:4px;background:var(--duck-color);border-radius:50%}
+.duck-feet{display:none!important}
+.meadow-duck[data-frozen=true],.meadow-duck[data-shore=true]{animation:none}
+.meadow-duck[data-frozen=true] .duck-neck{animation:none}
+.meadow-duck[data-frozen=true] .duck-feet,.meadow-duck[data-shore=true] .duck-feet{display:block!important;bottom:-1px;left:6px;background:#e7a253;border-radius:3px;width:5px;height:5px;box-shadow:7px 0 #e7a253}
+.meadow-duck[data-frozen=true] .duck-feet{background:#765548;box-shadow:7px 0 #765548}
+.meadow-duck-shore{position:absolute;z-index:1;left:63%;width:8%;bottom:8px;height:33px}
+.meadow-duck[data-shore=true]{bottom:0;transform-origin:50% 100%;animation:duck-graze-walk 9s var(--duck-offset) ease-in-out infinite alternate}
+.meadow-duck[data-shore=true] .duck-neck{animation:duck-graze 9s var(--duck-offset) ease-in-out infinite}
+@keyframes duck-float{0%{transform:translate(-50%,-50%) scale(var(--duck-scale))}100%{transform:translate(-44%,-46%) scale(var(--duck-scale))}}
+@keyframes duck-dip{0%,42%,72%,100%{transform:rotate(0)}50%,62%{transform:rotate(82deg) translate(1px,3px)}}
+@keyframes duck-graze{0%,35%,75%,100%{transform:rotate(0)}45%,65%{transform:rotate(68deg)}}
+@keyframes duck-graze-walk{0%{transform:translateX(-4px) scale(var(--duck-scale))}100%{transform:translateX(5px) scale(var(--duck-scale))}}
+.meadow-wrap .meadow-crumbs i{left:66%;bottom:22px;background:#f5d497}
+.meadow-flowers>span{position:absolute;bottom:8px;width:3px;height:var(--flower-height);background:#4d7849;border-radius:2px;transform-origin:bottom;animation:flower-breeze 4s var(--delay) ease-in-out infinite alternate}
+.meadow-flowers>span b{position:absolute;left:-4px;top:50%;width:9px;height:5px;border-radius:80% 10% 80% 10%;background:#6d9b57;transform:rotate(-25deg)}
+.meadow-flowers>span i{position:absolute;bottom:auto;top:calc(var(--flower-size) / -2);left:calc(var(--flower-size) / -2 + 1px);width:var(--flower-size);height:var(--flower-size);background:#ecba4a;border:1px solid #be8838;border-radius:50%;box-shadow:0 -3px 0 -1px #ffdb69,3px -1px 0 -1px #ffd268,2px 3px 0 -1px #ffd268,-2px 3px 0 -1px #ffd268,-3px -1px 0 -1px #ffdb69}
+.meadow-flowers>span i:before{width:46%;height:46%;top:27%;left:27%;border-radius:50%;background:#77542d;box-shadow:none}
+@keyframes flower-breeze{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+.meadow-hail-field{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.hail-pellet{position:absolute;height:var(--size);width:var(--size);background:radial-gradient(circle at 30% 20%,#fff,#b6c7dc 60%,#8299b4);border-radius:42%;animation:hail-land var(--drop-duration) linear both}
+@keyframes hail-land{from{transform:translate(-12px,-310px)}to{transform:translate(0,0)}}
+.hail-splat{position:absolute;width:9px;height:4px;border-radius:50%;border:1px solid #e3f1ff;animation:hail-impact 2.2s ease-out forwards;transform:translate(-50%,50%)}
+.hail-splat[data-pond=true]{border-color:#eaffff;box-shadow:0 0 3px #d2eaff}
+@keyframes hail-impact{0%{opacity:1;transform:translate(-50%,50%) scale(.3)}20%{opacity:.7;transform:translate(-50%,50%) scale(1.3)}100%{opacity:0;transform:translate(-50%,50%) scale(1.9)}}
+.hail-crack{position:absolute;width:26px;height:18px;transform:translate(-50%,50%);color:#779fb3;filter:drop-shadow(0 0 1px #f3fbff);opacity:.85}
+.meadow-wrap .meadow-dog[data-fall=true]{--winter-knit:#b87959}
+.meadow-wrap .meadow-dog-honey[data-fall=true]{--winter-knit:#85956a}
+.meadow-wrap .meadow-dog[data-fall=true] .dog-front-leg i{display:block;background:var(--winter-knit);box-shadow:inset 0 2px #f5e1bf;border:1.5px solid var(--ink);border-radius:50%}
+.meadow-wrap .meadow-treat-apple.apple-one{left:calc(43% - 37px)}.meadow-wrap .meadow-treat-apple.apple-two{left:calc(43% + 25px)}
+.dog-holding-apple{width:13px;height:12px;background:#dc6759;border:1px solid #a94942;border-radius:45%;top:77px;left:35px;z-index:6}
+.dog-holding-apple:before{content:"";position:absolute;left:6px;top:-4px;width:6px;height:3px;background:#679159;border-radius:70% 0;transform:rotate(-20deg)}
+.dog-squishy-duck{position:absolute;top:62px;left:7px;width:27px;height:31px;z-index:7;transform-origin:65% 48%;animation:squishy-sway 1.3s ease-in-out infinite alternate;filter:drop-shadow(0 1px 1px #352d3755)}
+.dog-squishy-duck span{position:absolute;display:block}
+.squishy-body{left:4px;bottom:3px;width:19px;height:19px;background:#ffe16f;border:1px solid #eead57;border-radius:48% 45% 50% 50%}
+.squishy-head{left:2px;top:3px;width:23px;height:17px;border:1px solid #edb35c;border-radius:50%;background:#ffdf66}
+.squishy-head:before{content:"";position:absolute;left:5px;top:5px;width:2px;height:2px;background:#47363b;border-radius:50%;box-shadow:10px 0 #47363b}
+.squishy-head:after{content:"";position:absolute;left:7px;top:9px;width:9px;height:5px;background:#f3ad46;border-radius:48%}
+.squishy-cap{left:1px;top:0;width:24px;height:8px;border-radius:65% 65% 15% 15%;background:#e7b9e1;box-shadow:inset 0 -2px #f5d8f0}
+.squishy-jacket{left:3px;bottom:5px;width:21px;height:13px;border-left:5px solid #e4b0dd;border-right:5px solid #e4b0dd;border-radius:20%;box-sizing:border-box}
+.squishy-feet{left:5px;bottom:1px;width:8px;height:4px;background:#f0a94a;box-shadow:10px 0 #f0a94a;border-radius:50%}
+@keyframes squishy-sway{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(1px)}}
+@media(max-width:600px){.meadow-wrap .meadow-clock-board{left:6px;bottom:78px;padding:5px 6px;min-width:103px;font-size:9px}.meadow-wrap .meadow-clock-board b{font-size:10px}.meadow-wrap .meadow-clock-board:after{height:60px}.meadow-wrap .meadow-bench{width:106px;left:calc(33% - 53px);transform:none}.meadow-wrap .meadow-bench span{box-shadow:86px 0 #493e38}.meadow-wrap .meadow-pond{height:37px}.meadow-mountains{width:79%;height:60%}.meadow-compass{font-size:10px}.meadow-wrap .meadow-snowman{left:calc(55% - 18px)}}
+.hail-cracks-layer{position:absolute;inset:0;clip-path:ellipse(14.5% 23px at 82.5% calc(100% - 25px))}
+@media(max-width:600px){.hail-cracks-layer{clip-path:ellipse(14.5% 18.5px at 82.5% calc(100% - 20.5px))}}
+
+.meadow-dog-honey[data-scene=ducks] .dog-arm-right{animation:crumb-toss 3s ease-in-out infinite}
+@keyframes crumb-toss{0%,75%,100%{transform:rotate(-12deg)}25%,45%{transform:rotate(-78deg)}}
+.meadow-wrap .meadow-crumbs i{animation:crumb-arc 3s ease-out infinite}.meadow-wrap .meadow-crumbs i:nth-child(2){animation-delay:.13s}.meadow-wrap .meadow-crumbs i:nth-child(3){animation-delay:.28s}
+@keyframes crumb-arc{0%,16%{opacity:0;transform:translate(-20px,-28px)}25%{opacity:1;transform:translate(-16px,-32px)}52%,90%{opacity:1;transform:translate(0,0)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.meadow-wrap .meadow-crumbs i,.meadow-dog-honey[data-scene=ducks] .dog-arm-right{animation:none}}

@@ -1,3 +1,4 @@
+import {installMilitaryClockHints} from './militaryTime.js';
 import DailyGameShelf from './DailyGameShelf.jsx';
 import {releaseLazy,ReleaseRecovery} from './releaseRecovery.jsx';
 import {isReleaseAssetError} from './releaseRecovery.js';
@@ -1768,4 +1769,5 @@ function AccountPrompt(){
 }
 class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(error){return {failed:true,releaseError:isReleaseAssetError(error)}}render(){if(this.state.releaseError)return <ReleaseRecovery/>;return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
 function AccountRoot(){const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);return <StartupBoundary key={auth.user?.id||'guest'}><App/><AccountPrompt/></StartupBoundary>}
+installMilitaryClockHints();
 const root=createRoot(document.getElementById('root'));root.render(<p role="status" style={{padding:24}}>Loading newspaper and account data…</p>);initializeAccount().finally(()=>root.render(<AccountRoot/>));

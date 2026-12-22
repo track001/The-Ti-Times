@@ -8,7 +8,7 @@ import {sameDeskURL} from './deskLinks.js';
 const DAY = 86400000;
 const dateLabel = value => {
   const date = new Date(value);
-  return Number.isFinite(date.getTime()) ? date.toLocaleString(undefined, {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}) : 'Unknown';
+  return Number.isFinite(date.getTime()) ? date.toLocaleString(undefined, {month:'short', day:'numeric', year:'numeric', hour:'2-digit',hourCycle:'h23',minute:'2-digit'}) : 'Unknown';
 };
 const tones = {
   security: {color:'#e6ad76', label:'Elevated concern · Regional security'},

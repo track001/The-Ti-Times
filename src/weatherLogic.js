@@ -32,7 +32,7 @@ export function localMatches(input,edition){
  return [...city,...matched];
 }
 export function formatClock(zone,date=new Date()){
- try{return new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(date)}catch{return 'Time unavailable'}
+ try{return new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'short',month:'short',day:'numeric',hour:'2-digit',hourCycle:'h23',minute:'2-digit',timeZoneName:'short'}).format(date)}catch{return 'Time unavailable'}
 }
 export function offsetMinutes(zone,date=new Date()){
  try{const parts=new Intl.DateTimeFormat('en-US',{timeZone:zone,timeZoneName:'longOffset'}).formatToParts(date);

@@ -59,7 +59,7 @@ export default function AircraftSpotter({standalone=false}){
     const result=await lookupNearbyAircraft(coarseArea(center));
     if(cancelled)return;
     const list=Array.isArray(result.aircraft)?result.aircraft:[];
-    setAircraft(list);setTrails(t=>addObservedTrail(t,list));setTick(Date.now());setStatus(list.length?'Updated '+new Date(result.checkedAt||Date.now()).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · '+list.length+' recent commercial aircraft':'No recent commercial aircraft reported in this area. Coverage may be limited.');
+    setAircraft(list);setTrails(t=>addObservedTrail(t,list));setTick(Date.now());setStatus(list.length?'Updated '+new Date(result.checkedAt||Date.now()).toLocaleTimeString([], {hour:'2-digit',hourCycle:'h23',minute:'2-digit'})+' · '+list.length+' recent commercial aircraft':'No recent commercial aircraft reported in this area. Coverage may be limited.');
    }catch{if(!cancelled){setStatus('Live aircraft feed unavailable or rate-limited. The spotter will retry while open.');setAircraft([])}}
    finally{if(!cancelled){setBusy(false);timer=setTimeout(run,65000)}}
   };
