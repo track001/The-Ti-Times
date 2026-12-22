@@ -842,7 +842,7 @@
 .ti-puppy-meadow:is([data-transfer=carry],[data-transfer=home]) :is(.winter-bowl,.meadow-dog){transition:left 2.78s ease-in-out,bottom .75s,rotate 1s}
 .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog{left:calc(var(--shore) - 119px);transition:left 3.75s ease-in-out,bottom .9s 2.75s}
 .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog-honey{left:calc(var(--shore) - 39px)}
-.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .winter-bowl{bottom:37px}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look],[data-transfer=return]) .winter-bowl{bottom:37px;left:calc(var(--shelf) - 21px)}
 .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .dog-front-leg{rotate:0deg;transition:rotate .65s}
 @media(prefers-reduced-motion:no-preference){
  .ti-puppy-meadow:is([data-transfer=meet],[data-transfer=carry],[data-transfer=home],[data-transfer=stroll]) .plush-foot{animation:plush-stride .86s ease-in-out infinite}
