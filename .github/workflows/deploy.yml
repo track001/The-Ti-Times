@@ -37,6 +37,11 @@ jobs:
 
       - name: Validate career ranking
         run: node --test tests/*.test.mjs
+      - name: Test account isolation, submission limits, and storage quotas
+        working-directory: tests/reader-guards
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node test.mjs
 
       - name: Scan public-bound source
         run: python3 scripts/security_scan.py
