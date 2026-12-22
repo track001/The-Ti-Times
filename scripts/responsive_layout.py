@@ -189,7 +189,7 @@ def check_piano(page, width):
     expect(studio.get_by_role("button", name="Theory & Score", exact=True)).to_have_attribute("aria-pressed", "true")
     expect(studio.locator(".piano-key")).to_have_count(88)
     studio.get_by_role("button", name="C8 · Highest").click()
-    assert studio.locator(".piano-full-scroll").evaluate("el=>el.scrollTop") > 0
+    assert studio.locator(".piano-full-scroll").evaluate("el=>el.scrollLeft") > 0
     studio.get_by_role("button", name="C8", exact=True).click()
     expect(studio.locator(".piano-live-staff")).to_contain_text("C8")
     studio.get_by_role("combobox", name="Tone", exact=True).select_option("strings")
@@ -1164,3 +1164,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

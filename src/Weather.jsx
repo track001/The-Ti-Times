@@ -21,7 +21,7 @@ function Detail({place,forecast,now,deviceZone,units,busy}){
  return <section className="wx-detail" aria-label={'Forecast for '+place.name}>
   <div className="wx-detail-heading"><div><h3>{cityName(place)}</h3><ClockText place={actual} now={now} deviceZone={deviceZone}/><small className="wx-muted">{tz}</small></div>
    <CitySkyline place={place}/><div className="wx-hero-condition"><Condition code={c?.weather_code} day={c?.is_day!==0} size={52}/><strong>{temp(c?.temperature_2m,units)}{Number.isFinite(c?.temperature_2m)?units:''}</strong><small className="wx-secondary-temp">{dual(c?.temperature_2m,units)}</small><span>{weatherLabel(c?.weather_code)}</span></div></div>
-  {c?<><div className="wx-metrics">
+  {c?<><div>{Number.isFinite(d?.snowfall_sum?.[0])&&(d.snowfall_sum[0]>0||weatherKind(c.weather_code)==='snow')&&<strong>Today’s snowfall · {d.snowfall_sum[0].toFixed(1)} in</strong>}<details><summary>What does the precipitation percentage mean?</summary><small>The chance of measurable precipitation at your location during the forecast period. A 40% chance does not mean 40% area coverage. Daily values here show the highest hourly chance. Snow totals are forecast accumulation for the day.</small></details></div><div className="wx-metrics">
     <div><span>Feels like</span><strong>{temp(c.apparent_temperature,units)}{Number.isFinite(c.apparent_temperature)?units:''}</strong></div>
     <div><span><Wind size={15}/> Wind</span><strong>{numberLabel(c.wind_speed_10m,' mph')}</strong><small className="wx-muted">Gusts {numberLabel(c.wind_gusts_10m,' mph')}</small></div>
     <div><span><Droplets size={15}/> Humidity</span><strong>{numberLabel(c.relative_humidity_2m,'%')}</strong></div>

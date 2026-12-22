@@ -120,7 +120,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{if(diningOnly&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has dining-list access only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has dining-list access only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -180,7 +180,9 @@ export async function initializeAccount(){
     const next=await exchangeCode(oauthCode,proof);
     const user=await raw('/auth/v1/user','GET',undefined,next.access_token);
     if(!user?.id||proof.owner&&proof.owner!==user.id)throw Error('Account mismatch');
-    session={...next,user};persist();if(proof.mode!=='connect')void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},next.access_token).catch(()=>{});
+    if(sessionStorage.getItem('feedback-open')&&await raw('/rest/v1/rpc/newspaper_account_access','POST',{},next.access_token)!==true){
+ sessionStorage.setItem(STORE+':help',JSON.stringify({access_token:next.access_token,user:{user_metadata:{given_name:user.user_metadata?.given_name}}}));clearAccount();return}
+ sessionStorage.removeItem(STORE+':help');session={...next,user};persist();if(proof.mode!=='connect')void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},next.access_token).catch(()=>{});
    }catch{notice='Secure sign-in could not be verified. Please try again with the intended Google account.'}
   }else if(oauthError&&validProof(proof))notice=googleConnectIntent?'Google services connection was cancelled. Your newspaper account is still signed in.':'Google sign-in was not completed. Try again.';
   else notice='Unrequested or expired sign-in callback ignored. Start sign-in from this newspaper.';
@@ -348,3 +350,12 @@ export const updatePrivateClimbList=pins=>request('/rest/v1/newspaper_climbing_l
 
 export const loadDiningRatings=()=>request('/rest/v1/newspaper_dining_ratings?select=place_key,user_id,rating,notes,favorite_dishes&limit=1000');
 export const saveDiningRating=(place_key,rating,notes,favorite_dishes)=>{const user_id=getAccountSnapshot().user?.id;if(!user_id)throw Error('Sign in first.');return request('/rest/v1/newspaper_dining_ratings?on_conflict=place_key,user_id','POST',{place_key,user_id,rating,notes,favorite_dishes})};
+
+function limited(){try{const x=JSON.parse(sessionStorage.getItem(STORE+':help'));return expiry(x.access_token)>Date.now()?x:null}catch{return null}}
+export function helpUser(){return snapshot.user?session?.user:limited()?.user}
+export function forgetHelp(){sessionStorage.removeItem(STORE+':help');location.reload()}
+export function feedbackCall(suffix='',method='GET',body){
+ const data=method==='POST'?{...body,paper:SITE}:body
+ const path='/rest/v1/paper_feedback'+suffix
+ return snapshot.user?request(path,method,data):raw(path,method,data,limited()?.access_token)
+}

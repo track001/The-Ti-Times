@@ -54,7 +54,7 @@ export function weatherLabel(code){
 export function weatherKind(code){const label=weatherLabel(code);return label==='Clear'||label==='Mostly clear'?'clear':label==='Snow'?'snow':label==='Thunderstorms'?'storm':label.includes('rain')||label==='Rain'||label==='Drizzle'?'rain':label==='Fog'?'fog':'cloud'}
 export function forecastURL(places){
  if(!Array.isArray(places)||!places.length||places.length>12||places.some(p=>!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||Math.abs(p.lat)>90||Math.abs(p.lon)>180))throw Error('Invalid locations.');
- const query=new URLSearchParams({latitude:places.map(p=>p.lat).join(','),longitude:places.map(p=>p.lon).join(','),timezone:'auto',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',forecast_days:'7',current:'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m,is_day',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,wind_gusts_10m_max'});
+ const query=new URLSearchParams({latitude:places.map(p=>p.lat).join(','),longitude:places.map(p=>p.lon).join(','),timezone:'auto',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',forecast_days:'7',current:'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m,is_day',daily:'snowfall_sum,weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,wind_gusts_10m_max'});
  return 'https://api.open-meteo.com/v1/forecast?'+query;
 }
 async function fetchJSON(url,signal,fetcher){
@@ -78,3 +78,4 @@ export async function searchPlaces(input,edition,signal,fetcher=fetch){
 }
 export function dayLabel(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return 'Unknown';return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'}).format(new Date(date+'T12:00:00Z'))}
 export const numberLabel=(value,suffix='')=>Number.isFinite(value)?Math.round(value)+suffix:'Unavailable';
+

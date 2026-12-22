@@ -129,6 +129,10 @@ def check_toolbelt(browser,url,check_width):
         assert grocery["payload"]["notes"]=="Fixture note"
         check_width(page,"390px shared grocery checklist")
         print("PASS shared grocery add, complete, restore, versioned storage, and mobile bounds",flush=True)
+        if not page.locator(".cam-nav-trigger,.compact-nav-trigger").first.is_visible():
+            page.goto(url,wait_until="domcontentloaded")
+        page.locator(".cam-nav-trigger,.compact-nav-trigger").first.click()
+        page.get_by_role("button",name="Toolbelt",exact=True).first.click()
         tb=page.get_by_role("region",name="Toolbelt")
         tb.get_by_role("button",name="Open Toolbelt").click()
         for width in (320,390,768,1440):
@@ -347,3 +351,4 @@ def check_toolbelt(browser,url,check_width):
         print("PASS Toolbelt browser file transforms, OCR, QR sharing, online providers, video decoding, stream fallback, and job notification opt-in/deep link",flush=True)
     finally:
         context.close()
+

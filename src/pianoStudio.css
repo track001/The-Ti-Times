@@ -163,3 +163,6 @@
 .piano-studio .piano-full-scroll .piano-keyboard{width:min(100%,calc(var(--piano-white-count,7)*var(--key-width)));min-width:0;height:126px}
 .piano-studio .piano-full-scroll .piano-key.black{height:62%}
 @media(max-width:520px){.piano-studio .piano-full-scroll{--key-width:37px;grid-template-columns:1fr;gap:10px}.piano-studio .piano-full-scroll .piano-keyboard{height:112px}.piano-studio .piano-keyboard-scroll .piano-keyboard{height:140px}}
+
+
+.piano-studio .piano-full-scroll{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;gap:0;align-items:flex-start;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.piano-full-scroll .piano-register{padding:0;margin:0}.piano-full-scroll .piano-register small{border:1px solid #88d8ff;border-bottom:0;box-shadow:0 -3px 8px #70d7ff30;color:#bceaff;text-align:center;white-space:nowrap;font-size:11px;margin:4px 2px;padding-top:3px}.piano-register:last-child small{font-size:10px}.piano-studio .piano-full-scroll .piano-keyboard{padding:0;border:0;border-radius:0;width:100%}.piano-full-scroll .piano-key{touch-action:pan-x pan-y}
