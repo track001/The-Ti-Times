@@ -87,6 +87,8 @@ def check_toolbelt(browser,url,check_width):
             route.fulfill(json=allow_admin,headers=cors)
         elif "/rest/v1/rpc/newspaper_" in r.url and "audit" in r.url:
             route.fulfill(json=[],headers=cors)
+        elif "/rest/v1/rpc/newspaper_setup_events" in r.url:
+            route.fulfill(json=[{"paper":"ti","feature":"Journal","created_at":"2026-12-22T01:00:00Z"}],headers=cors)
         elif "/rest/v1/paper_feedback" in r.url:
             if r.method=="POST":
                 progress.append(dict(r.post_data_json,id="note",sender=user["id"],created_at="2026-12-22T02:00:00Z",done=False))
@@ -489,6 +491,11 @@ def check_toolbelt(browser,url,check_width):
         check_width(page,"390px admin")
         room.get_by_role("button",name="Feedback",exact=True).click()
         expect(room.get_by_label("Private developer note")).to_have_count(0)
+        room.get_by_label("Sort entries").select_option("Critical")
+        room.get_by_label("Filter labels").select_option("Feature request")
+        room.get_by_role("button",name="Security events",exact=True).click()
+        expect(room.get_by_text("Journal setup completed",exact=True).first).to_be_visible()
+        check_width(page,"390px setup events")
         room.get_by_role("button",name="Audit Log",exact=True).click()
         expect(room.locator(".audit-log")).to_be_visible()
         print("PASS admin-only tabs, progress note, category filter and audit",flush=True)

@@ -445,3 +445,5 @@ export async function saveSharedStreamWatch(row){
 export const analyticsPaper=SITE;
 export const recordVisitMetric=body=>raw("/rest/v1/rpc/newspaper_record_visit","POST",body);
 export const readVisitMetrics=days=>request("/rest/v1/rpc/newspaper_read_visit_metrics","POST",{p_days:days});
+
+export const readSetupEvents=()=>request('/rest/v1/rpc/newspaper_setup_events','POST',{});

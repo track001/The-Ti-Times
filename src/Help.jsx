@@ -1,5 +1,6 @@
 import React,{useState,useEffect,useRef} from 'react'
-import {getAccountSnapshot,feedbackCall,helpReplies,helpUser,signIn,forgetHelp} from './accountStorage.js'
+import {ordered,labels,labelOptions} from './adminOrder.js'
+import {accountStorage,readSetupEvents,getAccountSnapshot,feedbackCall,helpReplies,helpUser,signIn,forgetHelp} from './accountStorage.js'
 import {localDay,matchesLog} from './logFilters.js'
 const palette={Progress:'#9ae0c1',Testing:'#9bd9ff',Design:'#e6b9fa',Security:'#ffad9c',Feature:'#f9d78f',Fix:'#f5b5cf',General:'#bbc9df',Bug:'#ffad9c',Idea:'#f9d78f',Question:'#9bd9ff'}
 const groups=['Progress','Testing','Design','Security','Feature','Fix','General']
@@ -11,27 +12,39 @@ export function Inbox({audit}){
  const titles={ti:'Ti Times',solafliy:'Solafliy Times'}
  const papers=Object.entries(titles).map(([id,label])=><option key={id} value={id}>{label}</option>)
  const [rows,set]=useState([]),[q,Q]=useState(''),[note,N]=useState(''),[err,E]=useState(''),[hide,H]=useState(false)
+ const [sort,order]=useState('Newest'),[focus,focusOn]=useState(''),[events,record]=useState([]),[issue,warn]=useState('')
+ const tagKey='ti-admin-labels-v1'
+ const [manual,tag]=useState(()=>{try{return JSON.parse(accountStorage.getItem(tagKey)||'{}')||{}}catch{return {}}})
+ async function toggleLabel(id,label){
+  const old=manual[id]||[],next={...manual,[id]:old.includes(label)?old.filter(x=>x!==label):[...old,label]}
+  B(true)
+  try{if(await accountStorage.setItem(tagKey,JSON.stringify(next))){tag(next);E('')}else E('Label could not be saved.')}finally{B(false)}
+ }
+ const setups=tab==='Security events'
  const notes=tab==='Progress Notes'
- async function load(){try{set(await feedbackCall('?select=*&order=created_at.desc'));E('')}catch{E('Could not load feedback. Retry.')}}
+ async function load(){readSetupEvents().then(x=>{record(x||[]);warn('')}).catch(()=>{record([]);warn('Setup events unavailable. Refresh to retry.')});try{set(await feedbackCall('?select=*&order=created_at.desc'));E('')}catch{E('Could not load feedback. Retry.')}}
  useEffect(()=>{load();let t=setInterval(load,60000);return()=>clearInterval(t)},[])
  async function change(id,body){if(busy)return;B(true);try{await feedbackCall(id?'?id=eq.'+id:'',id?'PATCH':'POST',body);if(!id){N('');clear()}await load()}catch{E('Could not save. Please retry.')}finally{B(false)}}
  const [from,start]=useState(''),[to,end]=useState(''),[user,selectUser]=useState(''),[page,show]=useState(0)
  const entryUser=x=>mine(x)?'Me':x.contact||x.sender||'Unknown'
- const entries=rows.filter(x=>(x.category==='Dev note')===notes)
+ const entries=setups?events.map((e,i)=>({...e,id:'event-'+i,category:'Security',section:e.feature,message:e.feature+' setup completed',contact:'System'})):rows.filter(x=>(x.category==='Dev note')===notes)
  const users=[...new Set(entries.map(entryUser))].sort()
- const visible=entries.filter(x=>(!filter||topic(x)===filter)&&(!paper||paper===x.paper)&&(!user||entryUser(x)===user)&&(!hide||!x.done)&&matchesLog(q,from,to,x.created_at,[x.message,x.contact,x.sender,entryUser(x),x.section,topic(x),titles[x.paper],x.done?'done':'open']))
+ const visible=ordered(entries.filter(x=>(!filter||topic(x)===filter)&&(!paper||paper===x.paper)&&(!user||entryUser(x)===user)&&(!hide||!x.done)&&matchesLog(q,from,to,x.created_at,[x.message,x.contact,x.sender,entryUser(x),x.section,topic(x),titles[x.paper],x.done?'done':'open'])),sort,focus,manual)
  const last=Math.max(0,Math.ceil(visible.length/8)-1),current=Math.min(last,page)
- useEffect(()=>show(0),[from,to,user,filter,hide,paper,q,tab])
- function clear(){start('');end('');selectUser('');Q('');H(false);F('');P('');show(0)}
+ useEffect(()=>show(0),[from,to,user,filter,hide,paper,q,tab,sort,focus])
+ function clear(){order('Newest');focusOn('');start('');end('');selectUser('');Q('');H(false);F('');P('');show(0)}
  return <section className="dev-room">
- <nav aria-label="Admin/Dev">{['Progress Notes','Feedback','Audit Log'].map((t,i)=><button key={t} style={{'--tone':['#99e1cb','#e4b7fc','#ffc78d'][i]}} aria-pressed={tab===t} onClick={()=>{switchTab(t);clear()}}>{t}</button>)}</nav>
+ <nav aria-label="Admin/Dev">{['Progress Notes','Feedback','Audit Log','Security events'].map((t,i)=><button key={t} style={{'--tone':['#99e1cb','#e4b7fc','#ffc78d','#91cfee'][i]}} aria-pressed={tab===t} onClick={()=>{switchTab(t);clear()}}>{t}</button>)}</nav>
  {tab==='Audit Log'?audit:<div className="panel paper-log">
  {notes&&<details className="dev-compose"><summary>New progress note</summary><form onSubmit={e=>{e.preventDefault();change(null,{paper:target,category:'Dev note',section:group,message:note.trim()})}}>
  <textarea aria-label="Private developer note" disabled={busy} value={note} required maxLength={1800} placeholder="What changed? What still needs testing?" onChange={e=>N(e.target.value)}/>
  <div className="dev-line"><select aria-label="New Note Paper" value={target} onChange={e=>T(e.target.value)}>{papers}</select>
  <select aria-label="Note Category" style={{color:palette[group]}} value={group} onChange={e=>G(e.target.value)}>{groups.map(g=><option key={g}>{g}</option>)}</select>
  <button disabled={busy||!note.trim()}>Save Note</button></div></form></details>}
+ {setups?<p>First successful encrypted setup per account, paper, and feature since logging began. Only the feature, newspaper, and time appear here. Unlocks and edits are excluded. {issue}</p>:<p>Ideas count as feature requests and fixes as bugs. Security keywords and a leading [Critical] or Critical prefix apply automatically. Expand an entry to add private labels.</p>}
  <div className="log-grid">
+ <select aria-label="Sort entries" value={sort} onChange={e=>order(e.target.value)}>{(setups?['Newest','Oldest']:['Newest','Oldest','Open',...labelOptions]).map(v=><option key={v} value={v}>{v} first</option>)}</select>
+ {!setups&&<select aria-label="Filter labels" value={focus} onChange={e=>focusOn(e.target.value)}><option value="">All labels</option>{labelOptions.map(v=><option key={v}>{v}</option>)}</select>}
  <input type="search" aria-label="Search Entries" placeholder="Keywords, user, or date" value={q} onChange={e=>Q(e.target.value)}/>
  <select aria-label="Request type" value={filter} onChange={e=>F(e.target.value)} style={{color:palette[filter]}}><option value="">All {notes?'categories':'request types'}</option>{[...new Set([...(notes?groups:['Bug','Question','Idea']),...entries.map(topic)])].map(g=><option key={g}>{g}</option>)}</select>
  <select aria-label="Filter by Author" value={user} onChange={e=>selectUser(e.target.value)}><option value="">All users</option>{users.map(u=><option key={u}>{u}</option>)}</select>
@@ -39,15 +52,15 @@ export function Inbox({audit}){
  <label>From<input type="date" max={to} value={from} onChange={e=>start(e.target.value)}/></label>
  <label>To<input type="date" min={from} value={to} onChange={e=>end(e.target.value)}/></label>
  </div>
- <div className="log-tools"><label><input type="checkbox" checked={hide} onChange={e=>H(e.target.checked)}/> Open only</label>
+ <div className="log-tools">{!setups&&<label><input type="checkbox" checked={hide} onChange={e=>H(e.target.checked)}/> Open only</label>}
  <button onClick={clear}>Clear filters</button><button onClick={load}>Refresh</button>
  <span role="status">{err||visible.length+' '+(visible.length===1?'entry':'entries')}</span>
  {last>0&&<><button disabled={!current} onClick={()=>show(current-1)}>Previous</button>{current+1} / {last+1}<button disabled={current===last} onClick={()=>show(current+1)}>Next</button></>}</div>
  {visible.slice(current*8,current*8+8).map(x=><div className="dev-result" key={x.id}>
- <input type="checkbox" aria-label={'Mark '+x.message.slice(0,45)+' done'} disabled={busy} checked={!!x.done} onChange={()=>change(x.id,{done:!x.done})}/>
- <details><summary><b style={{color:palette[topic(x)]}}>{topic(x)}</b><span>{x.message.split('\n')[0]||'View entry'}</span><small>{entryUser(x)}</small><time>{localDay(x.created_at)}</time></summary>
+ {setups?<span aria-hidden="true">✓</span>:<input type="checkbox" aria-label={'Mark '+x.message.slice(0,45)+' done'} disabled={busy} checked={!!x.done} onChange={()=>change(x.id,{done:!x.done})}/>}
+ <details><summary><b style={{color:palette[topic(x)]}}>{topic(x)}</b><span>{!setups&&labels(x,manual[x.id]).filter(v=>v!==topic(x)).map(v=><strong key={v} style={{color:v==='Critical'?'#ffacaa':'#9ad8ff'}}>{v} · </strong>)}{x.message.split('\n')[0]||'View entry'}</span><small>{entryUser(x)}</small><time>{localDay(x.created_at)}</time></summary>
  <small>{titles[x.paper]} · {entryUser(x)} · {x.section} · {new Date(x.created_at).toLocaleString('en-US',{timeZone:'America/Denver'})} MT</small>
- <div style={{whiteSpace:'pre-wrap'}}>{x.message}</div>{!notes&&x.sender&&<Respond report={x}/>}</details></div>)}</div>}</section>
+ <div style={{whiteSpace:'pre-wrap'}}>{x.message}</div>{!setups&&<div className="dev-line">{labelOptions.map(v=><button type="button" disabled={busy||labels(x,[]).includes(v)} key={v} aria-pressed={labels(x,manual[x.id]).includes(v)} onClick={()=>toggleLabel(x.id,v)}>{v}</button>)}</div>}{!notes&&x.sender&&<Respond report={x}/>}</details></div>)}</div>}</section>
 }
 function readerKey(who){return who?.id||(who?'help-only':null)}
 function useReplies(reader){
