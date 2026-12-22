@@ -218,7 +218,7 @@ def check_toolbelt(browser,url,check_width):
         choose("Unit converter");expect(tb.get_by_role("status").filter(has_text="3.280839895")).to_be_visible()
         choose("Password generator");tb.get_by_role("button",name="Generate password").click();assert len(tb.get_by_label("Generated password").input_value())==24
         choose("JSON formatter");tb.get_by_role("textbox",name="JSON",exact=True).fill('{"a":1}');tb.get_by_role("button",name="Validate and format").click();expect(tb.get_by_role("textbox",name="JSON",exact=True)).to_have_value('{\n  "a": 1\n}')
-        formatted=tb.get_by_label("Formatted JSON",exact=True)
+        formatted=tb.get_by_role("textbox",name="Formatted JSON",exact=True)
         formatted.fill('{"id": 9007199254740993}')
         expect(tb.get_by_role("textbox",name="JSON",exact=True)).to_have_value('{"id":9007199254740993}')
         formatted.fill('{"id":')

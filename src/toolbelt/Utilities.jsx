@@ -55,7 +55,7 @@ export function JSONTool(){
  <button disabled={!value||!!error} onClick={()=>change(jsonLayout(value,indent),0)}>Validate and format</button>
  <button disabled={!value||!!error} onClick={()=>change(jsonLayout(value,0),0)}>Minify</button></Actions>
  <Status error={!!error}>{error||(value?'Valid JSON · Both panes are editable':'Type in either pane. Use double quotes and omit trailing commas.')}</Status>
- <div className="tb-grid2 lab-pair">{[raw,pretty].map((v,i)=><div key={i}><Field label={i?'Formatted JSON':'JSON'}><textarea className="tb-code" rows={14} spellCheck={false} maxLength={5000000} value={v} onChange={e=>change(e.target.value,i)}/></Field><Copy value={v} label={i?'Copy formatted':'Copy source'}/></div>)}</div>
+ <div className="tb-grid2 lab-pair">{[raw,pretty].map((v,i)=><div key={i}><Field label={i?'Formatted JSON':'JSON'}><textarea aria-label={i?"Formatted JSON":"JSON"} className="tb-code" rows={14} spellCheck={false} maxLength={5000000} value={v} onChange={e=>change(e.target.value,i)}/></Field><Copy value={v} label={i?'Copy formatted':'Copy source'}/></div>)}</div>
  <Actions><button disabled={!value||!!error} onClick={()=>download(jsonLayout(value,indent),'formatted.json','application/json')}>Download JSON</button></Actions>
  <Status error={task.error}>{task.message}</Status></>
 }
@@ -117,12 +117,12 @@ export function MarkdownTool(){
  useEffect(()=>{if(!visual.current)editor.current.innerHTML=html;visual.current=false},[source,html]);
  const sync=()=>{
    const next=Array.from(editor.current.childNodes).map(markdownFrom).join('').trimEnd();
-   visual.current=next!==source;S(next);
+   if(next!==source){visual.current=true;S(next)}
  };
  function apply(cmd,prefix,suffix='',block){
    if(last.current==='preview'&&!complex){
      const el=editor.current;el.focus();
-     document.execCommand(cmd,false,block||null);sync();return;
+     document.execCommand(cmd,false,block||null);return;
    }
    const el=input.current,a=el.selectionStart,b=el.selectionEnd,start=block||cmd.includes('List')?source.lastIndexOf('\n',a-1)+1:a;
    const selected=source.slice(start,b)||(!block?'text':'');
@@ -135,7 +135,7 @@ export function MarkdownTool(){
  <Actions><select aria-label="Paragraph style" value="" onChange={e=>{const tag=e.target.value;apply('formatBlock',tag==='p'?'':'#'.repeat(+tag[1])+' ','',tag)}}>
  <option disabled value="">Text style</option><option value="p">Normal text</option>{[1,2,3,4,5,6].map(n=><option key={n} value={'h'+n}>Heading {n}</option>)}</select>
  {['Bold','Italic','Strike','Bullets','Numbered','Quote'].map((label,i)=><button key={label} onMouseDown={e=>e.preventDefault()} onClick={()=>apply(...[['bold','**','**'],['italic','*','*'],['strikeThrough','~~','~~'],['insertUnorderedList','- '],['insertOrderedList','1. '],['formatBlock','> ','','blockquote']][i])}>{label}</button>)}</Actions>
- <div className="tb-grid2 lab-pair"><Field label="Markdown source"><textarea ref={input} className="tb-code" rows={15} value={source} onFocus={()=>last.current='source'} onChange={e=>S(e.target.value)} maxLength={100000}/></Field>
+ <div className="tb-grid2 lab-pair"><Field label="Markdown source"><textarea ref={input} aria-label="Markdown source" className="tb-code" rows={15} value={source} onFocus={()=>last.current='source'} onChange={e=>S(e.target.value)} maxLength={100000}/></Field>
  <div><strong>{complex?'Preview · edit in source':'Live preview · editable'}</strong><div className="tb-preview lab-paper" ref={editor} role="textbox" aria-label="Markdown preview" aria-multiline="true" contentEditable={!complex} suppressContentEditableWarning onFocus={()=>last.current='preview'} onInput={sync} onDrop={e=>e.preventDefault()} onPaste={e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}}/></div></div>
  <Actions><button onClick={()=>download(source,'notes.md','text/markdown')}>Download Markdown</button><button onClick={()=>download('<!doctype html><meta charset="UTF-8">'+html,'notes.html','text/html')}>Download HTML</button><Copy value={source}/></Actions></>
 }
