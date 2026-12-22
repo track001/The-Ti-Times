@@ -33,7 +33,7 @@ const searchable=t=>[t[1],t[2],t[5],t[6]].join(' ').toLowerCase();
 export default function Toolbelt(props){
  const fromPush=new URLSearchParams(window.location.search).get('jobwatch')==='1';
  const [open,O]=useState(fromPush),[selected,S]=useState(fromPush?'jobs':null),[query,Q]=useState('');
- const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const favKey='ti-toolbelt-favorites-v1';let favs=[];try{favs=JSON.parse(accountStorage.getItem(favKey)||'[]');if(!Array.isArray(favs))favs=[]}catch{}const [filter,F]=useState(''),[favNotice,N]=useState('');const favorite=async id=>N(await accountStorage.setItem(favKey,JSON.stringify(favs.includes(id)?favs.filter(v=>v!==id):[...favs,id]))?'Favorites updated.':'Could not save favorite.');
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const favKey='ti-toolbelt-favorites-v1';let favs=[];try{favs=JSON.parse(accountStorage.getItem(favKey)||'[]');if(!Array.isArray(favs))favs=[]}catch{}const [filter,F]=useState(''),[favNotice,N]=useState(''),[,setRevision]=useState(0);const favorite=async id=>{N(await accountStorage.setItem(favKey,JSON.stringify(favs.includes(id)?favs.filter(v=>v!==id):[...favs,id]))?'Favorites updated.':'Could not save favorite.');setRevision(v=>v+1)};
  const root=useRef(null),heading=useRef(null),searchInput=useRef(null),lastTool=useRef(null),navigate=useRef(fromPush);
  function clearPushLink(){const url=new URL(window.location.href);if(url.searchParams.has('jobwatch')){url.searchParams.delete('jobwatch');window.history.replaceState(null,'',url.href)}}
  const active=tools.find(t=>t[0]===selected),terms=searchTerms(query);
