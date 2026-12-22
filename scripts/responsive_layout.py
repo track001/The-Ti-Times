@@ -1172,6 +1172,21 @@ def check_meadow_phone(browser,url,width):
                     expect(field.locator(".snack-stage")).to_have_css("animation-duration","21s")
                 field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")
             skip.tap()
+        # Cycle to the second drink, skipping the four intervening snacks.
+        for _ in range(4):
+            field.locator(".meadow-tools button").first.tap()
+            skip.tap()
+        field.locator(".meadow-tools button").first.tap()
+        expect(field.locator(".medicine-ball")).to_contain_text("Medicine Ball")
+        expect(field.locator(".tea-tag")).to_be_visible()
+        expect(field.locator(".her-cup")).to_have_count(0)
+        for ms,selector in [(3700,".sneeze"),(11400,".thermometer")]:
+            field.evaluate("(e,ms)=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=ms})",ms)
+            p.wait_for_timeout(70)
+            assert field.locator(selector).evaluate("el=>Number(getComputedStyle(el).opacity)>.9"),selector
+        field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")
+        print("PASS alternate Medicine Ball, sneeze and temperature check",width,flush=True)
+        skip.tap()
         weather.select_option("rain")
         expect(field.locator(".meadow-dog-honey .dog-rig .rain-leaf")).to_be_visible()
         expect(field.locator(".dog-head .clear-hood")).to_have_count(2)
@@ -1232,10 +1247,13 @@ def check_meadow_phone(browser,url,width):
             assert field.locator(selector).evaluate("el=>Number(getComputedStyle(el).opacity)>.8"),selector
         for ms in [2550,4750,6950]:
             pose(ms,".toy-speech:not(.toy-reply)")
+        pose(7000,".whistling")
+        assert field.locator(".meadow-dog-honey .dog-face").evaluate("e=>getComputedStyle(e).opacity==='0'")
         pose(9200,".toy-tears")
         pose(12200,".cheek-kiss")
         pose(13500,".pat-paw")
         pose(14200,".pat-paw")
+        assert field.locator(".pat-paw path").evaluate("e=>e.getBBox().width<30")
         pose(15200,".toy-reply")
         expect(field.locator(".toy-reply")).to_have_text("i love you.")
         field.evaluate("el=>el.getAnimations({subtree:true}).forEach(a=>a.play())")

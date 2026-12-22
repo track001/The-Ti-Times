@@ -19,10 +19,28 @@ function Glass({hot,coffee,him}){return <g>
  {hot?<path d="M-19 24H19V31H-19ZM-16 43H16L14 63H-14Z" fill="#825232"/>:<path d="M-18 28H18M1 31L-6 9" stroke="#f1fff6" strokeWidth="3"/>}
  <text y="53" fill={hot?'white':'#402322'} textAnchor="middle" fontSize={coffee?4.9:7} fontWeight="bold">{coffee?(hot?'Irish cream':'Iced vanilla'):'COATI'}</text>{coffee&&<text y="59" textAnchor="middle" fontSize="4.8" fill={hot?'white':'#402322'}>{hot?'breve':'breve latte'}</text>}
  </g>}
-export default function Picnic({kind,label}){
+function MedicineBall(){
+ return <g className="medicine-ball">
+  <g transform="translate(-72 -17)"><Steam/></g>
+  <path d="M-17 29H17L13 77Q0 81 -13 77Z" fill="#fffcf3" stroke="#463429" strokeWidth="1.5"/>
+  <path d="M-19 30V26H-16V22H15L17 26H19V30Z" fill="#fdfcf8" stroke="#45392e"/>
+  <path d="M-17 39H17L15 66H-15Z" fill="#cc9b60" stroke="#976638"/>
+  <circle cy="49" r="9.4" fill="#006241" stroke="white"/>
+  <g stroke="white" strokeWidth="1.1" fill="none" strokeLinecap="round">
+   <circle cy="48" r="2.1" fill="white"/>
+   <path d="M-4 44L-2 46 0 42 2 46 4 44M-1 50Q-4 52 -2 56M1 50Q4 52 2 56"/>
+   {[-1,1].map(k=><path key={k} transform={'scale('+k+' 1)'} d="M3 46Q4 51 7 47M4 49Q5 52 7 50M4 52L6 53"/>)}
+  </g>
+  <g fontSize="4.5" fontWeight="bold" textAnchor="middle" fill="#123d2d"><text y="64">STARBUCKS</text><text y="71" fontSize="4">Medicine Ball</text></g>
+  <g className="tea-tag"><path d="M14 28Q26 25 24 52" fill="none" stroke="#fff9e2" strokeWidth="1.6"/>
+   <path d="M18 54L22 50H26L30 54V65H18Z" fill="#e1ed8c" stroke="#38563d"/><text x="24" y="61" fontSize="5" fontWeight="bold" textAnchor="middle" fill="#214a35">TEA</text>
+  </g>
+ </g>
+}
+export default function Picnic({kind,label,tea}){
  return <svg className="picnic" viewBox="0 0 144 94" role="img" aria-label={label}>
- {kind<2?<Bowl rib={kind===1}/>: [0,1].map(i=><g key={i} transform={'translate('+(i?108:36)+' 0)'}><g className={'sip-motion '+(i?'his-cup':'her-cup')}>
- {kind===2?<g transform="translate(0 5) scale(.9) rotate(-4 0 55)">
+ {kind<2?<Bowl rib={kind===1}/>: (tea?[1]:[0,1]).map(i=><g key={i} transform={'translate('+(i?108:36)+' 0)'}><g className={'sip-motion '+(i?'his-cup':'her-cup')}>
+ {tea?<MedicineBall/>:kind===2?<g transform="translate(0 5) scale(.9) rotate(-4 0 55)">
  <path d="M-26 48Q-29 34 -18 32Q-10 28 3 31Q22 28 25 37Q30 42 25 63Q23 75 11 74L-17 74Q-29 72 -26 48" fill="#fff8e8" stroke="#ce9865" strokeWidth="1.6"/>
  <path d="M-25 45Q-18 40 -9 44Q-2 39 7 43Q18 40 25 44L24 61Q18 66 9 62Q0 69 -11 63Q-21 68 -25 62Z" fill="#ffe8d7"/>
  {[-15,0,15].map((x,j)=><g key={x} transform={'translate('+x+' 53) scale(.98 1.17)'}>{!(i&&j===2)&&<Berry/>}</g>)}

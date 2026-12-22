@@ -600,8 +600,8 @@
 @keyframes release-fish{0%,26%{translate:0 0;opacity:0}43%{translate:15px 0;opacity:1}100%{translate:42px 12px}}
 @media(max-width:600px){.ti-puppy-meadow{--shelf:calc(33% + 78px);--reach:28px;--bank:74%;--carry:39px}}
 .ti-puppy-meadow[data-scene=pushie] .meadow-dog-snow{left:33%;z-index:5}
-.ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{animation:run-back 16.2s both;--home:calc(33% + 62px)}
-@media(max-width:600px){.ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{--home:calc(33% + 48px)}}
+.ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{animation:run-back 16.2s both;--home:calc(33% + 51px)}
+@media(max-width:600px){.ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{--home:calc(33% + 39px)}}
 @keyframes run-back{0%{left:var(--home)}30%,61%{left:79%}69%,100%{left:var(--home)}}
 [data-scene=pushie] .meadow-dog-honey .left-paw{animation:plush-stride .72s 7,plush-stride .44s 9.8s 3}
 [data-scene=pushie] .meadow-dog-honey .right-paw{animation:plush-stride .72s -.36s 7,plush-stride .44s 9.58s 3}
@@ -726,3 +726,39 @@
 .ti-puppy-meadow[data-scene=ice] .meadow-actors{z-index:17}
 .ti-puppy-meadow[data-scene=ice]{--shelf:46%}
 .ti-puppy-meadow[data-scene=ice] .ice-sky{z-index:5}
+.whistling{position:absolute;z-index:14;top:8px;left:-2px;animation:whistle-time 16.2s both;color:#fff5ba;text-shadow:0 1px 3px #19273f,0 0 4px #493633;font:700 18px Georgia}
+.whistling i{position:absolute;animation:whistle-note 2s infinite both}
+.whistling i:nth-child(2){animation-delay:.65s}
+.whistling i:nth-child(3){animation-delay:1.3s}
+@keyframes whistle-note{0%{opacity:0;translate:0 12px}32%{opacity:1}100%{opacity:0;translate:-25px -28px;rotate:-16deg}}
+@keyframes whistle-time{0%,7%,56%,100%{opacity:0}12%,53%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ [data-scene=pushie] .meadow-dog-honey .dog-rig{animation:comfort-lean 16.2s both,mountain-turn 16.2s both}
+ [data-scene=pushie] .meadow-dog-honey :is(.dog-face,.buddy-bag){animation:mountain-view 16.2s both}
+ [data-scene=pushie] .meadow-dog-honey .dog-face{animation:comfort-turn 16.2s both,mountain-view 16.2s both}
+ [data-scene=pushie] .meadow-dog-honey .dog-head{animation:notice-toy 16.2s both}
+}
+@keyframes mountain-turn{0%,20%,60%,100%{scale:1 1}24%,56%{scale:.42 1}28%,52%{scale:1 1}}
+@keyframes mountain-view{0%,22%,58%,100%{opacity:1}24%,56%{opacity:0}}
+@keyframes notice-toy{0%,20%,65%,100%{rotate:0deg}30%,50%{rotate:8deg}58%,61%{rotate:-12deg}}
+.thermometer,.sneeze{display:none}
+[data-tea=true] :is(.snack-stage,.meadow-actors){animation:none}
+[data-tea=true] .meadow-dog-honey .dog-head{animation:tea-sneeze 21s both!important;transform-origin:50% 85%}
+[data-tea=true] .meadow-dog-honey .dog-cheek{background:#f38271;opacity:.7}
+[data-tea=true] .meadow-dog-honey .tiny-tongue{opacity:0}
+[data-tea=true] .sneeze{display:block;position:absolute;top:-15px;left:58px;z-index:16;color:#fff5d6;font:italic bold 15px Georgia;text-shadow:0 1px 3px #361f12,0 0 4px #382221;animation:achoo 21s both}
+[data-tea=true] .thermometer{display:block;position:absolute;left:77px;top:61px;width:42px;height:8px;z-index:14;background:#f5ffff;border:1.6px solid #272533;border-radius:6px;transform-origin:0 50%;animation:take-temp 21s both}
+[data-tea=true] .thermometer:before{content:'';position:absolute;right:-9px;top:1px;width:10px;height:4px;border-radius:4px;background:#9abec7;border:1px solid #313843}
+[data-tea=true] .thermometer i{display:block;border-radius:2px;margin:1px 6px;height:5px;background:#addbdc;box-shadow:inset 12px 0 #eb876e}
+[data-tea=true] .meadow-dog-snow{z-index:9}
+[data-tea=true] .meadow-dog-snow .dog-arm-right{animation:check-paw 21s both}
+[data-tea=true] .tea-tag{transform-origin:14px 28px;animation:tea-swing 2.3s ease-in-out infinite alternate}
+.ti-puppy-meadow[data-tea=true][data-snack="4"] .sip-motion.his-cup{animation:tea-break 21s both}
+@keyframes tea-swing{from{rotate:-6deg}to{rotate:8deg}}
+@keyframes tea-break{0%,22%,69%,100%{transform:translate(12px,16px)}31%,39%,80%,91%{transform:translate(0,7px)}47%,65%{transform:translate(14px,20px)}}
+@keyframes tea-sneeze{0%,9%,21%,100%{rotate:0deg}14%{rotate:9deg;translate:0 -3px}16%{rotate:-14deg;translate:-3px 5px}20%{translate:0 0}48%,65%{rotate:-7deg}}
+@keyframes achoo{0%,14%,25%,100%{opacity:0;scale:.65}16%,21%{opacity:1;scale:1}}
+@keyframes take-temp{0%,32%,78%,100%{opacity:0;rotate:26deg}38%,72%{opacity:1;rotate:-12deg}47%,65%{opacity:1;rotate:-53deg}}
+@keyframes check-paw{0%,32%,78%,100%{transform:rotate(-25deg)}39%,71%{transform:rotate(-69deg)}47%,65%{transform:rotate(-88deg)}}
+@media(max-width:600px){[data-tea=true] .thermometer{width:59px}}
+@media(prefers-reduced-motion:reduce){.whistling{display:none}.tea-tag{animation:none!important}}
