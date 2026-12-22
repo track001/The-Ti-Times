@@ -57,6 +57,29 @@ function HailField({enabled,frozen}){
  return <div ref={field} className="meadow-hail-field" aria-hidden="true"><div className="hail-cracks-layer">{cracks.map(d=><span key={d.id} className="hail-crack" style={{left:d.x+'%',bottom:d.bottom,width:(22+d.hits*13)+'px',height:(15+d.hits*7)+'px','--crack-angle':(d.id%9*24-90)+'deg'}}><svg viewBox="0 0 50 32"><path d={d.path} strokeWidth={1+d.hits*.6} fill="none" stroke="currentColor" strokeLinecap="round"/></svg></span>)}</div>{drops.map(d=><span key={d.id} className="hail-pellet" style={{left:d.x+'%',bottom:d.bottom,'--size':d.size+'px','--drop-duration':d.duration+'s'}} onAnimationEnd={()=>impact(d)}/>)}{splats.map(d=><span key={d.id} className="hail-splat" data-pond={d.onPond} style={{left:d.x+'%',bottom:d.bottom}} onAnimationEnd={()=>S(v=>v.filter(x=>x.id!==d.id))}/>)}</div>
 }
 function MountainRange({loc}){return <div className="meadow-mountains" aria-hidden="true"><svg viewBox="0 0 580 155" preserveAspectRatio="none"><path d="M0 155V103L52 61 88 94 147 30 183 69 213 50 266 100 319 44 354 73 415 8 467 81 506 41 580 112V155Z" fill="var(--mountain-back)"/><path d="M0 155V123L67 99 98 125 150 78 198 101 234 85 286 129 335 97 387 120 428 53 472 97 516 76 580 127V155Z" fill="var(--mountain-front)"/><path d="M139 40l8-10 18 19-13-4-6 8-6-8-10 5zM395 31l20-23 24 35-15-9-9 8-8-13-15 8zM495 55l11-14 12 12-8-2-5 7z" fill="var(--mountain-snow)"/></svg></div>}
+// Both ends share one coordinate system even when the rig bends or the viewport scales.
+function ScoopArm(){
+ const ref=useRef(null)
+ React.useLayoutEffect(()=>{
+   const arm=ref.current, stage=arm.parentElement
+   const shoulder=stage.closest('.ti-puppy-meadow').querySelector('.meadow-dog-honey .dog-arm-left')
+   const paw=stage.querySelector('.water-scoop')
+   if(!shoulder)return
+   let frame
+   function follow(){
+     const box=stage.getBoundingClientRect(), a=shoulder.getBoundingClientRect(), b=paw.getBoundingClientRect()
+     const sx=80/box.width, sy=80/box.height
+     const x=(a.left+a.width*.65-box.left)*sx, y=(a.top+a.height*.20-box.top)*sy
+     const u=(b.left+b.width*.72-box.left)*sx, v=(b.bottom-box.top)*sy
+     const d='M'+x+' '+y+' Q'+((x+u)/2+5)+' '+((y+v)/2+5)+' '+u+' '+v
+     for(const path of arm.children)path.setAttribute('d',d)
+     frame=requestAnimationFrame(follow)
+   }
+   follow()
+   return()=>cancelAnimationFrame(frame)
+ },[])
+ return <svg ref={ref} className="scoop-arm" viewBox="0 0 80 80" fill="none"><path stroke="#191418" strokeWidth="18"/><path stroke="#e7cda1" strokeWidth="12"/></svg>
+}
 export function MeadowBackdrop({m,scene,transfer}){
  const scooping=transfer==='lift'||transfer==='tip'
  const inBowl=m.frozen?(!transfer||['fill','home','place'].includes(transfer)):['meet','pick','carry','dip'].includes(transfer)
@@ -87,7 +110,7 @@ export function MeadowBackdrop({m,scene,transfer}){
  {[12,47,85].map((x,i)=><div key={x} className="meadow-tree" style={{left:x+'%',right:'auto',bottom:i===2?25:29+i%2*16,transform:'scale('+[.78,.55,1][i]+')'}} aria-hidden="true"><i/><i/><i/><b/></div>)}
  <div className="meadow-bench" aria-hidden="true"><i/><b/><span/></div>{(m.frozen||transfer)&&<><div className="betta-table" aria-hidden="true"/><div className="winter-bowl" aria-hidden="true">{inBowl&&fishPair}</div></>}
  {scooping&&<div className="cupped-fish" aria-hidden="true">
- {transfer==='lift'&&<svg className="scoop-arm" viewBox="0 0 80 80"><path d="M45 32 Q57 44 70 63" stroke="#191418" strokeWidth="20"/><path d="M45 32 Q57 44 70 63" stroke="#e7cda1" strokeWidth="14"/></svg>}
+ {transfer==='lift'&&<ScoopArm/>}
  <div className="water-scoop">{fishPair}</div></div>}
  <div ref={pondRef} className="meadow-pond" data-frozen={iced} aria-hidden="true">{!inBowl&&!scooping&&<div className="meadow-fish-school"><div className="fish-water">{[0,1].map(i=><span className="meadow-betta" data-color={i?'blue':'red'} key={i} style={{'--fish-delay':(-i*8)+'s','--fish-y':(8+i*8)+'px'}}><Betta/></span>)}</div><span className="meadow-betta-jump"><Betta/></span><span className="meadow-betta-splash"><i/><i/><i/></span></div>}{(!m.frozen?[0,2]:[]).map(i=><Duck key={i} i={i} frozen={m.frozen} fall={fall||season==='winter'}/>)}</div>
  {!m.frozen&&season!=='winter'&&condition!=='snow'&&<div className="meadow-grass" aria-hidden="true">{[0,1,2,3,4].map(i=><i key={i} style={{left:(i*12)+"px",bottom:(i%2*4)+"px"}}/>)}</div>}<div className="meadow-duck-shore" data-frozen={m.frozen} aria-hidden="true">{(m.frozen?[0,1,2,3]:[1,3]).map(i=><Duck key={i} i={i} frozen={m.frozen} fall={fall||season==='winter'} shore/>)}</div>

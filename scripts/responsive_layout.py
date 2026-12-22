@@ -1201,6 +1201,14 @@ def check_meadow_phone(browser,url,width):
         weather.select_option("snow")
         expect(field).to_have_attribute("data-scene","handoff")
         expect(field.locator(".cupped-fish .meadow-betta")).to_have_count(2,timeout=8000)
+        for sample in range(6):
+            assert field.evaluate("""e=>{
+              const path=e.querySelector('.scoop-arm path'), a=e.querySelector('.meadow-dog-honey .dog-arm-left').getBoundingClientRect(), b=e.querySelector('.water-scoop').getBoundingClientRect()
+              const point=t=>path.getPointAtLength(t).matrixTransform(path.getScreenCTM())
+              const inside=(p,r)=>p.x>=r.left-2&&p.x<=r.right+2&&p.y>=r.top-2&&p.y<=r.bottom+2
+              return inside(point(0),a)&&inside(point(path.getTotalLength()),b)
+            }"""),sample
+            p.wait_for_timeout(145)
         expect(field.locator(".winter-bowl .meadow-betta")).to_have_count(2)
         expect(field).to_have_attribute("data-transfer","place",timeout=6000)
         assert field.evaluate("""el=>el.querySelector('.betta-table').getBoundingClientRect().left>=el.querySelector('.meadow-bench').getBoundingClientRect().right-1""")

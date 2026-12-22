@@ -596,7 +596,7 @@
 [data-transfer=tip] .water-scoop{animation:release-fish 1.3s both}
 [data-transfer=tip] .water-scoop:after{background:#b8efff9c;border-color:#ccf4ff}
 [data-transfer] .meadow-betta-jump,[data-transfer] .meadow-betta-splash{display:none}
-@keyframes scoop-fish{0%{translate:30px 13px}65%{translate:14px -17px}100%{translate:0 0}}
+@keyframes scoop-fish{0%{translate:20px 12px}65%{translate:10px -10px}100%{translate:0 0}}
 @keyframes release-fish{0%,26%{translate:0 0;opacity:0}43%{translate:15px 0;opacity:1}100%{translate:42px 12px}}
 @media(max-width:600px){.ti-puppy-meadow{--shelf:calc(33% + 78px);--reach:28px;--bank:74%;--carry:39px}}
 .ti-puppy-meadow[data-scene=pushie] .meadow-dog-snow{left:33%;z-index:5}
@@ -624,12 +624,6 @@
 /* Align the scoop and paw in the same local coordinates. */
 .cupped-fish{position:absolute;left:calc(var(--bank) - 40px);bottom:0;width:80px;height:80px;z-index:17;pointer-events:none}
 .scoop-arm{position:absolute;inset:0;width:80px;height:80px;overflow:visible;stroke-linecap:round}
-.scoop-arm path{animation:lift-together 1.3s both}
-@keyframes lift-together{
- 0%{d:path("M45 32 Q57 44 70 63")}
- 65%{d:path("M45 32 Q48 42 54 33")}
- 100%{d:path("M45 32 Q37 36 40 50")}
-}
 .ti-puppy-meadow .meadow-actors .meadow-dog-snow:not(:has(.dog-winter-scarf)) .dog-rig .dog-collar{
  display:block;position:absolute;left:15px;top:44px;width:58px;height:16px;box-sizing:border-box;
  transform:none;background:none;border:0;border-bottom:4px solid #89c5ef;border-radius:50%;z-index:6;box-shadow:none
