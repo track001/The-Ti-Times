@@ -174,7 +174,7 @@ export async function initializeAccount(){
     const next=await exchangeCode(oauthCode,proof);
     const user=await raw('/auth/v1/user','GET',undefined,next.access_token);
     if(!user?.id||proof.owner&&proof.owner!==user.id)throw Error('Account mismatch');
-    session={...next,user};persist();
+    session={...next,user};persist();if(proof.mode!=='connect')void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},next.access_token).catch(()=>{});
    }catch{notice='Secure sign-in could not be verified. Please try again with the intended Google account.'}
   }else if(oauthError&&validProof(proof))notice=googleConnectIntent?'Google services connection was cancelled. Your newspaper account is still signed in.':'Google sign-in was not completed. Try again.';
   else notice='Unrequested or expired sign-in callback ignored. Start sign-in from this newspaper.';
@@ -317,3 +317,7 @@ export async function updateSharedCompetition(id,row,version){
 // Explicitly shared only with the approved dining/account pair (server RLS).
 export async function getSharedGrocery(){const rows=await request('/rest/v1/newspaper_shared_grocery?id=eq.1&select=version,payload');if(!Array.isArray(rows)||rows.length!==1)throw Error('Shared grocery access unavailable.');return rows[0]}
 export async function saveSharedGrocery(version,payload){if(!Number.isSafeInteger(version)||version<0)throw Error('Refresh before publishing.');const rows=await request('/rest/v1/newspaper_shared_grocery?id=eq.1&version=eq.'+version+'&select=version,payload','PATCH',{version:version+1,payload});if(!Array.isArray(rows)||rows.length!==1)throw Error('The shared copy changed. Refresh and review before publishing again.');return rows[0]}
+
+export const getSharedRecipes=()=>request('/rest/v1/newspaper_shared_recipes?select=id,title,cuisine,source,ingredients,steps,added_at&order=added_at.desc&limit=200');
+export const addSharedRecipe=recipe=>request('/rest/v1/newspaper_shared_recipes','POST',recipe);
+export const getNewspaperSignins=()=>request('/rest/v1/newspaper_signin_events?select=account_email,newspaper,signed_in_at&order=signed_in_at.desc&limit=100');
