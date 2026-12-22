@@ -25,7 +25,7 @@ export function useAuditLog(){
  const markSeen=async()=>{if(!accessible)return;const latest=state.rows[0]?.signed_in_at;if(!latest)return;if(await accountStorage.setItem(seenKey,latest)&&getAccountSnapshot().user?.id===owner)setState(s=>s.owner===owner?{...s,seen:latest}:s)};
  return {allowed:accessible,history:accessible?state.history||[]:[],rows:accessible?state.rows:[],seen:accessible?state.seen:'',count:accessible?state.rows.filter(r=>r.signed_in_at>state.seen).length:0,checked:state.checked,busy:state.busy,refresh,markSeen};
 }
-export function AuditTabButton({audit,active,onClick}){if(!audit.allowed)return null;return <div className="audit-nav"><button type="button" aria-current={active?'page':undefined} onClick={onClick}><ShieldCheck size={17}/> Audit log {audit.count>0&&<span className="audit-count" aria-label={audit.count+' new sign-ins'}><Bell size={13}/>{audit.count}</span>}</button></div>}
+export function AuditTabButton({audit,active,onClick}){if(!audit.allowed)return null;return <div className="audit-nav"><button type="button" aria-current={active?'page':undefined} aria-label="Audit log" title="Audit log" onClick={onClick}><ShieldCheck size={17}/> Audit log {audit.count>0&&<span className="audit-count" aria-label={audit.count+' new sign-ins'}><Bell size={13}/>{audit.count}</span>}</button></div>}
 export default function AuditLog({audit}){
  const [query,Q]=useState(''),[paper,P]=useState('all'),[range,D]=useState('all'),[unread,U]=useState(false),[classification,K]=useState('all'),[reviewStatus,V]=useState('all'),[action,A]=useState(null),[reason,R]=useState(''),[notice,N]=useState(''),[saving,S]=useState(false);
  if(!audit.allowed)return null;

@@ -52,7 +52,7 @@ export default function DiningPicks({wishlist,children}) {
     <p className="dining-intro muted">Six date-night picks, refreshed every Monday.</p>
     {children}
     <WishlistStatus wishlist={wishlist}/>
-    {wishlist.shared&&<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase we tried</button></div>}{wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
+    {wishlist.shared&&<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button></div>}{wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
     <DiningCalendarControls calendar={calendar}/>
     {DINING_REGIONS.map(region=><section className="dining-region" key={region}>
       <h3 className="dining-region-heading">{region}</h3>

@@ -5,6 +5,8 @@ import {isReleaseAssetError} from './releaseRecovery.js';
 import {competitionDateText,competitionCountdown} from './sharedCompetitions.js';
 import CompetitionReviewNotice from './CompetitionReviewNotice.jsx';
 import AuditLog,{AuditTabButton,useAuditLog} from './AuditLog.jsx';
+import GiftPlanner from './GiftPlanner.jsx';
+import {Gift as GiftNavIcon} from 'lucide-react';
 import TravelLinkReminder from './TravelLinkReminder.jsx';
 import DeskOrganizer from './DeskOrganizer.jsx';
 import SharedCompetitions from './SharedCompetitions.jsx';
@@ -1030,7 +1032,7 @@ function App() {
   const [config, setConfig] =
     useState(DEFAULT_CONFIG);
 
-  const [tab, setTab] = useState(lastTab==='Audit log'?'Feed':lastTab);const audit=useAuditLog();useEffect(()=>{lastTab=tab;rememberAccountTab(tab==='Audit log'?'Feed':tab)},[tab]);useEffect(()=>{if(tab==='Audit log'&&!audit.allowed)setTab('Feed')},[tab,audit.allowed]);
+  const [tab, setTab] = useState(['Audit log','Gifts'].includes(lastTab)?'Feed':lastTab);const audit=useAuditLog();useEffect(()=>{lastTab=tab;rememberAccountTab(['Audit log','Gifts'].includes(tab)?'Feed':tab)},[tab]);useEffect(()=>{if(['Audit log','Gifts'].includes(tab)&&!audit.allowed)setTab('Feed')},[tab,audit.allowed]);
 
   const [feed, setFeed] = useState([]);
   const [papers, setPapers] = useState([]);
@@ -1418,7 +1420,7 @@ function App() {
         </div>
 
       </header>
-      <CompactNavigation tabs={TABS} active={tab} navigate={navigate}/>
+      <CompactNavigation tabs={TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/><button type="button" aria-label="Gifts" title="Private gifts" className="gift-nav-button" aria-current={tab==='Gifts'?'page':undefined} onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/><span className="private-nav-label">Gifts</span></button></div>:null}/>
       {sheepEnabled&&<SheepProcession effects={activeAtmosphere}/>}
 
       {tab==="Feed"&&<section aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}>
@@ -1435,12 +1437,13 @@ function App() {
 
       {/* NAVIGATION */}
 
-      <TravelLinkReminder storageKey="ti-flight-tracker" open={()=>navigate('Flight Tracker')}/><CompetitionReviewNotice open={()=>navigate('Climbing')}/><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/>
+      <TravelLinkReminder storageKey="ti-flight-tracker" open={()=>navigate('Flight Tracker')}/><CompetitionReviewNotice open={()=>navigate('Climbing')}/>
 
-      </>}{tab==='My Desk'&&<><TravelLinkReminder storageKey="ti-flight-tracker" open={()=>navigate('Flight Tracker')}/><CompetitionReviewNotice open={()=>navigate('Climbing')}/><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start">
+      </>}{tab==='My Desk'&&<><TravelLinkReminder storageKey="ti-flight-tracker" open={()=>navigate('Flight Tracker')}/><CompetitionReviewNotice open={()=>navigate('Climbing')}/></>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start">
         {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Church','Technical Overview','Restaurants of the Week','Audit log'].includes(tab)&&<TabGuide tab={tab}/>}
         
         {tab === 'Audit log' && audit.allowed && <AuditLog audit={audit}/>}
+        {tab === 'Gifts' && audit.allowed && <GiftPlanner/>}
         {tab === 'Church' && <ChurchSection/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
