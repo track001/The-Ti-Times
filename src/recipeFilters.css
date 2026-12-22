@@ -1,0 +1,7 @@
+.recipe-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px 14px;margin:14px 0}
+.recipe-filters label{display:grid;align-content:start;gap:6px;min-width:0;font-size:.94rem}
+.recipe-ingredient-search{grid-column:1/-1}
+.recipe-filters input,.recipe-filters select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.recipe-filters small,.recipe-added{opacity:.76;font-size:.82rem}
+.recipe-filter-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;flex-wrap:wrap}
+.recipe-added{display:block;margin-top:4px}
