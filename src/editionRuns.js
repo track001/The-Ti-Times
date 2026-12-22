@@ -25,3 +25,10 @@ export function editionRunTime(value){
  if(!Number.isFinite(at))return 'Not available';
  return new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'short',day:'numeric',hour:'2-digit',hourCycle:'h23',minute:'2-digit',timeZoneName:'short'}).format(at);
 }
+
+// The main feed includes the civilian equivalent alongside the 24-hour clock.
+export function runClock12(value){
+ const at=typeof value==='number'?value:Date.parse(value);
+ if(!Number.isFinite(at))return '';
+ return new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit',hour12:true}).format(at);
+}
