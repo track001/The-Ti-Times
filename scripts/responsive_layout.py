@@ -438,6 +438,18 @@ def check_auth_navigation(browser, url):
         expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Flight Tracker")
         expect(page.get_by_role("navigation", name="Flight Tracker sections")).to_be_visible()
         check_width(page, "390px after simulated secure sign-in")
+        page.locator(".ti-atmosphere > summary").click()
+        prefs=page.get_by_role("region",name="Navigation preferences")
+        expect(prefs.get_by_label("Favorite tab 1")).to_be_visible()
+        expect(prefs.locator(".navigation-bookmarks select")).to_have_count(6)
+        prefs.get_by_label("Favorite tab 1").select_option("Weather")
+        prefs.get_by_role("button",name="Save favorites").click()
+        expect(prefs.get_by_role("status")).to_contain_text("Saved to your account.")
+        expect(page.get_by_role("navigation",name="Newspaper sections").get_by_role("button",name="Weather",exact=True)).to_be_visible()
+        prefs.get_by_role("button",name="Restore navigation defaults").click()
+        expect(prefs.get_by_label("Active layout")).to_have_value("")
+        check_width(page,"390px navigation favorites in appearance")
+
     finally:
         context.close()
 
