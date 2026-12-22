@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "push",
+  "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -24,26 +24,32 @@
       "run": 2,
       "scheduledAt": "2026-12-22T01:00:00+00:00",
       "completedAt": "2026-12-22T07:26:45.096799+00:00"
+    },
+    {
+      "day": "2026-12-22",
+      "run": 1,
+      "scheduledAt": "2026-12-22T13:00:00+00:00",
+      "completedAt": "2026-12-22T19:51:37.962501+00:00"
     }
   ],
-  "generatedAt": "2026-12-22T18:09:45.002143+00:00",
-  "collectionStartedAt": "2026-12-22T18:09:31.119160+00:00",
-  "latestArticleAt": "2026-12-22T17:00:00+00:00",
+  "generatedAt": "2026-12-22T19:51:37.962501+00:00",
+  "collectionStartedAt": "2026-12-22T19:51:25.440328+00:00",
+  "latestArticleAt": "2026-12-22T19:00:00+00:00",
   "successfulSources": 88,
   "totalSources": 90,
   "failedSources": [
-    "Google DeepMind",
+    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1268,
-  "clusteredStoryCount": 1195,
-  "storyCount": 90,
-  "groupedStories": 21,
+  "rawArticleCount": 1269,
+  "clusteredStoryCount": 1196,
+  "storyCount": 91,
+  "groupedStories": 22,
   "duplicatesConsolidated": 73,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
-    "DoD · Space & Cyber": 8,
+    "DoD · Space & Cyber": 9,
     "Space & Aviation": 10,
     "Climbing": 18,
     "Entertainment": 10,
@@ -62,7 +68,7 @@
       "Computing & systems": 5
     },
     "DoD · Space & Cyber": {
-      "General": 8
+      "General": 9
     },
     "Space & Aviation": {
       "Missions & launches": 5,
@@ -97,6 +103,140 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI",
+      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-22T19:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "source": "OpenAI",
+          "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T19:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
+    },
+    {
+      "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control",
+      "url": "https://www.space.com/space-exploration/artemis/nasa-looks-to-legendary-apollo-director-gene-kranz-for-advice-on-moon-base-command-and-control",
+      "source": "Space.com",
+      "summary": "NASA welcomed back legendary Apollo flight director Gene Kranz for a discussion about the past and soon-to-be-future of command and control, with a focus on…",
+      "category": "Space & Aviation",
+      "published": "2026-12-22T19:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control",
+          "url": "https://www.space.com/space-exploration/artemis/nasa-looks-to-legendary-apollo-director-gene-kranz-for-advice-on-moon-base-command-and-control",
+          "source": "Space.com",
+          "summary": "NASA welcomed back legendary Apollo flight director Gene Kranz for a discussion about the past and soon-to-be-future of command and control, with a focus on…",
+          "category": "Space & Aviation",
+          "published": "2026-12-22T19:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
+      "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "Between endless notifications, busy schedules and the constant demands of everyday life, finding a moment of quiet can sometimes feel like a challenge. Even the…",
+      "category": "Entertainment",
+      "published": "2026-12-22T18:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
+          "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "Between endless notifications, busy schedules and the constant demands of everyday life, finding a moment of quiet can sometimes feel like a challenge. Even the…",
+          "category": "Entertainment",
+          "published": "2026-12-22T18:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "cast chill fishing hurry out series xbox"
+    },
+    {
+      "title": "Space Force mulls data integration effort worth billions",
+      "url": "https://defensescoop.com/2026/12/22/space-force-mulls-data-integration-effort-worth-billions/",
+      "source": "DefenseScoop",
+      "summary": "The “autonomous tactical fabric” could shape into a multi-billion dollar program through the next five years, according to an RFI. The post Space Force mulls…",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-22T18:10:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Space Force mulls data integration effort worth billions",
+          "url": "https://defensescoop.com/2026/12/22/space-force-mulls-data-integration-effort-worth-billions/",
+          "source": "DefenseScoop",
+          "summary": "The “autonomous tactical fabric” could shape into a multi-billion dollar program through the next five years, according to an RFI. The post Space Force mulls…",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-22T18:10:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "source": "The Hacker News",
+      "summary": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T17:42:41+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+          "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+          "source": "The Hacker News",
+          "summary": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T17:42:41+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "source": "The Hacker News",
+      "summary": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 accounts…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T17:31:20+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+          "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+          "source": "The Hacker News",
+          "summary": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 accounts…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T17:31:20+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
     {
       "title": "‘I Play Rocky’ Star Anthony Ippolito to Receive Breakthrough Performance Award at Palm Springs Film Fest",
       "url": "https://www.hollywoodreporter.com/movies/movie-news/i-play-rocky-anthony-ippolito-palm-springs-award-1236781706/",
@@ -251,28 +391,6 @@
       "editorialLane": "Threat intelligence"
     },
     {
-      "title": "USPS says it contained cyberattack after finding suspicious activity on servers",
-      "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
-      "source": "The Record",
-      "summary": "After discovering the hackers in USPS systems, they “took appropriate steps to investigate, contain, and remediate the activity.”",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T15:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "USPS says it contained cyberattack after finding suspicious activity on servers",
-          "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
-          "source": "The Record",
-          "summary": "After discovering the hackers in USPS systems, they “took appropriate steps to investigate, contain, and remediate the activity.”",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T15:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "Goodbye, Terra! NASA satellite takes final look at Earth before powering off forever | Space photo of the day for Dec. 22, 2026",
       "url": "https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026",
       "source": "Space.com",
@@ -295,26 +413,26 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
-      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
-      "source": "The Hacker News",
-      "summary": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T14:53:38+00:00",
+      "title": "Sparkwing is ready for GEO: First geostationary flight wing completed for SWISSto12’s HummingSat",
+      "url": "https://spacenews.com/sparkwing-is-ready-for-geo-first-geostationary-flight-wing-completed-for-swissto12s-hummingsat/",
+      "source": "SpaceNews",
+      "summary": "Sparkwing is going to geostationary orbit. The commercial-off-the-shelf (COTS) smallsat solar array line built by Airbus Netherlands has completed its first geostationary (GEO) flight wing…",
+      "category": "Space & Aviation",
+      "published": "2026-12-22T15:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
-          "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
-          "source": "The Hacker News",
-          "summary": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T14:53:38+00:00",
+          "title": "Sparkwing is ready for GEO: First geostationary flight wing completed for SWISSto12’s HummingSat",
+          "url": "https://spacenews.com/sparkwing-is-ready-for-geo-first-geostationary-flight-wing-completed-for-swissto12s-hummingsat/",
+          "source": "SpaceNews",
+          "summary": "Sparkwing is going to geostationary orbit. The commercial-off-the-shelf (COTS) smallsat solar array line built by Airbus Netherlands has completed its first geostationary (GEO) flight wing…",
+          "category": "Space & Aviation",
+          "published": "2026-12-22T15:00:00+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
+      "editorialLane": "Aviation & safety"
     },
     {
       "title": "Bringing real-time security oversight to AI agents",
@@ -359,6 +477,28 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Aviation & safety"
+    },
+    {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-22T12:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "An update on OpenAI’s approach to safety cases",
+          "url": "https://openai.com/index/openai-safety-cases-update",
+          "source": "OpenAI",
+          "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T12:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
     },
     {
       "title": "SpaceX will try to recover Starship upper stage today, wrapping up epic double-catch Flight 16: Watch it live",
@@ -673,28 +813,6 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
-      "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
-      "source": "NASA",
-      "summary": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA…",
-      "category": "Space & Aviation",
-      "published": "2026-12-21T21:27:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
-          "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
-          "source": "NASA",
-          "summary": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA…",
-          "category": "Space & Aviation",
-          "published": "2026-12-21T21:27:20+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "Michaela Kiersch Sending Juneru V15",
       "url": "https://gripped.com/news/michaela-kiersch-sending-juneru-v15/",
       "source": "Gripped outdoor climbing",
@@ -724,28 +842,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "Why biologists sense an AI reckoning ahead",
-      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-      "source": "MIT Technology Review",
-      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-21T19:26:41+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Why biologists sense an AI reckoning ahead",
-          "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-          "source": "MIT Technology Review",
-          "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T19:26:41+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
     },
     {
       "title": "A new Senate bill protects critical infrastructure from AI powered cyber attacks",
@@ -863,28 +959,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "Introducing OpenAI Voyager",
-      "url": "https://openai.com/index/voyager",
-      "source": "OpenAI",
-      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-21T14:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Introducing OpenAI Voyager",
-          "url": "https://openai.com/index/voyager",
-          "source": "OpenAI",
-          "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T14:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
     },
     {
       "title": "“The answer is no”: What comes next after Americans voted against data centers?",
@@ -1090,28 +1164,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-      "source": "The Hacker News",
-      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-19T07:23:54+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-          "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-          "source": "The Hacker News",
-          "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-19T07:23:54+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
       "source": "The Hacker News",
@@ -1278,6 +1330,15 @@
       "sources": [
         {
           "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQWljZXY0Q1B0TXJkSUtBaEItWlJlQV9nQjV0Um4xRTJtLUVqUFJGU3FKeHk1UmZzNkVFbWlScGQ2Qjh2UDZpeGRCaFpfcUo4QlN3aXZOREYxNU12dE9uY2Vlb09IbHlteG5icDZuNXZyLVByYjRtSElCcXI0Q2tjMHJmTEtaSWFKZ09YMG5B?oc=5",
+          "source": "DefenseScoop",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-18T16:07:38+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
           "url": "https://defensescoop.com/2026/12/18/army-500m-contract-dzyne-counter-uas-dronebuster/",
           "source": "DefenseScoop",
           "summary": "The deal includes a delivery order for handheld Dronebuster systems for the Army’s Western Hemisphere Command. The post U.S. military adding to counter-drone arsenal via…",
@@ -1286,7 +1347,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2
     },
     {
       "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
@@ -1452,28 +1513,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
-      "source": "Space.com",
-      "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission…",
-      "category": "Space & Aviation",
-      "published": "2026-12-18T00:04:09+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
-          "source": "Space.com",
-          "summary": "NASA announced today (Dec. 17) that it's targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft, which will kick off an uncrewed mission…",
-          "category": "Space & Aviation",
-          "published": "2026-12-18T00:04:09+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Aviation & safety"
-    },
-    {
       "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
       "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
       "source": "Ars Technica",
@@ -1494,31 +1533,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "Fell & Sell’s Console Release Brings Player-Driven Updates and More",
-      "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release/",
-      "source": "Xbox Wire",
-      "feedSource": "Xbox Wire",
-      "summary": "Hello aspiring shopkeepers!I’m Mateusz Domański, game developer of Fell & Sell and a proud member of Venturing Shopkeepers guild. Since a kid I always wanted…",
-      "category": "Entertainment",
-      "published": "2026-12-17T19:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Fell & Sell’s Console Release Brings Player-Driven Updates and More",
-          "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release/",
-          "source": "Xbox Wire",
-          "feedSource": "Xbox Wire",
-          "summary": "Hello aspiring shopkeepers!I’m Mateusz Domański, game developer of Fell & Sell and a proud member of Venturing Shopkeepers guild. Since a kid I always wanted…",
-          "category": "Entertainment",
-          "published": "2026-12-17T19:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "brings console driven fell player sell"
     },
     {
       "title": "Moog to Provide Cruise Stage Thrusters for NASA’s SkyFall Mars Mission",
@@ -2181,6 +2195,28 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "source": "NVIDIA",
+      "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-08T16:12:03+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+          "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+          "source": "NVIDIA",
+          "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-08T16:12:03+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "GDP by County and Personal Income by County, 2025",

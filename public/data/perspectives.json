@@ -31,6 +31,17 @@
         "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/"
       }
     ],
+    "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/": [
+      {
+        "author": "Austin Lyons",
+        "published": "2026-12-15T23:33:44+00:00",
+        "source": "Chipstrat",
+        "subject": "Nvidia",
+        "subtitle": "How much of Nvidia's run came from industry tailwinds, and why those tailwinds are fading",
+        "title": "Peak Nvidia?",
+        "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
+      }
+    ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
         "author": "",
@@ -135,6 +146,17 @@
         "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
       }
     ],
+    "https://openai.com/index/chatgpt-financial-services-updates": [
+      {
+        "author": "Alberto Romero",
+        "published": "2026-12-15T17:47:02+00:00",
+        "source": "The Algorithmic Bridge",
+        "subject": "ChatGPT",
+        "subtitle": "The diminishing returns of intelligence",
+        "title": "Why Making ChatGPT 1,000x Smarter Won’t Solve OpenAI’s Problems",
+        "url": "https://www.thealgorithmicbridge.com/p/why-making-chatgpt-1000x-smarter"
+      }
+    ],
     "https://openai.com/index/human-oversight-of-ai-research": [
       {
         "author": "Latent.Space",
@@ -215,17 +237,6 @@
         "subtitle": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
         "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
         "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack"
-      }
-    ],
-    "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html": [
-      {
-        "author": "Microsoft Security Research",
-        "published": "2026-12-14T18:45:07+00:00",
-        "source": "Microsoft Security Blog",
-        "subject": "Software supply chains",
-        "subtitle": "",
-        "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
-        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
       }
     ],
     "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html": [
@@ -363,7 +374,16 @@
         "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
       }
     ],
-    "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/": [
+    "https://www.space.com/space-exploration/artemis/nasa-looks-to-legendary-apollo-director-gene-kranz-for-advice-on-moon-base-command-and-control": [
+      {
+        "author": "Douglas Gorman",
+        "published": "2026-12-18T01:29:56+00:00",
+        "source": "Payload",
+        "subject": "Moon base",
+        "subtitle": "",
+        "title": "NASA Shares Details of its Moon Base Buildout Plan",
+        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
+      },
       {
         "author": "",
         "published": "2026-12-18T15:00:00+00:00",
@@ -372,28 +392,10 @@
         "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
         "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
         "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
-      },
-      {
-        "author": "Douglas Gorman",
-        "published": "2026-12-18T01:29:56+00:00",
-        "source": "Payload",
-        "subject": "Lunar exploration",
-        "subtitle": "",
-        "title": "NASA Shares Details of its Moon Base Buildout Plan",
-        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
       }
     ],
     "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video": [
       {
-        "author": "Justin Davenport",
-        "published": "2026-12-22T05:26:53+00:00",
-        "source": "NASASpaceflight",
-        "subject": "International Space Station",
-        "subtitle": "",
-        "title": "International Space Station down to one coolant loop after failure",
-        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
-      },
-      {
         "author": "Eric Berger",
         "published": "2026-12-14T20:12:41+00:00",
         "source": "Ars Technica Space",
@@ -401,19 +403,19 @@
         "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
         "title": "The looming shortage of astronaut transportation is no longer theoretical",
         "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
+      },
+      {
+        "author": "Justin Davenport",
+        "published": "2026-12-22T05:26:53+00:00",
+        "source": "NASASpaceflight",
+        "subject": "International Space Station",
+        "subtitle": "",
+        "title": "International Space Station down to one coolant loop after failure",
+        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
       }
     ],
     "https://www.space.com/space-exploration/international-space-station/nasa-working-to-fix-faulty-cooling-unit-on-the-international-space-station": [
       {
-        "author": "Justin Davenport",
-        "published": "2026-12-22T05:26:53+00:00",
-        "source": "NASASpaceflight",
-        "subject": "International Space Station",
-        "subtitle": "",
-        "title": "International Space Station down to one coolant loop after failure",
-        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
-      },
-      {
         "author": "Eric Berger",
         "published": "2026-12-14T20:12:41+00:00",
         "source": "Ars Technica Space",
@@ -421,6 +423,15 @@
         "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
         "title": "The looming shortage of astronaut transportation is no longer theoretical",
         "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
+      },
+      {
+        "author": "Justin Davenport",
+        "published": "2026-12-22T05:26:53+00:00",
+        "source": "NASASpaceflight",
+        "subject": "International Space Station",
+        "subtitle": "",
+        "title": "International Space Station down to one coolant loop after failure",
+        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
       }
     ],
     "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase": [
@@ -435,23 +446,12 @@
       },
       {
         "author": "Alan Boyle",
-        "published": "2026-12-21T20:35:00+00:00",
+        "published": "2026-12-21T22:30:00+00:00",
         "source": "Universe Today",
         "subject": "Starship",
         "subtitle": "With a dramatic launch-pad grab, SpaceX took the first step toward what it hopes will be the first double recovery of its Super Heavy booster and Starship upper stage.",
         "title": "SpaceX Catches Starship Booster, Setting Stage for a Rocket Milestone",
         "url": "https://www.universetoday.com/articles/spacex-catches-starship-booster-setting-stage-for-a-rocket-milestone"
-      }
-    ],
-    "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/": [
-      {
-        "author": "Azeem Azhar",
-        "published": "2026-12-19T11:21:42+00:00",
-        "source": "Exponential View",
-        "subject": "AI in science",
-        "subtitle": "Science has become harder and more expensive. AI could change that – and how we understand the world",
-        "title": "AI in science: oracle or telescope?",
-        "url": "https://www.exponentialview.co/p/fourth-era-science-ai"
       }
     ],
     "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/": [
