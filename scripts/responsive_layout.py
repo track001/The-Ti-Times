@@ -1068,12 +1068,17 @@ def check_meadow_phone(browser,url,width):
         for i in range(17):
             scene=field.get_attribute("data-scene")
             seen.add(scene)
+            assert skip.locator("small").inner_text().strip(),scene
             expect(field.locator(".meadow-dog")).to_have_count(2)
             expect(field.locator(".buddy-bag")).to_have_count(2)
             if scene in ["catch","balance","squish"]:
                 expect(field.locator(".meadow-shared-ducky")).to_be_visible()
             if scene=="rest":
-                expect(field.locator(".pillow-pup")).to_be_visible()
+                expect(field.locator(".meadow-dog[data-scene=pause]")).to_have_count(2)
+                p.wait_for_timeout(1100)
+                a,b=[d.bounding_box() for d in field.locator(".meadow-dog").all()]
+                assert a["x"]+a["width"] < b["x"], (a,b)
+                assert skip.locator("small").inner_text() in ("Resting","Cleanup")
             if scene=="hug":
                 expect(field.locator(".flop")).to_have_count(2)
                 expect(field.locator(".park-body")).to_have_count(2)
@@ -1103,7 +1108,23 @@ def check_meadow_phone(browser,url,width):
                 expect(field.locator(".meadow-dog-snow .dog-smile")).to_be_visible()
             assert field.evaluate("""e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.meadow-tools button')].every(b=>{const q=b.getBoundingClientRect();return q.left>=r.left-1&&q.right<=r.right+1})}"""), scene
             p.wait_for_timeout(115)
-            skip.tap()
+            if scene=="bench":
+                p.evaluate("()=>{window.savedRandom=Math.random;Math.random=()=>0.12}")
+                try:
+                    skip.tap()
+                    expect(skip.locator("small")).to_have_text("Cleanup")
+                    bag=field.locator(".tidy-bag")
+                    expect(bag).to_be_attached()
+                finally:
+                    p.evaluate("()=>{Math.random=window.savedRandom;delete window.savedRandom}")
+                p.wait_for_timeout(5450)
+                assert bag.evaluate("""e=>{
+                    const r=e.getBoundingClientRect(), dog=document.querySelector('.meadow-dog-honey .dog-rig').getBoundingClientRect();
+                    return getComputedStyle(e).opacity>0.8 && r.right<dog.left
+                }""")
+                print("PASS clear view of green bag during cleanup",width,flush=True)
+            else:
+                skip.tap()
         assert len(seen)>=15,seen
         season.select_option("fall")
         for kind in range(5):

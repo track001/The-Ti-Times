@@ -64,7 +64,7 @@
 .howie[data-action=lick]{left:calc(63% - var(--w)*.8);z-index:3}
 .howie[data-action=lick] .howie-tongue{animation:how-lap .38s 2.4s 6;scale:1.4}
 .ti-puppy-meadow:has(.howie[data-action=lick]) .meadow-duck-shore .meadow-duck:first-child{animation:none;transform:scaleX(-1);left:0!important}
-.howie[data-action=cleanup]{left:calc(47% - 8px)}
+.howie[data-action=cleanup]{left:calc(40% - 8px)}
 .howie[data-action=cleanup] svg{animation:move-over 8.8s both}
 @keyframes move-over{32%{transform:none}49%,100%{transform:translateX(46px)}}
 .tidy-pile,.tidy-bag{position:absolute;bottom:2px;left:2px;width:13px;height:8px;border-radius:70% 70% 40% 40%;background:#704732;animation:tidy 8.8s both}
@@ -72,9 +72,9 @@
 @keyframes tidy{0%,31%,63%,100%{opacity:0}34%,61%{opacity:1}}
 .tidy-bag{width:16px;height:18px;background:#6cb779;border:1px solid #174833;animation:pick-up 8.8s both}
 .tidy-bag:before{content:'';position:absolute;width:8px;height:7px;left:2px;top:-7px;border:2px solid #6cb779;border-radius:60%}
-@keyframes pick-up{0%,41%,100%{opacity:0;transform:translate(-17px,-35px)}48%,80%{opacity:1;transform:translate(-17px,-35px)}60%,66%{opacity:1;transform:none}}
+@keyframes pick-up{0%,41%,100%{opacity:0;transform:translate(-23px,-28px)}48%,80%{opacity:1;transform:translate(-23px,-28px)}60%,66%{opacity:1;transform:none}}
 .ti-puppy-meadow:has(.howie[data-action=cleanup]) .meadow-dog-snow .dog-rig{animation:scoop 8.8s both}
-@keyframes scoop{45%,81%{transform:none}61%,65%{transform:translate(13px,25px) rotate(32deg)}}
+@keyframes scoop{45%,81%{transform:none}61%,65%{transform:translate(27px,8px) rotate(24deg)}}
 @media(max-width:600px){.howie[data-action=berry][data-sando=true]{left:calc(43% + 41px)}.howie[data-action=berry]{left:calc(43% + 45px)}}
 .ti-puppy-meadow:has(.howie[data-action=ride]) .meadow-pond .meadow-duck[data-baby=true]{animation:meet-howie 10.5s both}
 @keyframes meet-howie{0%,100%{opacity:1}23%,96%{opacity:1;left:3%;top:18px}26%,95%{opacity:0;left:3%;top:18px}}
@@ -88,3 +88,6 @@
 .howie[data-action=chew] .howie-sniff{animation:munch .625s 24 ease-in-out}
 @keyframes munch{0%,100%{transform:translateY(1px)}40%{transform:translateY(6px) rotate(7deg)}72%{transform:translateY(-1px) rotate(-3deg)}}
 }
+
+.ti-puppy-meadow:has(.howie[data-action=cleanup]) .meadow-dog-snow .dog-arm-right{animation:reach-bag 8.8s both;transform-origin:50% 10%}
+@keyframes reach-bag{45%,81%{rotate:0deg}60%,66%{rotate:-48deg;scale:1 1.22}}

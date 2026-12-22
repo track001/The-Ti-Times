@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react'
 import './howie.css'
 
 const stops=[['wander',5500],['sniff',4200],['lap',5200],['watch',3900],['play',3900],['watch',2800],['home',6400],['sit',7200],['ride',10500],['lick',5200],['home',4700]]
-export default function Howie({snack,frozen,spill,reduced,scene,season,weather,sandwich}){
+export default function Howie({onCleanup,snack,frozen,spill,reduced,scene,season,weather,sandwich}){
  const [i,step]=useState(0)
  useEffect(()=>{
   if(reduced||spill||snack)return
@@ -20,8 +20,9 @@ export default function Howie({snack,frozen,spill,reduced,scene,season,weather,s
    if(pick){last.current=now;const t=setTimeout(()=>setCleanup(false),8800);return()=>clearTimeout(t)}
  },[scene,reduced])
  const sleeping=scene==='nap',bed=sleeping||scene==='camp'
- const action=bed?'bed':snack?'chew':reduced?'sit':spill?'berry':scene==='rainhold'?'warm':scene==='rainplay'?'splash':cleanup?'cleanup':scene==='ducks'?'sit':frozen?(i%2?'sit':'wander'):stops[i][0]
- return <div className="howie" data-sando={sandwich} data-action={action} role="img" aria-label="Howie, a little beige Shorkie">
+ const action=bed?'bed':snack?'chew':reduced?'sit':spill?'berry':scene==='rainhold'?'warm':scene==='rainplay'?'splash':cleanup&&scene==='rest'?'cleanup':scene==='ducks'?'sit':frozen?(i%2?'sit':'wander'):stops[i][0]
+ useEffect(()=>{onCleanup(action==='cleanup')},[action,onCleanup])
+ return <div className="howie"  data-sando={sandwich} data-action={action} role="img" aria-label="Howie, a little beige Shorkie">
  {bed&&<span className="heated-bed"><i/><i/><i/></span>}
  <svg viewBox="0 0 100 85" stroke="#533e35" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="#dec19b">
  <ellipse cx="50" cy="79" rx="33" ry="4" stroke="none" fill="#37201933"/>
