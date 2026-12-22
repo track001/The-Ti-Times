@@ -26,3 +26,12 @@ test('descriptions stay about food even for five-star visits',()=>{
  }
  assert.equal(pitch({name:'Example'})[1],'')
 })
+test('individual food and room notes take priority without scripted plans',()=>{
+ const food_note='Hand rolls at a small counter.'
+ for(const place of [{food_note},{visit:{food_note}}]){
+  assert.deepEqual(pitch(place,[{rating:5,favorite_dishes:'rolls'}]),['',food_note])
+ }
+ for(const cuisine of ['Vietnamese','Tea','French','Pizza','Omakase list','Coffee','Bakery']){
+  assert.doesNotMatch(pitch({name:'Example',cuisine}).join(' '),/\b(we|you|your|our|let|picture|imagine|contest)\b/i)
+ }
+})
