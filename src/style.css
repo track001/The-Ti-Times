@@ -1804,7 +1804,7 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 @media(max-width:500px){dialog.home-glass .home-fields:not([hidden]){grid-template-columns:minmax(0,1fr)}}
 
 /* Compact instructional guidance matches the page's small supporting text. */
-.edition-app details.section-guide,.edition-app details.section-guide :is(p,h3,h4,summary,a,li,small){font-size:13px!important;line-height:1.5!important}
-.edition-app details.section-guide :is(h3,h4){margin:8px 0 3px!important;font-weight:650}
-.edition-app details.section-guide p{margin:3px 0 8px!important}
-.edition-app details.section-guide details{padding:6px 8px!important;margin:6px 0 2px!important}
+.app details.section-guide,.app details.section-guide :is(p,h3,h4,summary,a,li,small){font-size:13px!important;line-height:1.5!important}
+.app details.section-guide :is(h3,h4){margin:8px 0 3px!important;font-weight:650}
+.app details.section-guide p{margin:3px 0 8px!important}
+.app details.section-guide details{padding:6px 8px!important;margin:6px 0 2px!important}
