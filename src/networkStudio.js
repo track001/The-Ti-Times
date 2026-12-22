@@ -1,3 +1,124 @@
+import {accountStorage,accountReady,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
+
+const studyKey='ti-study-path-v1', progressKey=studyKey+'-progress'
+function studyRecord(key){
+ try{return JSON.parse(accountStorage.getItem(key)||'null')}catch{return null}
+}
+function studyAccess(){
+ const {user,diningOnly}=getAccountSnapshot()
+ return accountReady()&&!diningOnly&&user?.id
+}
+function updateStudy(p,i,correct,review,now){
+ const old=p.scores[i]||{}
+ const credit=correct&&review&&old.due&&now>=old.due
+ const reviews=(old.reviews||0)+(credit?1:0)
+ const due=correct?(!old.done||credit?now+[1,3,7,14][Math.min(3,reviews)]*86400000:old.due):old.due
+ return {at:i,scores:{...p.scores,[i]:{done:!!(correct||old.done),attempts:(old.attempts||0)+1,reviews,due}}}
+}
+function attachStudy(host){
+ let current
+ function refresh(){
+  const id=studyAccess()
+  if(current===id)return
+  current=id
+  host.onclick=null
+  host.replaceChildren()
+  if(id)mountStudy(host)
+ }
+ refresh()
+ return subscribeAccount(refresh)
+}
+function mountStudy(host){
+ const course=studyRecord(studyKey)
+ if(!course?.owner||studyAccess()!==course.owner||!Array.isArray(course.lessons)||!course.lessons.length)return
+ const lessons=course.lessons, total=lessons.length
+ let p=studyRecord(progressKey)
+ if(!p?.scores||!Number.isInteger(p.at)||!lessons[p.at])p={at:0,scores:{}}
+ let review=false,answer=null,saving=false,failed=null
+ const $=s=>host.querySelector(s)
+ const btn=(cmd,title,attr='')=>`<button type="button" data-study="${cmd}" ${attr}>${esc(title)}</button>`
+ function render(){
+  if(studyAccess()!==course.owner){host.replaceChildren();return}
+  const i=p.at
+  const [title,idea,analogy,visual,depth,cue,question,choices,key,praise,hint,practice]=lessons[i]
+  const done=lessons.filter((_,j)=>p.scores[j]?.done).length
+  const due=lessons.map((_,j)=>j).filter(j=>p.scores[j]?.due<=Date.now())
+  const recalled=lessons.filter((_,j)=>p.scores[j]?.reviews>0).length
+  const good=answer===key
+  const next=lessons.findIndex((_,j)=>!p.scores[j]?.done)
+  const open=$('details')?.open||false
+  const expanded=!review||good
+  host.innerHTML=`<style>
+  .study{padding:15px;margin:15px 0;border:1px solid #ffffff30;border-radius:18px;background:radial-gradient(ellipse at 10% 0,#45457655,transparent 65%),#191b2b;overflow-wrap:anywhere}
+  .study>summary{font:22px Georgia;color:#ffbfcb}.study .row,.study h3,.study details{margin:10px 0}
+  .study progress{width:100%;height:10px;accent-color:#7fe7d6}
+  .study .picture{display:flex;align-items:center;margin:14px 0;gap:6px}
+  .study .picture span{border:1px solid currentColor;border-radius:14px;padding:12px 6px;text-align:center;flex:1;min-width:0}
+  .study .picture i{height:1px;width:5%;background:#c7bbff}
+  .study .quiz{background:#101422;border-radius:16px;padding:14px;margin:12px 0}
+  .study .quiz button{display:block;width:100%;text-align:left;margin-top:7px}
+  .study a{color:#91dafa}.study select{width:100%}
+  .study button{white-space:normal}
+  @container(max-width:520px){.study .picture{flex-direction:column}.study .picture span{width:100%}.study .picture i{height:10px;width:1px}}
+  </style><details class="study" ${open?'open':''}><summary>${esc(course.title)} · ${done}/${total}</summary>
+  <small>Private study · 3 to 5 minutes</small><p>${esc(course.intro)}</p>
+  <progress aria-label="Lessons passed" value="${done}" max="${total}"></progress>
+  <p>${done} passed · ${recalled} recalled on a later day · ${due.length} due for review</p>
+  <div class="row">${due.length?btn('due','Review one now'):''}${btn('toggle',review?'Read the lesson':'Try from memory')}${btn('lab','Open Mission Lab')}</div>
+  <select aria-label="Choose a lesson">${lessons.map(([name],j)=>`<option value="${j}" ${i===j?'selected':''}>${j+1}. ${esc(name)}${p.scores[j]?.done?' · Passed':''}</option>`).join('')}</select>
+  <h3 tabindex="-1">${esc(title)}</h3>
+  ${expanded?`<p>${esc(idea)}</p><div class="picture">${visual.map((v,n)=>`<span style="color:${palette[n]}">${esc(v)}</span>`).join('<i></i>')}</div>
+  <p><b>Picture it.</b> ${esc(analogy)}</p><details><summary>Go deeper</summary><p>${esc(depth)}</p></details>
+  <p style="color:#ffd180">${esc(cue)}</p>`:'<p>Try recalling the idea first. You can reopen the lesson whenever you like.</p>'}
+  <div class="quiz"><b>${esc(question)}</b>
+  ${choices.map((_,j)=>{const k=(j+(review?1:0))%choices.length;return btn('a'+k,choices[k],`aria-pressed="${answer===k}" ${good?'disabled':''}`)}).join('')}
+  <p role="status" tabindex="-1" style="color:${good?palette[0]:palette[4]}">${answer===null?'':esc(good?praise:hint)}</p></div>
+  ${expanded?`<p><b>Teach it back.</b> ${esc(practice)}</p>`:''}
+  ${done===total?'<p>You completed every knowledge check. Try explaining a new scenario without the cards.</p>':''}
+  <div class="row">${i?btn('prev','Previous'):''}${next>=0&&next!==i?btn('next','Continue to lesson '+(next+1),'class="primary"'):i<total-1?btn('step','Next lesson'):''}</div>
+  <p aria-live="polite" class="sync">${failed?'Progress could not be saved. '+btn('retry','Retry save'):saving?'Saving…':'Progress syncs to your account. Reviews unlock after 1, 3, 7, and then 14 days. Missed days cost nothing.'}</p>
+  <details><summary>Public references</summary>${course.sources.filter(([,url])=>/^https:\/\/(www\.jcs|api\.army)\.mil\//.test(url)).map(([name,url])=>`<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></p>`).join('')}</details>
+  <details><summary>${esc(course.future)}</summary>${course.plan.map(v=>'<p>'+esc(v)+'</p>').join('')}</details></details>`
+  for(const el of host.querySelectorAll('select,button'))if(saving||failed&&el.dataset.study!=='retry')el.disabled=true
+  $('select').onchange=e=>move(+e.target.value,false)
+ }
+ async function persist(value){
+  if(saving||studyAccess()!==course.owner)return
+  saving=true;failed=null;render()
+  const ok=await accountStorage.setItem(progressKey,JSON.stringify(value)).catch(()=>false)
+  if(!host.isConnected||studyAccess()!==course.owner)return
+  saving=false
+  if(ok)p=value
+  else failed=value
+  render()
+  $(failed?'.sync button':answer===null?'h3':'[role=status]')?.focus({preventScroll:true})
+ }
+ function move(at,mode){
+  answer=null;review=mode
+  if(at===p.at)render()
+  else persist({...p,at})
+ }
+ host.onclick=e=>{
+  e.stopPropagation()
+  const cmd=e.target.closest('button')?.dataset.study
+  if(!cmd||saving||studyAccess()!==course.owner)return
+  if(cmd==='retry')return persist(failed)
+  if(cmd==='lab'){
+   const panel=host.getRootNode().querySelector('#missionPanel')
+   panel.open=true;panel.scrollIntoView({block:'start'});return
+  }
+  if(cmd==='toggle')return move(p.at,!review)
+  if(cmd==='due')return move(Math.max(0,lessons.findIndex((_,j)=>p.scores[j]?.due<=Date.now())),true)
+  if(cmd==='next')return move(lessons.findIndex((_,j)=>!p.scores[j]?.done),false)
+  if(cmd==='prev'||cmd==='step')return move(p.at+(cmd==='prev'?-1:1),false)
+  if(/^a[0-2]$/.test(cmd)){
+   answer=+cmd[1]
+   persist(updateStudy(p,p.at,answer===lessons[p.at][8],review,Date.now()))
+  }
+ }
+ render()
+}
+
 // An intentionally small, undirected forwarding model with explicit endpoint roles.
 const palette=['#7fe7d6','#94b7ff','#caabff','#ff9eb0','#ffd180','#97e5a4','#8adaff']
 const types=[
@@ -110,12 +231,13 @@ footer{margin-top:14px;color:#bbbfd9;font-size:12px}.empty{position:absolute;ins
 `
 class NetworkStudio extends HTMLElement{
  constructor(){super();this.ui=this.attachShadow({mode:'open'})}
- disconnectedCallback(){clearTimeout(this.timer);this.observer?.disconnect()}
+ disconnectedCallback(){this.stopStudy?.();clearTimeout(this.timer);this.observer?.disconnect()}
  connectedCallback(){
  const ui=this.ui,$=q=>ui.querySelector(q)
  ui.innerHTML=`<style>${style}</style><section aria-label="Network studio">
  <header><div><small>Learning · Interactive lab</small><h2>Network studio</h2></div>
  <div class="row"><button id="sample">Starter network</button><button id="blank">Blank canvas</button><button id="undo">Undo</button></div></header>
+ <div id="personalStudy"></div>
  <p>Drag a device onto the grid or tap to add it. Select a device to explore how it works.</p>
  <div class="tray">${types.map(([name],i)=>`<button data-add="${i}" aria-label="Add ${name}" style="--ink:${palette[i]}">${icon(i)}${name}</button>`).join('')}</div>
  <div class="tools"><button id="wire">Connect</button><button id="fault">Try an outage</button><button id="fix">Repair all</button><span class="muted" id="count"></span></div>
@@ -484,6 +606,7 @@ class NetworkStudio extends HTMLElement{
   edit(()=>Object.assign(n,position(r.left+r.width/2+dir[0]*10,r.top+r.height/2+dir[1]*10)),'Device moved.')
   board.querySelector('[data-id="'+n.id+'"]').focus({preventScroll:true})
  }
+ this.stopStudy=attachStudy($('#personalStudy'))
  this.observer=new ResizeObserver(()=>{if(board.clientWidth!==oldWidth){oldWidth=board.clientWidth;draw();lab.drawLines?.()}})
  this.observer.observe(board)
  render('Select a line to inspect it. Mint tracks the packet path. Pink dashes mark a broken link.')
