@@ -1754,3 +1754,8 @@ body:has(> .ti-art-background){isolation:isolate;background:#100e16}
 
 .app .hero .hero-content{width:100%;max-width:none}.hero-content{width:100%;max-width:none}.masthead-quicklinks{display:flex;flex-wrap:wrap;overflow:visible}.streaming-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.streaming-subnav button[aria-pressed=true]{border-color:#d7abc7;box-shadow:0 0 12px #d7abc740}
 .lab-recall-list button{justify-items:start;justify-content:stretch;align-content:start;padding:12px 15px;min-height:0;width:100%;text-align:left}.lab-recall-list button>strong,.lab-recall-list button>span{width:100%;text-align:left;margin:0}.lab-study-grid{align-items:start}.climb-career-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;align-items:start}.climb-career-compare>article{padding:16px;background:rgba(20,24,31,.9);border:1px solid rgba(180,200,183,.25);border-radius:12px;min-width:0}.climb-career-compare h4{margin:0 0 8px;color:#b9d6ad}.climb-career-compare p{margin:7px 0}.climb-career-compare details{margin-top:10px}.climb-career-compare .career-card{margin-top:8px}
+
+/* Keep technical inventory text inside narrow grid tracks. */
+main[data-topic="Technical Overview"] .tech-node { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+main[data-topic="Technical Overview"] .tech-node > * { min-width: 0; overflow-wrap: anywhere; }
+main[data-topic="Systems Engineering"] input[type="range"] { box-sizing: border-box; margin-inline: 0; max-width: 100%; }

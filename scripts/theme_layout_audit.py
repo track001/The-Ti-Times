@@ -100,6 +100,9 @@ def main():
                 page.locator("main[data-topic]").wait_for()
                 for theme in themes:
                     try:
+                        # My Desk deliberately hides the primary navigation. Start from the public home each time.
+                        page.goto(url,wait_until="domcontentloaded")
+                        page.locator("main[data-topic]").wait_for()
                         navigate(page,"Feed" if TI else "Overview")
                         set_theme(page,theme)
                     except Exception as exc:
