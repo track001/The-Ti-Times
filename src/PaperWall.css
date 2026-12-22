@@ -1,0 +1,11 @@
+.paper-wall textarea{display:block;width:100%;min-height:4rem;resize:vertical;padding:.65rem;box-sizing:border-box;background:#101623;color:#fff;border:1px solid #99b5cb70;border-radius:10px;margin:.45rem 0}
+.paper-wall article,.wall-compose{min-width:0;background:#101623d9;border:1px solid #aecce337;border-radius:16px;padding:12px}
+.paper-wall p{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper-wall button{margin:3px 2px;font-size:.88rem}
+.paper-wall button:is(:hover,:focus-visible,[aria-pressed=true]){color:#ffe1ac;border-color:#edca91;box-shadow:0 0 12px #e6bc7836}
+.paper-wall .wall-actions,.paper-wall footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:9px 0}
+.paper-wall footer{padding:10px 0 0;border-top:1px solid #aecce330;font-size:.82rem;color:#d0dbeb;gap:7px;text-align:left}
+.paper-wall footer img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.paper-wall time{font-size:.76rem}
+.paper-wall small{display:block;padding:5px}
+.paper-wall .wb-gallery-preview img{width:100%;height:auto;display:block}

@@ -1,3 +1,4 @@
+import PaperWall,{PersonalNote} from './PaperWall.jsx'
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {subscribeAccount,getAccountSnapshot,signInForWhiteboard,listWhiteboardGallery,saveWhiteboardDrawing,loadWhiteboardDrawing,deleteWhiteboardDrawing} from './accountStorage.js';
@@ -5,6 +6,7 @@ import {gallerySnapshot,galleryDate,galleryPage,appendGalleryPage,GALLERY_PAGE_S
 import {drawingFileName} from './whiteboardLogic.js';
 
 export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,guestAvailable,onRestoreGuest,actionTarget,feedbackTarget}){
+ const [version,refresh]=useState(0)
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot),owner=auth.user?.id;
  const [items,setItems]=useState([]),[more,setMore]=useState(false),[offset,setOffset]=useState(0),[loading,setLoading]=useState(false),[ready,setReady]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false),[status,setStatus]=useState(''),[selected,setSelected]=useState(null);
  const [saveFeedback,setSaveFeedback]=useState(null);
@@ -72,7 +74,7 @@ export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,gue
   {actionTarget&&createPortal(galleryAction,actionTarget)}
   {feedbackTarget&&createPortal(feedback,feedbackTarget)}
   <section className="wb-gallery" aria-label="My sketch gallery">
-  <div className="wb-gallery-head"><div><h3>My sketch gallery</h3><p>{owner?'Your saved drawings, newest first.':'Sign in using Save to gallery above to keep your drawings in a private gallery.'}</p></div></div>
+  <div className="wb-gallery-head"><div><h3>My sketch gallery</h3><p>{owner?'Private. Open a sketch to add a note or post a copy.':'Sign in using Save to gallery above to keep your drawings in a private gallery.'}</p></div></div>
   {status&&<p className="wb-status" role="status">{status}</p>}
   {error&&<p className="wb-gallery-error" role="alert">{error} {owner&&<button type="button" disabled={loading||busy} onClick={()=>reload()}>Refresh gallery</button>}</p>}
   {owner&&loading&&!ready&&<p className="wb-gallery-empty" role="status">Loading gallery…</p>}
@@ -87,8 +89,10 @@ export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,gue
   {selected&&<dialog ref={dialog} className="wb-gallery-dialog" onClose={close} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}><div className="wb-gallery-detail">
    <div className="wb-gallery-head"><h3>{galleryDate(selected.created_at)}</h3><button type="button" aria-label="Close drawing" onClick={()=>dialog.current.close()}>Close</button></div>
    <img src={selected.image_png} alt="Saved drawing at full resolution"/>
+   <PersonalNote entry={selected.id} refresh={()=>refresh(v=>v+1)}/>
    <div className="wb-gallery-detail-actions"><button type="button" onClick={copySaved}>Copy image</button><a className="wb-download" href={selected.image_png} download={drawingFileName(new Date(selected.created_at))}>Download PNG</a></div>
    {status&&<p role="status" className="wb-status">{status}</p>}
   </div></dialog>}
- </section></>;
+ </section>
+ <PaperWall {...{canvasRef,visible,hasActiveStroke,version}}/></>;
 }

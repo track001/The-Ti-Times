@@ -122,7 +122,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/paper_competition_reader'&&path!=='/rest/v1/rpc/competition_readonly_rows'&&!(method==='GET'&&path.startsWith('/rest/v1/newspaper_shared_competitions?'))&&path!=='/rest/v1/rpc/newspaper_help_replies'&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has access to shared lists only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/paper_competition_reader'&&path!=='/rest/v1/rpc/competition_readonly_rows'&&!(method==='GET'&&path.startsWith('/rest/v1/newspaper_shared_competitions?'))&&path!=='/rest/v1/rpc/newspaper_board'&&path!=='/rest/v1/rpc/newspaper_help_replies'&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has access to shared lists only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -381,6 +381,15 @@ export const saveDiningRating=(place_key,rating,notes,favorite_dishes)=>{const u
 function limited(){try{const x=JSON.parse(sessionStorage.getItem(STORE+':help'));return expiry(x.access_token)>Date.now()?x:null}catch{return null}}
 export function helpUser(){return snapshot.user?session?.user:limited()?.user}
 export function forgetHelp(){sessionStorage.removeItem(STORE+':help');location.reload()}
+export async function boardCall(action,args={}){
+ const path='/rest/v1/rpc/newspaper_board',body={...args,action,paper_id:SITE}
+ const generation=epoch
+ if(!helpUser())throw Error('Sign in first')
+ const result=await (snapshot.user?request(path,'POST',body):raw(path,'POST',body,limited()?.access_token))
+ if(generation!==epoch||!helpUser())throw Error('Session changed')
+ return result
+}
+
 export function helpReplies(operation,item=null,edition=SITE,reply=null){
  const path='/rest/v1/rpc/newspaper_help_replies',body={operation,item,edition,reply}
  if(!helpUser())throw Error('Sign in first')
