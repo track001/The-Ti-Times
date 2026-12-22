@@ -2,18 +2,190 @@ import React,{useState,useRef,useEffect} from 'react';
 import {Field,Actions,Status,FileInput,Copy,useTask} from './Common.jsx';
 import {password,UNITS,convertUnits,download,checkFile,stem,latexDocument} from './logic.js';
 import DOMPurify from 'dompurify';
-import {diffLines} from 'diff';
+import {diffLines,diffWordsWithSpace} from 'diff';
 import {marked} from 'marked';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import {pdfExtract,loadPDF} from './pdf.js';
 
-export function PasswordTool(){const [length,L]=useState(24),[sets,S]=useState([true,true,true,true]),[out,O]=useState(''),task=useTask();const groups=['abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ','0123456789','!@#$%^&*()-_=+[]{}:;,.?'];return <><p className="tb-muted">Cryptographically random generation on your device. Passwords are not stored or sent anywhere.</p><Field label="Length"><input type="number" min="8" max="128" value={length} onChange={e=>L(+e.target.value)}/></Field>{['Lowercase','Uppercase','Numbers','Symbols'].map((n,i)=><label className="tb-check" key={n}><input type="checkbox" checked={sets[i]} onChange={e=>S(s=>s.map((v,j)=>j===i?e.target.checked:v))}/>{n}</label>)}<Actions><button onClick={()=>task.run(()=>O(password(length,groups.filter((_,i)=>sets[i]).join(''))))}>Generate password</button><Copy value={out}/></Actions><Field label="Generated password"><input className="tb-code" readOnly value={out} autoComplete="off"/></Field><Status error={task.error}>{task.message}</Status></>}
-export function JSONTool(){const [value,V]=useState(''),task=useTask();const format=min=>task.run(status=>{const parsed=JSON.parse(value);V(JSON.stringify(parsed,null,min?0:2));status('Valid JSON.')});return <><FileInput label="Open JSON file" accept=".json,application/json" onChange={f=>f.length&&task.run(async()=>V(await checkFile(f[0],2e6).text()))}/><Field label="JSON"><textarea className="tb-code" rows={12} value={value} onChange={e=>V(e.target.value)} placeholder='{"key":"value"}'/></Field><Actions><button onClick={()=>format(false)}>Validate and format</button><button onClick={()=>format(true)}>Minify</button><Copy value={value}/><button disabled={!value} onClick={()=>task.run(()=>{JSON.parse(value);download(value,'formatted.json','application/json')})}>Download JSON</button></Actions><Status error={task.error}>{task.message}</Status></>}
+export function PasswordTool(){const [length,L]=useState(24),[sets,S]=useState([true,true,true,true]),[out,O]=useState(''),task=useTask();const groups=['abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ','0123456789','!@#$%^&*()-_=+[]{}:;,.?'];return <><section className="lab-tip">
+<strong>Bitwarden · generate, save, and autofill</strong>
+<p>Use a different secret for each login. Bitwarden can keep those secrets in an encrypted vault. This newspaper cannot open your vault.</p>
+<Actions><a className="lab-brand" href="https://bitwarden.com/password-generator/" target="_blank" rel="noreferrer">Open Bitwarden generator</a>
+<a href="https://bitwarden.com/help/getting-started-browserext/" target="_blank" rel="noreferrer">Extension setup</a></Actions>
+<div className="lab-steps">
+<div><b>01 · Set up</b><p>Install the official extension, create or sign in to your account, and pin it. Choose a unique master passphrase. Enable two-step login and store your recovery code offline.</p></div>
+<div><b>02 · Choose</b><p>In Generator, choose Password for a login you autofill. For a secret you type often, choose Passphrase and generate several random words. A passphrase is a secret. Encryption protects it inside the vault.</p></div>
+<div><b>03 · Save and test</b><p>On the correct website, create a login in the extension. Generate the secret, finish changing it on the website, and save the matching login. Check the domain before autofilling.</p></div>
+</div><a href="https://bitwarden.com/help/generator/" target="_blank" rel="noreferrer">Bitwarden generator guide</a></section>
+<h4>Quick local generator</h4><p className="tb-small">This independent option works without a vault account. Copying places the secret on your clipboard. Save it in a password manager before leaving.</p><p className="tb-muted">Cryptographically random generation on your device. Passwords are not stored or sent anywhere.</p><Field label="Length"><input type="number" min="8" max="128" value={length} onChange={e=>L(+e.target.value)}/></Field>{['Lowercase','Uppercase','Numbers','Symbols'].map((n,i)=><label className="tb-check" key={n}><input type="checkbox" checked={sets[i]} onChange={e=>S(s=>s.map((v,j)=>j===i?e.target.checked:v))}/>{n}</label>)}<Actions><button onClick={()=>task.run(()=>O(password(length,groups.filter((_,i)=>sets[i]).join(''))))}>Generate password</button><Copy value={out}/></Actions><Field label="Generated password"><input className="tb-code" readOnly value={out} autoComplete="off"/></Field><Status error={task.error}>{task.message}</Status></>}
+// Keep literal numbers, escaped strings, and key order intact.
+function jsonLayout(value,spaces){
+ JSON.parse(value);
+ const tokens=value.match(/"(?:[^"\\]|\\.)*"|[{}\[\],:]|[^\s{}\[\],:"]+/g);
+ if(!spaces)return tokens.join('');
+ let depth=0,result='';
+ const newline=()=>'\n'+' '.repeat(depth*spaces);
+ for(let i=0;i<tokens.length;i++){
+   const t=tokens[i];
+   if(t==='{'||t==='['){
+     result+=t;
+     if(['}',']'].includes(tokens[i+1]))result+=tokens[++i];
+     else {if(++depth>100)throw Error('Use compact mode for more than 100 levels.');result+=newline()}
+   }else if(t==='}'||t===']'){depth--;result+=newline()+t}
+   else result+=t===','?','+newline():t===':'?': ':t;
+   if(result.length>5000000)throw Error('Formatted output exceeds 5 MB.');
+ }
+ return result;
+}
+export function JSONTool(){
+ const [raw,R]=useState(''),[pretty,P]=useState(''),[indent,I]=useState(2),[error,E]=useState(''),[side,T]=useState(0),task=useTask();
+ const value=side?pretty:raw;
+ function change(v,from,n=indent){
+   T(from);(from?P:R)(v);
+   if(!v.trim()){P('');R('');E('');return}
+   try{const other=jsonLayout(v,from?0:n);(from?R:P)(other);E('')}
+   catch(e){E((from?'Formatted':'Source')+' needs attention. '+e.message+' The other pane is paused.')}
+ }
+ return <>
+ <div className="lab-tip"><strong>Read an API response</strong><p>Objects use braces and pair each double-quoted key with a value. Arrays use brackets. Try changing 18 to 30, then change true to false. Quotes turn a number or boolean into text.</p>
+ <button onClick={()=>{if(!value||confirm('Replace this JSON with the example?'))change('{"device":"router","online":true,"latencyMs":18,"ports":[1,2],"note":null}',0)}}>Try a network example</button></div>
+ <FileInput label="Open JSON file" accept=".json,application/json" onChange={f=>f.length&&task.run(async()=>change(await checkFile(f[0],2e6).text(),0))}/>
+ <Actions><Field label="Indentation"><select disabled={!!error} value={indent} onChange={e=>{const n=+e.target.value;I(n);change(raw,0,n)}}><option value="2">2 spaces</option><option value="4">4 spaces</option></select></Field>
+ <button disabled={!value||!!error} onClick={()=>change(jsonLayout(value,indent),0)}>Validate and format</button>
+ <button disabled={!value||!!error} onClick={()=>change(jsonLayout(value,0),0)}>Minify</button></Actions>
+ <Status error={!!error}>{error||(value?'Valid JSON · Both panes are editable':'Type in either pane. Use double quotes and omit trailing commas.')}</Status>
+ <div className="tb-grid2 lab-pair">{[raw,pretty].map((v,i)=><div key={i}><Field label={i?'Formatted JSON':'JSON'}><textarea className="tb-code" rows={14} spellCheck={false} maxLength={5000000} value={v} onChange={e=>change(e.target.value,i)}/></Field><Copy value={v} label={i?'Copy formatted':'Copy source'}/></div>)}</div>
+ <Actions><button disabled={!value||!!error} onClick={()=>download(jsonLayout(value,indent),'formatted.json','application/json')}>Download JSON</button></Actions>
+ <Status error={task.error}>{task.message}</Status></>
+}
 export function UnitTool(){const [cat,C]=useState('Length'),[from,F]=useState('m'),[to,T]=useState('ft'),[amount,A]=useState('1');let result='',error='';try{if(amount.trim())result=Number(convertUnits(cat,Number(amount),from,to).toPrecision(12)).toLocaleString('en-US',{maximumSignificantDigits:12})}catch(e){error=e.message}return <><Field label="Measurement"><select value={cat} onChange={e=>{const v=e.target.value;C(v);const k=Object.keys(UNITS[v]);F(k[0]);T(k[1])}}>{Object.keys(UNITS).map(x=><option key={x}>{x}</option>)}</select></Field><Field label="Value"><input type="number" value={amount} onChange={e=>A(e.target.value)}/></Field><div className="tb-grid2"><Field label="From"><select value={from} onChange={e=>F(e.target.value)}>{Object.keys(UNITS[cat]).map(x=><option key={x}>{x}</option>)}</select></Field><Field label="To"><select value={to} onChange={e=>T(e.target.value)}>{Object.keys(UNITS[cat]).map(x=><option key={x}>{x}</option>)}</select></Field></div><div className="tb-result" role="status">{result?result+' '+to:error||'Enter a value'}</div><Copy value={result?result+' '+to:''}/></>}
 async function comparisonText(file){checkFile(file,10*1024*1024);if(/\.pdf$/i.test(file.name))return pdfExtract(await (await loadPDF(file)).save());if(/\.docx$/i.test(file.name)){const m=await import('mammoth/mammoth.browser.js');return (await (m.default||m).extractRawText({arrayBuffer:await file.arrayBuffer()})).value}return file.text()}
-export function CompareTool(){const [a,A]=useState(''),[b,B]=useState(''),[diff,D]=useState(null),task=useTask();return <><p className="tb-muted">Compare text, DOCX, or text-based PDF files line by line. This compares content, not layout or scanned images.</p><div className="tb-grid2">{[[a,A,'Original'],[b,B,'Revised']].map(([v,set,label])=><div key={label}><FileInput label={label+' file'} accept=".txt,.md,.docx,.pdf" onChange={f=>f.length&&task.run(async()=>{set(await comparisonText(f[0]));D(null)})}/><Field label={label+' text'}><textarea rows={7} value={v} onChange={e=>{set(e.target.value);D(null)}}/></Field></div>)}</div><button onClick={()=>task.run(()=>{if(a.length+b.length>400000)throw Error('Compare up to 400,000 characters at once.');D(diffLines(a,b,{timeout:3000})||[])})}>Compare documents</button><Status error={task.error}>{task.message}</Status>{diff&&<><p>{diff.filter(x=>x.added).reduce((n,x)=>n+x.count,0)} added lines · {diff.filter(x=>x.removed).reduce((n,x)=>n+x.count,0)} removed lines</p><pre className="tb-diff">{diff.map((x,i)=><span key={i} className={x.added?'tb-added':x.removed?'tb-removed':''}>{x.value}</span>)}</pre><button onClick={()=>download(diff.map(x=>x.value.split('\n').map(l=>(x.added?'+ ':x.removed?'- ':'  ')+l).join('\n')).join(''),'document-diff.txt','text/plain')}>Download comparison</button></>}</>}
-export function MarkdownTool(){const [source,S]=useState('# Notes\n\nWrite in **Markdown**.');const html=DOMPurify.sanitize(marked.parse(source.slice(0,100000),{async:false}),{FORBID_TAGS:['img','iframe','video','audio','style','form'],FORBID_ATTR:['style'],ALLOWED_URI_REGEXP:/^(?:https:\/\/|#)/i});return <><Field label="Markdown source"><textarea className="tb-code" rows={10} value={source} onChange={e=>S(e.target.value)} maxLength={100000}/></Field><div className="tb-preview" aria-label="Markdown preview" dangerouslySetInnerHTML={{__html:html}}/><Actions><button onClick={()=>download(source,'notes.md','text/markdown')}>Download Markdown</button><button onClick={()=>download('<!doctype html><meta charset="UTF-8">'+html,'notes.html','text/html')}>Download HTML</button><Copy value={source}/></Actions></>}
+function sideBySide(changes){
+ const rows=[];let left=0,right=0;
+ const lines=v=>v.replace(/\n$/,'').split('\n');
+ for(let i=0;i<changes.length;i++){
+   const x=changes[i],changed=x.removed||x.added;
+   const a=x.added?[]:lines(x.value),b=x.removed?(changes[i+1]?.added?lines(changes[++i].value):[]):lines(x.value);
+   for(let j=0;j<Math.max(a.length,b.length);j++){
+     const parts=changed&&a[j]&&b[j]&&a[j].length+b[j].length<3000?diffWordsWithSpace(a[j],b[j],{timeout:20}):null;
+     rows.push({changed,cells:[a[j],b[j]].map((v,k)=>v===undefined?null:{
+       n:k?++right:++left,
+       body:parts?parts.filter(p=>k?!p.removed:!p.added).map((p,h)=>p.added||p.removed?<mark key={h}>{p.value}</mark>:p.value):v
+     })});
+   }
+ }
+ return rows;
+}
+function Changes({diff}){
+ const [only,O]=useState(false),[limit,L]=useState(300);
+ const rows=React.useMemo(()=>sideBySide(diff),[diff]),shown=only?rows.filter(r=>r.changed):rows;
+ return <>
+ <Actions><strong>{diff.filter(x=>x.added).reduce((n,x)=>n+x.count,0)} added lines · {diff.filter(x=>x.removed).reduce((n,x)=>n+x.count,0)} removed lines</strong>
+ <label className="tb-check"><input type="checkbox" checked={only} onChange={e=>O(e.target.checked)}/>Changes only</label></Actions>
+ {!rows.some(r=>r.changed)&&<p>No differences found.</p>}
+ <div className="lab-diff"><div><b>Original</b><b>Revised</b></div>
+ {shown.slice(0,limit).map((row,i)=><div key={i}>{row.cells.map((c,k)=><div key={k} className={row.changed&&c?k?'gain tb-added':'loss tb-removed':''}>{c&&<><small>{c.n} {row.changed?k?'+':'−':''}</small><span>{c.body}</span></>}</div>)}</div>)}</div>
+ {shown.length>limit&&<button onClick={()=>L(limit+300)}>Show more lines</button>}</>
+}
+export function CompareTool(){const [a,A]=useState(''),[b,B]=useState(''),[diff,D]=useState(null),task=useTask();return <><p className="tb-muted">Compare text, DOCX, or text-based PDF files line by line. This compares content, not layout or scanned images.</p><div className="tb-grid2">{[[a,A,'Original'],[b,B,'Revised']].map(([v,set,label])=><div key={label}><FileInput label={label+' file'} accept=".txt,.md,.docx,.pdf" onChange={f=>f.length&&task.run(async()=>{set(await comparisonText(f[0]));D(null)})}/><Field label={label+' text'}><textarea rows={7} value={v} onChange={e=>{set(e.target.value);D(null)}}/></Field></div>)}</div><button onClick={()=>task.run(()=>{if(a.length+b.length>400000)throw Error('Compare up to 400,000 characters at once.');const result=diffLines(a,b,{timeout:3000});if(!result)throw Error('Too many differences. Compare shorter sections.');D(result)})}>Compare documents</button><Status error={task.error}>{task.message}</Status>{diff&&<><Changes diff={diff}/><button onClick={()=>download(diff.map(x=>x.value.split('\n').map(l=>(x.added?'+ ':x.removed?'- ':'  ')+l).join('\n')).join(''),'document-diff.txt','text/plain')}>Download comparison</button></>}</>}
+function markdownFrom(node){
+ if(node.nodeType===3)return node.data.replace(/([\\*_~\[\]<>])/g,'\\$1');
+ const tag=node.nodeName,inner=Array.from(node.childNodes).map(markdownFrom).join('');
+ const tick=String.fromCharCode(96);
+ if(/^H[1-6]$/.test(tag))return '#'.repeat(+tag[1])+' '+inner.trim()+'\n\n';
+ switch(tag){
+ case 'BR':return '  \n';
+ case 'DIV':case 'P':return inner+'\n\n';
+ case 'B':case 'STRONG':return '**'+inner+'**';
+ case 'I':case 'EM':return '*'+inner+'*';
+ case 'DEL':case 'S':case 'STRIKE':return '~~'+inner+'~~';
+ case 'A':return node.getAttribute('href')?'['+inner+']('+node.getAttribute('href')+')':inner;
+ case 'PRE':return tick.repeat(3)+'\n'+node.textContent.trimEnd()+'\n'+tick.repeat(3)+'\n\n';
+ case 'CODE':return tick+node.textContent+tick;
+ case 'HR':return '\n---\n\n';
+ case 'BLOCKQUOTE':return inner.trim().split('\n').map(x=>'> '+x).join('\n')+'\n\n';
+ case 'LI':return inner.trim();
+ case 'OL':case 'UL':return Array.from(node.children).map((item,i)=>(tag==='UL'?'- ':(i+1)+'. ')+markdownFrom(item).replace(/\n/g,'\n  ')).join('\n')+'\n\n';
+ default:return inner;
+ }
+}
+export function MarkdownTool(){
+ const [source,S]=useState('# Notes\n\nWrite in **Markdown**.'),editor=useRef(),input=useRef(),visual=useRef(false),last=useRef('source');
+ const html=DOMPurify.sanitize(marked.parse(source,{async:false}),{ALLOWED_TAGS:['p','br','strong','b','i','em','s','del','ul','ol','li','a','hr','h1','h2','h3','h4','h5','h6','blockquote','pre','code','table','thead','tbody','tr','th','td'],ALLOWED_ATTR:['href'],ALLOWED_URI_REGEXP:/^(?:https:\/\/|#)/i});
+ const complex=/<table|<img|!\[|^\s*[-*] \[[ x]\]/im.test(source)||html.includes('<table');
+ useEffect(()=>{if(!visual.current)editor.current.innerHTML=html;visual.current=false},[source,html]);
+ const sync=()=>{
+   const next=Array.from(editor.current.childNodes).map(markdownFrom).join('').trimEnd();
+   visual.current=next!==source;S(next);
+ };
+ function apply(cmd,prefix,suffix='',block){
+   if(last.current==='preview'&&!complex){
+     const el=editor.current;el.focus();
+     document.execCommand(cmd,false,block||null);sync();return;
+   }
+   const el=input.current,a=el.selectionStart,b=el.selectionEnd,start=block||cmd.includes('List')?source.lastIndexOf('\n',a-1)+1:a;
+   const selected=source.slice(start,b)||(!block?'text':'');
+   const replacement=block||cmd.includes('List')?selected.split('\n').map((s,i)=>(prefix==='1. '?i+1+'. ':prefix)+s.replace(/^(?:#{1,6} |[-*] |\d+\. |> )/,'')).join('\n'):prefix+selected+suffix;
+   S(source.slice(0,start)+replacement+source.slice(b));
+   el.focus();requestAnimationFrame(()=>el.setSelectionRange(start+prefix.length,start+replacement.length-suffix.length));
+ }
+ return <>
+ <p className="tb-small">Type in either pane. Select words to format them. Visual edits normalize basic Markdown. Use source for tables, images, task lists, or advanced syntax.</p>
+ <Actions><select aria-label="Paragraph style" value="" onChange={e=>{const tag=e.target.value;apply('formatBlock',tag==='p'?'':'#'.repeat(+tag[1])+' ','',tag)}}>
+ <option disabled value="">Text style</option><option value="p">Normal text</option>{[1,2,3,4,5,6].map(n=><option key={n} value={'h'+n}>Heading {n}</option>)}</select>
+ {['Bold','Italic','Strike','Bullets','Numbered','Quote'].map((label,i)=><button key={label} onMouseDown={e=>e.preventDefault()} onClick={()=>apply(...[['bold','**','**'],['italic','*','*'],['strikeThrough','~~','~~'],['insertUnorderedList','- '],['insertOrderedList','1. '],['formatBlock','> ','','blockquote']][i])}>{label}</button>)}</Actions>
+ <div className="tb-grid2 lab-pair"><Field label="Markdown source"><textarea ref={input} className="tb-code" rows={15} value={source} onFocus={()=>last.current='source'} onChange={e=>S(e.target.value)} maxLength={100000}/></Field>
+ <div><strong>{complex?'Preview · edit in source':'Live preview · editable'}</strong><div className="tb-preview lab-paper" ref={editor} role="textbox" aria-label="Markdown preview" aria-multiline="true" contentEditable={!complex} suppressContentEditableWarning onFocus={()=>last.current='preview'} onInput={sync} onDrop={e=>e.preventDefault()} onPaste={e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}}/></div></div>
+ <Actions><button onClick={()=>download(source,'notes.md','text/markdown')}>Download Markdown</button><button onClick={()=>download('<!doctype html><meta charset="UTF-8">'+html,'notes.html','text/html')}>Download HTML</button><Copy value={source}/></Actions></>
+}
+const report=String.raw`\documentclass[11pt]{article}
+\usepackage{amsmath}
+\title{Network latency after a routing change}
+\author{Your name}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+In this illustrative lab, median round-trip time fell from 24 to 18 ms.
+Repeat the test during peak traffic before changing production routing.
+\end{abstract}
+\section{Question}
+Does a shorter route improve round-trip time to the same destination?
+\section{Method}
+Compare 30 probes per route, one second apart, using the same endpoints.
+Record packet loss separately.
+\section{Results}
+Table~\ref{tab:times} summarizes the example data.
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+Route & Median (ms) \\ \hline
+Before & 24 \\
+After & 18
+\end{tabular}
+\caption{Round-trip time by route}\label{tab:times}
+\end{table}
+\begin{equation}
+\frac{24-18}{24}\times100\%=25\%.
+\end{equation}
+\section{Limitations and recommendation}
+Traffic load could explain part of the change. Repeat at matched loads.
+% Cite actual measurements and sources before publishing.
+\end{document}`;
+function Lessons({loadMath,loadReport}){
+ return <section className="lab-tip">
+ <a href="https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes" target="_blank" rel="noreferrer" className="lab-brand"><svg aria-hidden="true" fill="#84ca69" width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Overleaf</title><path d="M22.3515.7484C19.1109-.5101 7.365-.982 7.3452 6.0266c-3.4272 2.194-5.6967 5.768-5.6967 9.598a8.373 8.373 0 0 0 13.1225 6.898 8.373 8.373 0 0 0-1.7668-14.7194c-.6062-.2339-1.9234-.6481-2.9753-.559-1.5007.9544-3.3308 2.9155-4.1949 4.8693 2.5894-3.082 7.5046-2.425 9.1937 1.2287 1.6892 3.6538-.9944 7.8237-5.0198 7.7998a5.4995 5.4995 0 0 1-4.1949-1.9328c-1.485-1.7483-1.8678-3.6444-1.5615-5.4975 1.057-6.4947 8.759-10.1894 14.486-11.6094-1.8677.989-5.2373 2.6134-7.5948 4.3837C18.015 9.1382 19.1308 3.345 22.3515.7484z"/></svg> Overleaf · Learn LaTeX</a>
+ <details open><summary>Write your first equation</summary>
+ <p>Try a pattern, then change a number in the editor. A backslash starts a command. Braces group everything that belongs together. The preview already uses math mode.</p>
+ <div className="lab-steps">{[['01 · Powers and indices','x_{12}^{2}','Use _ for a subscript and ^ for a power. Try cubing x.'],['02 · Fractions','\\frac{18}{24}','The top group is divided by the bottom. Change 18 to 6.'],['03 · Roots','\\sqrt{x^2+y^2}','The entire group sits under the radical. Substitute 3 and 4.'],['04 · Signals','s(t)=A\\sin(2\\pi f t)','Use commands for Greek letters and functions. Double the frequency.']].map(([title,expr,tip])=><div key={title}><b>{title}</b><p>{tip}</p><button onClick={()=>loadMath(expr)}><code>{expr}</code></button></div>)}</div></details>
+ <details><summary>Write a technical report</summary>
+ <p><b>Lead with the result.</b> Name the change, measurement, and consequence. Replace “it ran faster” with “median latency fell from 24 to 18 ms.”</p>
+ <p><b>Make it repeatable.</b> Use <code>{'\\section{Method}'}</code> for the setup, sample size, and controls. Use <code>{'\\(x^2\\)'}</code> in a sentence or an equation environment on its own line.</p>
+ <p><b>Separate evidence from inference.</b> Give tables units and captions, add a label, and cite the table with <code>{'\\ref{tab:times}'}</code>. State a limitation and what you would test next.</p>
+ <button onClick={loadReport}>Use sample report</button> <span className="tb-small">Replace the illustrative data before publishing. Compile in Overleaf.</span></details>
+ </section>
+}
 export function LatexTool(){
  const [source,S]=useState(String.raw`\frac{d}{dx}x^2=2x`),[display,D]=useState(true),[mode,M]=useState('math'),[doc,Doc]=useState(null),task=useTask();
  const project=mode==='document'?(doc??latexDocument(source,display)):latexDocument(source,display);
@@ -22,6 +194,7 @@ export function LatexTool(){
  function switchMode(next){if(next==='document'&&doc===null)Doc(latexDocument(source,display));M(next)}
  return <>
    <p className="tb-muted">Preview equations locally, or prepare a complete LaTeX document for Overleaf.</p>
+   <Lessons loadMath={x=>{S(x);M('math')}} loadReport={()=>{if(doc===null||confirm('Replace your current document with the sample?')){Doc(report);M('document')}}}/>
    <Actions><button type="button" aria-pressed={mode==='math'} onClick={()=>switchMode('math')}>Math preview</button><button type="button" aria-pressed={mode==='document'} onClick={()=>switchMode('document')}>Full document</button></Actions>
    {mode==='math'?<>
      <Field label="LaTeX expression"><textarea className="tb-code" rows={6} maxLength={10000} value={source} onChange={e=>S(e.target.value)} spellCheck={false}/></Field>

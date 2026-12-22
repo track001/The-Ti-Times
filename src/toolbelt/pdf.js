@@ -8,7 +8,66 @@ export async function renderPDFPage(doc,index,canvas,scale=1.5){const page=await
 export const canvasBlob=(canvas,mime='image/png',quality=.85)=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Image encoding failed.')),mime,quality));
 export async function pdfExtract(bytes){const doc=await readPDF(bytes);try{const text=[];for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);const content=await page.getTextContent();text.push(content.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').trim())}return text.join('\n\n')}finally{await doc.destroy()}}
 export async function subsetPDF(doc,indexes){const next=await PDFDocument.create();const pages=await next.copyPages(doc,indexes);pages.forEach(p=>next.addPage(p));return next}
-export async function textPDF(text){const d=await PDFDocument.create(),font=await d.embedFont(StandardFonts.Helvetica);let page=d.addPage([612,792]),y=740;const print=line=>{if(y<50){page=d.addPage([612,792]);y=740}page.drawText(line,{x:48,y,size:11,font,color:rgb(.08,.08,.08)});y-=16};for(const paragraph of String(text).split(/\r?\n/)){let line='';for(const word of paragraph.split(/\s+/)){for(const piece of word.match(/.{1,65}/gu)||['']){const trial=line?line+' '+piece:piece;if(font.widthOfTextAtSize(trial,11)>516&&line){print(line);line=piece}else line=trial}}print(line)}return d.save()}
+export async function typesetter(d){
+ const fonts=await Promise.all([StandardFonts.Helvetica,StandardFonts.Symbol].map(f=>d.embedFont(f)));
+ const sets=fonts.map(f=>new Set(f.getCharacterSet()));
+ const c=document.createElement('canvas'),ctx=c.getContext('2d');
+ function layout(text,size){
+   const runs=[];
+   for(const ch of text){
+     const index=sets.findIndex(set=>set.has(ch.codePointAt(0)));
+     if(runs.at(-1)?.index===index)runs.at(-1).value+=ch;
+     else runs.push({index,value:ch});
+   }
+   ctx.font=size*3+'px Arial, sans-serif';
+   let width=0;
+   for(const r of runs){
+     r.offset=width;
+     r.width=r.index<0?ctx.measureText(r.value).width/3:fonts[r.index].widthOfTextAtSize(r.value,size);
+     width+=r.width;
+   }
+   return {runs,width};
+ }
+ async function draw(page,line,x,y,size,rotation=0,ink='#151922'){
+   const a=rotation*Math.PI/180,rotate=degrees(rotation),color=rgb(...ink.slice(1).match(/../g).map(s=>parseInt(s,16)/255));
+   for(const r of line.runs){
+     const X=x+r.offset*Math.cos(a),Y=y+r.offset*Math.sin(a);
+     if(r.index>=0)page.drawText(r.value,{x:X,y:Y,font:fonts[r.index],size,color,rotate});
+     else {
+       c.width=Math.ceil(r.width*3)+6;c.height=size*6;
+       ctx.font=size*3+'px Arial, sans-serif';ctx.fillStyle=ink;ctx.fillText(r.value,3,size*4);
+       const img=await d.embedPng(await (await canvasBlob(c)).arrayBuffer());
+       page.drawImage(img,{x:X-Math.cos(a)+size*2/3*Math.sin(a),y:Y-Math.sin(a)-size*2/3*Math.cos(a),width:c.width/3,height:c.height/3,rotate});
+     }
+   }
+ }
+ return {layout,draw};
+}
+export async function textPDF(text){
+ const d=await PDFDocument.create(),t=await typesetter(d);
+ let page=d.addPage([612,792]),y=740;
+ async function print(line){
+   if(y<50){page=d.addPage([612,792]);y=740}
+   await t.draw(page,t.layout(line,11),48,y,11);y-=16;
+ }
+ for(const paragraph of String(text).split(/\r\n?|\n/)){
+   let line='';
+   for(const word of paragraph.trim().split(/\s+/)){
+     for(const piece of word.match(/.{1,80}/gu)||['']){
+       const trial=line?line+' '+piece:piece;
+       if(t.layout(trial,11).width<=516){line=trial;continue}
+       if(line)await print(line);
+       line='';
+       for(const ch of piece){
+         if(t.layout(line+ch,11).width>516){await print(line);line=''}
+         line+=ch;
+       }
+     }
+   }
+   await print(line);
+ }
+ return d.save();
+}
 export async function imageCanvas(file){checkFile(file);const bitmap=await createImageBitmap(file);try{if(bitmap.width*bitmap.height>32e6)throw Error('Image exceeds 32 megapixels.');const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;c.getContext('2d').drawImage(bitmap,0,0);return c}finally{bitmap.close()}}
 export async function imagesPDF(files){const d=await PDFDocument.create();for(const f of files.slice(0,MAX_PAGES)){const c=await imageCanvas(f);const pic=await d.embedPng(await (await canvasBlob(c)).arrayBuffer());const scale=Math.min(1,540/c.width,720/c.height);const w=c.width*scale,h=c.height*scale;const p=d.addPage([w+36,h+36]);p.drawImage(pic,{x:18,y:18,width:w,height:h})}return d.save()}
 export async function rasterPDF(bytes,quality=.65,recognize=null,progress=()=>{}){const doc=await readPDF(bytes),out=await PDFDocument.create(),font=recognize?await out.embedFont(StandardFonts.Helvetica):null;try{for(let i=0;i<doc.numPages;i++){progress(i+1,doc.numPages);const c=document.createElement('canvas');const vp=await renderPDFPage(doc,i,c,2);const img=await out.embedJpg(await (await canvasBlob(c,'image/jpeg',quality)).arrayBuffer());const page=out.addPage([vp.width/vp.scale,vp.height/vp.scale]);page.drawImage(img,{x:0,y:0,width:page.getWidth(),height:page.getHeight()});if(recognize){const data=await recognize(c);for(const w of (data.blocks||[]).flatMap(b=>b.paragraphs||[]).flatMap(p=>p.lines||[]).flatMap(l=>l.words||[])){const text=String(w.text||'').replace(/[^\x20-\x7e]/g,'');if(!text||!w.bbox)continue;const b=w.bbox;page.drawText(text,{x:b.x0/c.width*page.getWidth(),y:page.getHeight()-b.y1/c.height*page.getHeight(),size:Math.max(4,(b.y1-b.y0)/c.height*page.getHeight()),font,opacity:0})}}c.width=1;c.height=1}return await out.save()}finally{await doc.destroy()}}
