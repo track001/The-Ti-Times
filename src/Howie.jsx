@@ -19,8 +19,10 @@ export default function Howie({snack,frozen,spill,reduced,scene,season,weather,s
    setCleanup(pick)
    if(pick){last.current=now;const t=setTimeout(()=>setCleanup(false),8800);return()=>clearTimeout(t)}
  },[scene,reduced])
- const action=snack?'chew':reduced?'sit':spill?'berry':scene==='rainhold'?'warm':scene==='rainplay'?'splash':cleanup?'cleanup':scene==='ducks'?'sit':frozen?(i%2?'sit':'wander'):stops[i][0]
+ const sleeping=scene==='nap',bed=sleeping||scene==='camp'
+ const action=bed?'bed':snack?'chew':reduced?'sit':spill?'berry':scene==='rainhold'?'warm':scene==='rainplay'?'splash':cleanup?'cleanup':scene==='ducks'?'sit':frozen?(i%2?'sit':'wander'):stops[i][0]
  return <div className="howie" data-sando={sandwich} data-action={action} role="img" aria-label="Howie, a little beige Shorkie">
+ {bed&&<span className="heated-bed"><i/><i/><i/></span>}
  <svg viewBox="0 0 100 85" stroke="#533e35" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="#dec19b">
  <ellipse cx="50" cy="79" rx="33" ry="4" stroke="none" fill="#37201933"/>
  <g className="howie-turn">
@@ -36,7 +38,7 @@ export default function Howie({snack,frozen,spill,reduced,scene,season,weather,s
  <path d="M47 23L50 10 59 20M73 20L85 10 84 25" fill="#f5b799" stroke="none"/>
  <path d="M43 22Q32 21 34 31Q24 39 36 44Q35 54 50 54Q61 62 72 56Q91 59 91 46Q101 39 93 31Q95 23 85 22Q78 14 67 18Q58 12 53 19Q47 16 43 22"/>
  <path d="M44 34Q50 29 57 33M76 33Q80 29 86 33" stroke="#fff0cc" fill="none" strokeWidth="4"/>
- <g className="howie-blink" fill="#38281f" stroke="none"><ellipse cx="51" cy="39" rx="3" ry="3.5"/><ellipse cx="80" cy="39" rx="3" ry="3.5"/></g>
+ {sleeping?<path d="M47 38q4 5 8 0M76 38q4 5 8 0" fill="none"/>:<g className="howie-blink" fill="#38281f" stroke="none"><ellipse cx="51" cy="39" rx="3" ry="3.5"/><ellipse cx="80" cy="39" rx="3" ry="3.5"/></g>}
  <path d="M41 51Q44 42 59 44Q66 40 73 44Q88 41 90 51Q90 58 76 55Q68 62 58 56Q41 60 41 51Z" fill="#ffe3b7" strokeWidth="1.8"/>
  <ellipse cx="66" cy="46" rx="5" ry="3.6" stroke="none" fill="#42302a"/>
  <path className="howie-tongue" d="M63 52Q66 65 70 52" strokeWidth="1.5" fill="#ed9391"/>

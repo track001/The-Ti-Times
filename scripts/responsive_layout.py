@@ -1054,6 +1054,7 @@ def check_meadow_phone(browser,url,width):
         for month,count in [('winter',0),('spring',44),('fall',0),('summer',44)]:
             season.select_option(month)
             expect(field.locator(".sunflower-slope i")).to_have_count(count)
+            expect(field.locator(".meadow-flowers")).to_have_count(0)
         dog=field.get_by_role("button",name="Give Howie a Treat",exact=True)
         assert field.locator(".meadow-tools").evaluate("e=>new Set([...e.children].map(b=>b.offsetTop)).size===1")
         skip=field.get_by_role("button",name="Next activity")
@@ -1062,6 +1063,7 @@ def check_meadow_phone(browser,url,width):
             scene=field.get_attribute("data-scene")
             seen.add(scene)
             expect(field.locator(".meadow-dog")).to_have_count(2)
+            expect(field.locator(".buddy-bag")).to_have_count(2)
             if scene in ["catch","balance","squish"]:
                 expect(field.locator(".meadow-shared-ducky")).to_be_visible()
             if scene=="rest":
@@ -1166,10 +1168,23 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".meadow-betta-jump,.meadow-fish")).to_have_count(0)
         expect(field.locator(".meadow-grass")).to_have_count(0)
         expect(field.locator(".rain-puddle")).not_to_be_visible()
+        nap=field.get_by_role("checkbox",name="Nap Time")
+        nap.check()
+        expect(field.locator(".dreams i")).to_have_count(6)
+        expect(field.locator(".heated-bed")).to_be_visible()
+        expect(skip).to_be_disabled()
+        weather.select_option("clear")
+        expect(field).to_have_attribute("data-scene","nap")
+        weather.select_option("snow")
+        nap.uncheck()
+        expect(field.locator(".buddy-bag")).to_have_count(2)
         for i in range(17):
+            if field.get_attribute("data-scene")=="camp":
+                expect(field.locator(".mug-lift")).to_be_visible()
+                expect(field.locator(".heated-bed")).to_be_visible()
             seen.add(field.get_attribute("data-scene"))
             skip.tap()
-        assert {"ice","build"}.issubset(seen),seen
+        assert {"ice","build","camp"}.issubset(seen),seen
         dog.tap()
         expect(field.locator(".howie-chew")).to_have_attribute("aria-label","Pig Ear")
         expect(dog).to_be_disabled()

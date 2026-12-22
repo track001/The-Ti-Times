@@ -488,3 +488,44 @@
 @keyframes bowl-glide{to{translate:5px 2px}}
 @media(max-width:600px){.betta-table{scale:.83;transform-origin:bottom left}.mate-heart{bottom:100px}}
 @media(prefers-reduced-motion:reduce){.winter-bowl *,.mate-heart{animation:none!important}}
+
+.meadow-actors .buddy-bag{position:absolute;inset:0;width:88px;height:104px;overflow:visible;z-index:3;pointer-events:none;transform-origin:50% 57%}
+.meadow-actors .meadow-dog-honey .buddy-bag{scale:-1 1}
+.meadow-actors .meadow-dog[data-running=true] .buddy-bag{animation:bag-step .64s ease-in-out alternate infinite}
+.meadow-actors .meadow-dog-honey[data-scene=rest]:not([data-rain=true]) .buddy-bag{translate:11px 9px;rotate:10deg}
+.meadow-actors .meadow-dog .buddy-bag{transition:translate .4s,rotate .4s}
+@keyframes bag-step{to{rotate:5deg}}
+.ti-puppy-meadow .nap-switch{position:absolute;display:flex;align-items:center;gap:5px;top:42px;left:7px;padding:5px 9px;z-index:45;cursor:pointer;border-radius:17px;color:#fff;background:#172738da;border:1px solid #f4edc777;font:500 11px/1.2 system-ui}
+.ti-puppy-meadow .nap-switch input{width:14px;height:14px;margin:0;accent-color:#8ed6bc}
+.ti-puppy-meadow .nap-switch:has(:checked){background:#423667;color:#fff7d9}
+.pond-camp{display:flex;position:absolute;z-index:15;bottom:13px;left:57%;transform:translateX(-50%);width:min(56%,216px);pointer-events:none;animation:camp-arrive .45s ease-out}
+.bedroll{position:relative;width:50%;transform-origin:50% 97%;animation:quilt-breathe 4.6s ease-in-out infinite}
+.bedroll+.bedroll{animation-delay:-2.1s;animation-duration:5.2s}
+.bedroll svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 3px 1px #202d3840)}
+.mug-lift{transform-origin:55px 65px;animation:camp-sip 7.5s ease-in-out infinite}
+.cocoa-steam{animation:camp-steam 2s infinite}
+.dreams{position:absolute;left:46%;top:0;color:white;text-shadow:0 1px 3px #152233,0 0 4px #192542;font:bold 14px system-ui}
+.dreams i{position:absolute;animation:camp-zz 4.8s linear infinite;opacity:0}
+.bedroll+.bedroll .dreams i{animation-duration:5.4s}
+.dreams i:nth-child(2){animation-delay:-1.6s}
+.dreams i:nth-child(3){animation-delay:-3.2s}
+.ti-puppy-meadow .howie[data-action=bed]{left:calc(57% - min(28%,108px) - var(--w) - 7px);bottom:21px;transition-duration:.6s}
+.howie[data-action=bed] svg{position:relative;transform-origin:bottom center;animation:quilt-breathe 3.2s infinite}
+.howie[data-action=bed] .howie-step,.howie[data-action=bed] .howie-wag{animation:none}
+.howie[data-action=bed] .howie-step{transform:translateY(-8px)}
+.heated-bed{display:flex;justify-content:space-evenly;position:absolute;bottom:-5px;left:-13%;width:126%;height:14px;border-radius:50%;background:#ffdd9d;border:2px solid #863826;box-shadow:0 3px #ce6445,0 0 14px 6px #ffb953cc}
+.heated-bed i{position:relative;bottom:calc(var(--w) * .9);font:700 17px/1 sans-serif;animation:camp-steam 2.3s infinite}
+.heated-bed i:before{content:'∿';display:block;transform:rotate(90deg);color:#ffe7a5;text-shadow:0 0 3px #df6220}
+.heated-bed i:nth-child(2){animation-delay:-1.4s}
+.heated-bed i:nth-child(3){animation-delay:-.7s}
+@keyframes camp-sip{0%,22%,72%,100%{transform:none}35%,56%{transform:translate(0,-13px) rotate(-9deg)}45%{transform:translate(0,-14px) rotate(-13deg)}}
+@keyframes camp-arrive{from{opacity:0;translate:0 7px}}
+@keyframes quilt-breathe{50%{transform:scale(.996,1.026)}}
+@keyframes camp-zz{0%{opacity:0;transform:translate(0,0) scale(.65)}19%,74%{opacity:1}55%{transform:translate(6px,-25px)}100%{opacity:0;transform:translate(19px,-51px) scale(1.3)}}
+@keyframes camp-steam{0%{opacity:0}40%{opacity:1}100%{opacity:0;translate:2px -12px}}
+@media(max-width:600px){
+.ti-puppy-meadow .nap-switch{top:48px;padding:4px 6px;font-size:10px}
+.ti-puppy-meadow:is([data-scene=chess],[data-scene=readcube]) .nap-switch{top:auto;bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){.pond-camp,.pond-camp *,.howie[data-action=bed] *{animation:none!important}.dreams i:last-child{opacity:1;top:-16px}}
+.meadow-actors .meadow-dog[data-rain=true] .buddy-bag{z-index:6}
