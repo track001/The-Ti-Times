@@ -1064,7 +1064,7 @@ def check_meadow_phone(browser,url,width):
             expect(field.locator(".meadow-dog")).to_have_count(2)
             if scene in ["catch","balance","squish"]:
                 expect(field.locator(".meadow-shared-ducky")).to_be_visible()
-            if scene=="rest" and field.locator(".howie").get_attribute("data-action")!="cleanup":
+            if scene=="rest":
                 expect(field.locator(".pillow-pup")).to_be_visible()
             if scene=="hug":
                 expect(field.locator(".flop")).to_have_count(2)

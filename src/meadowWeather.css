@@ -438,11 +438,11 @@
 @keyframes little-oh{0%,25%,58%,100%{scale:1}32%,49%{width:8px;height:10px;left:7px;border:2px solid #1c1112;border-radius:50%;background:#9e554f}}
 /* Quiet pose: the retriever stretches out, then the Maltese settles over him. */
 .meadow-actors .pillow-pup{display:none}
-.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-actors .meadow-dog-honey{z-index:4}
-.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-dog-honey .dog-rig{animation:lie-down 9s ease-in-out infinite}
-.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-dog-honey .dog-rig>:is(.park-body,.dog-tail,.dog-collar,.dog-front-leg,.dog-winter-scarf){display:none}
-.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-dog-honey .pillow-pup{display:block;position:absolute;left:-1px;bottom:0;width:120px;transform:scaleX(-1)}
-.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-dog-honey .dog-head{top:24px;left:-10px;rotate:6deg}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-actors .meadow-dog-honey{z-index:4}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .dog-rig{animation:lie-down 9s ease-in-out infinite}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .dog-rig>:is(.park-body,.dog-tail,.dog-collar,.dog-front-leg,.dog-winter-scarf){display:none}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .pillow-pup{display:block;position:absolute;left:-1px;bottom:0;width:120px;transform:scaleX(-1)}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .dog-head{top:24px;left:-10px;rotate:6deg}
 .meadow-actors .meadow-dog-honey[data-scene=rest] .dog-face{translate:-5px 1px}
 .meadow-actors .meadow-dog-snow[data-scene=rest] .dog-arm-right{animation:soft-pat 4.8s ease-in-out infinite}
 .meadow-actors .meadow-dog-snow[data-scene=rest] .dog-head{animation:rest-chin 7.5s ease-in-out infinite}
