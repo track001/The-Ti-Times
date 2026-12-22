@@ -15,7 +15,10 @@ function windows(text){
   return {label,start,end}
  }).filter(w=>w.end>w.start)
 }
-export function service(hours='',promotion='',now=new Date()){
+export const coloradoDate=now=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Denver'}).format(now)
+export function service(hours='',promotion='',now=new Date(),planDate=''){
+ // A UTC afternoon always falls on the same calendar day in Denver.
+ if(planDate)now=new Date(planDate+'T19:00:00Z')
  const parts=Object.fromEntries(clock.formatToParts(now).map(p=>[p.type,p.value]))
  const date=[parts.year,parts.month,parts.day].join('-'),day=days.indexOf(parts.weekday.toLowerCase()),time=parts.hour*60+Number(parts.minute)
  const entries=(hours||'').split(/[·;\n]|\. +(?=Closed)/i).filter(s=>!/happy hour/i.test(s))
@@ -44,12 +47,16 @@ export function service(hours='',promotion='',now=new Date()){
  if(/^Shop /i.test(hours))warning=['Shop hours only. Confirm omakase separately.',warning].filter(Boolean).join(' ')
  const offers=(promotion||'').split(/[·;\n]/).map(s=>s.trim()).filter(s=>s&&!/^(none|n\/a|not recorded)$/i.test(s)).map(text=>{
   const active=!warning&&(!dateTag.test(text)||text.includes(date))&&applies(text,day)&&windows(text).some(live)
-  return {text,active}
+  return {text,active:!planDate&&active,appliesToday:(!dateTag.test(text)||text.includes(date))&&applies(text,day)}
  })
  const shift=shifts.find(live)
  const open=!!shift&&!closed&&!warning.includes('Holiday hours')&&!/^Shop /i.test(hours)
  const until=open?((Math.floor(shift.end/60)%12||12)+':'+String(shift.end%60).padStart(2,'0')+(shift.end%1440<720?' AM':' PM')):null
- return {warning,offers,open,until}
+ const uncertain=warning.includes('Holiday hours')||/^Shop /i.test(hours)
+ const scheduled=shifts.length>0&&!closed&&!uncertain
+ const dayHours=closed?'Closed':shifts.length?shifts.map(w=>w.label.replace(/\s*[-–—]\s*/g,'–')).join(' · '):'Hours unconfirmed'
+ const notice=uncertain?(/^Shop /i.test(hours)?'Shop only. Confirm omakase separately.':'Confirm holiday hours.'):special.length?'Special schedule':''
+ return {warning,offers,open,until,scheduled,dayHours,notice,weekday:parts.weekday}
 }
 
 export async function locate(query,signal){
