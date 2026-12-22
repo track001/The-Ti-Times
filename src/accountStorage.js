@@ -65,6 +65,8 @@ async function verifyAccountMember(token){
 async function hydrate(s,generation){
  await verifyAccountMember(s.access_token);
  if(generation!==epoch)throw Error('Session changed');
+ // The server records only newly created verified sessions and deduplicates by session ID.
+ void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},s.access_token).catch(()=>{});
  const rows=await raw('/rest/v1/newspaper_desk?newspaper=eq.'+SITE+'&user_id=eq.'+encodeURIComponent(s.user.id)+'&select=item_key,payload','GET',undefined,s.access_token);
  if(generation!==epoch)throw Error('Session changed');
  cache.clear();
