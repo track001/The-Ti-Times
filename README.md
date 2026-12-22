@@ -19,11 +19,13 @@ Both newspapers offer Current Events with at most three distinct reports, a US p
 | Identity | Supabase Auth and Google OAuth |
 | Session | Tab-scoped session storage, automatic Supabase renewal |
 | Account data | PostgreSQL, PostgREST, row-level ownership policies |
-| Personal workspace | Separate optional Calendar read-only and Tasks permissions |
+| Personal workspace | Optional Calendar read, Tasks, and read-only travel Docs access |
 | Flight services | Authenticated Supabase Edge Functions, public flight/airport sources |
 | Whiteboard | Canvas and owner-scoped gallery records |
 
 ## Account privacy
+
+See the [privacy notice](public/privacy.html) and [security notes](SECURITY.md). Password Bank opens Bitwarden in a separate tab. It does not sync vault contents. Recipes Together, meal plans, and shared groceries are visible to the authorized pair. Pantry checks are temporary.
 
 The public newspaper is readable without sign-in. Google establishes account identity; Calendar and Tasks require a separate optional authorization. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. The approved-account gate and row ownership policies restrict private desk access. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
 
@@ -46,7 +48,7 @@ The signed-in Toolbelt contains 17 functional workspaces: PDF annotation, drawn 
 
 - Files stay in browser memory unless the user explicitly uploads a PDF for a share link. The private PDF bucket has a 5 MB per-file limit, up to ten files per approved account, and owner-only list, upload, sign, and delete permissions. Links expire in one hour, one day, or seven days. Expiration does not delete the file; delete it to invalidate links.
 - The public recipe import Edge Function is authenticated, rate-limited by the shared metadata quota, limited to trusted recipe publishers, and rejects redirects outside the allowlist. Unsupported sources can be imported from pasted structured data or recipe text. No general-purpose proxy.
-- Datamuse, Europe PMC, and Greenhouse use public read-only endpoints. Job watch checks matching newspaper and employer listings while open, not permanent background push. Television uses selected public broadcaster CDN streams from the [IPTV-org collection](https://github.com/iptv-org/iptv), not unauthorized mirrors or geo-restriction bypasses.
+- Datamuse, Europe PMC, and Greenhouse use public read-only endpoints. Job Watch checks listings while open and supports optional background notifications. Television uses selected public broadcaster CDN streams from the [IPTV-org collection](https://github.com/iptv-org/iptv), not unauthorized mirrors or geo-restriction bypasses.
 - PDF edits overlay existing page content; PDF/DOCX conversion reflows text rather than guaranteeing Word layout fidelity. OCR is English, and color-key background removal works best for solid backgrounds. File processing needs modern browser canvas, WebAssembly, and file APIs.
 - Dependencies are version-pinned and bundled, including the OCR worker, core, and English model. Browser tests exercise actual file downloads, local OCR, and isolated provider fixtures. Deployment checks scan source and assets and audit dependencies.
 

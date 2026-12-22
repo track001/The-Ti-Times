@@ -63,3 +63,12 @@ Report a suspected disclosure privately to the repository owner. Rotate affected
 - Shared grocery snapshots use a version check on writes and authenticated reads on focus, an interval, and manual refresh. Consumer Google Keep does not automatically synchronize with this snapshot.
 - Optional read-only Google Docs authorization permits a direct request to Google for the configured restricted document. The response is indexed in browser memory; explicitly saving an encrypted travel vault stores ciphertext, not the document's plaintext. A failed refresh does not overwrite the prior encrypted vault.
 - Remaining verification: live Google Docs consent and API availability, real two-account browser/API isolation, independent-origin deployment, and independent penetration testing. Database role tests do not substitute for real OAuth sessions.
+
+## December 22, 2026 review
+
+- Password Bank opens the Bitwarden web vault in a new tab with opener and referrer access disabled. The newspaper does not read vault items. Lock Bitwarden separately. Moving an item into a shared vault changes ownership under [Bitwarden’s sharing rules](https://bitwarden.com/help/sharing/).
+- The newspaper stores session tokens in tab storage and checks a 12-hour limit. Pages under the same GitHub Pages origin share a browser trust boundary. Different storage keys organize data but cannot isolate scripts on the same origin.
+- Recipes Together, grocery items and notes, household bills, and saved meal plans use membership checks. A competition viewer can read permitted calendar details. Private planning remains limited to the pair. Public song picks and public news are separate from private records.
+- Pantry checkboxes are temporary. Grocery additions read the current version, normalize common ingredient names, and retry after an optimistic concurrency conflict. Keep updates are manual. A Calendar draft link includes meal details in the URL and may remain in browser history.
+- Network Studio stores diagram labels in browser local storage. Use fictional examples, including on a shared device. Private study records use account storage. The journal, travel vault, and address history encrypt contents before upload. Vault reminders are ordinary private labels, so never enter a secret there.
+- Technical Overview uses named subsystem paths to illustrate data movement. The diagrams provide no runtime monitoring or permission enforcement.
