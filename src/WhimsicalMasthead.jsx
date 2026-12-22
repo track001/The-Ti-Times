@@ -1,3 +1,4 @@
+import Picnic from './Picnic.jsx';
 import Bench from './Bench.jsx';
 import {useMeadowWeather,MeadowBackdrop,MeadowControls} from './MeadowWeather.jsx';
 import React, {useEffect,useRef,useState} from 'react';
@@ -124,34 +125,30 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
   </span>
  </span>
 }
-const treatNames=['Tong Tong tteokbokki','Korean galbi','Japanese strawberry sandos','COATI strawberries and cream'];
+const treatNames=['Tong Tong tteokbokki','LA galbi on rice','Japanese strawberry sandos','COATI strawberries and cream','Iced vanilla latte and hot Irish cream breve'];
 function PinkDuck({scene}){
  return <span className="meadow-shared-ducky" data-play={scene}><span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span></span>;
-}
-function SharedTreat({kind}){
- return <div className="meadow-shared-treat" data-kind={kind} aria-label={treatNames[kind]}>
- {kind===0?<div className="treat-tong"><div className="treat-steam"><i/><i/><i/></div><div className="rice-cakes">{Array.from({length:7},(_,i)=><i key={i}/>)}</div><b>Tong Tong</b></div>:kind===1?<div className="treat-galbi" title="Grilled Korean short ribs">{[0,1,2].map(i=><i key={i}><b/><b/><b/></i>)}</div>:kind===2?<div className="treat-sandos">{[0,1].map(i=><span key={i}><i/><i/><b/></span>)}</div>:<div className="treat-crema">{[0,1].map(i=><span key={i} data-chocolate={i===1}>{[0,1,2,3].map(j=><i key={j}/>)}<b>COATI</b></span>)}</div>}
- </div>;
 }
 function RainPlay(){return <div className="meadow-rain-props" aria-hidden="true"><span className="rain-leaf"><i/><b/></span><span className="rain-puddle"><i/><i/><i/><i/></span></div>}
 export function SheepProcession({effects=[]}){
  const m=useMeadowWeather(),rain=m.condition==='rain';
  const pair=(name, duration=7000,x=[.34,.44])=>({name,x,duration,walk:950});
- const scenes=[pair('run',9000,[.25,.34]),pair('hug'),pair('squish',8500),pair('catch',7500),pair('balance',8500),pair(m.frozen?'ice':'ducks',8000,m.frozen?[.78,.88]:[.57,.64]),pair(m.frozen?'build':'fish',9000,[.55,.64]),pair('gift'),pair(rain?'rainplay':'sun',8000),pair('breeze',6500),pair('carry'),pair('bench'),pair('rest',14000),pair('chess',11800),pair('rest',13000),pair('readcube',11900),pair('rest',12000)];
+ const scenes=[pair(rain?'rainplay':'run',9000,[.25,.34]),pair('hug'),pair('squish',8500),pair('catch',7500),pair('balance',8500),pair(m.frozen?'ice':'ducks',8000,m.frozen?[.78,.88]:[.57,.64]),pair(m.frozen?'build':'fish',9000,[.55,.64]),pair('gift'),pair(rain?'rainplay':'sun',8000),pair('breeze',6500),pair('carry'),pair('bench'),pair('rest',14000),pair('chess',11800),pair('rest',13000),pair('readcube',11900),pair('rest',12000)];
  const [index,setIndex]=useState(0),[treat,setTreat]=useState(null),[kind,setKind]=useState(-1),[reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  useEffect(()=>{const motion=window.matchMedia('(prefers-reduced-motion: reduce)'),onChange=()=>setReduced(motion.matches);motion.addEventListener('change',onChange);return()=>motion.removeEventListener('change',onChange)},[]);
+ useEffect(()=>{if(rain){setIndex(0);setTreat(null)}},[rain]);
  useEffect(()=>{if(reduced||treat)return;const timer=setTimeout(()=>setIndex(v=>(v+1)%scenes.length),scenes[index].duration);return()=>clearTimeout(timer)},[index,treat,reduced]);
  useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(treat==='approach'?'eat':null),treat==='approach'?1300:5500);return()=>clearTimeout(timer)},[treat]);
  const current=treat?{name:treat,x:[.43,.57],walk:850}:reduced?{name:rain?'rainplay':'rest',x:[.39,.49],walk:0}:scenes[index];
  const status={chess:'Bench chess · open game',readcube:'E-reader and nine-second cube solve',run:'Two puppies running together',carry:'The white puppy carries her pink squishy duck',squish:'The puppies squeeze the pink duck together',catch:'The puppies toss and catch their pink duck',balance:'The puppies balance their pink duck on each other’s heads and laugh',gift:'The apricot puppy picks a flower for the white puppy',hug:'The puppies hug',rest:'The puppies rest together',approach:'The puppies approach their '+treatNames[kind],eat:'The puppies share '+treatNames[kind],bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks from the shore',ice:'The puppies watch ducks from the frozen pond',fish:'The puppies watch the betta fish swim',sun:'The puppies point at the sky',breeze:'The puppies shiver in the breeze',rainplay:'The apricot puppy holds a large green leaf over the white puppy as she splashes in a puddle'}[current.name];
- return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} style={{'--twilight-depth':m.twilightDepth}} role="region" aria-label="Animated Maltese meadow">
+ return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-snack={treat==='eat'?kind:-1} data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} style={{'--twilight-depth':m.twilightDepth}} role="region" aria-label="Animated Maltese meadow">
   <MeadowBackdrop m={m} scene={current.name}/>
   <div className="meadow-actors" aria-label={status}>{['snow','honey'].map((variant,i)=><MaltesePuppet key={variant} frozen={m.frozen} winter={m.frozen||m.season==='winter'} fall={m.season==='fall'} summer={m.season==='summer'} rain={rain} variant={variant} scene={['chess','readcube'].includes(current.name)?'bench':current.name} x={current.x[i]} walk={current.walk}/>)}</div>
   {['chess','readcube'].includes(current.name)&&<Bench key={current.name} chess={current.name==='chess'}/>}
   {['squish','catch','balance'].includes(current.name)&&<PinkDuck scene={current.name}/>}
-  {current.name==='rainplay'&&<RainPlay/>}
+  {rain&&!m.frozen&&<span className="pool-still"/>}{current.name==='rainplay'&&<RainPlay/>}
   {current.name==='hug'&&<span className="meadow-love" aria-hidden="true">♥</span>}
-  {treat&&<SharedTreat kind={kind}/>}
+  {treat==='eat'&&<Picnic kind={kind} label={treatNames[kind]}/>}
   <div className="meadow-tools"><button type="button" onClick={()=>{setKind(v=>(v+1)%treatNames.length);setTreat(reduced?'eat':'approach')}} disabled={!!treat}>{treat?'Sharing '+treatNames[kind]:'Give a treat'}</button><button type="button" onClick={()=>{setTreat(null);setIndex(v=>(v+1)%scenes.length)}} disabled={reduced}>Next activity</button></div>
  </div><MeadowControls m={m}/></div>;
 }
