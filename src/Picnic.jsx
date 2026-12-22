@@ -29,7 +29,7 @@ export default function Picnic({kind,label}){
  <path d="M-23 42Q-18 39 -14 42M-21 67Q-5 71 18 67" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round"/>
  </g>:<g className={kind===3&&i?'coati-tip':''}><Glass hot={kind===4&&!!i} coffee={kind===4} him={!!i}/></g>}</g></g>)}
  {kind===2&&<><g transform="translate(121.5 51)"><g className="berry-drop"><Berry/></g></g>
- <g transform="translate(132 98)"><g className="berry-splat"><path d="M-23 1L-10 -3 -17 -15 -4 -7 3 -21 7 -7 23 -15 15 -3 26 2Z" fill="#ffd78b" stroke="#663125" strokeWidth="1.4"/><ellipse rx="16" ry="4" fill="#ef4851"/><circle cx="-21" cy="-9" r="2" fill="#f04c61"/><circle cx="19" cy="-12" r="3" fill="#f04c61"/><text y="-8" textAnchor="middle" fontSize="13" fontWeight="900" fontStyle="italic" fill="#fff4c8" stroke="#572819" strokeWidth="3" paintOrder="stroke">SPLAT!</text></g></g></>}
+ <g transform="translate(132 98)"><g className="landed-fruit"><Berry/></g><g className="berry-splat"><path d="M-23 1L-10 -3 -17 -15 -4 -7 3 -21 7 -7 23 -15 15 -3 26 2Z" fill="#ffd78b" stroke="#663125" strokeWidth="1.4"/><ellipse rx="16" ry="4" fill="#ef4851"/><circle cx="-21" cy="-9" r="2" fill="#f04c61"/><circle cx="19" cy="-12" r="3" fill="#f04c61"/><text y="-8" textAnchor="middle" fontSize="13" fontWeight="900" fontStyle="italic" fill="#fff4c8" stroke="#572819" strokeWidth="3" paintOrder="stroke">SPLAT!</text></g></g></>}
  {kind===3&&<g transform="translate(123 61)"><g className="loose-berry"><Berry/></g></g>}
  {kind===3&&<text className="sip-wow" x="-20" y="19" fill="#fff6c5" stroke="#552e1b" strokeWidth="3" paintOrder="stroke" fontWeight="bold" fontSize="19">?!</text>}
  </svg>

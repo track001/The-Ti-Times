@@ -37,3 +37,46 @@
 @keyframes berry-roll{0%,46%{opacity:0;transform:translate(0,0)}47%{opacity:1;transform:translate(0,0)}52%{transform:translate(14px,7px) rotate(60deg)}57%{transform:translate(18px,35px) rotate(135deg)}60%{transform:translate(18px,31px) rotate(160deg)}63%{transform:translate(18px,35px) rotate(190deg)}90%{opacity:1;transform:translate(18px,35px) rotate(190deg) scale(.5)}94%,100%{opacity:0;transform:translate(18px,35px) scale(.05)}}
 }
 @media(max-width:600px){.howie[data-action=berry]{left:calc(43% + 49px)}}
+.howie .beg-paw,.howie-puff{opacity:0}
+.howie[data-action=berry][data-sando=true]{left:calc(43% + 51px);transition-duration:1.35s}
+.howie[data-action=berry][data-sando=true] .howie-sniff{animation:how-dip .87s 4.6s 5}
+.howie[data-action=berry][data-sando=true] .howie-tongue{animation:how-lap .39s 4.65s 11}
+.howie[data-action=berry][data-sando=true] .beg-paw{animation:begging .61s 1.5s 5}
+.howie[data-action=berry][data-sando=true] .howie-breathe{animation:sit-up 4.6s both}
+@keyframes sit-up{36%,85%{transform:translateY(-5px) rotate(-18deg)}}
+@keyframes begging{0%,100%{opacity:1;transform:translateY(-1px)}55%{opacity:1;transform:translateY(-10px) rotate(10deg)}}
+.howie-puff{position:absolute;left:92%;top:42%;color:#544c42;background:#fff5db;padding:2px 5px;font:bold italic 11px Georgia;border-radius:60%;animation:puff 1.65s 9.48s both}
+@keyframes puff{0%{opacity:0;transform:scale(.3)}26%,68%{opacity:1;transform:translate(5px,-4px)}100%{opacity:0;transform:translate(12px,-12px) scale(1.2)}}
+.howie[data-action=splash]{left:calc(40% - 33px);bottom:1px}
+.howie[data-action=splash] svg{animation:pounce 1.69s .92s infinite}
+.paw-pool{position:absolute;bottom:0;width:95%;height:7px;border-radius:50%;background:#93cceaa6;z-index:-1}
+.paw-pool:before,.paw-pool:after{content:'';position:absolute;width:3px;height:5px;border-radius:80%;background:#d9f6ff;animation:paw-drops 1.69s .92s infinite}
+.paw-pool:after{right:0;--dx:9px}
+@keyframes pounce{25%,70%{transform:none}48%{transform:translateY(-14px) rotate(-9deg)}68%{transform:scaleY(.91)}}
+@keyframes paw-drops{0%,65%,96%,100%{opacity:0}68%{opacity:1}89%{transform:translate(var(--dx,-9px),-17px)}}
+.howie[data-action=ride]{left:calc(68% - var(--w));animation:ferry 10.5s both}
+@keyframes ferry{0%{left:11%}25%,41%,78%,100%{left:calc(68% - var(--w))}60%{left:calc(59% - var(--w))}}
+.little-rider,.little-rider i{position:absolute;background:#ffdc79;border:1px solid #906031;border-radius:60%}
+.little-rider{left:11%;bottom:53%;width:15px;height:10px;animation:hop-on 10.5s both}
+.little-rider i{width:10px;height:10px;left:6px;top:-6px;background:radial-gradient(circle at 66% 42%,#392514 1px,#ffdc79 1.3px)}
+.little-rider i:after{content:'';position:absolute;right:-4px;top:5px;width:5px;height:3px;background:orange;border-radius:50%}
+@keyframes hop-on{0%,24%,97%,100%{opacity:0;transform:translate(55px,9px)}26%{opacity:1;transform:translate(55px,9px) scaleX(-1)}32%{transform:translate(22px,-16px) scaleX(-1)}38%,65%,80%{transform:none}46%,60%{transform:rotate(-14deg)}88%{transform:translate(31px,-15px)}95%{opacity:1;transform:translate(57px,10px)}}
+.howie[data-action=lick]{left:calc(63% - var(--w)*.8);z-index:3}
+.howie[data-action=lick] .howie-tongue{animation:how-lap .38s 2.4s 6;scale:1.4}
+.ti-puppy-meadow:has(.howie[data-action=lick]) .meadow-duck-shore .meadow-duck:first-child{animation:none;transform:scaleX(-1);left:0!important}
+.howie[data-action=cleanup]{left:calc(47% - 8px)}
+.howie[data-action=cleanup] svg{animation:move-over 8.8s both}
+@keyframes move-over{32%{transform:none}49%,100%{transform:translateX(46px)}}
+.tidy-pile,.tidy-bag{position:absolute;bottom:2px;left:2px;width:13px;height:8px;border-radius:70% 70% 40% 40%;background:#704732;animation:tidy 8.8s both}
+.tidy-pile:before{content:'';position:absolute;left:3px;top:-4px;border-radius:50%;width:8px;height:7px;background:inherit}
+@keyframes tidy{0%,31%,63%,100%{opacity:0}34%,61%{opacity:1}}
+.tidy-bag{width:16px;height:18px;background:#6cb779;border:1px solid #174833;animation:pick-up 8.8s both}
+.tidy-bag:before{content:'';position:absolute;width:8px;height:7px;left:2px;top:-7px;border:2px solid #6cb779;border-radius:60%}
+@keyframes pick-up{0%,41%,100%{opacity:0;transform:translate(-17px,-35px)}48%,80%{opacity:1;transform:translate(-17px,-35px)}60%,66%{opacity:1;transform:none}}
+.ti-puppy-meadow:has(.howie[data-action=cleanup]) .meadow-dog-snow .dog-rig{animation:scoop 8.8s both}
+@keyframes scoop{45%,81%{transform:none}61%,65%{transform:translate(13px,25px) rotate(32deg)}}
+@media(max-width:600px){.howie[data-action=berry][data-sando=true]{left:calc(43% + 41px)}.howie[data-action=berry]{left:calc(43% + 45px)}}
+.ti-puppy-meadow:has(.howie[data-action=ride]) .meadow-pond .meadow-duck[data-baby=true]{animation:meet-howie 10.5s both}
+@keyframes meet-howie{0%,100%{opacity:1}23%,96%{opacity:1;left:3%;top:18px}26%,95%{opacity:0;left:3%;top:18px}}
+.howie[data-action=ride] .howie-step{animation:how-step .48s infinite}
+.howie[data-action=ride] .howie-sniff{animation:how-nose .75s 4.45s 3}

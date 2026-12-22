@@ -59,7 +59,7 @@ export function MeadowBackdrop({m,scene}){
  const {season,condition,light,bodyX,bodyY}=m;const precipitation=['rain','snow'].includes(condition);const fall=season==='fall';
  return <>
  <div className="meadow-stars" aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{left:((i*29+3)%98)+'%',top:((i*13+7)%62)+'%','--twinkle':(-i*.29)+'s'}}/>)}</div>
- <span className="meadow-moon" style={{left:bodyX+'%',top:bodyY+'%'}} aria-hidden="true"/><MountainRange loc={m.loc}/><span className="meadow-hill meadow-hill-back"/><span className="meadow-hill meadow-hill-front"/>
+ <span className="meadow-moon" style={{left:bodyX+'%',top:bodyY+'%'}} aria-hidden="true"/><MountainRange loc={m.loc}/><span className="meadow-hill meadow-hill-back"/><span className="meadow-hill meadow-hill-front"/><div className="sunflower-slope" aria-hidden="true">{Array.from({length:44},(_,i)=><i key={i} style={{left:(i%22*4.54)+'%',bottom:(Math.sin(i%22/21*Math.PI)*17+Math.sin(i*11)*4+(i<22?8:0))+'px',scale:i<22?.68:1,rotate:Math.sin(i*3)*13+'deg'}}/>)}</div>
  <div className="meadow-compass" title="Illustrative south-facing scene: east is left and west is right. Solar bearing is estimated from city latitude and local solar noon."><span>E <b>S</b> W</span><small>{light==='night'?'Sun below horizon':m.lightSetting!=='auto'?'Sky preview':'Sun ≈ '+m.azimuth+'°'}</small></div>
  {['cloud','rain','snow','hail'].includes(condition)&&<div className="meadow-clouds" aria-hidden="true"><i/><i/><i/></div>}
  {[12,47,85].map((x,i)=><div key={x} className="meadow-tree" style={{left:x+'%',right:'auto',bottom:i===2?25:29+i%2*16,transform:'scale('+[.78,.55,1][i]+')'}} aria-hidden="true"><i/><i/><i/><b/></div>)}

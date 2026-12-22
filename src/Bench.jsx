@@ -8,7 +8,13 @@ const sequences=[
  "U R U' R' F U R U' R' F' U2 R U R' U R U2 R' U' R2 U R U R' U' R' U' R' U R'",
  "R U2 R' U' R U' R' U F R U R' U' F' U2 R U R' F' R U R' U' R' F R2 U' R'"
 ]
-let cycle=0
+let cycle=0,game=0
+const games=[
+ ['Bishop’s Opening','White','e2e4 e7e5 f1c4 b8c6 d1h5 g8f6 h5f7','e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#'],
+ ['Dutch Defense','White','d2d4 f7f5 e2e4 g7g5 d1h5','d4 f5 e4 g5 Qh5#'],
+ ['Bird’s Opening','Black','f2f4 e7e5 g2g4 d8h4','f4 e5 g4 Qh4#']
+]
+const square=(f,r)=>(8-Number(r))*8+f.charCodeAt(0)-97
 function solve(seq){
  const turns=seq.split(' ').flatMap(token=>Array.from({length:token.endsWith('2')?2:1},()=>['RUF'.indexOf(token[0]),token.endsWith("'")?1:-1]))
  return Array.from({length:turns.length+1},(_,step)=>frame(turns.slice(step).reverse().map(([axis,dir])=>[axis,-dir])))
@@ -32,8 +38,9 @@ function nextTime(){
  return (910+Math.floor(Math.random()*9)*10+digit)*10
 }
 export default function Bench({chess,onFinish}){
+ const [[opening,side,line,san]]=useState(()=>games[chess?game++%3:0])
  const [frames]=useState(()=>puzzles[chess?0:cycle++%puzzles.length])
- const [duration]=useState(()=>chess?9000:nextTime())
+ const [duration]=useState(()=>chess?14400:nextTime())
  const [elapsed,S]=useState(0)
  const step=elapsed/duration*30,done=elapsed===duration
  useEffect(()=>{
@@ -49,8 +56,11 @@ export default function Bench({chess,onFinish}){
   return()=>{cancelAnimationFrame(id);if(!chess)onFinish(false)}
  },[duration,chess,onFinish])
  if(chess){let b=Array.from('♜♞♝♛♚♝♞♜'+'♟'.repeat(8)+' '.repeat(32)+'♙'.repeat(8)+'♖♘♗♕♔♗♘♖')
- for(let [when,a,z] of [[4,52,36],[10,12,28],[16,62,45],[22,1,18]])if(step>=when){b[z]=b[a];b[a]=' '}
- return <div className="cafe-chess"><div className="cafe-board">{b.map((_,i)=><i key={i} style={{background:(i+Math.floor(i/8))%2?'#774632':'#ffdeb1'}}/>)}</div>{b.map((piece,i)=>{
+ const moves=line.split(' '),n=Math.min(moves.length,Math.floor(elapsed/1850))
+ let from,to
+ for(const [f,r,t,u] of moves.slice(0,n)){from=square(f,r);to=square(t,u);b[to]=b[from];b[from]=' '}
+ const history=san.split(' ').slice(0,n).map((v,i)=>(i%2?'':(1+i/2)+'. ')+v).join(' ')
+ return <div className="cafe-chess"><output className="game-record">{opening} · Honey ({side}){n===moves.length?' wins!':''}<br/>{history||'Starting Position'}</output><div className="cafe-board">{b.map((_,i)=><i key={i} style={{background:i===to?'#9ac569':i===from?'#ffd672':(i+Math.floor(i/8))%2?'#774632':'#ffdeb1'}}/>)}</div>{b.map((piece,i)=>{
  if(piece===' ')return null
  const rank=Math.floor(i/8),light='♙♖♘♗♕♔'.includes(piece)
  return <b key={i} style={{left:45+(i%8-3.5)*(8.4+rank*.34),top:1+rank*4.05,color:light?'#fff1cd':'#241b21',fontSize:10+rank*.42,zIndex:rank+2}}><Piece light={light} type={'prnbqk'[(light?'♙♖♘♗♕♔':'♟♜♞♝♛♚').indexOf(piece)]}/></b>
