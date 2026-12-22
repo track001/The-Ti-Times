@@ -45,7 +45,17 @@ function HailField({enabled,frozen}){
 function MountainRange({loc}){return <div className="meadow-mountains" aria-hidden="true"><svg viewBox="0 0 580 155" preserveAspectRatio="none"><path d="M0 155V103L52 61 88 94 147 30 183 69 213 50 266 100 319 44 354 73 415 8 467 81 506 41 580 112V155Z" fill="var(--mountain-back)"/><path d="M0 155V123L67 99 98 125 150 78 198 101 234 85 286 129 335 97 387 120 428 53 472 97 516 76 580 127V155Z" fill="var(--mountain-front)"/><path d="M139 40l8-10 18 19-13-4-6 8-6-8-10 5zM395 31l20-23 24 35-15-9-9 8-8-13-15 8zM495 55l11-14 12 12-8-2-5 7z" fill="var(--mountain-snow)"/></svg></div>}
 export function MeadowBackdrop({m,scene}){
  const pondRef=useRef(null);
- useEffect(()=>{if(m.frozen||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let lastQuack=-30000;const tick=()=>{const pond=pondRef.current;if(!pond)return;const ducks=[...pond.querySelectorAll('.meadow-duck')];for(const duck of ducks)duck.dataset.startled='false';for(const fish of pond.querySelectorAll('.meadow-betta,.meadow-betta-jump')){const a=fish.getBoundingClientRect();const visible=Number(getComputedStyle(fish).opacity)>.1;let closest=null,near=Infinity;for(const duck of ducks){const d=duck.getBoundingClientRect(),dist=Math.hypot(a.x+a.width/2-d.x-d.width/2,a.y+a.height/2-d.y-d.height/2);if(dist<near){near=dist;closest={duck,d}}}if(visible&&closest&&near<25){const dx=a.x+a.width/2<closest.d.x+closest.d.width/2?-12:12,dy=a.y+a.height/2>closest.d.y+closest.d.height/2?6:-6;if(fish.classList.contains('meadow-betta'))fish.style.translate=dx+'px '+dy+'px';closest.duck.dataset.startled='true';if(performance.now()-lastQuack>34000){lastQuack=performance.now();closest.duck.dataset.quack='yes';setTimeout(()=>delete closest.duck.dataset.quack,1450)}}else fish.style.translate='0px 0px'}};const id=setInterval(tick,175);return()=>clearInterval(id)},[m.frozen]);
+ useEffect(()=>{if(m.frozen||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let lastQuack=performance.now()-27000,hide;
+ const tick=()=>{
+ const pond=pondRef.current;if(!pond)return;
+ const fish=[...pond.querySelectorAll('.meadow-betta')].map(f=>f.getBoundingClientRect());
+ for(const duck of pond.querySelectorAll('.meadow-duck')){
+ const d=duck.getBoundingClientRect();
+ const curious=fish.some(a=>Math.abs(a.x+a.width/2-d.x-d.width/2)<18);
+ duck.dataset.curious=curious?'yes':'no';
+ if(curious&&performance.now()-lastQuack>51000){lastQuack=performance.now();duck.dataset.quack='yes';hide=setTimeout(()=>delete duck.dataset.quack,1700)}
+ }}
+ const id=setInterval(tick,400);return()=>{clearInterval(id);clearTimeout(hide)}},[m.frozen]);
  const {season,condition,light,bodyX,bodyY}=m;const precipitation=['rain','snow'].includes(condition);const fall=season==='fall';
  return <>
  <div className="meadow-stars" aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{left:((i*29+3)%98)+'%',top:((i*13+7)%62)+'%','--twinkle':(-i*.29)+'s'}}/>)}</div>

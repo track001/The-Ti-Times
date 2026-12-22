@@ -117,6 +117,8 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
     <span className="dog-fluff dog-fluff-left"/><span className="dog-fluff dog-fluff-right"/>
     {winter&&!rain&&<span className="dog-beanie"/>}{rain&&variant==='snow'&&<span className="rain-hood"/>}
     <span className="dog-face">
+    {variant==='honey'&&scene==='eat'&&<i className="cream-dot"/>}
+    {variant==='snow'&&scene==='gift'&&<i className="kiss-mark">♥</i>}
      <i className="dog-eye dog-eye-left"/><i className="dog-eye dog-eye-right"/>
      <i className="dog-cheek dog-cheek-left"/><i className="dog-cheek dog-cheek-right"/>
      <span className="dog-muzzle"><i className="dog-nose"/><i className="dog-smile"/></span>
@@ -138,7 +140,7 @@ export function SheepProcession({effects=[]}){
  useEffect(()=>{const motion=window.matchMedia('(prefers-reduced-motion: reduce)'),onChange=()=>setReduced(motion.matches);motion.addEventListener('change',onChange);return()=>motion.removeEventListener('change',onChange)},[]);
  useEffect(()=>{if(rain){setIndex(0);setTreat(null)}},[rain]);
  useEffect(()=>{if(reduced||treat)return;const timer=setTimeout(()=>setIndex(v=>(v+1)%scenes.length),scenes[index].duration);return()=>clearTimeout(timer)},[index,treat,reduced]);
- useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(treat==='approach'?'eat':null),treat==='approach'?1300:5500);return()=>clearTimeout(timer)},[treat]);
+ useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(treat==='approach'?'eat':null),treat==='approach'?1300:[6400,6500,9800,9700,21000][kind]);return()=>clearTimeout(timer)},[treat,kind]);
  const current=treat?{name:treat,x:[.43,.57],walk:850}:reduced?{name:rain?'rainplay':'rest',x:[.39,.49],walk:0}:scenes[index];
  const status={chess:'Bench chess · open game',readcube:'E-reader and nine-second cube solve',run:'Two puppies running together',carry:'The white puppy carries her pink squishy duck',squish:'The puppies squeeze the pink duck together',catch:'The puppies toss and catch their pink duck',balance:'The puppies balance their pink duck on each other’s heads and laugh',gift:'The apricot puppy picks a flower for the white puppy',hug:'The puppies hug',rest:'The puppies rest together',approach:'The puppies approach their '+treatNames[kind],eat:'The puppies share '+treatNames[kind],bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks from the shore',ice:'The puppies watch ducks from the frozen pond',fish:'The puppies watch the betta fish swim',sun:'The puppies point at the sky',breeze:'The puppies shiver in the breeze',rainplay:'The apricot puppy holds a large green leaf over the white puppy as she splashes in a puddle'}[current.name];
  return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-snack={treat==='eat'?kind:-1} data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} style={{'--twilight-depth':m.twilightDepth}} role="region" aria-label="Animated Maltese meadow">
@@ -148,7 +150,7 @@ export function SheepProcession({effects=[]}){
   {['squish','catch','balance'].includes(current.name)&&<PinkDuck scene={current.name}/>}
   {rain&&!m.frozen&&<span className="pool-still"/>}{current.name==='rainplay'&&<RainPlay/>}
   {current.name==='hug'&&<span className="meadow-love" aria-hidden="true">♥</span>}
-  {treat==='eat'&&<Picnic kind={kind} label={treatNames[kind]}/>}
+  {treat==='eat'&&<div className="snack-stage"><Picnic kind={kind} label={treatNames[kind]}/></div>}
   <div className="meadow-tools"><button type="button" onClick={()=>{setKind(v=>(v+1)%treatNames.length);setTreat(reduced?'eat':'approach')}} disabled={!!treat}>{treat?'Sharing '+treatNames[kind]:'Give a treat'}</button><button type="button" onClick={()=>{setTreat(null);setIndex(v=>(v+1)%scenes.length)}} disabled={reduced}>Next activity</button></div>
  </div><MeadowControls m={m}/></div>;
 }

@@ -1067,6 +1067,17 @@ def check_meadow_phone(browser,url,width):
             expect(field.locator(".picnic")).to_be_visible()
             expect(field).to_have_attribute("data-snack",str(kind))
             p.wait_for_timeout(450)
+            if kind in (2,3,4):
+                field.evaluate("""(e,t)=>{for(const a of e.getAnimations({subtree:true})){a.pause();a.currentTime=t}}""", [0,0,5050,5100,2100][kind])
+                p.wait_for_timeout(80)
+                if kind==2:
+                    assert field.locator(".berry-splat").evaluate("e=>+getComputedStyle(e).opacity>.85")
+                elif kind==3:
+                    assert field.locator(".sip-wow").evaluate("e=>+getComputedStyle(e).opacity>.85")
+                    assert field.locator(".meadow-dog-honey .cream-dot").evaluate("e=>+getComputedStyle(e).opacity>.8")
+                else:
+                    expect(field.locator(".snack-stage")).to_have_css("animation-duration","21s")
+                field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")
             skip.tap()
         weather.select_option("rain")
         expect(field.locator(".rain-leaf")).to_be_visible()

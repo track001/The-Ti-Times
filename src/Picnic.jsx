@@ -11,16 +11,25 @@ function Glass({hot,coffee,him}){return <g>
  {hot&&<g transform="translate(-72 -17)"><Steam/></g>}
  <path d="M-18 27L-14 77Q0 81 14 77L18 27Z" fill={hot?'#f9ecdc':'#d9f7ff44'} stroke="#fffcf0" strokeWidth="2"/>
  <g className={!coffee?(him?'big-sip':'tiny-sip'):''}>
- <path d="M-16 32H16L12 76H-12Z" fill={coffee?'#bf8453':'#fff2e1'}/>
+ <path d="M-16 32H16L12 76H-12Z" fill={coffee?(hot?'#f4dfbd':'#e9c399'):'#fff2e1'}/>
  {coffee&&!hot&&[-9,1,8].map((x,i)=><rect key={i} x={x-4} y={32+i%2*8} width="9" height="9" rx="2" fill="#fff7dd99" stroke="#e9d3a7"/> )}
  {!coffee&&<>{[-7,6,-4,5].map((x,i)=><g key={i} transform={'translate('+x+' '+(39+i*10)+') scale(.72)'}><Berry/></g>)}{him&&<path d="M-14 34Q2 30 14 35L10 54 7 37 -6 42 -9 58 -12 39M-13 50L13 58 -11 67 9 73" stroke="#5b2c18" strokeWidth="3.6" fill="none" strokeLinejoin="round"/>}</>}
  </g>
+ {coffee&&<path d="M-15 34Q-5 41 0 34T15 34V39Q4 46 0 40T-15 39Z" fill="#fff4dc"/>}
  {hot?<path d="M-19 24H19V31H-19ZM-16 43H16L14 63H-14Z" fill="#825232"/>:<path d="M-18 28H18M1 31L-6 9" stroke="#f1fff6" strokeWidth="3"/>}
  <text y="53" fill={hot?'white':'#402322'} textAnchor="middle" fontSize={coffee?4.9:7} fontWeight="bold">{coffee?(hot?'Irish cream':'Iced vanilla'):'COATI'}</text>{coffee&&<text y="59" textAnchor="middle" fontSize="4.8" fill={hot?'white':'#402322'}>{hot?'breve':'latte'}</text>}
  </g>}
 export default function Picnic({kind,label}){
  return <svg className="picnic" viewBox="0 0 144 94" role="img" aria-label={label}>
- {kind<2?<Bowl rib={kind===1}/>: [0,1].map(i=><g key={i} transform={'translate('+(i?108:36)+' 0)'}><g className="sip-motion" style={{animationDelay:i?'0s':'.45s'}}>{kind===2?<><path d="M-24 47L18 21 25 64 -22 75Z" fill="#fefbee" stroke="#deae68" strokeWidth="2"/><path d="M-22 53L18 34 22 56 -22 68Z" fill="#ffeed8"/>{[-12,3,14].map((x,j)=><g key={x} transform={'translate('+x+' '+(58-j*6)+')'}><g className={i&&j===2?'berry-drop':''}><Berry/></g></g>)}<path d="M-22 68L22 56 25 66 -22 78Z" fill="#fff7df" stroke="#dfb682"/></>:<Glass hot={kind===4&&!!i} coffee={kind===4} him={!!i}/>}</g></g>)}
- {kind===3&&<text className="sip-wow" x="8" y="19" fill="#fff6c5" stroke="#552e1b" strokeWidth=".65" fontWeight="bold" fontSize="19">?!</text>}
+ {kind<2?<Bowl rib={kind===1}/>: [0,1].map(i=><g key={i} transform={'translate('+(i?108:36)+' 0)'}><g className={'sip-motion '+(i?'his-cup':'her-cup')}>
+ {kind===2?<g transform="rotate(-7 0 55)">
+ <path d="M-26 48Q-29 34 -18 32Q-10 28 3 31Q22 28 25 37Q30 42 25 63Q23 75 11 74L-17 74Q-29 72 -26 48" fill="#fff8e8" stroke="#ce9865" strokeWidth="1.6"/>
+ <path d="M-25 45Q-18 40 -9 44Q-2 39 7 43Q18 40 25 44L24 61Q18 66 9 62Q0 69 -11 63Q-21 68 -25 62Z" fill="#ffe8d7"/>
+ {[-15,0,15].map((x,j)=><g key={x} transform={'translate('+x+' 53) scale(.98 1.17)'}>{!(i&&j===2)&&<Berry/>}</g>)}
+ <path d="M-23 42Q-18 39 -14 42M-21 67Q-5 71 18 67" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round"/>
+ </g>:<Glass hot={kind===4&&!!i} coffee={kind===4} him={!!i}/>}</g></g>)}
+ {kind===2&&<><g transform="translate(123 51)"><g className="berry-drop"><Berry/></g></g>
+ <g transform="translate(133 101)"><g className="berry-splat"><path d="M-23 1L-10 -3 -17 -15 -4 -7 3 -21 7 -7 23 -15 15 -3 26 2Z" fill="#ffd78b" stroke="#663125" strokeWidth="1.4"/><ellipse rx="16" ry="4" fill="#ef4851"/><circle cx="-21" cy="-9" r="2" fill="#f04c61"/><circle cx="19" cy="-12" r="3" fill="#f04c61"/><text y="-8" textAnchor="middle" fontSize="13" fontWeight="900" fontStyle="italic" fill="#fff4c8" stroke="#572819" strokeWidth="3" paintOrder="stroke">SPLAT!</text></g></g></>}
+ {kind===3&&<text className="sip-wow" x="-20" y="19" fill="#fff6c5" stroke="#552e1b" strokeWidth="3" paintOrder="stroke" fontWeight="bold" fontSize="19">?!</text>}
  </svg>
 }
