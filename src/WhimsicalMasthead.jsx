@@ -89,13 +89,11 @@ export function pastureDecor(effects=[]){
 }
 
 const meadowScenes=[
- {name:'run',x:[.24,.39],duration:3300,walk:2600},
- {name:'run',x:[.57,.72],duration:4200,walk:3400},
- {name:'meet',x:[.60,.49],duration:2200,walk:1600},
- {name:'gift',x:[.51,.60],duration:3000,walk:650},
- {name:'hug',x:[.51,.60],duration:4000,walk:650},
- {name:'run',x:[.69,.79],duration:2800,walk:2200},
- {name:'rest',x:[.71,.81],duration:6200,walk:900}
+ {name:'run',x:[.22,.30],duration:15500,walk:13000},
+ {name:'gift',x:[.51,.60],duration:18000,walk:15000},
+ {name:'hug',x:[.51,.60],duration:10000,walk:1200},
+ {name:'run',x:[.69,.79],duration:18000,walk:15000},
+ {name:'rest',x:[.71,.81],duration:24000,walk:2500}
 ];
 function MaltesePuppet({variant,scene,x,walk}){
  const running=scene==='run'||scene==='meet'||scene==='approach';
