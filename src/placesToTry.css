@@ -1,0 +1,9 @@
+.places-to-try{min-width:0;border:1px solid #cfb68055;border-radius:14px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.places-to-try summary{cursor:pointer;font-weight:650}
+.places-to-try label{display:grid;gap:4px;font-size:.9rem;min-width:0}
+.places-to-try fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;min-width:0;margin:10px 0;border:1px solid #cfb68044;border-radius:12px;padding:12px}
+.places-to-try :is(input,select){font:inherit;min-width:0;width:100%;box-sizing:border-box;padding:9px;border-radius:8px}
+.places-to-try .place-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #cfb68033}
+.places-to-try .place-actions strong{flex:1 1 160px;min-width:0}
+.places-to-try .place-scroll{max-height:21rem;overflow:auto;margin-top:10px}
+.places-to-try [role=status]:not(:empty){padding:10px 0}

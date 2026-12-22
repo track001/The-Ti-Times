@@ -370,7 +370,10 @@ export const reviewAuditAccount=(event,action,reason)=>request('/rest/v1/rpc/new
 export const readAuditReviewHistory=()=>request('/rest/v1/rpc/newspaper_audit_review_history','POST',{});
 
 export const loadSavedDiningLists=()=>request('/rest/v1/newspaper_saved_dining_lists?select=list_key,title,map_url,places&order=list_key.asc');
-export const updateSavedDiningList=(key,places)=>request('/rest/v1/newspaper_saved_dining_lists?list_key=eq.'+encodeURIComponent(key),'PATCH',{places});
+export async function updateSavedDiningList(key,places,original){
+ const ok=await request('/rest/v1/rpc/save_dining_places','POST',{p_key:key,p_original:original,p_places:places})
+ if(ok!==true)throw Error('List changed or access expired. Refresh the list before editing again.')
+}
 
 export const loadPrivateClimbList=()=>request('/rest/v1/newspaper_climbing_list?select=id,map_url,pins&id=eq.1');
 export const updatePrivateClimbList=pins=>request('/rest/v1/newspaper_climbing_list?id=eq.1','PATCH',{pins});

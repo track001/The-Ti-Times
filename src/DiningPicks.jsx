@@ -1,3 +1,4 @@
+import {DeskPlaces} from './PlacesToTry.jsx'
 import MichelinSpotlight from './MichelinSpotlight.jsx';
 import {MealPlan} from './MealPlan.jsx'
 import {MealAccess,SharedMeals} from './MealPlan.jsx'
@@ -86,6 +87,7 @@ export function SavedDining({wishlist,openDining}) {
   return <MealAccess><section className="dining-wishlist-desk">
     <div className="dining-wishlist-heading"><h2>{wishlist.shared?'Our restaurants to try':'Restaurants to try'}</h2><button onClick={openDining}>Explore picks</button></div>
     <WishlistStatus wishlist={wishlist} showTitle={false}/>
+    <DeskPlaces/>
     <SharedMeals/>
     {picks.length>0&&<><DiningCalendarControls calendar={calendar}/><div className="dining-grid">{picks.map(p=><DiningCard key={diningKey(p)} pick={p} saved={wishlist.saved} toggle={wishlist.toggle} shared={wishlist.shared} blocked={wishlist.blocked} pending={wishlist.pending} result={calendar.results[p.name]} checked={calendar.checked}/>)}</div></>}
     {legacy.map(([id,r])=><article className="panel" key={id}><h3><a href={r.url} target="_blank" rel="noreferrer">{r.title}</a></h3><p>{r.address}</p><MealPlan place={r}/><button onClick={()=>wishlist.toggle(id,r)}>Remove saved</button></article>)}
