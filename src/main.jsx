@@ -1422,7 +1422,6 @@ function App() {
 
       </header>
       <Help tab={tab}/><TravelLinkReminder/><CompactNavigation tabs={helpUser()?[...TABS,{name:'Toolbelt',icon:Music2}]:TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></div>:null} privateMenu={audit.allowed?<><button type="button" onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/> Gifts</button><button type="button" onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/> Address book</button></>:null}/>
-      {sheepEnabled&&<SheepProcession effects={activeAtmosphere}/>}
 
       {tab==="Feed"&&<section aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}>
         <div className="edition-stat-grid" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,150px),1fr))',gap:'8px 12px'}}>
@@ -1441,6 +1440,7 @@ function App() {
       <CompetitionReviewNotice open={()=>navigate('Climbing')}/>
 
       </>}{tab==='My Desk'&&<><CompetitionReviewNotice open={()=>navigate('Climbing')}/></>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start">
+        {tab === 'Weather' && sheepEnabled && <SheepProcession effects={activeAtmosphere}/>}
         {!['Toolbelt','My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Church','Technical Overview','Restaurants of the Week','Audit log'].includes(tab)&&<TabGuide tab={tab}/>}
         
         {tab === 'Audit log' && audit.allowed && <Inbox audit={<AuditLog audit={audit}/>}/>}
