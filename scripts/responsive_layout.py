@@ -1034,6 +1034,53 @@ def check_art_wallpaper(browser, url, width):
         context.close()
 
 
+def check_star(field,page,width):
+    canvas=field.locator(".ice-sky canvas")
+    expect(canvas).to_be_attached()
+    # Sample rendered pixels in the sky. The leading edge rises and then falls,
+    # while dimmer particles linger well behind it.
+    points=canvas.evaluate("""async canvas=>{
+      const c=canvas.getContext('2d'),start=performance.now(),points=[]
+      while(performance.now()-start<8100 && points.length<3){
+        await new Promise(resolve=>setTimeout(resolve,90))
+        const w=canvas.width,h=canvas.height
+        const data=c.getImageData(0,0,w,Math.floor(h*.54)).data
+        let right=0,y=0,tail=w
+        for(let j=3;j<data.length;j+=4){
+          if(data[j]<12)continue
+          const x=(j>>2)%w
+          if(data[j]>215 && x>right){right=x;y=Math.floor((j>>2)/w)}
+          tail=Math.min(tail,x)
+        }
+        if(right/w>=[.19,.51,.91][points.length])points.push([right/w,y/h,(right-tail)/w])
+      }
+      return points
+    }""")
+    assert len(points)==3 and points[1][1]<points[0][1] and points[1][1]<points[2][1],points
+    assert points[1][2]>.12 and points[2][2]>.12,points
+    assert field.evaluate("""e=>[...e.querySelectorAll('.dog-face')].every(f=>getComputedStyle(f).opacity<.1)""")
+    print("PASS curved shooting star and persistent wake",width,points,flush=True)
+
+
+def check_star_desktop(browser,url):
+    ctx=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
+    ctx.route("https://**/*",lambda route:route.abort())
+    try:
+        p=ctx.new_page()
+        p.goto(url,wait_until="domcontentloaded")
+        field=p.locator(".ti-puppy-meadow")
+        p.locator(".meadow-settings summary").first.click()
+        nap=field.get_by_role("checkbox",name="Nap Time")
+        nap.check()
+        p.locator(".meadow-config select").nth(1).select_option("snow")
+        nap.uncheck()
+        for _ in range(5):
+            field.get_by_role("button",name="Next activity").click()
+        check_star(field,p,1440)
+    finally:
+        ctx.close()
+
+
 def check_meadow_phone(browser,url,width):
     ctx=browser.new_context(viewport={"width":width,"height":844},has_touch=True,is_mobile=True,device_scale_factor=2,reduced_motion="no-preference")
     ctx.route("https://**/*",lambda route:route.abort())
@@ -1318,9 +1365,7 @@ def check_meadow_phone(browser,url,width):
                 p.wait_for_timeout(1100)
                 assert field.evaluate("""e=>e.querySelector('.winter-bowl').getBoundingClientRect().left>e.querySelector('.meadow-dog-honey').getBoundingClientRect().right""")
             if field.get_attribute("data-scene")=="ice":
-                expect(field.locator(".ice-sky i")).to_be_attached()
-                p.wait_for_timeout(3350)
-                assert field.evaluate("""e=>[...e.querySelectorAll('.dog-face')].every(f=>getComputedStyle(f).opacity<.1)&&getComputedStyle(e.querySelector('.ice-sky i')).opacity>.25""")
+                check_star(field,p,width)
             if field.get_attribute("data-scene")=="build":
                 p.wait_for_timeout(1200)
                 assert field.evaluate("""e=>{
@@ -1356,6 +1401,7 @@ def main():
                 browser = pw.chromium.launch(executable_path=chrome, headless=True)
                 failures = []
                 if TI:
+                    check_star_desktop(browser,url)
                     for phone in (320,390): check_meadow_phone(browser,url,phone)
                 for width in (320, 390, 768, 1440):
                     context = browser.new_context(viewport={"width": width, "height": 900},
