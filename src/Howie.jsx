@@ -41,7 +41,7 @@ export default function Howie({snack,frozen,spill,reduced,scene,season,weather,s
  {sleeping?<path d="M47 38q4 5 8 0M76 38q4 5 8 0" fill="none"/>:<g className="howie-blink" fill="#38281f" stroke="none"><ellipse cx="51" cy="39" rx="3" ry="3.5"/><ellipse cx="80" cy="39" rx="3" ry="3.5"/></g>}
  <path d="M41 51Q44 42 59 44Q66 40 73 44Q88 41 90 51Q90 58 76 55Q68 62 58 56Q41 60 41 51Z" fill="#ffe3b7" strokeWidth="1.8"/>
  <ellipse cx="66" cy="46" rx="5" ry="3.6" stroke="none" fill="#42302a"/>
- <path className="howie-tongue" d="M63 52Q66 65 70 52" strokeWidth="1.5" fill="#ed9391"/>
+ <path className="howie-tongue" d="M61 52C60 60 61 69 67 69Q74 69 72 52Z" strokeWidth="1.5" fill="#ff8894"/>
  {snack&&<g transform="translate(66 52)"><g className="howie-chew" role="img" aria-label={snack}>
  {snack==='Pig Ear'?<><path d="M-1 0Q-12 1 -9 11Q-5 17 4 20Q15 25 24 22Q28 20 20 11Q12 -1 2 0Z" fill="#d8954c" stroke="#87441c" strokeWidth="2.2"/><path d="M-4 6Q5 3 17 17Q4 16 -4 6" fill="#ae5a2e" stroke="#f7c77b" strokeWidth="2"/></>:<g transform="rotate(19)"><path d="M0 -3L14 -4 19 -3 36 -5 43 -3 42 4 20 6 14 4 0 5Z" fill="#8a422e" stroke="#58281d" strokeWidth="2"/><path d="M5 0L30 -1M15 2L39 1" stroke="#d48952" strokeWidth="1.6"/></g>}
  </g></g>}
