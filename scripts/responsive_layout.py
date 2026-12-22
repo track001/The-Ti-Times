@@ -1034,6 +1034,55 @@ def check_art_wallpaper(browser, url, width):
         context.close()
 
 
+def check_meadow_phone(browser,url,width):
+    ctx=browser.new_context(viewport={"width":width,"height":844},has_touch=True,is_mobile=True,device_scale_factor=2,reduced_motion="no-preference")
+    ctx.route("https://**/*",lambda route:route.abort())
+    try:
+        p=ctx.new_page()
+        p.set_default_timeout(8000)
+        p.goto(url,wait_until="domcontentloaded")
+        field=p.locator(".ti-puppy-meadow")
+        expect(field).to_be_visible()
+        p.locator(".meadow-settings summary").first.tap()
+        season=p.locator(".meadow-config select").nth(0)
+        weather=p.locator(".meadow-config select").nth(1)
+        season.select_option("summer")
+        weather.select_option("clear")
+        skip=field.get_by_role("button",name="Next activity")
+        seen=set()
+        for i in range(17):
+            scene=field.get_attribute("data-scene")
+            seen.add(scene)
+            expect(field.locator(".meadow-dog")).to_have_count(2)
+            if scene in ["catch","balance","squish"]:
+                expect(field.locator(".meadow-shared-ducky")).to_be_visible()
+            if scene=="chess": expect(field.locator(".cafe-board i")).to_have_count(64)
+            if scene=="readcube": expect(field.locator(".tiny-cube polygon")).to_have_count(27)
+            assert field.evaluate("""e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.meadow-tools button')].every(b=>{const q=b.getBoundingClientRect();return q.left>=r.left-1&&q.right<=r.right+1})}"""), scene
+            p.wait_for_timeout(115)
+            skip.tap()
+        assert len(seen)>=15,seen
+        for kind in range(5):
+            field.locator(".meadow-tools button").first.tap()
+            expect(field.locator(".picnic")).to_be_visible()
+            expect(field).to_have_attribute("data-snack",str(kind))
+            p.wait_for_timeout(450)
+            skip.tap()
+        weather.select_option("rain")
+        expect(field.locator(".rain-leaf")).to_be_visible()
+        expect(field.locator(".rain-puddle")).to_be_visible()
+        expect(field.locator(".fish-water")).to_have_css("overflow","hidden")
+        weather.select_option("snow")
+        expect(field.locator(".meadow-grass")).to_have_count(0)
+        expect(field.locator(".rain-puddle")).not_to_be_visible()
+        for i in range(17):
+            seen.add(field.get_attribute("data-scene"))
+            skip.tap()
+        assert {"ice","build"}.issubset(seen),seen
+        print(f"PASS mobile meadow {width}px: {sorted(seen)}, all five snacks, rain, snow and touch targets",flush=True)
+    finally:
+        ctx.close()
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -1045,6 +1094,8 @@ def main():
                 chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
                 browser = pw.chromium.launch(executable_path=chrome, headless=True)
                 failures = []
+                if TI:
+                    for phone in (320,390): check_meadow_phone(browser,url,phone)
                 for width in (320, 390, 768, 1440):
                     context = browser.new_context(viewport={"width": width, "height": 900},
                                                   reduced_motion="reduce", device_scale_factor=1)
