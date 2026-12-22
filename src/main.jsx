@@ -701,7 +701,7 @@ function ResearchSection({papers,saved,onSave}) {
             <div className="ti-reading-meta"><span className="ti-reading-topic">Research</span><span>{insight.concept}</span></div>
             <h3><a href={paper.url} target="_blank" rel="noopener noreferrer">{displayTitle(paper.title)}</a></h3>
             <div className="article-meta"><span>{paper.source||'arXiv'}</span><span>{dateLabel(paper.published)}</span></div>
-            <InsightPreview insight={insight}/><InsightContext insight={insight}/><InsightDetails item={item} insight={insight}/>
+            <InsightPreview insight={insight}/><details className="study-fold"><summary>Explore the paper and check your understanding</summary><InsightContext insight={insight}/><InsightDetails item={item} insight={insight}/></details>
           </article>;
         })}
       </div>
@@ -722,7 +722,7 @@ function ComputerScienceLab(){
  const [answer,setAnswer]=useState(null),[activeStep,setActiveStep]=useState(0);
  const [name,domain,concept,b1,b2,b3,application,question,options,correct,explanation,diagram]=CS_LESSONS[index];
  function choose(i){setIndex((i+CS_LESSONS.length)%CS_LESSONS.length);setAnswer(null);setActiveStep(0)}
- return <><SectionTitle icon={Cpu} title="Computer Science Lab" subtitle="Daily degree refresher · core computing concepts"/><article className="panel learning-panel cs-lab"><div className="eyebrow">{domain} · {index+1} / {CS_LESSONS.length}</div><h2>{name}</h2><label>Browse concepts <select value={index} onChange={e=>choose(Number(e.target.value))}>{CS_LESSONS.map((l,i)=><option key={l[0]} value={i}>{l[0]}</option>)}</select></label><div className="lab-study-grid"><section className="lab-block lab-concept"><h3>Concept summary</h3><p>{concept}</p><svg viewBox="0 0 360 100" width="100%" role="img" aria-label={diagram.join(' to ')} style={{maxWidth:540,display:'block',margin:'12px auto'}}>{diagram.map((d,i)=><g key={i}><rect x={i*120+4} y="23" width="110" height="54" rx="8" fill="#281720" stroke="#d77b91"/>{d.split(' ').reduce((lines,w)=>{if(!lines.length||lines[lines.length-1].length+w.length>16)lines.push(w);else lines[lines.length-1]+=' '+w;return lines},[]).map((line,j)=><text key={j} x={i*120+59} y={45+j*14} textAnchor="middle" fontSize="10" fill="#f2c4d0">{line}</text>)}{i<2&&<path d={`M${i*120+114} 50h10`} stroke="#e8bc69" strokeWidth="2"/>}</g>)}</svg><div className="lab-focus" aria-label="Diagram steps">{diagram.map((label,i)=><button type="button" key={i} aria-pressed={activeStep===i} onClick={()=>setActiveStep(i)}>{label}</button>)}</div><p className="muted" role="status">{diagram[activeStep]}: {activeStep===0?'What information or inputs does this step need?':'How does this step connect to '+diagram[activeStep-1]+'?'}</p></section><section className="lab-block lab-recall"><h3>TL;DR · Three key takeaways</h3><ul>{[b1,b2,b3].map(b=><li key={b}>{displayProse(b)}</li>)}</ul></section><section className="lab-block lab-practice"><h3>Engineering relevance</h3><p>{application}</p></section><section className="lab-block lab-quiz"><h3>Knowledge check</h3><p>{question}</p><div style={{display:'grid',gap:8}}>{options.map((o,i)=><button key={o} className="small-button" aria-pressed={answer===i} onClick={()=>setAnswer(i)} style={{textAlign:'left',borderColor:answer===i?(i===correct?'#86b69a':'#f05c6e'):undefined}}>{o}</button>)}</div>{answer!==null&&<p role="status">{answer===correct?'Correct. ':'Not quite. '}{explanation}</p>}</section></div><div style={{display:'flex',gap:8,marginTop:16,flexWrap:'wrap'}}><button className="small-button" onClick={()=>choose(index-1)}>Previous concept</button><button className="small-button" onClick={()=>choose(index+1)}>Next concept</button></div></article></>
+ return <><SectionTitle icon={Cpu} title="Computer Science Lab" subtitle="Daily degree refresher · core computing concepts"/><article className="panel learning-panel cs-lab"><div className="eyebrow">{domain} · {index+1} / {CS_LESSONS.length}</div><h2>{name}</h2><label>Browse concepts <select value={index} onChange={e=>choose(Number(e.target.value))}>{CS_LESSONS.map((l,i)=><option key={l[0]} value={i}>{l[0]}</option>)}</select></label><div className="lab-study-grid" key={index} style={{gridTemplateColumns:"minmax(0,1fr)"}}><section className="lab-block lab-concept"><h3>Concept summary</h3><p>{concept}</p><svg viewBox="0 0 360 100" width="100%" role="img" aria-label={diagram.join(' to ')} style={{maxWidth:540,display:'block',margin:'12px auto'}}>{diagram.map((d,i)=><g key={i}><rect x={i*120+4} y="23" width="110" height="54" rx="8" fill="#281720" stroke="#d77b91"/>{d.split(' ').reduce((lines,w)=>{if(!lines.length||lines[lines.length-1].length+w.length>16)lines.push(w);else lines[lines.length-1]+=' '+w;return lines},[]).map((line,j)=><text key={j} x={i*120+59} y={45+j*14} textAnchor="middle" fontSize="10" fill="#f2c4d0">{line}</text>)}{i<2&&<path d={`M${i*120+114} 50h10`} stroke="#e8bc69" strokeWidth="2"/>}</g>)}</svg><div className="lab-focus" aria-label="Diagram steps">{diagram.map((label,i)=><button type="button" key={i} aria-pressed={activeStep===i} onClick={()=>setActiveStep(i)}>{label}</button>)}</div><p className="muted" role="status">{diagram[activeStep]}: {activeStep===0?'What information or inputs does this step need?':'How does this step connect to '+diagram[activeStep-1]+'?'}</p></section><details className="study-fold lab-block lab-recall"><summary>Recall three key ideas</summary><ul>{[b1,b2,b3].map(b=><li key={b}>{displayProse(b)}</li>)}</ul></details><details className="study-fold lab-block lab-practice"><summary>Where engineers use this</summary><p>{application}</p></details><details className="study-fold lab-block lab-quiz"><summary>Check your understanding</summary><p>{question}</p><div style={{display:'grid',gap:8}}>{options.map((o,i)=><button key={o} className="small-button" aria-pressed={answer===i} onClick={()=>setAnswer(i)} style={{textAlign:'left',borderColor:answer===i?(i===correct?'#86b69a':'#f05c6e'):undefined}}>{o}</button>)}</div>{answer!==null&&<p role="status">{answer===correct?'Correct. ':'Not quite. '}{explanation}</p>}</details></div><div style={{display:'flex',gap:8,marginTop:16,flexWrap:'wrap'}}><button className="small-button" onClick={()=>choose(index-1)}>Previous concept</button><button className="small-button" onClick={()=>choose(index+1)}>Next concept</button></div></article></>
 }
 
 function DailyGamesSection({openWhiteboard,openPiano}) {
@@ -753,6 +753,88 @@ function ChurchLearning(){
  const [track,setTrack]=useState('sermons');
  return <><StudyNavigation items={[['sermons','Church & sermons','church'],['christian','Christian History','book']]} value={track} onChange={setTrack} label="Church sections"/>{track==='sermons'?<ChurchSection/>:<><StudyCourse course="christian"/><ti-practice scope="christian"/></>}</>;
 }
+const studyPrompts={
+  "cyber": [
+    "#9acafa",
+    "What does this control protect?",
+    "Think of a badge reader. It checks who you are. A separate rule decides which doors you can open.",
+    "If your badge works at the entrance but fails at the lab, which rule would you check?",
+    "Check authorization first. The reader recognized the badge, but the lab may require a different permission."
+  ],
+  "network": [
+    "#8fe1cf",
+    "Trace one packet at a time",
+    "A switch moves traffic within a local network. A router connects networks, like an intersection between neighborhoods.",
+    "What could still work if the internet connection fails?",
+    "Two devices on the same local network can still communicate if their local connection works. Try sending a packet between them before changing the topology."
+  ],
+  "cs": [
+    "#a8c4fa",
+    "Follow the input through the diagram",
+    "Pick a tiny example. Name the input, explain each operation, and predict the output before selecting the next step.",
+    "How would you test a sorting routine with three numbers?",
+    "Try 3, 1, 1. An ascending sort should produce 1, 1, 3. The repeated 1 checks whether any data was lost."
+  ],
+  "quantum": [
+    "#cfb5ff",
+    "Read the bars as chances",
+    "Each bar shows how likely a measurement is to give that result. The amplitude also carries a sign that matters when you combine gates.",
+    "Starting at zero, what happens if you apply H twice without measuring?",
+    "The first H gives equal chances. The second combines the amplitudes so that the chance of measuring 1 drops to zero. Try it before pressing Measure."
+  ],
+  "bank": [
+    "#edcb88",
+    "Read the ledger from the bank’s side",
+    "An asset is something the bank owns or is owed. A deposit is a liability because the bank owes that money to the depositor.",
+    "Why do both sides grow when the bank issues a $100 loan?",
+    "The borrower owes the bank $100, and the bank credits a $100 deposit. Repay the principal in the model and watch both balances fall."
+  ],
+  "research": [
+    "#efb2cc",
+    "Find the claim and the evidence",
+    "Read the title, then look for what the authors actually measured. Compare the result with the claim before you save the paper.",
+    "What should you ask when a paper says a model is faster?",
+    "Faster than what, on which hardware, and with what workload? A comparison needs a baseline and similar test conditions."
+  ],
+  "relationships": [
+    "#f8b7af",
+    "Separate observation from interpretation",
+    "“We spoke for five minutes” describes an event. “You were bored” guesses at a feeling. Start with what you observed.",
+    "How could you ask about a quiet evening without assuming why it happened?",
+    "Try “We were quieter than usual tonight. How did the evening feel to you?” Leave room for an unexpected answer."
+  ]
+}
+function StudyGuide({topic}){
+ const [color,title,idea,question,answer]=studyPrompts[topic]
+ return <aside key={topic} className="study-guide-card" style={{'--ink':color}}>
+ <strong>{title}</strong>
+ <details><summary>Explain the idea</summary><p>{idea}</p></details>
+ <details><summary>Test yourself</summary><p>{question}</p><details><summary>See one answer</summary><p>{answer}</p></details></details>
+ </aside>
+}
+function LearningStyles(){
+ return <style>{`
+.study-room{min-width:0;overflow-wrap:anywhere;--ink:#accff0}
+.study-room .study-guide-card{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:12px;align-items:start;padding:16px;margin:16px 0 22px;background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--ink) 14%,transparent),transparent 75%),#191e29;color:#f3f5fc;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:18px}
+.study-room .study-guide-card>strong{font-size:1.14rem;line-height:1.35;padding:9px 4px;color:var(--ink)}
+.study-room :is(.study-guide-card,.study-fold) p{line-height:1.65;max-width:68ch;margin:10px 4px}
+.study-room .study-fold{margin:10px 0;min-width:0}
+.study-room :is(.study-guide-card,.study-fold)>summary,.study-room .study-guide-card summary{padding:12px 14px;background:color-mix(in srgb,var(--ink) 10%,#171c26);color:var(--ink);border-radius:12px;font-weight:600;line-height:1.4}
+.study-room summary{cursor:pointer;min-height:36px}
+.study-room :is(summary,button,a,select):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.study-room :is(summary,button:not(:disabled)):hover{box-shadow:0 0 14px color-mix(in srgb,var(--ink) 22%,transparent);filter:brightness(1.14)}
+.study-room a:hover{text-decoration:underline;text-underline-offset:4px}
+.study-room :is(.study-navigation,.learning-subnav){display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.study-room :is(.study-navigation,.learning-subnav) button{flex:1 1 135px;min-height:46px;white-space:normal;justify-content:center}
+.study-room :is(.study-navigation,.learning-subnav) [aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}
+.study-room .lab-block[hidden]{display:none!important}
+.study-room .guided-lab .lab-study-grid:has([hidden]){grid-template-columns:minmax(0,1fr)}
+.study-room :is(select,svg){max-width:100%}
+.study-room .study-fold>summary+*{margin-top:12px}
+.study-room .study-guide-card:has(details[open]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.study-room .study-guide-card,.study-room .lab-study-grid{grid-template-columns:minmax(0,1fr)}.study-room .study-guide-card{padding:12px;gap:8px}.study-room :is(.study-navigation,.learning-subnav) button{flex-basis:42%;font-size:.88rem}.study-room .lesson-controls{flex-wrap:wrap}}
+`}</style>
+}
 function LearningSection({ papers,saved,onSave }) {
   const [track,setTrack]=useState('cyber');
   const dayIndex = Math.floor(
@@ -763,7 +845,7 @@ function LearningSection({ papers,saved,onSave }) {
     useState(dayIndex);
 
   const [answer, setAnswer] = useState(null);
-  const [focus,setFocus]=useState('all');
+  const [focus,setFocus]=useState('concept');
   const [revealed,setRevealed]=useState({});
 
   const [progress, setProgress] = useState(() =>
@@ -809,7 +891,7 @@ function LearningSection({ papers,saved,onSave }) {
       (index + LESSONS.length) % LESSONS.length
     );
 
-    setAnswer(null);setRevealed({});setFocus('all');
+    setAnswer(null);setRevealed({});setFocus('concept');
   }
 
   function reviewMissed() {
@@ -834,13 +916,14 @@ function LearningSection({ papers,saved,onSave }) {
       />
 
       <StudyNavigation items={LEARNING_TRACKS} value={track} onChange={setTrack} label="Learning subjects"/>
-      {track==='network'&&<><ti-network/><ti-practice scope="network"/></>}
-      {track==='quantum'&&<><StudyCourse course="quantum"/><ti-practice scope="quantum"/></>}
+      <StudyGuide topic={track}/>
+      {track==='network'&&<><ti-network/><details className="study-fold"><summary>Practice tracing a packet</summary><ti-practice scope="network"/></details></>}
+      {track==='quantum'&&<><StudyCourse course="quantum"/><details className="study-fold"><summary>Extra quantum practice</summary><ti-practice scope="quantum"/></details></>}
       {track==='bank'&&<StudyCourse course="bank"/>}
       {track==='relationships'&&<TogetherToday accent="#b8b5e7"/>}
       {track==='cs'&&<ComputerScienceLab/>}
       {track==='research'&&<ResearchSection papers={papers} saved={saved} onSave={onSave}/>}
-      {track==='cyber'&&<><ti-practice scope="cyber"/>
+      {track==='cyber'&&<><details className="study-fold"><summary>Daily practice and CySA+ resources</summary><ti-practice scope="cyber"/></details>
 
       <SectionTitle
         icon={Shield}
@@ -915,7 +998,7 @@ function LearningSection({ papers,saved,onSave }) {
           ))}
 
           {answer !== null && (
-            <div className="feedback">
+            <div className="feedback" role="status">
               <strong>
                 {answer === lesson.correct
                   ? 'Correct'
@@ -1694,7 +1777,7 @@ function App() {
         
 
         {tab === 'Learning' && (
-          <LearningSection papers={papers} saved={saved} onSave={toggleSaved}/>
+          <div className="study-room"><LearningStyles/><LearningSection papers={papers} saved={saved} onSave={toggleSaved}/></div>
         )}
 
         {tab === 'Daily Games' && <DailyGamesSection openWhiteboard={()=>navigate('Whiteboard')} openPiano={()=>navigate('Piano')}/>}
