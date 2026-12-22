@@ -158,7 +158,7 @@
  width:calc(var(--piano-white-count,15)*44px);min-width:calc(var(--piano-white-count,15)*44px);
  max-width:none;height:150px;margin:0 auto 0 0
 }
-.piano-studio .piano-full-scroll{--key-width:40px;display:grid;align-content:start;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px 16px;max-height:clamp(250px,50vh,480px)}
+.piano-studio .piano-full-scroll{--key-width:40px;display:grid;align-content:start;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px 16px;max-height:clamp(225px,38vh,285px)}
 .piano-studio .piano-register{min-width:0;padding-bottom:0}
 .piano-studio .piano-full-scroll .piano-keyboard{width:min(100%,calc(var(--piano-white-count,7)*var(--key-width)));min-width:0;height:126px}
 .piano-studio .piano-full-scroll .piano-key.black{height:62%}
