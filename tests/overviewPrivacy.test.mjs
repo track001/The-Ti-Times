@@ -38,3 +38,17 @@ test('both explanations distinguish a household from document-only access',()=>{
  assert.ok(overview.includes('Google Drive enforces document permissions'))
  assert.ok(readFileSync('src/main.jsx','utf8').includes('"Partner sharing":["Interface","Identity","Shared records","Shared grocery list"]'))
 })
+
+test('Security & Privacy uses its own shield and consistent capitalization',()=>{
+ const html=readFileSync('public/privacy.html','utf8')
+ assert.ok(html.includes('<h1>Security &amp; Privacy</h1>'))
+ for(const file of ['security-shield.svg','security-shield.ico','security-shield-32.png','security-shield-180.png']){
+  assert.ok(html.includes('href="./'+file+'"'))
+  assert.ok(readFileSync('public/'+file).length>100)
+ }
+ for(const src of ['src/main.jsx','src/SecurityOverview.jsx']){
+  const source=readFileSync(src,'utf8')
+  assert.ok(source.includes('Security &amp; Privacy'))
+  assert.ok(!source.includes('Security &amp; privacy'))
+ }
+})

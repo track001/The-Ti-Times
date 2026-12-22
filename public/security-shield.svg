@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Security &amp; Privacy</title>
+  <defs>
+    <path id="crest" d="M32 2C39 2 44 10 58 11Q60 11 60 14V29C60 44 48 55 34 62Q32 63 30 62C16 55 4 44 4 29V14Q4 11 6 11C20 10 25 2 32 2Z"/>
+    <clipPath id="edge"><use href="#crest"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="#782044" d="M0 0h64v64H0z"/>
+    <path fill="#cd2b59" d="M0 0h32v64H0z"/>
+    <path fill="#f55e87" d="M0 0h64v32H0z"/>
+    <path fill="#ffc3d6" d="M0 0h32v32H0z"/>
+  </g>
+  <use href="#crest" fill="none" stroke="#ffc2d5" stroke-opacity=".7" stroke-width="1.2"/>
+</svg>
