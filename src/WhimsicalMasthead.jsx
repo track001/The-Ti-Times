@@ -1,3 +1,4 @@
+import {useMeadowWeather,MeadowBackdrop,MeadowControls} from './MeadowWeather.jsx';
 import React, {useEffect,useRef,useState} from 'react';
 import './whimsicalMasthead.css';
 
@@ -120,21 +121,20 @@ function MaltesePuppet({variant,scene,x,walk}){
  </span>
 }
 export function SheepProcession({effects=[]}){
+ const m=useMeadowWeather();const scenes=[{name:'run',x:[.25,.34],duration:30000,walk:18000},{name:'hug',x:[.51,.60],duration:30000,walk:4000},{name:m.season==='spring'?'gift':m.season==='winter'?'build':'ducks',x:[.62,.72],duration:30000,walk:9000},{name:'rest',x:[.71,.81],duration:30000,walk:7000}];
  const [index,setIndex]=useState(0),[treat,setTreat]=useState(null),[reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)'),onChange=()=>setReduced(m.matches);m.addEventListener('change',onChange);return()=>m.removeEventListener('change',onChange)},[]);
- useEffect(()=>{if(reduced||treat)return;const timer=setTimeout(()=>setIndex(v=>(v+1)%meadowScenes.length),meadowScenes[index].duration);return()=>clearTimeout(timer)},[index,treat,reduced]);
+ useEffect(()=>{if(reduced||treat)return;const timer=setTimeout(()=>setIndex(v=>(v+1)%scenes.length),scenes[index].duration);return()=>clearTimeout(timer)},[index,treat,reduced]);
  useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(treat==='approach'?'eat':null),treat==='approach'?1300:3000);return()=>clearTimeout(timer)},[treat]);
- const current=treat?{name:treat,x:[.43,.57],walk:1000}:reduced?{name:'rest',x:[.71,.81],walk:0}:meadowScenes[index];
- const status={run:'Two little Maltese dogs running and wagging their tails',meet:'The two puppies turn to meet one another',gift:'The apricot puppy offers a flower to the white puppy',hug:'The puppies hug',rest:'The puppies rest together beneath the tree',approach:'The puppies run to the apple treat',eat:'The puppies share the apple treat'}[current.name];
- return <div className="ti-puppy-meadow" data-pasture={pastureDecor(effects)} data-scene={current.name} role="region" aria-label="Animated Maltese meadow">
-  <div className="meadow-stars" aria-hidden="true">{Array.from({length:38},(_,i)=><i key={i} style={{left:((i*29+3)%98)+'%',top:((i*13+7)%62)+'%','--twinkle':(-i*.29)+'s'}}/>)}</div>
-  <span className="meadow-moon" aria-hidden="true"/><span className="meadow-hill meadow-hill-back" aria-hidden="true"/><span className="meadow-hill meadow-hill-front" aria-hidden="true"/>
-  <div className="meadow-tree" aria-hidden="true"><i/><i/><i/><b/></div>
+ const current=treat?{name:treat,x:[.43,.57],walk:1000}:reduced?{name:'rest',x:[.71,.81],walk:0}:scenes[index];
+ const status={run:'Two little Maltese dogs running and wagging their tails',meet:'The two puppies turn to meet one another',gift:'The apricot puppy offers a flower to the white puppy',hug:'The puppies hug',rest:'The puppies rest together beneath the tree',approach:'The puppies run to the apple treat',eat:'The puppies share the apple treat',build:'The puppies build a snowman',ducks:'The puppies feed the ducks'}[current.name];
+ return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-season={m.season} data-light={m.light} data-weather={m.condition} data-scene={current.name} role="region" aria-label="Animated Maltese meadow">
+  <MeadowBackdrop m={m} scene={current.name}/>
   <div className="meadow-actors" aria-label={status}><MaltesePuppet variant="snow" scene={current.name} x={current.x[0]} walk={current.walk}/><MaltesePuppet variant="honey" scene={current.name} x={current.x[1]} walk={current.walk}/></div>
   {current.name==='hug'&&<span className="meadow-love" aria-hidden="true">♥</span>}
   {treat&&<span data-eating={treat==='eat'} className="meadow-treat-apple" aria-hidden="true"/>}
   <div className="meadow-tools"><button type="button" onClick={()=>setTreat(reduced?'eat':'approach')} disabled={!!treat}>{treat?'Enjoying a treat':'Give a treat'}</button></div>
- </div>;
+ </div><MeadowControls m={m}/></div>;
 }
 
 export function Snowfall(){

@@ -330,3 +330,5 @@ export const loadOmakase=()=>request('/rest/v1/newspaper_omakase_visits?select=*
 export const createOmakase=body=>request('/rest/v1/newspaper_omakase_visits','POST',body);
 export async function updateOmakase(id,version,body){const rows=await request('/rest/v1/newspaper_omakase_visits?id=eq.'+encodeURIComponent(id)+'&version=eq.'+version,'PATCH',{...body,version:version+1});if(!Array.isArray(rows)||rows.length!==1)throw Error('This visit changed. Refresh and reopen before editing.');}
 export async function saveOmakaseRating(id,rating){const uid=getAccountSnapshot().user?.id;if(!uid)throw Error('Sign in first.');const rows=await request('/rest/v1/newspaper_omakase_ratings?visit_id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(uid),'PATCH',{rating});if(!rows?.length)await request('/rest/v1/newspaper_omakase_ratings','POST',{visit_id:id,rating});}
+export const readAuditReviewDetails=()=>request('/rest/v1/rpc/newspaper_audit_review_details','POST',{});
+export const reviewAuditAccount=(event,action,reason)=>request('/rest/v1/rpc/newspaper_review_account','POST',{p_event:event,p_action:action,p_reason:reason});
