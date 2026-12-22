@@ -322,6 +322,8 @@ export async function saveSharedGrocery(version,payload){if(!Number.isSafeIntege
 
 export const getSharedRecipes=()=>request('/rest/v1/newspaper_shared_recipes?select=id,title,cuisine,source,ingredients,steps,added_at&order=added_at.desc&limit=200');
 export const addSharedRecipe=recipe=>request('/rest/v1/newspaper_shared_recipes','POST',recipe);
+export const canReadAuditLog=()=>request('/rest/v1/rpc/newspaper_can_read_audit_log','POST',{});
+export const readAuditLog=()=>request('/rest/v1/rpc/newspaper_read_audit_log','POST',{});
 export const getNewspaperSignins=()=>request('/rest/v1/newspaper_signin_events?select=account_email,newspaper,signed_in_at&order=signed_in_at.desc&limit=100');
 
 export const loadOmakase=()=>request('/rest/v1/newspaper_omakase_visits?select=*,newspaper_omakase_ratings(user_id,rating)&order=visit_date.desc.nullslast,created_at.desc&limit=200');

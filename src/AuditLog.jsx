@@ -1,0 +1,33 @@
+import React,{useCallback,useEffect,useState,useSyncExternalStore} from 'react';
+import {ShieldCheck,Bell,RefreshCw,ChevronDown,Clock,Search,Globe2} from 'lucide-react';
+import {getAccountSnapshot,subscribeAccount,canReadAuditLog,readAuditLog,accountStorage} from './accountStorage.js';
+import './auditLog.css';
+const seenKey='ti-signin-last-seen';
+const date=(value)=>value?new Date(value).toLocaleString('en-US',{timeZone:'America/Denver',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'Not available';
+const span=(start,end)=>{const ms=Date.parse(end)-Date.parse(start);if(!Number.isFinite(ms)||ms<60000)return 'Not enough data';const mins=Math.floor(ms/60000);return (mins>=60?Math.floor(mins/60)+'h ':'')+(mins%60)+'m'};
+export function useAuditLog(){
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot),owner=auth.user?.id||null;
+ const [state,setState]=useState({owner:null,allowed:false,rows:[],seen:'',error:'',checked:'',busy:false});
+ const refresh=useCallback(async()=>{if(!owner||auth.state!=='signed-in')return;setState(s=>s.owner===owner?{...s,busy:true}:{owner,allowed:false,rows:[],seen:'',error:'',checked:'',busy:true});
+ try{const allowed=await canReadAuditLog();if(getAccountSnapshot().user?.id!==owner)return;
+ if(allowed!==true){setState({owner,allowed:false,rows:[],seen:'',error:'',checked:'',busy:false});return;}
+ const rows=await readAuditLog();if(getAccountSnapshot().user?.id!==owner)return;
+ setState({owner,allowed:true,rows:Array.isArray(rows)?rows:[],seen:accountStorage.getItem(seenKey)||'',error:'',checked:new Date().toISOString(),busy:false});
+ }catch{if(getAccountSnapshot().user?.id===owner)setState({owner,allowed:false,rows:[],seen:'',error:'Audit connection unavailable.',checked:'',busy:false})}},[owner,auth.state]);
+ useEffect(()=>{setState({owner,allowed:false,rows:[],seen:'',error:'',checked:'',busy:false});if(!owner||auth.state!=='signed-in')return;refresh();const timer=setInterval(()=>{if(!document.hidden)refresh()},60000);const focus=()=>{if(!document.hidden)refresh()};window.addEventListener('focus',focus);return()=>{clearInterval(timer);window.removeEventListener('focus',focus)}},[owner,auth.state,refresh]);
+ const accessible=auth.state==='signed-in'&&!!owner&&state.owner===owner&&state.allowed;
+ const markSeen=async()=>{if(!accessible)return;const latest=state.rows[0]?.signed_in_at;if(!latest)return;if(await accountStorage.setItem(seenKey,latest)&&getAccountSnapshot().user?.id===owner)setState(s=>s.owner===owner?{...s,seen:latest}:s)};
+ return {allowed:accessible,rows:accessible?state.rows:[],seen:accessible?state.seen:'',count:accessible?state.rows.filter(r=>r.signed_in_at>state.seen).length:0,checked:state.checked,busy:state.busy,refresh,markSeen};
+}
+export function AuditTabButton({audit,active,onClick}){if(!audit.allowed)return null;return <div className="audit-nav"><button type="button" aria-current={active?'page':undefined} onClick={onClick}><ShieldCheck size={17}/> Audit log {audit.count>0&&<span className="audit-count" aria-label={audit.count+' new sign-ins'}><Bell size={13}/>{audit.count}</span>}</button></div>}
+export default function AuditLog({audit}){
+ const [query,Q]=useState(''),[paper,P]=useState('all'),[range,D]=useState('all'),[unread,U]=useState(false);
+ if(!audit.allowed)return null;
+ const now=Date.now(),filtered=audit.rows.filter(r=>(paper==='all'||paper===r.newspaper)&&(range==='all'||now-Date.parse(r.signed_in_at)<Number(range)*86400000)&&(!unread||r.signed_in_at>audit.seen)&&[r.account_email,r.ip_address,r.newspaper==='ti'?'Ti Times':'Solafliy Times'].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ return <section className="audit-log" aria-label="Administrator audit log"><div className="audit-header"><div><h2><ShieldCheck size={25}/> Audit log</h2><p>Account authentication only. No reading, browsing, or desk activity is recorded.</p></div><span className="audit-monitor"><span aria-hidden="true"/> Passive monitoring · 60 sec</span></div>
+ <div className="audit-stats"><div><small>New sign-ins</small><strong>{audit.count}</strong></div><div><small>Recent records</small><strong>{audit.rows.length}</strong></div><div><small>Last checked · Mountain time</small><strong className="audit-time">{date(audit.checked)}</strong></div></div>
+ <div className="audit-controls"><label><span><Search size={15}/> Search</span><input type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Account, IP, newspaper"/></label><label>Newspaper<select value={paper} onChange={e=>P(e.target.value)}><option value="all">Both newspapers</option><option value="ti">Ti Times</option><option value="solafliy">Solafliy Times</option></select></label><label>Period<select value={range} onChange={e=>D(e.target.value)}><option value="all">All recent records</option><option value="1">Past 24 hours</option><option value="7">Past 7 days</option><option value="30">Past 30 days</option></select></label></div>
+ <div className="audit-actions"><label><input type="checkbox" checked={unread} onChange={e=>U(e.target.checked)}/> New only</label><button type="button" onClick={audit.refresh} disabled={audit.busy}><RefreshCw size={15}/> {audit.busy?'Checking…':'Refresh'}</button><button type="button" onClick={audit.markSeen} disabled={!audit.count}>Mark all seen</button></div>
+ <div className="audit-entries">{filtered.map(r=><details key={r.event_id} className="audit-entry"><summary><div className="audit-entry-icon"><ShieldCheck size={19}/></div><div className="audit-entry-main"><strong>{r.account_email}</strong><small>{r.newspaper==='ti'?'Ti Times':'Solafliy Times'} · {date(r.signed_in_at)}</small></div>{r.signed_in_at>audit.seen&&<span className="audit-new">New</span>}<ChevronDown size={18}/></summary><div className="audit-detail"><div><small><Globe2 size={14}/> IP address</small><strong>{r.ip_address||'Not available'}</strong></div><div><small>Location</small><strong>Not collected</strong></div><div><small><Clock size={14}/> Observed auth span</small><strong>{span(r.signed_in_at,r.auth_updated_at)}</strong></div><div><small>Last auth update</small><strong>{date(r.auth_updated_at)}</strong></div><p>IP and auth timestamps come from retained session metadata. The observed span is not time spent reading, and a retained session record does not indicate that someone is online.</p></div></details>)}</div>
+ {!filtered.length&&<p role="status" className="audit-empty">No matching sign-ins.</p>}<p className="audit-foot">Newest 200 successful newspaper sign-in records. Network location is not collected or inferred; session metadata may be unavailable after logout. New records are informational, not proof of a security incident.</p></section>
+}
