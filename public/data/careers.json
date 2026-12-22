@@ -1,8 +1,8 @@
 {
   "date": "2026-12-22",
-  "updated": "2026-12-22T12:51:45.928208-07:00",
-  "checked": 53,
-  "total": 173,
+  "updated": "2026-12-22T13:12:38.255852-07:00",
+  "checked": 60,
+  "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
     {
@@ -1930,6 +1930,73 @@
       "payReference": null
     },
     {
+      "title": "VP, Information Security ",
+      "company": "True Anomaly",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO; Long Beach, CA",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5322304007",
+      "track": "Cybersecurity / InfoSec",
+      "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors \u2014 enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It\u2019s the people. Our team is our competitive advanta",
+      "salary": "$290,000-$440,000",
+      "clearance": [
+        "security clearance",
+        "TS/SCI clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Qualifications",
+        "\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"15\" data-aria-level=\"1\"> Experience leading security at engineering-first technology companies, where security teams ship software and earn adoption from the engineers they support.",
+        "\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"16\" data-aria-level=\"1\"> Experience leading a security organization of similar size through managers at the VP or Senior Director level. You have hired, developed, and replaced managers and senior technical leaders.",
+        "\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"18\" data-aria-level=\"1\"> Experience as the accountable leader during serious security incidents involving sophisticated threat actors.",
+        "Preferred Skills and Experience",
+        "\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"20\" data-aria-level=\"1\"> Experience in aerospace, defense, or national security, or securing systems delivered to government customers.",
+        "\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"21\" data-aria-level=\"1\"> An active or prior U.S. security clearance.",
+        "\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"23\" data-aria-level=\"1\"> Experience securing embedded systems, firmware, hardware, RF or space systems, or operational technology.",
+        "\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"25\" data-aria-level=\"1\"> Offensive security experience, such as red teaming or vulnerability research.",
+        "\",\"469777815\":\"hybridMultilevel\"}\" data-aria-posinset=\"26\" data-aria-level=\"1\"> Experience securing AI systems and putting AI to work inside a security team."
+      ],
+      "skills": [
+        "RMF",
+        "NIST",
+        "DoD",
+        "Incident response"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-10",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 90,
+      "profileScore": 90,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications"
+      ],
+      "matchedSkills": [
+        "RMF",
+        "NIST",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "RMF",
+        "NIST",
+        "DoD"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Incident response"
+      ],
+      "pathway": "Direct experience",
+      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
+      "payReference": null
+    },
+    {
       "title": "Cyber PKI/Post Quantum Cryptography Analyst",
       "company": "Deloitte",
       "state": "DEN",
@@ -2078,6 +2145,146 @@
       "growthSkills": [],
       "pathway": "Direct experience",
       "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
+      "payReference": null
+    },
+    {
+      "title": "PLM Administrator, Configuration Management",
+      "company": "True Anomaly",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO or Long Beach, CA",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5036658007",
+      "track": "Systems / Test",
+      "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors \u2014 enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It\u2019s the people. Our team is our competitive advanta",
+      "salary": "$80,000 - $130,000",
+      "clearance": [],
+      "experience": [
+        "1-3 years PLM administration, IT support, or related technical role with Teamcenter"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "True Anomaly is looking for you, a frontline operational resource responsible for day-to-day PLM administration, user support, and system maintenance. Ensures smooth operations, manages license allocation, and provides first-line technical support. Combines foundational Teamcente",
+        "QUALIFICATIONS",
+        "Bachelor's degree in Computer Science, IT, Engineering, or related field OR equivalent practical experience with technical training",
+        "Siemens Teamcenter certification or equivalent; hands-on Teamcenter and Active Workspace experience; BMIDE configuration familiarity",
+        "PREFERRED SKILLS AND EXPERIENCE",
+        "Aerospace/defense/regulated manufacturing background; BOM structures and change management understanding; Jira/Confluence experience; customer support experience; ITIL foundation",
+        "Your actual level and base salary will be determined on a case-by-case basis and may vary based on the following considerations: job-related knowledge and skills, education, location, and experience.",
+        "To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR) you must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the "
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "PowerShell",
+        "SQL",
+        "Linux",
+        "Windows",
+        "Configuration management"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-10",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": 1,
+      "score": 96,
+      "profileScore": 99,
+      "fitBand": "recommended",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "PowerShell",
+        "SQL",
+        "Linux",
+        "Windows",
+        "Configuration management"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "Python",
+        "PowerShell",
+        "SQL",
+        "Linux",
+        "Windows",
+        "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "Software Integration Engineer",
+      "company": "True Anomaly",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO or Long Beach, CA",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5144935007",
+      "track": "Systems / Test",
+      "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors \u2014 enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It\u2019s the people. Our team is our competitive advanta",
+      "salary": "$90,000 - $225,000",
+      "clearance": [
+        "TS/SCI clearance"
+      ],
+      "experience": [
+        "1 to 7+ years of experience building complex software systems across embedded, backend, validation, and operational domains."
+      ],
+      "preferredExperience": [
+        "10+ years of experience in developing and/or producing flight software, GNC, simulation, or ground software for space applications."
+      ],
+      "requirements": [
+        "QUALIFICATIONS",
+        "Bachelor's degree in computer science, aerospace engineering, or related field.",
+        "1 to 7+ years of experience building complex software systems across embedded, backend, validation, and operational domains.",
+        "Significant experience across several of the following areas:",
+        "Experience with low-level device driver development and safety-critical systems.",
+        "Experience with embedded RTOS environments such as RTLinux, VxWorks, or RTEMS.",
+        "Experience developing simulation environments for spaceflight physics",
+        "Experience debugging complex multi-process, multi-threaded, or distributed systems under operational conditions.",
+        "Experience supporting spacecraft, robotics, defense, or other mission-critical operational systems.",
+        "Experience in designing, building, and evolving service architectures and internal infrastructure that serve multiple products."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Linux",
+        "TypeScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-10",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": 1,
+      "score": 87,
+      "profileScore": 87,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Linux"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "Linux"
+      ],
+      "projectMatches": [
+        "TypeScript"
+      ],
+      "growthSkills": [
+        "C/C++"
+      ],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
       "payReference": null
     },
     {
@@ -2582,6 +2789,282 @@
       }
     },
     {
+      "title": "Software Engineer I, Spacecraft Simulation (New Grad)",
+      "company": "True Anomaly",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO; Long Beach, CA",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5221555007",
+      "track": "Software / Front-end",
+      "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors \u2014 enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It\u2019s the people. Our team is our competitive advanta",
+      "salary": "",
+      "clearance": [
+        "TS/SCI clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "QUALIFICATIONS",
+        "Bachelor's degree in aerospace engineering, mechanical engineering, computer science, physics, a similar discipline, or equivalent practical experience",
+        "U.S. Citizen and eligible for DoD Secret or TS/SCI clearance",
+        "PREFERRED SKILLS AND EXPERIENCE",
+        "Internship, co-op, research, or project experience with physics-based modeling and simulation (i.e., modeling spacecraft dynamics, thermal systems, or control algorithms)",
+        "Experience with version control systems (Git); exposure to CI/CD pipelines a plus",
+        "To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR) you must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the "
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Git",
+        "DoD",
+        "C/C++",
+        "CI/CD"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-10",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 80,
+      "profileScore": 80,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Git",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "Python",
+        "Git",
+        "DoD"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "C/C++",
+        "CI/CD"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": {
+        "occupation": "Software Developers",
+        "range": "$82k\u2013105k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
+    },
+    {
+      "title": "Software Engineer, New Grad",
+      "company": "Palantir",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO",
+      "workplace": "hybrid",
+      "url": "https://jobs.lever.co/palantir/c34b424e-caf2-455a-b104-ae1096ccca29",
+      "track": "Software / Front-end",
+      "about": "A World-Changing Company Palantir builds the world\u2019s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more. The Role Software Engineers at Palantir build software at scale to transform how organizations around the world use data. In this role, you\u2019ll have an opportunity to grow more quickly than you ever envisioned as you contribute high-quality code directly to Palantir Gotham, Palantir Apollo, or Palantir Foundry: products that are deployed at some of ",
+      "salary": "",
+      "clearance": [
+        "Security clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Software Engineers at Palantir build software at scale to transform how organizations around the world use data. In this role, you\u2019ll have an opportunity to grow more quickly than you ever envisioned as you contribute high-quality code directly to Palantir Gotham, Palantir Apollo",
+        "It doesn\u2019t matter what languages you know when you join us; what matters is that you can write clean, effective code and learn new languages quickly. Our software is constantly evolving, so we need engineers who can do the same. Alongside peers that bring diverse experience - whe",
+        "Active US Security clearance, or eligibility and willingness to obtain a US Security clearance.",
+        "Experience coding in programming languages, such as Java, C++, Python, JavaScript, or similar languages."
+      ],
+      "skills": [
+        "Python",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "C/C++",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 80,
+      "profileScore": 80,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Python"
+      ],
+      "professionalMatches": [
+        "Python"
+      ],
+      "projectMatches": [
+        "React",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "growthSkills": [
+        "C/C++",
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": {
+        "occupation": "Software Developers",
+        "range": "$82k\u2013105k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
+    },
+    {
+      "title": "Software Engineer (II-III), Full Stack",
+      "company": "True Anomaly",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO; Long Beach, CA; Washington, DC",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5271710007",
+      "track": "Software / Front-end",
+      "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors \u2014 enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It\u2019s the people. Our team is our competitive advanta",
+      "salary": "$115,000 - $165,000",
+      "clearance": [
+        "TS/SCI clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "You do not need to have experience building space ground systems or experience in aerospace. You\u2019ll have ownership of challenging, greenfield problems and a chance to fundamentally impact the outcome of future conflict (and the future of the company), all while enjoying world-cla",
+        "QUALIFICATIONS",
+        "Elixir software development experience",
+        "Front-end experience",
+        "Bachelor\u2019s degree in computer science or similar discipline or relevant experience",
+        "Functional programming experience in Elixir, Erlang, Clojure, Haskell, Ruby or F#",
+        "Proven experience developing resilient and fault-tolerant architecture",
+        "Experience with distributed systems",
+        "U.S. Citizen and eligible for DoD Secret or TS/SCI clearance",
+        "PREFERRED SKILLS AND EXPERIENCE"
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "DoD"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-10",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 70,
+      "profileScore": 70,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications"
+      ],
+      "matchedSkills": [
+        "DoD"
+      ],
+      "professionalMatches": [
+        "DoD"
+      ],
+      "projectMatches": [
+        "React",
+        "TypeScript"
+      ],
+      "growthSkills": [],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null
+    },
+    {
+      "title": "Software Engineer II, Spacecraft Simulation ",
+      "company": "True Anomaly",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO; Long Beach, CA; Washington, DC",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5252967007",
+      "track": "Software / Front-end",
+      "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors \u2014 enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It\u2019s the people. Our team is our competitive advanta",
+      "salary": "$90,000 - $140,000",
+      "clearance": [
+        "TS/SCI clearance"
+      ],
+      "experience": [
+        "1-3 years of professional experience in C++"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "QUALIFICATIONS",
+        "Bachelor's degree in aerospace engineering, mechanical engineering, computer science, physics, a similar discipline, or relevant experience",
+        "1-3 years of professional experience in C++",
+        "Experience with the Python programming language for scripting and prototyping applications",
+        "U.S. Citizen and eligible for DoD Secret or TS/SCI clearance",
+        "PREFERRED SKILLS AND EXPERIENCE",
+        "Experience developing physics-based modeling and simulation environments (i.e., modeling spacecraft dynamics, thermal systems, or control algorithms)",
+        "Experience with spacecraft subsystems:",
+        "Experience with quaternion mathematics and rotation representations",
+        "Experience with version control systems (Git) and CI/CD pipelines"
+      ],
+      "skills": [
+        "Python",
+        "Git",
+        "DoD",
+        "C/C++",
+        "CI/CD"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-10",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": 1,
+      "score": 66,
+      "profileScore": 66,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm entry-level development requirements and relevant stack",
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Python",
+        "Git",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "Python",
+        "Git",
+        "DoD"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "C/C++",
+        "CI/CD"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null
+    },
+    {
       "title": "Junior Software Engineer ",
       "company": "GRVTY",
       "state": "DEN",
@@ -2933,6 +3416,127 @@
       "payReference": null
     },
     {
+      "title": "Power System \u2013 High-Voltage Test Engineer II \u2013 Electric Powertrain & Battery Systems  (R4728)",
+      "company": "Shield AI",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Seattle, WA, US",
+      "workplace": "OnSite",
+      "url": "https://jobs.ashbyhq.com/shield/18739cc7-0b88-462b-baf4-6f282aecccae",
+      "track": "Systems / Test",
+      "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI\u2019s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: We are growing the Avionics Engineering team to support the development of the X-BAT aircraft. Our team ",
+      "salary": "$42.00 \u2013 $75.60 per hour \u2022 Multiple Ranges",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "The role sits at the intersection of electrical, mechanical and test engineering an engineer with strong, directly relevant dynamometer experience. You will partner closely with the Power Systems team and other cross-functional engineering groups throughout design, verification, ",
+        "Required qualifications",
+        "Hands-on experience with batteries, dynamometers, electric motors, motor drives, powertrain systems, or comparable electromechanical equipment through employment, internships, academic teams, clubs or personal projects",
+        "Experience setting up and executing hardware tests using instrumentation, sensors and data-acquisition equipment",
+        "Experience troubleshooting systems involving electrical and mechanical components",
+        "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+      ],
+      "skills": [
+        "Test & evaluation"
+      ],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-10-20",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 84,
+      "profileScore": 84,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Minimum years not extracted; review mandatory qualifications"
+      ],
+      "matchedSkills": [
+        "Test & evaluation"
+      ],
+      "professionalMatches": [
+        "Test & evaluation"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "Weapons Integration Engineer (6323)",
+      "company": "Shield AI",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Seattle, WA, US",
+      "workplace": "OnSite",
+      "url": "https://jobs.ashbyhq.com/shield/a8dc283d-389c-47b8-845b-32aef162fbfb",
+      "track": "Systems / Test",
+      "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI\u2019s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: Shield AI is seeking a Senior Staff Engineer, Weapons Integration to own the technical architecture, dev",
+      "salary": "$216,960 \u2013 $325,440",
+      "clearance": [
+        "Active U.S. Secret",
+        "security clearance",
+        "Top Secret clearance"
+      ],
+      "experience": [
+        "Bachelor\u2019s degree in Aerospace Engineering, Electrical Engineering, Computer Engineering, Systems Engineering, or a related technical discipline, with 10 or more years of relevant aerospace or defense experience, including at least 5 years developing and integrating weapons or complex aircraft missi"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Define and guide integration and verification campaigns from laboratory and hardware in the loop testing through flight test and fielding. Partner with safety, airworthiness, and certification teams to establish compliance approaches addressing applicable MIL Standards and object",
+        "Required qualifications:",
+        "Bachelor\u2019s degree in Aerospace Engineering, Electrical Engineering, Computer Engineering, Systems Engineering, or a related technical discipline, with 10 or more years of relevant aerospace or defense experience, including at least 5 years developing and integrating weapons or co",
+        "Demonstrated technical ownership of mission system architectures spanning mission computing, data storage, avionics, payloads, and communications, including line of sight and beyond line of sight systems. Experience translating operational needs into requirements, performance bud",
+        "Strong knowledge of systems engineering and product development practices, including requirements decomposition, architecture trade studies, interface management, configuration control, technical risk management, and verification and validation. Experience applying Modular Open S",
+        "Demonstrated ability to lead multidisciplinary technical teams and supplier engineering activities from architecture definition through integration, test, and fielding. Experience guiding design reviews, resolving complex integration issues, assessing technical maturity, and supp",
+        "Strong technical communication and influencing skills, with experience presenting architecture decisions, performance evidence, technical risks, and recommendations to engineering leaders, executives, and customers. Active U.S. Secret security clearance and the ability to obtain ",
+        "Preferred qualifications:",
+        "Hands-on experience with flight test operations and mission system validation",
+        "Direct experience integrating advanced sensors, autonomy, AI-enabled payloads, or guided weapons"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "DoD",
+        "MBSE",
+        "Configuration management"
+      ],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-10-29",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 81,
+      "profileScore": 81,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "DoD",
+        "Configuration management"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "DoD",
+        "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "MBSE"
+      ],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
       "title": "Systems Engineer",
       "company": "Leidos",
       "state": "WA",
@@ -2981,6 +3585,145 @@
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
       "payReference": null
+    },
+    {
+      "title": "Software Engineer I, Hardware Test - 6647",
+      "company": "Shield AI",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Seattle, WA, US",
+      "workplace": "OnSite",
+      "url": "https://jobs.ashbyhq.com/shield/f4f24ca8-3345-4078-bdfb-f4da4dbd30cc",
+      "track": "Software / Front-end",
+      "about": "Shield AI is seeking a Software Engineer II to build software for automated production test stands that functionally test X-BAT avionics and aircraft electrical assemblies. You will develop Python applications and reusable components for test sequencing, equipment control, device communication, measurement collection, and traceable test results. You will independently deliver defined software components and test capabilities within an established architecture, from implementation and automated testing through hardware integration and controlled release. You will collaborate with electrical engineers and production users to resolve interface d",
+      "salary": "$35 \u2013 $65 per hour",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Required qualifications",
+        "* Experience independently delivering a defined software component from requirements through integration and release.",
+        "* Experience integrating software with a device, instrument, embedded system, or comparable external interface, including handling communication errors and unexpected responses.",
+        "* Experience using Git, code review, automated tests, and repeatable build or deployment workflows.",
+        "Preferred qualifications",
+        "* Experience developing software for automated hardware test, manufacturing equipment, robotics, or other hardware-integrated systems.",
+        "* Experience with C or C++, embedded-device interfaces, register-level access, or FPGA-enabled hardware.",
+        "* Experience with programmable power supplies, electronic loads, data-acquisition equipment, digital I/O, or custom fixtures.",
+        "* Experience with test-result databases, serial-number tracking, configuration management, or continuous-integration pipelines."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "C/C++",
+        "Configuration management"
+      ],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-08-25",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 83,
+      "profileScore": 83,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "Configuration management"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "Python",
+        "Linux",
+        "Git",
+        "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "C/C++"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null
+    },
+    {
+      "title": "Software Engineer, New Grad - Production Infrastructure",
+      "company": "Palantir",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Seattle, WA",
+      "workplace": "hybrid",
+      "url": "https://jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af",
+      "track": "Software / Front-end",
+      "about": "A World-Changing Company Palantir builds the world\u2019s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more. The Role Software Engineers at Palantir drive large-scale transformation through data, AI and world-leading infrastructure that supports mission-critical workloads. In this role, you\u2019ll have an opportunity to grow more quickly than you ever envisioned as you contribute high-quality code directly to: \u2022 Rubix and Apollo , platforms deployed at the mo",
+      "salary": "",
+      "clearance": [
+        "Security clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "It doesn\u2019t matter what languages you know when you join us; what matters is that you can write clean, effective code and learn new languages quickly. Our software is constantly evolving, so we need engineers who can do the same. Alongside peers that bring diverse experience - whe",
+        "Active US Security clearance, or eligibility and willingness to obtain a US Security clearance.",
+        "Experience coding in programming languages, such as Java, C++, Python, JavaScript, or similar languages."
+      ],
+      "skills": [
+        "Python",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "C/C++",
+        "Kubernetes",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 80,
+      "profileScore": 80,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Python"
+      ],
+      "professionalMatches": [
+        "Python"
+      ],
+      "projectMatches": [
+        "React",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "growthSkills": [
+        "C/C++",
+        "Kubernetes",
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": {
+        "occupation": "Software Developers",
+        "range": "$82k\u2013105k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
     },
     {
       "title": "Software Engineer",
@@ -3070,6 +3813,149 @@
       "pathway": "Development transition",
       "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
       "payReference": null
+    },
+    {
+      "title": "Ground System Full Stack Software Engineer (R4787)",
+      "company": "Shield AI",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Seattle, WA, US",
+      "workplace": "OnSite",
+      "url": "https://jobs.ashbyhq.com/shield/fe8d16f9-53a0-49f9-9014-73f0c93253e4",
+      "track": "Software / Front-end",
+      "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI\u2019s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: We are seeking a highly motivated Ground System Software Engineer to design, develop, and maintain softw",
+      "salary": "$133,280 \u2013 $243,600 \u2022 Offers Equity \u2022 Offers Bonus \u2022 Multiple Ranges",
+      "clearance": [
+        "security clearance"
+      ],
+      "experience": [
+        "Senior: Bachelor\u2019s degree in Computer Science, Software Engineering, Robotics, or a related field with 5+ years of professional software development experience, or Masters with 4+ years, or PhD with 2+ years.",
+        "Staff: Bachelor\u2019s degree in Computer Science, Software Engineering, Robotics, or a related field with 7+ years of professional software development experience, or Masters with 6+ years, or PhD with 4+ years.",
+        "Senior Staff: Bachelor\u2019s degree in Computer Science, Software Engineering, Robotics, or a related field with 9+ years of professional software development experience, or Masters with 8+ years, or PhD with 6+ years."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Required qualifications:",
+        "Senior: Bachelor\u2019s degree in Computer Science, Software Engineering, Robotics, or a related field with 5+ years of professional software development experience, or Masters with 4+ years, or PhD with 2+ years.",
+        "Staff: Bachelor\u2019s degree in Computer Science, Software Engineering, Robotics, or a related field with 7+ years of professional software development experience, or Masters with 6+ years, or PhD with 4+ years.",
+        "Senior Staff: Bachelor\u2019s degree in Computer Science, Software Engineering, Robotics, or a related field with 9+ years of professional software development experience, or Masters with 8+ years, or PhD with 6+ years.",
+        "Experience with web technologies, especially React, TypeScript/JavaScript, and Node.js.",
+        "Experience building distributed systems or networked applications",
+        "Experience developing user interfaces (e.g., React, Vue, QT, or similar frameworks)",
+        "Ability to obtain security clearance",
+        "Preferred qualifications:",
+        "Experience with GCS software, mission planning tools, or real-time visualization platforms."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "C/C++",
+        "Kubernetes",
+        "CI/CD",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2026-10-28",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 73,
+      "profileScore": 73,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Test & evaluation"
+      ],
+      "professionalMatches": [
+        "Test & evaluation"
+      ],
+      "projectMatches": [
+        "React",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "growthSkills": [
+        "C/C++",
+        "Kubernetes",
+        "CI/CD",
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null
+    },
+    {
+      "title": "Forward Deployed Software Engineer - US Government",
+      "company": "Palantir",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Kitsap, WA",
+      "workplace": "onsite",
+      "url": "https://jobs.lever.co/palantir/a2e9ab0f-4dd1-4744-92b9-edc7ae393c58",
+      "track": "Software / Front-end",
+      "about": "A World-Changing Company Palantir builds the world\u2019s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more. The Role Forward Deployed Software Engineers (FDSEs) work directly with customers to quickly understand their greatest problems and design and implement solutions to use data against them. Our customers rely on Palantir\u2019s platforms for some of their most critical operations, and projects often start with an open ended question like \u201cWhy are we dela",
+      "salary": "",
+      "clearance": [
+        "Security Clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Experience with logistics, materiel, sustainment, aviation, or readiness analysis is a plus.",
+        "Active US Security Clearance at or above the Secret level."
+      ],
+      "skills": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "C/C++",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 70,
+      "profileScore": 70,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Python"
+      ],
+      "professionalMatches": [
+        "Python"
+      ],
+      "projectMatches": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "growthSkills": [
+        "C/C++",
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": {
+        "occupation": "Software Developers",
+        "range": "$82k\u2013105k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
     },
     {
       "title": "Launch Communications IT Support Analyst II",
@@ -3383,6 +4269,129 @@
       "pathway": "Direct experience",
       "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
       "payReference": null
+    },
+    {
+      "title": "Forward Deployed Software Engineer",
+      "company": "Palantir",
+      "state": "IL",
+      "states": [
+        "IL"
+      ],
+      "location": "Chicago, IL",
+      "workplace": "hybrid",
+      "url": "https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37",
+      "track": "Software / Front-end",
+      "about": "A World-Changing Company Palantir builds the world\u2019s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more. The Role The Original Forward Deployed Software Engineer At Palantir, the Forward Deployed Software Engineer (FDSE) role isn\u2019t just a job title: it\u2019s the blueprint. We pioneered this unique position, embedding talented engineers directly with our customers to tackle their most pressing challenges head-on. As an FDSE, you\u2019ll be at the intersection o",
+      "salary": "",
+      "clearance": [],
+      "experience": [
+        "1+ years of relevant, post-college work experience."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "As an FDSE, you\u2019ll experience the autonomy of a startup, with the resources, mentorship, and stability of an established tech company. Your contributions will have a direct impact on our customers\u2019 missions and the real world. You\u2019ll work in small, agile teams and own the end-to-",
+        "Experience or interest in working with and using large scale data to solve valuable business problems.",
+        "1+ years of relevant, post-college work experience."
+      ],
+      "skills": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "C/C++",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": 1,
+      "score": 76,
+      "profileScore": 76,
+      "fitBand": "recommended",
+      "fitCautions": [
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Python"
+      ],
+      "professionalMatches": [
+        "Python"
+      ],
+      "projectMatches": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "growthSkills": [
+        "C/C++",
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": {
+        "occupation": "Software Developers",
+        "range": "$82k\u2013105k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
+    },
+    {
+      "title": "Forward Deployed Software Engineer, New Grad - Commercial",
+      "company": "Palantir",
+      "state": "IL",
+      "states": [
+        "IL"
+      ],
+      "location": "Chicago, IL",
+      "workplace": "hybrid",
+      "url": "https://jobs.lever.co/palantir/e500bcf3-19d8-4d3c-b340-4d76e4a55b40",
+      "track": "Software / Front-end",
+      "about": "A World-Changing Company Palantir builds the world\u2019s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more. The Forward Deployed Engineer, New Grad Forward Deployed Engineering is a radical commitment to the outcome. This is Palantir\u2019s operating ethos. We pioneered this unique position, embedding engineers directly with our customers to tackle their most pressing challenges head-on. As an FDE, you\u2019ll be at the intersection of world-changing problems and ",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [],
+      "skills": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "C/C++",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 77,
+      "profileScore": 77,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Python"
+      ],
+      "professionalMatches": [
+        "Python"
+      ],
+      "projectMatches": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "growthSkills": [
+        "C/C++",
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": {
+        "occupation": "Software Developers",
+        "range": "$82k\u2013105k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
     },
     {
       "title": "Entry-level Software Engineer",
@@ -5111,6 +6120,71 @@
         "occupation": "Software Developers",
         "range": "$82k\u2013105k/yr",
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
+    },
+    {
+      "title": "Technical Support Engineer",
+      "company": "Tenable",
+      "state": "REMOTE",
+      "states": [
+        "REMOTE"
+      ],
+      "location": "South Korea - Remote",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/tenableinc/jobs/5455233008",
+      "track": "IT / Infrastructure",
+      "about": "Who is Tenable? Tenable\u00ae is the exposure management company, helping organizations understand and reduce cyber risk across an increasingly complex, AI-driven attack surface. The Tenable One platform combines exposure intelligence with agentic AI designed to uncover what matters, prioritize real risk and close critical exposures at machine speed. Learn more at tenable.com .&nbsp;&nbsp; What makes Tenable such a great place to work? Ask a member of our team and they\u2019ll answer, \u201cOur people!\u201d We work together to build and innovate best-in-class cybersecurity solutions for our customers; all while creating a culture of belonging, respect, and exce",
+      "salary": "",
+      "clearance": [],
+      "experience": [
+        "1+ Years Customer Support / Helpdesk Experience.",
+        "1+ Years Linux / Windows Server Administration Experience.",
+        "1+ Years Log File Analysis Experience."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Bachelor\u2019s degree in computer science or information systems (or equivalent experience).",
+        "1+ Years Customer Support / Helpdesk Experience.",
+        "1+ Years Linux / Windows Server Administration Experience.",
+        "1+ Years Log File Analysis Experience.",
+        "Some travel may be required."
+      ],
+      "skills": [
+        "Cyber risk",
+        "Linux",
+        "Windows",
+        "Vulnerability management"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-21",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": 1,
+      "score": 75,
+      "profileScore": 75,
+      "fitBand": "verify",
+      "fitCautions": [],
+      "matchedSkills": [
+        "Cyber risk",
+        "Linux",
+        "Windows",
+        "Vulnerability management"
+      ],
+      "professionalMatches": [
+        "Cyber risk",
+        "Linux",
+        "Windows",
+        "Vulnerability management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Adjacent pathway",
+      "applicationFocus": "Lead with Windows/Linux, troubleshooting, security configuration and scripting.",
+      "payReference": {
+        "occupation": "Computer User Support Specialists",
+        "range": "$41k\u201349k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1232.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
       }
     }

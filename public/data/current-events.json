@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-22T19:51:39.883445+00:00",
+  "updated": "2026-12-22T20:12:33.253644+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -18,7 +18,7 @@
       "title": "Trump confirms deal to sell historic building near White House to his library foundation",
       "summary": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the…",
       "source": "BBC",
-      "published": "2026-12-22T18:59:35+00:00",
+      "published": "2026-12-22T19:51:49+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
@@ -41,5 +41,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-22T19:51:39.883445+00:00"
+  "attemptedAt": "2026-12-22T20:12:33.253644+00:00"
 }

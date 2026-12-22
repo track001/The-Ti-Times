@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "schedule",
+  "collectionTrigger": "push",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -32,20 +32,20 @@
       "completedAt": "2026-12-22T19:51:37.962501+00:00"
     }
   ],
-  "generatedAt": "2026-12-22T19:51:37.962501+00:00",
-  "collectionStartedAt": "2026-12-22T19:51:25.440328+00:00",
-  "latestArticleAt": "2026-12-22T19:00:00+00:00",
+  "generatedAt": "2026-12-22T20:12:29.813194+00:00",
+  "collectionStartedAt": "2026-12-22T20:12:15.715003+00:00",
+  "latestArticleAt": "2026-12-22T19:55:05+00:00",
   "successfulSources": 88,
   "totalSources": 90,
   "failedSources": [
-    "Gripped outdoor climbing",
+    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1269,
-  "clusteredStoryCount": 1196,
+  "rawArticleCount": 1266,
+  "clusteredStoryCount": 1190,
   "storyCount": 91,
   "groupedStories": 22,
-  "duplicatesConsolidated": 73,
+  "duplicatesConsolidated": 76,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -104,6 +104,28 @@
   "retentionDays": 30,
   "items": [
     {
+      "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
+      "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+      "source": "Ars Technica",
+      "summary": "Accused ShinyHunters hackers face decades in prison if convicted.",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T19:55:05+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
+          "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
+          "source": "Ars Technica",
+          "summary": "Accused ShinyHunters hackers face decades in prison if convicted.",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T19:55:05+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
       "source": "OpenAI",
@@ -148,6 +170,28 @@
       "editorialLane": "Missions & launches"
     },
     {
+      "title": "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
+      "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
+      "source": "The Record",
+      "summary": "The California-based company filed breach notifications in four states telling victims that it suffered a cyberattack on its e-commerce system on November 27. Most of…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T18:51:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
+          "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
+          "source": "The Record",
+          "summary": "The California-based company filed breach notifications in four states telling victims that it suffered a cyberattack on its e-commerce system on November 27. Most of…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T18:51:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
       "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
       "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
       "source": "Xbox Wire",
@@ -171,6 +215,37 @@
       "sourceCount": 1,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "cast chill fishing hurry out series xbox"
+    },
+    {
+      "title": "This Is Pepa Šindel’s Hardest First Ascent",
+      "url": "https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Šindel established RataChug 5.15a, the hardest line in Krpcovo, Slovakia The post This Is Pepa Šindel’s Hardest First Ascent appeared first on Gripped Magazine .",
+      "category": "Climbing",
+      "published": "2026-12-22T18:24:05+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "This Is Pepa Šindel’s Hardest First Ascent",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE50QzRmWlJweXNjSXNCeldwY1owV3BQWjNBVUxQODFPbWpQRDhVZ0haTjEwRklNRTNVaWs3OUtsX3dPZnB0cTFNQ3pWbGJQVzNoWjVQSGRCM2otU2xYSlI0dVd6U0dtbWpJLURpNHNRemcyVDlCQXc?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-22T18:27:40+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "This Is Pepa Šindel’s Hardest First Ascent",
+          "url": "https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Šindel established RataChug 5.15a, the hardest line in Krpcovo, Slovakia The post This Is Pepa Šindel’s Hardest First Ascent appeared first on Gripped Magazine .",
+          "category": "Climbing",
+          "published": "2026-12-22T18:24:05+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
     },
     {
       "title": "Space Force mulls data integration effort worth billions",
@@ -209,28 +284,6 @@
           "summary": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public…",
           "category": "Cyber & Tech",
           "published": "2026-12-22T17:42:41+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
-      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
-      "source": "The Hacker News",
-      "summary": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 accounts…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T17:31:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
-          "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
-          "source": "The Hacker News",
-          "summary": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 accounts…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T17:31:20+00:00",
           "priority": "informational"
         }
       ],
@@ -367,28 +420,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
-      "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
-      "source": "BleepingComputer",
-      "summary": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T15:36:47+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
-          "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
-          "source": "BleepingComputer",
-          "summary": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T15:36:47+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "Goodbye, Terra! NASA satellite takes final look at Earth before powering off forever | Space photo of the day for Dec. 22, 2026",
@@ -1164,6 +1195,28 @@
       "editorialLane": "Elite ascents"
     },
     {
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "source": "The Hacker News",
+      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-19T07:23:54+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+          "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+          "source": "The Hacker News",
+          "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-19T07:23:54+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
       "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
       "source": "The Hacker News",
@@ -1848,37 +1901,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
-      "url": "https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/",
-      "source": "Gripped outdoor climbing",
-      "summary": "Follow Gripped, The Climbing Podcast for weekly news updates from around the world The post 5.14c Trad, a New V18 and Ondra’s Leaf Blower |…",
-      "category": "Climbing",
-      "published": "2026-12-16T01:59:40+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObW1uWFRta1hzLWNWeDZpX29ZN09ZMXl0QWI5dDZ6bUYtbDRUdXR5a3lQMV9hM016QzN6eGpJNFotR2xlU1ZHWVRNcUN5NGVCemNYNFlRbkdzWGt2SmtfMG9XMnh5cDhBTENqN1cyZ2ZqNExuWi02QllPVEtHVlFrakQxLU1IMHJRMTQ4SV9FRmJfcU1lN3dLZ1RiT1dOTkpfbGE4?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-16T02:03:36+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
-          "url": "https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/",
-          "source": "Gripped outdoor climbing",
-          "summary": "Follow Gripped, The Climbing Podcast for weekly news updates from around the world The post 5.14c Trad, a New V18 and Ondra’s Leaf Blower |…",
-          "category": "Climbing",
-          "published": "2026-12-16T01:59:40+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Elite ascents"
-    },
-    {
       "title": "December Cyber AB town hall reviews CMMC reform status",
       "url": "https://www.cmmc.com/newsroom/cyber-ab-town-hall-12-26",
       "source": "CMMC.com",
@@ -2195,28 +2217,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
-      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
-      "source": "NVIDIA",
-      "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-08T16:12:03+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
-          "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
-          "source": "NVIDIA",
-          "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-08T16:12:03+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "GDP by County and Personal Income by County, 2025",

@@ -31,17 +31,6 @@
         "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/"
       }
     ],
-    "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/": [
-      {
-        "author": "Austin Lyons",
-        "published": "2026-12-15T23:33:44+00:00",
-        "source": "Chipstrat",
-        "subject": "Nvidia",
-        "subtitle": "How much of Nvidia's run came from industry tailwinds, and why those tailwinds are fading",
-        "title": "Peak Nvidia?",
-        "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
-      }
-    ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
         "author": "",
@@ -71,17 +60,6 @@
         "subtitle": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.",
         "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
         "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption"
-      }
-    ],
-    "https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/": [
-      {
-        "author": "Anthony Walsh",
-        "published": "2026-12-15T01:20:35+00:00",
-        "source": "Climbing News",
-        "subject": "Trad climbing",
-        "subtitle": "",
-        "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
-        "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/"
       }
     ],
     "https://gripped.com/news/brent-barghahn-climbs-magic-line-5-14c-in-yosemite/": [
@@ -396,15 +374,6 @@
     ],
     "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video": [
       {
-        "author": "Eric Berger",
-        "published": "2026-12-14T20:12:41+00:00",
-        "source": "Ars Technica Space",
-        "subject": "International Space Station",
-        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
-        "title": "The looming shortage of astronaut transportation is no longer theoretical",
-        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
-      },
-      {
         "author": "Justin Davenport",
         "published": "2026-12-22T05:26:53+00:00",
         "source": "NASASpaceflight",
@@ -412,19 +381,19 @@
         "subtitle": "",
         "title": "International Space Station down to one coolant loop after failure",
         "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+      },
+      {
+        "author": "Eric Berger",
+        "published": "2026-12-14T20:12:41+00:00",
+        "source": "Ars Technica Space",
+        "subject": "International Space Station",
+        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
+        "title": "The looming shortage of astronaut transportation is no longer theoretical",
+        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
       }
     ],
     "https://www.space.com/space-exploration/international-space-station/nasa-working-to-fix-faulty-cooling-unit-on-the-international-space-station": [
       {
-        "author": "Eric Berger",
-        "published": "2026-12-14T20:12:41+00:00",
-        "source": "Ars Technica Space",
-        "subject": "International Space Station",
-        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
-        "title": "The looming shortage of astronaut transportation is no longer theoretical",
-        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
-      },
-      {
         "author": "Justin Davenport",
         "published": "2026-12-22T05:26:53+00:00",
         "source": "NASASpaceflight",
@@ -432,9 +401,27 @@
         "subtitle": "",
         "title": "International Space Station down to one coolant loop after failure",
         "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+      },
+      {
+        "author": "Eric Berger",
+        "published": "2026-12-14T20:12:41+00:00",
+        "source": "Ars Technica Space",
+        "subject": "International Space Station",
+        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
+        "title": "The looming shortage of astronaut transportation is no longer theoretical",
+        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
       }
     ],
     "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase": [
+      {
+        "author": "Douglas Gorman",
+        "published": "2026-12-22T19:58:01+00:00",
+        "source": "Payload",
+        "subject": "Starship",
+        "subtitle": "",
+        "title": "SpaceX Starship’s First Double Catch Marks Start of Full Reusability",
+        "url": "https://payloadspace.com/spacex-starships-first-double-catch-marks-start-of-full-reusability/"
+      },
       {
         "author": "Stephen Clark",
         "published": "2026-12-22T03:49:39+00:00",
@@ -443,15 +430,6 @@
         "subtitle": "\"This vehicle, it’s operational, and it’s time to really start to scale.\"",
         "title": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
         "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/"
-      },
-      {
-        "author": "Alan Boyle",
-        "published": "2026-12-21T22:30:00+00:00",
-        "source": "Universe Today",
-        "subject": "Starship",
-        "subtitle": "With a dramatic launch-pad grab, SpaceX took the first step toward what it hopes will be the first double recovery of its Super Heavy booster and Starship upper stage.",
-        "title": "SpaceX Catches Starship Booster, Setting Stage for a Rocket Milestone",
-        "url": "https://www.universetoday.com/articles/spacex-catches-starship-booster-setting-stage-for-a-rocket-milestone"
       }
     ],
     "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/": [
