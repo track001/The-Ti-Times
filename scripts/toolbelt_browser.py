@@ -322,7 +322,7 @@ def check_toolbelt(browser,url,check_width):
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900});check_width(page,f"{width}px streaming")
         page.set_viewport_size({"width":390,"height":900})
-        stream.locator(".streaming-live > summary").click()
+        stream.get_by_role("navigation",name="Streaming sections").get_by_role("button",name="Live television",exact=True).click()
         tb=stream.get_by_role("region",name="Live television",exact=True)
         tb.get_by_role("button",name=re.compile("^DW English")).click();video=tb.locator("video");expect(video).to_be_visible()
         expect(tb.get_by_text("Playing live",exact=False)).to_be_visible(timeout=25000)
