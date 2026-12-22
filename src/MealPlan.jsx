@@ -20,15 +20,17 @@ export function MealAccess({children}){
 export function MealPlan({place,date='',time='',saved=null}){
  const member=useContext(Access)
  const [open,setOpen]=useState(false)
- return <details className="meal-plan" onToggle={e=>setOpen(e.currentTarget.open)}>
-  <summary>{saved?'Add to Google Calendar':'Plan a meal'}</summary>
+ return <div className="meal-plan">
+  <button type="button" aria-expanded={open} onClick={()=>setOpen(!open)}>{saved?'Add to Google Calendar':'Plan a meal'}</button>
   {open&&<Editor key={[date,time,member,place.name||place.title].join('|')} {...{place,date,time,member,saved}}/>}
- </details>
+ </div>
 }
 function Editor({place,date,time,member,saved}){
  const [day,setDay]=useState(date||(time?coloradoDate(new Date()):''))
  const [hour,setHour]=useState(time)
- const [minutes,duration]=useState(saved?.minutes||90)
+ const recipeTime=Number(String(place.steps?.[0]||'').match(/^About (\d+) min/)?.[1])
+ const initial=saved?.minutes||(recipeTime>=15&&recipeTime<=720?recipeTime:90)
+ const [minutes,duration]=useState(initial)
  const [location,locate]=useState(saved?.location||place.address||(place.city?place.city+', CO':''))
  const [notes,note]=useState('')
  const [msg,status]=useState('')
@@ -51,7 +53,7 @@ function Editor({place,date,time,member,saved}){
   <div className="meal-fields">
    <label>Date<input type="date" value={day} onChange={e=>{setDay(e.target.value);if(!e.target.value)setHour('')}}/></label>
    <label>Time (Mountain)<input type="time" value={hour} onChange={e=>{setHour(e.target.value);if(!day)setDay(coloradoDate(new Date()))}}/></label>
-   <label>Duration<select value={minutes} onChange={e=>duration(Number(e.target.value))}>{[30,60,90,120,150,180,240].map(n=><option key={n} value={n}>{n} minutes</option>)}</select></label>
+   <label>Duration<select value={minutes} onChange={e=>duration(Number(e.target.value))}>{[...new Set([30,60,90,120,150,180,240,initial])].sort((a,b)=>a-b).map(n=><option key={n} value={n}>{n} minutes</option>)}</select></label>
   </div>
   <label>Location<input value={location} maxLength={500} onChange={e=>locate(e.target.value)}/></label>
   <p className="meal-description">{saved?.details||mealDetails(place,day,hour)}</p>
