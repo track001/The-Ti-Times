@@ -134,6 +134,7 @@ def check_toolbelt(browser,url,check_width):
         page.locator(".cam-nav-trigger,.compact-nav-trigger").first.click()
         page.get_by_role("button",name="Toolbelt",exact=True).first.click()
         tb=page.get_by_role("region",name="Toolbelt")
+        expect(tb.locator(".tb-tool")).to_have_count(17,timeout=15000)
         expect(tb.get_by_role("button",name="Open Toolbelt")).to_have_count(0)
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900})

@@ -5,7 +5,7 @@ import {imageCanvas,canvasBlob,loadPDF,readPDF,renderPDFPage,rasterPDF,imagesPDF
 export function ImageStudio(){const [original,O]=useState(null),[name,N]=useState('image'),[size,S]=useState(''),[format,F]=useState('image/png'),[quality,Q]=useState(.8),[scale,C]=useState(100),[color,Color]=useState([255,255,255]),[tolerance,T]=useState(45),[result,R]=useState(''),canvas=useRef(),task=useTask();
  const load=files=>files.length&&task.run(async()=>{const file=checkFile(files[0]);const c=await imageCanvas(file);reset();O(c);N(stem(file.name));S(Math.round(file.size/1024)+' KB · '+c.width+' × '+c.height);R('');});
  const defaults={Opacity:100,Saturation:100,Tone:0,Sharpness:0,Brightness:100,Contrast:100}
- const [fx,X]=useState(defaults),[holes,H]=useState([]),[preview,show]=useState(false)
+ const [fx,X]=useState(defaults),[holes,H]=useState([])
  function paint(source,out,max){
  const ratio=Math.min(1,max/Math.max(source.width,source.height)),w=out.width=Math.max(1,Math.round(source.width*ratio)),h=out.height=Math.max(1,Math.round(source.height*ratio))
  const g=out.getContext('2d',{willReadFrequently:true});g.drawImage(source,0,0,w,h)
