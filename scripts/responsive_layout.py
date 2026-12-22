@@ -1615,6 +1615,14 @@ def main():
                 except Exception as exc:
                     failures.append(f"Job application tracker: {exc}")
                     print(f"FAIL {failures[-1]}", flush=True)
+                for width in (390,1440):
+                    try:
+                        from recipe_browser import check_shared_recipes
+                        check_shared_recipes(browser,url,width,"ti" if TI else "solafliy",navigate,check_width)
+                    except Exception as exc:
+                        import traceback
+                        failures.append(f"{width}px recipes and learning: {exc}\n{traceback.format_exc()}")
+                        print(f"FAIL {failures[-1]}",flush=True)
                 browser.close()
                 if failures:
                     raise AssertionError("\n".join(failures))
