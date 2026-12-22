@@ -32,6 +32,7 @@ import Streaming,{StreamingBrief} from './Streaming.jsx';
 const Weather=releaseLazy(()=>import('./Weather.jsx'));
 import CompactNavigation,{NavigationPreferences} from './CompactNavigation.jsx';
 import ChurchSection from './Church.jsx';
+import {StudyNavigation,StudyCourse} from './LearningTracks.jsx';
 import {COLORS as SECTION_COLORS} from './compactNavigationLogic.js';
 import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
@@ -747,7 +748,13 @@ function DailyGamesSection({openWhiteboard,openPiano}) {
   </>;
 }
 
+const LEARNING_TRACKS=[['cyber','Cybersecurity','shield'],['network','Networking','network'],['cs','Computer Science','cpu'],['quantum','Quantum Computing','atom'],['bank','Banking History','landmark'],['research','Research','book'],['relationships','Relationships','heart']];
+function ChurchLearning(){
+ const [track,setTrack]=useState('sermons');
+ return <><StudyNavigation items={[['sermons','Church & sermons','church'],['christian','Christian History','book']]} value={track} onChange={setTrack} label="Church sections"/>{track==='sermons'?<ChurchSection/>:<><StudyCourse course="christian"/><ti-practice scope="christian"/></>}</>;
+}
 function LearningSection({ papers,saved,onSave }) {
+  const [track,setTrack]=useState('cyber');
   const dayIndex = Math.floor(
     Date.now() / 86400000
   ) % LESSONS.length;
@@ -823,12 +830,17 @@ function LearningSection({ papers,saved,onSave }) {
       <SectionTitle
         icon={Brain}
         title="Daily learning"
-        subtitle="Practical InfoSec, certification review, and relationship learning."
+        subtitle="Choose a subject and explore at your own pace."
       />
 
-      <ti-network />
-      <ti-practice />
-      <TogetherToday accent="#b8b5e7"/>
+      <StudyNavigation items={LEARNING_TRACKS} value={track} onChange={setTrack} label="Learning subjects"/>
+      {track==='network'&&<><ti-network/><ti-practice scope="network"/></>}
+      {track==='quantum'&&<><StudyCourse course="quantum"/><ti-practice scope="quantum"/></>}
+      {track==='bank'&&<StudyCourse course="bank"/>}
+      {track==='relationships'&&<TogetherToday accent="#b8b5e7"/>}
+      {track==='cs'&&<ComputerScienceLab/>}
+      {track==='research'&&<ResearchSection papers={papers} saved={saved} onSave={onSave}/>}
+      {track==='cyber'&&<><ti-practice scope="cyber"/>
 
       <SectionTitle
         icon={Shield}
@@ -907,7 +919,7 @@ function LearningSection({ papers,saved,onSave }) {
               <strong>
                 {answer === lesson.correct
                   ? 'Correct'
-                  : 'Review this concept'}
+                  : 'Good practice. Let’s review why.'}
               </strong>
 
               <p>
@@ -949,8 +961,7 @@ function LearningSection({ papers,saved,onSave }) {
         </p>
       </div>
 
-      <ComputerScienceLab />
-      <ResearchSection papers={papers} saved={saved} onSave={onSave}/>
+      </>}
     </>
   );
 }
@@ -1447,7 +1458,7 @@ function App() {
         {tab === 'Audit log' && audit.allowed && <Inbox audit={<AuditLog audit={audit}/>}/>}
         {tab === 'Gifts' && audit.allowed && <GiftPlanner/>}
         {tab === 'Address book' && audit.allowed && <AddressHistory/>}
-        {tab === 'Church' && <ChurchSection/>}
+        {tab === 'Church' && <ChurchLearning/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
         {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
         {tab === 'Flight Tracker' && <React.Suspense fallback={<p role="status">Loading section…</p>}><FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/></React.Suspense>}

@@ -7,11 +7,8 @@ import {getSharedRecipes,addSharedRecipe,getAccountSnapshot,subscribeAccount} fr
 
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}}
 const lines=arr=>Array.isArray(arr)?arr.map(v=>typeof v==='string'?v:JSON.stringify(v)):[]
-const accent={color:'var(--dining-accent, currentColor)'}
-const row={display:'flex',alignItems:'center',gap:7,flexWrap:'wrap'}
-function QuickRecipe({r}){
+function QuickRecipe({r,expanded,onToggle}){
  const steps=lines(r.steps)
- // The first line is also legible in meal plans and calendar exports.
  const time=/^About \d+ min\b/.test(steps[0])?steps.shift().split(' · '):/^Serves \d+$/.test(steps[0])?['Time not saved',steps.shift()]:[]
  const note=/^Serves \d+/.test(steps[0])?steps.shift():null
  const ingredients=lines(r.ingredients).flatMap(line=>{
@@ -19,26 +16,22 @@ function QuickRecipe({r}){
    return line.replace(/^Marinade: /i,'').split(/,\s+(?=\d|[¼½¾⅓⅔])/).map(s=>marinade?s+' (marinade)':s)
  })
  const [checked,setChecked]=useState([])
- return <details className="dining-card" style={{overflowWrap:'anywhere'}}>
-  <summary className="dining-summary">
-   <h3>{r.title}</h3><small>{r.cuisine}</small>
-   {addedLabel(r.added_at)&&<small className="recipe-added">Added {addedLabel(r.added_at)}</small>}
-   <div style={{...row,...accent,margin:'10px 0 7px'}}><Clock size={15} aria-hidden="true"/>{time.slice(0,2).join(' · ')||'Time not saved'}</div>
-   <div style={{...row,fontSize:14,marginTop:'auto'}}><ShoppingBasket size={16} aria-hidden="true"/>Ingredients &amp; timing<ChevronDown className="dining-chevron" size={16} style={{marginLeft:'auto'}} aria-hidden="true"/></div>
+ return <details className="recipe-leaf" open={expanded}>
+  <summary onClick={e=>{e.preventDefault();onToggle()}} className="recipe-leaf-summary">
+   <div className="recipe-leaf-title"><span className="recipe-cuisine">{r.cuisine}</span><h4>{r.title}</h4>
+   {addedLabel(r.added_at)&&<small className="recipe-added">Added {addedLabel(r.added_at)}</small>}</div>
+   <div className="recipe-leaf-meta"><span><Clock size={16} aria-hidden="true"/>{time[0]||'Time not saved'}</span>{time[1]&&<span>{time[1]}</span>}<span><ShoppingBasket size={16} aria-hidden="true"/>{ingredients.length} ingredients</span><ChevronDown className="recipe-chevron" size={20} aria-hidden="true"/></div>
   </summary>
-  <div className="dining-expanded">
-   {time[2]&&<p style={{margin:'0 0 14px'}}>{time[2]}</p>}
-   <strong>Ingredients to buy</strong>
-   {ingredients.length?<><p style={{margin:'6px 0',fontSize:13}}>Check off what you have. Marks last until you leave this view.</p>
-    <div style={{display:'grid',gap:3}}>{ingredients.map((v,i)=><label key={i} style={{display:'flex',alignItems:'flex-start',gap:9,padding:'6px 0',cursor:'pointer',lineHeight:1.45}}>
-     <input type="checkbox" style={{width:17,height:17,minWidth:17,margin:'2px 0 0',accentColor:'var(--dining-accent)'}} checked={checked.includes(i)} onChange={()=>setChecked(prev=>prev.includes(i)?prev.filter(j=>j!==i):[...prev,i])}/>
-     <span style={checked.includes(i)?{textDecoration:'line-through',opacity:.65}:{}}>{v}</span>
-    </label>)}</div>
-    <div style={{...row,justifyContent:'space-between',margin:'10px 0'}}><small>{ingredients.length-checked.length} left</small>{checked.length>0&&<button onClick={()=>setChecked([])}>Reset checks</button>}</div>
-   </>:<p>No ingredients saved yet. Check the original recipe for the shopping list.</p>}
-   {steps.length>0&&<details style={{marginBlock:14}}><summary style={{cursor:'pointer',...accent}}>Cooking steps</summary><ol>{steps.map((v,i)=><li key={i} style={{marginBottom:8}}>{v}</li>)}</ol>{note&&<small>{note}</small>}</details>}
-   {safe(r.source)&&<a href={safe(r.source)} target="_blank" rel="noopener noreferrer">Open recipe</a>}
-   <MealPlan place={r}/>
+  <div className="recipe-leaf-body">
+   {time[2]&&<p className="recipe-prep-time">{time[2]}</p>}
+   <div className="recipe-spread">
+    <section className="recipe-ingredients"><div className="recipe-section-heading"><h5>Ingredients</h5><span>{ingredients.length-checked.length} left</span></div>
+     {ingredients.length?<><p className="recipe-helper">Check off what you have.</p><div className="recipe-checklist">{ingredients.map((v,i)=><label key={i} className={checked.includes(i)?'recipe-checked':''}><input type="checkbox" checked={checked.includes(i)} onChange={()=>setChecked(prev=>prev.includes(i)?prev.filter(j=>j!==i):[...prev,i])}/><span>{v}</span></label>)}</div>
+      {checked.length>0&&<button onClick={()=>setChecked([])}>Reset checks</button>}</>:<p>No ingredients saved yet. Open the original recipe if available.</p>}
+    </section>
+    <section className="recipe-method"><h5>Method</h5>{steps.length?<ol>{steps.map((v,i)=><li key={i}><span>{v}</span></li>)}</ol>:<p>Cooking instructions haven’t been saved. Use the original recipe if available.</p>}{note&&<small>{note}</small>}</section>
+   </div>
+   <div className="recipe-leaf-footer">{safe(r.source)&&<a href={safe(r.source)} target="_blank" rel="noopener noreferrer">Open original recipe</a>}<MealPlan place={r}/></div>
   </div>
  </details>
 }
@@ -48,6 +41,7 @@ export default function SharedRecipeShelf(){
 }
 function Shelf(){
  const [rows,R]=useState(null),[q,Q]=useState(''),[msg,M]=useState(''),[open,O]=useState(false),[saving,S]=useState(false)
+ const [openRecipe,setOpenRecipe]=useState(null)
  const [ingredients,setIngredients]=useState(''),[maxTime,setMaxTime]=useState(''),[from,setFrom]=useState(''),[to,setTo]=useState(''),[sort,setSort]=useState('newest')
  const visible=filterRecipes(rows||[],{ingredients,query:q,maxTime,from,to,sort})
  const filtered=Boolean(ingredients||q||maxTime||from||to||sort!=='newest')
@@ -65,7 +59,7 @@ function Shelf(){
    O(false);Q('');await refresh()
   }catch{M('Unable to save this recipe.')}finally{S(false)}
  }
- return <section className="panel"><h3>Our shared recipes</h3>
+ return <section className="panel recipe-collection"><h3>Our shared recipes</h3>
   <div className="dining-actions"><button onClick={refresh}>Refresh</button><button onClick={()=>O(!open)}>{open?'Cancel':'Add recipe'}</button></div>
   <div className="recipe-filters">
    <label className="recipe-ingredient-search">Find by ingredients
@@ -90,7 +84,7 @@ function Shelf(){
    <label>Ingredients to buy <textarea name="ingredients" rows={5} maxLength={6000} placeholder="One item per line, including amounts" style={{width:'100%',boxSizing:'border-box'}}/></label>
    <button disabled={saving}>Save together</button>
   </form>}
-  <div className="dining-grid" style={{marginTop:14}}>{visible.map(r=><QuickRecipe key={r.id} r={r}/>)}</div>
+  <div className="recipe-book">{visible.map(r=><QuickRecipe key={r.id} r={r} expanded={openRecipe===r.id} onToggle={()=>setOpenRecipe(id=>id===r.id?null:r.id)}/>)}</div>
   {rows!==null&&visible.length===0&&<p>{rows.length?'No recipes match. Try removing a filter.':'No shared recipes yet.'}</p>}
   <p role="status">{msg}</p></section>
 }

@@ -582,6 +582,14 @@ def check_private_diary(browser, url, width):
 
 
 def check_church(page, width):
+    subjects=page.get_by_role("navigation",name="Church sections")
+    subjects.get_by_role("button",name="Christian History",exact=True).click()
+    expect(page.get_by_role("heading",name="Christian History",exact=True)).to_be_visible()
+    page.locator(".study-timeline button").nth(1).click()
+    page.locator(".study-answers button").first.click()
+    expect(page.locator(".study-feedback")).to_contain_text("Answer:")
+    check_width(page,f"{width}px Christian history")
+    subjects.get_by_role("button",name="Church & sermons",exact=True).click()
     page.clock.set_fixed_time(datetime(2026, 12, 20, 16, tzinfo=timezone.utc))
     page.evaluate("window.dispatchEvent(new Event('focus'))")
     church = page.get_by_role("region", name="Church", exact=True)
@@ -1421,6 +1429,21 @@ def check_meadow_phone(browser,url,width):
         ctx.close()
 
 def check_network_studio(page, width):
+    subjects=page.get_by_role("navigation",name="Learning subjects")
+    subjects.get_by_role("button",name="Quantum Computing",exact=True).click()
+    expect(page.get_by_role("heading",name="Try a real-amplitude qubit")).to_be_visible()
+    page.get_by_role("button",name="H gate",exact=True).click()
+    expect(page.locator(".study-probabilities")).to_contain_text("50%")
+    page.get_by_role("button",name="H gate",exact=True).click()
+    expect(page.locator(".study-probabilities")).to_contain_text("100%")
+    page.locator(".study-answers button").first.click()
+    expect(page.locator(".study-feedback")).to_contain_text("Answer:")
+    check_width(page,f"{width}px quantum course")
+    subjects.get_by_role("button",name="Banking History",exact=True).click()
+    page.get_by_role("button",name="Issue $100 loan",exact=True).click()
+    expect(page.locator(".study-ledger strong").first).to_have_text("$100")
+    check_width(page,f"{width}px banking course")
+    subjects.get_by_role("button",name="Networking",exact=True).click()
     lab = page.locator("ti-network")
     expect(lab.locator(".node")).to_have_count(7)
     def click(selector):

@@ -21,7 +21,7 @@ const maps=[
 ]
 const css=`
 :host{display:block;margin:16px 0 26px;color:#f7f4ff;font:15px/1.52 system-ui}
-*{box-sizing:border-box}section{background:radial-gradient(ellipse at 90% 0,#423347,transparent 60%),#151925;padding:clamp(14px,3vw,26px);border:1px solid #ffffff29;border-radius:22px}
+*[hidden]{display:none!important}*{box-sizing:border-box}section{background:radial-gradient(ellipse at 90% 0,#423347,transparent 60%),#151925;padding:clamp(14px,3vw,26px);border:1px solid #ffffff29;border-radius:22px}
 header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
 h2,h3{font-family:Georgia,serif;line-height:1.18;font-weight:normal;margin:6px 0}h2{font-size:27px}h3{font-size:23px}
 small,summary,a{color:#f4b5c7}small{letter-spacing:.07em;font-size:12px}p{max-width:72ch;margin:10px 0;color:#e1e3ef}
@@ -43,26 +43,30 @@ class TiPractice extends HTMLElement {
  disconnectedCallback(){clearInterval(this.timer);clearInterval(this.roll)}
  connectedCallback(){
  const root=this.root, key='ti-practice-v1'
+ const scope=this.getAttribute('scope')||'all'
+ const accepts=l=>scope==='all'||(scope==='network'?l[0]==='Networks':scope==='quantum'?l[0]==='Quantum':scope==='christian'?l[0]==='Bible history':!['Networks','Quantum','Bible history'].includes(l[0]))
+ const eligible=lessons.map((l,i)=>accepts(l)?i:null).filter(i=>i!==null)
+ const isNetwork=scope==='all'||scope==='network'
  let saved={}
  try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
  const date=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Denver'})
- let today=date(), daily=()=>Math.floor((Date.parse(today)-Date.UTC(2020,0,1))/86400000)%lessons.length
+ let today=date(), daily=()=>eligible[((Math.floor((Date.parse(today)-Date.UTC(2020,0,1))/86400000)%eligible.length)+eligible.length)%eligible.length]
  let index=daily(),answer=null,mode=0,step=0,draw=false,path=[],feedback='',playing=false
  root.innerHTML=`<style>${css}</style><section>
- <header><div><small>DAILY PRACTICE · 3–5 MIN</small><h2>Follow a packet</h2></div>
+ <header ${isNetwork?'':'hidden'}><div><small>DAILY PRACTICE · 3–5 MIN</small><h2>Follow a packet</h2></div>
  <select aria-label="Network scenario"><option>Office network</option><option>IPv6 tunnel</option></select></header>
- <figure><div class="board"></div><figcaption aria-live="polite"></figcaption>
+ <figure ${isNetwork?'':'hidden'}><div class="board"></div><figcaption aria-live="polite"></figcaption>
  <nav><button id="play">Play</button><button id="next">Step</button><button id="reset">Reset</button><button id="draw">Draw the path</button></nav></figure>
- <article><header><small id="topic"></small><select id="chooser" aria-label="Choose a lesson">${lessons.map((l,i)=>'<option value="'+i+'">'+l[1]+'</option>').join('')}</select></header>
+ <article><header><small id="topic"></small><select id="chooser" aria-label="Choose a lesson">${eligible.map(i=>'<option value="'+i+'">'+lessons[i][1]+'</option>').join('')}</select></header>
  <div id="lesson"></div>
  <footer><nav><button id="today">Today</button><button id="more">Next lesson</button><button id="review">Review misses</button></nav><small id="score"></small></footer>
  <p id="note" role="status"></p></article>
- <details><summary>CySA+ dates, vouchers, and offers</summary>
+ <details ${scope==='all'||scope==='cyber'?'':'hidden'}><summary>CySA+ dates, vouchers, and offers</summary>
  <p>Study for V4 · CS0-004. Launched June 23, 2026. English V3 · CS0-003 retires December 22, 2026. No confirmed V4 retirement date in the sources checked December 22, 2026.</p>
  <p>Start with network paths and logs, then practice prioritizing alerts and explaining your decisions. Match the code on your study materials and voucher to your exam.</p>
  <p>No verified public discount as of that check. Compare the US voucher and retake bundle at checkout. Check the redemption deadline and the last testing date before paying. These dates and offers are a snapshot.</p>
  <a href="https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/" target="_blank" rel="noopener">CompTIA V4 objectives and pricing</a> · <a href="https://store.comptia.org/" target="_blank" rel="noopener">Store</a> · <a href="https://boarditguy.com/guides/comptia-exam-retirement-dates/" target="_blank" rel="noopener">Exam dates</a></details>
- <details><summary>Reading room</summary><p>For the tunnel diagram, see <a href="https://www.rfc-editor.org/rfc/rfc4213#section-3">RFC 4213, section 3</a>. For banking and technology transitions, see <a href="https://www.nist.gov/pqc">NIST’s post-quantum project</a>.</p>
+ <details ${scope==='all'?'':'hidden'}><summary>Reading room</summary><p>For the tunnel diagram, see <a href="https://www.rfc-editor.org/rfc/rfc4213#section-3">RFC 4213, section 3</a>. For banking and technology transitions, see <a href="https://www.nist.gov/pqc">NIST’s post-quantum project</a>.</p>
  <p>For Bible history, compare <a href="https://bible.usccb.org/bible/tobit/0">the introduction to Tobit</a> with <a href="https://www.cambridge.org/core/books/abs/cambridge-companion-to-the-hebrew-bibleold-testament/deuterocanonicalapocryphal-books/F176926C06208BD4042A470F22A78D21">Cambridge’s overview of the collections</a>.</p></details></section>`
  const el=s=>root.querySelector(s)
  const stop=()=>{clearInterval(this.timer);playing=false}
@@ -114,18 +118,18 @@ class TiPractice extends HTMLElement {
  el('#chooser').value=index
  el('#topic').textContent=(index===daily()?'TODAY · ':'')+topic
  el('#lesson').innerHTML=`<h3>${title}</h3><p>${body}</p><strong>${q}</strong><div class="answers">${[a,b].map((v,i)=>`<button data-answer="${i}" class="${answer===null?'':right===i?'correct':'miss'}">${v}</button>`).join('')}</div><div role="status"></div>`
- el('#score').textContent=lessons.filter((_,i)=>saved[i]===true).length+' / '+lessons.length+' correct · this browser'
+ el('#score').textContent=eligible.filter(i=>saved[i]===true).length+' / '+eligible.length+' correct · this browser'
  if(answer!==null){
  el('[data-answer="'+answer+'"]').focus({preventScroll:true})
- el('#lesson [role=status]').textContent=(answer===right?'Correct. ':'Answer: '+[a,b][right]+'. ')+why
+ el('#lesson [role=status]').textContent=(answer===right?'Correct. ':'Good practice. Answer: '+[a,b][right]+'. ')+why
  }
  }
  function pick(i){index=i;answer=null;el('#note').textContent='';lesson()}
  el('#lesson').onclick=e=>{if(e.target.dataset.answer==null)return;answer=Number(e.target.dataset.answer);saved[index]=answer===lessons[index][6];try{localStorage.setItem(key,JSON.stringify(saved))}catch{el('#note').textContent='Progress is temporary.'}lesson()}
  el('#chooser').onchange=e=>pick(Number(e.target.value))
- el('#more').onclick=()=>pick((index+1)%lessons.length)
+ el('#more').onclick=()=>pick(eligible[(eligible.indexOf(index)+1)%eligible.length])
  el('#today').onclick=()=>pick(daily())
- el('#review').onclick=()=>{const i=lessons.findIndex((_,j)=>saved[j]===false);if(i<0)el('#note').textContent='No missed questions to review.';else pick(i)}
+ el('#review').onclick=()=>{const i=eligible.find(j=>saved[j]===false);if(i===undefined)el('#note').textContent='No missed questions to review.';else pick(i)}
  this.roll=setInterval(()=>{if(today!==date()){const follow=index===daily();today=date();if(follow)pick(daily());else lesson()}},60000)
  board();lesson()
  }
