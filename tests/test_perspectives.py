@@ -37,3 +37,27 @@ class Perspectives(unittest.TestCase):
         <link rel="self" href="https://example.org/feed"/>
         <link href="https://www.oneusefulthing.org/p/essay"/></entry></feed>"""
         self.assertEqual(self.read(xml)[0]["author"], "A Writer")
+
+    def test_topic_boundaries(self):
+        for story, related, unrelated in [
+            ("Apple patches iPhone zero-day", "iOS security update", "Apple launches new phone"),
+            ("NASA expands moon base", "Lunar base construction", "Artemis Accords signing"),
+            ("Air traffic controllers", "ATC staffing", "Starship test flight"),
+            ("Routesetting careers", "Interviews with route setters", "Route planners"),
+            ("AI in science", "AI for research", "AI in games"),
+            ("FOMC statement", "How overnight interest rates hit your wallet", "Company budgets"),
+            ("GDP by county", "Gross domestic product", "Product design"),
+        ]:
+            with self.subTest(story=story):
+                tags = p.features(story, "")
+                self.assertTrue(tags.keys() & p.features(related, "").keys())
+                self.assertFalse(tags.keys() & p.features(unrelated, "").keys())
+
+    def test_cluster_and_company_only(self):
+        post, = self.read(self.xml)
+        story = dict(title="AI agents in medicine", url="https://example.com/health")
+        post["topics"] = p.features(post["title"], "")
+        self.assertTrue(p.match(story, [post]))
+        self.assertFalse(p.match(dict(story, sources=[dict(url=post["url"])]), [post]))
+        post.update(title="OpenAI models", topics=p.features("OpenAI models", ""))
+        self.assertFalse(p.match(dict(story, title="OpenAI opens an office"), [post]))

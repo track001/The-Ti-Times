@@ -2,17 +2,26 @@
   "byUrl": {
     "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/": [
       {
-        "author": "Brian Merchant",
-        "published": "2026-12-18T08:18:36+00:00",
-        "source": "Blood in the Machine",
+        "author": "Matthew Gault",
+        "published": "2026-12-18T14:41:11+00:00",
+        "source": "404 Media",
         "subject": "Data centers",
-        "subtitle": "",
-        "title": "The year of the great AI backlash",
-        "url": "https://www.bloodinthemachine.com/p/the-year-of-the-great-tech-backlash"
+        "subtitle": "Citizens turned out wearing Santa hats in Spartanburg to demand the county council stop three data canter projects.",
+        "title": "South Carolina County Bypasses Moratorium, Approves 3 New Data Centers",
+        "url": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/"
       }
     ],
     "https://arxiv.org/abs/2612.31562": [
       {
+        "author": "Latent.Space",
+        "published": "2026-12-15T21:51:03+00:00",
+        "source": "Latent Space",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+        "url": "https://latent.space/p/harbor/"
+      },
+      {
         "author": "App Economy Insights",
         "published": "2026-12-15T13:02:36+00:00",
         "source": "App Economy Insights",
@@ -22,80 +31,403 @@
         "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
       }
     ],
-    "https://huggingface.co/blog/qwen4-harness-adapters": [
+    "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
       {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
-        "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
+        "author": "Nate Nelson",
+        "published": "2026-12-18T21:36:22+00:00",
+        "source": "Dark Reading",
+        "subject": "Critical infrastructure",
+        "subtitle": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.",
+        "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+        "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption"
+      }
+    ],
+    "https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/": [
+      {
+        "author": "Anthony Walsh",
+        "published": "2026-12-15T01:20:35+00:00",
+        "source": "Climbing News",
+        "subject": "Trad climbing",
+        "subtitle": "",
+        "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
+        "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/"
+      }
+    ],
+    "https://gripped.com/news/brent-barghahn-climbs-magic-line-5-14c-in-yosemite/": [
+      {
+        "author": "Jerry Kobalenko",
+        "published": "2026-12-10T15:32:01+00:00",
+        "source": "ExplorersWeb",
+        "subject": "Yosemite climbing",
+        "subtitle": "The two most complex rescues involved failures of existing equipment or the rock supporting it. But 2026 fatalities were at their lowest level since 2020.",
+        "title": "Yosemite: New Rescue Report Highlights Aging Gear Failures",
+        "url": "https://explorersweb.com/yosemite-new-rescue-report-highlights-aging-gear-failures/"
+      },
+      {
+        "author": "Samantha Macilwaine",
+        "published": "2026-12-08T17:20:08+00:00",
+        "source": "Climbing News",
+        "subject": "Yosemite climbing",
+        "subtitle": "",
+        "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
+        "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/"
+      }
+    ],
+    "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/": [
+      {
+        "author": "Anthony Walsh",
+        "published": "2026-12-15T01:20:35+00:00",
+        "source": "Climbing News",
+        "subject": "Trad climbing",
+        "subtitle": "",
+        "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
+        "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/"
+      }
+    ],
+    "https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/": [
+      {
+        "author": "Samantha Macilwaine",
+        "published": "2026-12-08T17:20:08+00:00",
+        "source": "Climbing News",
+        "subject": "Elite bouldering grades",
+        "subtitle": "",
+        "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
+        "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/"
+      }
+    ],
+    "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": [
+      {
+        "author": "Jai Vijayan",
+        "published": "2026-12-08T22:35:06+00:00",
+        "source": "Dark Reading",
+        "subject": "Patch management",
+        "subtitle": "December's release included patches for two zero-days under active exploitation and a critical .NET flaw dubbed \"NemesIIS.\"",
+        "title": "Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes",
+        "url": "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes"
+      },
+      {
+        "author": "Cisco Talos",
+        "published": "2026-12-08T21:47:53+00:00",
+        "source": "Cisco Talos Blog",
+        "subject": "Patch management",
+        "subtitle": "",
+        "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
+        "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
       }
     ],
     "https://openai.com/index/human-oversight-of-ai-research": [
       {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
+        "author": "Latent.Space",
+        "published": "2026-12-10T21:51:50+00:00",
+        "source": "Latent Space",
         "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
-      }
-    ],
-    "https://openai.com/index/opening-an-openai-office-in-canada": [
-      {
-        "author": "Casey Newton",
-        "published": "2026-12-16T01:45:46+00:00",
-        "source": "Platformer",
-        "subject": "OpenAI",
-        "subtitle": "PLUS: Gemini adds an agent",
-        "title": "OpenAI's Skydive feels like the future",
-        "url": "https://www.platformer.news/openais-skydive-feels-like-the-future/"
+        "subtitle": "",
+        "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
+        "url": "https://latent.space/p/lovable/"
       },
       {
-        "author": "Alberto Romero",
-        "published": "2026-12-15T17:47:02+00:00",
-        "source": "The Algorithmic Bridge",
-        "subject": "OpenAI",
-        "subtitle": "The diminishing returns of intelligence",
-        "title": "Why Making ChatGPT 1,000x Smarter Won’t Solve OpenAI’s Problems",
-        "url": "https://www.thealgorithmicbridge.com/p/why-making-chatgpt-1000x-smarter"
+        "author": "",
+        "published": "2026-12-18T13:00:00+00:00",
+        "source": "Infosecurity Magazine Opinion",
+        "subject": "AI oversight",
+        "subtitle": "Passing a regulatory audit confirms legal baseline compliance, but long-term enterprise resilience depends on active data governance",
+        "title": "AI Governance: Why Regulatory Compliance isn’t Enough to Protect Your Enterprise",
+        "url": "https://www.infosecurity-magazine.com/opinions/ai-governance-compliance-isnt/"
       }
     ],
-    "https://openai.com/index/voyager": [
+    "https://openai.com/index/introducing-gpt-6-2-cyber": [
       {
-        "author": "Casey Newton",
-        "published": "2026-12-16T01:45:46+00:00",
-        "source": "Platformer",
-        "subject": "OpenAI",
-        "subtitle": "PLUS: Gemini adds an agent",
-        "title": "OpenAI's Skydive feels like the future",
-        "url": "https://www.platformer.news/openais-skydive-feels-like-the-future/"
+        "author": "Ron Pessner",
+        "published": "2026-12-22T02:00:00+00:00",
+        "source": "Microsoft Security Blog",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
       },
       {
-        "author": "Alberto Romero",
-        "published": "2026-12-15T17:47:02+00:00",
-        "source": "The Algorithmic Bridge",
-        "subject": "OpenAI",
-        "subtitle": "The diminishing returns of intelligence",
-        "title": "Why Making ChatGPT 1,000x Smarter Won’t Solve OpenAI’s Problems",
-        "url": "https://www.thealgorithmicbridge.com/p/why-making-chatgpt-1000x-smarter"
+        "author": "",
+        "published": "2026-12-22T00:33:35+00:00",
+        "source": "CSO",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
+        "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
+      }
+    ],
+    "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/": [
+      {
+        "author": "Victoria Woodburn",
+        "published": "2026-12-17T13:55:00+00:00",
+        "source": "Payload",
+        "subject": "Mars exploration",
+        "subtitle": "",
+        "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
+        "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
       }
     ],
     "https://spectrum.ieee.org/aurora-energy-flexible-data-center": [
       {
-        "author": "Brian Merchant",
-        "published": "2026-12-18T08:18:36+00:00",
-        "source": "Blood in the Machine",
+        "author": "Matthew Gault",
+        "published": "2026-12-18T14:41:11+00:00",
+        "source": "404 Media",
         "subject": "Data centers",
+        "subtitle": "Citizens turned out wearing Santa hats in Spartanburg to demand the county council stop three data canter projects.",
+        "title": "South Carolina County Bypasses Moratorium, Approves 3 New Data Centers",
+        "url": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/"
+      }
+    ],
+    "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html": [
+      {
+        "author": "",
+        "published": "2026-12-18T23:49:24+00:00",
+        "source": "CSO",
+        "subject": "Barracuda",
         "subtitle": "",
-        "title": "The year of the great AI backlash",
-        "url": "https://www.bloodinthemachine.com/p/the-year-of-the-great-tech-backlash"
+        "title": "Barracuda email gateways are under attack again; this time, attackers can erase the logs",
+        "url": "https://www.csoonline.com/article/4263329/barracuda-email-gateways-are-under-attack-again-this-time-attackers-can-erase-the-logs.html"
+      },
+      {
+        "author": "Alexander Culafi",
+        "published": "2026-12-18T18:38:26+00:00",
+        "source": "Dark Reading",
+        "subject": "Barracuda",
+        "subtitle": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+        "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+        "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack"
+      }
+    ],
+    "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html": [
+      {
+        "author": "Microsoft Security Research",
+        "published": "2026-12-14T18:45:07+00:00",
+        "source": "Microsoft Security Blog",
+        "subject": "Software supply chains",
+        "subtitle": "",
+        "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+      }
+    ],
+    "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html": [
+      {
+        "author": "Jeffrey Schwartz",
+        "published": "2026-12-18T20:11:56+00:00",
+        "source": "Dark Reading",
+        "subject": "Post-quantum migration",
+        "subtitle": "",
+        "title": "How CISOs Are Compressing Post-Quantum Migration Plans",
+        "url": "https://www.darkreading.com/cybersecurity-operations/how-ciso-compressing-post-quantum-migration-plans"
+      }
+    ],
+    "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS": [
+      {
+        "author": "Nate Nelson",
+        "published": "2026-12-11T21:13:30+00:00",
+        "source": "Dark Reading",
+        "subject": "Ransomware",
+        "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
+        "title": "International Police Take Down Chaos Ransomware, Arrest 4",
+        "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
+      },
+      {
+        "author": "Daphna Singer",
+        "published": "2026-12-22T14:30:00+00:00",
+        "source": "Security Boulevard",
+        "subject": "Ransomware",
+        "subtitle": "",
+        "title": "2027 Cybersecurity Predictions: 5 Hot Takes for the SOC",
+        "url": "https://securityboulevard.com/2026/12/2027-cybersecurity-predictions-5-hot-takes-for-the-soc/"
+      }
+    ],
+    "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025": [
+      {
+        "author": "Glenn Reynolds, CFA",
+        "published": "2026-11-25T17:33:41+00:00",
+        "source": "Macro4Micro",
+        "subject": "Economic growth",
+        "subtitle": "Personal Consumption Expenditures, Nonresidential Fixed Investment, and Government spending all drove the headline 4.3%.",
+        "title": "3Q26 GDP 2nd Estimate: Banner Quarter",
+        "url": "https://www.macro4micro.com/p/3q26-gdp-2nd-estimate-banner-quarter"
+      }
+    ],
+    "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026": [
+      {
+        "author": "Glenn Reynolds, CFA",
+        "published": "2026-11-25T17:33:41+00:00",
+        "source": "Macro4Micro",
+        "subject": "Economic growth",
+        "subtitle": "Personal Consumption Expenditures, Nonresidential Fixed Investment, and Government spending all drove the headline 4.3%.",
+        "title": "3Q26 GDP 2nd Estimate: Banner Quarter",
+        "url": "https://www.macro4micro.com/p/3q26-gdp-2nd-estimate-banner-quarter"
+      }
+    ],
+    "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026": [
+      {
+        "author": "Glenn Reynolds, CFA",
+        "published": "2026-11-25T17:33:41+00:00",
+        "source": "Macro4Micro",
+        "subject": "Household spending",
+        "subtitle": "Personal Consumption Expenditures, Nonresidential Fixed Investment, and Government spending all drove the headline 4.3%.",
+        "title": "3Q26 GDP 2nd Estimate: Banner Quarter",
+        "url": "https://www.macro4micro.com/p/3q26-gdp-2nd-estimate-banner-quarter"
+      }
+    ],
+    "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025": [
+      {
+        "author": "Glenn Reynolds, CFA",
+        "published": "2026-11-25T17:33:41+00:00",
+        "source": "Macro4Micro",
+        "subject": "Household spending",
+        "subtitle": "Personal Consumption Expenditures, Nonresidential Fixed Investment, and Government spending all drove the headline 4.3%.",
+        "title": "3Q26 GDP 2nd Estimate: Banner Quarter",
+        "url": "https://www.macro4micro.com/p/3q26-gdp-2nd-estimate-banner-quarter"
+      }
+    ],
+    "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/": [
+      {
+        "author": "",
+        "published": "2026-12-18T23:49:24+00:00",
+        "source": "CSO",
+        "subject": "Barracuda",
+        "subtitle": "",
+        "title": "Barracuda email gateways are under attack again; this time, attackers can erase the logs",
+        "url": "https://www.csoonline.com/article/4263329/barracuda-email-gateways-are-under-attack-again-this-time-attackers-can-erase-the-logs.html"
+      },
+      {
+        "author": "Alexander Culafi",
+        "published": "2026-12-18T18:38:26+00:00",
+        "source": "Dark Reading",
+        "subject": "Barracuda",
+        "subtitle": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+        "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
+        "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack"
+      }
+    ],
+    "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/": [
+      {
+        "author": "",
+        "published": "2026-12-18T19:55:35+00:00",
+        "source": "CSO",
+        "subject": "VMware",
+        "subtitle": "",
+        "title": "Critical VMware vulnerabilities allow code execution on the host",
+        "url": "https://www.csoonline.com/article/4263252/broadcom-issues-advisories-about-four-critical-vmware-vulnerabilities.html"
+      },
+      {
+        "author": "Jai Vijayan",
+        "published": "2026-12-10T16:33:02+00:00",
+        "source": "Dark Reading",
+        "subject": "Ransomware",
+        "subtitle": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.",
+        "title": "Emperador Ransomware Attack Spills From One Company to Another",
+        "url": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another"
+      }
+    ],
+    "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
+      {
+        "author": "Holly Yu Tung Chen",
+        "published": "2026-12-03T08:11:31+00:00",
+        "source": "CBJ Routesetting",
+        "subject": "Route setting",
+        "subtitle": "",
+        "title": "The Top CBJ Podcast of 2026 for Routesetters",
+        "url": "https://climbingbusinessjournal.com/doors-not-walls-rethinking-routesetting-pathways-cbj-podcast-with-sierra-mcmurry/"
+      }
+    ],
+    "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/": [
+      {
+        "author": "Denis Lejeune",
+        "published": "2026-12-16T10:29:35+00:00",
+        "source": "Fanatic Climbing",
+        "subject": "Connor Herson",
+        "subtitle": "",
+        "title": "Connor Herson libère Sang froid, 8c+/E11 expo à Ailefroide, projet trad de James Pearson – Connor Herson frees a James Pearson trad project in Ailefroide, Sang froid, 8c+/E11 expo",
+        "url": "https://fanatic-climbing.com/connor-herson-libere-sang-froid-8c-e11-expo-a-ailefroide-projet-trad-de-james-pearson-connor-herson-frees-a-james-pearson-trad-project-in-ailefroide-sang-froid-8c-e11-expo/"
+      }
+    ],
+    "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html": [
+      {
+        "author": "Glenn Reynolds, CFA",
+        "published": "2026-12-11T01:08:51+00:00",
+        "source": "Macro4Micro",
+        "subject": "Consumer prices",
+        "subtitle": "Some months only require the absence of disaster in CPI when other headlines rule (AI jitters, FOMC policy, hacking risk, trade wars).",
+        "title": "CPI Nov 2026: Grading on the Wrong Curve",
+        "url": "https://www.macro4micro.com/p/cpi-nov-2026-grading-on-the-wrong"
+      }
+    ],
+    "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html": [
+      {
+        "author": "Glenn Reynolds, CFA",
+        "published": "2026-12-11T01:08:51+00:00",
+        "source": "Macro4Micro",
+        "subject": "Consumer prices",
+        "subtitle": "Some months only require the absence of disaster in CPI when other headlines rule (AI jitters, FOMC policy, hacking risk, trade wars).",
+        "title": "CPI Nov 2026: Grading on the Wrong Curve",
+        "url": "https://www.macro4micro.com/p/cpi-nov-2026-grading-on-the-wrong"
+      }
+    ],
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm": [
+      {
+        "author": "Justin Wolfers",
+        "published": "2026-12-18T14:36:11+00:00",
+        "source": "Platypus Economics",
+        "subject": "Fed rate decisions",
+        "subtitle": "The lever the Fed controls is specific, but ripples through the entire economy",
+        "title": "How Overnight Interest Rates Hit Your Wallet",
+        "url": "https://newsletter.platypuseconomics.com/p/how-overnight-interest-rates-hit"
+      },
+      {
+        "author": "Glenn Reynolds, CFA",
+        "published": "2026-11-23T04:25:51+00:00",
+        "source": "Macro4Micro",
+        "subject": "Fed rate decisions",
+        "subtitle": "A chaotic week in equities brought a favorable rally for the UST curve.",
+        "title": "Yield Curve Deltas: Big Decisions for FOMC Ahead",
+        "url": "https://www.macro4micro.com/p/yield-curve-deltas-big-decisions"
+      }
+    ],
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm": [
+      {
+        "author": "Justin Wolfers",
+        "published": "2026-12-16T18:49:31+00:00",
+        "source": "Platypus Economics",
+        "subject": "Fed rate decisions",
+        "subtitle": "",
+        "title": "Monetary Policy is Not Performative",
+        "url": "https://newsletter.platypuseconomics.com/p/monetary-policy-is-not-performative"
+      },
+      {
+        "author": "Glenn Reynolds, CFA",
+        "published": "2026-11-23T04:25:51+00:00",
+        "source": "Macro4Micro",
+        "subject": "Fed rate decisions",
+        "subtitle": "A chaotic week in equities brought a favorable rally for the UST curve.",
+        "title": "Yield Curve Deltas: Big Decisions for FOMC Ahead",
+        "url": "https://www.macro4micro.com/p/yield-curve-deltas-big-decisions"
+      }
+    ],
+    "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home": [
+      {
+        "author": "Timothy Geigner",
+        "published": "2026-12-19T03:39:00+00:00",
+        "source": "Techdirt",
+        "subject": "Fortnite",
+        "subtitle": "",
+        "title": "Epic Bosses Are Out Here Fighting The Internet Over Its Fortnite AI Slopskins",
+        "url": "https://www.techdirt.com/2026/12/18/epic-bosses-are-out-here-fighting-the-internet-over-its-fortnite-ai-slopskins/"
       }
     ],
     "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/": [
+      {
+        "author": "Douglas Gorman",
+        "published": "2026-12-18T01:29:56+00:00",
+        "source": "Payload",
+        "subject": "Moon base",
+        "subtitle": "",
+        "title": "NASA Shares Details of its Moon Base Buildout Plan",
+        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
+      },
       {
         "author": "",
         "published": "2026-12-18T15:00:00+00:00",
@@ -115,6 +447,97 @@
         "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
         "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
         "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
+      },
+      {
+        "author": "Douglas Gorman",
+        "published": "2026-12-18T01:29:56+00:00",
+        "source": "Payload",
+        "subject": "Lunar exploration",
+        "subtitle": "",
+        "title": "NASA Shares Details of its Moon Base Buildout Plan",
+        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
+      }
+    ],
+    "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video": [
+      {
+        "author": "Justin Davenport",
+        "published": "2026-12-22T05:26:53+00:00",
+        "source": "NASASpaceflight",
+        "subject": "International Space Station",
+        "subtitle": "",
+        "title": "International Space Station down to one coolant loop after failure",
+        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+      },
+      {
+        "author": "Eric Berger",
+        "published": "2026-12-14T20:12:41+00:00",
+        "source": "Ars Technica Space",
+        "subject": "International Space Station",
+        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
+        "title": "The looming shortage of astronaut transportation is no longer theoretical",
+        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
+      }
+    ],
+    "https://www.space.com/space-exploration/international-space-station/nasa-working-to-fix-faulty-cooling-unit-on-the-international-space-station": [
+      {
+        "author": "Justin Davenport",
+        "published": "2026-12-22T05:26:53+00:00",
+        "source": "NASASpaceflight",
+        "subject": "International Space Station",
+        "subtitle": "",
+        "title": "International Space Station down to one coolant loop after failure",
+        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+      },
+      {
+        "author": "Eric Berger",
+        "published": "2026-12-14T20:12:41+00:00",
+        "source": "Ars Technica Space",
+        "subject": "International Space Station",
+        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
+        "title": "The looming shortage of astronaut transportation is no longer theoretical",
+        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
+      }
+    ],
+    "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase": [
+      {
+        "author": "Stephen Clark",
+        "published": "2026-12-22T03:49:39+00:00",
+        "source": "Ars Technica Space",
+        "subject": "Starship",
+        "subtitle": "\"This vehicle, it’s operational, and it’s time to really start to scale.\"",
+        "title": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
+        "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/"
+      },
+      {
+        "author": "Alan Boyle",
+        "published": "2026-12-21T20:35:00+00:00",
+        "source": "Universe Today",
+        "subject": "Starship",
+        "subtitle": "With a dramatic launch-pad grab, SpaceX took the first step toward what it hopes will be the first double recovery of its Super Heavy booster and Starship upper stage.",
+        "title": "SpaceX Catches Starship Booster, Setting Stage for a Rocket Milestone",
+        "url": "https://www.universetoday.com/articles/spacex-catches-starship-booster-setting-stage-for-a-rocket-milestone"
+      }
+    ],
+    "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/": [
+      {
+        "author": "Azeem Azhar",
+        "published": "2026-12-19T11:21:42+00:00",
+        "source": "Exponential View",
+        "subject": "AI in science",
+        "subtitle": "Science has become harder and more expensive. AI could change that – and how we understand the world",
+        "title": "AI in science: oracle or telescope?",
+        "url": "https://www.exponentialview.co/p/fourth-era-science-ai"
+      }
+    ],
+    "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/": [
+      {
+        "author": "Azeem Azhar",
+        "published": "2026-12-19T11:21:42+00:00",
+        "source": "Exponential View",
+        "subject": "AI in science",
+        "subtitle": "Science has become harder and more expensive. AI could change that – and how we understand the world",
+        "title": "AI in science: oracle or telescope?",
+        "url": "https://www.exponentialview.co/p/fourth-era-science-ai"
       }
     ]
   }
