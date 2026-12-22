@@ -12,7 +12,7 @@ const tools=[
  ['word','Word editor','Write a document, revise DOCX text, and export to Word or PDF.',FileText,lazy(docs,'WordStudio'),'Files & documents','microsoft docx document text resume letter'],
  ['convert','File converter','Convert PDF, Word, text, and images, or compress a PDF.',FileStack,lazy(docs,'FileConverter'),'Files & documents','docx txt png jpeg jpg export compress transform reduce file size'],
  ['ocr','OCR & searchable PDFs','Turn scanned pages and photos into searchable text.',ScanText,lazy(images,'OCRStudio'),'Images & scanning','scan scanned image screenshot copy extract text recognition tesseract'],
- ['image','Image studio','Resize and convert photos, compress images, or remove solid backgrounds.',Image,lazy(images,'ImageStudio'),'Images & scanning','jpg jpeg png webp transparent background photo compression'],
+ ['image','Image studio','Live color adjustments, resizing, and transparent PNG backgrounds.',Image,lazy(images,'ImageStudio'),'Images & scanning','transparent background maker remove opacity sharpness saturation tone jpg jpeg png webp transparent background photo compression'],
  ['compare','Document comparison','See added, removed, or changed text between two versions.',FileDiff,lazy(utils,'CompareTool'),'Files & documents','diff compare document revision versions text docx pdf'],
  ['share','PDF sharing & QR','Create an expiring PDF link or generate a QR code for any text or URL.',QrCode,lazy(online,'ShareTool'),'Sharing & QR','pdf to link qrcode qr code generate share upload url'],
  ['dictionary','Word finder','Describe a forgotten word, or find synonyms, rhymes, and antonyms.',BookOpen,lazy(online,'WordFinder'),'Writing & research','onelook reverse dictionary thesaurus vocabulary spelling word meaning'],
@@ -32,7 +32,7 @@ const searchable=t=>[t[1],t[2],t[5],t[6]].join(' ').toLowerCase();
 
 export default function Toolbelt(props){
  const fromPush=new URLSearchParams(window.location.search).get('jobwatch')==='1';
- const [open,O]=useState(fromPush),[selected,S]=useState(fromPush?'jobs':null),[query,Q]=useState('');
+ const [open,O]=useState(true),[selected,S]=useState(fromPush?'jobs':null),[query,Q]=useState('');
  const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const favKey='ti-toolbelt-favorites-v1';let favs=[];try{favs=JSON.parse(accountStorage.getItem(favKey)||'[]');if(!Array.isArray(favs))favs=[]}catch{}const [filter,F]=useState(''),[favNotice,N]=useState(''),[,setRevision]=useState(0);const favorite=async id=>{N(await accountStorage.setItem(favKey,JSON.stringify(favs.includes(id)?favs.filter(v=>v!==id):[...favs,id]))?'Favorites updated.':'Could not save favorite.');setRevision(v=>v+1)};
  const root=useRef(null),heading=useRef(null),searchInput=useRef(null),lastTool=useRef(null),navigate=useRef(fromPush);
  function clearPushLink(){const url=new URL(window.location.href);if(url.searchParams.has('jobwatch')){url.searchParams.delete('jobwatch');window.history.replaceState(null,'',url.href)}}
@@ -41,7 +41,7 @@ export default function Toolbelt(props){
  function choose(id){clearPushLink();lastTool.current=id;navigate.current=true;S(id)}
  function allTools(){clearPushLink();navigate.current=true;S(null)}
  function clearSearch(){Q('');searchInput.current?.focus()}
- function toggleOpen(){if(open){clearPushLink();navigate.current=false;S(null)}O(v=>!v)}
+ 
  useEffect(()=>{
    if(!open||!navigate.current)return;
    navigate.current=false;
@@ -51,7 +51,7 @@ export default function Toolbelt(props){
  return <section ref={root} className="panel tb-shell" aria-label="Toolbelt">
    <div className="tb-head">
      <div><h2><Wrench size={20} aria-hidden="true"/> Toolbelt</h2><p className="tb-muted">Free browser tools for documents, writing, research, and everyday tasks.</p></div>
-     <button type="button" aria-expanded={open} onClick={toggleOpen}>{open?'Collapse Toolbelt':'Open Toolbelt'}</button>
+     
    </div>
    {open&&<div className="tb-content">{!active?<>
      <div className="tb-search"><label className="tb-field">Find a tool<input ref={searchInput} type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Try sign PDF, QR code, scan text, or recipes" /></label>{query&&<button type="button" onClick={clearSearch} aria-label="Clear tool search">Clear</button>}</div>
@@ -68,3 +68,4 @@ export default function Toolbelt(props){
    </div>}</div>}
  </section>
 }
+

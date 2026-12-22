@@ -1,3 +1,4 @@
+import {sharedLink} from './accountStorage.js';
 import React,{useState,useEffect,useSyncExternalStore} from 'react';
 import {accountStorage,getAccountSnapshot,subscribeAccount,googleAccessToken,signIn} from './accountStorage.js';
 import {CHECKED_ON,AIRLINES,LOUNGES,RESOURCES,privateDocURL,tripCarriers,tripAirports,connectionAdvice} from './travelDeskData.js';
@@ -12,6 +13,7 @@ const Link=({url,children})=><a href={url} target="_blank" rel="noopener norefer
 // Decrypted text lives in memory only, scoped to the current authenticated account.
 let privateIndex={owner:null,blocks:[]},accountGeneration=0;
 subscribeAccount(()=>{const a=getAccountSnapshot();if(a.state!=='signed-in'||(privateIndex.owner&&a.user?.id!==privateIndex.owner)){privateIndex={owner:null,blocks:[]};accountGeneration++}});
+window.addEventListener('paper-lock',()=>{privateIndex={owner:null,blocks:[]};accountGeneration++});
 window.addEventListener('pagehide',()=>{privateIndex={owner:null,blocks:[]};accountGeneration++});
 const sameOwner=(owner,generation)=>getAccountSnapshot().state==='signed-in'&&getAccountSnapshot().user?.id===owner&&generation===accountGeneration;
 function DocumentSearch({storageKey,owner}){
@@ -22,6 +24,8 @@ function DocumentSearch({storageKey,owner}){
  const [query,setQuery]=useState(''),[paste,setPaste]=useState(''),[importOpen,setImportOpen]=useState(false),[index,setIndex]=useState(()=>privateIndex.owner===owner?privateIndex.blocks:[]);
  const [secret,setSecret]=useState(''),[confirmSecret,setConfirmSecret]=useState(''),[unlockSecret,setUnlockSecret]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const [keepEncrypted,setKeepEncrypted]=useState(true),[refreshedAt,setRefreshedAt]=useState('');
+ React.useEffect(()=>{const lock=()=>{clear();setBusy(false);setMessage('Travel vault locked after inactivity.')};window.addEventListener('paper-lock',lock);return()=>window.removeEventListener('paper-lock',lock)},[])
+ React.useEffect(()=>{let active=true;if(!url)sharedLink('travel').then(x=>{if(active&&x){setURL(privateDocURL(x));setEdit(false)}}).catch(()=>{});return()=>{active=false}},[owner])
  function applyText(text){const blocks=parseTravelText(text);privateIndex={owner,blocks};setIndex(blocks)}
  function clear(){privateIndex={owner:null,blocks:[]};accountGeneration++;setRefreshedAt('');setIndex([]);setPaste('');setQuery('');setSecret('');setConfirmSecret('');setUnlockSecret('');setImportOpen(false);setMessage('Private search locked.')}
  // Back/forward caches may preserve a live React tree. Lock before a page is frozen or left.
@@ -50,6 +54,7 @@ function DocumentSearch({storageKey,owner}){
  const hits=combineTravelHits(searchTravel(index,query)),publicHits=searchReference(refs,query);
  const officialFor=title=>title==='Global Entry'?{name:'Official Global Entry login',url:'https://ttp.dhs.gov/'}:title==='TSA PreCheck'?{name:'Official TSA PreCheck',url:'https://www.tsa.gov/precheck'}:title==='Priority Pass'?{name:'Priority Pass account',url:'https://www.prioritypass.com/'}:refs.find(r=>title.toLowerCase().includes(r.name.toLowerCase())||title.toLowerCase().includes(r.detail.toLowerCase())&&r.detail!=='Official website');
  return <section className="travel-search" aria-label="Search travel information">
+  {url&&<div className="ft-actions"><a href={url} target="_blank" rel="noreferrer">Open current Google Doc</a><small>Open for the latest changes. Refresh search separately after editing. Encrypted copies update only when you save.</small></div>}
   <aside className="ft-card" style={{padding:".65rem .85rem",marginBottom:".65rem"}}><strong>Booking reminder · Global Entry</strong><p style={{margin:".3rem 0",fontSize:".85rem"}}>For upcoming reservations, use the approved Global Entry PASSID as the Known Traveler Number. For existing bookings made with a valid TSA PreCheck KTN, such as the Sicily itinerary, verify with the airline rather than rebooking.</p><Link url="https://ttp.cbp.dhs.gov/dashboard">Trusted Traveler dashboard</Link></aside><div className="travel-search-head"><div><h3>Travel information</h3><small className="ft-muted">{index.length?'Private search ready':vault?'Encrypted vault locked':'Private travel vault'}</small></div><div className="travel-search-tools">{url&&<button type="button" className="travel-refresh" onClick={refreshDocument} disabled={busy}>Hard refresh document</button>}{index.length>0&&<button type="button" className="travel-lock" onClick={clear} disabled={busy}>Lock</button>}</div></div>
   {url&&<div className="travel-search-tools"><small>{refreshedAt?'Document refreshed '+refreshedAt:'Refresh reads the linked Google Doc using optional read-only Google authorization.'}</small>{refreshedAt&&paste&&<button type="button" disabled={busy} onClick={()=>{setImportOpen(true);setKeepEncrypted(true)}}>Save refreshed encrypted copy</button>}</div>}
   {vault&&!index.length&&<form className="travel-unlock" onSubmit={unlock}><label>Vault passphrase<input type="password" autoComplete="off" minLength={12} maxLength={256} value={unlockSecret} onChange={e=>setUnlockSecret(e.target.value)} required/></label><button disabled={busy||!unlockSecret}>Unlock search</button></form>}
@@ -84,3 +89,4 @@ function TravelContents({storageKey,trips,selectedId,onSelect,onTicketSave,busy,
  </div>;
 }
 export default function TravelDesk(props){const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);if(auth.state!=='signed-in'||!auth.user?.id)return null;return <TravelContents key={auth.user.id} owner={auth.user.id} {...props}/>}
+

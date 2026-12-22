@@ -134,7 +134,7 @@ def check_toolbelt(browser,url,check_width):
         page.locator(".cam-nav-trigger,.compact-nav-trigger").first.click()
         page.get_by_role("button",name="Toolbelt",exact=True).first.click()
         tb=page.get_by_role("region",name="Toolbelt")
-        tb.get_by_role("button",name="Open Toolbelt").click()
+        expect(tb.get_by_role("button",name="Open Toolbelt")).to_have_count(0)
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
             check_width(page,f"{width}px toolbelt menu")
@@ -241,7 +241,15 @@ def check_toolbelt(browser,url,check_width):
         choose("Document comparison");tb.get_by_label("Original text").fill("Alpha\nOld");tb.get_by_label("Revised text").fill("Alpha\nNew");tb.get_by_role("button",name="Compare documents").click();expect(tb.locator(".tb-added")).to_contain_text("New");expect(tb.locator(".tb-removed")).to_contain_text("Old")
         # Generate a real raster fixture locally in the browser.
         png=base64.b64decode(page.evaluate("""()=>{let c=document.createElement('canvas');c.width=800;c.height=220;let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.font='bold 55px Arial';g.fillStyle='black';g.fillText('TOOLBELT TEST',40,130);return c.toDataURL().split(',')[1]}"""))
-        choose("Image studio");upload("Open image",png,"fixture.png","image/png");expect(tb.get_by_role("button",name="Download image")).to_be_enabled();tb.get_by_role("button",name="Remove sampled color").click();expect(tb.get_by_text(re.compile("pixels made transparent"))).to_be_visible();assert get_download("Download image").startswith(b"\x89PNG")
+        choose("Image studio");upload("Open image",png,"fixture.png","image/png");expect(tb.get_by_role("button",name="Download image")).to_be_enabled();preview=tb.locator(".tb-image-preview")
+        for slider in ["Saturation","Tone","Sharpness","Contrast","Brightness","Opacity"]:
+            control=tb.get_by_role("slider",name=slider,exact=True)
+            control.fill("45")
+            expect(control).to_have_value("45")
+        page.wait_for_function("()=>document.querySelector('.tb-image-preview').getContext('2d').getImageData(0,0,1,1).data[3]<150")
+        for slider in ["Saturation","Tone","Sharpness","Contrast","Brightness","Opacity"]:
+            tb.get_by_role("slider",name=slider,exact=True).fill("0" if slider in ["Tone","Sharpness"] else "100")
+        tb.get_by_role("button",name="Remove sampled color").click();expect(tb.get_by_text(re.compile("pixels made transparent"))).to_be_visible();assert preview.evaluate("c=>c.getContext('2d').getImageData(0,0,1,1).data[3]===0");assert get_download("Download image").startswith(b"\x89PNG")
         choose("OCR & searchable PDFs");upload("Choose scan or photo",png,"scan.png","image/png");tb.get_by_role("button",name="Recognize text").click();expect(tb.get_by_role("textbox",name="Recognized text")).to_have_value(re.compile(r"TOOLBELT\s+TEST",re.I),timeout=85000)
         tb.get_by_text("Generate a searchable PDF",exact=True).click();searchable=get_download("Recognize text");assert searchable.startswith(b"%PDF-")
         choose("PDF editor");upload("Open PDF",searchable,"searchable.pdf","application/pdf");expect(tb.get_by_text("Page 1 of 1",exact=True)).to_be_visible();assert re.search(r"TOOLBELT\s+TEST",get_download("Extract text").decode(),re.I)

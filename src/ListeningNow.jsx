@@ -80,7 +80,8 @@ export default function ListeningNow({person,accent}){
  const selected=entries.find(e=>e.key===active);
  const title=(e,i)=>e.label||e.provider+' pick '+(i+1);
  const summary=(e,i)=>title(e,i)+(e.artist?' · '+e.artist:'');
- function edit(){
+ const [order,rank]=useState(null);
+ function edit(){rank(null);
   if(!row||!allowed)return;
   lookupGeneration.current++;cache.current.clear();setLookupState({});
   setVersion(row.version);setDrafts(Array.from({length:3},(_,i)=>({link:entries[i]?.href||'',label:entries[i]?.label||'',artist:entries[i]?.artist||'',note:entries[i]?.note||'',videoLink:entries[i]?.provider==='Spotify'?entries[i]?.youtubeHref||'':''})));setMessage('');setOpen(true);setActive(null);
@@ -124,6 +125,9 @@ export default function ListeningNow({person,accent}){
   {open&&<div className="listening-body">
    {drafts&&allowed?<form onSubmit={publish} className="listening-form">
     <p>Paste up to three Spotify or YouTube links. Playback uses YouTube when a matching video is available. Your picks and notes are public.</p>
+    <div style={{display:'grid',gap:4}}><button type="button" disabled={saving} onClick={()=>rank(order?null:[])}>{order?'Cancel ranking':'Tap to rank 1, 2, 3'}</button>
+    <small>{order?'Tap your choice for #'+(order.length+1):'Drag songs up or down, then save your picks.'}</small>
+    {drafts.map((d,i)=><button key={i} type="button" draggable={!order&&!saving} style={{textAlign:'left',overflow:'hidden',whiteSpace:'nowrap',textOverflow:'ellipsis',minHeight:38}} disabled={saving||order?.includes(i)} onDragStart={e=>e.dataTransfer.setData('text/plain',String(i))} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const v=e.dataTransfer.getData('text/plain');if(!/^[012]$/.test(v)||order||saving)return;let a=drafts.slice();a.splice(i,0,a.splice(+v,1)[0]);setDrafts(a)}} onClick={()=>{if(!order){rank([i]);return}const a=[...order,i];if(a.length===3){setDrafts(a.map(n=>drafts[n]));rank(null)}else rank(a)}}>{order?(order.includes(i)?'#'+(order.indexOf(i)+1):'○'):i+1} · {d.label||d.link||'Empty slot'}</button>)}</div>
     {drafts.map((d,i)=>{
      const key=parseLink(d.link)?.key,status=key?lookupState[key]:null;
      return <fieldset key={i}><legend>Song {i+1}</legend>
@@ -154,3 +158,4 @@ export default function ListeningNow({person,accent}){
   </div>}
  </section>;
 }
+

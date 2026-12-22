@@ -14,7 +14,7 @@ function publish(context,entries){memory={context,entries,revision:memory.revisi
 function lockDiary(){publish(null,[])}
 const ownerIs=owner=>getAccountSnapshot().state==='signed-in'&&getAccountSnapshot().user?.id===owner;
 subscribeAccount(()=>{if(memory.context&&!ownerIs(memory.context.owner))lockDiary()});
-window.addEventListener('pagehide',lockDiary);
+window.addEventListener('pagehide',lockDiary);window.addEventListener('paper-lock',lockDiary);
 async function decodeRecords(context,records){
  return Promise.all(records.filter(r=>r.key.startsWith(ENTRY_PREFIX)).map(r=>decryptDiaryEntry(context,r.key,r.value)));
 }
@@ -40,7 +40,7 @@ function DiaryGate({owner}){
   }catch{if(mounted.current&&id===operation.current){setStatus('blocked');setError('Could not load your private journal. Retry before creating or unlocking it.')}}
  }
  useEffect(()=>{inspect();return()=>{operation.current++}},[owner]);
- useEffect(()=>{const clear=()=>{operation.current++;setPass('');setConfirm('');setBusy(false)};window.addEventListener('pagehide',clear);return()=>window.removeEventListener('pagehide',clear)},[]);
+ useEffect(()=>{const clear=()=>{operation.current++;setPass('');setConfirm('');setBusy(false)};window.addEventListener('paper-lock',clear);window.addEventListener('pagehide',clear);return()=>(window.removeEventListener('paper-lock',clear),window.removeEventListener('pagehide',clear))},[]);
  async function submit(event){
   event.preventDefault();if(busy)return;
   if(pass.length<12||pass.length>256){setError('Choose a passphrase of at least 12 characters.');return}
@@ -169,3 +169,4 @@ export function DiaryDesk({openWellbeing}){
  const [open,setOpen]=useState(false);
  return <details className="diary-desk panel" onToggle={e=>setOpen(e.currentTarget.open)}><summary><BookOpen size={17} aria-hidden="true"/> Private Journal</summary>{open&&<><button className="diary-open-wellbeing" type="button" onClick={openWellbeing}>Open Wellbeing</button><Diary/></>}</details>
 }
+

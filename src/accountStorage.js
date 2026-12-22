@@ -14,7 +14,7 @@ function publish(state,message=''){
  for(const fn of listeners)fn();
 }
 function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}))}
-function persist(){try{if(session)sessionStorage.setItem(STORE,JSON.stringify(session));else sessionStorage.removeItem(STORE)}catch{}}
+function persist(){if(session&&!session.paperStart)session.paperStart=Date.now();try{if(session)sessionStorage.setItem(STORE,JSON.stringify(session));else sessionStorage.removeItem(STORE)}catch{}}
 function expiry(token){try{const part=token.split('.')[1];return Number(JSON.parse(atob(part.replace(/-/g,'+').replace(/_/g,'/'))).exp)*1000}catch{return 0}}
 function schedule(delay){clearTimeout(timer);if(session)timer=setTimeout(()=>{ensureSession().catch(()=>{})},Math.max(1000,delay??(expiry(session.access_token)-Date.now()-60000)))}
 function clearAccount(message=''){epoch++;clearTimeout(timer);session=null;cache.clear();persist();publish('signed-out',message)}
@@ -52,7 +52,7 @@ export async function signIn(connect=false,{returnToTab=false,travelDocs=false}=
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -66,6 +66,7 @@ async function verifyAccountMember(token){
  }
 }
 async function hydrate(s,generation){
+ if(s.paperStart&&Date.now()-s.paperStart>=43200000){const e=Error('Sign in again after 12 hours.');e.status=403;e.accountDenied=true;throw e}
  await verifyAccountMember(s.access_token);
  if(generation!==epoch)throw Error('Session changed');
  // The server records only newly created verified sessions and deduplicates by session ID.
@@ -79,6 +80,7 @@ async function hydrate(s,generation){
 }
 
 async function ensureSession(force=false){
+ if(session?.paperStart&&Date.now()-session.paperStart>=43200000){void signOut();throw Error('Sign in again after 12 hours.')}
  if(!session)throw Error('Sign in to continue.');
  if(refreshJob)return refreshJob;
  if(!force&&snapshot.state==='signed-in'&&expiry(session.access_token)>Date.now()+60000)return session;
@@ -95,7 +97,7 @@ async function ensureSession(force=false){
  if(generation!==epoch)throw Error('Session changed');
  if(!data?.access_token||!data?.refresh_token||!data?.user?.id){clearAccount('Session could not be renewed. Sign in again.');throw Error('Invalid refresh response')}
  if(prior.user?.id&&prior.user.id!==data.user.id){clearAccount('Account changed. Sign in again.');throw Error('Account changed')}
- next={access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,google_services:session?.google_services===true,user:data.user};
+ next={paperStart:prior.paperStart||Date.now(),access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,google_services:session?.google_services===true,user:data.user};
  session=next;persist();
  }
  if(snapshot.state==='signed-in')await verifyAccountMember(next.access_token);
@@ -359,3 +361,23 @@ export function feedbackCall(suffix='',method='GET',body){
  const path='/rest/v1/paper_feedback'+suffix
  return snapshot.user?request(path,method,data):raw(path,method,data,limited()?.access_token)
 }
+
+export function pairRows(resource,query='',method='GET',data){
+ return request('/rest/v1/'+resource+query,method,data)
+}
+export async function sharedLink(kind){
+ const rows=await pairRows('paper_shared_links','?select=link&kind=eq.'+kind)
+ return rows?.[0]?.link||''
+}
+let lastAction=Date.now(),idleLocked=false
+function deadline(){
+ const now=Date.now()
+ if(session&&snapshot.user&&now-(session.paperStart||now)>=43200000){void signOut();return}
+ if(!idleLocked&&now-lastAction>=900000){idleLocked=true;window.dispatchEvent(new Event('paper-lock'))}
+}
+for(const kind of ['pointerdown','keydown','wheel','touchstart','pointermove']){
+ window.addEventListener(kind,()=>{deadline();lastAction=Date.now();idleLocked=false},{passive:true,capture:true})
+}
+window.addEventListener('focus',deadline)
+document.addEventListener('visibilitychange',deadline)
+setInterval(deadline,5000)
