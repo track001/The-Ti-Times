@@ -1854,3 +1854,55 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu) > summary:is(:hover,:focus-visible), .app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)[open] > summary {background:#e9a8b833;border-color:#e9a8b8;color:#ffe3e9;box-shadow:0 0 11px #e9a8b855}
 @media(max-width:719px){.app .compact-masthead .masthead-left {max-width:none;grid-template-columns:24px minmax(0,1fr);gap:3px 6px}.app .compact-masthead .masthead-primary-nav button {padding:8px 5px;min-height:44px}.app .compact-masthead .masthead-account > button:not(.google-signin-button){min-height:44px}}
 @media(prefers-reduced-motion:reduce){.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary{transition:none}}
+
+/* Masthead refinement: a compact, aligned utility strip, not a second title. */
+.app .compact-masthead{
+ --masthead-tone:#edafc0;--masthead-surface:#24202bd9;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;
+ gap:8px 24px;margin:0 0 5px;padding:4px 0 9px;border-bottom:1px solid color-mix(in srgb,var(--masthead-tone) 25%,transparent)
+}
+.app .compact-masthead .masthead-left{
+ display:grid;grid-template-columns:28px minmax(0,292px);grid-template-rows:auto auto;align-items:center;
+ gap:4px 8px!important;width:100%;max-width:328px
+}
+.app .compact-masthead .masthead-left:has(.masthead-companion-row:empty){grid-template-columns:0 minmax(0,292px);column-gap:0!important}
+.app .compact-masthead .ti-storybook-lamp{grid-column:1;grid-row:1 / span 2;align-self:center;justify-self:center;margin:0}
+.app .compact-masthead .masthead-primary-nav{
+ grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:3px;
+ padding:3px;border:1px solid color-mix(in srgb,var(--masthead-tone) 34%,transparent);border-radius:11px;background:var(--masthead-surface);box-sizing:border-box
+}
+.app .compact-masthead .masthead-primary-nav button{
+ min-height:39px;padding:6px 8px;font-size:13px;line-height:1.2;font-weight:650;gap:6px;
+ background:transparent;border:1px solid transparent;border-radius:7px;color:var(--masthead-tone);box-shadow:none
+}
+.app .compact-masthead .masthead-primary-nav button svg{width:17px;height:17px;flex:none}
+.app .compact-masthead .masthead-primary-nav button[aria-pressed=true]{
+ background:color-mix(in srgb,var(--masthead-tone) 17%,#232129);border-color:color-mix(in srgb,var(--masthead-tone) 68%,transparent);box-shadow:0 0 9px color-mix(in srgb,var(--masthead-tone) 18%,transparent)
+}
+.app .compact-masthead .masthead-primary-nav button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--masthead-tone) 23%,#25202a);border-color:var(--masthead-tone);box-shadow:0 0 9px color-mix(in srgb,var(--masthead-tone) 30%,transparent)}
+.app .compact-masthead .masthead-account{grid-column:2;grid-row:2;justify-content:space-between;gap:6px;min-width:0;width:100%;align-items:center}
+.app .compact-masthead .masthead-email{font-size:11px;line-height:1.3;min-width:0;max-width:none;overflow-wrap:anywhere;text-align:left}
+.app .compact-masthead .masthead-email small{display:block;font-size:10px;line-height:1.2;color:#d3c9c5}
+.app .compact-masthead .masthead-account>button:not(.google-signin-button){font-size:11px;min-height:30px;padding:4px 8px;border-radius:7px;color:var(--masthead-tone);background:#19171ec9}
+.app .compact-masthead .masthead-account>button:is(:hover,:focus-visible):not(.google-signin-button){background:color-mix(in srgb,var(--masthead-tone) 20%,#19171e);border-color:var(--masthead-tone)}
+.app .compact-masthead .masthead-right{display:grid;grid-template-columns:minmax(0,292px);justify-content:end;align-items:start;gap:5px;width:100%;min-width:0}
+.app .compact-masthead .listening-now{width:100%;min-width:0;align-self:start}
+.app .compact-masthead .listening-toggle{min-height:47px;padding:5px 10px;gap:8px;border-radius:10px}
+.app .compact-masthead .listening-toggle-text{gap:1px}
+.app .compact-masthead .ti-masthead-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;align-items:start}
+.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:32px;width:100%;box-sizing:border-box;padding:5px 6px;border-radius:7px;font-size:11px;line-height:1.2;background:var(--masthead-surface);color:var(--masthead-tone);border:1px solid color-mix(in srgb,var(--masthead-tone) 30%,transparent);white-space:normal;text-align:center}
+.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary:is(:hover,:focus-visible),.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)[open]>summary{background:color-mix(in srgb,var(--masthead-tone) 23%,#24202b);border-color:var(--masthead-tone);box-shadow:0 0 10px color-mix(in srgb,var(--masthead-tone) 30%,transparent);color:#fff3e8}
+.app .hero{padding-top:8px!important}
+@media(max-width:719px){
+ .app .compact-masthead{grid-template-columns:minmax(0,1fr);gap:7px;padding-bottom:8px}
+ .app .compact-masthead .masthead-left{max-width:none;grid-template-columns:25px minmax(0,1fr);gap:3px 6px!important}
+ .app .compact-masthead .masthead-left:has(.masthead-companion-row:empty){grid-template-columns:0 minmax(0,1fr);column-gap:0!important}
+ .app .compact-masthead .masthead-left .ti-storybook-lamp{grid-row:1;}
+ .app .compact-masthead .masthead-primary-nav button{min-height:44px;padding:5px 4px;font-size:12px}
+ .app .compact-masthead .masthead-account{grid-column:1/-1;padding-left:1px}
+ .app .compact-masthead .masthead-account>button:not(.google-signin-button){min-height:44px;padding:4px 10px}
+ .app .compact-masthead .masthead-right{grid-template-columns:minmax(0,1fr);gap:5px}
+ .app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary{min-height:44px;font-size:12px}
+ .app .compact-masthead .ti-atmosphere-options{max-width:calc(100vw - 32px)}
+}
+@media(max-width:350px){.app .compact-masthead .masthead-primary-nav button{gap:4px;font-size:11px}}
