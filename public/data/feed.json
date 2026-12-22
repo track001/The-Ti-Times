@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "push",
+  "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -18,19 +18,24 @@
       "run": 1,
       "scheduledAt": "2026-12-21T13:00:00+00:00",
       "completedAt": "2026-12-21T21:35:00.895134+00:00"
+    },
+    {
+      "day": "2026-12-21",
+      "run": 2,
+      "scheduledAt": "2026-12-22T01:00:00+00:00",
+      "completedAt": "2026-12-22T07:26:45.096799+00:00"
     }
   ],
-  "generatedAt": "2026-12-22T07:07:59.087057+00:00",
-  "collectionStartedAt": "2026-12-22T07:07:44.663628+00:00",
+  "generatedAt": "2026-12-22T07:26:45.096799+00:00",
+  "collectionStartedAt": "2026-12-22T07:26:26.966849+00:00",
   "latestArticleAt": "2026-12-22T06:59:14+00:00",
-  "successfulSources": 93,
+  "successfulSources": 94,
   "totalSources": 95,
   "failedSources": [
-    "UKClimbing news",
-    "You Can See Everything film discovery"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1491,
-  "clusteredStoryCount": 1405,
+  "rawArticleCount": 1521,
+  "clusteredStoryCount": 1435,
   "storyCount": 90,
   "groupedStories": 24,
   "duplicatesConsolidated": 86,
@@ -102,6 +107,15 @@
       "sources": [
         {
           "title": "Nadhira Al Harthy, the First Omani Woman to Summit Everest, Had a “ Warm and Loving Heart”",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE45THNLVU9SVDFJMHRaektNY1VWYWxEU1dsNEI1Uk1fVEZGa1NhVHJmdk15YWtrekVtdXZPbGdIN0duNENrazVRQlZrTHJ1aTloczlxNU9LM3ZyR3phU2ZNMjV2SQ?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-22T07:02:30+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Nadhira Al Harthy, the First Omani Woman to Summit Everest, Had a “ Warm and Loving Heart”",
           "url": "https://www.climbing.com/community/nadhira-al-harthy/",
           "source": "Rock and Ice",
           "summary": "A Climber We Lost: Nadhira Al Harthy passed away on July 30, 2026. The post Nadhira Al Harthy, the First Omani Woman to Summit Everest,…",
@@ -110,8 +124,33 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "Liam Neeson Says ‘Taken 4’ Won’t Happen Because ‘We’ve Exhausted the Storyline’ — Unless It Involves His ‘Grandchild’ Being Kidnapped",
+      "url": "https://variety.com/2026/film/news/liam-neeson-taken-4-wont-happen-exhausted-storyline-1236982285/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Liam Neeson says another “Taken” film will likely never happen because the central plot has run its course, at least in his opinion. “No, there…",
+      "category": "Entertainment",
+      "published": "2026-12-22T05:24:18+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Liam Neeson Says ‘Taken 4’ Won’t Happen Because ‘We’ve Exhausted the Storyline’ — Unless It Involves His ‘Grandchild’ Being Kidnapped",
+          "url": "https://variety.com/2026/film/news/liam-neeson-taken-4-wont-happen-exhausted-storyline-1236982285/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Liam Neeson says another “Taken” film will likely never happen because the central plot has run its course, at least in his opinion. “No, there…",
+          "category": "Entertainment",
+          "published": "2026-12-22T05:24:18+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "because being exhausted grandchild happen his involves kidnapped liam neeson says storyline taken unless won"
     },
     {
       "title": "NASA working to fix faulty cooling unit on the International Space Station",
@@ -464,41 +503,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "Robert Pattinson’s ‘Primetime’ Sets HBO Max Streaming Release Date",
-      "url": "https://variety.com/2026/film/news/primetime-hbo-max-release-date-streaming-robert-pattinson-1236930314/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "You see how this looks, right? “Primetime” will be available to stream on HBO Max starting Jan. 29. Directed by Lance Oppenheim, A24’s “Primetime” follows…",
-      "category": "Entertainment",
-      "published": "2026-12-21T18:08:03+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Robert Pattinson’s ‘Primetime’ Sets HBO Max Streaming Release Date",
-          "url": "https://variety.com/2026/film/news/primetime-hbo-max-release-date-streaming-robert-pattinson-1236930314/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "You see how this looks, right? “Primetime” will be available to stream on HBO Max starting Jan. 29. Directed by Lance Oppenheim, A24’s “Primetime” follows…",
-          "category": "Entertainment",
-          "published": "2026-12-21T18:08:03+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "'Primetime' Sets HBO Max Streaming Date for Robert Pattinson Movie",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRGZOOUZNUUYtR2s2QVNBQnlYOXRXMzNRZ1FDX2J0Ykl2ZGVxXzYtWnZ0cjdLZl8zWXhMM3g3MmxoSFE3b09JbVpCNXJvcEVORXJvN01kbUxrNmcxcGxNM3o1ZTNBRVkzM0hvQXNiZTdzMThXb3E1TUVKd29PZUxQNnpRSFNZSUtlYVBiS3pjamNkcUh1RDVHbU1MeGE0cHVTTXFfVWwxaw?oc=5",
-          "source": "Variety",
-          "feedSource": "Film and television premieres",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-21T18:08:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "hbo max pattinson primetime robert sets streaming"
     },
     {
       "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
