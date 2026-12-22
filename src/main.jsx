@@ -1,3 +1,4 @@
+import TechStack from './TechStack.jsx'
 import {useVisitAnalytics,AnalyticsPrivacy} from './VisitAnalytics.jsx';
 import ClimbingTopics from './ClimbingTopics.jsx';
 import {combined as combinedClimbs,climbingSections} from './climbingNews.js';
@@ -1544,7 +1545,7 @@ function App() {
         {tab === 'Wellbeing' && <Wellbeing saved={saved} onSave={toggleSaved}/>}
         {tab==='Toolbelt'&&helpUser()&&<React.Suspense fallback={<p role="status">Loading Toolbelt…</p>}><Toolbelt feed={feed} savedJobs={savedJobs} toggleJob={toggleJob} openStreaming={()=>navigate('Streaming')}/></React.Suspense>}{tab === 'Piano' && <React.Suspense fallback={<p role="status">Loading piano…</p>}><PianoStudio/></React.Suspense>}
         {tab === 'Whiteboard' && <React.Suspense fallback={<p role="status">Loading section…</p>}><Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/></React.Suspense>}
-        {tab === 'Technical Overview' && <TechnicalOverview/>}
+        {tab === 'Technical Overview' && <TechStack account={getAccountSnapshot()} tint="#ffbace"><TechnicalOverview/></TechStack>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} setWallpaper={chooseSavedArt} wallpaperKey={wallpaper.current.key} openDesk={()=>navigate('My Desk')}/>}
         
         {tab === 'Career' && <CareerBoard saved={savedJobs} toggle={toggleJob}/>}
