@@ -1420,6 +1420,41 @@ def check_meadow_phone(browser,url,width):
     finally:
         ctx.close()
 
+def check_network_studio(page, width):
+    lab = page.locator("ti-network")
+    expect(lab.locator(".node")).to_have_count(7)
+    def click(selector):
+        lab.locator(selector).click()
+    click("#blank")
+    click('[data-add="0"]')
+    click('[data-add="4"]')
+    click("#wire")
+    click('[data-id="1"]')
+    click('[data-id="2"]')
+    expect(lab.locator(".wires .hit")).to_have_count(1)
+    lab.locator("#label").fill("Archive")
+    click('[data-color="3"]')
+    expect(lab.locator('[data-color="3"]')).to_have_attribute("aria-pressed","true")
+    click("aside summary")
+    expect(lab.locator("aside details p").first).to_be_visible()
+    click("#block")
+    click("#step")
+    click("#step")
+    expect(lab.locator(".log")).to_contain_text("Service stopped")
+    click("#fix")
+    click("#send")
+    expect(lab.locator(".log")).to_contain_text("Delivered to Archive")
+    if width == 1440:
+        lab.locator(".board").scroll_into_view_if_needed()
+        box = lab.locator(".board").bounding_box()
+        lab.locator('[data-add="2"]').drag_to(lab.locator(".board"),target_position={"x":box["width"]*0.7,"y":box["height"]*0.3})
+        expect(lab.locator(".node")).to_have_count(3)
+        click("#undo")
+        expect(lab.locator(".node")).to_have_count(2)
+    click("#sample")
+    expect(lab.locator(".node")).to_have_count(7)
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -1461,6 +1496,8 @@ def main():
                                 expect(page.locator(".ti-block-well")).to_have_count(0)
                                 if route == "Entertainment":
                                     check_entertainment(page, width)
+                                if route == "Learning":
+                                    check_network_studio(page, width)
                                 if route == "Piano":
                                     check_piano(page, width)
                                 if route == "Church":

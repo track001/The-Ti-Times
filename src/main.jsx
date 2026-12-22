@@ -1,3 +1,4 @@
+import './networkStudio.js';
 import './tiPractice.js';
 import Help,{Inbox} from './Help.jsx';import {helpUser} from './accountStorage.js';
 import {installMilitaryClockHints} from './militaryTime.js';
@@ -825,6 +826,7 @@ function LearningSection({ papers,saved,onSave }) {
         subtitle="Practical InfoSec, certification review, and relationship learning."
       />
 
+      <ti-network />
       <ti-practice />
       <TogetherToday accent="#b8b5e7"/>
 
