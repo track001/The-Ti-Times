@@ -2,7 +2,7 @@
 const URL='https://txlqcasoytjcczckmcps.supabase.co',KEY='sb_publishable_LSUjkUHmaKMVrkNej6wHdA_941AJc_z',SITE='ti',STORE='newspaper-session:'+SITE;
 const valid=k=>typeof k==='string'&&k.startsWith('ti-');
 // Reject accidental plaintext writes to the versioned encrypted-vault storage slot.
-const validPayload=(k,v)=>{if((!k.endsWith('-travel-vault')&&!k.startsWith('ti-private-diary-'))||v==='')return true;try{const x=JSON.parse(v);return Object.keys(x).sort().join(',')==='ciphertext,iterations,iv,kdf,salt,v'&&x.v===1&&x.kdf==='PBKDF2-SHA256'&&x.iterations===600000&&/^[A-Za-z0-9+/]{22}==$/.test(x.salt)&&/^[A-Za-z0-9+/]{16}$/.test(x.iv)&&typeof x.ciphertext==='string'&&x.ciphertext.length>=24&&x.ciphertext.length<=666688&&/^[A-Za-z0-9+/]+={0,2}$/.test(x.ciphertext)}catch{return false}};
+const validPayload=(k,v)=>{if((!k.endsWith('-travel-vault')&&k!=='ti-address-history-vault'&&!k.startsWith('ti-private-diary-'))||v==='')return true;try{const x=JSON.parse(v);return Object.keys(x).sort().join(',')==='ciphertext,iterations,iv,kdf,salt,v'&&x.v===1&&x.kdf==='PBKDF2-SHA256'&&x.iterations===600000&&/^[A-Za-z0-9+/]{22}==$/.test(x.salt)&&/^[A-Za-z0-9+/]{16}$/.test(x.iv)&&typeof x.ciphertext==='string'&&x.ciphertext.length>=24&&x.ciphertext.length<=666688&&/^[A-Za-z0-9+/]+={0,2}$/.test(x.ciphertext)}catch{return false}};
 const scopes='https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/tasks';
 let session=null,cache=new Map(),queue=Promise.resolve(),refreshJob=null,timer=null,epoch=0;
 let snapshot={state:'signed-out',user:null,googleConnected:false,message:''};
@@ -10,7 +10,7 @@ const listeners=new Set();
 export const subscribeAccount=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
 export const getAccountSnapshot=()=>snapshot;
 function publish(state,message=''){
- snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,googleConnected:state==='signed-in'&&session?.google_services===true&&!!session?.provider_token,message};
+ snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,diningOnly:state==='signed-in'&&diningOnly,googleConnected:state==='signed-in'&&!diningOnly&&session?.google_services===true&&!!session?.provider_token,message};
  for(const fn of listeners)fn();
 }
 function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}))}
@@ -57,8 +57,11 @@ async function raw(path,method='GET',body,token){
  const t=await r.text();return t?JSON.parse(t):null;
 }
 const terminal=e=>[400,401,403,422].includes(e?.status);
+let diningOnly=false;
 async function verifyAccountMember(token){
+ diningOnly=false;
  if(await raw('/rest/v1/rpc/newspaper_account_access','POST',{},token)!==true){
+  if(await raw('/rest/v1/rpc/newspaper_saved_dining_access','POST',{},token)===true){diningOnly=true;return;}
   const error=Error('This Google account is not approved for the private newspaper desk.');error.status=403;error.accountDenied=true;throw error;
  }
 }
@@ -67,6 +70,7 @@ async function hydrate(s,generation){
  if(generation!==epoch)throw Error('Session changed');
  // The server records only newly created verified sessions and deduplicates by session ID.
  void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},s.access_token).catch(()=>{});
+ if(diningOnly){cache.clear();return;}
  const rows=await raw('/rest/v1/newspaper_desk?newspaper=eq.'+SITE+'&user_id=eq.'+encodeURIComponent(s.user.id)+'&select=item_key,payload','GET',undefined,s.access_token);
  if(generation!==epoch)throw Error('Session changed');
  cache.clear();
@@ -116,7 +120,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access'))throw Error('This account has dining-list access only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -129,7 +133,7 @@ async function request(path,method='GET',body){
 }
 export const accountReady=()=>snapshot.state==='signed-in'&&!!session&&expiry(session.access_token)>Date.now();
 export function requireAccount(){
- if(accountReady())return true;
+ if(accountReady()){if(diningOnly){alert('This account has dining-list access only.');return false;}return true;}
  if(snapshot.state==='unavailable'){alert('Account connection unavailable. Please retry or sign in again.');return false}
  if(session){ensureSession().catch(()=>{});alert('Renewing your session. Please try again shortly.');return false}
  window.dispatchEvent(new Event('ti-account-request'));return false;
@@ -138,7 +142,7 @@ export const accountStorage={
  getItem(k){return accountReady()&&valid(k)?cache.get(k)??null:null},
  keys(prefix){return accountReady()&&valid(prefix)?[...cache.keys()].filter(k=>k.startsWith(prefix)):[]},
  setItem(k,v){
- if(!valid(k)||!accountReady())return Promise.resolve(false);v=String(v);if(!validPayload(k,v))return Promise.resolve(false);
+ if(!valid(k)||!accountReady()||diningOnly)return Promise.resolve(false);v=String(v);if(!validPayload(k,v))return Promise.resolve(false);
  const generation=epoch;
  if(cache.get(k)===v)return queue.then(()=>generation===epoch&&cache.get(k)===v);
  const previous=cache.get(k);cache.set(k,v);status('Saving to account…');
@@ -323,14 +327,18 @@ export async function saveSharedGrocery(version,payload){if(!Number.isSafeIntege
 export const getSharedRecipes=()=>request('/rest/v1/newspaper_shared_recipes?select=id,title,cuisine,source,ingredients,steps,added_at&order=added_at.desc&limit=200');
 export const addSharedRecipe=recipe=>request('/rest/v1/newspaper_shared_recipes','POST',recipe);
 export const canReadAuditLog=()=>request('/rest/v1/rpc/newspaper_can_read_audit_log','POST',{});
-export const readAuditLog=()=>request('/rest/v1/rpc/newspaper_read_audit_log','POST',{});
+async function auditPages(name){let all=[];for(let offset=0;;offset+=500){const rows=await request('/rest/v1/rpc/'+name+'?limit=500&offset='+offset,'POST',{});if(!Array.isArray(rows))throw Error('Audit records unavailable');all.push(...rows);if(rows.length<500)return all;}}
+export const readAuditLog=()=>auditPages('newspaper_read_audit_log');
 export const getNewspaperSignins=()=>request('/rest/v1/newspaper_signin_events?select=account_email,newspaper,signed_in_at&order=signed_in_at.desc&limit=100');
 
 export const loadOmakase=()=>request('/rest/v1/newspaper_omakase_visits?select=*,newspaper_omakase_ratings(user_id,rating,notes)&order=visit_date.desc.nullslast,created_at.desc&limit=200');
 export const createOmakase=body=>request('/rest/v1/newspaper_omakase_visits','POST',body);
 export async function updateOmakase(id,version,body){const rows=await request('/rest/v1/newspaper_omakase_visits?id=eq.'+encodeURIComponent(id)+'&version=eq.'+version,'PATCH',{...body,version:version+1});if(!Array.isArray(rows)||rows.length!==1)throw Error('This visit changed. Refresh and reopen before editing.');}
 export async function saveOmakaseRating(id,rating,notes=''){const uid=getAccountSnapshot().user?.id;if(!uid)throw Error('Sign in first.');const rows=await request('/rest/v1/newspaper_omakase_ratings?visit_id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(uid),'PATCH',{rating,notes});if(!rows?.length)await request('/rest/v1/newspaper_omakase_ratings','POST',{visit_id:id,rating,notes});}
-export const readAuditReviewDetails=()=>request('/rest/v1/rpc/newspaper_audit_review_details','POST',{});
+export const readAuditReviewDetails=()=>auditPages('newspaper_audit_review_details');
 export const reviewAuditAccount=(event,action,reason)=>request('/rest/v1/rpc/newspaper_review_account','POST',{p_event:event,p_action:action,p_reason:reason});
 
 export const readAuditReviewHistory=()=>request('/rest/v1/rpc/newspaper_audit_review_history','POST',{});
+
+export const loadSavedDiningLists=()=>request('/rest/v1/newspaper_saved_dining_lists?select=list_key,title,map_url,places&order=list_key.asc');
+export const updateSavedDiningList=(key,places)=>request('/rest/v1/newspaper_saved_dining_lists?list_key=eq.'+encodeURIComponent(key),'PATCH',{places});

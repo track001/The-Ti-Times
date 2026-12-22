@@ -4,3 +4,5 @@
 
 .audit-detail .audit-note{grid-column:1/-1;display:grid;gap:8px;padding:12px;border:1px solid #9dbbaa44;border-radius:10px;background:#17231e55}
 .audit-note label{display:grid;gap:6px;color:#bdd5c7;font-weight:600}.audit-note textarea{width:100%;min-height:76px;resize:vertical;font:inherit;padding:9px;box-sizing:border-box}.audit-note>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+.audit-count{background:#b83440;color:#fff6d9;border:1px solid #ffd878;box-shadow:0 0 9px #f5cc63a0}.audit-count svg{fill:#ffd5b0;filter:drop-shadow(0 0 3px #ffdf77)}.audit-log{background:#171b2399;backdrop-filter:blur(9px);gap:10px;padding:clamp(10px,1.5vw,18px)}.audit-stats>div,.audit-detail>div,.audit-entry{background:#20252e8c;padding:8px;border-radius:10px}.audit-entry{padding:0}.audit-entry summary{padding:9px}.audit-stats strong{font-size:1.25rem}.audit-controls input,.audit-controls select{min-height:36px}.audit-actions button[aria-pressed=true]{border-color:#a4d2c7;background:#33483f99}.audit-monitor{background:#1b302980}.audit-nav button{padding:7px 10px}.audit-detail{margin:0 9px 9px}

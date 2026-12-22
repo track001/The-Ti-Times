@@ -1,3 +1,4 @@
+import LocalFavorites from './LocalFavorites.jsx';
 import OmakaseJournal from './OmakaseJournal.jsx';
 import React from 'react';
 import {DINING_CHECKED,DINING_REGIONS,DINING_LABELS,weeklyDiningPicks,currentDiningOffers} from './diningPicks.js';
@@ -51,6 +52,8 @@ export default function DiningPicks({wishlist,children}) {
     <h2>Restaurants of the Week</h2>
     <p className="dining-intro muted">Six date-night picks, refreshed every Monday.</p>
     {children}
+    <LocalFavorites/>
+    {!wishlist.shared&&<></>}
     <WishlistStatus wishlist={wishlist}/>
     {wishlist.shared&&<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button></div>}{wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
     <DiningCalendarControls calendar={calendar}/>
