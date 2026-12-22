@@ -145,13 +145,14 @@ def check_toolbelt(browser,url,check_width):
             if back.count(): back.click()
             tb.get_by_role("button",name=re.compile("^"+re.escape(name))).click()
             expect(tb.get_by_role("heading",name=name,exact=True)).to_be_focused()
+            expect(tb.get_by_text("Loading tool…",exact=True)).to_have_count(0)
         def get_download(label):
             with page.expect_download(timeout=25000) as info:
                 tb.get_by_role("button",name=label,exact=True).click()
             return Path(info.value.path()).read_bytes()
         def upload(label,data,name,mime):
             tb.get_by_label(label,exact=True).set_input_files({"name":name,"mimeType":mime,"buffer":data})
-        choose("Unit converter");expect(tb.get_by_role("status")).to_contain_text("3.280839895")
+        choose("Unit converter");expect(tb.get_by_role("status").filter(has_text="3.280839895")).to_be_visible()
         choose("Password generator");tb.get_by_role("button",name="Generate password").click();assert len(tb.get_by_label("Generated password").input_value())==24
         choose("JSON formatter");tb.get_by_role("textbox",name="JSON",exact=True).fill('{"a":1}');tb.get_by_role("button",name="Validate and format").click();expect(tb.get_by_role("textbox",name="JSON",exact=True)).to_have_value('{\n  "a": 1\n}')
         choose("Markdown editor");tb.get_by_label("Markdown source").fill("**Fixture bold**");expect(tb.locator(".tb-preview strong")).to_contain_text("Fixture bold")
