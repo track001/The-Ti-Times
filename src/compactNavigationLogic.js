@@ -3,13 +3,13 @@ export const TOPIC_GROUPS=[
  ['News & research',['Current Events','Cyber & Tech','AI & Emerging Technology','DoD · Space & Cyber','Space & Aviation','Finance']],
  ['Interests & daily life',['Climbing','Art Gallery','Restaurants of the Week','Entertainment','Daily Games','Streaming','Wellbeing','Church']],
  ['Learning & work',['Learning','Systems Engineering','Career','Whiteboard','Piano']],
- ['Tools & project',['Weather','Flight Tracker','Technical Overview','Toolbelt']]
+ ['Tools & project',['Weather','Flight Tracker','Technical Overview']]
 ];
 export function primaryTopics(width,sunday=false){
  const normal=width>=1150?['Feed','Cyber & Tech','Climbing','Career','Learning','Wellbeing','Flight Tracker']:width>=880?['Feed','Career','Learning','Wellbeing','Flight Tracker']:width>=580?['Feed','Career','Learning','Wellbeing']:['Feed','Career','Wellbeing'];
  // Keep the same number of primary buttons to protect touch widths.
  return sunday?['Feed','Church',...normal.slice(1).filter(name=>name!=='Career')]:normal;
 }
-export function groupedRemaining(primary){return TOPIC_GROUPS.map(([label,names])=>[label,names.filter(n=>!primary.includes(n))]).filter(([,names])=>names.length)}
+export function groupedRemaining(primary,signedIn=false){return TOPIC_GROUPS.map(([label,names])=>[label,(signedIn&&label==='Tools & project'?[...names,'Toolbelt']:names).filter(n=>!primary.includes(n))]).filter(([,names])=>names.length)}
 
 export const SHORT_LABELS={'Flight Tracker':'Flights','Current Events':'News','Space & Aviation':'Aviation','Cyber & Tech':'Cyber & Tech','Art Gallery':'Gallery','AI & Emerging Technology':'AI & Tech','DoD · Space & Cyber':'DoD Cyber','Restaurants of the Week':'Cooking & Dining','Systems Engineering':'Systems Eng.','Technical Overview':'Tech Overview'};
