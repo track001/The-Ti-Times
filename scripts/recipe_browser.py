@@ -156,6 +156,44 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                 page.locator(".study-answers button").first.click()
                 expect(page.locator(".study-feedback")).to_contain_text("Answer:")
                 check_width(page,f"{width}px Christian history ({signed_in=})")
+            navigate(page,"Career" if site=="ti" else "Career Opportunities")
+            prefs=page.locator(".career-personal")
+            if not signed_in:
+                expect(prefs).to_have_count(0)
+            else:
+                prefs.locator("summary").first.click()
+                prefs.get_by_label("Roles to prioritize").fill("Test engineer")
+                prefs.get_by_label("Skills I enjoy").fill("DSP")
+                prefs.get_by_label("Job types to hide").fill("Sales")
+                prefs.locator(".career-import summary").click()
+                prefs.get_by_label("Overleaf project").fill("https://www.overleaf.com/project/fixture")
+                expect(prefs.get_by_role("link",name="Open résumé in Overleaf")).to_be_visible()
+                upload=prefs.locator('input[type=file]')
+                def resume_file(name,mime,content,skill):
+                    upload.set_input_files({"name":name,"mimeType":mime,"buffer":content})
+                    expect(prefs.locator(".career-suggestions textarea")).to_have_value(__import__('re').compile(skill),timeout=18000)
+                resume_file("private.tex","text/plain",br"\textbf{Python, FPGA} example@example.test","FPGA")
+                import io, zipfile
+                with io.BytesIO() as buf:
+                    with zipfile.ZipFile(buf,"w") as z:
+                        z.writestr("word/document.xml",'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>MATLAB</w:t></w:r></w:p></w:body></w:document>')
+                        z.writestr("[Content_Types].xml",'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
+                    resume_file("private.docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",buf.getvalue(),"MATLAB")
+                print_page=ctx.new_page()
+                print_page.set_content("<p>PowerShell example@example.test</p>")
+                pdf=print_page.pdf()
+                print_page.close()
+                resume_file("private.pdf","application/pdf",pdf,"PowerShell")
+                check_width(page,f"{width}px career preferences")
+                prefs.get_by_role("button",name="Save preferences",exact=True).click()
+                expect(prefs.get_by_role("status")).to_contain_text("Saved to your private desk")
+                pref=next(x for x in posts if x["item_key"].endswith("career-preferences-v1"))
+                encoded=pref["payload"]["value"]
+                assert "example@example" not in encoded and "overleaf.com" not in encoded and "private.pdf" not in encoded
+                assert json.loads(encoded)["resume"]=="PowerShell"
+                prefs.get_by_role("button",name="Show standard results").click()
+                expect(prefs.get_by_role("button",name="Resume preferences")).to_be_visible()
+            print(f"PASS {width}px career preferences {signed_in=}",flush=True)
             print(f"PASS {width}px recipes and applicable learning features, {'authorized fixture' if signed_in else 'guest'}",flush=True)
         finally:
             ctx.close()

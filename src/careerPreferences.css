@@ -1,0 +1,17 @@
+.career-personal{--cp:#f0b2c4;color:inherit;min-width:0;max-width:100%;border:1px solid color-mix(in srgb,var(--cp) 23%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--cp) 6%,transparent),#11182733);border-radius:18px;margin:14px 0;padding:0 15px;overflow-wrap:anywhere}
+.career-personal summary{cursor:pointer;font-size:.95rem;line-height:1.45;font-weight:600;color:var(--cp);padding:12px 0}
+.career-personal summary svg{vertical-align:middle;margin-right:5px}
+.career-personal summary small{font-size:.73rem;font-weight:400;margin-left:6px}
+.career-personal p{font-size:.86rem;line-height:1.5;margin:6px 0 13px}
+.career-personal fieldset{border:none;min-width:0;margin:0;padding:0}
+.career-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.career-personal label{display:grid;gap:5px;color:inherit;font-size:.87rem;min-width:0;margin-bottom:8px}
+.career-personal input,.career-personal textarea{resize:vertical;width:100%;font:inherit;line-height:1.45;min-width:0;max-width:100%;border-radius:12px;padding:9px;color:inherit;box-sizing:border-box;background:#0002;border:1px solid #9995}
+.career-personal input:focus,.career-personal textarea:focus{outline:1px solid var(--cp);box-shadow:0 0 14px color-mix(in srgb,var(--cp) 14%,transparent)}
+.career-personal .career-drop{border:1px dashed #9998;border-radius:14px;padding:12px}
+.career-personal .career-drop input{padding:5px;border:none;background:none}
+.career-personal-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.career-personal button,.career-personal a{font:inherit;font-size:.83rem;color:var(--cp);background:#8881;border:1px solid #9995;border-radius:16px;padding:8px 12px;max-width:100%;white-space:normal;display:inline-block}
+.career-personal-actions button:first-child{background:var(--cp);color:#151620;font-weight:650}
+.career-personal [role=status],.career-match{color:var(--cp,#f0b2c4);font-size:.83rem}
+.career-match{display:block;overflow-wrap:anywhere;line-height:1.5;margin:4px 0}
