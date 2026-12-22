@@ -45,7 +45,7 @@ def backup():
     for name in ("PGHOST", "PGUSER", "PGPASSWORD", "BACKUP_PUBLIC_KEY", "BACKUP_KEY_FINGERPRINT"):
         if not os.environ.get(name):
             raise RuntimeError(f"Missing {name}")
-    env = dict(os.environ, PGSSLMODE="verify-full", PGCONNECT_TIMEOUT="15", PGDATABASE=os.environ.get("PGDATABASE", "postgres"))
+    env = dict(os.environ, PGSSLMODE="verify-full", PGSSLROOTCERT=os.environ.get("PGSSLROOTCERT") or "system", PGOPTIONS="-c default_transaction_read_only=on", PGCONNECT_TIMEOUT="15", PGDATABASE=os.environ.get("PGDATABASE", "postgres"))
     # Refuse to describe a database-only snapshot as complete if Storage holds files.
     count = run(["psql", "-X", "-Atq", "-v", "ON_ERROR_STOP=1", "-c", "SELECT count(*) FROM storage.objects"], env=env, timeout=30).strip()
     if count != b"0":
