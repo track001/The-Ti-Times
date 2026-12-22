@@ -306,7 +306,7 @@ def check_private_travel(browser, url, width):
             traffic=page.locator(".private-traffic")
             expect(traffic.get_by_text("1 saved routes · 2 saved locations")).to_be_visible()
             assert not traffic_calls, "Private locations transmitted before request"
-            traffic.get_by_text("Fixture start to Fixture finish",exact=True).click()
+            traffic.locator("summary").filter(has_text="Fixture start to Fixture finish").click()
             traffic.get_by_role("button",name="Match cameras to driving route").click()
             expect(traffic.get_by_text("Fixture route camera",exact=True)).to_be_visible(timeout=20000)
             expect(traffic.get_by_text("Off route camera",exact=True)).to_have_count(0)
