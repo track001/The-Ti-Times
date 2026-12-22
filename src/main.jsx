@@ -1,3 +1,4 @@
+import DailyGameShelf from './DailyGameShelf.jsx';
 import {releaseLazy,ReleaseRecovery} from './releaseRecovery.jsx';
 import {isReleaseAssetError} from './releaseRecovery.js';
 import {competitionDateText,competitionCountdown} from './sharedCompetitions.js';
@@ -819,45 +820,7 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
 
       <TogetherToday accent="#b8b5e7"/>
 
-      <div className="puzzle-grid">
-        {GAMES.map(game => (
-          <article
-            className="panel puzzle-card"
-            style={{'--game-accent':({Queens:'#bba1dd',Wordle:'#6aaa64',Travle:'#63a98b',Krillion:'#e8bc69'})[game.name],borderColor:({Queens:'#bba1dd88',Wordle:'#6aaa6488',Travle:'#63a98b88',Krillion:'#e8bc6988'})[game.name],backgroundImage:'linear-gradient(135deg,color-mix(in srgb,var(--game-accent) 12%,transparent),transparent 75%)'}}
-            key={game.name}
-          >
-            <div style={{display:'flex',alignItems:'center',gap:12}}>
-              <div className="puzzle-symbol" style={{position:'relative',display:'grid',placeItems:'center',width:56,height:56,flexShrink:0,borderRadius:12,background:'color-mix(in srgb,var(--game-accent) 18%,transparent)',color:'var(--game-accent)'}}>
-                <span aria-hidden="true">{game.symbol}</span>
-                <img src={'https://www.google.com/s2/favicons?domain_url='+encodeURIComponent(game.url)+'&sz=128'} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display='none'}} style={{position:'absolute',width:42,height:42,objectFit:'contain',borderRadius:8,background:'#fff'}}/>
-              </div>
-              <div><h3 style={{color:'var(--game-accent)',margin:'0 0 4px'}}>{game.name}</h3><small>{game.source}</small></div>
-            </div>
-            <p>{displayProse(game.description)}</p>
-
-            <External href={game.url}>
-              Play
-            </External>
-
-            <button
-              className="small-button"
-              onClick={() => togglePlayed(game.name)}
-            >
-              {played[today + ':' + game.name]
-                ? '✓ Completed'
-                : 'Mark complete'}
-            </button>
-          </article>
-        ))}
-        <article className="panel puzzle-card" style={{'--game-accent':'#e9a8b8',borderColor:'#e9a8b866'}}>
-          <div style={{display:'flex',alignItems:'center',gap:12}}><div className="puzzle-symbol" style={{display:'grid',placeItems:'center',width:56,height:56,borderRadius:12,background:'#e9a8b81a',color:'#e9a8b8'}}><Pencil size={25}/></div><div><h3 style={{color:'#e9a8b8',margin:'0 0 4px'}}>Whiteboard</h3><small>Creative tools</small></div></div>
-          <p>Sketch ideas or draw something to share.</p><button type="button" className="small-button" onClick={openWhiteboard}>Open whiteboard</button>
-        </article>
-        <article className="panel puzzle-card" style={{'--game-accent':'#e9a8b8',borderColor:'#e9a8b866'}}>
-          <div style={{display:'flex',alignItems:'center',gap:12}}><div className="puzzle-symbol" style={{display:'grid',placeItems:'center',width:56,height:56,borderRadius:12,background:'#e9a8b81a',color:'#e9a8b8'}}><Music2 size={25}/></div><div><h3 style={{color:'#e9a8b8',margin:'0 0 4px'}}>Piano</h3><small>Music theory, notation, and keyboard practice</small></div></div>
-          <p>Study 13 music-theory topics, read playable sheet music, and practice piano technique, harmony, and sight-reading.</p><button type="button" className="small-button" onClick={openPiano}>Open Piano</button>
-        </article>
-      </div>
+      <DailyGameShelf games={GAMES} isComplete={name=>!!played[today+':'+name]} onToggle={togglePlayed} openWhiteboard={openWhiteboard} openPiano={openPiano}/>
 
       <SectionTitle
         icon={Shield}

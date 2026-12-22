@@ -1,0 +1,16 @@
+.daily-shelf{margin:14px 0 24px;min-width:0}
+.daily-shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.daily-shelf-card{--shelf-base:#191720;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0;padding:16px 12px 13px;border:1px solid color-mix(in srgb,var(--shelf-accent) 34%,transparent);border-radius:16px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--shelf-accent) 13%,transparent),transparent 75%),var(--shelf-base);box-shadow:0 3px 12px #0002;color:#e9e5ed}
+.daily-shelf--sol .daily-shelf-card{--shelf-base:#171c22}
+.daily-shelf-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;position:relative;background:color-mix(in srgb,var(--shelf-accent) 15%,var(--shelf-base));color:var(--shelf-accent);border:1px solid color-mix(in srgb,var(--shelf-accent) 35%,transparent);font-size:25px;margin:0 auto 5px;flex:none;box-shadow:0 0 18px color-mix(in srgb,var(--shelf-accent) 11%,transparent)}
+.daily-shelf-icon img{width:37px;height:37px;position:absolute;object-fit:contain;border-radius:7px;background:#fff}
+.daily-shelf-card h3{font-size:1.05rem;color:var(--shelf-accent);margin:0;line-height:1.25;font-weight:700}
+.daily-shelf-card small{font-size:.73rem;line-height:1.25;color:#b8b6c2}
+.daily-shelf-card p{font-size:.86rem;line-height:1.4;color:#dddbe4;margin:5px 0 9px;overflow-wrap:anywhere}
+.daily-shelf-actions{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:100%}
+.daily-shelf .daily-shelf-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;max-width:100%;border-radius:9px;border:1px solid color-mix(in srgb,var(--shelf-accent) 35%,transparent);padding:7px 10px;font-size:.76rem;line-height:1.2;color:var(--shelf-accent);background:color-mix(in srgb,var(--shelf-accent) 7%,var(--shelf-base));text-decoration:none;white-space:normal}
+.daily-shelf .daily-shelf-actions :is(a,button):hover,.daily-shelf .daily-shelf-actions button[aria-pressed=true]{background:color-mix(in srgb,var(--shelf-accent) 20%,var(--shelf-base));border-color:var(--shelf-accent)}
+.daily-shelf .daily-shelf-actions :is(a,button):focus-visible{outline:2px solid var(--shelf-accent);outline-offset:3px}
+.daily-shelf-message{font-size:.85rem;margin:8px 0}
+@media(max-width:860px){.daily-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.daily-shelf-grid{grid-template-columns:1fr}}

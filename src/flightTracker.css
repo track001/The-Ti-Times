@@ -142,3 +142,25 @@
 
 /* Clearly separated flight workspaces */
 .travel-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}.travel-tabs button{display:grid;gap:5px;text-align:left;padding:14px 16px;min-width:0;border:1px solid #8799a35e;border-radius:12px;min-height:84px;background:#17232ee8;color:#f2f0ef;white-space:normal}.travel-tabs button strong{font-size:1rem;color:inherit}.travel-tabs button small{font-size:.78rem;line-height:1.35;color:#c4cdd4}.travel-tabs button[aria-pressed=true]{border-color:#a9d7cc;background:#28413f;box-shadow:0 0 12px #92c7b924}.ft-document-reminder{display:grid;gap:6px;justify-items:start;margin-bottom:18px}.ft-document-reminder p{margin:0}.travel-link-settings[open]{padding:12px;border:1px solid #91a6b04d;border-radius:12px}.ft-card{min-width:0}.ft-card p{line-height:1.55}@media(max-width:650px){.travel-tabs{gap:6px}.travel-tabs button{padding:10px 7px;min-height:62px;text-align:center;align-content:center}.travel-tabs button small{display:none}.travel-tabs button strong{font-size:.82rem}}
+
+/* Sky Watch: standalone title and aligned control row. */
+.ft-root .ft-spotter{background:radial-gradient(ellipse at 12% 0,color-mix(in srgb,var(--ft-accent) 9%,transparent),transparent 65%),#191720;border-color:color-mix(in srgb,var(--ft-accent) 30%,transparent)}
+.ft-root .ft-spotter>.ft-spot-heading{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:0 0 15px;border-bottom:1px solid color-mix(in srgb,var(--ft-accent) 22%,transparent);text-align:left;min-width:0;flex-wrap:nowrap}
+.ft-root .ft-spot-heading-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:13px;background:color-mix(in srgb,var(--ft-accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--ft-accent) 35%,transparent);color:var(--ft-accent);font-size:24px}
+.ft-root .ft-spot-heading-copy{display:grid;gap:4px;min-width:0}
+.ft-root .ft-spot-heading-copy h2{font-size:clamp(1.3rem,2.7vw,1.85rem);line-height:1.2;color:var(--ft-accent);margin:0}
+.ft-root .ft-spot-heading-copy p{font-size:.9rem;opacity:.88;margin:0;line-height:1.4}
+.ft-root .ft-spotter .ft-spot-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
+.ft-root .ft-spotter .ft-spot-actions label{display:grid;gap:6px;min-width:0;margin:0;font-size:.86rem;font-weight:600}
+.ft-root .ft-spotter .ft-spot-actions select{margin:0;width:100%;min-height:44px;font-size:.9rem}
+.ft-root .ft-spot-buttons{display:flex;align-items:end;gap:8px;flex-wrap:wrap;min-width:0}
+.ft-root .ft-spotter .ft-spot-buttons button{min-height:44px;margin:0;white-space:normal;font-size:.86rem}
+.ft-root .ft-spotter .ft-spot-buttons .ft-spot-primary{background:color-mix(in srgb,var(--ft-accent) 16%,#171820);border:1px solid var(--ft-accent);color:var(--ft-accent)}
+.ft-root .ft-spotter .ft-muted{opacity:.9}
+.ft-root .travel-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;min-width:0}
+.ft-root .travel-tabs button{display:grid;align-content:start;justify-content:stretch;gap:5px;text-align:left;padding:12px 14px;border:1px solid color-mix(in srgb,var(--ft-accent) 26%,transparent);border-radius:12px;background:var(--ft-panel);min-width:0;color:inherit}
+.ft-root .travel-tabs button strong{font-size:.95rem;line-height:1.3}
+.ft-root .travel-tabs button small{font-size:.76rem;line-height:1.4}
+.ft-root .travel-tabs button[aria-pressed=true]{color:var(--ft-accent);border-color:var(--ft-accent);background:color-mix(in srgb,var(--ft-accent) 12%,#191720);box-shadow:0 0 12px color-mix(in srgb,var(--ft-accent) 15%,transparent)}
+@media(max-width:760px){.ft-root .ft-spotter .ft-spot-actions{grid-template-columns:1fr}.ft-root .ft-spot-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}.ft-root .travel-tabs button{padding:10px 8px}.ft-root .travel-tabs button small{display:none}}
+@media(max-width:380px){.ft-root .travel-tabs button strong{font-size:.78rem}}
