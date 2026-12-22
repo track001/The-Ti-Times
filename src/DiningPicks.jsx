@@ -1,3 +1,4 @@
+import MichelinSpotlight from './MichelinSpotlight.jsx';
 import {MealPlan} from './MealPlan.jsx'
 import {MealAccess,SharedMeals} from './MealPlan.jsx'
 import SharedRecipeShelf from './SharedRecipeShelf.jsx';
@@ -56,7 +57,7 @@ export default function DiningPicks({wishlist,children}) {
     <h2>Cooking &amp; Dining</h2>
     <p className="dining-intro muted">Weekly picks, saved favorites, and recipes.</p>
     
-    {!wishlist.shared&&<></>}
+    {view==='picks'&&<MichelinSpotlight/>}
     <WishlistStatus wishlist={wishlist}/>
     {<nav className="dining-subnav" aria-label="Cooking and dining sections"><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='where'} onClick={()=>setView('where')}>Where should we eat?</button>{wishlist.shared&&<><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button><button type="button" aria-pressed={view==='recipes'} onClick={()=>setView('recipes')}>Recipes together</button></>}</nav>}{view==='where'?<LocalFavorites wishlist={wishlist}/>:wishlist.shared&&view==='recipes'?<SharedRecipeShelf/>:wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
     {children}<DiningCalendarControls calendar={calendar}/>

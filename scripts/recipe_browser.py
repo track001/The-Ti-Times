@@ -16,6 +16,7 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
     for signed_in in (False,True):
         ctx=browser.new_context(viewport={"width":width,"height":900},reduced_motion="reduce",device_scale_factor=1)
         grocery={"version":5,"payload":{"version":1,"items":["2 tbsp soy sauce"],"completed":[],"notes":"keep"}}
+        meals=[]
         writes=[]
         posts=[]
         requests=[]
@@ -33,6 +34,9 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                 route.fulfill(json=user,headers=headers)
             elif any(x in req.url for x in ("rpc/newspaper_account_access","rpc/newspaper_dining_access","rpc/paper_pair_access")):
                 route.fulfill(json=signed_in,headers=headers)
+            elif "/rest/v1/paper_meal_plans" in req.url and req.method=="POST":
+                meals.append(req.post_data_json)
+                route.fulfill(status=201,body="",headers=headers)
             elif "/rest/v1/newspaper_shared_grocery" in req.url:
                 if req.method=="PATCH":
                     writes.append(req.post_data_json)
@@ -59,6 +63,24 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
             if signed_in:
                 expect(page.get_by_text(user["email"],exact=False).first).to_be_visible()
             navigate(page,"Restaurants of the Week")
+            pick=page.locator(".michelin-card")
+            expect(pick).to_be_visible()
+            if "December 2026" in page.locator(".michelin-heading").inner_text():
+                expect(pick.locator("h3")).to_have_text("Kizaki")
+            assert pick.evaluate("el => el.compareDocumentPosition(document.querySelector('.dining-subnav')) & Node.DOCUMENT_POSITION_FOLLOWING")
+            pick.locator("summary.dining-summary").click()
+            pick.get_by_role("button",name="Plan a meal",exact=True).click()
+            save=pick.get_by_role("button",name="Save to both desks",exact=True)
+            if signed_in:
+                save.click()
+                expect(pick.get_by_text("Saved to both desks under Shared restaurants.",exact=True)).to_be_visible()
+                assert len(meals)==1 and meals[0]["title"]==pick.locator("h3").text_content().strip()
+            else:
+                expect(save).to_have_count(0)
+                assert not meals
+            check_width(page,f"{width}px Michelin meal editor")
+            print(f"PASS {width}px monthly Michelin card and pair permissions {signed_in=}",flush=True)
+            pick.locator("summary.dining-summary").click()
             tab=page.get_by_role("button",name="Recipes together",exact=True)
             if not signed_in:
                 expect(tab).to_have_count(0)
