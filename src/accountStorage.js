@@ -428,3 +428,8 @@ export async function saveSharedStreamWatch(row){
  if(!Array.isArray(updated)||updated.length!==1)throw Error('This alert changed on another device. Refresh before editing again.');
  return updated[0];
 }
+
+// Anonymous write uses only the publishable key; authenticated reader is server-authorized.
+export const analyticsPaper=SITE;
+export const recordVisitMetric=body=>raw("/rest/v1/rpc/newspaper_record_visit","POST",body);
+export const readVisitMetrics=days=>request("/rest/v1/rpc/newspaper_read_visit_metrics","POST",{p_days:days});

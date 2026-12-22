@@ -1,3 +1,4 @@
+import {useVisitAnalytics,AnalyticsPrivacy} from './VisitAnalytics.jsx';
 import ClimbingTopics from './ClimbingTopics.jsx';
 import {combined as combinedClimbs,climbingSections} from './climbingNews.js';
 import './networkStudio.js';
@@ -1131,7 +1132,7 @@ function App() {
   const [config, setConfig] =
     useState(DEFAULT_CONFIG);
 
-  const [tab, setTab] = useState(['Audit log','Gifts','Address book'].includes(lastTab)?'Feed':lastTab);const audit=useAuditLog();useEffect(()=>{lastTab=tab;rememberAccountTab(['Audit log','Gifts','Address book'].includes(tab)?'Feed':tab)},[tab]);useEffect(()=>{if(['Audit log','Gifts','Address book'].includes(tab)&&!audit.allowed)setTab('Feed')},[tab,audit.allowed]);
+  const [tab, setTab] = useState(['Audit log','Gifts','Address book'].includes(lastTab)?'Feed':lastTab);const audit=useAuditLog();useVisitAnalytics(tab);useEffect(()=>{lastTab=tab;rememberAccountTab(['Audit log','Gifts','Address book'].includes(tab)?'Feed':tab)},[tab]);useEffect(()=>{if(['Audit log','Gifts','Address book'].includes(tab)&&!audit.allowed)setTab('Feed')},[tab,audit.allowed]);
 
   const [feed, setFeed] = useState([]);
   const [papers, setPapers] = useState([]);
@@ -1828,7 +1829,7 @@ function App() {
           </External>
           {' '}by Karen X. Cheng.
         </p>
-      <p className="muted"><a href={import.meta.env.BASE_URL+"privacy.html"}>Privacy &amp; account access</a></p></footer>
+      <p className="muted"><a href={import.meta.env.BASE_URL+"privacy.html"}>Privacy &amp; account access</a></p><AnalyticsPrivacy/></footer>
 
     </main>
   );
