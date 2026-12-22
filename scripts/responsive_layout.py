@@ -1058,6 +1058,11 @@ def check_meadow_phone(browser,url,width):
         dog=field.get_by_role("button",name="Give Howie a Treat",exact=True)
         assert field.locator(".meadow-tools").evaluate("e=>new Set([...e.children].map(b=>b.offsetTop)).size===1")
         skip=field.get_by_role("button",name="Next activity")
+        expect(field.locator(".meadow-tools .nap-switch")).to_be_visible()
+        expect(field.locator(".meadow-dog .dog-back-leg")).to_have_count(0)
+        expect(field.locator(".plush-foot")).to_have_count(4)
+        expect(field.locator(".plush-mouth .tiny-tongue")).to_have_count(2)
+        assert field.locator(".flop").evaluate_all("es=>new Set(es.map(e=>getComputedStyle(e).animationName)).size===2")
         seen=set()
         for i in range(17):
             scene=field.get_attribute("data-scene")

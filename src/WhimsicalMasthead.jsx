@@ -124,7 +124,7 @@ function Crossbody({white}){
   <path d="M69 50 Q58 69 23 80 L25 85 Q60 75 72 54Z"/>
   <path d={white?'M8 81Q7 68 19 70Q32 69 34 83Q34 92 20 90Q5 92 8 81Z':'M8 80Q5 77 9 73L6 69Q6 64 12 67L16 70Q21 68 25 70Q32 63 33 70L30 74Q37 84 29 89Q24 92 13 90Q6 89 8 80Z'}/>
   {white&&<path d="M11 73Q1 79 4 87Q10 91 12 81M28 73Q39 78 35 87Q30 92 28 81"/>}
-  <path d="M16 79h.2M24 79h.2M19.5 81h1M16 83Q20 86 24 83" fill="none"/>
+  <path d="M16 79h.2M24 79h.2M19.5 81h1M20 81v2M16 83q2 2 4 0q2 2 4 0" fill="none"/>
  </svg>
 }
 function TuckedIn({nap}){
@@ -137,7 +137,7 @@ function TuckedIn({nap}){
  <g fill={fur} className="camp-face">
  <path d={nap?(white?'M24 54 Q13 38 24 25 Q8 7 28 9 L36 15 Q51 9 68 15 Q90 0 88 20 L82 25 Q98 45 79 57Z':'M22 55 Q13 42 22 27 Q0 29 5 15 Q12 9 29 20 Q47 10 68 17 Q74 -4 86 6 Q96 18 81 28 Q95 50 77 56Z'):'M27 53 C21 24 69 11 82 40 Q94 59 74 59 Q49 64 27 53Z'}/>
  {nap?<path d="M38 33q4 5 8 0M64 33q4 5 8 0" fill="none"/>:<path d="M42 42h.6M68 42h.6" strokeWidth="4"/>}
- <path d={nap?'M54 35h2M48 39q7 4 14 0':'M54 44h2M48 49q7 5 14 0'} fill="none"/>
+ <path d={nap?'M54 35h2M55 35v4M49 39q3 3 6 0q3 3 6 0':'M54 44h2M55 44v4M49 48q3 3 6 0q3 3 6 0'} fill="none"/>
  </g>
  <path d={nap?'M11 68Q6 40 52 44Q99 39 99 66Q108 84 99 106Q93 114 68 108L19 111Q3 112 10 94Q4 79 11 68Z':'M15 56Q39 63 80 58Q99 60 96 83Q121 105 91 108Q55 113 12 107Q-5 105 12 90Q6 73 15 56Z'}/>
  {!nap&&(white?<g className="mug-lift">
@@ -170,8 +170,14 @@ function ParkPortrait({white}){
 }
 function ParkBody({white}){
  return <svg className="park-body" viewBox="0 0 88 104" stroke="var(--ink)" fill="var(--fur)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
-  <path d="M21 43 Q11 58 13 78 Q13 91 18 96 Q27 101 37 93 Q45 87 52 94 Q63 102 71 94 Q78 82 75 66 Q74 51 66 42Z" stroke="none"/>
-  <path className="outline" d={white?'M19 49 Q15 53 14 61 M13 69 Q11 78 15 85 M17 91 Q19 98 28 97 M34 96 Q44 87 51 94 M55 96 Q68 101 72 92 M74 86 Q77 79 75 72 M74 65 Q74 55 68 50':'M20 46 Q12 55 13 78 Q13 91 18 96 Q27 101 37 93 Q45 87 52 94 Q63 102 71 94 Q78 82 75 66 Q74 51 68 47'} fill="none"/>
+  <path d="M20 44 Q12 56 14 78 Q17 91 44 90 Q71 91 74 78 Q76 57 68 44Z" stroke="none"/>
+  {[false,true].map(right=><g key={String(right)} transform={right?'translate(88 0) scale(-1 1)':undefined}>
+   <g className={'plush-foot '+(right?'right-paw':'left-paw')}>
+    <path d="M14 72 Q12 97 24 98 Q34 100 39 92 Q41 89 45 89 L45 71Z" stroke="none"/>
+    <path d={white?'M14 75 Q13 81 15 86 M16 91 Q18 99 27 98 M33 97 Q38 96 40 91 L44 89':'M14 74 Q12 97 24 98 Q34 100 39 92 Q41 89 44 89'} fill="none"/>
+   </g>
+  </g>)}
+  <path className="outline" d={white?'M20 48 Q15 54 15 60 M14 66 L14 76 M74 76 L74 66 M73 60 Q73 54 68 48':'M20 47 Q13 54 14 76 M74 76 Q75 54 68 47'} fill="none"/>
  </svg>
 }
 // Capture only at scene boundaries. Blend into each new CSS animation's
@@ -180,7 +186,7 @@ class PoseBlend extends React.Component {
  root=React.createRef()
  getSnapshotBeforeUpdate(prev){
    if(prev.pose===this.props.pose||matchMedia('(prefers-reduced-motion: reduce)').matches)return null
-   return [...this.root.current.querySelectorAll('.dog-rig,.dog-head,.dog-front-leg,.dog-face,.flop,.dog-tail')].map(node=>{
+   return [...this.root.current.querySelectorAll('.dog-rig,.dog-head,.dog-front-leg,.dog-face,.flop,.dog-tail,.plush-foot')].map(node=>{
      const {transform,rotate,translate,scale,opacity}=getComputedStyle(node)
      return [node,{transform,rotate,translate,scale,opacity,offset:0}]
    })
@@ -205,7 +211,7 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
    <path d="M67 33 Q98 31 101 44 Q102 48 99 49" fill="none"/>
    <path d="M54 23 Q65 32 86 32" stroke="#df826f" fill="none"/>
    </svg>}
-   <span className="dog-back-leg dog-leg-left"/><span className="dog-back-leg dog-leg-right"/>
+
    <ParkBody white={variant==='snow'}/>
    <span className="dog-front-leg dog-arm-left"/><span className="dog-front-leg dog-arm-right"/>
    <span className="dog-collar"><i/></span>{rain&&<RainShell/>}
@@ -222,7 +228,11 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
     {variant==='snow'&&scene==='gift'&&<i className="kiss-mark">♥</i>}
      <i className="dog-eye dog-eye-left"/><i className="dog-eye dog-eye-right"/>
      <i className="dog-cheek dog-cheek-left"/><i className="dog-cheek dog-cheek-right"/>
-     <span className="dog-muzzle"><i className="dog-nose"/><i className="dog-smile"/></span>
+     <svg className="plush-mouth" viewBox="0 0 28 22" stroke="#171214" strokeWidth="3.1" strokeLinecap="round" strokeLinejoin="round" fill="none">
+      <ellipse cx="14" cy="4" rx="3.6" ry="2.6" fill="#171214" stroke="none"/>
+      <path className="tiny-tongue" d="M8 12 C9 23 19 22 20 12 Q17 12 14 10 Q11 12 8 12Z" fill="#c97567" strokeWidth="2.6"/>
+      <path className="dog-smile" d="M14 5L14 9 M3 10 Q9 15 14 9 Q19 15 25 10"/>
+     </svg>
     </span>
    </span>
   </span>
@@ -274,8 +284,8 @@ export function SheepProcession({effects=[]}){
   {rain&&!m.frozen&&<span className="pool-still"/>}{['rainplay','rainhold'].includes(current.name)&&<RainPlay/>}
   {current.name==='hug'&&<span className="meadow-love" aria-hidden="true">♥</span>}
   {treat==='eat'&&<div className="snack-stage"><Picnic kind={kind} label={treatNames[kind]}/></div>}
-  <div className="meadow-tools"><button type="button" onClick={()=>{setKind(v=>(v+1)%treatNames.length);setTreat(reduced?'eat':'approach')}} disabled={nap||!!treat||!!snack}>{treat?'Sharing '+treatNames[kind]:'Give a treat'}</button><button type="button" onClick={()=>{setTreat(null);setIndex(v=>(v+1)%scenes.length)}} disabled={nap||reduced}>Next activity</button><button type="button" aria-label="Give Howie a Treat" disabled={tucked||!!snack||!!treat||current.name==='rainhold'} onClick={giveHowie}>{snack||'Give Howie a Treat'}</button></div>
-  <label className="nap-switch"><input type="checkbox" checked={nap} onChange={e=>{setTreat(null);serve(null);sleep(e.target.checked);if(!e.target.checked)setIndex(0)}}/>Nap Time</label>
+  <div className="meadow-tools"><button aria-label={treat?'Sharing '+treatNames[kind]:'Give a treat'} type="button" onClick={()=>{setKind(v=>(v+1)%treatNames.length);setTreat(reduced?'eat':'approach')}} disabled={nap||!!treat||!!snack}>{treat?'Sharing…':'Give a treat'}</button><button type="button" onClick={()=>{setTreat(null);setIndex(v=>(v+1)%scenes.length)}} disabled={nap||reduced}>Next activity</button><button type="button" aria-label="Give Howie a Treat" disabled={tucked||!!snack||!!treat||current.name==='rainhold'} onClick={giveHowie}>{snack||'Give Howie a Treat'}</button>
+  <label className="nap-switch"><input type="checkbox" checked={nap} onChange={e=>{setTreat(null);serve(null);sleep(e.target.checked);if(!e.target.checked)setIndex(0)}}/>Nap Time</label></div>
  </div><MeadowControls m={m}/></div>;
 }
 
