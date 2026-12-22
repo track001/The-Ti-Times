@@ -1,10 +1,11 @@
+import {releaseLazy} from './releaseRecovery.jsx';
 import PrivateTraffic from './PrivateTraffic.jsx';
 import {getAccountSnapshot,subscribeAccount} from './accountStorage.js';
 import React from 'react';
 import {providers,videos,events,todayMountain,eventState,filteredCatalog,videoId} from './streamingData.js';
 import './toolbelt/toolbelt.css';
 import './streaming.css';
-const TVPlayer=React.lazy(()=>import('./toolbelt/TVPlayer.jsx'));
+const TVPlayer=releaseLazy(()=>import('./toolbelt/TVPlayer.jsx'));
 const external={target:'_blank',rel:'noopener noreferrer'};
 class PlayerBoundary extends React.Component{
  constructor(p){super(p);this.state={failed:false}}

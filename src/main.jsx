@@ -1,3 +1,5 @@
+import {releaseLazy,ReleaseRecovery} from './releaseRecovery.jsx';
+import {isReleaseAssetError} from './releaseRecovery.js';
 import {competitionDateText,competitionCountdown} from './sharedCompetitions.js';
 import CompetitionReviewNotice from './CompetitionReviewNotice.jsx';
 import SigninNotice from './SigninNotice.jsx';
@@ -13,13 +15,13 @@ import SecurityOverview from './SecurityOverview.jsx';
 import EngineeringFlow from './EngineeringFlow.jsx';
 import {DEFAULT_TI_BACKGROUND,savedWallpaperValue} from './artBackgrounds.js';
 import {useWallpaper,WallpaperChooser,WallpaperLayer} from './ArtWallpaper.jsx';
-const FlightTracker=React.lazy(()=>import('./FlightTracker.jsx'));
+const FlightTracker=releaseLazy(()=>import('./FlightTracker.jsx'));
 import Wellbeing,{DiaryDesk} from './Wellbeing.jsx';
-const Whiteboard=React.lazy(()=>import('./Whiteboard.jsx'));
-const PianoStudio=React.lazy(()=>import('./PianoStudio.jsx'));
-const Toolbelt=React.lazy(()=>import('./Toolbelt.jsx'));
+const Whiteboard=releaseLazy(()=>import('./Whiteboard.jsx'));
+const PianoStudio=releaseLazy(()=>import('./PianoStudio.jsx'));
+const Toolbelt=releaseLazy(()=>import('./Toolbelt.jsx'));
 import Streaming,{StreamingBrief} from './Streaming.jsx';
-const Weather=React.lazy(()=>import('./Weather.jsx'));
+const Weather=releaseLazy(()=>import('./Weather.jsx'));
 import CompactNavigation,{NavigationPreferences} from './CompactNavigation.jsx';
 import ChurchSection from './Church.jsx';
 import {COLORS as SECTION_COLORS} from './compactNavigationLogic.js';
@@ -51,7 +53,7 @@ import './style.css';
 import './editorialHeaders.css';
 import ArticleInsight,{InsightPreview,InsightDetails,InsightContext} from './ArticleInsight.jsx';
 import {articleInsight} from './articleInsight.js';
-const Finance=React.lazy(()=>import('./Finance.jsx'));
+const Finance=releaseLazy(()=>import('./Finance.jsx'));
 import CurrentEvents from './CurrentEvents.jsx';
 import {selectDefense} from './defenseBriefing.js';
 import {curateBriefing} from './briefingCuration.js';
@@ -1795,6 +1797,6 @@ function AccountPrompt(){
  const close=()=>ref.current?.close();
  return <dialog ref={ref} className="gift-signin-dialog" aria-labelledby="gift-signin-title" onClick={e=>{if(e.target===ref.current)close()}} onClose={()=>previous.current?.focus?.()}><div className="gift-signin-inner"><div className="gift-signin-heading"><h2 id="gift-signin-title">Save to My Desk</h2><button type="button" aria-label="Close sign-in window" onClick={close}>×</button></div><p>Sign in to keep your saved items private. You’ll return to this section to select the save button again.</p><GoogleButton onClick={()=>signIn(false,{returnToTab:true})}/><p className="desk-login-note">You can keep reading without signing in.</p><button type="button" className="gift-not-now" onClick={close}>Not now</button></div></dialog>;
 }
-class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(){return {failed:true}}render(){return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
+class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(error){return {failed:true,releaseError:isReleaseAssetError(error)}}render(){if(this.state.releaseError)return <ReleaseRecovery/>;return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
 function AccountRoot(){const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);return <StartupBoundary key={auth.user?.id||'guest'}><App/><AccountPrompt/></StartupBoundary>}
 const root=createRoot(document.getElementById('root'));root.render(<p role="status" style={{padding:24}}>Loading newspaper and account data…</p>);initializeAccount().finally(()=>root.render(<AccountRoot/>));
