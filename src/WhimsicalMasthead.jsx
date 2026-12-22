@@ -290,7 +290,7 @@ function PinkDuck({scene}){
  return <span className="meadow-shared-ducky" data-play={scene}><span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span></span>;
 }
 // Takeoff time, flight duration, peak height, and lateral landing offset.
-const jumps=[[1100,410,9,-4],[1990,560,17,3],[3900,340,6,6],[4570,410,10,0],[6360,690,22,-7],[8920,500,14,-1],[9790,380,8,5],[11600,570,17,1],[13800,370,7,-6],[14430,340,6,-2],[15310,650,21,6],[17780,460,11,2],[19600,540,15,0]]
+const jumps=[[1100,410,9,-4],[1990,560,17,3],[3900,340,6,6],[4570,410,10,0],[6360,690,22,-7],[8920,500,14,-1],[9790,380,8,5],[11600,570,17,1],[13800,370,7,-6],[14550,340,6,-2],[15310,650,21,6],[17780,460,11,2],[19600,540,15,0]]
 function RainPlay({active}){
  const pool=useRef(null)
  React.useLayoutEffect(()=>{
@@ -300,12 +300,12 @@ function RainPlay({active}){
    let last=0
    for(const [i,[start,duration,height,x]] of jumps.entries()){
      const pose=(t,dx,y,sy=1)=>frames.push({offset:t/21500,transform:'translate('+dx+'px,'+y+'px) scale('+(2-sy)+','+sy+')'})
-     pose(Math.max(start-240,(frames.at(-1)?.offset??0)*21500),last,0);pose(start-95,last,0,.935)
+     pose(start-180,last,0);pose(start-95,last,0,.935)
      for(let i=0;i<=18;i++){
        const f=i/18
        pose(start+duration*f,last+(x-last)*f,-4*height*f*(1-f))
      }
-     pose(start+duration+75,x,0,.92);pose(Math.min(start+duration+280,(jumps[i+1]?.[0]??21740)-245),x,0)
+     pose(start+duration+75,x,0,.92);pose(Math.min(start+duration+280,(jumps[i+1]?.[0]??21740)-185),x,0)
      last=x
    }
    const motion=rig.animate(frames,{duration:21500,fill:'both'})
