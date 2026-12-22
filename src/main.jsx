@@ -1465,7 +1465,7 @@ function App() {
 
       <TravelLinkReminder storageKey="ti-flight-tracker" open={()=>navigate('Flight Tracker')}/><CompactNavigation tabs={TABS} active={tab} navigate={navigate}/><SigninNotice/>
 
-      </>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start">
+      </>}{tab==='My Desk'&&<><TravelLinkReminder storageKey="ti-flight-tracker" open={()=>navigate('Flight Tracker')}/><SigninNotice/></>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start">
         {!['My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Church','Technical Overview','Restaurants of the Week'].includes(tab)&&<TabGuide tab={tab}/>}
         
         {tab === 'Church' && <ChurchSection/>}
