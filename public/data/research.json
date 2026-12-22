@@ -1,78 +1,73 @@
 {
-  "generatedAt": "2026-12-22T07:26:45.471627+00:00",
+  "generatedAt": "2026-12-22T08:43:54.804881+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Hybrid Semantic Structural Retrieval for In-Context Learning in LLM-Based Software Vulnerability Detection",
-      "url": "http://arxiv.org/abs/2612.34677v1",
+      "title": "Utilizing Explainable AI Concepts for Audio Emotion detection",
+      "url": "http://arxiv.org/abs/2612.35203v1",
       "source": "arXiv preprint",
-      "published": "2026-12-21T12:39:16+00:00",
+      "published": "2026-12-21T16:54:57+00:00",
       "authors": [
-        "Junaid Akram",
-        "Orangzaib Khan",
-        "Rabail Asghar",
-        "Zaheer Ahmad Gondal"
+        "Eran Kaufman",
+        "Leead Gotlieb",
+        "Riva Shalom"
       ],
       "bullets": [
-        "Problem / context: Software vulnerabilities pose a significant security risk, and large language models (LLMs) have shown promise for detecting them.",
-        "Method: Objective: This study introduces Graph-Augmented In-Context Learning (GA-ICL), an approach that combines source-code structure and semantic representations to support LLM-based software vulnerability detection.",
-        "Author-reported result: Conclusion: Combining semantic and graph-aware structural retrieval provides a promising way to select relevant in-context examples and improve LLM-based software vulnerability detection without additional model training."
+        "Problem / context: This interpretable framework offers actionable insights into model-latent decision making processes and can be extended to various speech processing tasks, help debug the system, enhancing transparency and fostering trust in automated...",
+        "Method: This paper proposes a novel approach of concept-based explainability for auditory artificial intelligence systems.Unlike conventional methods, our approach provides human-interpretable explanations by identifying explicit voice attributes...",
+        "Author-reported result: We demonstrate that our approach achieves definitive results."
       ],
-      "summary": "Software vulnerabilities pose a significant security risk, and large language models (LLMs) have shown promise for detecting them. In-context learning (ICL) enables LLMs to perform vulnerability detection using relevant examples without additional model training. However, sequence-based ICL methods rely primarily on textual code representations and may...",
-      "summaryType": "Extractive abstract highlights",
-      "score": 7
-    },
-    {
-      "title": "Attention Meets Artifacts: Bi-level Temporal Re-Alignment for AIGV Detection",
-      "url": "http://arxiv.org/abs/2612.34654v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-21T12:25:12+00:00",
-      "authors": [
-        "Mingyi Zhu",
-        "Jiamu Sun",
-        "Ke-Yue Zhang",
-        "Changshuo Wang",
-        "Haozhen Yan",
-        "Mingwei Bi",
-        "Taiping Yao",
-        "Shouhong Ding",
-        "Ran Yi",
-        "Lizhuang Ma"
-      ],
-      "bullets": [
-        "Problem / context: Recent advances in video generation have raised growing security concerns, making AI-generated video (AIGV) detection increasingly essential.",
-        "Method: To accommodate diverse generation paradigms, we propose a joint optimization strategy termed Bi-level Temporal Re-Alignment (BiTRA) that operates at both the extrinsic and intrinsic levels.",
-        "Author-reported result: Extensive experiments demonstrate the effectiveness of our designs on all generation paradigms and confirm our superiority over existing state-of-the-art methods."
-      ],
-      "summary": "Recent advances in video generation have raised growing security concerns, making AI-generated video (AIGV) detection increasingly essential. Existing methods predominantly rely on Multi-modal Large Language Models (MLLMs), but overlook the discrepancies among samples produced by different generation paradigms. Empirically, we find that MLLM-based detectors...",
+      "summary": "This paper proposes a novel approach of concept-based explainability for auditory artificial intelligence systems.Unlike conventional methods, our approach provides human-interpretable explanations by identifying explicit voice attributes that are both intuitive prosodic cues and also visually apparent in spectrograms. We demonstrate that our approach...",
       "summaryType": "Extractive abstract highlights",
       "score": 4
     },
     {
-      "title": "From Detection to Recovery: High-Efficacy Secret Data Extraction in Black-Box Steganalysis",
-      "url": "http://arxiv.org/abs/2612.34498v1",
+      "title": "CPTFNet: Category-Prototype Guided Attention and Task-Feedback Correction Network for HSI-LiDAR Classification",
+      "url": "http://arxiv.org/abs/2612.35077v1",
       "source": "arXiv preprint",
-      "published": "2026-12-21T10:44:00+00:00",
+      "published": "2026-12-21T15:57:13+00:00",
       "authors": [
-        "Dehua Zhu",
-        "Yajie Wang",
-        "Zheng Lu",
-        "Zhihan Zheng",
-        "Zhenxuan Chang",
-        "Weizhi Meng",
-        "Liehuang Zhu",
-        "Yu-an Tan"
+        "Qiya Song",
+        "Huiyun Liu",
+        "Shutao Li",
+        "Renwei Dian",
+        "Yuanfa Ji",
+        "Xiangbin Liu"
       ],
       "bullets": [
-        "Problem / context: Large-capacity image steganography can conceal an entire secret image within a single stego image while introducing little perceptual distortion, posing growing challenges to digital forensics, Internet censorship circumvention analysis,...",
-        "Method: In this paper, we propose Secret-data Recovery Steganalysis (SRS), a steganalysis framework for recovering secret data from stego images generated by unknown large-capacity image steganography models under a data-limited black-box scenario.",
-        "Author-reported result: Extensive experiments on multiple datasets show that SRS achieves high-quality secret recovery."
+        "Problem / context: Although hyperspectral image (HSI) and Light Detection and Ranging (LiDAR) data capture complementary spectral and structural information, jointly classifying these two modalities remains challenging.",
+        "Method: To address these limitations, we propose the Category-Prototype Guided Attention and Task-Feedback Correction Network (CPTFNet).",
+        "Author-reported result: Experiments on three public HSI-LiDAR datasets demonstrate the effectiveness of CPTFNet."
       ],
-      "summary": "Large-capacity image steganography can conceal an entire secret image within a single stego image while introducing little perceptual distortion, posing growing challenges to digital forensics, Internet censorship circumvention analysis, and cybercrime investigation when misused for covert communication. Existing image steganalysis methods primarily focus...",
+      "summary": "Although hyperspectral image (HSI) and Light Detection and Ranging (LiDAR) data capture complementary spectral and structural information, jointly classifying these two modalities remains challenging. Existing HSI-LiDAR fusion methods, however, primarily rely on feature- or token-level interactions, with limited use of category-associated semantic...",
       "summaryType": "Extractive abstract highlights",
       "score": 4
+    },
+    {
+      "title": "SciDet-Bench: Benchmarking AI-Generated Text Detection in Academic Writing",
+      "url": "http://arxiv.org/abs/2612.35160v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-21T16:35:26+00:00",
+      "authors": [
+        "Zhixin Cai",
+        "Zhangchi Feng",
+        "Yangyifei Luo",
+        "Yaowei Zheng",
+        "Shiqi Gao",
+        "Wenge Rong",
+        "Jianxin Li",
+        "Richong Zhang"
+      ],
+      "bullets": [
+        "Problem / context: In academic writing, researchers use large language models to draft new passages and revise existing prose.",
+        "Method: To address this gap, we introduce SciDet-Bench, a benchmark in which eight generators perform four academic writing tasks on the same 1,000 human-written paragraphs, and six humanizers independently rewrite the resulting AI-generated...",
+        "Author-reported result: Our evaluation reveals that only 3 of 27 detectors achieve an overall recall above 50% at a 5% false-positive rate."
+      ],
+      "summary": "In academic writing, researchers use large language models to draft new passages and revise existing prose. These diverse uses blur the boundary between human and AI writing, complicating the detection of AI-generated academic text. Despite extensive research on AI-generated text detection, existing evaluations offer limited insight into how different...",
+      "summaryType": "Extractive abstract highlights",
+      "score": 3
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-22T07:26:46.859069+00:00",
+  "updated": "2026-12-22T08:43:56.577436+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -9,7 +9,16 @@
       "summary": "Israel's military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.",
       "source": "BBC",
       "published": "2026-12-21T22:44:35+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeGhqTHZucTU5V2RLX0dxSU1IXzdHZWwtVGJsX1ptbDFKMWVrOG1UZXg2b2ZEdUNjQmE5Vk42LTZ3QllHZmQ1dzg4bkUxU3VwSjJUWUZlM0JkaXQ2VFpWeWdNcGwwbm0tRDNOeWRCREtYai1iMDJzenBZaW1aUG52UlZCSzFMZzBUaWQ1bXFXX0JuMXE1Wl93d0UtUnlrWHBuZTVKOVRRR1RkdTBIa2Uxei1TSGdMVTJwUm9WQjV0NkV4cnBDd0JF?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-21T16:39:59+00:00"
+        }
+      ]
     },
     {
       "region": "United States",
@@ -18,7 +27,8 @@
       "summary": "China and the European Commission criticised the bill, with Beijing's Commerce Ministry warning it would take countermeasures if the US presses ahead.",
       "source": "BBC",
       "published": "2026-12-22T06:54:51+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+      "responses": []
     },
     {
       "region": "Europe",
@@ -27,8 +37,9 @@
       "summary": "Zaporizhzhia is closer to the front line than any other major Ukrainian city, and has recently seen a sharp increase in deadly attacks.",
       "source": "BBC",
       "published": "2026-12-21T18:35:49+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
+      "responses": []
     }
   ],
-  "attemptedAt": "2026-12-22T07:26:46.859069+00:00"
+  "attemptedAt": "2026-12-22T08:43:56.577436+00:00"
 }

@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-22T07:27:02.740665+00:00",
+  "checkedAt": "2026-12-22T08:44:22.145794+00:00",
   "liveCheckedAt": null,
   "sources": {
     "Tension Climbing": "ok",
-    "World Climbing": "unavailable; previous metadata retained",
-    "BetaBreakerz": "unavailable; previous metadata retained"
+    "World Climbing": "ok",
+    "BetaBreakerz": "ok"
   },
   "videos": [
     {
@@ -12,8 +12,7 @@
       "title": "77 Showdown — Open Finals - Goat Climbing Gym - Hackensack, NJ",
       "channel": "BetaBreakerz",
       "published": "2026-12-18T22:34:19+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "aqaxWaEgu9c",
@@ -27,88 +26,77 @@
       "title": "Full Commit Slab Flash Attempt 🤯 | Sophie Pošarlie at Tough Love 2026 #bouldering #shorts",
       "channel": "BetaBreakerz",
       "published": "2026-12-18T16:25:48+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "ces4zp_snh0",
       "title": "Betabreak Episode 25 - with Melina Costanza",
       "channel": "BetaBreakerz",
       "published": "2026-12-17T03:43:06+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "TDFhH6S8K2I",
       "title": "UNGRADED 2026 Finals Hit Different 🔥 #boulderingcomp",
       "channel": "BetaBreakerz",
       "published": "2026-12-15T20:43:55+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "8kCifEE3HyA",
       "title": "UNGRADED Youth and Open Finals - California Climbing Collective (CCC) San Francisco CA",
       "channel": "BetaBreakerz",
       "published": "2026-12-13T05:59:58+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "6jFx1z9hGr4",
       "title": "@ErinMcNeiceClimbing tops the IMPOSSIBLE boulder! 💪",
       "channel": "World Climbing",
       "published": "2026-12-11T10:12:07+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "fodsI6Vun_k",
       "title": "Taking flight for the win ✈️ : Matt Rodriguez at the Dark Horse 16 Finals  #bouldering",
       "channel": "BetaBreakerz",
       "published": "2026-12-10T18:54:12+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "kLBSvO48ZuE",
       "title": "Norah Chi fixes her shoe strap mid-send 🔥 #bouldering #climbing #shorts #aura",
       "channel": "BetaBreakerz",
       "published": "2026-12-08T04:46:46+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "NEXue6S0XPU",
       "title": "Whiteout Open Finals - Central Rock Gym Buffalo - Buffalo NY",
       "channel": "BetaBreakerz",
       "published": "2026-12-06T11:40:27+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "ZJh3ortJ7HA",
       "title": "Day two | World Climbing Summit 2026",
       "channel": "World Climbing",
       "published": "2026-12-06T10:32:55+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "zxaDfgcCx1A",
       "title": "Day one | World Climbing Summit 2026",
       "channel": "World Climbing",
       "published": "2026-12-05T11:08:38+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "-FV3B4SEo-s",
       "title": "Welcome to the World Climbing House! 🏠",
       "channel": "World Climbing",
       "published": "2026-12-05T10:47:31+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "Xxq3SlD8NP4",
@@ -122,8 +110,7 @@
       "title": "Pavitra Vandenhoven 🇧🇪 with some EXTRA MOTIVATION from the crowd! 🔥",
       "channel": "World Climbing",
       "published": "2026-11-24T09:40:11+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "X3S4aLnfduk",
@@ -158,24 +145,21 @@
       "title": "SEASON FINALE! 🎉 Japan takes another win as the 2026 season comes to a close 🇯🇵",
       "channel": "World Climbing",
       "published": "2026-11-09T02:10:21+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "-Cn3nfEqow0",
       "title": "Lead Mixed Team final | Fukuoka 2026",
       "channel": "World Climbing",
       "published": "2026-11-08T11:27:49+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "MfZlpdqzljo",
       "title": "EVERYONE LOVES the Boulder Mixed Team event! 🥰🔥",
       "channel": "World Climbing",
       "published": "2026-11-08T09:41:11+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "Alm-wgGUL8k",

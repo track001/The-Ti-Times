@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "schedule",
+  "collectionTrigger": "push",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -26,19 +26,20 @@
       "completedAt": "2026-12-22T07:26:45.096799+00:00"
     }
   ],
-  "generatedAt": "2026-12-22T07:26:45.096799+00:00",
-  "collectionStartedAt": "2026-12-22T07:26:26.966849+00:00",
-  "latestArticleAt": "2026-12-22T06:59:14+00:00",
-  "successfulSources": 94,
+  "generatedAt": "2026-12-22T08:43:54.430988+00:00",
+  "collectionStartedAt": "2026-12-22T08:43:39.293633+00:00",
+  "latestArticleAt": "2026-12-22T08:06:05+00:00",
+  "successfulSources": 93,
   "totalSources": 95,
   "failedSources": [
+    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1521,
-  "clusteredStoryCount": 1435,
+  "rawArticleCount": 1502,
+  "clusteredStoryCount": 1415,
   "storyCount": 90,
-  "groupedStories": 24,
-  "duplicatesConsolidated": 86,
+  "groupedStories": 25,
+  "duplicatesConsolidated": 87,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -96,6 +97,37 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made Friends on Mountains Worldwide",
+      "url": "https://www.climbing.com/community/freddy-mendoza-lizana/",
+      "source": "Rock and Ice",
+      "summary": "A Climber We Lost: Freddy “Saúl” Mendoza Lizana passed away on July 14, 2026. The post Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made…",
+      "category": "Climbing",
+      "published": "2026-12-22T08:06:05+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made Friends on Mountains Worldwide",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5QNjROOW1tUzZ1aWloZTFjX3piMnp5cXJMeFYtSjFiQ1Z2VnRXOXhsa1Y1WV9qTmx0OWhENlFjNndoSldxWmE0eWRjTFVCOThfeDFEYUdCR3gxQUsxdDB3MHNTOWNnNTgt?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-22T08:24:06+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made Friends on Mountains Worldwide",
+          "url": "https://www.climbing.com/community/freddy-mendoza-lizana/",
+          "source": "Rock and Ice",
+          "summary": "A Climber We Lost: Freddy “Saúl” Mendoza Lizana passed away on July 14, 2026. The post Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made…",
+          "category": "Climbing",
+          "published": "2026-12-22T08:06:05+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Coaching & culture"
+    },
     {
       "title": "Nadhira Al Harthy, the First Omani Woman to Summit Everest, Had a “ Warm and Loving Heart”",
       "url": "https://www.climbing.com/community/nadhira-al-harthy/",
@@ -1435,28 +1467,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Space systems"
-    },
-    {
-      "title": "ClimbingCoaches.com Launches Global Directory",
-      "url": "https://climbingbusinessjournal.com/climbingcoaches-com-launches-global-directory/",
-      "source": "Climbing Business Journal",
-      "summary": "Exciting news for the global climbing community! I’m thrilled to announce the launch of ClimbingCoaches.com — a global directory of climbing coaches, guides, physical therapists,…",
-      "category": "Climbing",
-      "published": "2026-12-17T15:46:27+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "ClimbingCoaches.com Launches Global Directory",
-          "url": "https://climbingbusinessjournal.com/climbingcoaches-com-launches-global-directory/",
-          "source": "Climbing Business Journal",
-          "summary": "Exciting news for the global climbing community! I’m thrilled to announce the launch of ClimbingCoaches.com — a global directory of climbing coaches, guides, physical therapists,…",
-          "category": "Climbing",
-          "published": "2026-12-17T15:46:27+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Coaching & culture"
     },
     {
       "title": "Will Bosi Says V19 or V20 Could be Possible",
