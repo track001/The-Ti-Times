@@ -17,6 +17,8 @@ def check_toolbelt(browser,url,check_width):
     claims=base64.urlsafe_b64encode(json.dumps({"exp":int(time.time())+3600}).encode()).decode()
     session={"access_token":"fixture."+claims+".fixture","user":user}
     rows={}
+    grocery={"version":1,"payload":{"version":1,"url":"https://keep.google.com/#LIST/FixtureList123","items":["Fixture milk"],"notes":"Fixture note"}}
+    recipes=[{"id":"fixture-recipe","title":"Fixture pasta","cuisine":"Italian","source":"https://example.test/recipe","ingredients":["Pasta"],"steps":["Simmer"],"added_at":"2026-12-20T00:00:00Z"}]
     uploaded={}
     push_config={}
     push_actions=[]
@@ -32,7 +34,7 @@ def check_toolbelt(browser,url,check_width):
         PushManager.prototype.getSubscription=async()=>window.__fixturePush?fixture:null;
         PushManager.prototype.subscribe=async()=>{window.__fixturePush=true;return fixture};
     })()""")
-    cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, DELETE, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer, x-upsert"}
+    cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, PATCH, DELETE, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer, x-upsert"}
     def mock(route):
         r=route.request
         if r.method=="OPTIONS":
@@ -83,6 +85,15 @@ def check_toolbelt(browser,url,check_width):
             route.fulfill(json=True,headers=cors)
         elif "/auth/v1/user" in r.url:
             route.fulfill(json=user,headers=cors)
+        elif "/rest/v1/newspaper_shared_grocery" in r.url:
+            if r.method=="PATCH":
+                body=r.post_data_json
+                assert body["version"]==grocery["version"]+1
+                assert f"version=eq.{grocery['version']}" in r.url
+                grocery.update(body)
+            route.fulfill(json=[grocery],headers=cors)
+        elif "/rest/v1/newspaper_shared_recipes" in r.url:
+            route.fulfill(json=recipes,headers=cors)
         elif "/rest/v1/newspaper_desk" in r.url and r.method=="GET":
             route.fulfill(json=[{"item_key":k,"payload":{"value":v}} for k,v in rows.items()],headers=cors)
         elif "/rest/v1/newspaper_desk" in r.url and r.method=="POST":
@@ -103,6 +114,21 @@ def check_toolbelt(browser,url,check_width):
         page.goto(url,wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
         page.get_by_role("button",name=re.compile("^My Desk")).first.click()
+        grocery_panel=page.locator(".dk-grocery")
+        grocery_panel.locator("summary").first.click()
+        expect(grocery_panel.get_by_role("checkbox",name="Fixture milk")).to_be_visible()
+        grocery_panel.get_by_label("Shopping item").fill("Fixture eggs")
+        grocery_panel.get_by_role("button",name="Add item").click()
+        expect(grocery_panel.get_by_role("checkbox",name="Fixture eggs")).to_be_visible()
+        grocery_panel.get_by_role("checkbox",name="Fixture milk").click()
+        expect(grocery_panel.get_by_role("checkbox",name="Fixture milk")).to_have_count(0)
+        grocery_panel.get_by_text("Completed (1)",exact=True).click()
+        grocery_panel.get_by_role("button",name="Restore",exact=True).click()
+        expect(grocery_panel.get_by_role("checkbox",name="Fixture milk")).to_be_visible()
+        assert grocery["payload"]["items"]==["Fixture eggs","Fixture milk"]
+        assert grocery["payload"]["notes"]=="Fixture note"
+        check_width(page,"390px shared grocery checklist")
+        print("PASS shared grocery add, complete, restore, versioned storage, and mobile bounds",flush=True)
         tb=page.get_by_role("region",name="Toolbelt")
         tb.get_by_role("button",name="Open Toolbelt").click()
         for width in (320,390,768,1440):
@@ -244,6 +270,13 @@ def check_toolbelt(browser,url,check_width):
         page.once("dialog",lambda d:d.accept());tb.get_by_role("button",name="Delete and revoke").click();expect(tb.get_by_role("button",name="Delete and revoke")).to_have_count(0);assert not uploaded
         choose("Word finder");tb.get_by_label("Word or description").fill("longing for the past");tb.get_by_role("button",name="Find words").click();expect(tb.get_by_text("nostalgia",exact=True)).to_be_visible()
         choose("Recipe reader");tb.get_by_label("Recipe URL").fill("https://www.recipetineats.com/rice/");tb.get_by_role("button",name="Extract recipe",exact=True).click();expect(tb.get_by_text("1 cup rice",exact=True)).to_be_visible();expect(tb.get_by_text("Cook rice",exact=True)).to_be_visible()
+        tb.get_by_text(re.compile("^Fixture pasta")).click()
+        expect(tb.get_by_text("Pasta",exact=True)).to_be_visible()
+        tb.get_by_label("Search shared recipes").fill("not-a-match")
+        expect(tb.get_by_text("No matching saved recipes.",exact=True)).to_be_visible()
+        tb.get_by_label("Search shared recipes").fill("")
+        expect(tb.get_by_text(re.compile("^Fixture pasta"))).to_be_visible()
+        print("PASS shared recipes browse, source, and search",flush=True)
         choose("Job watch");expect(tb.get_by_text(job_title,exact=True).first).to_be_visible(timeout=30000);expect(tb.get_by_text(re.compile("Live boards reached: 13/13"))).to_be_visible()
         push=tb.get_by_role("region",name="Background job notifications")
         expect(push.get_by_role("button",name="Enable background alerts")).to_be_enabled(timeout=20000)
