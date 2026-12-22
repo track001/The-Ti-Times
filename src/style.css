@@ -1838,3 +1838,19 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .compact-masthead .ti-masthead-options{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;max-width:100%}
 @media(max-width:719px){.ti-masthead-nav-row{width:100%}.app .compact-masthead .masthead-primary-nav button{padding:9px 8px;font-size:14px}.compact-masthead .ti-masthead-options{justify-content:flex-start}.compact-masthead .ti-atmosphere-options{left:0;right:auto}.compact-masthead .ti-nav-preference-menu .ti-atmosphere-options{right:0;left:auto}}
 @media(prefers-reduced-motion:reduce){.app .compact-masthead .masthead-primary-nav button{transition:none}}
+
+/* Compact, aligned masthead: lamp spans both rows without adding height. */
+.app .compact-masthead {margin-top:2px;margin-bottom:8px;padding:4px 0 8px;gap:8px 12px}
+.app .compact-masthead .masthead-left {display:grid;grid-template-columns:28px minmax(0,350px);grid-template-rows:auto auto;align-items:center;gap:4px 8px;width:100%;max-width:386px}
+.app .compact-masthead .ti-masthead-nav-row {display:contents}
+.app .compact-masthead .ti-storybook-lamp {grid-column:1;grid-row:1 / span 2;justify-self:center;align-self:center;margin:0}
+.app .compact-masthead .masthead-primary-nav {grid-column:2;grid-row:1;width:100%}
+.app .compact-masthead .masthead-account {grid-column:2;grid-row:2;align-items:center;justify-content:space-between;flex-wrap:nowrap;width:100%;gap:6px}
+.app .compact-masthead .masthead-email {flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.app .compact-masthead .masthead-account > button {flex:none;white-space:nowrap}
+.app .compact-masthead .masthead-primary-nav button {min-height:46px;padding-block:9px}
+.app .compact-masthead .masthead-account > .google-signin-button {margin-right:auto}
+.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu) > summary {transition:background .18s,border-color .18s,box-shadow .18s,color .18s}
+.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu) > summary:is(:hover,:focus-visible), .app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)[open] > summary {background:#e9a8b833;border-color:#e9a8b8;color:#ffe3e9;box-shadow:0 0 11px #e9a8b855}
+@media(max-width:719px){.app .compact-masthead .masthead-left {max-width:none;grid-template-columns:24px minmax(0,1fr);gap:3px 6px}.app .compact-masthead .masthead-primary-nav button {padding:8px 5px;min-height:44px}.app .compact-masthead .masthead-account > button:not(.google-signin-button){min-height:44px}}
+@media(prefers-reduced-motion:reduce){.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary{transition:none}}
