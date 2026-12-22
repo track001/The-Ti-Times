@@ -1,3 +1,4 @@
+import {displayProse,displayTitle} from './editorialTypography.js';
 import {defaultQuestion} from './plainLanguage.js';
 // Editorial context is a reading lens, not a report of additional facts.
 // Use the collected publisher summary only for source-specific claims.
@@ -67,7 +68,7 @@ export const topicAccent={
   'Space & Aviation':'#a9bfd9','Climbing':'#9bbea5','Entertainment':'#d8a6bd',
   'Finance':'#cdbe96','Research':'#c5b3dd','Current Events':'#d5b98c'
 };
-const text=value=>String(value||'').replace(/\s+/g,' ').trim();
+const text=value=>displayProse(String(value||''));
 const tokens=value=>new Set(text(value).toLowerCase().match(/[a-z0-9]{3,}/g)||[]);
 function sourceParagraph(item){
   const direct=text(item.summary).replace(/\s*\[\.\.\.\]\s*$/,'').replace(/\s+The post .+? appeared first on .+$/i,'').trim();
@@ -95,7 +96,7 @@ export function articleInsight(item, categoryOverride){
   const ownBody=sourceParagraph(item);
   const body=ownBody||sourceParagraph(alternate||{});
   const previewSource=ownBody?item:alternate;
-  const title=text(item.title);
+  const title=displayTitle(String(item.title||''));
   const options=lenses[category]||[[/./,'Reading context','A useful article connects the reported development to its implications, limitations, and supporting evidence.','What detail would help you understand the significance of this report?']];
   const targeted=options.slice(0,-1);
   const lens=targeted.find(([p])=>p.test(title))||targeted.find(([p])=>p.test(body))||options.at(-1);
@@ -104,7 +105,9 @@ export function articleInsight(item, categoryOverride){
   const result=(item.bullets||[]).find(b=>/^Author.reported result:/i.test(b));
   const preview=shortPreview(result?result.replace(/^Author.reported result:\s*/i,''):body);
   // A question is appropriate only when explicitly authored for a substantive source.
-  const question=(category==='DoD · Space & Cyber'?lens[3]:(preview&&typeof item.question==='string'&&text(item.question)))||lens[3]||defaultQuestion;
+  const baseQuestion=(category==='DoD · Space & Cyber'?lens[3]:(preview&&typeof item.question==='string'&&text(item.question)))||lens[3]||defaultQuestion;
+  const generic=lens===options.at(-1);
+  const question=generic&&title?`For “${title}”, ${baseQuestion.charAt(0).toLowerCase()+baseQuestion.slice(1)}`:baseQuestion;
   const hasSourceContext=!!(preview&&supplied&&supplied!==body);
   const context=hasSourceContext?supplied:lens[2];
   const contextIsEditorial=!hasSourceContext;

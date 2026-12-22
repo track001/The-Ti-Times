@@ -22,3 +22,5 @@ test('scorecard areas are present, with sandstone and uncertain access protected
 
 test('access holds still display all available weather measurements without ranked windows',()=>{const f=sample();const a=analyzeCrag(hold,f,f.hourly.time[90]);assert.equal(a.current.kind,'hold');assert.equal(a.current.t,55);assert.equal(a.current.rh,40);assert.equal(a.windows.length,0)});
 test('expired or future-only forecasts cannot rank windows or masquerade as current',()=>{const f=sample();for(const now of [f.hourly.time[0]-1,f.hourly.time.at(-1)+3600]){const a=analyzeCrag(hard,f,now);assert.equal(a.current.kind,'unknown');assert.equal(a.windows.length,0)}});
+
+test('failed regional request does not suppress successful crag batches',async()=>{const co=CRAGS.filter(c=>c.state==='Colorado');const calls=[];const rows=await loadCragWeather(co,null,async url=>{const lat=new URL(url).searchParams.get('latitude').split(',');calls.push(lat.length);if(calls.length===2)return {ok:false};return {ok:true,json:async()=>lat.map(()=>sample())}});assert.deepEqual(calls,[4,4,4]);assert.ok(rows[co[0].id]);assert.equal(rows[co[4].id],null);assert.ok(rows[co[8].id]);});

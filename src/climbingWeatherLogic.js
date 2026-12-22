@@ -1,12 +1,23 @@
 export const FIELDS=['temperature_2m','relative_humidity_2m','dew_point_2m','precipitation','precipitation_probability','snowfall','weather_code','wind_gusts_10m','is_day'];
 export function climbingURL(crags){
  if(!crags.length||crags.length>12||crags.some(c=>!Number.isFinite(c.lat)||!Number.isFinite(c.lon)||Math.abs(c.lat)>90||Math.abs(c.lon)>180))throw Error('Invalid crags');
- return 'https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:crags.map(c=>c.lat).join(','),longitude:crags.map(c=>c.lon).join(','),timezone:'auto',timeformat:'unixtime',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'mm',past_days:'3',forecast_days:'7',hourly:FIELDS.join(',')});
+ return 'https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:crags.map(c=>c.lat).join(','),longitude:crags.map(c=>c.lon).join(','),timezone:'auto',timeformat:'unixtime',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'mm',past_days:'3',forecast_days:'4',hourly:FIELDS.join(',')});
 }
+// Isolate provider failures so one slow/invalid location does not blank the whole state.
 export async function loadCragWeather(crags,signal,fetcher=fetch){
- const res=await fetcher(climbingURL(crags),{signal:signal?AbortSignal.any([signal,AbortSignal.timeout(15000)]):AbortSignal.timeout(15000),credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
- if(!res.ok)throw Error('Weather unavailable');const raw=await res.json(),rows=Array.isArray(raw)?raw:[raw];if(rows.length!==crags.length)throw Error('Incomplete crag forecasts');
- return Object.fromEntries(crags.map((c,i)=>[c.id,rows[i]?.hourly?.time?.length?rows[i]:null]));
+ if(!crags.length)return {};
+ const batches=[];for(let i=0;i<crags.length;i+=4)batches.push(crags.slice(i,i+4));
+ async function fetchBatch(batch){
+  const res=await fetcher(climbingURL(batch),{signal:signal?AbortSignal.any([signal,AbortSignal.timeout(12000)]):AbortSignal.timeout(12000),credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Error('Weather unavailable');
+  const raw=await res.json(),rows=Array.isArray(raw)?raw:[raw];
+  if(rows.length!==batch.length)throw Error('Incomplete crag forecasts');
+  return Object.fromEntries(batch.map((c,i)=>[c.id,rows[i]?.hourly?.time?.length?rows[i]:null]));
+ }
+ const parts=await Promise.all(batches.map(async batch=>{
+  try{return await fetchBatch(batch)}catch(e){if(signal?.aborted)throw e;return Object.fromEntries(batch.map(c=>[c.id,null]));}
+ }));
+ return Object.assign({},...parts);
 }
 const wetCodes=[51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,99];
 const knownCodes=[0,1,2,3,45,48,...wetCodes];

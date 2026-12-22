@@ -10,4 +10,4 @@ function decodeEditorialEntities(value){
  for(let i=0;i<4;i++)s=s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(all,k)=>{if(k[0]==='#'){const n=k[1].toLowerCase()==='x'?parseInt(k.slice(2),16):Number(k.slice(1));return Number.isInteger(n)&&n>0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):all}return Object.hasOwn(entities,k)?entities[k]:Object.hasOwn(entities,k.toLowerCase())?entities[k.toLowerCase()]:all});
  return s;
 }
-export function displayProse(value){return typeof value==='string'?decodeEditorialEntities(value).replace(/[ \t]*\u2014[ \t]*/g,', '):value;}
+export function displayProse(value){return typeof value==='string'?decodeEditorialEntities(value).replace(/<\/?(?:a|span|strong|b|em|i|p|div|br|h[1-6]|font|li|ul|ol|blockquote)(?:\s+[^<>]*)?\s*\/?>/gi,' ').replace(/[ \t]*\u2014[ \t]*/g,', ').replace(/\s+/g,' ').trim():value;}

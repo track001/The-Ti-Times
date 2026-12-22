@@ -1,6 +1,9 @@
 export function sampleAnswer(question,context,title=''){
  const q=String(question||''),t=String(title||''), c=String(context||'');
  const rules=[
+ [/proposed.*reform|cmmc|assessment.*requirement/i,'Check the official rule and the applicable contract clause. Separate binding requirements from proposals; map the confirmed controls to evidence and keep unresolved changes on a watch list.'],
+ [/telemetry.*alert|alert.*escalation/i,'Identify the affected mission asset, then correlate endpoint, identity, and network logs around the alert. Escalate when corroborated evidence shows a meaningful impact, rather than simply because the alert arrived quickly.'],
+ [/public readiness indicator|mission dependency/i,'Identify the specific capability named in the headline, map what it needs to operate, and look for an official commissioning, acceptance, or operational test milestone. An announcement alone does not prove readiness.'],
  [/false alarms|lead time/i,'Evaluate the method against unseen labeled recordings. Count missed events and false alarms per hour, and measure how much warning time each successful detection provides.'],
  [/filter preserves|reconstruction|useful features/i,'Compare the original and filtered signals on known examples. Measure the noise removed and check that important peaks, timing, and amplitudes remain intact.'],
  [/discriminator|phase-based/i,'Test both on the same noisy FM signal and compare recovered waveform error, delay, and computational cost.'],
