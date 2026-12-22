@@ -1,13 +1,24 @@
+import {releaseLazy} from './releaseRecovery.jsx';
 import {accountStorage,getAccountSnapshot,subscribeAccount} from './accountStorage.js';
 import ExportShelf from './toolbelt/ExportShelf.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import {Wrench,FileText,FilePenLine,FileStack,ScanText,Image,FileDiff,KeyRound,Braces,BookOpen,Calculator,Briefcase,Utensils,QrCode,Newspaper,Code2,Sigma} from 'lucide-react';
 import './toolbelt/toolbelt.css';
 
-const lazy=(load,key)=>React.lazy(()=>load().then(m=>({default:m[key]})));
+const lazy=(load,key)=>releaseLazy(()=>load().then(m=>({default:m[key]})));
 const docs=()=>import('./toolbelt/Documents.jsx'),images=()=>import('./toolbelt/Images.jsx'),utils=()=>import('./toolbelt/Utilities.jsx'),online=()=>import('./toolbelt/Online.jsx');
+const qr=()=>import('./toolbelt/QRStudio.jsx');
+let prepared=false;
+function prepareTools(){
+ if(prepared)return;
+ prepared=true;
+ // Load modules only on opening Toolbelt. They do not mount tools or run searches.
+ Promise.allSettled([docs(),images(),utils(),online(),qr(),import('./toolbelt/pdf.js').then(m=>m.pdfEngine()),import('tesseract.js')]).then(results=>{
+  if(results.some(result=>result.status==='rejected'))prepared=false;
+ });
+}
 const tools=[
- ['qr','QR code maker','Create a free static QR code with colors, optional center icon, and printable PNG or SVG.',QrCode,React.lazy(()=>import('./toolbelt/QRStudio.jsx')),'Sharing & QR','qrcode qr code generate maker logo icon url static free svg png print scorecard'],
+ ['qr','QR code maker','Create a free static QR code with colors, optional center icon, and printable PNG or SVG.',QrCode,releaseLazy(qr),'Sharing & QR','qrcode qr code generate maker logo icon url static free svg png print scorecard'],
  ['pdf','PDF editor','Edit visible text, fill forms, sign, and organize pages.',FilePenLine,lazy(docs,'PDFStudio'),'Files & documents','acrobat dochub edit replace text form signature combine rotate extract page'],
  ['word','Word editor','Write a document, revise DOCX text, and export to Word or PDF.',FileText,lazy(docs,'WordStudio'),'Files & documents','microsoft docx document text resume letter'],
  ['convert','File converter','Convert PDF, Word, text, and images, or compress a PDF.',FileStack,lazy(docs,'FileConverter'),'Files & documents','docx txt png jpeg jpg export compress transform reduce file size'],
@@ -31,6 +42,7 @@ const searchTerms=value=>value.toLowerCase().trim().split(/[^a-z0-9]+/).filter(t
 const searchable=t=>[t[1],t[2],t[5],t[6]].join(' ').toLowerCase();
 
 export default function Toolbelt(props){
+ useEffect(prepareTools,[]);
  const fromPush=new URLSearchParams(window.location.search).get('jobwatch')==='1';
  const [open,O]=useState(true),[selected,S]=useState(fromPush?'jobs':null),[query,Q]=useState('');
  const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const favKey='ti-toolbelt-favorites-v1';let favs=[];try{favs=JSON.parse(accountStorage.getItem(favKey)||'[]');if(!Array.isArray(favs))favs=[]}catch{}const [filter,F]=useState(''),[favNotice,N]=useState(''),[,setRevision]=useState(0);const favorite=async id=>{N(await accountStorage.setItem(favKey,JSON.stringify(favs.includes(id)?favs.filter(v=>v!==id):[...favs,id]))?'Favorites updated.':'Could not save favorite.');setRevision(v=>v+1)};
