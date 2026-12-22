@@ -1260,7 +1260,8 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".paw-pool")).to_be_visible()
         expect(field.locator(".howie-coat")).to_have_attribute("data-rain","true")
         expect(field.locator(".rain-puddle")).to_be_visible()
-        expect(field.locator(".splash-hit")).to_have_count(13)
+        expect(field.locator(".rain-puddle .splash-hit")).to_have_count(13)
+        expect(field.locator(".paw-pool .splash-hit")).to_have_count(11)
         for ms in [1510,2550,7050,18360]:
             field.evaluate("(e,ms)=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=ms})",ms)
             p.wait_for_timeout(70)
@@ -1289,7 +1290,7 @@ def check_meadow_phone(browser,url,width):
         expect(field).to_have_attribute("data-scene","handoff")
         shelf_x=field.locator(".betta-table").bounding_box()["x"]
         assert field.evaluate("e=>e.querySelector('.meadow-pond').getBoundingClientRect().right < e.querySelector('.betta-table').getBoundingClientRect().left")
-        expect(field.locator(".cupped-fish .meadow-betta")).to_have_count(2,timeout=8000)
+        expect(field.locator(".cupped-fish .meadow-betta")).to_have_count(2,timeout=11000)
         for sample in range(6):
             assert field.evaluate("""e=>{
               const path=e.querySelector('.scoop-arm path'), a=e.querySelector('.meadow-dog-honey .dog-arm-left').getBoundingClientRect(), b=e.querySelector('.water-scoop').getBoundingClientRect()
@@ -1301,15 +1302,18 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".winter-bowl .meadow-betta")).to_have_count(2)
         expect(field).to_have_attribute("data-transfer","place",timeout=6000)
         assert field.evaluate("""el=>el.querySelector('.betta-table').getBoundingClientRect().left>=el.querySelector('.meadow-bench').getBoundingClientRect().right-1""")
+        expect(field).to_have_attribute("data-transfer","stroll")
+        expect(field).to_have_attribute("data-transfer","look",timeout=6000)
         expect(field).not_to_have_attribute("data-scene","handoff")
         assert field.evaluate("""e=>Math.abs(e.querySelector('.betta-table').getBoundingClientRect().top-e.querySelector('.winter-bowl').getBoundingClientRect().bottom)<1""")
         expect(field.locator(".meadow-betta-jump,.meadow-fish")).to_have_count(0)
         expect(field.locator(".meadow-grass")).to_have_count(0)
         expect(field.locator(".rain-puddle")).not_to_be_visible()
         weather.select_option("clear")
-        expect(field).to_have_attribute("data-transfer","tip",timeout=8000)
+        expect(field).to_have_attribute("data-transfer","tip",timeout=11000)
         expect(field.locator(".fish-water .meadow-betta")).to_have_count(2)
-        expect(field.locator(".winter-bowl")).to_have_count(0,timeout=6500)
+        expect(field.locator(".winter-bowl")).to_have_count(0,timeout=8500)
+        expect(field).not_to_have_attribute("data-scene","handoff",timeout=8500)
         push=field.get_by_role("button",name="Plushie")
         push.tap()
         speech=field.locator(".toy-speech").first

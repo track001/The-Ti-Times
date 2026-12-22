@@ -292,29 +292,32 @@ function PinkDuck({scene}){
 }
 // Takeoff time, flight duration, peak height, and lateral landing offset.
 const jumps=[[1100,410,9,-4],[1990,560,17,3],[3900,340,6,6],[4570,410,10,0],[6360,690,22,-7],[8920,500,14,-1],[9790,380,8,5],[11600,570,17,1],[13800,370,7,-6],[14550,340,6,-2],[15310,650,21,6],[17780,460,11,2],[19600,540,15,0]]
-function RainPlay({active}){
+const littleJumps=jumps.filter((_,i)=>i!==3&&i!==8).map(([t,d,h,x],i)=>[t+280+i%3*50,d*.86,h*.62,x*.72])
+function RainPlay({active,little=false}){
+ const hops=little?littleJumps:jumps
  const pool=useRef(null)
  React.useLayoutEffect(()=>{
    if(!active)return
-   const rig=pool.current.closest('.ti-puppy-meadow').querySelector('.meadow-dog-snow .dog-rig')
+   const rig=little?pool.current.closest('.howie').querySelector('svg'):pool.current.closest('.ti-puppy-meadow').querySelector('.meadow-dog-snow .dog-rig')
    const frames=[]
    let last=0
-   for(const [i,[start,duration,height,x]] of jumps.entries()){
+   for(const [i,[start,duration,height,x]] of hops.entries()){
      const pose=(t,dx,y,sy=1)=>frames.push({offset:t/21500,transform:'translate('+dx+'px,'+y+'px) scale('+(2-sy)+','+sy+')'})
      pose(start-180,last,0);pose(start-95,last,0,.935)
      for(let i=0;i<=18;i++){
        const f=i/18
        pose(start+duration*f,last+(x-last)*f,-4*height*f*(1-f))
      }
-     pose(start+duration+75,x,0,.92);pose(Math.min(start+duration+280,(jumps[i+1]?.[0]??21740)-185),x,0)
+     pose(start+duration+75,x,0,.92);pose(Math.min(start+duration+280,(hops[i+1]?.[0]??21740)-185),x,0)
      last=x
    }
    const motion=rig.animate(frames,{duration:21500,fill:'both'})
    return()=>motion.cancel()
- },[active])
- return <div className="meadow-rain-props" aria-hidden="true"><span ref={pool} className="rain-puddle">
- {active&&jumps.map(([t,d,h,x])=><span className="splash-hit" key={t} style={{'--hit':(t+d)+'ms','--splash':(-h-4)+'px',left:'calc(50% + '+x+'px)'}}><i/><i/><i/><i/></span>)}
- </span></div>
+ },[active,hops,little])
+ const water=<span ref={pool} className={little?'paw-pool':'rain-puddle'}>
+ {active&&hops.map(([t,d,h,x])=><span className="splash-hit" key={t} style={{'--hit':(t+d)+'ms','--splash':(-h-4)+'px',left:'calc(50% + '+x+'px)'}}><i/><i/><i/><i/></span>)}
+ </span>
+ return little?water:<div className="meadow-rain-props" aria-hidden="true">{water}</div>
 }
 
 function AppleTree(){
@@ -355,7 +358,8 @@ function PuppyScene({m}){
    if(!changed)return
    setTreat(null);serve(null);hugToy(false)
    const steps=m.frozen?['meet','pick','carry','dip','lift','fill','home','place']:['meet','pick','carry','dip','tip','release','home','place']
-   const at=[0,1100,1900,4000,4900,6200,7350,9450,10500]
+   steps.push('stroll','look')
+   const at=[0,3250,4150,7050,8150,9450,10600,13500,14900,18800,21400]
    stage(steps[0])
    const timers=at.slice(1).map((ms,i)=>setTimeout(()=>stage(steps[i+1]||null),ms))
    cancelTrip.current=()=>timers.forEach(clearTimeout);return cancelTrip.current
@@ -404,7 +408,7 @@ function PuppyScene({m}){
  }},[current.name])
  const [cleaning,setCleaning]=useState(false)
  const activity=cleaning&&current.name==='rest'?'Cleanup':treat?['Rice Cakes','Galbi','Sandos','COATI',tea?'Hot Tea':'Coffee'][kind]:({
-   nap:'Nap Time',camp:'Cocoa',handoff:'Betta Move',pushie:'Plushie',rainhold:'Warm Up',chess:'Chess',readcube:'Cube Solve',
+   nap:'Nap Time',camp:'Cocoa',handoff:transfer==='stroll'?'Strolling':transfer==='look'?'Pond View':'Betta Move',pushie:'Plushie',rainhold:'Warm Up',chess:'Chess',readcube:'Cube Solve',
    run:'Running',carry:'Duck Walk',squish:'Squishy Duck',catch:'Catch',balance:'Balance',gift:'Sunflower',hug:'Hug',
    apples:'Apples',rest:'Resting',bench:'Bench',build:'Snowman',ducks:'Feed Ducks',ice:'Ice Watch',fish:'Fish Watch',sun:'Sky Watch',breeze:'Breeze',rainplay:'Splash'
  })[current.name]
@@ -413,7 +417,7 @@ function PuppyScene({m}){
   {solved&&current.name==='chess'&&<span className="mate-heart" aria-hidden="true">♥</span>}
   {current.name==='ice'&&<IceSky/>}
   <MeadowBackdrop transfer={transfer} m={m} scene={current.name}/>
-  <Howie onCleanup={setCleaning} snack={snack} frozen={m.frozen} reduced={reduced||tucked} weather={m.condition} season={m.season} scene={current.name} spill={treat==='eat'&&(kind===2||kind===3)} sandwich={kind===2}/>
+  <Howie puddle={<RainPlay active={!reduced} little/>} onCleanup={setCleaning} snack={snack} frozen={m.frozen} reduced={reduced||tucked} weather={m.condition} season={m.season} scene={current.name} spill={treat==='eat'&&(kind===2||kind===3)} sandwich={kind===2}/>
   {tucked?<TuckedIn nap={nap}/>:<div className="meadow-actors" aria-label={status}>{['snow','honey'].map((variant,i)=><MaltesePuppet key={variant} frozen={m.frozen} winter={m.frozen||m.season==='winter'} fall={m.season==='fall'} summer={m.season==='summer'} rain={rain} variant={variant} scene={['chess','readcube'].includes(current.name)?'bench':current.name} x={current.x[i]} walk={current.walk}/>)}</div>}
   {['chess','readcube'].includes(current.name)&&<Bench onFinish={finish} key={current.name} chess={current.name==='chess'}/>}
   {['squish','catch','balance'].includes(current.name)&&<PinkDuck scene={current.name}/>}

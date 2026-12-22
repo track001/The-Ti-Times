@@ -785,8 +785,8 @@
 .ti-puppy-meadow .rain-puddle{width:84px;left:calc(40% - 87px);bottom:5px;height:17px;background:radial-gradient(ellipse,#89bfd6c9,#a0d3ebc9)}
 .splash-hit{position:absolute;top:45%;width:44px;height:7px;margin-left:-22px}
 .splash-hit:before{content:'';position:absolute;inset:0;border:1px solid #edffff;border-radius:50%;animation:ripple-hit .62s var(--hit) both}
-.rain-puddle .splash-hit i:nth-child(n){top:0;left:72%;animation:impact-drop .44s var(--hit) both}
-.rain-puddle .splash-hit i:nth-child(even){left:22%}
+:is(.rain-puddle,.paw-pool) .splash-hit i:nth-child(n){top:0;left:72%;animation:impact-drop .44s var(--hit) both}
+:is(.rain-puddle,.paw-pool) .splash-hit i:nth-child(even){left:22%}
 @keyframes ripple-hit{from{opacity:0;scale:.6}14%{opacity:1}to{opacity:0;scale:1.8}}
 @keyframes impact-drop{0%{opacity:0;translate:0 0}12%{opacity:1}44%{translate:calc(var(--dx) * .5) var(--splash)}90%{opacity:.8}100%{opacity:0;translate:var(--dx) 1px}}
 /* Keep walking routes on the bank. On smaller screens the rear path runs behind the water. */
@@ -828,3 +828,31 @@
 }
 .ti-puppy-meadow[data-scene=apples] .meadow-clock-board{visibility:hidden}
 .ti-puppy-meadow[data-scene=apples] .meadow-tree:first-of-type{opacity:.45}
+
+.ti-puppy-meadow .howie[data-action=splash]{transition-duration:.9s;bottom:4px}
+.ti-puppy-meadow .howie[data-action=splash] svg{transform-origin:50% 93%;animation:none}
+.ti-puppy-meadow .paw-pool{width:124%;left:-12%;height:10px;bottom:-2px;background:#91c3dcad;box-shadow:0 0 0 1px #c2ebf694}
+.ti-puppy-meadow .paw-pool:before,.ti-puppy-meadow .paw-pool:after{display:none}
+.paw-pool .splash-hit{scale:.74;z-index:2}
+.paw-pool .splash-hit i{position:absolute;width:3px;height:5px;background:#dcfaff;border-radius:50%;--dx:19px}
+.paw-pool .splash-hit i:nth-child(even){--dx:-16px}
+.paw-pool .splash-hit i:nth-child(3){--dx:7px}
+.paw-pool .splash-hit i:nth-child(4){--dx:-7px}
+.ti-puppy-meadow[data-transfer=meet] .meadow-dog{transition-duration:3.15s,.7s}
+.ti-puppy-meadow:is([data-transfer=carry],[data-transfer=home]) :is(.winter-bowl,.meadow-dog){transition:left 2.78s ease-in-out,bottom .75s,rotate 1s}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog{left:calc(var(--shore) - 119px);transition:left 3.75s ease-in-out,bottom .9s 2.75s}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog-honey{left:calc(var(--shore) - 39px)}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .winter-bowl{bottom:37px}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .dog-front-leg{rotate:0deg;transition:rotate .65s}
+@media(prefers-reduced-motion:no-preference){
+ .ti-puppy-meadow:is([data-transfer=meet],[data-transfer=carry],[data-transfer=home],[data-transfer=stroll]) .plush-foot{animation:plush-stride .86s ease-in-out infinite}
+ .ti-puppy-meadow[data-transfer] .meadow-dog-snow .right-paw{animation-delay:-.43s}
+ .ti-puppy-meadow[data-transfer] .meadow-dog-honey .left-paw{animation-delay:-.17s}
+ .ti-puppy-meadow[data-transfer] .meadow-dog-honey .right-paw{animation-delay:-.6s}
+ [data-transfer=look] .dog-head{animation:quiet-look 2.5s both}
+ [data-transfer=look] .meadow-dog-honey .dog-head{animation-delay:.35s;--tilt:-7deg}
+}
+@container(max-width:460px){
+ .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog{left:calc(40% - 36px)}
+ .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog-honey{left:calc(40% + 36px)}
+}

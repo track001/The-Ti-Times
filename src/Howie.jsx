@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react'
 import './howie.css'
 
 const stops=[['wander',5500],['sniff',4200],['lap',5200],['watch',3900],['play',3900],['watch',2800],['home',6400],['sit',7200],['ride',10500],['lick',5200],['home',4700]]
-export default function Howie({onCleanup,snack,frozen,spill,reduced,scene,season,weather,sandwich}){
+export default function Howie({puddle,onCleanup,snack,frozen,spill,reduced,scene,season,weather,sandwich}){
  const [i,step]=useState(0)
  useEffect(()=>{
   if(reduced||spill||snack)return
@@ -51,7 +51,7 @@ export default function Howie({onCleanup,snack,frozen,spill,reduced,scene,season
  </g></g></svg>
  {action==='berry'&&sandwich&&<span className="howie-puff">pfft</span>}
  {action==='ride'&&<span className="little-rider"><i/></span>}
- {action==='splash'&&<span className="paw-pool"/>}
+ {action==='splash'&&puddle}
  {action==='cleanup'&&<><span className="tidy-pile"/><span className="tidy-bag"/></>}
  
  </div>

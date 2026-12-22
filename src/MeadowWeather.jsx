@@ -82,8 +82,8 @@ function ScoopArm(){
 }
 export function MeadowBackdrop({m,scene,transfer}){
  const scooping=transfer==='lift'||transfer==='tip'
- const inBowl=m.frozen?(!transfer||['fill','home','place'].includes(transfer)):['meet','pick','carry','dip'].includes(transfer)
- const iced=m.frozen&&(!transfer||['home','place'].includes(transfer))
+ const inBowl=m.frozen?(!transfer||['fill','home','place','stroll','look'].includes(transfer)):['meet','pick','carry','dip'].includes(transfer)
+ const iced=m.frozen&&(!transfer||['home','place','stroll','look'].includes(transfer))
  const fishPair=['red','blue'].map(color=><span key={color} className="meadow-betta" data-color={color}><Betta/></span>)
  const pondRef=useRef(null);
  useEffect(()=>{if(m.frozen||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let lastQuack=performance.now()-27000,hide;
@@ -108,7 +108,7 @@ export function MeadowBackdrop({m,scene,transfer}){
  <div className="meadow-compass" title="Illustrative south-facing scene: east is left and west is right. Solar bearing is estimated from city latitude and local solar noon."><span>E <b>S</b> W</span><small>{light==='night'?'Sun below horizon':m.lightSetting!=='auto'?'Sky preview':'Sun ≈ '+m.azimuth+'°'}</small></div>
  {['cloud','rain','snow','hail'].includes(condition)&&<div className="meadow-clouds" aria-hidden="true"><i/><i/><i/></div>}
  {[12,47,85].map((x,i)=><div key={x} className="meadow-tree" style={{left:x+'%',right:'auto',bottom:i===2?25:29+i%2*16,transform:'scale('+[.78,.55,1][i]+')'}} aria-hidden="true"><i/><i/><i/><b/></div>)}
- <div className="meadow-bench" aria-hidden="true"><i/><b/><span/></div>{(m.frozen||transfer)&&<><div className="betta-table" aria-hidden="true"/><div className="winter-bowl" aria-hidden="true">{inBowl&&fishPair}</div></>}
+ <div className="meadow-bench" aria-hidden="true"><i/><b/><span/></div>{(m.frozen||transfer&&!['stroll','look'].includes(transfer))&&<><div className="betta-table" aria-hidden="true"/><div className="winter-bowl" aria-hidden="true">{inBowl&&fishPair}</div></>}
  {scooping&&<div className="cupped-fish" aria-hidden="true">
  {transfer==='lift'&&<ScoopArm/>}
  <div className="water-scoop">{fishPair}</div></div>}
