@@ -1520,6 +1520,25 @@ def main():
                         try:
                             navigate(page, route)
                             check_width(page, f"{width}px {route}")
+                            if route in ("Climbing","Competition Climbing"):
+                                local = page.locator(".shared-comp-filters").get_by_role("checkbox",name="Colorado only")
+                                expect(local).not_to_be_checked()
+                                local.check()
+                                expect(local).to_be_checked()
+                                check_width(page, f"{width}px Colorado calendar")
+                                local.uncheck()
+                                news = page.get_by_role("navigation",name="Climbing news filters")
+                                expect(news.get_by_role("button",name="Front Range events",exact=True)).to_have_count(0)
+                                focus = news.get_by_role("button",name="Competition highlights",exact=True)
+                                if focus.count():
+                                    focus.click()
+                                    expect(focus).to_have_attribute("aria-pressed","true")
+                                    check_width(page, f"{width}px competition highlights")
+                                    mixed = news.get_by_role("button",name="Outdoor & comps",exact=True)
+                                    if mixed.count():
+                                        mixed.click()
+                                        expect(mixed).to_have_attribute("aria-pressed","true")
+                                print(f"PASS {width}px Colorado only and climbing news filters",flush=True)
                             if route == "Streaming":
                                 check_streaming(page, width)
                             if route == "Weather":

@@ -1,3 +1,5 @@
+import ClimbingTopics from './ClimbingTopics.jsx';
+import {combined as combinedClimbs,climbingSections} from './climbingNews.js';
 import './networkStudio.js';
 import './tiPractice.js';
 import Help,{Inbox} from './Help.jsx';import {helpUser} from './accountStorage.js';
@@ -199,7 +201,7 @@ const CLIMBING_SOURCES = [
   },
   {
     name: 'Movement',
-    description: 'Denver, Boulder, and Front Range events.',
+    description: 'Local events in Denver, Boulder, and nearby gyms.',
     url: 'https://movementgyms.com/'
   },
   {
@@ -1093,7 +1095,7 @@ function MyDesk({ saved, onSave, onRename }) {
 
 
 function TabGuide({tab}) {
- const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority, and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities, and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools, and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space, and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation, and related alerts. Verify operational information with official sources.","Climbing":"Explore elite ascents, routesetting, competitions, and Front Range events. Select a topic and check organizer links before attending.","Entertainment":"Follow major movie and game releases, trailers, announcements, and franchise updates. Search for specific titles.","Weather":"Compare current conditions, seven-day forecasts, and world clocks for Colorado, Washington, and travel destinations. Search a city, ZIP/postal code, or known airport code. Forecasts refresh independently of the daily edition.","Streaming":"Open our favorite streaming services or watch free live public television here.","Art Gallery":"Explore a daily artwork and the history behind its technique. Save your favorite pieces in Curated Art in My Desk and use them as your wallpaper.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research, and knowledge checks at your own pace.","Daily Games":"Take a creative break with daily puzzles, whiteboard drawing, and piano practice. Sign in to keep your daily puzzle completion progress.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Signed-in account records sync automatically. Calendar and Tasks are optional connections."};
+ const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority, and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities, and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools, and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space, and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation, and related alerts. Verify operational information with official sources.","Climbing":"Follow outdoor climbs and competition results together. Use Colorado only in the calendar for local events, or choose Competition highlights for coverage and broadcasts.","Entertainment":"Follow major movie and game releases, trailers, announcements, and franchise updates. Search for specific titles.","Weather":"Compare current conditions, seven-day forecasts, and world clocks for Colorado, Washington, and travel destinations. Search a city, ZIP/postal code, or known airport code. Forecasts refresh independently of the daily edition.","Streaming":"Open our favorite streaming services or watch free live public television here.","Art Gallery":"Explore a daily artwork and the history behind its technique. Save your favorite pieces in Curated Art in My Desk and use them as your wallpaper.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research, and knowledge checks at your own pace.","Daily Games":"Take a creative break with daily puzzles, whiteboard drawing, and piano practice. Sign in to keep your daily puzzle completion progress.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Signed-in account records sync automatically. Calendar and Tasks are optional connections."};
  return <details key={tab} className="panel section-guide" style={{margin:"8px 0",padding:"6px 12px",borderRadius:10}}><summary style={{cursor:"pointer",fontWeight:500,fontSize:13}}>Why this section exists · How to use it</summary><p>{guides[tab]||"Explore the resources in this section and open original sources for more information."}</p><p className="muted">Morning and evening editions: collection is scheduled at 06:00 and 18:00 MST (07:00 and 19:00 MDT). GitHub Actions collects and publishes updates automatically; delays are possible. This page checks for published data every five minutes while open. Code changes may also trigger publication.</p><a href="https://github.com/track001/The-Ti-Times/actions" target="_blank" rel="noreferrer">View update history</a></details>;
 }
 
@@ -1392,21 +1394,14 @@ function App() {
     learning: 4
   };
 
-  const [climbTopic,setClimbTopic] = useState('Elite ascents');
-  const climbingTopic = item => {
-    const t = item.title || '';
-    if (/routesett|route setting|hold shaping|climbing holds|climbing macros|climbing volumes|flathold|secret holds|kilter grips|crux forged|teknik handholds/i.test(t)) return 'Routesetting';
-    if (/first ascent|V1[5-8]|8C\+|9A|9c|9b\+|hardest|flash/i.test(t)) return 'Elite ascents';
-    if (/Colorado|South Platte|Front Range|Boulder|Denver|Fort Collins/i.test(t)) return 'Front Range events';
-    if (/world cup|championship|finals|competition|olympic/i.test(t)) return 'Competition highlights';
-    return null;
-  };
-  const filtered = feed
+  const [climbTopic,setClimbTopic] = useState(combinedClimbs);
+  const climbSections = climbingSections(tab==='Climbing' ? feed.filter(item=>item.category==='Climbing') : [],climbTopic,true);
+  const filtered = (tab==='Climbing'?climbSections.articles:feed)
     .filter(item =>
       tab === 'Feed' || item.category === tab
     )
     .filter(item => item.category !== 'Climbing' || !/\b(job board|job posting|job listing|now hiring|is hiring|we are hiring|apply now|help wanted)\b|\/jobs?\//i.test((item.title||'')+' '+(item.url||'')))
-    .filter(item => tab !== 'Climbing' || climbTopic === 'All' || climbingTopic(item) === climbTopic)
+
     .filter(item =>
       priorityFilter === 'all' ||
       item.priority === priorityFilter
@@ -1464,7 +1459,7 @@ function App() {
     },
     {
       title: 'Competition climbing',
-      subtitle: 'Colorado Front Range events',
+      subtitle: 'Competition calendar and climbing news',
       icon: Mountain,
       target: 'Climbing'
     },
@@ -1649,7 +1644,8 @@ function App() {
               icon={Mountain}
               title="Climbing news"
             />
-            <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"12px 0"}}>{["Elite ascents","Competition highlights","Front Range events","Routesetting"].map(t=><button key={t} aria-pressed={climbTopic===t} style={{border:"1px solid "+(climbTopic===t?"#e8bc69":"#8886"),color:climbTopic===t?"#e8bc69":undefined,padding:"8px 12px",borderRadius:8}} onClick={()=>{setClimbTopic(t);setVisibleCount(10)}}>{t}</button>)}</div><ClimbingReference topic={climbTopic}/>{climbTopic==="Routesetting"&&<section className="panel"><h3>Professional routesetting</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{[['Clinics & certification','#e8bc69',[['USA Climbing clinic schedule','https://usaclimbing.org/community/routesetters/routesetting-clinics/'],['USAC development resources','https://usaclimbing.org/community/routesetters/routesetting-resources/'],['Commercial and paid clinics','https://www.google.com/search?q=commercial+routesetting+clinic+workshop+climbing+gym']]],['Movement & setting education','#83b58b',[['Bold Climbing','https://www.google.com/search?q=Bold+Climbing+routesetting'],['Impact Routesetting','https://www.google.com/search?q=Impact+Routesetting'],['Thread Climbing','https://www.google.com/search?q=Thread+Climbing+routesetting'],['World Cup setting','https://www.google.com/search?q=IFSC+World+Climbing+routesetting']]],['Hold identification & materials','#87adce',[['My Climbing Hold Atlas','https://track001.github.io/climbing-hold-atlas/'],['Hold brand catalogs','https://www.google.com/search?q=climbing+hold+brand+catalog+shapes'],['New hold lines and materials','https://www.google.com/search?q=climbing+holds+new+shapes+polyurethane+fiberglass+recycled']]]].map(([name,color,links])=><article key={name} style={{border:'1px solid '+color+'66',padding:14,borderRadius:10}}><h4 style={{color}}>{name}</h4>{links.map(([n,u])=><p key={n}><a href={u} target="_blank" rel="noreferrer">{n}</a></p>)}</article>)}</div><h4>Hold identification checklist</h4><p>Compare manufacturer logo, molded identifiers, profile, texture, attachment type, and catalog photos. Distinguish PU, polyester, fiberglass shells, and wooden volumes using manufacturer specifications rather than appearance alone.</p><p className="muted">Clinic discovery links are not confirmed registration listings. Check dates, fees, prerequisites, and availability with the organizer.</p></section>}
+            <ClimbingTopics sections={climbSections} choose={t=>{setClimbTopic(t);setVisibleCount(10);setQuery('');setPriorityFilter('all')}}/>
+            <ClimbingReference topic={climbSections.active}/>{climbSections.active==="Routesetting"&&<section className="panel"><h3>Professional routesetting</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:12}}>{[['Clinics & certification','#e8bc69',[['USA Climbing clinic schedule','https://usaclimbing.org/community/routesetters/routesetting-clinics/'],['USAC development resources','https://usaclimbing.org/community/routesetters/routesetting-resources/'],['Commercial and paid clinics','https://www.google.com/search?q=commercial+routesetting+clinic+workshop+climbing+gym']]],['Movement & setting education','#83b58b',[['Bold Climbing','https://www.google.com/search?q=Bold+Climbing+routesetting'],['Impact Routesetting','https://www.google.com/search?q=Impact+Routesetting'],['Thread Climbing','https://www.google.com/search?q=Thread+Climbing+routesetting'],['World Cup setting','https://www.google.com/search?q=IFSC+World+Climbing+routesetting']]],['Hold identification & materials','#87adce',[['My Climbing Hold Atlas','https://track001.github.io/climbing-hold-atlas/'],['Hold brand catalogs','https://www.google.com/search?q=climbing+hold+brand+catalog+shapes'],['New hold lines and materials','https://www.google.com/search?q=climbing+holds+new+shapes+polyurethane+fiberglass+recycled']]]].map(([name,color,links])=><article key={name} style={{border:'1px solid '+color+'66',padding:14,borderRadius:10}}><h4 style={{color}}>{name}</h4>{links.map(([n,u])=><p key={n}><a href={u} target="_blank" rel="noreferrer">{n}</a></p>)}</article>)}</div><h4>Hold identification checklist</h4><p>Compare manufacturer logo, molded identifiers, profile, texture, attachment type, and catalog photos. Distinguish PU, polyester, fiberglass shells, and wooden volumes using manufacturer specifications rather than appearance alone.</p><p className="muted">Clinic discovery links are not confirmed registration listings. Check dates, fees, prerequisites, and availability with the organizer.</p></section>}
           </>
         )}
 
