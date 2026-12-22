@@ -27,3 +27,14 @@ test('disaster recovery disclosure distinguishes preparation from verified resto
  for(const term of ['id="recovery"','not yet activated or restoration-tested','30-day retention','separate approval','In plain language'])assert.ok(html.includes(term),term);
  for(const term of ['activation pending','No production export or recovery drill has been verified yet','AES-256-GCM','SHA-256','Never test a real first-login flow'])assert.ok(overview.includes(term),term);
 })
+
+test('both explanations distinguish a household from document-only access',()=>{
+ const html=readFileSync('public/privacy.html','utf8')
+ const overview=readFileSync('src/SecurityOverview.jsx','utf8')
+ assert.ok(html.includes('Travel document only.'))
+ assert.ok(html.includes('Both people must accept'))
+ assert.doesNotMatch(html,/limited dining or competition role|authorized calendar viewer/i)
+ assert.ok(overview.includes('Household isolation'))
+ assert.ok(overview.includes('Google Drive enforces document permissions'))
+ assert.ok(readFileSync('src/main.jsx','utf8').includes('"Partner sharing":["Interface","Identity","Shared records","Shared grocery list"]'))
+})
