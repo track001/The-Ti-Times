@@ -1,10 +1,35 @@
 import React,{useState} from 'react';
-import {CalendarDays,ShoppingBasket,Briefcase,BookOpen,Star,Mountain,GraduationCap,Wrench,Utensils,NotebookPen,Palette,Search,SlidersHorizontal,RotateCcw,ChevronDown,ChevronUp,Pin,LayoutGrid} from 'lucide-react';
+import {KeyRound,CalendarDays,ShoppingBasket,Briefcase,BookOpen,Star,Mountain,GraduationCap,Wrench,Utensils,NotebookPen,Palette,Search,SlidersHorizontal,RotateCcw,ChevronDown,ChevronUp,Pin,LayoutGrid} from 'lucide-react';
 import {accountStorage,getAccountSnapshot} from './accountStorage.js';
 import './deskOrganizer.css';
-const styles={calendar:[CalendarDays,'#c1b5ef'],grocery:[ShoppingBasket,'#9acfb6'],career:[Briefcase,'#e1b38b'],job:[Briefcase,'#e1b38b'],reading:[BookOpen,'#9fc8e8'],article:[Star,'#edcf85'],competition:[Mountain,'#a5c9a1'],learning:[GraduationCap,'#bcb4ed'],toolbelt:[Wrench,'#a5cce4'],dining:[Utensils,'#e3afaf'],restaurant:[Utensils,'#e3afaf'],journal:[NotebookPen,'#e9b1c8'],verses:[BookOpen,'#d5c18c'],art:[Palette,'#c0addd']};
+const styles={passwords:[KeyRound,'#bdddff'],calendar:[CalendarDays,'#c1b5ef'],grocery:[ShoppingBasket,'#9acfb6'],career:[Briefcase,'#e1b38b'],job:[Briefcase,'#e1b38b'],reading:[BookOpen,'#9fc8e8'],article:[Star,'#edcf85'],competition:[Mountain,'#a5c9a1'],learning:[GraduationCap,'#bcb4ed'],toolbelt:[Wrench,'#a5cce4'],dining:[Utensils,'#e3afaf'],restaurant:[Utensils,'#e3afaf'],journal:[NotebookPen,'#e9b1c8'],verses:[BookOpen,'#d5c18c'],art:[Palette,'#c0addd']};
 function tileFor(section){const name=(section.id+' '+section.title).toLowerCase(),key=Object.keys(styles).find(k=>section.id===k)||Object.keys(styles).find(k=>name.includes(k));return styles[key]||[LayoutGrid,'#bdc8d8']}
-export default function DeskOrganizer({storageKey,sections,children}){
+function PasswordBank(){
+ const linkProps={target:'_blank',rel:'noopener noreferrer'};
+ return <div style={{background:'radial-gradient(ellipse at top right,#274261,transparent 65%),var(--desk-base)',color:'#f5f7ff',borderRadius:16,padding:'clamp(16px,3vw,28px)',marginTop:8,fontSize:'0.94rem',lineHeight:1.55}}>
+   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:16}}>
+     <div style={{flex:'1 1 260px'}}>
+       <strong style={{color:'#bbdcff',fontSize:'1.15rem'}}>Your Bitwarden vault</strong>
+       <div>Save logins in your personal vault to keep them private. This newspaper never reads or syncs your passwords.</div>
+     </div>
+     <a {...linkProps} href="https://vault.bitwarden.com/" style={{background:'#bdddff',color:'#102842',borderRadius:24,padding:'11px 19px',fontWeight:700,textDecoration:'none'}}>Open Bitwarden</a>
+   </div>
+   <div style={{margin:'14px 0',fontSize:'0.86rem',color:'#d4e3f5'}}>Bitwarden opens in a new tab. Check which account is active. Lock Bitwarden separately when you leave My Desk.</div>
+   <details>
+     <summary style={{cursor:'pointer',fontWeight:650,color:'#bbdcff'}}>Set up free sharing for two</summary>
+     <ol style={{paddingLeft:22}}>
+       <li>Each person creates a free Bitwarden account in the same server region. Use separate master passwords.</li>
+       <li>One person creates a free two-person shared vault and invites the other. Accept the invitation, then have the owner verify and confirm the member.</li>
+       <li>To share one login, select that item in Bitwarden and move it to a shared folder you both can access. This transfers ownership to the shared vault. Other personal logins stay private.</li>
+     </ol>
+     <a {...linkProps} href="https://bitwarden.com/help/sharing/" style={{color:'#bbdcff',textDecoration:'underline'}}>Bitwarden sharing guide</a>
+   </details>
+ </div>
+}
+export default function DeskOrganizer({storageKey,sections:deskSections,children}){
+ const sections=getAccountSnapshot().user?.id
+   ? [...deskSections,{id:'passwords',title:'Password Bank',keywords:'bitwarden vault passwords login credentials shared security',content:<PasswordBank/>}]
+   : deskSections;
  const ids=sections.map(s=>s.id),[layout,setLayout]=useState(()=>{try{return JSON.parse(accountStorage.getItem(storageKey)||'{}')||{}}catch{return{}}}),[query,setQuery]=useState(''),[editing,setEditing]=useState(false),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);
  const order=[...new Set([...(Array.isArray(layout.order)?layout.order:[]).filter(k=>ids.includes(k)),...ids])],closed=Array.isArray(layout.closed)?layout.closed:[],q=query.trim().toLowerCase(),matches=s=>!q||[s.title,s.keywords,s.searchText].join(' ').toLowerCase().includes(q);
  async function save(next){if(busy)return;const previous=layout;setLayout(next);setBusy(true);const owner=getAccountSnapshot().user?.id;setStatus('Saving layout…');try{const ok=await accountStorage.setItem(storageKey,JSON.stringify(next));if(getAccountSnapshot().user?.id===owner){if(!ok)setLayout(previous);setStatus(ok?'Layout saved to your account.':'Layout could not be saved. Retry or reset.')}}finally{setBusy(false)}}
