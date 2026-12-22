@@ -56,5 +56,55 @@ class BackupTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError,"Storage objects"):
                     backup()
 
+    def test_mock_snapshot_packaging_is_encrypted_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)/"out"
+            env = {"BACKUP_PRIVATE_RUNNER":"true","PGHOST":"fixture","PGUSER":"fixture","PGPASSWORD":"fixture",
+                   "BACKUP_PUBLIC_KEY":self.pub,"BACKUP_KEY_FINGERPRINT":self.fp,"BACKUP_OUTPUT":str(output)}
+            def fake(args, **kwargs):
+                if args[0] == "psql":
+                    self.assertEqual(kwargs["env"]["PGSSLMODE"],"verify-full")
+                    self.assertIn("read_only=on",kwargs["env"]["PGOPTIONS"])
+                    return b"0"
+                if args[0] == "pg_dump":
+                    Path(args[-1]).write_bytes(b"fake archive")
+                    return b""
+                if args[0] == "pg_restore":
+                    return b"TABLE DATA fixture"
+                return run(args, **kwargs)
+            with patch.dict(os.environ,env,clear=True), patch("backup.run",side_effect=fake):
+                backup()
+            self.assertEqual({p.name for p in output.iterdir()},{"newspaper.dump.cms","SHA256SUMS"})
+            self.assertEqual(self.decrypt(output/"newspaper.dump.cms"),b"fake archive")
+            self.assertTrue((output/"SHA256SUMS").read_text().startswith(digest(output/"newspaper.dump.cms")))
+    def test_dump_failure_does_not_create_artifact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)/"out"
+            env = {"BACKUP_PRIVATE_RUNNER":"true","PGHOST":"fixture","PGUSER":"fixture","PGPASSWORD":"fixture",
+                   "BACKUP_PUBLIC_KEY":self.pub,"BACKUP_KEY_FINGERPRINT":self.fp,"BACKUP_OUTPUT":str(output)}
+            with patch.dict(os.environ,env,clear=True), patch("backup.run",side_effect=[b"0",RuntimeError("fixture dump failure")]):
+                with self.assertRaises(RuntimeError):
+                    backup()
+            self.assertEqual(list(output.iterdir()),[])
+    def test_storage_change_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)/"out"
+            env = {"BACKUP_PRIVATE_RUNNER":"true","PGHOST":"fixture","PGUSER":"fixture","PGPASSWORD":"fixture",
+                   "BACKUP_PUBLIC_KEY":self.pub,"BACKUP_KEY_FINGERPRINT":self.fp,"BACKUP_OUTPUT":str(output)}
+            counts=iter([b"0",b"1"])
+            def fake(args, **kwargs):
+                if args[0] == "psql":
+                    return next(counts)
+                if args[0] == "pg_dump":
+                    Path(args[-1]).write_bytes(b"fake archive")
+                    return b""
+                if args[0] == "pg_restore":
+                    return b"TABLE DATA fixture"
+                return run(args, **kwargs)
+            with patch.dict(os.environ,env,clear=True), patch("backup.run",side_effect=fake):
+                with self.assertRaisesRegex(RuntimeError,"Storage objects appeared"):
+                    backup()
+            self.assertEqual(list(output.iterdir()),[])
+
 if __name__ == "__main__":
     unittest.main()
