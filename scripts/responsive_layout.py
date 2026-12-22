@@ -1183,6 +1183,7 @@ def check_meadow_phone(browser,url,width):
         expect(field).to_have_attribute("data-transfer","place",timeout=6000)
         assert field.evaluate("""el=>el.querySelector('.betta-table').getBoundingClientRect().left>=el.querySelector('.meadow-bench').getBoundingClientRect().right-1""")
         expect(field).not_to_have_attribute("data-scene","handoff")
+        assert field.evaluate("""e=>Math.abs(e.querySelector('.betta-table').getBoundingClientRect().top-e.querySelector('.winter-bowl').getBoundingClientRect().bottom)<1""")
         expect(field.locator(".meadow-betta-jump,.meadow-fish")).to_have_count(0)
         expect(field.locator(".meadow-grass")).to_have_count(0)
         expect(field.locator(".rain-puddle")).not_to_be_visible()
@@ -1192,7 +1193,7 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".winter-bowl")).to_have_count(0,timeout=6500)
         push=field.get_by_role("button",name="Pushie")
         push.tap()
-        speech=field.locator(".toy-speech")
+        speech=field.locator(".toy-speech").first
         expect(speech).to_have_text("i love you.")
         expect(speech).to_have_css("animation-iteration-count","3")
         def pose(ms,selector):
@@ -1200,10 +1201,13 @@ def check_meadow_phone(browser,url,width):
             p.wait_for_timeout(65)
             assert field.locator(selector).evaluate("el=>Number(getComputedStyle(el).opacity)>.8"),selector
         for ms in [2550,4750,6950]:
-            pose(ms,".toy-speech")
+            pose(ms,".toy-speech:not(.toy-reply)")
         pose(9200,".toy-tears")
         pose(12200,".cheek-kiss")
-        pose(14100,".toy-kiss")
+        pose(13500,".pat-paw")
+        pose(14200,".pat-paw")
+        pose(15200,".toy-reply")
+        expect(field.locator(".toy-reply")).to_have_text("i love you.")
         field.evaluate("el=>el.getAnimations({subtree:true}).forEach(a=>a.play())")
         push.tap()
         expect(field.locator(".voice-toy")).to_have_count(0)
@@ -1211,6 +1215,7 @@ def check_meadow_phone(browser,url,width):
         nap=field.get_by_role("checkbox",name="Nap Time")
         nap.check()
         expect(field.locator(".dreams i")).to_have_count(6)
+        expect(field.locator(".quilt-pair image")).to_have_count(2)
         expect(field.locator(".heated-bed")).to_be_visible()
         expect(skip).to_be_disabled()
         weather.select_option("clear")
@@ -1219,6 +1224,7 @@ def check_meadow_phone(browser,url,width):
         nap.uncheck()
         expect(field.locator(".buddy-bag")).to_have_count(2)
         for i in range(17):
+            expect(field.locator(".dog-flower")).to_have_count(0)
             if field.get_attribute("data-scene")=="camp":
                 expect(field.locator(".mug-lift")).to_be_visible()
                 expect(field.locator(".heated-bed")).to_be_visible()

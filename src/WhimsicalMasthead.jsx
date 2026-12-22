@@ -1,3 +1,4 @@
+import quiltArt from './quiltArt.js'
 import Howie from './Howie.jsx';
 import Picnic from './Picnic.jsx';
 import Bench from './Bench.jsx';
@@ -118,9 +119,41 @@ function LeafUmbrella(){
  <ellipse cx="92" cy="15" rx="6" ry="4" fill="#d6f4ce" stroke="#acc990" strokeWidth="1.5"/>
  </svg>
 }
+function QuiltPair(){
+ return <div className="pond-camp quilt-pair" role="img" aria-label="The puppies are tucked in under white quilts">
+ {[0,1].map(i=><div key={i} className="bedroll">
+  <svg viewBox={i?'270 111 190 250':'78 111 190 250'}>
+   <clipPath id={'quilt-'+i}><path d={i?
+    'M285 153Q291 122 312 132L330 140Q357 127 378 137Q378 108 410 133L417 145Q442 148 435 213Q453 232 449 257Q468 295 447 329Q445 362 416 351Q371 349 300 334Q272 334 277 308Q265 281 279 247Q277 235 284 225Q262 167 285 153Z':
+    'M94 152Q92 109 131 118L158 132Q192 130 202 138Q212 106 236 132L241 150Q258 155 249 218Q262 232 255 257Q274 300 252 332Q248 373 210 353L108 332Q80 335 87 305Q76 280 92 244Q90 231 94 224Q78 197 94 152Z'}/></clipPath>
+   <image href={quiltArt} width="578" height="384" clipPath={'url(#quilt-'+i+')'}/>
+  </svg>
+  <span className="dreams" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
+ </div>)}
+ </div>
+}
+function SeatedMaltese(){
+ return <div className="seated-maltese">
+ <svg className="seated-body" viewBox="0 0 100 114" fill="#fffdfc" stroke="#161419" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+  <defs><radialGradient id="soft-light"><stop stopColor="#fff1c8"/><stop offset="1" stopColor="#d6d9e3"/></radialGradient></defs>
+  <path fill="url(#soft-light)" stroke="none" d="M12 57Q-8 39 7 21Q21 5 45 7Q61 2 84 22Q107 48 83 61Q89 77 83 83Q97 104 66 109L13 109Q-1 100 9 86Q-1 69 12 57Z"/>
+  <path fill="none" d="M10 57Q-6 45 4 27M8 21Q20 8 31 8M35 8Q41 5 46 8M51 7Q64 4 77 17M81 21Q103 44 86 56M82 39Q92 54 79 62M10 43Q7 55 16 60M11 63Q6 70 10 82M79 67Q87 74 83 82M84 87Q94 103 67 109M62 110Q57 112 54 109M10 87Q0 107 20 110Q43 114 48 108Q52 98 45 99"/>
+  <path d="M13 58Q41 66 80 58" stroke="#89c5ef" fill="none"/>
+  <g className="toy-tears" stroke="none">
+   <path d="M31 40Q27 52 27 68M61 40Q66 53 65 68" stroke="#87baf0" strokeWidth="3.3" fill="none"/>
+   <circle cx="31" cy="40" r="1.2"/><circle cx="61" cy="40" r="1.2"/>
+  </g>
+  <g fill="#151217" stroke="none"><ellipse cx="46" cy="38" rx="3.6" ry="2.1"/><g className="toy-dots"><circle cx="30" cy="37" r="2"/><circle cx="62" cy="37" r="2"/></g></g>
+  <path className="sad-eyes" fill="none" d="M26 39Q33 38 34 35M58 35Q59 38 66 39"/>
+  <path fill="none" d="M46 39V45"/><path className="soft-frown" d="M35 45 Q41 50 46 45 Q51 50 57 45" fill="none"/>
+ </svg>
+ <VoiceToy/>
+ </div>
+}
+
 function VoiceToy(){
  return <div className="voice-toy">
-  <span className="toy-speech">i love you.</span>
+  <span className="toy-speech">i love you.</span><span className="toy-speech toy-reply">i love you.</span>
   <svg viewBox="0 0 64 46" stroke="#291d19" strokeWidth="2.7" strokeLinejoin="round" strokeLinecap="round">
    <g className="toy-stuffing" fill="#edd1a0">
     <path d="M16 20C4 18 5 6 16 7Q20 6 24 4Q33 0 41 5Q45 5 49 7C61 6 60 21 49 20L48 33Q54 44 40 42L38 39H25Q18 48 15 39Z"/>
@@ -143,6 +176,7 @@ function Crossbody({white}){
  </svg>
 }
 function TuckedIn({nap}){
+ if(nap)return <QuiltPair/>
  return <div className="pond-camp" role="img" aria-label={nap?'The puppies are asleep under white quilts':'The Maltese sips from a red mug beside the Retriever in the snow'}>
  {[false,true].map(white=>{
  const fur=white?'#fff':'#e7cda1',bag=nap?'#fff':white?'#fff1ab':'#f5a45d'
@@ -235,17 +269,12 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
    {summer&&!rain&&<span className="dog-summer-visor"/>}{scene==='icecream'&&<span className="dog-icecream"><i/><b/></span>}
    {variant==='honey'&&scene==='gift'&&<span className="dog-flower"><i/><b/></span>}
    <Crossbody white={variant==="snow"}/>
-   {scene==='pushie'&&variant==='snow'&&<VoiceToy/>}
-   {scene==='pushie'&&variant==='honey'&&<><i className="comfort-kiss cheek-kiss">♥</i><i className="comfort-kiss toy-kiss">♥</i></>}
+   {scene==='pushie'&&variant==='snow'&&<SeatedMaltese/>}
+   {scene==='pushie'&&variant==='honey'&&<><i className="comfort-kiss cheek-kiss">♥</i><svg className="pat-paw" viewBox="0 0 88 104"><path d="M16 56Q5 49 -15 45C-30 41 -31 55 -18 58Q-2 60 13 70" stroke="#181414" strokeWidth="3.4" fill="var(--fur)" strokeLinecap="round"/></svg></>}
    <span className="dog-head">
     <ParkPortrait white={variant==='snow'}/>{(winter||fall)&&!rain&&<span className="dog-winter-scarf"/>}
     {winter&&!rain&&<span className="dog-beanie"/>}{rain&&<RainShell hood/>}
     <span className="dog-face">
-     {scene==='pushie'&&variant==='snow'&&<svg className="toy-tears" viewBox="0 0 42 32" fill="none" strokeLinecap="round" strokeWidth="2.6">
-       <path d="M12 6Q7 14 7 27M30 6Q35 14 35 27" stroke="#8dbce2"/>
-       <path d="M7 6Q11 6 14 2M28 2Q31 6 35 6M21 10v6L14 20M21 16L28 20" stroke="#21191a"/>
-       <ellipse cx="21" cy="10" rx="3.3" ry="2.1" fill="#21191a"/>
-     </svg>}
     {variant==='honey'&&scene==='eat'&&<><i className="cream-dot"/><i className="wipe-tissue"/></>}
     {variant==='snow'&&scene==='gift'&&<i className="kiss-mark">♥</i>}
      <i className="dog-eye dog-eye-left"/><i className="dog-eye dog-eye-right"/>
@@ -268,7 +297,7 @@ function RainPlay(){return <div className="meadow-rain-props" aria-hidden="true"
 export function SheepProcession({effects=[]}){
  const m=useMeadowWeather(),rain=m.condition==='rain';
  const pair=(name, duration=7000,x=[.34,.44])=>({name,x,duration,walk:950});
- const scenes=[pair(rain?'rainplay':'run',rain?21500:9000,[.25,.34]),pair('hug'),pair('squish',8500),pair('catch',7500),pair('balance',8500),pair(m.frozen?'ice':'ducks',8000,m.frozen?[.78,.88]:[.57,.64]),pair(m.frozen?'build':'fish',9000,[.55,.64]),pair('gift'),pair(rain?'rainhold':'sun',rain?14000:8000),pair('breeze',6500),pair('carry'),pair('bench'),m.condition==='snow'?pair('camp',16500):pair('rest',14000),pair('chess',23000),pair('rest',13000),pair('readcube',17300),pair('rest',12000)];
+ const scenes=[pair(rain?'rainplay':'run',rain?21500:9000,[.25,.34]),pair('hug'),pair('squish',8500),pair('catch',7500),pair('balance',8500),pair(m.frozen?'ice':'ducks',8000,m.frozen?[.78,.88]:[.57,.64]),pair(m.frozen?'build':'fish',9000,[.55,.64]),pair(m.flowers?'gift':'breeze'),pair(rain?'rainhold':'sun',rain?14000:8000),pair('breeze',6500),pair('carry'),pair('bench'),m.condition==='snow'?pair('camp',16500):pair('rest',14000),pair('chess',23000),pair('rest',13000),pair('readcube',17300),pair('rest',12000)];
  const [transfer,stage]=useState(null),[pushie,hugToy]=useState(false)
  const lastIce=useRef(m.frozen),cancelTrip=useRef(()=>{})
  const [nap,sleep]=useState(false)
@@ -310,7 +339,7 @@ export function SheepProcession({effects=[]}){
   if(streak.current||Math.random()<.68){feed(v=>v==='honey'?'snow':'honey');streak.current=0}
   else streak.current++
  }},[current.name])
- const status={pushie:'The plush says i love you three times. The Retriever returns to kiss the Maltese and her toy.',handoff:m.frozen?'Bringing the bettas to their warm bowl':'Returning the bettas to open water',rainhold:'Howie asks to warm up inside the white puppy’s coat',chess:'Bench chess · open game',readcube:'E-reader and nine-second cube solve',run:'Two puppies running together',carry:'The white puppy carries her pink squishy duck',squish:'The puppies squeeze the pink duck together',catch:'The puppies toss and catch their pink duck',balance:'The puppies balance their pink duck on each other’s heads and laugh',gift:'The apricot puppy picks a flower for the white puppy',hug:'The puppies hug',rest:'The puppies rest together',approach:'The puppies approach their '+treatNames[kind],eat:'The puppies share '+treatNames[kind],bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks from the shore',ice:'The puppies watch ducks from the frozen pond',fish:'The puppies watch the betta fish swim',sun:'The puppies point at the sky',breeze:'The puppies shiver in the breeze',rainplay:'The apricot puppy holds a large green leaf over the white puppy as she splashes in a puddle'}[current.name];
+ const status={pushie:'Three squeezes, a cheek kiss and two pats. The toy says i love you once more.',handoff:m.frozen?'Bringing the bettas to their warm bowl':'Returning the bettas to open water',rainhold:'Howie asks to warm up inside the white puppy’s coat',chess:'Bench chess · open game',readcube:'E-reader and nine-second cube solve',run:'Two puppies running together',carry:'The white puppy carries her pink squishy duck',squish:'The puppies squeeze the pink duck together',catch:'The puppies toss and catch their pink duck',balance:'The puppies balance their pink duck on each other’s heads and laugh',gift:'The apricot puppy picks a flower for the white puppy',hug:'The puppies hug',rest:'The puppies rest together',approach:'The puppies approach their '+treatNames[kind],eat:'The puppies share '+treatNames[kind],bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks from the shore',ice:'The puppies watch ducks from the frozen pond',fish:'The puppies watch the betta fish swim',sun:'The puppies point at the sky',breeze:'The puppies shiver in the breeze',rainplay:'The apricot puppy holds a large green leaf over the white puppy as she splashes in a puddle'}[current.name];
  return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-transfer={transfer} data-feeder={feeder} data-mate={solved&&current.name==="chess"} data-solved={solved&&current.name==='readcube'} data-snack={treat==='eat'?kind:-1} data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} style={{'--twilight-depth':m.twilightDepth}} role="region" aria-label="Animated Maltese meadow">
   {solved&&current.name==='chess'&&<span className="mate-heart" aria-hidden="true">♥</span>}
   <MeadowBackdrop transfer={transfer} m={m} scene={current.name}/>
