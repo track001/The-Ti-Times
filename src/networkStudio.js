@@ -55,6 +55,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=t=>`<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${types[t][5]}"/></svg>`
 const storage='ti-topology-v1'
 const style=`
+#missionStatus{overflow-wrap:anywhere}
+#missionPanel{margin:14px 0;background:#ffffff05;border:1px solid #ffffff24;border-radius:16px;padding:10px 14px;min-width:0}
+#missionPanel>summary{font:21px Georgia;color:#ffbbcb}
+#mission .row{margin:9px 0;overflow-wrap:anywhere}
+#mission button{overflow-wrap:anywhere}
+.mview{overflow:auto;max-height:440px;border-radius:15px;background:#101322;margin:12px 0}
+.mgrid{display:grid;grid-template-columns:repeat(5,154px);gap:46px;width:max-content;padding:15px;position:relative}
+.mgrid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mc{display:grid;gap:5px;text-align:left;width:100%;margin-top:12px;border-color:var(--tone);color:var(--tone);min-height:77px;background:#202337}
+.mc span{font-size:12px}
+.mc[aria-pressed=true]{box-shadow:0 0 16px #b998fb55;background:#373451}
+.medit{background:#ffffff06;border-radius:14px;padding:12px}
+.medit label{min-width:0;max-width:100%}
+.medit input{flex:1 1 185px}
+
 :host{display:block;min-width:0;margin:18px 0;color:#f4f4ff;font:14px/1.5 system-ui;container-type:inline-size;color-scheme:dark}
 *{box-sizing:border-box} [hidden]{display:none!important}
 section{background:radial-gradient(ellipse at 80% 0%,#41274188,transparent 45%),#141622;border-radius:24px;padding:20px;border:1px solid #ffffff20}
@@ -104,13 +119,14 @@ class NetworkStudio extends HTMLElement{
  <p>Drag a device onto the grid or tap to add it. Select a device to explore how it works.</p>
  <div class="tray">${types.map(([name],i)=>`<button data-add="${i}" aria-label="Add ${name}" style="--ink:${palette[i]}">${icon(i)}${name}</button>`).join('')}</div>
  <div class="tools"><button id="wire">Connect</button><button id="fault">Try an outage</button><button id="fix">Repair all</button><span class="muted" id="count"></span></div>
- <div class="hint" role="status"></div>
+ <div class="hint" role="status"></div><div id="missionStatus" role="status"></div>
  <div class="main"><div class="stage">
  <div class="board" aria-label="Topology canvas"></div>
  <div class="run"><label>From<select id="from"></select></label><label>To<select id="to"></select></label><button class="primary" id="send">Send packet</button><button id="step">Step</button></div>
  <div class="log" aria-live="polite"></div>
  <details><summary>Connections and link controls</summary><div class="row" id="links"></div></details>
  </div><aside></aside></div>
+ <details id="missionPanel"><summary>Mission lab · Decomposition and dependency map</summary><div id="mission"></div></details>
  <footer><span id="storage"></span> Use fictional labels only. This model follows the fewest working links. It assumes compatible addressing and preconfigured forwarding. Real paths also depend on routing tables, VLANs, and policy. No real traffic is sent.</footer>
  </section>`
  const board=$('.board'),aside=$('aside'),hint=$('.hint')
@@ -130,7 +146,161 @@ class NetworkStudio extends HTMLElement{
   const g=JSON.parse(localStorage.getItem(storage))
   if(g&&Array.isArray(g.nodes)&&Array.isArray(g.links)&&g.nodes.every(n=>Number.isInteger(n.id)&&types[n.t]&&palette.includes(n.color)&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&typeof n.name==='string')&&g.links.every(l=>g.nodes.some(n=>n.id===l.a)&&g.nodes.some(n=>n.id===l.b)&&l.id===edgeKey(l.a,l.b)))graph=g
  }catch{}
+ if(graph.mission){
+  const m=graph.mission
+  if(!Array.isArray(m)||m[0]?.k!==0||new Set(m.map(n=>n?.id)).size!==m.length||
+    !m.every(n=>Number.isSafeInteger(n?.id)&&Number.isInteger(n.k)&&n.k>=0&&n.k<=4&&typeof n.name==='string'&&Array.isArray(n.deps)&&n.deps.every(id=>m.some(x=>x?.id===id&&x.k===n.k+1))))delete graph.mission
+ }
  selected=graph.nodes[0]?.id
+ // Mission dependencies are stored with the topology so Undo restores both together.
+ const lab=$('#mission')
+ let focusId=1
+ const levels=['Mission','Thread','Task','Service','Path']
+ function exercise(){
+  const row=(id,k,name,deps=[],extra={})=>({id,k,name,deps,...extra})
+  return [
+   row(1,0,'Publish the Aurora sky bulletin',[2,3]),
+   row(2,1,'Prepare forecast',[4,5]),row(3,1,'Notify readers',[6]),
+   row(4,2,'Locate the archive',[7]),row(5,2,'Read sky imagery',[8]),
+   row(6,2,'Post the bulletin',[7,8]),
+   row(7,3,'Name lookup',[9]),row(8,3,'Archive access',[10]),
+   row(9,4,'Resolve archive name',[],{a:1,b:6}),row(10,4,'Reach archive',[],{a:1,b:5})
+  ]
+ }
+ function mapMission(){
+  const list=graph.mission||[]
+  const find=id=>list.find(n=>n.id===id)
+  const active=find(focusId)||list[0]
+  const intro='<p>Fictional practice only. One mission per topology. Starting another example, mission, or network replaces the current map. Use Undo for edits, including resets.</p>'
+  const start='<button data-m="example">Aurora example</button><button data-m="new">Blank mission</button>'
+  const summary=$('#missionStatus')
+  summary.textContent=''
+  if(!active){
+   lab.innerHTML=intro+'<p>Build a mission from threads, ordered tasks, supporting services, and network paths. Aurora uses the starter laptop, DNS server, and web server. You can reassign each path.</p><div class="row">'+start+'</div>'
+   return
+  }
+  focusId=active.id
+  const state=new Map(),routes=new Map()
+  for(const n of [...list].sort((a,b)=>b.k-a.k)){
+   if(n.k===4){
+    const steps=trace({...graph,from:n.a,to:n.b})
+    routes.set(n,steps)
+    state.set(n,!steps.length?'Unmapped':steps.at(-1).error?'Blocked':'Ready')
+   }else{
+    const flags=n.deps.map(id=>state.get(find(id)))
+    const decisive=n.any?'Ready':'Blocked'
+    state.set(n,flags.includes(decisive)?decisive:!flags.length||flags.includes('Unmapped')?'Unmapped':n.any?'Blocked':'Ready')
+   }
+  }
+  const color={Ready:'#7fe7d6',Blocked:'#ff9eb0',Unmapped:'#ffd180'}
+  summary.style.color=color[state.get(list[0])]
+  summary.textContent='Mission · '+state.get(list[0])+' · '+list.filter(n=>list[0].deps.includes(n.id)).map(n=>n.name+' ('+state.get(n)+')').join(', ')
+  const related=new Set([active.id])
+  function walk(n,up){
+   for(const x of list)if(!related.has(x.id)&&(up?x.deps.includes(n.id):n.deps.includes(x.id))){
+    related.add(x.id);walk(x,up)
+   }
+  }
+  walk(active,true);walk(active,false)
+  const btn=(action,title,id='',attrs='')=>`<button data-m="${action}" data-ref="${id}" ${attrs}>${title}</button>`
+  const columns=levels.map((_,k)=>list.filter(n=>n.k===k))
+  const cards=columns.map((col,k)=>`<div><small>${levels[k]}</small>${col.map(n=>btn('pick',
+    `<strong>${esc(n.name)}</strong><span style="color:${color[state.get(n)]}">${state.get(n)}${k===4?'':n.any?' · Any':' · All'}</span>`,
+    n.id,`class="mc" aria-pressed="${n===active}" style="--tone:${palette[k]};opacity:${related.has(n.id)?1:.63}"`)).join('')}</div>`).join('')
+  const options=id=>'<option value="">Choose device</option>'+graph.nodes.map(n=>`<option value="${n.id}" ${n.id===id?'selected':''}>${label(n.id)}</option>`).join('')
+  const a=active,steps=routes.get(a)
+  const children=a.deps.map(find)
+  const candidates=list.filter(x=>x.k===a.k+1&&!children.includes(x))
+  const parents=list.filter(x=>x.deps.includes(a.id))
+  const controls=steps?`
+   <div class="row"><label>From<select data-end="a">${options(a.a)}</select></label><label>To<select data-end="b">${options(a.b)}</select></label>
+   ${btn('trace','Show in network', '',steps.length?'':'disabled')}</div>
+   <p>${steps.length?steps.map(s=>label(s.id)).join(' / '):'Choose two different devices.'} ${esc(steps.at(-1)?.error||'')}</p>`:`
+   <div class="row"><label>Requires <select id="rule"><option>All</option><option ${a.any?'selected':''}>Any</option></select></label>
+   ${btn('add','Add '+levels[a.k+1].toLowerCase())}
+   ${candidates.length?`<select aria-label="Link existing dependency" id="reuse"><option value="">Link existing…</option>${candidates.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>`:''}</div>
+   ${children.map((x,i)=>`<div class="row">${btn('pick',(i+1)+'. '+esc(x.name),x.id)}${i?btn('earlier','Move earlier',x.id):''}${btn('unlink','Unlink',x.id)}</div>`).join('')}
+   ${children.length?'':'<p>Add or link a dependency to complete this branch.</p>'}`
+  const old=lab.querySelector('.mview')
+  const left=old?.scrollLeft||0,top=old?.scrollTop||0
+  lab.innerHTML=intro+`
+   <div class="row"><strong style="color:${color[state.get(list[0])]}">Mission · ${state.get(list[0])}</strong>${start}</div>
+   <p>Select a card to highlight what it supports and what it needs. Scroll across to follow the lines. Numbers below show the planned order. Availability reflects dependencies only.</p>
+   <div class="mview" tabindex="0" aria-label="Mission dependency map"><div class="mgrid"><svg aria-hidden="true"></svg>${cards}</div></div>
+   <div class="medit"><small>Editing ${levels[a.k]}</small>
+   <div class="row"><input aria-label="Fictional label" maxlength="48" value="${esc(a.name)}">${a.k?btn('delete','Delete everywhere'):''}</div>
+   ${a.k?'<div class="row">Supports '+(parents.map(x=>btn('pick',esc(x.name),x.id)).join('')||'nothing yet. Select a parent and link this card.')+'</div>':''}
+   ${controls}</div>
+   <details><summary>Practice drill · Which threads share a dependency?</summary>
+   <p>With Aurora on the starter network, predict what happens if name lookup stops. Select the DNS server above and stop its service. Trace both threads, then use Repair all.</p>
+   <details><summary>Check your reasoning</summary><p>Both threads require name lookup. The archive can still be reachable by its network path while the bulletin is blocked. Try adding an alternate lookup path under Name lookup and choose Any. Only a working substitute should count.</p></details></details>`
+  const view=lab.querySelector('.mview')
+  view.scrollLeft=left;view.scrollTop=top
+  const input=lab.querySelector('input')
+  let changed=false
+  input.oninput=()=>{
+   if(!changed){snapshot();changed=true}
+   a.name=input.value.trim()||levels[a.k]
+   lab.querySelector('.mc[aria-pressed=true] strong').textContent=a.name
+   save();lines()
+  }
+  function lines(){
+   const grid=lab.querySelector('.mgrid')
+   if(!grid?.offsetWidth)return
+   const card=n=>grid.querySelector('.mc[data-ref="'+n.id+'"]')
+   grid.querySelector('svg').innerHTML=list.flatMap(n=>n.deps.map(id=>{
+    const x=find(id),b=card(n),c=card(x)
+    const l=b.offsetLeft+b.offsetWidth,r=c.offsetLeft,y=b.offsetTop+b.offsetHeight/2,z=c.offsetTop+c.offsetHeight/2
+    return `<path d="M${l} ${y} C${l+24} ${y} ${r-24} ${z} ${r} ${z}" fill="none" stroke="${color[state.get(x)]}" opacity="${related.has(id)&&related.has(n.id)?1:.22}" stroke-width="2" ${state.get(x)==='Blocked'?'stroke-dasharray="4 3"':''}/>`
+   })).join('')
+  }
+  lab.drawLines=lines
+  lines()
+ }
+ lab.onchange=e=>{
+  const a=graph.mission.find(n=>n.id===focusId),t=e.target
+  if(t.id==='rule')edit(()=>a.any=t.value==='Any','Dependency rule changed.')
+  if(t.id==='reuse'&&t.value)edit(()=>a.deps.push(+t.value),'Dependency linked.')
+  if(t.dataset.end)edit(()=>a[t.dataset.end]=+t.value,'Path updated.')
+ }
+ lab.onclick=e=>{
+  e.stopPropagation()
+  const t=e.target.closest('[data-m]')
+  if(!t)return
+  const list=graph.mission||[],a=list.find(n=>n.id===focusId),id=+t.dataset.ref
+  const change=fn=>edit(fn,'Mission updated. Undo restores the previous state.')
+  switch(t.dataset.m){
+   case 'example':case 'new':
+    change(()=>{
+     focusId=1
+     graph.mission=t.dataset.m==='new'?[{id:1,k:0,name:'New mission',deps:[]}]:exercise()
+     if(![0,1,2,3,4,6].every((type,i)=>node(i+1)?.t===type)){
+      for(const n of graph.mission)if(n.k===4){delete n.a;delete n.b}
+     }
+    });break
+   case 'pick':focusId=id;mapMission();break
+   case 'add':
+    change(()=>{
+     focusId=Math.max(...list.map(n=>n.id))+1
+     list.push({id:focusId,k:a.k+1,name:'New '+levels[a.k+1].toLowerCase(),deps:[]})
+     a.deps.push(focusId)
+    });lab.querySelector('input').select();break
+   case 'unlink':change(()=>a.deps=a.deps.filter(i=>i!==id));break
+   case 'earlier':change(()=>{const i=a.deps.indexOf(id);a.deps.splice(i,1);a.deps.splice(i-1,0,id)});break
+   case 'delete':change(()=>{
+    focusId=list.find(n=>n.deps.includes(a.id))?.id||1
+    for(const n of list)n.deps=n.deps.filter(i=>i!==a.id)
+    graph.mission=list.filter(n=>n!==a)
+   });break
+   case 'trace':
+    graph.from=a.a;graph.to=a.b;reset();save();render('Mission path selected.')
+    $('#send').click();board.scrollIntoView({block:'center'});return
+  }
+  const current=lab.querySelector('.mc[aria-pressed=true]')
+  if(current)current.closest('.mview').scrollTo(current.offsetLeft-15,current.offsetTop-33)
+ }
+ $('#missionPanel').ontoggle=()=>lab.drawLines?.()
+
  function save(){
   try{localStorage.setItem(storage,JSON.stringify(graph));$('#storage').textContent='Autosaved in this browser. '}
   catch{$('#storage').textContent='Storage unavailable. This session only. '}
@@ -142,6 +312,7 @@ class NetworkStudio extends HTMLElement{
  function edit(fn,msg){reset();snapshot();fn();save();render(msg)}
  function clean(){edge=null;wire=false;first=null}
  function render(msg){
+  mapMission()
   if(!node(selected)&&!edge)selected=graph.nodes[0]?.id
   if(!node(graph.from))graph.from=graph.nodes[0]?.id
   if(!node(graph.to))graph.to=graph.nodes.find(n=>n.id!==graph.from)?.id
@@ -199,8 +370,8 @@ class NetworkStudio extends HTMLElement{
   let changed=false
   field.oninput=()=>{
    if(!changed){snapshot();changed=true}
-   reset();n.name=field.value.trim()||name;save();draw();log()
-   for(const select of ui.querySelectorAll('select'))for(const o of select.options)if(+o.value===n.id)o.textContent=n.name
+   reset();n.name=field.value.trim()||name;save();draw();log();mapMission()
+   for(const select of ui.querySelectorAll('#from,#to'))for(const o of select.options)if(+o.value===n.id)o.textContent=n.name
    for(const b of ui.querySelectorAll('#links button')){const l=cable(b.dataset.link);b.innerHTML=pair(l)+' · '+(l.up?'Up':'Down')}
   }
   field.onblur=()=>{field.value=n.name;changed=false}
@@ -262,7 +433,8 @@ class NetworkStudio extends HTMLElement{
    case 'fix':edit(()=>{graph.links.forEach(l=>l.up=true);graph.nodes.forEach(n=>{n.up=true;n.block=false})},'Power, services, links, and forwarding restored. Deleted connections must be rebuilt.');break
    case 'remove':
     edit(()=>{if(l)graph.links=graph.links.filter(v=>v!==l)
-     else{graph.nodes=graph.nodes.filter(v=>v!==n);graph.links=graph.links.filter(v=>v.a!==n.id&&v.b!==n.id)}
+     else{for(const path of graph.mission||[])for(const key of ['a','b'])if(path[key]===n.id)delete path[key]
+      graph.nodes=graph.nodes.filter(v=>v!==n);graph.links=graph.links.filter(v=>v.a!==n.id&&v.b!==n.id)}
      clean();selected=null},'Removed. Undo restores the previous layout.');break
    case 'fault':{
     const route=trace(graph)
@@ -312,10 +484,11 @@ class NetworkStudio extends HTMLElement{
   edit(()=>Object.assign(n,position(r.left+r.width/2+dir[0]*10,r.top+r.height/2+dir[1]*10)),'Device moved.')
   board.querySelector('[data-id="'+n.id+'"]').focus({preventScroll:true})
  }
- this.observer=new ResizeObserver(()=>{if(board.clientWidth!==oldWidth){oldWidth=board.clientWidth;draw()}})
+ this.observer=new ResizeObserver(()=>{if(board.clientWidth!==oldWidth){oldWidth=board.clientWidth;draw();lab.drawLines?.()}})
  this.observer.observe(board)
  render('Select a line to inspect it. Mint tracks the packet path. Pink dashes mark a broken link.')
  save()
  }
 }
 if(!customElements.get('ti-network'))customElements.define('ti-network',NetworkStudio)
+
