@@ -21,3 +21,9 @@ test('privacy notice keeps policy links and separates vaults and shared records'
  for(const term of ['Bitwarden','Limited Use','Recipes Together','Google Keep','12 hours','Google Calendar','passphrase','Google Account connections'])assert.ok(html.includes(term),term)
  assert.ok(html.includes('Privacy &amp; account access'))
 })
+
+test('disaster recovery disclosure distinguishes preparation from verified restoration',()=>{
+ const html=readFileSync('public/privacy.html','utf8'); const overview=readFileSync('src/SecurityOverview.jsx','utf8');
+ for(const term of ['id="recovery"','not yet activated or restoration-tested','30-day retention','separate approval','In plain language'])assert.ok(html.includes(term),term);
+ for(const term of ['activation pending','No production export or recovery drill has been verified yet','AES-256-GCM','SHA-256','Never test a real first-login flow'])assert.ok(overview.includes(term),term);
+})
