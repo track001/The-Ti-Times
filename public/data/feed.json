@@ -26,20 +26,20 @@
       "completedAt": "2026-12-22T07:26:45.096799+00:00"
     }
   ],
-  "generatedAt": "2026-12-22T17:58:11.627488+00:00",
-  "collectionStartedAt": "2026-12-22T17:57:52.401645+00:00",
+  "generatedAt": "2026-12-22T18:09:45.002143+00:00",
+  "collectionStartedAt": "2026-12-22T18:09:31.119160+00:00",
   "latestArticleAt": "2026-12-22T17:00:00+00:00",
-  "successfulSources": 93,
-  "totalSources": 95,
+  "successfulSources": 88,
+  "totalSources": 90,
   "failedSources": [
-    "NASA",
+    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1527,
-  "clusteredStoryCount": 1439,
+  "rawArticleCount": 1268,
+  "clusteredStoryCount": 1195,
   "storyCount": 90,
-  "groupedStories": 28,
-  "duplicatesConsolidated": 88,
+  "groupedStories": 21,
+  "duplicatesConsolidated": 73,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -81,8 +81,8 @@
       "film": 4
     },
     "Finance": {
-      "Inflation & rates": 5,
-      "Economy & employment": 4,
+      "Inflation & rates": 4,
+      "Economy & employment": 5,
       "Financial literacy & markets": 1
     }
   },
@@ -693,37 +693,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-      "source": "Federal Reserve",
-      "summary": "",
-      "category": "Finance",
-      "published": "2026-12-21T21:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5MZE5JdFBBY19GUndGOExCS0RtNUpLbEdYSC1sWEpkOG44UHhQOTBsSFNtMHh3ZW1MR2JMLVk3d3c2Zm1QcnRkRTJ3ZkFKZlh5ZlZBNGdRd1dZMXFhazg5R0xaTEcyakZZWTFOWUVPbWhNMmI3Q2dTQ2RXZEdELTg?oc=5",
-          "source": "Federal Reserve (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-21T21:02:38+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-          "source": "Federal Reserve",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-21T21:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Inflation & rates"
     },
     {
       "title": "Michaela Kiersch Sending Juneru V15",
@@ -1790,6 +1759,28 @@
       "editorialLane": "Space systems"
     },
     {
+      "title": "AI Exposure and the Rise of Labor Market Pessimism",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+      "source": "NY Fed economics blog",
+      "summary": "There is growing evidence that artificial intelligence (AI) is changing the labor market. AI is reshaping the tasks workers perform, and recent studies point to…",
+      "category": "Finance",
+      "published": "2026-12-16T15:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "AI Exposure and the Rise of Labor Market Pessimism",
+          "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+          "source": "NY Fed economics blog",
+          "summary": "There is growing evidence that artificial intelligence (AI) is changing the labor market. AI is reshaping the tasks workers perform, and recent studies point to…",
+          "category": "Finance",
+          "published": "2026-12-16T15:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Economy & employment"
+    },
+    {
       "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
       "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
       "source": "BleepingComputer",
@@ -1958,18 +1949,9 @@
           "category": "Finance",
           "published": "2026-12-11T18:00:00+00:00",
           "priority": "informational"
-        },
-        {
-          "title": "The Fed - Residual Seasonality in Core Consumer Price Inflation: An Update",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQVGdHV0pmS0xWQzlaaEJxSFVKX1lmejlkSUxqLUFwOE41aWJRdWxTb2JKS0l2T1Z4TXpOejBNN0xIblVZWVpVN0hMTUhqZnU3bm9EYXpKOWd6aGJ5bEwyMzVtLWNPb1NVNzVoRm9pdmc2V292WmRyYmZxUnk0YVdzVTB2OEhVQWRZcjd4dHAxNUltVUhBbnRvTnJiWFVJZnZYSUpRV1FGNjR0T2Z4SmRhNjBHUTE3UmhDSTNrNnJqU25DS2R5NFRUZ1RQTnMxQQ?oc=5",
-          "source": "Federal Reserve (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-11T08:00:00+00:00",
-          "priority": "informational"
         }
       ],
-      "sourceCount": 2,
+      "sourceCount": 1,
       "editorialLane": "Inflation & rates"
     },
     {
@@ -1989,18 +1971,9 @@
           "category": "Finance",
           "published": "2026-12-11T18:00:00+00:00",
           "priority": "informational"
-        },
-        {
-          "title": "Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
-          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNc2M3X25LdjNDR2NybWlXQ3FqdWRVNGhKOUNsMlB0ZE84eEY1RFZFcVI1aU5KRUVUZGtXS1ZFR2RXMUk1NDVHeElzT1d4d1lJeG1wczE5Z0NuWlM2ZWd2b1pWYk5OdHdvMDVvdEs1SnotMWNDV2xPTkJCdTl4dkhXY3k3SkN6ZDNkNlFoUzFEMEZHUWhwXzdJUmRoUFZ1cG0zZHpmYTF3NWNaZVdZSElrOU8zWkNxQ0I5UDBSaWZhUTVjUGQ2a0VZS0tWbWdtUnk1R1NkLWZSLXl2em02bGZleUg3eTN5cXBkV0Nja2R0eWJIT28?oc=5",
-          "source": "Federal Reserve (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-11T08:00:00+00:00",
-          "priority": "informational"
         }
       ],
-      "sourceCount": 2,
+      "sourceCount": 1,
       "editorialLane": "Inflation & rates"
     },
     {
@@ -2116,18 +2089,9 @@
           "category": "Finance",
           "published": "2026-12-10T13:30:00+00:00",
           "priority": "informational"
-        },
-        {
-          "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeVpSY01faDhiVGs4U1dMWDk2a2p1VW1QNHBnX3Zvc19GM0lQelc2WHFVT2tQYkRURUxfRXVCMWRSb1FKS2NMWURIMWpHNF9lQS1qWU1mcUs3QTBHOHZLS3lhZlZwRWhfVG5UbVRna2hDdjd5TV96SVRwbENvVWZyYUNmai1PUUw4UGpWRjBvaU91OWdEc0RvQnZrTXpmc1lTLWtRUE9FV2llelVOdHA0?oc=5",
-          "source": "Bureau of Economic Analysis (BEA) (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-10T08:00:00+00:00",
-          "priority": "informational"
         }
       ],
-      "sourceCount": 2,
+      "sourceCount": 1,
       "editorialLane": "Economy & employment"
     },
     {
@@ -2147,27 +2111,9 @@
           "category": "Finance",
           "published": "2026-12-09T19:00:00+00:00",
           "priority": "informational"
-        },
-        {
-          "title": "Federal Reserve issues FOMC statement",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wamxGaTFqZGJOdUVLNTl3M1lvZ0w3dVo0MUw1Sk1UNEdhbkJseXZJbFJ6T0M0MmhOUEM2eXhHem1sX0ZDcmRsX3BsMXFMNlc5VGFES1kwMTQ0V05nUkdpS1phTUY4MW1jLUlUUVczakFwMWJxM3pxOE5EU2J5d00?oc=5",
-          "source": "Federal Reserve (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-09T08:00:00+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Federal Reserve issues FOMC statement",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOR1g4ZWZjektJY1BLS1Zsd2ZKM0xucGs0ZW9yMEE5Q3p5enFyM1k1dkU0WUsxazJmaHBPZDl6Q2xlV0RQT3ExenFPM2hOc1IzamNUbVFCZGRQN21nUVhTV3FOWEpGekEyT0ZwRlVXeGlDUE5URTQyQ0k2R0hRX3Fkc2l0cw?oc=5",
-          "source": "Federal Reserve (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-12-09T08:00:00+00:00",
-          "priority": "informational"
         }
       ],
-      "sourceCount": 3,
+      "sourceCount": 1,
       "editorialLane": "Inflation & rates"
     },
     {
@@ -2318,18 +2264,9 @@
           "category": "Finance",
           "published": "2026-11-25T13:30:00+00:00",
           "priority": "informational"
-        },
-        {
-          "title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbWhYV0xKaDBoUXFlVlpaOU1HWTU3R2drZHV1RUVTTlVnQ1Y0bTdUeS1VazF0eVNCd0g3dFAzVVcyQ21NTUZnY1BId2ZIaS1XalZSZ2xLMml4ZzljTmhTMDBudkNTa1Q3UVBFaHJMRjFhN3REOFFZWEhRNlFzU0lqb1ZEUnJrX2hrN2RNSmFZXzlwdw?oc=5",
-          "source": "Bureau of Economic Analysis (BEA) (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-11-25T08:00:00+00:00",
-          "priority": "informational"
         }
       ],
-      "sourceCount": 2,
+      "sourceCount": 1,
       "editorialLane": "Economy & employment"
     },
     {
@@ -2349,27 +2286,9 @@
           "category": "Finance",
           "published": "2026-11-25T13:30:00+00:00",
           "priority": "informational"
-        },
-        {
-          "title": "Personal Income and Outlays, October 2026",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBNRkZQa2pxcWxkY2QzQW4ybUFSSmRMSEc1dVdPeWhNSTR6Snd5R1RCWWZCNE5weXhlR0NybXJtOGZuZV9GQlVlRGlqYU44V2Foal83NjZFNFNsdENsenFZM2s5NHd2WjgtUXp6c0VQRGh4S2RSeEpfVVJR?oc=5",
-          "source": "Bureau of Economic Analysis (BEA) (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-11-25T08:00:00+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Personal Income and Outlays, October 2026",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE50Zlg1ZVFpbVVORFpOUk5tWHZrVlVOLXU1di1KU2hIU0pfZ2ZvR2JHYV9jeVM1TENPV1FuWVpkMGZDT3dlMUd4Zy1HNnRoN1dTbFhyZUFmdkZ2bnRzTHlWZGR1ZVZkR19ib1E?oc=5",
-          "source": "Bureau of Economic Analysis (BEA) (.gov)",
-          "summary": "",
-          "category": "Finance",
-          "published": "2026-11-25T08:00:00+00:00",
-          "priority": "informational"
         }
       ],
-      "sourceCount": 3,
+      "sourceCount": 1,
       "editorialLane": "Economy & employment"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
-  "updated": "2026-12-22T10:58:22.511969-07:00",
-  "checked": 59,
+  "updated": "2026-12-22T11:09:52.785494-07:00",
+  "checked": 69,
   "total": 173,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -1101,6 +1101,77 @@
         "Security+",
         "DoD",
         "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Polygraph"
+      ],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "Infoblox Systems Engineer - TS/SCI with Polygraph",
+      "company": "GDIT",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "location": "USA MD Annapolis Junction; 3 Locations; USA CO Colorado Springs; USA VA Sterling",
+      "workplace": "",
+      "url": "https://gdit.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/USA-MD-Annapolis-Junction/Infoblox-Systems-Engineer---TS-SCI-with-Polygraph_RQ234412-1",
+      "track": "Systems / Test",
+      "about": "Type of Requisition: Pipeline Clearance Level Must Currently Possess: Top Secret SCI + Polygraph Clearance Level Must Be Able to Obtain: Top Secret SCI + Polygraph Public Trust/Other Required: None Job Family: IT Infrastructure and Operations Job Qualifications: Skills: Complex Systems, Information Technology (IT), Systems Design Certifications: None Experience: 10 + years of related experience US Citizenship Required: Yes Job Description: SYSTEMS ENGINEER SR PRINCIPAL GDIT is your place. Make it your own by bringing your ideas and unique perspective to our culture. By owning your opportunity at GDIT, you are helping us ensure today is safe a",
+      "salary": "$165,272 - $223,604",
+      "clearance": [
+        "Polygraph",
+        "Active TS/SCI"
+      ],
+      "experience": [
+        "Bachelor\u2019s degree in an IT-related field, or 12+ years of relevant IT experience in lieu of a degree"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Clearance Level Must Currently Possess:",
+        "Clearance Level Must Be Able to Obtain:",
+        "Public Trust/Other Required:",
+        "Job Qualifications:",
+        "None Experience:",
+        "10 + years of related experience US Citizenship Required:",
+        "Active TS/SCI clearance with Polygraph",
+        "Certification Requirement: Infoblox NIOS DDI Operator (INO) and Infoblox NIOS DDI Administrator (INA) prior to start",
+        "Bachelor\u2019s degree in an IT-related field, or 12+ years of relevant IT experience in lieu of a degree",
+        "Extensive recent experience configuring and managing DNS in a large enterprise."
+      ],
+      "skills": [
+        "Security+",
+        "Python",
+        "DoD",
+        "Polygraph"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-22",
+      "requiredYears": null,
+      "score": 81,
+      "profileScore": 81,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Verify polygraph requirement",
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Security+",
+        "Python",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "Security+",
+        "Python",
+        "DoD"
       ],
       "projectMatches": [],
       "growthSkills": [
@@ -2437,7 +2508,7 @@
       ],
       "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
       "workplace": "",
-      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5226943007?gh_jid=5226943007",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5275463007?gh_jid=5275463007",
       "track": "Software / Front-end",
       "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
       "salary": "",

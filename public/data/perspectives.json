@@ -157,6 +157,15 @@
     ],
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
       {
+        "author": "Jon Swartz",
+        "published": "2026-12-22T18:07:21+00:00",
+        "source": "Security Boulevard",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "AI-Powered Cyberattacks Overwhelm Global Security Firms as Fully Autonomous Breaches Loom",
+        "url": "https://securityboulevard.com/2026/12/ai-powered-cyberattacks-overwhelm-global-security-firms-as-fully-autonomous-breaches-loom/"
+      },
+      {
         "author": "Ron Pessner",
         "published": "2026-12-22T02:00:00+00:00",
         "source": "Microsoft Security Blog",
@@ -164,15 +173,6 @@
         "subtitle": "",
         "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
         "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
-      },
-      {
-        "author": "",
-        "published": "2026-12-22T00:33:35+00:00",
-        "source": "CSO",
-        "subject": "AI and cyber defense",
-        "subtitle": "",
-        "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
-        "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
       }
     ],
     "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/": [
@@ -259,50 +259,6 @@
         "url": "https://securityboulevard.com/2026/12/2027-cybersecurity-predictions-5-hot-takes-for-the-soc/"
       }
     ],
-    "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025": [
-      {
-        "author": "Glenn Reynolds, CFA",
-        "published": "2026-11-25T17:33:41+00:00",
-        "source": "Macro4Micro",
-        "subject": "Economic growth",
-        "subtitle": "Personal Consumption Expenditures, Nonresidential Fixed Investment, and Government spending all drove the headline 4.3%.",
-        "title": "3Q26 GDP 2nd Estimate: Banner Quarter",
-        "url": "https://www.macro4micro.com/p/3q26-gdp-2nd-estimate-banner-quarter"
-      }
-    ],
-    "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026": [
-      {
-        "author": "Glenn Reynolds, CFA",
-        "published": "2026-11-25T17:33:41+00:00",
-        "source": "Macro4Micro",
-        "subject": "Economic growth",
-        "subtitle": "Personal Consumption Expenditures, Nonresidential Fixed Investment, and Government spending all drove the headline 4.3%.",
-        "title": "3Q26 GDP 2nd Estimate: Banner Quarter",
-        "url": "https://www.macro4micro.com/p/3q26-gdp-2nd-estimate-banner-quarter"
-      }
-    ],
-    "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026": [
-      {
-        "author": "Glenn Reynolds, CFA",
-        "published": "2026-11-25T17:33:41+00:00",
-        "source": "Macro4Micro",
-        "subject": "Household spending",
-        "subtitle": "Personal Consumption Expenditures, Nonresidential Fixed Investment, and Government spending all drove the headline 4.3%.",
-        "title": "3Q26 GDP 2nd Estimate: Banner Quarter",
-        "url": "https://www.macro4micro.com/p/3q26-gdp-2nd-estimate-banner-quarter"
-      }
-    ],
-    "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025": [
-      {
-        "author": "Glenn Reynolds, CFA",
-        "published": "2026-11-25T17:33:41+00:00",
-        "source": "Macro4Micro",
-        "subject": "Household spending",
-        "subtitle": "Personal Consumption Expenditures, Nonresidential Fixed Investment, and Government spending all drove the headline 4.3%.",
-        "title": "3Q26 GDP 2nd Estimate: Banner Quarter",
-        "url": "https://www.macro4micro.com/p/3q26-gdp-2nd-estimate-banner-quarter"
-      }
-    ],
     "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/": [
       {
         "author": "",
@@ -365,66 +321,26 @@
         "url": "https://fanatic-climbing.com/connor-herson-libere-sang-froid-8c-e11-expo-a-ailefroide-projet-trad-de-james-pearson-connor-herson-frees-a-james-pearson-trad-project-in-ailefroide-sang-froid-8c-e11-expo/"
       }
     ],
-    "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html": [
-      {
-        "author": "Glenn Reynolds, CFA",
-        "published": "2026-12-11T01:08:51+00:00",
-        "source": "Macro4Micro",
-        "subject": "Consumer prices",
-        "subtitle": "Some months only require the absence of disaster in CPI when other headlines rule (AI jitters, FOMC policy, hacking risk, trade wars).",
-        "title": "CPI Nov 2026: Grading on the Wrong Curve",
-        "url": "https://www.macro4micro.com/p/cpi-nov-2026-grading-on-the-wrong"
-      }
-    ],
-    "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html": [
-      {
-        "author": "Glenn Reynolds, CFA",
-        "published": "2026-12-11T01:08:51+00:00",
-        "source": "Macro4Micro",
-        "subject": "Consumer prices",
-        "subtitle": "Some months only require the absence of disaster in CPI when other headlines rule (AI jitters, FOMC policy, hacking risk, trade wars).",
-        "title": "CPI Nov 2026: Grading on the Wrong Curve",
-        "url": "https://www.macro4micro.com/p/cpi-nov-2026-grading-on-the-wrong"
-      }
-    ],
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm": [
       {
-        "author": "Justin Wolfers",
-        "published": "2026-12-18T14:36:11+00:00",
-        "source": "Platypus Economics",
-        "subject": "Fed rate decisions",
-        "subtitle": "The lever the Fed controls is specific, but ripples through the entire economy",
-        "title": "How Overnight Interest Rates Hit Your Wallet",
-        "url": "https://newsletter.platypuseconomics.com/p/how-overnight-interest-rates-hit"
-      },
-      {
-        "author": "Glenn Reynolds, CFA",
-        "published": "2026-11-23T04:25:51+00:00",
-        "source": "Macro4Micro",
-        "subject": "Fed rate decisions",
-        "subtitle": "A chaotic week in equities brought a favorable rally for the UST curve.",
-        "title": "Yield Curve Deltas: Big Decisions for FOMC Ahead",
-        "url": "https://www.macro4micro.com/p/yield-curve-deltas-big-decisions"
+        "author": "BankUnderground",
+        "published": "2026-11-26T09:00:00+00:00",
+        "source": "Bank Underground",
+        "subject": "Monetary policy transmission",
+        "subtitle": "",
+        "title": "Beyond banks: what non-banks do (and don’t do) to monetary policy",
+        "url": "https://bankunderground.co.uk/2026/11/26/beyond-banks-what-non-banks-do-and-dont-do-to-monetary-policy/"
       }
     ],
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm": [
       {
-        "author": "Justin Wolfers",
-        "published": "2026-12-16T18:49:31+00:00",
-        "source": "Platypus Economics",
-        "subject": "Fed rate decisions",
+        "author": "BankUnderground",
+        "published": "2026-11-26T09:00:00+00:00",
+        "source": "Bank Underground",
+        "subject": "Monetary policy transmission",
         "subtitle": "",
-        "title": "Monetary Policy is Not Performative",
-        "url": "https://newsletter.platypuseconomics.com/p/monetary-policy-is-not-performative"
-      },
-      {
-        "author": "Glenn Reynolds, CFA",
-        "published": "2026-11-23T04:25:51+00:00",
-        "source": "Macro4Micro",
-        "subject": "Fed rate decisions",
-        "subtitle": "A chaotic week in equities brought a favorable rally for the UST curve.",
-        "title": "Yield Curve Deltas: Big Decisions for FOMC Ahead",
-        "url": "https://www.macro4micro.com/p/yield-curve-deltas-big-decisions"
+        "title": "Beyond banks: what non-banks do (and don’t do) to monetary policy",
+        "url": "https://bankunderground.co.uk/2026/11/26/beyond-banks-what-non-banks-do-and-dont-do-to-monetary-policy/"
       }
     ],
     "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/": [
