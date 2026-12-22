@@ -217,6 +217,8 @@ def check_toolbelt(browser,url,check_width):
             expect(tb.get_by_text("Loading tool…",exact=True)).to_have_count(0)
             for width in (1440,390):
                 page.set_viewport_size({"width":width,"height":900})
+                # Let matchMedia, React layout, and the following paint settle after resizing.
+                page.evaluate("() => new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))")
                 check_width(page,f"{width}px {name}")
         def get_download(label):
             with page.expect_download(timeout=25000) as info:
