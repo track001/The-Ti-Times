@@ -29,8 +29,13 @@ export const videos=[
  {title:'Tension Climbing',platform:'YouTube',type:'Climbing',access:'Free publisher channel',tags:'Board Lords, Bay Baes, bouldering',description:'New board climbing, training, and competition videos.',url:'https://www.youtube.com/@tensionclimbing/videos',source:'Tension Climbing'},
  {title:'Pro Climbing League · Berlin',platform:'Red Bull TV',type:'Climbing',access:'Free / region may vary',tags:'PCL, knockout, live, competition',description:'Upcoming head-to-head climbing event in Berlin; broadcast time not yet confirmed here.',url:'https://www.redbull.tv/en_US/page/rrn:content:event-profiles:a02b96dd-cb41-4956-b4ae-0f60efe05f62/pro-climbing-league-berlin',source:'Red Bull TV'}
 ];
+export const boardLordsRelease={date:'2026-12-25',title:'Board Lords',source:'https://www.instagram.com/tensionclimbing/',channel:'https://www.youtube.com/@tensionclimbing/videos'};
+export function nextCompetition(today=todayMountain()){return events.filter(e=>e.end>=today).sort((a,b)=>a.start.localeCompare(b.start))[0]}
 export const events=[
- ['2027-02-03','2027-02-07','YETI Climbing National Championships','Austin, Texas','National championships','USA Climbing'],
+ ['2027-01-23','2027-01-23','Pro Climbing League Berlin','Berlin, Germany','Head-to-head bouldering','Pro Climbing League',null,'https://www.proclimbing.com/events?event=berlin-2027','https://www.redbull.tv/en_US/page/rrn:content:event-profiles:a02b96dd-cb41-4956-b4ae-0f60efe05f62/pro-climbing-league-berlin'],
+ ['2027-02-13','2027-02-13','Pro Climbing League Paris','Paris, France','Head-to-head bouldering','Pro Climbing League',null,'https://www.proclimbing.com/events?event=paris-2027','https://www.redbull.tv/'],
+ ['2027-02-27','2027-02-28','Para Climbing National Championships','Cypress, Texas','Para climbing','USA Climbing'],
+ ['2027-02-03','2027-02-07','YETI Climbing National Championships','Austin, Texas','Elite national championships','USA Climbing',null,'https://usaclimbing.org/elite-series/2027-yeti-national-championships/'],
  ['2027-03-10','2027-03-14','National Team Trials','Los Angeles / Lakewood, California','Boulder, Lead, Speed','USA Climbing'],
  ['2027-04-09','2027-04-11','World Climbing Series Tokyo','Tokyo, Japan','Boulder','World Climbing'],
  ['2027-04-16','2027-04-18','World Climbing Series Keqiao','Keqiao, China','Boulder','World Climbing'],
@@ -46,7 +51,7 @@ export const events=[
  ['2027-09-07','2027-09-12','World Climbing Series Los Angeles','Los Angeles, USA','Boulder, Speed','World Climbing'],
  ['2027-09-24','2027-09-26','World Climbing Series Paris','Paris, France','Boulder','World Climbing'],
  ['2026-02-28','2026-03-01','World Climbing Oceania Series New South Wales','Gladesville, Australia','Boulder','World Climbing','https://www.worldclimbing.com/events/world-climbing-oceania-series-new-south-wales-2026/results/index']
-].map(([start,end,title,location,discipline,organizer,results])=>({start,end,title,location,discipline,organizer,results,official:organizer==='World Climbing'?'https://www.worldclimbing.com/calendar':'https://usaclimbing.org/elite-series/',watch:organizer==='World Climbing'?'https://www.youtube.com/@worldclimbing/streams':'https://www.youtube.com/@USAClimbingofficial/streams'}));
+].map(([start,end,title,location,discipline,organizer,results,official,watch])=>({start,end,title,location,discipline,organizer,results,official:official||(organizer==='World Climbing'?'https://www.worldclimbing.com/calendar':'https://usaclimbing.org/elite-series/'),watch:watch||(organizer==='World Climbing'?'https://www.youtube.com/@worldclimbing/streams':'https://www.youtube.com/@USAClimbingofficial/streams')}));
 export const todayMountain=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export function eventState(e,today=todayMountain()){return e.end<today?'Past':e.start>today?'Upcoming':'Event dates underway · live broadcast unconfirmed'}
 export function filteredCatalog(rows,query,platform,type){return rows.filter(r=>!/(?:^|[, ])horror(?:$|[, ])/i.test(r.tags||'')&&(platform==='All'||r.platform===platform)&&(type==='All'||r.type===type||(type==='Live'&&/\blive\b/i.test(r.tags||''))||(type==='Movies'&&(r.type==='Movie'||r.type==='Movie catalog'||/\b(?:movies|films)\b/i.test(r.tags||'')))||(type==='TV shows'&&(r.type==='Cartoon'||/\b(?:series|television)\b/i.test(r.tags||'')))||(type==='Cartoon'&&r.type==='Platform'&&/\b(?:cartoon|animation)\b/i.test(r.tags||'')))&&[r.title,r.platform,r.type,r.tags,r.access,r.description,r.source].join(' ').toLowerCase().includes(query.trim().toLowerCase()))}
