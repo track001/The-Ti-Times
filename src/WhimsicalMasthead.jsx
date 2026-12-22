@@ -99,26 +99,48 @@ const meadowScenes=[
  {name:'run',x:[.69,.79],duration:18000,walk:15000},
  {name:'rest',x:[.39,.49],duration:24000,walk:2500}
 ];
+function ParkPortrait({white}){
+ return <svg className="park-portrait" viewBox="0 0 88 60" fill="var(--fur)" stroke="var(--ink)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+ {white?<g>
+   <path d="M24 58 Q9 51 13 35 Q14 29 17 24 L10 23 Q5 22 6 16 L8 6 Q10 1 15 3 L25 11 Q33 6 39 9 Q45 6 55 10 L62 3 Q66 0 70 4 L79 14 Q83 22 72 24 Q74 28 75 35 Q79 50 65 58" stroke="none"/>
+   <path fill="none" d="M21 55 Q13 50 13 42 M13 37 Q13 32 17 26 M14 23 Q5 24 6 16 L8 6 Q10 1 15 3 L23 10 M19 15 Q24 9 31 9 M37 9 Q44 6 53 10 M57 10 L62 3 Q66 0 70 4 L79 14 Q83 23 70 23 M72 28 Q76 33 75 38 M75 44 Q75 51 67 55"/>
+  </g>:<>
+   <path d="M21 56 Q8 45 13 30 Q18 8 42 6 Q65 4 75 29 Q82 45 67 56" stroke="none"/>
+   <path d="M22 55 Q13 50 13 35 Q14 7 42 6 Q72 4 76 35 Q77 47 67 55" fill="none"/>
+   {[false,true].map(right=><g key={String(right)} transform={right?'translate(88 0) scale(-1 1)':undefined}>
+    <path className={right?'flop far-ear':'flop near-ear'} d="M22 14 Q14 19 8 27 C-7 45 16 58 23 39 Q25 34 24 30"/>
+   </g>)}
+  </>}
+ </svg>
+}
+function ParkBody({white}){
+ return <svg className="park-body" viewBox="0 0 88 104" stroke="var(--ink)" fill="var(--fur)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+  <path d="M21 43 Q11 58 13 78 Q13 91 18 96 Q27 101 37 93 Q45 87 52 94 Q63 102 71 94 Q78 82 75 66 Q74 51 66 42Z" stroke="none"/>
+  <path className="outline" d={white?'M19 49 Q15 53 14 61 M13 69 Q11 78 15 85 M17 91 Q19 98 28 97 M34 96 Q44 87 51 94 M55 96 Q68 101 72 92 M74 86 Q77 79 75 72 M74 65 Q74 55 68 50':'M20 46 Q12 55 13 78 Q13 91 18 96 Q27 101 37 93 Q45 87 52 94 Q63 102 71 94 Q78 82 75 66 Q74 51 68 47'} fill="none"/>
+ </svg>
+}
 function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
  const running=scene==='run'||scene==='meet'||scene==='approach'||scene==='carry';
- const pair=['gift','hug','rest','bench','meet','eat','approach','squish','icecream','catch','balance','rainplay','rainhold','sun','breeze'].includes(scene);const pairCenter=scene==='bench'?33:scene==='rest'?47:scene==='eat'||scene==='approach'?43:40;const spread=scene==='squish'?33:['rainplay','rainhold'].includes(scene)?45:scene==='hug'?30:scene==='gift'?39:scene==='rest'?32:37;
+ const pair=['gift','hug','rest','bench','meet','eat','approach','squish','icecream','catch','balance','rainplay','rainhold','sun','breeze'].includes(scene);const pairCenter=scene==='bench'?33:scene==='rest'?47:scene==='eat'||scene==='approach'?43:40;const spread=scene==='squish'?33:['rainplay','rainhold'].includes(scene)?45:scene==='hug'?30:scene==='gift'?39:scene==='rest'?30:37;
  return <span className={'meadow-dog meadow-dog-'+variant} data-scene={scene} data-running={running} data-rain={rain} data-winter={winter} data-fall={fall} data-summer={summer} data-ice={scene==='ice'&&frozen} style={{'--dog-x':pair?'calc('+pairCenter+'% + '+(variant==='snow'?-spread:spread)+'px)':x*100+'%','--dog-travel':walk+'ms'}} aria-hidden="true">
   <span className="dog-ground-shadow"/>
   <span className="dog-rig">
    <span className="dog-tail"/>
+   {variant==='honey'&&scene==='rest'&&!rain&&<svg className="pillow-pup" viewBox="0 0 126 55" fill="var(--fur)" stroke="var(--ink)" strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round">
+   <path d="M35 23 Q26 14 21 19 M38 20 Q33 7 29 9" fill="none"/>
+   <path d="M93 20 Q65 -3 29 22 Q21 30 11 33 Q0 39 7 47 Q11 52 66 49 Q87 53 102 48 C130 49 128 33 108 28Z"/>
+   <path d="M67 33 Q98 31 101 44 Q102 48 99 49" fill="none"/>
+   <path d="M54 23 Q65 32 86 32" stroke="#df826f" fill="none"/>
+   </svg>}
    <span className="dog-back-leg dog-leg-left"/><span className="dog-back-leg dog-leg-right"/>
-   <span className="dog-torso"/>
+   <ParkBody white={variant==='snow'}/>
    <span className="dog-front-leg dog-arm-left"/><span className="dog-front-leg dog-arm-right"/>
    <span className="dog-collar"><i/></span>{(winter||fall)&&!rain&&<span className="dog-winter-scarf"/>}{rain&&<span className="raincoat"><i/><b/><em/></span>}
    {variant==='snow'&&['carry','run'].includes(scene)&&<span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span>}
    {summer&&!rain&&<span className="dog-summer-visor"/>}{scene==='icecream'&&<span className="dog-icecream"><i/><b/></span>}
    {variant==='honey'&&scene==='gift'&&<span className="dog-flower"><i/><b/></span>}
    <span className="dog-head">
-    <svg className="park-portrait" viewBox="0 0 88 60" fill="var(--fur)" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-     {variant==='snow'?<path d="M27 57 Q12 48 17 34 Q19 28 17 24 C-4 24 4 -5 23 9 Q33 0 44 8 Q54 0 66 9 C84 -4 93 23 72 24 Q70 26 72 33 Q77 47 61 57"/>:
-      <><path d="M25 57 Q19 54 17 47 C8 55 -6 44 5 33 L20 18 Q30 6 44 7 Q57 6 68 18 L83 33 C94 46 78 54 71 47 Q69 54 63 57"/>
-      <path d="M17 47 Q19 45 20 41 M71 47 Q69 45 68 41" fill="none"/></>}
-    </svg>
+    <ParkPortrait white={variant==='snow'}/>
     {winter&&!rain&&<span className="dog-beanie"/>}{rain&&variant==='snow'&&<span className="rain-hood"/>}
     <span className="dog-face">
     {variant==='honey'&&scene==='eat'&&<><i className="cream-dot"/><i className="wipe-tissue"/></>}

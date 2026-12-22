@@ -396,3 +396,61 @@
 .meadow-actors .dog-rig .dog-collar{display:none}
 .meadow-actors .meadow-dog[data-rain=true] .rain-hood{z-index:2;inset:2px 5px -1px}
 .meadow-actors .meadow-dog-snow[data-rain=true] .park-portrait{scale:.8}
+/* The head and belly meet under the collar. Paws retain their own pivots. */
+.meadow-actors .dog-rig .park-body{position:absolute;inset:0;z-index:2;width:88px;height:104px;overflow:visible}
+.ti-puppy-meadow .meadow-actors .meadow-dog{--ink:#181414;--fur:#fffefe}
+.ti-puppy-meadow .meadow-actors .meadow-dog-honey{--fur:#e7cda1}
+.meadow-actors .meadow-dog-honey .dog-rig .dog-collar{display:block;top:44px;left:15px;width:58px;height:15px;box-sizing:border-box;background:none;border:0;border-bottom:3.8px solid #dc816f;border-radius:50%;z-index:6;pointer-events:none}
+.meadow-actors .meadow-dog-honey:is([data-fall=true],[data-winter=true],[data-rain=true]) .dog-rig .dog-collar{z-index:4}
+.meadow-actors .dog-rig .dog-front-leg{border-width:3px;border-top-color:transparent;background:var(--fur);border-radius:40% 40% 60% 60%}
+.meadow-actors .meadow-dog-snow .dog-rig .dog-front-leg{border-style:dashed dashed solid}
+.meadow-actors .dog-rig .dog-back-leg{visibility:hidden}
+.meadow-actors [data-running=true] .dog-rig .dog-back-leg,.meadow-actors [data-scene=rainplay] .dog-rig .dog-back-leg{visibility:visible;top:81px}
+.meadow-actors [data-running=true] .park-body{scale:1 .9}
+.meadow-actors .meadow-dog-honey .dog-rig .dog-tail{background:transparent;border:0;border-top:2.7px solid var(--ink);border-bottom:2.7px solid var(--ink);height:7px;width:13px;left:72px;top:75px}
+.meadow-actors .dog-head .park-portrait .flop{transform-origin:21px 18px}
+.meadow-actors .dog-rig .dog-head .dog-face .dog-nose{border-radius:50% 50% 65% 65%;background:#130f10}
+.meadow-actors .dog-rig .dog-head .dog-face .dog-smile{border-bottom-width:2.5px}
+.ti-puppy-meadow .meadow-actors .dog-head .dog-muzzle .dog-smile{border-bottom-color:#181414}
+.ti-puppy-meadow .meadow-actors .meadow-dog:is([data-scene=balance],[data-scene=rainplay],[data-scene=catch]) .dog-muzzle .dog-smile,.ti-puppy-meadow[data-solved=true] .meadow-dog-snow .dog-face .dog-muzzle .dog-smile{width:14px;height:9px;top:6px;border:2px solid #181414;border-radius:2px 2px 80% 80%;background:linear-gradient(#251a19 22%,#b86259 23%)}
+.ti-puppy-meadow .meadow-actors [data-scene=gift] .dog-face .dog-cheek,.ti-puppy-meadow[data-snack="3"] .meadow-dog-honey .dog-face .dog-cheek{display:block;top:34px;width:3px;height:3px;box-shadow:4px 1px #ee9885;background:#ee9885;border-radius:60%;opacity:.78}
+.meadow-actors [data-scene=gift] .dog-cheek-left{left:16px}
+.meadow-actors [data-scene=gift] .dog-cheek-right{right:18px}
+.meadow-actors .meadow-dog-snow[data-scene=hug]{z-index:3}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-arm-right{z-index:8}
+.meadow-actors .meadow-dog[data-scene=hug] .dog-head{transform-origin:50% 86%}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-rig{animation:lean-close 7s both}
+.meadow-actors .meadow-dog-honey[data-scene=hug] .dog-rig{animation:welcome 7s both}
+.meadow-actors .meadow-dog-honey[data-scene=hug] .dog-face{animation:peek 7s both}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-face{animation:nuzzle 7s both}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-arm-right{animation:wrap-paw 7s both}
+@keyframes lean-close{0%,12%,100%{transform:none}32%,77%{transform:translate(10px,2px) rotate(8deg)}51%{transform:translate(13px,3px) rotate(11deg)}}
+@keyframes welcome{0%,21%,100%{transform:none}35%{transform:translate(-2px,-4px) rotate(4deg)}47%,78%{transform:translate(-4px,0) rotate(-5deg)}}
+@keyframes peek{0%,24%,100%{translate:0}43%,80%{translate:10px -4px}}
+@keyframes nuzzle{0%,15%,100%{translate:0;opacity:1}25%,87%{translate:12px 0;opacity:1}33%,78%{translate:23px 0;opacity:0}}
+@keyframes wrap-paw{0%,12%,100%{transform:rotate(0)}30%,81%{transform:rotate(-91deg) scaleY(1.54)}49%,60%{transform:rotate(-99deg) scaleY(1.66)}}
+.meadow-actors .meadow-dog-honey:is([data-scene=hug],[data-scene=balance],[data-scene=catch]) .flop,.ti-puppy-meadow[data-solved=true] .meadow-dog-honey .flop{animation:ears-up 4.6s .75s both}
+.meadow-actors .meadow-dog-honey .dog-head .flop.far-ear{animation-delay:1s}
+@keyframes ears-up{0%,17%,100%{rotate:0deg}32%{rotate:112deg}43%{rotate:89deg}55%,74%{rotate:99deg}}
+.meadow-actors .meadow-dog-honey[data-running=true] .flop{animation:floppy-step 1.05s ease-in-out infinite}
+@keyframes floppy-step{40%{rotate:27deg}65%{rotate:-3deg}}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .dog-head .dog-smile{animation:little-oh 14s both}
+@keyframes little-oh{0%,25%,58%,100%{scale:1}32%,49%{width:8px;height:10px;left:7px;border:2px solid #1c1112;border-radius:50%;background:#9e554f}}
+/* Quiet pose: the retriever stretches out, then the Maltese settles over him. */
+.meadow-actors .pillow-pup{display:none}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-actors .meadow-dog-honey{z-index:4}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-dog-honey .dog-rig{animation:lie-down 9s ease-in-out infinite}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-dog-honey .dog-rig>:is(.park-body,.dog-tail,.dog-collar,.dog-front-leg,.dog-winter-scarf){display:none}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-dog-honey .pillow-pup{display:block;position:absolute;left:-1px;bottom:0;width:120px;transform:scaleX(-1)}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]):not(:has(.howie[data-action=cleanup])) .meadow-dog-honey .dog-head{top:24px;left:-10px;rotate:6deg}
+.meadow-actors .meadow-dog-honey[data-scene=rest] .dog-face{translate:-5px 1px}
+.meadow-actors .meadow-dog-snow[data-scene=rest] .dog-arm-right{animation:soft-pat 4.8s ease-in-out infinite}
+.meadow-actors .meadow-dog-snow[data-scene=rest] .dog-head{animation:rest-chin 7.5s ease-in-out infinite}
+@keyframes rest-chin{0%,100%{transform:translate(6px,0) rotate(4deg)}28%,77%{transform:translate(16px,6px) rotate(15deg)}}
+@keyframes soft-pat{0%,82%,100%{transform:rotate(-68deg)}32%,51%{transform:rotate(-104deg) scaleY(1.3)}42%,62%{transform:rotate(-83deg) scaleY(1.22)}}
+@keyframes lie-down{0%,100%{transform:translateY(3px)}45%{transform:translateY(1px)}}
+@media(max-width:600px){
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-rig{translate:5px 0}
+.meadow-actors .meadow-dog-honey[data-scene=hug] .dog-rig{translate:-5px 0}
+.meadow-actors .meadow-dog-snow[data-scene=rest] .dog-rig{translate:10px 0}
+}
