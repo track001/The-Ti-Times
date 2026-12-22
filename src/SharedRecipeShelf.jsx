@@ -1,9 +1,10 @@
+import {shoppingLines,groceryKey,publishShopping} from './recipeGrocery.js'
 import {MealPlan} from './MealPlan.jsx'
 import {addedLabel,filterRecipes} from './recipeFilters.js'
 import './recipeFilters.css'
 import React,{useEffect,useState,useSyncExternalStore} from 'react'
 import {ChevronDown,Clock,ShoppingBasket} from 'lucide-react'
-import {getSharedRecipes,addSharedRecipe,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
+import {getSharedGrocery,saveSharedGrocery,getSharedRecipes,addSharedRecipe,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
 
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}}
 const lines=arr=>Array.isArray(arr)?arr.map(v=>typeof v==='string'?v:JSON.stringify(v)):[]
@@ -11,11 +12,28 @@ function QuickRecipe({r,expanded,onToggle}){
  const steps=lines(r.steps)
  const time=/^About \d+ min\b/.test(steps[0])?steps.shift().split(' · '):/^Serves \d+$/.test(steps[0])?['Time not saved',steps.shift()]:[]
  const note=/^Serves \d+/.test(steps[0])?steps.shift():null
- const ingredients=lines(r.ingredients).flatMap(line=>{
-   const marinade=/^Marinade: /i.test(line)
-   return line.replace(/^Marinade: /i,'').split(/,\s+(?=\d|[¼½¾⅓⅔])/).map(s=>marinade?s+' (marinade)':s)
- })
+ const ingredients=shoppingLines(lines(r.ingredients))
  const [checked,setChecked]=useState([])
+ const [sending,setSending]=useState(false)
+ const [feedback,setFeedback]=useState('')
+ function toggleHave(value){
+  const key=groceryKey(value)
+  const indices=ingredients.flatMap((s,i)=>groceryKey(s)===key?[i]:[])
+  setFeedback('')
+  setChecked(old=>old.includes(indices[0])?old.filter(i=>!indices.includes(i)):[...old,...indices])
+ }
+ async function send(){
+  if(sending)return
+  setSending(true);setFeedback('')
+  const id=getAccountSnapshot().user?.id
+  const guard=()=>{if(!id||getAccountSnapshot().user?.id!==id)throw Error('Account changed')}
+  try{
+   const {added,skipped,done}=await publishShopping(ingredients,checked,()=>{guard();return getSharedGrocery()},(version,data)=>{guard();return saveSharedGrocery(version,data)})
+   setFeedback([added.length?'Added '+added.length+' to shared groceries.':'Nothing new to add.',skipped.length?skipped.length+' already on the list.':'',done.length?'Already completed: '+done.join(', ')+'. Restore from My Desk if needed.':''].filter(Boolean).join(' '))
+  }catch(error){
+   setFeedback(error instanceof RangeError?'Check the 100-item list limit and 300-character item limit.':'Could not confirm the shared list. Try again to check for missing items.')
+  }finally{setSending(false)}
+ }
  return <details className="recipe-leaf" open={expanded}>
   <summary onClick={e=>{e.preventDefault();onToggle()}} className="recipe-leaf-summary">
    <div className="recipe-leaf-title"><span className="recipe-cuisine">{r.cuisine}</span><h4>{r.title}</h4>
@@ -26,8 +44,12 @@ function QuickRecipe({r,expanded,onToggle}){
    {time[2]&&<p className="recipe-prep-time">{time[2]}</p>}
    <div className="recipe-spread">
     <section className="recipe-ingredients"><div className="recipe-section-heading"><h5>Ingredients</h5><span>{ingredients.length-checked.length} left</span></div>
-     {ingredients.length?<><p className="recipe-helper">Check off what you have.</p><div className="recipe-checklist">{ingredients.map((v,i)=><label key={i} className={checked.includes(i)?'recipe-checked':''}><input type="checkbox" checked={checked.includes(i)} onChange={()=>setChecked(prev=>prev.includes(i)?prev.filter(j=>j!==i):[...prev,i])}/><span>{v}</span></label>)}</div>
-      {checked.length>0&&<button onClick={()=>setChecked([])}>Reset checks</button>}</>:<p>No ingredients saved yet. Open the original recipe if available.</p>}
+     {ingredients.length?<><p className="recipe-helper">Check what you have. Repeated ingredients are grouped. Water is skipped.</p><div className="recipe-checklist">{ingredients.map((v,i)=><label key={i} className={checked.includes(i)?'recipe-checked':''}><input type="checkbox" checked={checked.includes(i)} disabled={sending} onChange={()=>toggleHave(v)}/><span>{v}</span></label>)}</div>
+      <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:12}}>
+       <button type="button" disabled={sending||checked.length===ingredients.length} onClick={send} style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:7,maxWidth:'100%',whiteSpace:'normal',color:'var(--dining-accent,inherit)'}}><ShoppingBasket size={16} aria-hidden="true"/>{sending?'Checking shared list…':'Add missing to shared groceries'}</button>
+       {checked.length>0&&<button type="button" disabled={sending} onClick={()=>{setChecked([]);setFeedback('')}}>Reset checks</button>}
+      </div>
+      {feedback&&<p className="recipe-helper" role="status">{feedback}</p>}</>:<p>No ingredients saved yet. Open the original recipe if available.</p>}
     </section>
     <section className="recipe-method"><h5>Method</h5>{steps.length?<ol>{steps.map((v,i)=><li key={i}><span>{v}</span></li>)}</ol>:<p>Cooking instructions haven’t been saved. Use the original recipe if available.</p>}{note&&<small>{note}</small>}</section>
    </div>

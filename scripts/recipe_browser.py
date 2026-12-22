@@ -15,6 +15,8 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
     ]
     for signed_in in (False,True):
         ctx=browser.new_context(viewport={"width":width,"height":900},reduced_motion="reduce",device_scale_factor=1)
+        grocery={"version":5,"payload":{"version":1,"items":["2 tbsp soy sauce"],"completed":[],"notes":"keep"}}
+        writes=[]
         posts=[]
         requests=[]
         if signed_in:
@@ -24,13 +26,18 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
             if ".supabase.co/" not in req.url:
                 route.abort()
                 return
-            headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer"}
+            headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, PATCH, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer"}
             if req.method=="OPTIONS":
                 route.fulfill(status=204,headers=headers)
             elif "/auth/v1/user" in req.url:
                 route.fulfill(json=user,headers=headers)
             elif any(x in req.url for x in ("rpc/newspaper_account_access","rpc/newspaper_dining_access","rpc/paper_pair_access")):
                 route.fulfill(json=signed_in,headers=headers)
+            elif "/rest/v1/newspaper_shared_grocery" in req.url:
+                if req.method=="PATCH":
+                    writes.append(req.post_data_json)
+                    grocery.update(req.post_data_json)
+                route.fulfill(json=[grocery] if signed_in else [],headers=headers)
             elif "/rest/v1/newspaper_shared_recipes" in req.url:
                 requests.append(req.url)
                 route.fulfill(json=recipes if signed_in else [],headers=headers)
@@ -67,6 +74,14 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                 expect(first).to_have_attribute("open","")
                 first.get_by_label("150 g rice",exact=True).check()
                 expect(first.get_by_text("2 left",exact=True)).to_be_visible()
+                add=first.get_by_role("button",name="Add missing to shared groceries")
+                add.click()
+                expect(first.get_by_text("Added 1 to shared groceries.",exact=False)).to_be_visible()
+                assert grocery["payload"]["items"]==["2 tbsp soy sauce","100 g beef"]
+                assert grocery["payload"]["notes"]=="keep"
+                add.click()
+                expect(first.get_by_text("Nothing new to add.",exact=False)).to_be_visible()
+                assert len(writes)==1
                 second.locator("summary").first.click()
                 expect(second).to_have_attribute("open","")
                 expect(first).not_to_have_attribute("open","")
