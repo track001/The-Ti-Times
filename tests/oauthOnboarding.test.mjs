@@ -64,3 +64,24 @@ test('private request response is discarded if sign-out happens in flight',async
  globalThis.fetch=async(url,opts)=>{if(url.includes('/rpc/newspaper_dining_access')){started();return new Promise(r=>{release=()=>r(new Response('true',{status:200}))})}return original(url,opts)};
  const pending=app.loadDiningAccess();await waiting;await app.signOut();release();await assert.rejects(pending,/Session changed/);assert.equal(app.getAccountSnapshot().state,'signed-out');
 });
+
+test('travel-only access never hydrates a desk or permits household requests',async()=>{
+ setup();memberAllowed=false;
+ sessionStorage.setItem(key,JSON.stringify({access_token:token,refresh_token:'test-refresh',provider_token:null,user:{id:'test-user',email:'reader@example.test'}}))
+ const base=globalThis.fetch, link='https://docs.google.com/document/d/fictional-example/edit'
+ const calls=[]
+ globalThis.fetch=async(url,opts)=>{
+  calls.push(url)
+  if(url.endsWith('/rpc/manage_households'))return new Response('null')
+  if(url.endsWith('/rpc/family_travel_document'))return new Response(JSON.stringify(link))
+  return base(url,opts)
+ }
+ const app=await load('restricted-travel')
+ await app.initializeAccount()
+ assert.equal(app.getAccountSnapshot().diningOnly,true)
+ assert.equal(await app.familyTravelDocument(),link)
+ await assert.rejects(app.loadSavedDiningLists(),/limited/)
+ await assert.rejects(app.getSharedGrocery(),/limited/)
+ assert.equal(calls.some(url=>url.includes('newspaper_desk?')||url.includes('newspaper_shared_grocery?')||url.includes('newspaper_saved_dining_lists?')),false)
+ await app.signOut()
+})

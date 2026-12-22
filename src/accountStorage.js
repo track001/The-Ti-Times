@@ -61,7 +61,15 @@ let diningOnly=false;
 async function verifyAccountMember(token){
  diningOnly=false;
  if(await raw('/rest/v1/rpc/newspaper_account_access','POST',{},token)!==true){
-  if(await raw('/rest/v1/rpc/newspaper_saved_dining_access','POST',{},token)===true){diningOnly=true;return;}
+  const pending=await raw('/rest/v1/rpc/manage_households','POST',{op:'pending',args:{}},token).catch(()=>null)
+  let waiting=false
+  if(pending?.id&&pending.label&&window.confirm('Join '+pending.label+'? Shared lists, meals, and bills will be visible to both members. Your personal desk stays private. Only accept a household you recognize.')){
+   if(await raw('/rest/v1/rpc/manage_households','POST',{op:'accept',args:{id:pending.id,revision:pending.revision}},token)===true)return
+   waiting=true
+  }
+  const link=await raw('/rest/v1/rpc/family_travel_document','POST',{},token).catch(()=>'')
+  if(typeof link==='string'&&link.startsWith('https://')){diningOnly=true;return}
+  if(waiting){const e=Error('Accepted. Sign in again once your partner accepts.');e.accountDenied=true;e.status=403;throw e}
   const error=Error('This Google account is not approved for the private newspaper desk.');error.status=403;error.accountDenied=true;throw error;
  }
 }
@@ -122,7 +130,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/paper_competition_reader'&&path!=='/rest/v1/rpc/competition_readonly_rows'&&!(method==='GET'&&path.startsWith('/rest/v1/newspaper_shared_competitions?'))&&path!=='/rest/v1/rpc/newspaper_board'&&path!=='/rest/v1/rpc/newspaper_help_replies'&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has access to shared lists only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/family_travel_document')throw Error('This sign-in is limited to the shared travel document.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -135,7 +143,7 @@ async function request(path,method='GET',body){
 }
 export const accountReady=()=>snapshot.state==='signed-in'&&!!session&&expiry(session.access_token)>Date.now();
 export function requireAccount(){
- if(accountReady()){if(diningOnly){alert('This account has access to shared lists only.');return false;}return true;}
+ if(accountReady()){if(diningOnly){alert('This sign-in is limited to the shared travel document.');return false;}return true;}
  if(snapshot.state==='unavailable'){alert('Account connection unavailable. Please retry or sign in again.');return false}
  if(session){ensureSession().catch(()=>{});alert('Renewing your session. Please try again shortly.');return false}
  window.dispatchEvent(new Event('ti-account-request'));return false;
@@ -341,7 +349,7 @@ export async function deleteToolbeltPDF(name){const owner=toolbeltOwner();if(!/^
 
 export function jobWatchPush(body){return request('/functions/v1/newspaper-job-watch','POST',{...body,newspaper:SITE})}
 
-export const canViewCompetitions=()=>request('/rest/v1/rpc/paper_competition_reader','POST',{});
+export const canViewCompetitions=()=>loadDiningAccess();
 export function loadSharedCompetitions(readonly=false){return readonly?request('/rest/v1/rpc/competition_readonly_rows','POST',{}):request('/rest/v1/newspaper_shared_competitions?select=*&order=event_date.asc.nullslast')}
 export async function createSharedCompetition(row){await request('/rest/v1/newspaper_shared_competitions','POST',row)}
 export async function updateSharedCompetition(id,row,version){
@@ -431,7 +439,7 @@ export const saveBlockScore=(mode,alias,run)=>request('/rest/v1/rpc/ti_block_sav
 export const removeBlockScore=()=>request('/rest/v1/rpc/ti_block_remove','POST',{});
 
 export const loadPublicStreamWatch=()=>raw('/rest/v1/newspaper_stream_watch_public?select=id,title,url&order=title.asc');
-export const canEditStreamWatch=()=>request('/rest/v1/rpc/paper_pair_access','POST',{}).then(v=>v===true);
+export const canEditStreamWatch=()=>loadDiningAccess();
 export const loadPrivateStreamWatch=()=>request('/rest/v1/newspaper_stream_watch?select=*&order=updated_at.desc');
 export async function saveSharedStreamWatch(row){
  const body={title:String(row.title||'').trim(),url:String(row.url||'').trim(),source:String(row.source||'').trim(),channel:String(row.channel||'').trim(),posted_on:row.posted_on||null,scheduled_for:row.scheduled_for||null,notes:String(row.notes||''),state:row.state||'active'};
@@ -447,3 +455,7 @@ export const recordVisitMetric=body=>raw("/rest/v1/rpc/newspaper_record_visit","
 export const readVisitMetrics=days=>request("/rest/v1/rpc/newspaper_read_visit_metrics","POST",{p_days:days});
 
 export const readSetupEvents=()=>request('/rest/v1/rpc/newspaper_setup_events','POST',{});
+
+export const familyTravelDocument=()=>request('/rest/v1/rpc/family_travel_document','POST',{});
+export const canManagePlaces=()=>request('/rest/v1/rpc/household_list_editor','POST',{});
+export const manageHouseholds=(op,args={})=>request('/rest/v1/rpc/manage_households','POST',{op,args});

@@ -12,7 +12,7 @@ export function MealAccess({children}){
  useEffect(()=>{
   let active=true
   setMember(null)
-  if(id)pairRows('rpc/paper_pair_access','','POST',{}).then(ok=>{if(active&&ok===true)setMember(id)}).catch(()=>{})
+  if(id)pairRows('rpc/newspaper_dining_access','','POST',{}).then(ok=>{if(active&&ok===true)setMember(id)}).catch(()=>{})
   return ()=>{active=false}
  },[id])
  return <Access.Provider value={id&&id===member?id:null}>{children}</Access.Provider>

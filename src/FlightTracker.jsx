@@ -2,7 +2,7 @@ import DirectionIcon from './DirectionIcon.jsx';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {accountStorage,getAccountSnapshot,signIn,lookupAircraft} from './accountStorage.js';
 import {AIRPORTS,airport,cleanCode,localTime,localToUTC,duration,mins,emptyDesk,normalizeDesk,tripStart,tripEnd,countdown,tripOverview,layovers,stateFor,initialSelection,airportPlan,shoreTime,suggestedFlights,TRACKER_LINK,AIRPORT_LINK,calendarFlightURL,calendarTripURL,localDate,localInput} from './flightTrackerLogic.js';
-import TravelDesk from './TravelDesk.jsx';
+import TravelDesk,{FamilyTravelDocument} from './TravelDesk.jsx';
 import TicketNotes from './TicketNotes.jsx';
 import FlightDiscovery from './FlightDiscovery.jsx';
 import AircraftSpotter from './AircraftSpotter.jsx';
@@ -111,7 +111,7 @@ function FlightSection({title,context,children,onToggle,sectionRef,initialOpen=f
  return <details className="ft-panel-section" open={initialOpen?true:undefined} ref={sectionRef} onToggle={onToggle}><summary><strong>{title}</strong>{context&&<span className="ft-panel-context">{context}</span>}<span className="ft-panel-chevron" aria-hidden="true"/></summary><div className="ft-panel-body">{children}</div></details>;
 }
 export default function FlightTracker({storageKey,accent}){
- const auth=getAccountSnapshot(),signedIn=auth.state==='signed-in';
+ const auth=getAccountSnapshot(),signedIn=auth.state==='signed-in'&&!auth.diningOnly;
  const [desk,setDesk]=useState(()=>{try{return normalizeDesk(JSON.parse(accountStorage.getItem(storageKey)))}catch{return emptyDesk()}});
  const [now,setNow]=useState(Date.now()),[chosen,setChosen]=useState(null),[positions,setPositions]=useState({}),[live,setLive]=useState(false),[feedback,setFeedback]=useState(''),[telemetryMessage,setTelemetryMessage]=useState(''),[busy,setBusy]=useState(false),[apiKey,setApiKey]=useState('');
  const [flightTab,setFlightTab]=useState('tracker');
@@ -142,6 +142,7 @@ export default function FlightTracker({storageKey,accent}){
  async function saveTrip(t){const next=structuredClone(desk),i=next.trips.findIndex(x=>x.id===t.id);if(i>=0)next.trips[i]=t;else next.trips.push(t);const ok=await save(next,'Trip details saved privately.');if(ok)setTripID(t.id);return ok}
  const first=trip?.status==='Archived'?null:trip?.flights.find(f=>!f.archived),plan=first?airportPlan(first,desk,trip):null;
  const departureStarts=trip?.flights.filter((f,i)=>i===0||trip.flights[i-1].to!==f.from||mins(trip.flights[i-1].arrival,f.departure)>36*60)||[];
+ if(auth.diningOnly)return <section className="ft-root" aria-label="Flight Tracker"><h2>Travel information</h2><FamilyTravelDocument key={auth.user?.id} guest/></section>
  return <section className="ft-root" style={{'--ft-accent':accent}} aria-label="Flight Tracker">
  <header className="ft-heading"><div><h2 className="ft-title"><img className="ft-title-plane" src={import.meta.env.BASE_URL+'assets/impressionist-plane.webp'} alt="" width="100" height="67"/>Flight Tracker</h2><p className="ft-muted">Your itinerary, flight status, and time between destinations.</p></div>{external('https://nasstatus.faa.gov/','FAA airport status')}</header>
  {signedIn&&<nav className="travel-tabs" aria-label="Flight Tracker sections">{[['tracker','Trips & planning','Flights, connections, and checklists'],['travel','Travel information','Private document and searchable details'],['sky','Sky Watch','Live aircraft and nearby traffic']].map(([id,label,desc])=><button key={id} type="button" aria-label={label} aria-pressed={flightTab===id} onClick={()=>{setLive(false);setFlightTab(id)}}><strong>{label}</strong><small>{desc}</small></button>)}</nav>}

@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useSyncExternalStore} from 'react'
-import {loadSavedDiningLists,updateSavedDiningList,canReadAuditLog,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
+import {loadSavedDiningLists,updateSavedDiningList,canManagePlaces,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
 import {safeLink,suggestName,placeMap,addPlace} from './placeLinks.js'
 import './placesToTry.css'
 
@@ -15,7 +15,7 @@ function DeskLists(){
     try{
       const rows=await loadSavedDiningLists()
       setLists(rows);setFailed(false)
-      setAdmin(await canReadAuditLog().catch(()=>false)===true)
+      setAdmin(await canManagePlaces().catch(()=>false)===true)
     }catch{setFailed(true)}
   }
   useEffect(()=>{refresh()},[])

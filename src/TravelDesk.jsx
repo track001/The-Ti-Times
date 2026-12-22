@@ -1,4 +1,4 @@
-import {sharedLink} from './accountStorage.js';
+import {sharedLink,familyTravelDocument} from './accountStorage.js';
 import React,{useState,useEffect,useSyncExternalStore} from 'react';
 import {accountStorage,getAccountSnapshot,subscribeAccount,googleAccessToken,signIn} from './accountStorage.js';
 import {CHECKED_ON,AIRLINES,LOUNGES,RESOURCES,privateDocURL,tripCarriers,tripAirports,connectionAdvice} from './travelDeskData.js';
@@ -54,6 +54,7 @@ function DocumentSearch({storageKey,owner}){
  const hits=combineTravelHits(searchTravel(index,query)),publicHits=searchReference(refs,query);
  const officialFor=title=>title==='Global Entry'?{name:'Official Global Entry login',url:'https://ttp.dhs.gov/'}:title==='TSA PreCheck'?{name:'Official TSA PreCheck',url:'https://www.tsa.gov/precheck'}:title==='Priority Pass'?{name:'Priority Pass account',url:'https://www.prioritypass.com/'}:refs.find(r=>title.toLowerCase().includes(r.name.toLowerCase())||title.toLowerCase().includes(r.detail.toLowerCase())&&r.detail!=='Official website');
  return <section className="travel-search" aria-label="Search travel information">
+  <FamilyTravelDocument key={owner}/>
   {url&&<div className="ft-actions"><a href={url} target="_blank" rel="noreferrer">Open current Google Doc</a><small>Open for the latest changes. Refresh search separately after editing. Encrypted copies update only when you save.</small></div>}
   <aside className="ft-card" style={{padding:".65rem .85rem",marginBottom:".65rem"}}><strong>Booking reminder · Global Entry</strong><p style={{margin:".3rem 0",fontSize:".85rem"}}>For upcoming reservations, use the approved Global Entry PASSID as the Known Traveler Number. For existing bookings made with a valid TSA PreCheck KTN, such as the Sicily itinerary, verify with the airline rather than rebooking.</p><Link url="https://ttp.cbp.dhs.gov/dashboard">Trusted Traveler dashboard</Link></aside><div className="travel-search-head"><div><h3>Travel information</h3><small className="ft-muted">{index.length?'Private search ready':vault?'Encrypted vault locked':'Private travel vault'}</small></div><div className="travel-search-tools">{url&&<button type="button" className="travel-refresh" onClick={refreshDocument} disabled={busy}>Hard refresh document</button>}{index.length>0&&<button type="button" className="travel-lock" onClick={clear} disabled={busy}>Lock</button>}</div></div>
   {url&&<div className="travel-search-tools"><small>{refreshedAt?'Document refreshed '+refreshedAt:'Refresh reads the linked Google Doc using optional read-only Google authorization.'}</small>{refreshedAt&&paste&&<button type="button" disabled={busy} onClick={()=>{setImportOpen(true);setKeepEncrypted(true)}}>Save refreshed encrypted copy</button>}</div>}
@@ -90,3 +91,19 @@ function TravelContents({storageKey,trips,selectedId,onSelect,onTicketSave,busy,
 }
 export default function TravelDesk(props){const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);if(auth.state!=='signed-in'||!auth.user?.id)return null;return <TravelContents key={auth.user.id} owner={auth.user.id} {...props}/>}
 
+
+export function FamilyTravelDocument({guest=false}){
+ const [url,setURL]=useState(null)
+ const [attempt,retry]=useState(0)
+ useEffect(()=>{
+  let active=true
+  familyTravelDocument().then(value=>{
+   if(active)setURL(typeof value==='string'&&/^https:\/\/(docs|drive)\.google\.com\//.test(value)?value:'')
+  }).catch(()=>{if(active)setURL('')})
+  return ()=>{active=false}
+ },[attempt])
+ if(!url)return guest?<p>{url===null?'Checking travel access…':<button onClick={()=>{setURL(null);retry(attempt+1)}}>Retry travel document</button>}</p>:null
+ return <section className="ft-card"><h3>Shared family document</h3>
+ <a href={url} target="_blank" rel="noopener noreferrer">Open Travel Information in Google Drive</a>
+ <p>Google Drive controls access. This link does not open anyone’s private vault or saved itineraries.</p></section>
+}
