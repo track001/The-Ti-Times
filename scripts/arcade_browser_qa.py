@@ -10,6 +10,9 @@ PNG=base64.b64decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7')
 def open_arcade(page):
     if TI:
         navigate(page,'Entertainment')
+        if page.viewport_size['width']>=1000:
+            layout=page.locator('.ti-game-reading-layout').evaluate("e=>{const n=e.querySelector('.ti-game-articles').getBoundingClientRect(),b=e.querySelector('.block-garden').getBoundingClientRect();return {sameTop:Math.abs(n.top-b.top)<2,beside:n.right<b.left}}")
+            assert layout['sameTop'] and layout['beside'],layout
         dialog=page.get_by_role('dialog',name='Falling blocks arcade')
         if not dialog.count(): page.get_by_role('button',name='Open arcade').click()
         expect(dialog).to_be_visible()

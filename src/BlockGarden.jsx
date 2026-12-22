@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {COLS,ROWS,cells,landing,newGame,action,tick} from './blockEngine.js';
 import {subscribeAccount,getAccountSnapshot,signIn,helpUser,loadBlockScores,saveBlockScore,removeBlockScore} from './accountStorage.js';
+import './entertainmentDigest.css';
 import './blockArcade.css';
 const KEY='ti-block-pending-v1';
 const validAlias=s=>/^[A-Za-z0-9 _.-]{2,20}$/.test(s.trim());
