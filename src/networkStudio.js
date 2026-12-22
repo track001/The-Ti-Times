@@ -117,7 +117,7 @@ class NetworkStudio extends HTMLElement{
  let graph=starter(),selected=1,edge=null,technical=false,wire=false,first=null,drag=null,suppress=false
  let steps=[],cursor=-1,running=false,history=[],oldWidth=0
  const node=id=>graph.nodes.find(n=>n.id===id),cable=id=>graph.links.find(l=>l.id===id)
- const label=id=>esc(node(id).name),pair=l=>label(l.a)+' ↔ '+label(l.b)
+ const label=id=>esc(node(id).name),pair=l=>label(l.a)+' and '+label(l.b)
  const compact=()=>board.clientWidth<=560
  const xy=n=>compact()?[n.y,n.x]:[n.x,n.y]
  const anchor=n=>{const [x,y]=xy(n);return 'left:'+x+'%;top:'+y+'%'}
@@ -211,7 +211,7 @@ class NetworkStudio extends HTMLElement{
   const n=node(s.id),last=cursor===steps.length-1
   const title=s.error?'Stopped · '+(s.edge?pair(cable(s.edge)):label(s.id)):last?'Delivered to '+label(s.id):cursor?'Hop '+cursor+' · '+label(s.id):'Starting at '+label(s.id)
   const reason=s.error?s.error+'. '+(s.edge?'Select the dashed link and restore it.':s.error==='Device offline'?'Select this device and power it on.':s.error==='Forwarding denied'?'Select the firewall and allow forwarding.':s.error==='Service stopped'?'The host is reachable. Start its service.':''):last?'The simulated request reached its destination.':cursor===0?'Sending to '+label(graph.to)+'.':['','Forwards the frame along the local path.','Forwards the packet toward the destination network.','Policy allows this packet through.','','Bridges the wireless and wired networks.'][n.t]
-  el.innerHTML=`<strong class="${s.error?'bad':'ok'}">${title}</strong><p>${reason}</p><p>${steps.slice(0,cursor+1).filter(x=>!x.edge).map(x=>label(x.id)).join(' › ')}</p>`
+  el.innerHTML=`<strong class="${s.error?'bad':'ok'}">${title}</strong><p>${reason}</p><p>${steps.slice(0,cursor+1).filter(x=>!x.edge).map(x=>label(x.id)).join(' · ')}</p>`
  }
  const advance=()=>{
   if(cursor<0||cursor===steps.length-1){steps=trace(graph);cursor=-1}
