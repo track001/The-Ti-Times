@@ -5,6 +5,13 @@ import {emptyEvent,fromRow,toRow,duplicate,autofill,cleanUrl,localToday,competit
 import './sharedCompetitions.css';
 const fields=[['title','Competition name'],['venue','Gym'],['location','City / state'],['address','Address'],['date','Start date','date'],['endDate','End date (if multi-day)','date'],['qualifierDate','Open qualifiers','date'],['finalDate','Open finals','date'],['citizenDate','Citizens round','date'],['url','Official event URL','url'],['registration','Registration URL','url'],['waiver','Waiver URL','url'],['pricing','Pricing / registration details'],['earlyBird','Early-bird deadline','date'],['deadline','Registration deadline','date'],['schedule','Schedule','textarea'],['details','Event details','textarea'],['notes','Shared notes','textarea'],['placements','Placements / results notes','textarea'],['finals','Open finals / qualification','textarea'],['results','Results URL','url'],['photos','Photo album URL','url']];
 const Link=({url,children})=>cleanUrl(url)?<a href={cleanUrl(url)} target="_blank" rel="noopener noreferrer">{children}</a>:null;
+function LinkedText({value}){
+ return String(value).split(/(https:\/\/[^\s]+)/gi).map((part,i)=>{
+  if(i%2===0||!cleanUrl(part))return part
+  const url=new URL(cleanUrl(part))
+  return <Link key={i} url={url.href}>{url.hostname==='github.com'?'Open GitHub Repository':url.hostname==='www.youtube.com'?'Watch Replay':url.hash.startsWith('#brawn2026/')?'Open Archive':url.hostname}</Link>
+ })
+}
 function SharedList(){
  const [access,setAccess]=React.useState(null),[rows,setRows]=React.useState([]),[error,setError]=React.useState(''),[status,setStatus]=React.useState('Upcoming'),[query,setQuery]=React.useState(''),[gym,setGym]=React.useState(''),[date,setDate]=React.useState(''),[draft,setDraft]=React.useState(null),[paste,setPaste]=React.useState(''),[busy,setBusy]=React.useState(false),[filling,setFilling]=React.useState(false),[fillNote,setFillNote]=React.useState(''),[advanced,setAdvanced]=React.useState(false);
  const sequence=React.useRef(0),alive=React.useRef(true);
@@ -24,7 +31,7 @@ function SharedList(){
  {(e.qualifierDate||e.finalDate||e.citizenDate)&&<dl className="shared-comp-rounds">{[['Open qualifiers',e.qualifierDate],['Open finals',e.finalDate],['Citizens',e.citizenDate]].filter(([,d])=>d).map(([label,d])=><div key={label}><dt>{label}</dt><dd>{competitionDateText(d)}</dd></div>)}</dl>}{[['Ti',e.tiDivision,e.tiSession],['Cameron',e.cameronDivision,e.cameronSession]].filter(([,v])=>v).map(([name,v,session])=><p key={name}><strong>{name}:</strong> {v}{v==='Citizens'&&session?' · '+militaryText(session):''}</p>)}{e.address&&<p>{e.address}</p>}{e.details&&<p>{e.details}</p>}{e.schedule&&<><h4>Schedule</h4><p className="shared-comp-multiline">{militaryText(e.schedule)}</p></>}{(e.pricing||e.deadline||e.earlyBird)&&<><h4>Registration & pricing</h4><p>{e.pricing}</p>{e.earlyBird&&<p>Early bird: {e.earlyBird}{e.earlyBird>=today?' · upcoming':''}</p>}{e.deadline&&<p>Registration deadline: {e.deadline}</p>}</>}
  <div className="shared-comp-actions"><Link url={e.url}>Organizer</Link><Link url={e.registration}>Register</Link><Link url={e.waiver}>Sign waiver</Link><Link url={e.results}>Results</Link><Link url={e.photos}>Photos</Link></div>
  {!e.archived&&<div className="shared-comp-waiver"><strong>Waiver checklist</strong>{[['waiver_ti','Ti'],['waiver_cameron','Cameron']].map(([k,label])=><label key={k}><input type="checkbox" disabled={busy} checked={!!e[k]} onChange={v=>save({...e,[k]:v.target.checked})}/>{label} signed</label>)}<small>Mark only after confirming the gym waiver is completed.</small></div>}
- {['notes','placements','finals'].map(k=>e[k]&&<div key={k}><h4>{({notes:'Shared notes',placements:'Placements',finals:'Open finals'})[k]}</h4><p className="shared-comp-multiline">{e[k]}</p></div>)}
+ {['notes','placements','finals'].map(k=>e[k]&&<div key={k}><h4>{({notes:'Shared notes',placements:'Placements',finals:'Open finals'})[k]}</h4><p className="shared-comp-multiline"><LinkedText value={e[k]}/></p></div>)}
  <div className="shared-comp-actions"><button disabled={busy} onClick={()=>{setDraft({...e});setAdvanced(true);setPaste('');setError('');document.querySelector('.shared-comp')?.scrollIntoView({block:'start'})}}>Edit details</button><button disabled={busy} onClick={()=>save({...e,archived:!e.archived})}>{e.archived?'Restore':'Archive'}</button></div></div></details>)}
  </>}</section>
 }

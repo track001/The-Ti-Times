@@ -320,3 +320,45 @@
 .ti-puppy-meadow .meadow-tools{flex-wrap:nowrap;align-items:stretch}
 .ti-puppy-meadow .meadow-tools button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:420px){.ti-puppy-meadow .meadow-tools{gap:3px}.ti-puppy-meadow .meadow-tools button{padding:5px 4px;font-size:clamp(9px,2.7vw,11px);letter-spacing:0}}
+/* One score sheet. The labels follow the colors, even when the pups swap seats. */
+.ti-puppy-meadow .move-card{pointer-events:none;position:absolute;right:4%;top:54px;z-index:25;width:min(46%,408px);color:white;background:#222b36f5;font:600 14px/1.35 system-ui;font-variant-numeric:tabular-nums;letter-spacing:0;border-radius:11px;box-shadow:0 3px 12px #10162144;overflow:hidden}
+.move-card>div:first-child{padding:5px;text-align:center;color:#ffe5a3;font-size:13px}
+.move-card .score-line{display:grid;grid-template-columns:36% repeat(4,minmax(0,1fr));align-items:center;text-align:center;min-height:32px;background:#fff;color:#111}
+.move-card .score-line[data-side=Black]{background:#101116;color:white}
+.score-line strong{text-align:left;padding-left:7px;font-size:13px}
+.score-line small{font-size:.8em;margin-right:1px}
+.score-line span[data-new=true]{background:#ffe192;color:#151515;border-radius:6px;padding-block:3px}
+@media(max-width:800px){
+.ti-puppy-meadow[data-scene=chess] .meadow-compass{display:none}
+.ti-puppy-meadow .move-card{top:40px;right:50%;transform:translateX(50%);width:min(96%,370px);font-size:clamp(11px,3.1vw,14px)}
+.move-card .score-line{min-height:24px;grid-template-columns:36% repeat(4,minmax(0,1fr))}
+.move-card>div:first-child,.move-card .score-line strong{font-size:clamp(11px,3vw,13px);padding:3px}
+.ti-puppy-meadow[data-scene=chess]{min-height:243px}
+}
+.ti-puppy-meadow .meadow-actors .meadow-dog .dog-face .dog-eye{border:0;background:#302422;border-radius:50%;width:4.6px;height:5.3px;rotate:0deg;translate:none;animation:none}
+.ti-puppy-meadow .meadow-actors .dog-face .dog-muzzle .dog-smile{top:5px;left:4px;width:13px;height:6px;border:0;border-bottom:2px solid #3c2a24;border-radius:0 0 60% 60%;background:none}
+.ti-puppy-meadow .meadow-actors .dog-muzzle .dog-smile:before,.ti-puppy-meadow .meadow-actors .dog-muzzle .dog-smile:after{content:none}
+.ti-puppy-meadow[data-scene=rainplay] .meadow-actors .dog-face .dog-muzzle .dog-smile{height:8px;width:15px;left:3px}
+.ti-puppy-meadow[data-scene=rainhold] .meadow-dog-honey .dog-arm-left{transform:rotate(105deg)}
+.ti-puppy-meadow[data-scene=rainhold] .rain-puddle i{display:none}
+.howie[data-action=warm]{left:calc(40% - 45px - var(--w)*.5 + 20px);transition-duration:1.4s;animation:tuck-away 14s linear both}
+.howie[data-action=warm] .howie-turn{transform:scaleX(-1)}
+.howie[data-action=warm] .beg-paw{animation:begging .43s 1.5s 6}
+.howie[data-action=warm] .howie-breathe{animation:ask-up 14s ease both}
+@keyframes ask-up{13%,28%{transform:translateY(-6px) rotate(-22deg)}}
+@keyframes tuck-away{
+ 0%,28%,88%,100%{opacity:1;transform:none}
+ 34%,80%{opacity:1;transform:translate(-18px,-39px) scale(.72)}
+ 35.71%,78.57%{opacity:0;transform:translate(-20px,-44px) scale(.25)}
+}
+[data-scene=rainhold]:has(.howie[data-action=warm]) .meadow-dog-snow .raincoat{animation:warm-bundle 14s ease-in-out both;transform-origin:50% 0}
+@keyframes warm-bundle{
+ 0%,30%,85%,100%{transform:none}
+ 35.71%,78.57%{transform:scale(1.32,1.35);border-radius:40% 40% 52% 52%;box-shadow:inset -5px -6px #d69835,inset 5px 3px #ffe391}
+ 56%{transform:scale(1.38,1.39);border-radius:40% 40% 52% 52%}
+}
+[data-scene=rainhold]:has(.howie[data-action=warm]) .meadow-dog-snow .dog-front-leg{animation:snug-arms 14s ease both;z-index:7;transform-origin:50% 0}
+[data-scene=rainhold] .dog-arm-left{--fold:-54deg}
+[data-scene=rainhold] .dog-arm-right{--fold:54deg}
+@keyframes snug-arms{0%,25%,90%,100%{transform:none}31%,85%{transform:translateY(10px)}36%,78%{transform:translateY(6px) rotate(var(--fold))}}
+@media(max-width:600px){.howie[data-action=warm]{bottom:-5px}}

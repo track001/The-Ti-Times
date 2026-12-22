@@ -1062,7 +1062,13 @@ def check_meadow_phone(browser,url,width):
             expect(field.locator(".meadow-dog")).to_have_count(2)
             if scene in ["catch","balance","squish"]:
                 expect(field.locator(".meadow-shared-ducky")).to_be_visible()
-            if scene=="chess": expect(field.locator(".cafe-board i")).to_have_count(64)
+            if scene=="hug":
+                assert field.locator(".dog-eye").first.evaluate("e=>parseFloat(getComputedStyle(e).height)>4")
+                assert field.locator(".dog-smile").first.evaluate("e=>getComputedStyle(e,'::after').content==='none'")
+            if scene=="chess":
+                expect(field.locator(".cafe-board i")).to_have_count(64)
+                expect(field.locator(".score-line")).to_have_count(2)
+                assert field.evaluate("""e=>{const rect=s=>e.querySelector(s).getBoundingClientRect();return rect('.move-card').bottom<rect('.cafe-chess').top && rect('.move-card').top>rect('.meadow-tools').bottom}""")
             if scene=="readcube":
                 expect(field.locator(".tiny-cube polygon")).to_have_count(27)
                 clock=field.locator(".cube-clock")
@@ -1119,6 +1125,17 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".howie-coat")).to_have_attribute("data-rain","true")
         expect(field.locator(".rain-puddle")).to_be_visible()
         expect(field.locator(".fish-water")).to_have_css("overflow","hidden")
+        for _ in range(8):
+            skip.tap()
+        expect(field).to_have_attribute("data-scene","rainhold")
+        puppy=field.locator(".howie")
+        expect(puppy).to_have_attribute("data-action","warm")
+        for t,visible in [(2200,True),(5400,False),(10600,False),(12800,True)]:
+            field.evaluate("(e,t)=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=t})",t)
+            p.wait_for_timeout(60)
+            assert puppy.evaluate("e=>+getComputedStyle(e).opacity>.8")==visible
+        field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")
+        print("PASS scoresheet, hug face, and raincoat lift and return",width,flush=True)
         weather.select_option("snow")
         expect(field.locator(".meadow-grass")).to_have_count(0)
         expect(field.locator(".rain-puddle")).not_to_be_visible()
