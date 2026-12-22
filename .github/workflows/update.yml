@@ -23,6 +23,8 @@ on:
       - 'tests/test_adhd_community.py'
       - 'scripts/entertainment_tools.py'
       - 'scripts/gaming_updates.py'
+      - 'scripts/film_chart.py'
+      - 'tests/test_film_chart.py'
       - 'scripts/gaming_reviewed.json'
       - 'src/gameWatchlist.json'
       - 'tests/test_gaming_updates.py'
@@ -72,6 +74,8 @@ jobs:
 
       - name: Collect tracked game updates
         run: python scripts/gaming_updates.py
+      - name: Refresh weekend film chart
+        run: python scripts/film_chart.py
 
       - name: Collect current events
         run: python scripts/current_events.py
@@ -103,7 +107,7 @@ jobs:
           git config user.name "Ti Times Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add public/data/neurodiversity-research.json public/data/gaming.json public/data/adhd-community.json public/data/career-leads.json public/data/careers.json public/data/current-events.json public/data/feed.json public/data/research.json public/data/competitions.json public/data/art-collection.json public/data/climbing-video-feed.json
+          git add public/data/film-chart.json public/data/neurodiversity-research.json public/data/gaming.json public/data/adhd-community.json public/data/career-leads.json public/data/careers.json public/data/current-events.json public/data/feed.json public/data/research.json public/data/competitions.json public/data/art-collection.json public/data/climbing-video-feed.json
 
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
