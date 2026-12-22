@@ -7,7 +7,7 @@ import CompetitionReviewNotice from './CompetitionReviewNotice.jsx';
 import AuditLog,{AuditTabButton,useAuditLog} from './AuditLog.jsx';
 import AddressHistory from './AddressHistory.jsx';
 import GiftPlanner from './GiftPlanner.jsx';
-import {Gift as GiftNavIcon} from 'lucide-react';
+import {Gift as GiftNavIcon,BookUser as AddressNavIcon} from 'lucide-react';
 import TravelLinkReminder from './TravelLinkReminder.jsx';
 import DeskOrganizer from './DeskOrganizer.jsx';
 import SharedCompetitions from './SharedCompetitions.jsx';
@@ -1421,7 +1421,7 @@ function App() {
         </div>
 
       </header>
-      <CompactNavigation tabs={TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/><button type="button" aria-label="Gifts" title="Private gifts" className="gift-nav-button" aria-current={tab==='Gifts'?'page':undefined} onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/><span className="private-nav-label">Gifts</span></button><button type="button" className="gift-nav-button" title="Private address book" aria-current={tab==='Address book'?'page':undefined} onClick={()=>navigate('Address book')}><span className="private-nav-label">Address book</span></button></div>:null}/>
+      <CompactNavigation tabs={TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/><button type="button" aria-label="Gifts" title="Private gifts" className="gift-nav-button" aria-current={tab==='Gifts'?'page':undefined} onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/><span className="private-nav-label">Gifts</span></button><button type="button" className="gift-nav-button" aria-label="Private address book" title="Private address book" aria-current={tab==='Address book'?'page':undefined} onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/><span className="private-nav-label">Address book</span></button></div>:null}/>
       {sheepEnabled&&<SheepProcession effects={activeAtmosphere}/>}
 
       {tab==="Feed"&&<section aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}>
