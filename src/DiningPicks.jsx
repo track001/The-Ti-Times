@@ -1,3 +1,4 @@
+import SharedRecipeShelf from './SharedRecipeShelf.jsx';
 import LocalFavorites from './LocalFavorites.jsx';
 import OmakaseJournal from './OmakaseJournal.jsx';
 import React from 'react';
@@ -55,7 +56,7 @@ export default function DiningPicks({wishlist,children}) {
     <LocalFavorites/>
     {!wishlist.shared&&<></>}
     <WishlistStatus wishlist={wishlist}/>
-    {wishlist.shared&&<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button></div>}{wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
+    {wishlist.shared&&<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button><button type="button" aria-pressed={view==='recipes'} onClick={()=>setView('recipes')}>Recipes together</button></div>}{wishlist.shared&&view==='recipes'?<SharedRecipeShelf/>:wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
     <DiningCalendarControls calendar={calendar}/>
     {DINING_REGIONS.map(region=><section className="dining-region" key={region}>
       <h3 className="dining-region-heading">{region}</h3>

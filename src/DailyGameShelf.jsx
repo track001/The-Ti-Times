@@ -12,6 +12,6 @@ export default function DailyGameShelf({games,isComplete,onToggle,openWhiteboard
  <h3>{g.name}</h3><small>{g.source}</small><p>{g.description}</p>
  <div className="daily-shelf-actions"><a href={g.url} target="_blank" rel="noopener noreferrer">Play</a><button type="button" disabled={busy} aria-pressed={!!isComplete(g.name)} onClick={()=>onToggle(g.name)}>{isComplete(g.name)?<><Check size={14}/> Completed</>:'Mark complete'}</button></div>
  </article>)}
- {tools.filter(t=>t.action).map(({name,source,description,Icon,action,label})=><article key={name} className="daily-shelf-card" style={{'--shelf-accent':creative}}><div className="daily-shelf-icon"><Icon size={27}/></div><h3>{name}</h3><small>{source}</small><p>{description}</p><div className="daily-shelf-actions"><button type="button" onClick={action}>{label}</button></div></article>)}
+ {tools.filter(t=>t.action).map(({name,source,description,Icon,action,label})=><article key={name} className="daily-shelf-card" style={{'--shelf-accent':name==='Whiteboard'?'#83c9d8':'#e1be78'}}><div className={'daily-shelf-icon tool-mark tool-mark-'+name.toLowerCase()} aria-hidden="true">{name==='Whiteboard'?<span className="board-mark"><b/><i/><em/></span>:<span className="keys-mark">{[0,1,2,3,4].map(i=><i key={i}/>)}</span>}</div><h3>{name}</h3><small>{source}</small><p>{description}</p><div className="daily-shelf-actions"><button type="button" onClick={action}>{label}</button></div></article>)}
  </div>{message&&<p role="status" className="daily-shelf-message">{message}</p>}</div>
 }

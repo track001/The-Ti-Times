@@ -120,7 +120,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{if(diningOnly&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access'))throw Error('This account has dining-list access only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has dining-list access only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -342,3 +342,6 @@ export const readAuditReviewHistory=()=>request('/rest/v1/rpc/newspaper_audit_re
 
 export const loadSavedDiningLists=()=>request('/rest/v1/newspaper_saved_dining_lists?select=list_key,title,map_url,places&order=list_key.asc');
 export const updateSavedDiningList=(key,places)=>request('/rest/v1/newspaper_saved_dining_lists?list_key=eq.'+encodeURIComponent(key),'PATCH',{places});
+
+export const loadPrivateClimbList=()=>request('/rest/v1/newspaper_climbing_list?select=id,map_url,pins&id=eq.1');
+export const updatePrivateClimbList=pins=>request('/rest/v1/newspaper_climbing_list?id=eq.1','PATCH',{pins});
