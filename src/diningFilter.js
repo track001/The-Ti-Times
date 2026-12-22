@@ -5,7 +5,7 @@ import {keyFor} from './diningPitch.js'
 const schedules={
  '2267 Kearney St, Denver, CO':{hours:'Sun–Thu 4–9 PM · Fri–Sat 4–10 PM · Sat–Sun 10 AM–2 PM',miles:73}
 }
-export function diningChoices(places,{visits=[],ratings=[],include=true,includeClosed=false,planDate='',query='',limit='',route=null,now=new Date()}={}){
+export function diningChoices(places,{visits=[],ratings=[],include=true,includeClosed=false,planDate='',planTime='',query='',limit='',route=null,now=new Date()}={}){
  const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
  const search=normalize(query)
  const rated=new Set(ratings.filter(r=>r.rating>0).map(r=>r.place_key))
@@ -23,15 +23,15 @@ export function diningChoices(places,{visits=[],ratings=[],include=true,includeC
   if(limit!==''&&!Number.isFinite(miles)){skipped.unrouted++;continue}
   if(limit!==''&&miles>Number(limit)){skipped.far++;continue}
   const hours=v?.hours||p.hours||catalog?.hours
-  const {open,until,warning,scheduled,dayHours,notice,weekday,offers}=service(hours,v?.promotion||p.promotion,now,planDate)
-  const eligible=planDate?scheduled:open
+  const {open,until,warning,scheduled,dayHours,notice,weekday,matchingOffers}=service(hours,v?.promotion||p.promotion,now,planDate,planTime)
+  const eligible=planDate&&!planTime?scheduled:open
   if(!includeClosed&&!eligible){
    if(!hours||/confirm|holiday|timed seatings/i.test(warning))skipped.unknown++
    else skipped.closed++
    continue
   }
-  const status=planDate?weekday+' · '+dayHours:(open?'Open now':dayHours==='Closed'?'Closed today':dayHours==='Hours unconfirmed'||notice?'Check hours':'Closed now')+(dayHours==='Closed'?'':' · '+dayHours)
-  allowed.push({...p,tried,miles,until,visit:v,hours,status,notice,eligible,offers:scheduled?offers.filter(o=>o.appliesToday):[]})
+  const status=planTime?(open?'Open':'Closed or unconfirmed')+' at '+planTime+' MT · '+dayHours:planDate?weekday+' · '+dayHours:(open?'Open now':dayHours==='Closed'?'Closed today':dayHours==='Hours unconfirmed'||notice?'Check hours':'Closed now')+(dayHours==='Closed'?'':' · '+dayHours)
+  allowed.push({...p,tried,miles,until,visit:v,hours,status,notice,eligible,offers:matchingOffers})
  }
  return {allowed,skipped}
 }

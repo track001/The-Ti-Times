@@ -1,3 +1,5 @@
+import {MealPlan} from './MealPlan.jsx'
+import {MealAccess,SharedMeals} from './MealPlan.jsx'
 import SharedRecipeShelf from './SharedRecipeShelf.jsx';
 import LocalFavorites from './LocalFavorites.jsx';
 import OmakaseJournal from './OmakaseJournal.jsx';
@@ -35,6 +37,7 @@ function DiningCard({pick,saved,toggle,result,checked,shared=false,blocked=false
         {pick.dishes.map(([name,desc,price])=><div className="dining-dish" key={name}><div><strong>{name}</strong><p>{desc}</p></div>{price&&<span className="dining-dish-price">{price}</span>}</div>)}
       </div>
       {offers.length?offers.map(offer=><div className="dining-special" key={offer.title}><strong>{offer.title}</strong><div className="dining-special-timing">{offer.timing}</div><p>{offer.detail}</p><a href={offer.url} target="_blank" rel="noreferrer">Offer details</a></div>):<div className="dining-special dining-no-special"><strong>Specials</strong><p>No current offer confirmed. Check the official menu or ask the restaurant.</p></div>}
+      <MealPlan place={pick}/>
       <DiningReservation pick={pick} result={result} checked={checked}/>
       <div className="dining-address">{pick.address}</div>
       <div className="dining-actions">
@@ -49,7 +52,7 @@ export default function DiningPicks({wishlist,children}) {
   const [view,setView]=React.useState('picks');
   const weekly=weeklyDiningPicks();
   const calendar=useDiningCalendar(weekly);
-  return <section className="dining-page">
+  return <MealAccess><section className="dining-page">
     <h2>Cooking &amp; Dining</h2>
     <p className="dining-intro muted">Weekly picks, saved favorites, and recipes.</p>
     
@@ -63,7 +66,7 @@ export default function DiningPicks({wishlist,children}) {
     </section>)}
     <p className="dining-source-note muted">Menus and offers checked {DINING_CHECKED}. Prices, seasonal dishes, hours, and promotions may change, especially on holidays. Confirm with the restaurant before visiting.</p>
     </>}
-  </section>;
+  </section></MealAccess>;
 }
 
 function WishlistStatus({wishlist,showTitle=true}) {
@@ -79,11 +82,12 @@ export function SavedDining({wishlist,openDining}) {
   const picks=sharedDiningPicks(wishlist.saved);
   const calendar=useDiningCalendar(picks);
   const legacy=Object.entries(wishlist.saved).filter(([key])=>!picks.some(p=>diningKey(p)===key));
-  return <section className="dining-wishlist-desk">
+  return <MealAccess><section className="dining-wishlist-desk">
     <div className="dining-wishlist-heading"><h2>{wishlist.shared?'Our restaurants to try':'Restaurants to try'}</h2><button onClick={openDining}>Explore picks</button></div>
     <WishlistStatus wishlist={wishlist} showTitle={false}/>
+    <SharedMeals/>
     {picks.length>0&&<><DiningCalendarControls calendar={calendar}/><div className="dining-grid">{picks.map(p=><DiningCard key={diningKey(p)} pick={p} saved={wishlist.saved} toggle={wishlist.toggle} shared={wishlist.shared} blocked={wishlist.blocked} pending={wishlist.pending} result={calendar.results[p.name]} checked={calendar.checked}/>)}</div></>}
-    {legacy.map(([id,r])=><article className="panel" key={id}><h3><a href={r.url} target="_blank" rel="noreferrer">{r.title}</a></h3><p>{r.address}</p><button onClick={()=>wishlist.toggle(id,r)}>Remove saved</button></article>)}
+    {legacy.map(([id,r])=><article className="panel" key={id}><h3><a href={r.url} target="_blank" rel="noreferrer">{r.title}</a></h3><p>{r.address}</p><MealPlan place={r}/><button onClick={()=>wishlist.toggle(id,r)}>Remove saved</button></article>)}
     {!picks.length&&!legacy.length&&['member','private'].includes(wishlist.status)&&<p className="muted">Nothing saved yet. Add a place you’d like to try whenever the timing is right.</p>}
-  </section>;
+  </section></MealAccess>;
 }

@@ -1,0 +1,11 @@
+.meal-shelf,.meal-editor{display:grid;gap:10px;min-width:0}
+.meal-shelf{margin:14px 0}
+.meal-plan{min-width:0;overflow-wrap:anywhere}
+.meal-plan>summary,.omakase-place .meal-plan>summary{color:#edce95;cursor:pointer;font-weight:600;padding:8px 0}
+.meal-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:8px}
+.meal-editor label{display:grid;gap:4px;min-width:0;font-size:.86rem}
+.meal-editor :is(input,select,textarea){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.meal-description{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.87rem}
+.meal-editor .dining-actions{display:flex;flex-wrap:wrap;gap:8px}
+.meal-editor .dining-actions a{align-self:center;text-decoration:underline}
+.meal-closed{color:#ffaaaa}.meal-open{color:#a3e9bb}

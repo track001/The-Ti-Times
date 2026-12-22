@@ -8,7 +8,7 @@ function applies(text,day){
 }
 function windows(text){
  const minutes=(h,m,p)=>(Number(h)%12+(p==='PM'?12:0))*60+Number(m||0)
- const times=text.toUpperCase().replace(/NOON/g,'12 PM').replace(/MIDNIGHT/g,'12 AM').replaceAll('.','')
+ const times=text.replace(dateTag,'').replace(/to close\b/i,'to midnight').toUpperCase().replace(/NOON/g,'12 PM').replace(/MIDNIGHT/g,'12 AM').replaceAll('.','')
  return [...times.matchAll(/\b(\d{1,2})(?::(\d\d))?\s*(AM|PM)?\s*(?:–|-|—|TO)\s*(\d{1,2})(?::(\d\d))?\s*(AM|PM)\b/g)].map(([label,h,m,p,j,n,q])=>{
   const end=minutes(j,n,q)||1440
   const start=minutes(h,m,p||(minutes(h,m,q)>end?'AM':q))
@@ -16,11 +16,11 @@ function windows(text){
  }).filter(w=>w.end>w.start)
 }
 export const coloradoDate=now=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Denver'}).format(now)
-export function service(hours='',promotion='',now=new Date(),planDate=''){
+export function service(hours='',promotion='',now=new Date(),planDate='',planTime=''){
  // A UTC afternoon always falls on the same calendar day in Denver.
  if(planDate)now=new Date(planDate+'T19:00:00Z')
  const parts=Object.fromEntries(clock.formatToParts(now).map(p=>[p.type,p.value]))
- const date=[parts.year,parts.month,parts.day].join('-'),day=days.indexOf(parts.weekday.toLowerCase()),time=parts.hour*60+Number(parts.minute)
+ const date=[parts.year,parts.month,parts.day].join('-'),day=days.indexOf(parts.weekday.toLowerCase()),time=planTime?Number(planTime.slice(0,2))*60+Number(planTime.slice(3,5)):parts.hour*60+Number(parts.minute)
  const entries=(hours||'').split(/[·;\n]|\. +(?=Closed)/i).filter(s=>!/happy hour/i.test(s))
  const special=entries.filter(s=>s.includes(date))
  const regular=entries.filter(s=>!dateTag.test(s)&&(/closed/i.test(s)||windows(s).length))
@@ -47,16 +47,19 @@ export function service(hours='',promotion='',now=new Date(),planDate=''){
  if(/^Shop /i.test(hours))warning=['Shop hours only. Confirm omakase separately.',warning].filter(Boolean).join(' ')
  const offers=(promotion||'').split(/[·;\n]/).map(s=>s.trim()).filter(s=>s&&!/^(none|n\/a|not recorded)$/i.test(s)).map(text=>{
   const active=!warning&&(!dateTag.test(text)||text.includes(date))&&applies(text,day)&&windows(text).some(live)
-  return {text,active:!planDate&&active,appliesToday:(!dateTag.test(text)||text.includes(date))&&applies(text,day)}
+  return {text,active:(!planDate||!!planTime)&&active,appliesToday:(!dateTag.test(text)||text.includes(date))&&applies(text,day)}
  })
+ const seatingText=!special.length&&/^Nightly at /i.test(hours)?hours.replace(/^Nightly at /i,''):''
+ const seatings=[...seatingText.matchAll(/(\d{1,2})(?::(\d{2}))?/g)].map(([,h,m])=>(Number(h)%12+12)*60+Number(m||0))
  const shift=shifts.find(live)
- const open=!!shift&&!closed&&!warning.includes('Holiday hours')&&!/^Shop /i.test(hours)
- const until=open?((Math.floor(shift.end/60)%12||12)+':'+String(shift.end%60).padStart(2,'0')+(shift.end%1440<720?' AM':' PM')):null
+ const open=(!!shift||!!planTime&&seatings.includes(time))&&!closed&&!warning.includes('Holiday hours')&&!/^Shop /i.test(hours)
+ const until=open&&shift?((Math.floor(shift.end/60)%12||12)+':'+String(shift.end%60).padStart(2,'0')+(shift.end%1440<720?' AM':' PM')):null
  const uncertain=warning.includes('Holiday hours')||/^Shop /i.test(hours)
- const scheduled=shifts.length>0&&!closed&&!uncertain
- const dayHours=closed?'Closed':shifts.length?shifts.map(w=>w.label.replace(/\s*[-–—]\s*/g,'–')).join(' · '):'Hours unconfirmed'
+ const scheduled=(shifts.length>0||seatings.length>0)&&!closed&&!uncertain
+ const dayHours=closed?'Closed':seatingText?'Seatings at '+seatingText:shifts.length?shifts.map(w=>w.label.replace(/\s*[-–—]\s*/g,'–')).join(' · '):'Hours unconfirmed'
  const notice=uncertain?(/^Shop /i.test(hours)?'Shop only. Confirm omakase separately.':'Confirm holiday hours.'):special.length?'Special schedule':''
- return {warning,offers,open,until,scheduled,dayHours,notice,weekday:parts.weekday}
+ const matchingOffers=scheduled?offers.filter(o=>o.appliesToday&&(!planTime||!windows(o.text).length||windows(o.text).some(live))):[]
+ return {warning,offers,open,until,scheduled,dayHours,notice,weekday:parts.weekday,matchingOffers}
 }
 
 export async function locate(query,signal){
