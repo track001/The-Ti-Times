@@ -1,68 +1,78 @@
 {
-  "generatedAt": "2026-12-21T21:35:01.286624+00:00",
+  "generatedAt": "2026-12-22T07:07:59.531907+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Performance- and Memory-Aware GPU Acceleration of HEALPix Spherical Convolution",
-      "url": "http://arxiv.org/abs/2612.31001v1",
+      "title": "Hybrid Semantic Structural Retrieval for In-Context Learning in LLM-Based Software Vulnerability Detection",
+      "url": "http://arxiv.org/abs/2612.34677v1",
       "source": "arXiv preprint",
-      "published": "2026-12-18T15:44:42+00:00",
+      "published": "2026-12-21T12:39:16+00:00",
       "authors": [
-        "Dimitrios Aletras",
-        "Anastasios Delopoulos"
+        "Junaid Akram",
+        "Orangzaib Khan",
+        "Rabail Asghar",
+        "Zaheer Ahmad Gondal"
       ],
       "bullets": [
-        "Problem / context: Omnidirectional signals appear in a variety of applications, including immersive imaging, robotics and cosmological data processing, and are costly when processed at high resolution on memory-limited GPUs.",
-        "Method: We propose two fused backends and evaluate them alongside a third dense matrix implementation.",
-        "Author-reported result: We demonstrate the memory-aware selector in an end-to-end omnidirectional image denoising scenario, as a means of controlling the speed-to-memory tradeoff: under a ceiling of 1152 MiB we obtain $1.95\\times$ speedup at no extra peak memory,..."
+        "Problem / context: Software vulnerabilities pose a significant security risk, and large language models (LLMs) have shown promise for detecting them.",
+        "Method: Objective: This study introduces Graph-Augmented In-Context Learning (GA-ICL), an approach that combines source-code structure and semantic representations to support LLM-based software vulnerability detection.",
+        "Author-reported result: Conclusion: Combining semantic and graph-aware structural retrieval provides a promising way to select relevant in-context examples and improve LLM-based software vulnerability detection without additional model training."
       ],
-      "summary": "Omnidirectional signals appear in a variety of applications, including immersive imaging, robotics and cosmological data processing, and are costly when processed at high resolution on memory-limited GPUs. We study the acceleration of GPU spherical convolution on HEALPix graphs. We derive an analytical arithmetic intensity model and use it to identify three...",
+      "summary": "Software vulnerabilities pose a significant security risk, and large language models (LLMs) have shown promise for detecting them. In-context learning (ICL) enables LLMs to perform vulnerability detection using relevant examples without additional model training. However, sequence-based ICL methods rely primarily on textual code representations and may...",
       "summaryType": "Extractive abstract highlights",
-      "score": 3
+      "score": 7
     },
     {
-      "title": "Discovery of Adversarial Endgame Chess Positions",
-      "url": "http://arxiv.org/abs/2612.31237v1",
+      "title": "Attention Meets Artifacts: Bi-level Temporal Re-Alignment for AIGV Detection",
+      "url": "http://arxiv.org/abs/2612.34654v1",
       "source": "arXiv preprint",
-      "published": "2026-12-18T17:59:10+00:00",
+      "published": "2026-12-21T12:25:12+00:00",
       "authors": [
-        "Jonathan Rosenthal",
-        "Ananth Shreekumar",
-        "Ruoyu Song",
-        "Raymond Muller",
-        "Zengxiang Lei",
-        "Z. Berkay Celik"
+        "Mingyi Zhu",
+        "Jiamu Sun",
+        "Ke-Yue Zhang",
+        "Changshuo Wang",
+        "Haozhen Yan",
+        "Mingwei Bi",
+        "Taiping Yao",
+        "Shouhong Ding",
+        "Ran Yi",
+        "Lizhuang Ma"
       ],
       "bullets": [
-        "Problem / context: Modern chess engines are widely treated as ground-truth oracles, yet in specific adversarial positions they choose moves that change the game-theoretic outcome.",
-        "Method: Guided by this structure, we introduce Adversarial Search via Local Exploration (AS-LE), a hybrid sampling algorithm that combines global exploration with targeted local search.",
-        "Author-reported result: We further show that discovery does not require a tablebase, or any engine stronger than the one under audit: a proxy oracle built from the target engine's own per-move win/draw/loss labels, computed with a larger search budget, retains..."
+        "Problem / context: Recent advances in video generation have raised growing security concerns, making AI-generated video (AIGV) detection increasingly essential.",
+        "Method: To accommodate diverse generation paradigms, we propose a joint optimization strategy termed Bi-level Temporal Re-Alignment (BiTRA) that operates at both the extrinsic and intrinsic levels.",
+        "Author-reported result: Extensive experiments demonstrate the effectiveness of our designs on all generation paradigms and confirm our superiority over existing state-of-the-art methods."
       ],
-      "summary": "Modern chess engines are widely treated as ground-truth oracles, yet in specific adversarial positions they choose moves that change the game-theoretic outcome. Because the state space is vast and errors are sparse, we study query-efficient discovery and analysis of such errors using endgame tablebases as a mathematical ground truth. Our core contribution...",
+      "summary": "Recent advances in video generation have raised growing security concerns, making AI-generated video (AIGV) detection increasingly essential. Existing methods predominantly rely on Multi-modal Large Language Models (MLLMs), but overlook the discrepancies among samples produced by different generation paradigms. Empirically, we find that MLLM-based detectors...",
       "summaryType": "Extractive abstract highlights",
-      "score": 2
+      "score": 4
     },
     {
-      "title": "Silent Self-Stabilizing Low Treedepth Coloring",
-      "url": "http://arxiv.org/abs/2612.31074v1",
+      "title": "From Detection to Recovery: High-Efficacy Secret Data Extraction in Black-Box Steganalysis",
+      "url": "http://arxiv.org/abs/2612.34498v1",
       "source": "arXiv preprint",
-      "published": "2026-12-18T16:15:44+00:00",
+      "published": "2026-12-21T10:44:00+00:00",
       "authors": [
-        "Lélia Blin",
-        "Pierre Fraigniaud",
-        "Sylvain Gay",
-        "Ioan Todinca"
+        "Dehua Zhu",
+        "Yajie Wang",
+        "Zheng Lu",
+        "Zhihan Zheng",
+        "Zhenxuan Chang",
+        "Weizhi Meng",
+        "Liehuang Zhu",
+        "Yu-an Tan"
       ],
       "bullets": [
-        "Problem / context: As demonstrated recently by Blin et al.",
-        "Method: It enables to extend distributed algorithms from the rather limited framework of graphs with bounded treedepth to the much larger setting of graphs with bounded expansion.",
-        "Author-reported result: We show how to make the latter algorithm self-stabilizing with small time and space complexities, thanks to novel techniques that may be of independent interest."
+        "Problem / context: Large-capacity image steganography can conceal an entire secret image within a single stego image while introducing little perceptual distortion, posing growing challenges to digital forensics, Internet censorship circumvention analysis,...",
+        "Method: In this paper, we propose Secret-data Recovery Steganalysis (SRS), a steganalysis framework for recovering secret data from stego images generated by unknown large-capacity image steganography models under a data-limited black-box scenario.",
+        "Author-reported result: Extensive experiments on multiple datasets show that SRS achieves high-quality secret recovery."
       ],
-      "summary": "As demonstrated recently by Blin et al. (STOC 2026), low treedepth coloring is a central and essential tool, not only in sequential but also distributed computing. It enables to extend distributed algorithms from the rather limited framework of graphs with bounded treedepth to the much larger setting of graphs with bounded expansion. The latter includes,...",
+      "summary": "Large-capacity image steganography can conceal an entire secret image within a single stego image while introducing little perceptual distortion, posing growing challenges to digital forensics, Internet censorship circumvention analysis, and cybercrime investigation when misused for covert communication. Existing image steganalysis methods primarily focus...",
       "summaryType": "Extractive abstract highlights",
-      "score": 2
+      "score": 4
     }
   ]
 }

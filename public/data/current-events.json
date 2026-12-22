@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-21T21:35:02.081777+00:00",
+  "updated": "2026-12-22T07:08:01.232950+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -8,17 +8,17 @@
       "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
       "summary": "Israel's military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.",
       "source": "BBC",
-      "published": "2026-12-21T19:58:49+00:00",
+      "published": "2026-12-21T22:44:35+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "United States",
       "kind": "policy",
-      "title": "Trump says he has 'nothing to hide' after Congress overrides Epstein files veto",
-      "summary": "The rare rebuke of Trump came hours after he vetoed the bill, arguing it put victims' privacy at risk and opened officials to legal \"attack\".",
+      "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+      "summary": "China and the European Commission criticised the bill, with Beijing's Commerce Ministry warning it would take countermeasures if the US presses ahead.",
       "source": "BBC",
-      "published": "2026-12-18T16:43:38+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss"
+      "published": "2026-12-22T06:54:51+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "Europe",
@@ -30,5 +30,5 @@
       "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss"
     }
   ],
-  "attemptedAt": "2026-12-21T21:35:02.081777+00:00"
+  "attemptedAt": "2026-12-22T07:08:01.232950+00:00"
 }
