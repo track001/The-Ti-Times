@@ -1906,3 +1906,6 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
  .app .compact-masthead .ti-atmosphere-options{max-width:calc(100vw - 32px)}
 }
 @media(max-width:350px){.app .compact-masthead .masthead-primary-nav button{gap:4px;font-size:11px}}
+
+/* Align the account row with the inner edge of the segmented navigation. */
+.app .compact-masthead .masthead-account{grid-column:2;margin-left:4px;width:calc(100% - 4px);padding-left:0}
