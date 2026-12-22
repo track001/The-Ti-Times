@@ -570,7 +570,7 @@
 .ti-puppy-meadow .howie[data-action=lick] .howie-tongue{animation:puppy-lick .58s 2.25s 5 both}
 @keyframes puppy-lap{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1.2) rotate(-10deg)}}
 @keyframes puppy-lick{0%,100%{transform:scaleY(.1)}55%{transform:rotate(-68deg) scaleY(1.4)}}
-.ti-puppy-meadow{--shelf:calc(33% + 95px);--bank:71%;--reach:35px;--carry:46px}
+.ti-puppy-meadow{--shelf:calc(100% - 35px);--shore:min(68%,calc(100% - 148px));--bank:calc(var(--shore) + 13px);--reach:35px;--carry:46px}
 .ti-puppy-meadow .betta-table{left:calc(var(--shelf) - 24px);scale:1;box-sizing:border-box;height:22px}
 .ti-puppy-meadow .winter-bowl{bottom:37px;left:calc(var(--shelf) - 21px);margin:0;z-index:16;transform-origin:center;transition:bottom .75s ease,rotate 1s ease,left 2s ease-in-out}
 .ti-puppy-meadow[data-transfer]{--center:var(--shelf)}
@@ -598,7 +598,7 @@
 [data-transfer] .meadow-betta-jump,[data-transfer] .meadow-betta-splash{display:none}
 @keyframes scoop-fish{0%{translate:20px 12px}65%{translate:10px -10px}100%{translate:0 0}}
 @keyframes release-fish{0%,26%{translate:0 0;opacity:0}43%{translate:15px 0;opacity:1}100%{translate:42px 12px}}
-@media(max-width:600px){.ti-puppy-meadow{--shelf:calc(33% + 78px);--reach:28px;--bank:74%;--carry:39px}}
+@media(max-width:600px){.ti-puppy-meadow{--reach:28px;--carry:39px}}
 .ti-puppy-meadow[data-scene=pushie] .meadow-dog-snow{left:33%;z-index:5}
 .ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{animation:run-back 16.2s both;--home:calc(33% + 51px)}
 @media(max-width:600px){.ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{--home:calc(33% + 39px)}}
@@ -685,9 +685,6 @@
 @keyframes quiet-look{0%,75%,100%{rotate:0deg}25%,50%{rotate:var(--tilt,8deg)}}
 @media(max-width:600px){.ti-puppy-meadow .meadow-actors .meadow-dog[data-scene=pause]{bottom:7px}}
 
-/* Leave the picnic and duck toss clear of the aquarium. */
-.ti-puppy-meadow:is([data-scene=approach],[data-scene=eat],[data-scene=squish],[data-scene=catch],[data-scene=balance]){--shelf:calc(100% - 36px)}
-.ti-puppy-meadow:not([data-transfer]) :is(.winter-bowl,.betta-table){transition:left .65s ease}
 .ti-puppy-meadow{--snow-site:max(96px,16%);--snow-gap:51px}
 .meadow-wrap .ti-puppy-meadow .meadow-snowman{left:calc(var(--snow-site) - 16px);bottom:46px}
 .ti-puppy-meadow[data-scene=build] .meadow-actors{z-index:9}
@@ -724,7 +721,6 @@
  .ice-sky i{top:26%}
 }
 .ti-puppy-meadow[data-scene=ice] .meadow-actors{z-index:17}
-.ti-puppy-meadow[data-scene=ice]{--shelf:46%}
 .ti-puppy-meadow[data-scene=ice] .ice-sky{z-index:5}
 .whistling{position:absolute;z-index:14;top:8px;left:-2px;animation:whistle-time 16.2s both;color:#fff5ba;text-shadow:0 1px 3px #19273f,0 0 4px #493633;font:700 18px Georgia}
 .whistling i{position:absolute;animation:whistle-note 2s infinite both}
@@ -762,3 +758,19 @@
 @keyframes check-paw{0%,32%,78%,100%{transform:rotate(-25deg)}39%,71%{transform:rotate(-69deg)}47%,65%{transform:rotate(-88deg)}}
 @media(max-width:600px){[data-tea=true] .thermometer{width:59px}}
 @media(prefers-reduced-motion:reduce){.whistling{display:none}.tea-tag{animation:none!important}}
+/* The pond and shelf use permanent shoreline coordinates in every scene. */
+.ti-puppy-meadow .meadow-pond{left:var(--shore);right:67px;width:auto;box-sizing:border-box}
+.ti-puppy-meadow .meadow-duck-shore{left:calc(var(--shore) - 5%)}
+.ti-puppy-meadow .meadow-duck-shore[data-frozen=true]{left:var(--shore);width:calc(100% - var(--shore) - 72px)}
+.ti-puppy-meadow:is([data-transfer=meet],[data-transfer=pick],[data-transfer=home],[data-transfer=place]) .meadow-dog-honey{left:calc(var(--shelf) - 21px)}
+.ti-puppy-meadow:is([data-transfer=meet],[data-transfer=pick],[data-transfer=home],[data-transfer=place]) .meadow-dog-snow{left:calc(var(--shelf) - 21px - 2 * var(--reach))}
+.ti-puppy-meadow[data-scene=ice] .meadow-dog-honey{left:min(calc(100% - 103px),calc(81% + 42px))}
+.ti-puppy-meadow[data-scene=ice] .meadow-dog-snow{left:min(calc(100% - 187px),calc(81% - 42px))}
+@media(max-width:600px){
+ .ti-puppy-meadow[data-scene=ice] .meadow-dog-honey{left:calc(100% - 95px)}
+ .ti-puppy-meadow[data-scene=ice] .meadow-dog-snow{left:calc(100% - 161px)}
+}
+/* Carry between both paws, then slide the bowl onto the shelf at the end. */
+.ti-puppy-meadow:is([data-transfer=pick],[data-transfer=home]) .winter-bowl{left:calc(var(--shelf) - 42px - var(--reach))}
+.ti-puppy-meadow:is([data-transfer=pick],[data-transfer=place]) .winter-bowl{transition-duration:.75s,.75s,.72s}
+.ti-puppy-meadow:is([data-transfer=pick],[data-transfer=place]) .meadow-dog-honey .dog-arm-right{rotate:-60deg;transition:rotate .65s}

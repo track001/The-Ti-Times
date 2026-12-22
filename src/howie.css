@@ -1,8 +1,8 @@
-.howie{--w:clamp(38px,5vw,55px);position:absolute;bottom:3px;left:calc(68% - var(--w));width:var(--w);z-index:17;pointer-events:none;transition:left 2.3s ease-in-out}
+.howie{--w:clamp(38px,5vw,55px);position:absolute;bottom:3px;left:calc(var(--shore) - var(--w));width:var(--w);z-index:17;pointer-events:none;transition:left 2.3s ease-in-out}
 .howie svg{display:block;width:100%;overflow:visible}
 .howie[data-action=home],.howie[data-action=sit]{left:11%}
 .howie[data-action=wander]{left:26%}
-.howie[data-action=watch]{left:calc(65% - var(--w))}
+.howie[data-action=watch]{left:calc(var(--shore) - 3% - var(--w))}
 .howie[data-action=berry]{left:calc(43% + 56px);transition-duration:3.8s}
 .howie-turn{transform-origin:50px 50px}
 .howie[data-action=home] .howie-turn,.howie[data-action=berry] .howie-turn{transform:scaleX(-1)}
@@ -54,14 +54,14 @@
 .paw-pool:after{right:0;--dx:9px}
 @keyframes pounce{25%,70%{transform:none}48%{transform:translateY(-14px) rotate(-9deg)}68%{transform:scaleY(.91)}}
 @keyframes paw-drops{0%,65%,96%,100%{opacity:0}68%{opacity:1}89%{transform:translate(var(--dx,-9px),-17px)}}
-.howie[data-action=ride]{left:calc(68% - var(--w));animation:ferry 10.5s both}
-@keyframes ferry{0%{left:11%}25%,41%,78%,100%{left:calc(68% - var(--w))}60%{left:calc(59% - var(--w))}}
+.howie[data-action=ride]{left:calc(var(--shore) - var(--w));animation:ferry 10.5s both}
+@keyframes ferry{0%{left:11%}25%,41%,78%,100%{left:calc(var(--shore) - var(--w))}60%{left:calc(var(--shore) - 9% - var(--w))}}
 .little-rider,.little-rider i{position:absolute;background:#ffdc79;border:1px solid #906031;border-radius:60%}
 .little-rider{left:11%;bottom:53%;width:15px;height:10px;animation:hop-on 10.5s both}
 .little-rider i{width:10px;height:10px;left:6px;top:-6px;background:radial-gradient(circle at 66% 42%,#392514 1px,#ffdc79 1.3px)}
 .little-rider i:after{content:'';position:absolute;right:-4px;top:5px;width:5px;height:3px;background:orange;border-radius:50%}
 @keyframes hop-on{0%,24%,97%,100%{opacity:0;transform:translate(55px,9px)}26%{opacity:1;transform:translate(55px,9px) scaleX(-1)}32%{transform:translate(22px,-16px) scaleX(-1)}38%,65%,80%{transform:none}46%,60%{transform:rotate(-14deg)}88%{transform:translate(31px,-15px)}95%{opacity:1;transform:translate(57px,10px)}}
-.howie[data-action=lick]{left:calc(63% - var(--w)*.8);z-index:3}
+.howie[data-action=lick]{left:calc(var(--shore) - 5% - var(--w)*.8);z-index:3}
 .howie[data-action=lick] .howie-tongue{animation:how-lap .38s 2.4s 6;scale:1.4}
 .ti-puppy-meadow:has(.howie[data-action=lick]) .meadow-duck-shore .meadow-duck:first-child{animation:none;transform:scaleX(-1);left:0!important}
 .howie[data-action=cleanup]{left:calc(40% - 8px)}

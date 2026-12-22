@@ -1215,6 +1215,8 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".meadow-betta-jump .betta-fin")).to_have_count(1)
         weather.select_option("snow")
         expect(field).to_have_attribute("data-scene","handoff")
+        shelf_x=field.locator(".betta-table").bounding_box()["x"]
+        assert field.evaluate("e=>e.querySelector('.meadow-pond').getBoundingClientRect().right < e.querySelector('.betta-table').getBoundingClientRect().left")
         expect(field.locator(".cupped-fish .meadow-betta")).to_have_count(2,timeout=8000)
         for sample in range(6):
             assert field.evaluate("""e=>{
@@ -1278,6 +1280,7 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".buddy-bag")).to_have_count(2)
         for i in range(17):
             expect(field.locator(".dog-flower")).to_have_count(0)
+            assert abs(field.locator(".betta-table").bounding_box()["x"]-shelf_x)<1
             if field.get_attribute("data-scene")=="squish":
                 expect(skip.locator("small")).to_have_text("Squishy Duck")
                 p.wait_for_timeout(1100)
