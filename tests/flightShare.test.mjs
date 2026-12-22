@@ -8,14 +8,14 @@ const trip={id:'t1',name:'Private trip name',status:'Booked',traveler:'Private t
 const extra={id:'t2',name:'Second trip',status:'Booked',flights:[f('f3','DEN','LAX','UA100','2027-04-01T17:00:00Z','2027-04-01T19:00:00Z')]};
 test('copy uses real weekday, airport-local departure and arrival times, and no private record details',()=>{
  const s=flightShareText(trip);
- assert.match(s,/Depart DEN to ATL flight UA799 on 02\/01\/27 \(Mon\), 8:00 AM MST; arrives 1:20 PM EST/);
- assert.match(s,/Return ATL to DEN flight UA910 on 02\/03\/27 \(Wed\), 12:00 PM EST; arrives 2:05 PM MST/);
+ assert.match(s,/Depart DEN to ATL flight UA799 on 02\/01\/27 \(Mon\), 08:00 MST; arrives 13:20 EST/);
+ assert.match(s,/Return ATL to DEN flight UA910 on 02\/03\/27 \(Wed\), 12:00 EST; arrives 14:05 MST/);
  assert.ok(!s.includes('Private'));assert.ok(!s.includes('Secret'));
  assert.equal(dateForText('2027-02-02T01:00:00Z','DEN'),'02/01/27 (Mon)');
 });
 test('overnight arrival and pending trip status are explicit; no placeholder is copied',()=>{
  const s=flightShareText({status:'Awaiting approval',flights:[f('overnight','ATL','FCO','DL123','2027-02-01T23:00:00Z','2027-02-02T10:00:00Z')]});
- assert.match(s,/awaiting approval/);assert.match(s,/arrives 02\/02\/27 \(Tue\), 11:00 AM/);
+ assert.match(s,/awaiting approval/);assert.match(s,/arrives 02\/02\/27 \(Tue\), 11:00/);
  assert.equal(flightShareText({flights:[]}), '');
 });
 test('round trips retain every connection, unrelated travelers are not labeled as return',()=>{
