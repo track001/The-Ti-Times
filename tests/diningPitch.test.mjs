@@ -18,3 +18,11 @@ test('pitches use favorites, food and a distinct omakase pitch for each card',()
  assert.doesNotMatch(pitch(place,[{rating:2,favorite_dishes:'margherita'}])[1],/margherita/)
  assert.equal(new Set([0,1,2].map(i=>pitch({name:'Example',cuisine:'Omakase list'},[],i)[0])).size,3)
 })
+test('descriptions stay about food even for five-star visits',()=>{
+ for(const cuisine of ['European','Korean BBQ','Pizza','Coffee','Omakase list','Bakery','Italian']){
+  const [,text]=pitch({name:'Example',cuisine},[{rating:5}])
+  assert.ok(text)
+  assert.doesNotMatch(text,/let’s|you pick|outfit|five stars|we’ll|date night/i)
+ }
+ assert.equal(pitch({name:'Example'})[1],'')
+})
