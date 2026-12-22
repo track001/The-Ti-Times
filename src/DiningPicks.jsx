@@ -52,12 +52,11 @@ export default function DiningPicks({wishlist,children}) {
   return <section className="dining-page">
     <h2>Restaurants of the Week</h2>
     <p className="dining-intro muted">Six date-night picks, refreshed every Monday.</p>
-    {children}
-    <LocalFavorites/>
+    
     {!wishlist.shared&&<></>}
     <WishlistStatus wishlist={wishlist}/>
-    {wishlist.shared&&<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button><button type="button" aria-pressed={view==='recipes'} onClick={()=>setView('recipes')}>Recipes together</button></div>}{wishlist.shared&&view==='recipes'?<SharedRecipeShelf/>:wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
-    <DiningCalendarControls calendar={calendar}/>
+    {<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='where'} onClick={()=>setView('where')}>Where should we eat?</button>{wishlist.shared&&<><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button><button type="button" aria-pressed={view==='recipes'} onClick={()=>setView('recipes')}>Recipes together</button></>}</div>}{view==='where'?<LocalFavorites/>:wishlist.shared&&view==='recipes'?<SharedRecipeShelf/>:wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
+    {children}<DiningCalendarControls calendar={calendar}/>
     {DINING_REGIONS.map(region=><section className="dining-region" key={region}>
       <h3 className="dining-region-heading">{region}</h3>
       <div className="dining-grid">{weekly.filter(p=>p.region===region).map(p=><DiningCard key={p.name} pick={p} saved={wishlist.saved} toggle={wishlist.toggle} shared={wishlist.shared} blocked={wishlist.blocked} pending={wishlist.pending} result={calendar.results[p.name]} checked={calendar.checked}/>)}</div>

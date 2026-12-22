@@ -1068,10 +1068,9 @@ function App() {
     if(!requireAccount())return;
     const alreadySaved=curated.some(item=>item.id===art.id);
     setCurated(old=>alreadySaved?old.filter(item=>item.id!==art.id):[...old,art]);
-    if(!alreadySaved)wallpaper.choose(savedWallpaperValue(art.id));
-    else if(wallpaper.current.key===savedWallpaperValue(art.id))wallpaper.choose(DEFAULT_TI_BACKGROUND);
+    if(alreadySaved&&wallpaper.current.key===savedWallpaperValue(art.id))wallpaper.choose(DEFAULT_TI_BACKGROUND);
   }
-  function chooseSavedArt(art){if(requireAccount()&&curated.some(item=>item.id===art.id))wallpaper.choose(savedWallpaperValue(art.id))}
+  function chooseSavedArt(art){if(requireAccount()){if(!curated.some(item=>item.id===art.id))setCurated(old=>[...old,art]);wallpaper.choose(savedWallpaperValue(art.id))}}
 
   const [savedVerses,setSavedVerses]=useState(()=>{const stored=loadLocal('ti-saved-verses',[]);return Array.isArray(stored)?stored:[]});
   useEffect(()=>saveLocal('ti-saved-verses',savedVerses),[savedVerses]);
@@ -1421,7 +1420,7 @@ function App() {
         </div>
 
       </header>
-      <CompactNavigation tabs={TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/><button type="button" aria-label="Gifts" title="Private gifts" className="gift-nav-button" aria-current={tab==='Gifts'?'page':undefined} onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/><span className="private-nav-label">Gifts</span></button><button type="button" className="gift-nav-button" aria-label="Private address book" title="Private address book" aria-current={tab==='Address book'?'page':undefined} onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/><span className="private-nav-label">Address book</span></button></div>:null}/>
+      <CompactNavigation tabs={TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></div>:null} privateMenu={audit.allowed?<><button type="button" onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/> Gifts</button><button type="button" onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/> Address book</button></>:null}/>
       {sheepEnabled&&<SheepProcession effects={activeAtmosphere}/>}
 
       {tab==="Feed"&&<section aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}>

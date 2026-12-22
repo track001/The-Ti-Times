@@ -33,9 +33,9 @@ export function InsightDetails({item,insight,children,sourceLink=true}){
 }
 export function InsightContext({insight}){return <><details className={'article-why'+(insight.contextIsInferred?' article-inferred':'')}><summary><strong>{insight.contextIsInferred?'Why it matters (educated guess)':'Why it matters (source-supported)'}:</strong></summary><p>{displayProse(insight.context)}</p>{insight.contextIsInferred&&<small className="article-inference-note">The available source does not establish this significance directly. This is an editorial interpretation.</small>}</details><ThinkThrough title={insight.title} id={insight.id} question={insight.question} context={insight.context} answer={insight.answer}/><PlainTerms text={[insight.title,insight.preview,insight.context].filter(Boolean).join(' ')}/></>;}
 export default function ArticleInsight({item,category,compact=false,children,sourceLink=true}){
-  const insight=articleInsight(item,category);
+  const insight=articleInsight(item,category);const stamp=Date.parse(item.publishedAt||item.published||item.date||'');const hours=Math.floor((Date.now()-stamp)/3600000);const age=Number.isFinite(hours)&&hours>=0?(hours<1?'Less than an hour ago':hours<24?hours+' hour'+(hours===1?'':'s')+' ago':Math.floor(hours/24)+' day'+(hours<48?'':'s')+' ago'):'';
   return <div className="ti-article-insight" style={{'--insight-accent':insight.accent}}>
-    <InsightPreview insight={insight} compact={compact}/><InsightContext insight={insight}/>
+    {age&&<small className="muted">{age}</small>}<InsightPreview insight={insight} compact={compact}/><InsightContext insight={insight}/>
     <InsightDetails item={item} insight={insight} sourceLink={sourceLink}>{children}</InsightDetails>
   </div>;
 }

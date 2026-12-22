@@ -1010,6 +1010,8 @@ def check_art_wallpaper(browser, url, width):
         navigate(page, "Art Gallery")
         save = page.locator(".museum-card").get_by_role("button", name=re.compile("^Save ")).first
         save.click()
+        expect(layer).to_have_attribute("data-artwork", "saved:fixture-poet")
+        page.locator(".museum-card").first.get_by_role("button", name="Set wallpaper", exact=True).click()
         expect(layer).to_have_attribute("data-artwork", re.compile("^saved:(?!fixture-poet$).+"))
         new_key = layer.get_attribute("data-artwork")
         check_layer(new_key)
