@@ -52,7 +52,7 @@ export async function signIn(connect=false,{returnToTab=false,travelDocs=false}=
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_stream_watch?')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -387,3 +387,14 @@ const deadlineTimer=setInterval(deadline,5000);deadlineTimer?.unref?.()
 export const loadBlockScores=()=>request('/rest/v1/rpc/ti_block_leaderboard','POST',{});
 export const saveBlockScore=(mode,alias,run)=>request('/rest/v1/rpc/ti_block_save','POST',{p_mode:mode,p_alias:alias,p_score:run.score,p_lines:run.lines});
 export const removeBlockScore=()=>request('/rest/v1/rpc/ti_block_remove','POST',{});
+
+export const loadPublicStreamWatch=()=>raw('/rest/v1/newspaper_stream_watch_public?select=id,title,url&order=title.asc');
+export const canEditStreamWatch=()=>request('/rest/v1/rpc/paper_pair_access','POST',{}).then(v=>v===true);
+export const loadPrivateStreamWatch=()=>request('/rest/v1/newspaper_stream_watch?select=*&order=updated_at.desc');
+export async function saveSharedStreamWatch(row){
+ const body={title:String(row.title||'').trim(),url:String(row.url||'').trim(),source:String(row.source||'').trim(),channel:String(row.channel||'').trim(),posted_on:row.posted_on||null,scheduled_for:row.scheduled_for||null,notes:String(row.notes||''),state:row.state||'active'};
+ if(!row.id)return request('/rest/v1/newspaper_stream_watch','POST',body);
+ const updated=await request('/rest/v1/newspaper_stream_watch?id=eq.'+encodeURIComponent(row.id)+'&updated_at=eq.'+encodeURIComponent(row.updated_at),'PATCH',body);
+ if(!Array.isArray(updated)||updated.length!==1)throw Error('This alert changed on another device. Refresh before editing again.');
+ return updated[0];
+}
