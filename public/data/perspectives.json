@@ -13,15 +13,6 @@
     ],
     "https://arxiv.org/abs/2612.31562": [
       {
-        "author": "Latent.Space",
-        "published": "2026-12-15T21:51:03+00:00",
-        "source": "Latent Space",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-        "url": "https://latent.space/p/harbor/"
-      },
-      {
         "author": "App Economy Insights",
         "published": "2026-12-15T13:02:36+00:00",
         "source": "App Economy Insights",
@@ -29,6 +20,35 @@
         "subtitle": "How AI is rewriting the economics of enterprise software",
         "title": "Who Pays for AI Agents?",
         "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
+      },
+      {
+        "author": "Ryan Liles",
+        "published": "2026-12-01T11:00:00+00:00",
+        "source": "Cisco Talos Blog",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
+        "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/"
+      }
+    ],
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
+      {
+        "author": "",
+        "published": "2026-12-22T17:01:17+00:00",
+        "source": "CSO",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "Shai-Hulud-like worm targeting AI agents via GitHub",
+        "url": "https://www.csoonline.com/article/4264509/shai-hulud-like-worm-targeting-ai-agents-via-github.html"
+      },
+      {
+        "author": "Latent.Space",
+        "published": "2026-12-15T21:51:03+00:00",
+        "source": "Latent Space",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+        "url": "https://latent.space/p/harbor/"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -405,17 +425,6 @@
         "subtitle": "A chaotic week in equities brought a favorable rally for the UST curve.",
         "title": "Yield Curve Deltas: Big Decisions for FOMC Ahead",
         "url": "https://www.macro4micro.com/p/yield-curve-deltas-big-decisions"
-      }
-    ],
-    "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home": [
-      {
-        "author": "Timothy Geigner",
-        "published": "2026-12-19T03:39:00+00:00",
-        "source": "Techdirt",
-        "subject": "Fortnite",
-        "subtitle": "",
-        "title": "Epic Bosses Are Out Here Fighting The Internet Over Its Fortnite AI Slopskins",
-        "url": "https://www.techdirt.com/2026/12/18/epic-bosses-are-out-here-fighting-the-internet-over-its-fortnite-ai-slopskins/"
       }
     ],
     "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/": [

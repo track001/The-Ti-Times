@@ -26,17 +26,17 @@
       "completedAt": "2026-12-22T07:26:45.096799+00:00"
     }
   ],
-  "generatedAt": "2026-12-22T17:27:15.386679+00:00",
-  "collectionStartedAt": "2026-12-22T17:26:55.905576+00:00",
+  "generatedAt": "2026-12-22T17:58:11.627488+00:00",
+  "collectionStartedAt": "2026-12-22T17:57:52.401645+00:00",
   "latestArticleAt": "2026-12-22T17:00:00+00:00",
   "successfulSources": 93,
   "totalSources": 95,
   "failedSources": [
-    "Google DeepMind",
+    "NASA",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1533,
-  "clusteredStoryCount": 1445,
+  "rawArticleCount": 1527,
+  "clusteredStoryCount": 1439,
   "storyCount": 90,
   "groupedStories": 28,
   "duplicatesConsolidated": 88,
@@ -146,6 +146,31 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "best black circle critics names odyssey"
+    },
+    {
+      "title": "‘Avengers: Doomsday’ Shatters U.K., Ireland Box Office Records as ‘Dune: Part Three’ Hits Franchise High",
+      "url": "https://variety.com/2026/film/news/uk-ireland-box-office-avengers-doomsday-records-dune-part-three-1236982783/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Disney’s Marvel tentpole “Avengers: Doomsday” dominated the U.K. and Ireland box office, debuting at No. 1 with £44.1 million ($56.4 million) across five days (Wednesday…",
+      "category": "Entertainment",
+      "published": "2026-12-22T16:44:57+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘Avengers: Doomsday’ Shatters U.K., Ireland Box Office Records as ‘Dune: Part Three’ Hits Franchise High",
+          "url": "https://variety.com/2026/film/news/uk-ireland-box-office-avengers-doomsday-records-dune-part-three-1236982783/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Disney’s Marvel tentpole “Avengers: Doomsday” dominated the U.K. and Ireland box office, debuting at No. 1 with £44.1 million ($56.4 million) across five days (Wednesday…",
+          "category": "Entertainment",
+          "published": "2026-12-22T16:44:57+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
     },
     {
       "title": "Seth Green, Ashley Greene Rom-Com ‘Grace Period’ From Director Peter Facinelli Lands Release (Exclusive)",
@@ -290,6 +315,28 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source": "Google DeepMind",
+      "summary": "Google DeepMind shares an early assessment of its built-in security oversight agent—combining AI reasoning, code-based rules, and Google security tools.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-22T14:02:46+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Bringing real-time security oversight to AI agents",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "source": "Google DeepMind",
+          "summary": "Google DeepMind shares an early assessment of its built-in security oversight agent—combining AI reasoning, code-based rules, and Google security tools.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T14:02:46+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
     },
     {
       "title": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video)",
@@ -528,31 +575,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "New York Theater Employee Reveals Himself as the Brainchild Behind Hilarious Re-Creation of ‘Avengers: Doomsday’ Post-Credits Scene",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/creator-funny-avengers-doomsday-post-credits-scene-revealed-1236781870/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "\"What began with a few pieces of paper has become a remarkable reminder that even the smallest theaters can make a meaningful impact,\" reads a…",
-      "category": "Entertainment",
-      "published": "2026-12-22T02:42:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New York Theater Employee Reveals Himself as the Brainchild Behind Hilarious Re-Creation of ‘Avengers: Doomsday’ Post-Credits Scene",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/creator-funny-avengers-doomsday-post-credits-scene-revealed-1236781870/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "\"What began with a few pieces of paper has become a remarkable reminder that even the smallest theaters can make a meaningful impact,\" reads a…",
-          "category": "Entertainment",
-          "published": "2026-12-22T02:42:20+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
     },
     {
       "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
@@ -1481,28 +1503,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Aviation & safety"
-    },
-    {
-      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-      "source": "Hugging Face",
-      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-18T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-          "source": "Hugging Face",
-          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-18T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
     },
     {
       "title": "Apple and Micron announce $8.5 billion deal for American-made memory",

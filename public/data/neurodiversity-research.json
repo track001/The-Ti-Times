@@ -35,6 +35,14 @@
       "topic": "Women & autism/ADHD"
     },
     {
+      "id": "43223011",
+      "title": "Latent profile analysis of psychosis symptoms and ADHD and autistic traits in first-episode psychosis.",
+      "date": "2026-12-18",
+      "journal": "Psychiatry research",
+      "type": "IM, Journal Article",
+      "topic": "ADHD & autism"
+    },
+    {
       "id": "43197150",
       "title": "Inform - Discuss - Act: a 15 year retrospective on the German Versorgungsatlas (Health Care Atlas).",
       "date": "2026-12-16",
@@ -90,14 +98,6 @@
       "journal": "Psychiatry research. Neuroimaging",
       "type": "Journal Article",
       "topic": "Masking & everyday life"
-    },
-    {
-      "id": "43127604",
-      "title": "Autism and ADHD prevalence estimates: balancing concerns about overdiagnosis with a history of under-detection.",
-      "date": "2026-12-03",
-      "journal": "BMC medicine",
-      "type": "brief-report, Journal Article",
-      "topic": "ADHD & autism"
     }
   ]
 }
