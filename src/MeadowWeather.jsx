@@ -3,26 +3,62 @@ import './meadowWeather.css';
 const DEFAULT={name:'Colorado Springs, CO 80905',lat:38.81,lon:-104.84,zone:'America/Denver'};
 const labels={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with hail'};
 const wx=code=>[71,73,75,77,85,86].includes(code)?'snow':[96,99].includes(code)?'hail':code>=51?'rain':[2,3,45,48].includes(code)?'cloud':'clear';
-const safeLocation=()=>{try{const v=JSON.parse(localStorage.getItem('ti-meadow-city'));if(Number.isFinite(v?.lat)&&Number.isFinite(v?.lon)&&typeof v.name==='string'&&typeof v.zone==='string')return v}catch{}return DEFAULT};
+import {getAccountSnapshot,subscribeAccount,accountStorage} from './accountStorage.js'
+import {localSun} from './meadowSun.js'
+const cityKey='ti-meadow-city'
+function savedCity(){
+ try{
+  const v=JSON.parse(accountStorage.getItem(cityKey))
+  if(Number.isFinite(v?.lat)&&Math.abs(v.lat)<=90&&Number.isFinite(v.lon)&&Math.abs(v.lon)<=180&&typeof v.name==='string'&&typeof v.zone==='string'){
+   new Intl.DateTimeFormat('en',{timeZone:v.zone})
+   return v
+  }
+ }catch{}
+ return DEFAULT
+}
 const clock=(date,zone,military=true)=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:military?'2-digit':'numeric',minute:'2-digit',...(military?{hourCycle:'h23'}:{hour12:true})}).format(date);
 export function useMeadowWeather(){
- const [loc,L]=useState(safeLocation),[weather,W]=useState(null),[now,N]=useState(new Date()),[season,S]=useState('auto'),[condition,C]=useState('auto'),[light,T]=useState('auto'),[status,E]=useState(''),[input,I]=useState('');
- useEffect(()=>{let active=true,controller=new AbortController();W(null);const refresh=async()=>{try{const url=new URL('https://api.open-meteo.com/v1/forecast');Object.entries({latitude:loc.lat,longitude:loc.lon,current:'temperature_2m,weather_code,wind_speed_10m,is_day',daily:'sunrise,sunset',temperature_unit:'fahrenheit',wind_speed_unit:'mph',timezone:'auto',forecast_days:1}).forEach(([k,v])=>url.searchParams.set(k,v));const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw Error();const data=await res.json();if(active)W(data)}catch{if(active)W(null)}};refresh();const t=setInterval(refresh,600000);return()=>{active=false;controller.abort();clearInterval(t)}},[loc]);
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot)
+ const owner=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null
+ const [chosen,L]=useState(null),[weather,W]=useState(null),[now,N]=useState(new Date()),[season,S]=useState('auto'),[condition,C]=useState('auto'),[light,T]=useState('auto'),[status,E]=useState(''),[input,I]=useState('');
+ const saved=React.useMemo(()=>owner?savedCity():DEFAULT,[owner])
+ const loc=chosen?.owner===owner?chosen.city:saved
+ const requestId=useRef(0)
+ useEffect(()=>{requestId.current++;L(null);E('');I('')},[owner])
+ useEffect(()=>{let active=true,controller=new AbortController();W(null);const refresh=async()=>{try{const url=new URL('https://api.open-meteo.com/v1/forecast');Object.entries({latitude:loc.lat,longitude:loc.lon,current:'temperature_2m,weather_code,wind_speed_10m,is_day',daily:'sunrise,sunset',temperature_unit:'fahrenheit',wind_speed_unit:'mph',timezone:loc.zone,forecast_days:2}).forEach(([k,v])=>url.searchParams.set(k,v));const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw Error();const data=await res.json();if(active)W(data)}catch{if(active)W(null)}};refresh();const t=setInterval(refresh,600000);return()=>{active=false;controller.abort();clearInterval(t)}},[loc]);
  useEffect(()=>{const id=setInterval(()=>N(new Date()),30000);return()=>clearInterval(id)},[]);
- async function find(){if(!input.trim())return;E('Finding location…');try{if(input.trim()==='80905'){L(DEFAULT);localStorage.setItem('ti-meadow-city',JSON.stringify(DEFAULT));I('');E('');return;}const url=new URL('https://geocoding-api.open-meteo.com/v1/search');url.searchParams.set('name',input.trim());url.searchParams.set('count','5');url.searchParams.set('language','en');const r=await fetch(url);const d=await r.json();const v=d.results?.find(v=>v.country_code==='US')||d.results?.[0];if(!v)throw Error();const next={name:[v.name,v.admin1].filter(Boolean).join(', '),lat:v.latitude,lon:v.longitude,zone:v.timezone||'America/Denver'};L(next);localStorage.setItem('ti-meadow-city',JSON.stringify(next));I('');E('')}catch{E('Location not found. Try a city name or US ZIP.')}} 
- const zone=weather?.timezone||loc.zone,parts=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'numeric',hourCycle:'h23',month:'numeric'}).formatToParts(now),get=t=>Number(parts.find(p=>p.type===t)?.value),minute=get('hour')*60+get('minute'),month=get('month');
+ async function find(){
+  const term=input.trim()
+  if(!term||!owner)return
+  const id=++requestId.current
+  E('Finding location…')
+  try{
+   let city=DEFAULT
+   if(term!=='80905'){
+    const url=new URL('https://geocoding-api.open-meteo.com/v1/search')
+    url.search=new URLSearchParams({name:term,count:'5',language:'en'})
+    const res=await fetch(url)
+    const v=(await res.json()).results?.[0]
+    if(!v?.timezone)throw Error()
+    city={name:[v.name,v.admin1,v.country_code].filter(Boolean).join(', '),lat:v.latitude,lon:v.longitude,zone:v.timezone}
+   }
+   if(id!==requestId.current||owner!==getAccountSnapshot().user?.id)return
+   L({owner,city});I('');E('Saving city…')
+   const ok=await accountStorage.setItem(cityKey,JSON.stringify(city)).catch(()=>false)
+   if(id===requestId.current)E(ok?'Saved to this newspaper.':'Could not save this city. Please retry.')
+  }catch{if(id===requestId.current)E('Location not found. Try a city name or ZIP.')}
+ }
+ const zone=loc.zone,sun=localSun(now,loc,weather),{minute,month,rise,set}=sun
  const realSeason=month===12||month<=2?'winter':month<=5?'spring':month<=8?'summer':'fall';
- const mins=s=>s?Number(s.slice(11,13))*60+Number(s.slice(14,16)):null,rise=mins(weather?.daily?.sunrise?.[0])??420,set=mins(weather?.daily?.sunset?.[0])??1020;
- const realLight=minute>=rise&&minute<=set?(minute-rise<40?'sunrise':set-minute<45?'sunset':'day'):'night';
- const actualLight=light==='auto'?realLight:light,progress=actualLight==='night'?((minute-set+1440)%1440)/((rise-set+1440)%1440):Math.min(1,Math.max(0,(minute-rise)/(set-rise)));
+ const actualLight=light==='auto'?sun.light:light,progress=sun.progress
  const solarProgress=light==='auto'?Math.min(1,Math.max(0,progress)):actualLight==='sunrise'?.05:actualLight==='sunset'?.95:.5;
  const dayOfYear=Math.floor((Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-Date.UTC(now.getUTCFullYear(),0,0))/86400000);
  const rad=Math.PI/180,dec=23.44*rad*Math.sin(2*Math.PI*(dayOfYear-80)/365.25),lat=loc.lat*rad,ha=(minute-(rise+set)/2)*rad/4;
  const azimuth=(Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(lat)-Math.tan(dec)*Math.cos(lat))/rad+180)%360;
  const conditionNow=condition==='auto'?wx(weather?.current?.weather_code??0):condition;const seasonNow=season==='auto'?realSeason:season;const frozen=conditionNow!=='rain'&&((conditionNow==='snow'&&(condition!=='auto'||!(weather?.current?.temperature_2m>32)))||(seasonNow==='winter'&&conditionNow==='hail')||(seasonNow==='winter'&&Number.isFinite(weather?.current?.temperature_2m)&&weather.current.temperature_2m<=32));
- const twilightDepth=light!=='auto'?.65:actualLight==='sunrise'?1-Math.min(1,(minute-rise)/40):actualLight==='sunset'?1-Math.min(1,(set-minute)/45):0;
+ const twilightDepth=light!=='auto'?.65:sun.depth
  const flowers=['spring','summer'].includes(seasonNow)&&!frozen&&!['snow','hail'].includes(conditionNow)
- return {twilightDepth,flowers,frozen,loc,weather,now,zone,season:season==='auto'?realSeason:season,condition:condition==='auto'?wx(weather?.current?.weather_code??0):condition,light:actualLight,seasonSetting:season,conditionSetting:condition,lightSetting:light,S,C,T,input,I,find,status,clock:clock(now,zone),clock12:clock(now,zone,false),azimuth:Math.round(azimuth),bodyX:8+84*solarProgress,bodyY:10+48*Math.abs(2*solarProgress-1),preview:[season,condition,light].some(x=>x!=='auto')};
+ return {owner,sun,hideSun:light==='auto'&&!sun.up&&actualLight!=='night',twilightDepth,flowers,frozen,loc,weather,now,zone,season:season==='auto'?realSeason:season,condition:condition==='auto'?wx(weather?.current?.weather_code??0):condition,light:actualLight,seasonSetting:season,conditionSetting:condition,lightSetting:light,S,C,T,input,I,find,status,clock:clock(now,zone),clock12:clock(now,zone,false),azimuth:Math.round(azimuth),bodyX:8+84*solarProgress,bodyY:10+48*Math.abs(2*solarProgress-1),preview:[season,condition,light].some(x=>x!=='auto')};
 }
 function utcOffset(date,zone){try{const z=new Intl.DateTimeFormat('en-US',{timeZone:zone,timeZoneName:'longOffset'}).formatToParts(date).find(x=>x.type==='timeZoneName')?.value;if(z==='GMT'||z==='UTC')return 0;const m=/GMT([+-])(\d{1,2}):?(\d{2})?$/.exec(z||'');return m?(m[1]==='-'?-1:1)*(Number(m[2])*60+Number(m[3]||0)):0}catch{return 0}}
 function timeDifference(m,zone){const diff=utcOffset(m.now,zone)-utcOffset(m.now,m.zone||m.loc.zone);return (diff===0?'Same time':(diff>0?'+':'−')+Math.floor(Math.abs(diff)/60)+(Math.abs(diff)%60?':'+String(Math.abs(diff)%60).padStart(2,'0'):'')+' hours')+' relative to '+m.loc.name}
@@ -100,7 +136,7 @@ export function MeadowBackdrop({m,scene,transfer}){
  const {season,condition,light,bodyX,bodyY}=m;const precipitation=['rain','snow'].includes(condition);const fall=season==='fall';
  return <>
  <div className="meadow-stars" aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{left:((i*29+3)%98)+'%',top:((i*13+7)%62)+'%','--twinkle':(-i*.29)+'s'}}/>)}</div>
- <span className="meadow-moon" style={{left:bodyX+'%',top:bodyY+'%'}} aria-hidden="true"/><MountainRange loc={m.loc}/><span className="meadow-hill meadow-hill-back"/><span className="meadow-hill meadow-hill-front"/>{m.flowers&&<div className="sunflower-slope" aria-hidden="true">{Array.from({length:44},(_,i)=>{
+ <span className="meadow-moon" style={{visibility:m.hideSun?'hidden':undefined,left:bodyX+'%',top:bodyY+'%'}} aria-hidden="true"/>{m.hideSun&&<span aria-hidden="true" style={{position:'absolute',inset:0,background:'#232948',opacity:.36,pointerEvents:'none'}}/>}<MountainRange loc={m.loc}/><span className="meadow-hill meadow-hill-back"/><span className="meadow-hill meadow-hill-front"/>{m.flowers&&<div className="sunflower-slope" aria-hidden="true">{Array.from({length:44},(_,i)=>{
  const depth=((i*17)%43)/43,x=(i+.28*Math.sin(i*8))/44
  const crest=8+22*Math.sin(.1+x*2.62)
  return <i key={i} style={{left:100*x+'%',bottom:(crest-depth*30+Math.sin(i*7)*2)+'px',scale:.32+.42*depth,rotate:Math.sin(i*3)*9+'deg'}}/>
@@ -121,4 +157,4 @@ export function MeadowBackdrop({m,scene,transfer}){
  <HailField enabled={condition==='hail'} frozen={m.frozen}/>
  {scene==='ducks'&&!m.frozen&&<div className="meadow-crumbs" aria-hidden="true"><i/><i/><i/></div>}
  </>}
-export function MeadowControls({m}){return <details className="meadow-settings"><summary>{m.loc.name} · <span title={m.clock12}>{m.clock}</span> · {m.weather?.current?Math.round(m.weather.current.temperature_2m)+'°F · '+(labels[m.weather.current.weather_code]||'Weather')+' · '+Math.round(m.weather.current.wind_speed_10m)+' mph wind':'Weather unavailable'} {m.preview?' · Preview':''}</summary><form onSubmit={e=>{e.preventDefault();m.find()}}><label>City or ZIP<input value={m.input} onChange={e=>m.I(e.target.value)} placeholder="Colorado Springs or 80905"/></label><button>Set location</button></form><div className="meadow-config"><label>Season<select value={m.seasonSetting} onChange={e=>m.S(e.target.value)}>{['auto','spring','summer','fall','winter'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><label>Weather<select value={m.conditionSetting} onChange={e=>m.C(e.target.value)}>{['auto','clear','cloud','rain','snow','hail'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><label>Sky<select value={m.lightSetting} onChange={e=>m.T(e.target.value)}>{['auto','day','sunrise','sunset','night'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><button onClick={()=>{m.S('auto');m.C('auto');m.T('auto')}}>Live weather</button></div>{m.status&&<p role="status">{m.status}</p>}<small>Weather: Open-Meteo. City-level location only. Illustrative south-facing landscape; solar direction uses approximate local sunrise and sunset. Preview does not change reported weather.</small></details>}
+export function MeadowControls({m}){return <details className="meadow-settings"><summary>{m.loc.name} · <span title={m.clock12}>{m.clock}</span> · {m.weather?.current?Math.round(m.weather.current.temperature_2m)+'°F · '+(labels[m.weather.current.weather_code]||'Weather')+' · '+Math.round(m.weather.current.wind_speed_10m)+' mph wind':'Weather unavailable'} {m.preview?' · Preview':''}</summary><p className="meadow-sun-times">{m.sun.times} · {m.zone}</p>{m.owner?<form onSubmit={e=>{e.preventDefault();m.find()}}><label>City or ZIP<input value={m.input} onChange={e=>m.I(e.target.value)} placeholder="Colorado Springs or 80905"/></label><button>Set location</button></form>:<small>Sign in with Google to save a different city.</small>}<div className="meadow-config"><label>Season<select value={m.seasonSetting} onChange={e=>m.S(e.target.value)}>{['auto','spring','summer','fall','winter'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><label>Weather<select value={m.conditionSetting} onChange={e=>m.C(e.target.value)}>{['auto','clear','cloud','rain','snow','hail'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><label>Sky<select value={m.lightSetting} onChange={e=>m.T(e.target.value)}>{['auto','day','sunrise','sunset','night'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><button onClick={()=>{m.S('auto');m.C('auto');m.T('auto')}}>Live weather</button></div>{m.status&&<p role="status">{m.status}</p>}<small>Weather: Open-Meteo. City-level location only. Illustrative south-facing landscape; solar direction uses approximate local sunrise and sunset. Preview does not change reported weather.</small></details>}
