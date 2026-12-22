@@ -10,6 +10,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
+if __package__:
+    from .finance_policy import allowed as finance_allowed
+else:
+    from finance_policy import allowed as finance_allowed
+
 DATA = Path(__file__).resolve().parents[1] / "public/data"
 FEEDS = {
     "One Useful Thing": "https://www.oneusefulthing.org/feed",
@@ -54,11 +59,6 @@ FEEDS = {
     "One Mile at a Time": "https://onemileatatime.com/feed/",
     "The Air Current": "https://theaircurrent.com/feed/",
     "FLYING": "https://www.flyingmag.com/feed/",
-    "A Wealth of Common Sense": "https://awealthofcommonsense.com/feed/",
-    "Of Dollars and Data": "https://ofdollarsanddata.com/feed/",
-    "The White Coat Investor": "https://www.whitecoatinvestor.com/feed/",
-    "Conversable Economist": "https://conversableeconomist.com/feed/",
-    "Money with Katie": "https://moneywithkatie.com/feed/",
     "Latent Space": "https://latent.space/feed",
     "AI as Normal Technology": "https://www.normaltech.ai/feed",
     "Understanding AI": "https://www.understandingai.org/feed",
@@ -68,9 +68,6 @@ FEEDS = {
     "ExplorersWeb": "https://explorersweb.com/feed/",
     "Fanatic Climbing": "https://fanatic-climbing.com/feed/",
     "Climbing News": "https://www.climbing.com/news/feed/?scope=anon",
-    "Macro4Micro": "https://www.macro4micro.com/feed",
-    "Platypus Economics": "https://newsletter.platypuseconomics.com/feed",
-    "Economic Forces": "https://www.economicforces.xyz/feed",
     "Payload": "https://payloadspace.com/feed/",
     "Air Facts Journal": "https://airfactsjournal.com/feed/",
     "Security Boulevard": "https://securityboulevard.com/feed/",
@@ -81,6 +78,10 @@ FEEDS = {
     "Alpinist": "https://alpinist.com/feed/",
     "AI Policy Perspectives": "https://www.aipolicyperspectives.com/feed",
     "Exponential View": "https://www.exponentialview.co/feed",
+    "NIST Cybersecurity Insights": "https://www.nist.gov/blogs/cybersecurity-insights/rss.xml",
+    "Bank Underground": "https://bankunderground.co.uk/feed/",
+    "European Central Bank Blog": "https://www.ecb.europa.eu/rss/blog.html",
+    "Federal Reserve research": "https://www.federalreserve.gov/feeds/feds_notes.xml",
 }
 LIMIT = 4_000_000
 WINDOW = timedelta(days=30)
@@ -195,6 +196,10 @@ TOPICS = {
     "Climbing gyms": r"(?:bouldering|climbing) gyms?",
     "Climbing coaching": r"climbing coaches|climbing coach|climbingcoaches|climbing coaching",
     "Climbing participation": r"try climbing|new climbers|first.time climbers",
+    "Bank payments": r"payment systems?|interbank payments?|payment rails?|liquidity transfers?",
+    "Digital money": r"stablecoins?|tokenized (?:deposits|money)|digital euro",
+    "Deposit insurance": r"deposit insurance|insured deposits?",
+    "Monetary policy transmission": r"monetary (?:policy|shocks?)|policy transmission|fomc",
     # Household finance and economic literacy
     "Fed rate decisions": r"fomc|federal open market committee|fed(?:eral reserve)? (?:rate|cuts|holds|meeting)|overnight interest rates?|monetary policy",
     "Household spending": r"household spending|consumer spending|personal (?:consumption expenditures|income and outlays)",
@@ -269,6 +274,8 @@ def match(story, posts, usage=None):
     for post in posts:
         if not topics.keys() & post["topics"].keys():
             continue
+        if story.get("category") == "Finance" and not finance_allowed(post):
+            continue
         if domain(post["url"]) in publishers or key(post["source"]) == key(story.get("source") or ""):
             continue
         if any(t in key(post["title"]) or key(post["title"]) in t for t in titles):
@@ -319,7 +326,7 @@ def collect(data=DATA, fetch=download):
                 failed.add(name)
                 continue
             for post in batch:
-                post["topics"] = features(post["title"], post.pop("intro"))
+                post["topics"] = features(post["title"], post["intro"])
                 posts.append(post)
 
     results, usage = {}, {}
@@ -345,6 +352,7 @@ def collect(data=DATA, fetch=download):
                 picks = match(story, posts, usage)
                 for old in previous.get(url, []):
                     if (len(picks) < 2 and old["source"] in failed
+                            and (story.get("category") != "Finance" or finance_allowed(old))
                             and timedelta() <= now - timestamp(old["published"]) <= WINDOW
                             and domain(old["url"]) == domain(FEEDS[old["source"]])
                             and not any(domain(p["url"]) == domain(old["url"]) for p in picks)):

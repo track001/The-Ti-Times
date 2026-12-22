@@ -1,9 +1,9 @@
-import {accountStorage,requireAccount,initializeAccount} from './accountStorage.js';
+import {accountStorage} from './accountStorage.js';
 
 import React, { useState } from 'react';
 import { TrendingUp, BookOpen, ExternalLink } from 'lucide-react';
 
-const LESSONS = [
+const BASICS = [
   {
     title: 'Income, expenses, and cash flow',
     concept: 'Cash flow is the difference between money coming in and money going out.',
@@ -22,7 +22,7 @@ const LESSONS = [
     concept: 'An emergency fund is accessible savings reserved for unexpected expenses.',
     points: [
       'Liquidity matters more than investment returns for emergency savings.',
-      'Unexpected medical bills, repairs and job loss can disrupt income.',
+      'Unexpected medical bills, repairs, and job loss can disrupt income.',
       'Emergency savings reduce reliance on high-interest debt.'
     ],
     question: 'What is the primary purpose of an emergency fund?',
@@ -201,11 +201,76 @@ const LESSONS = [
   }
 ];
 
+const BANK = [
+  {
+    title:'Follow a $45 transfer',
+    concept:'Imagine sending $45 for dinner. What does each part of the bank need to know?',
+    points:['Authentication checks who signed in. Authorization checks whether the account permits the transfer.',
+      'A fraud model might flag an unfamiliar device. That score can trigger another check, even for a legitimate payment.',
+      'A ledger records the movement of money. For a transfer between banks, settlement completes the obligation between them. Timing varies by payment system.'],
+    question:'A new phone triggers a fraud alert. Which record tells you whether your account was debited?',
+    options:['The device fingerprint','The account ledger','The fraud score'],correct:1,
+    explanation:'The ledger records the debit. A risk score only helps decide how to handle a request.',
+    source:['BIS · Payment and settlement terminology','https://www.bis.org/cpmi/publ/d00b.htm']
+  },
+  {
+    title:'Why prime numbers show up in banking',
+    concept:'Imagine a bank signing a payment instruction. A signature is like a tamper-evident seal that another bank can check.',
+    points:['RSA is one public-key system. Its public key includes a number called the modulus, usually the product of two large primes.',
+      'The sender uses a private key to sign. The recipient verifies the signature using a trusted public key.',
+      'A valid signature helps verify the message and its origin. The bank still checks the amount, permissions, and fraud risk.'],
+    question:'A payment message has a valid signature. What else should the receiving bank check?',
+    options:['Whether the transfer is authorized','Whether all messages use the same signature','Nothing else'],correct:0,
+    explanation:'An authentic instruction can still exceed a transfer limit. Cryptography and banking rules answer different questions.',
+    source:['IETF · RSA key definitions, section 3','https://www.rfc-editor.org/rfc/rfc8017.html#section-3']
+  },
+  {
+    title:'The quantum transition',
+    concept:'A future sufficiently capable quantum computer could threaten widely used public-key systems, including RSA. Banks can start preparing well before that point.',
+    points:['Imagine a financial record that needs ten years of confidentiality. Someone could save encrypted traffic today and try to read it later.',
+      'Key establishment lets two systems set up a shared secret. NIST standardized ML-KEM for that job.',
+      'Digital signatures protect authenticity and integrity. ML-DSA and SLH-DSA are NIST signature standards. Remember the difference as a locked envelope and a signed instruction.'],
+    question:'Two banks need to verify who signed an instruction. Which standard covers that job?',
+    options:['ML-KEM','A credit score','ML-DSA'],correct:2,
+    explanation:'ML-DSA is a signature standard. ML-KEM establishes a shared secret. Confidentiality and authenticity are separate needs.',
+    source:['NIST · Post-quantum standards','https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved']
+  },
+  {
+    title:'Map a bank’s dependencies',
+    concept:'Your fictional bank updates its payment gateway. Its partner still runs an older verification service. Can the transfer settle?',
+    points:['Trace the path from app to gateway to signing service to the receiving bank. Add the certificate provider, hardware, and vendors each step depends on.',
+      'List the owner, supported algorithms, update path, and data lifetime for each dependency.',
+      'Crypto agility means the bank can change cryptographic systems while keeping its services working. Test compatibility and recovery before a rollout.'],
+    question:'The gateway passes a local test. What would give you stronger evidence?',
+    options:['A new app icon','An end-to-end test including the receiving bank','A vendor announcement'],correct:1,
+    explanation:'A local success can miss a partner that rejects the new message. That partner is part of the mission thread.',
+    source:['NIST · Migration and cryptographic inventories','https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc']
+  },
+  {
+    title:'Case study · Project Leap',
+    concept:'The BIS and its partners tested post-quantum signatures in an operational payment system using liquidity transfers.',
+    points:['The experiment changed the signature technology used in the transfer process.',
+      'A bank also needs to know whether partners can process the message and how verification affects timing under load.',
+      'For a fictional pilot, compare completion time, failed transfers, and duplicate ledger entries before and after the change.'],
+    question:'The test signatures verify, but payments now miss a settlement cutoff. What did the pilot uncover?',
+    options:['A performance risk to the payment service','A change in interest rates','A failed customer identity check'],correct:0,
+    explanation:'You found a dependency between processing time and settlement. That is exactly what a mission analyst should surface.',
+    source:['BIS · Project Leap phase 2','https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems']
+  },
+  {
+    title:'Recognize a recruitment pitch',
+    concept:'A friend offers you a “quantum investing” membership. You earn most of your payout by recruiting three more paying members.',
+    points:['Trace the cash. Ask who pays for a real product outside the recruiting network.',
+      'Watch for recurring purchases, pressure to join immediately, and promises of guaranteed income.',
+      'A technical name says nothing about how money is earned. Pause before sharing payment or identity information.'],
+    question:'Which detail is the clearest warning sign?',
+    options:['The website uses charts','You know the person','Your payout depends on recruiting paying members'],correct:2,
+    explanation:'Following the money reveals the recruitment incentive. A polished website or familiar face cannot validate an offer.',
+    source:['FTC · Pyramid scheme warning signs','https://consumer.ftc.gov/articles/multi-level-marketing-businesses-and-pyramid-schemes']
+  }
+];
+const LESSONS = [...BASICS,...BANK];
 const RESOURCES = [
-  ['S&P 500', 'https://finance.yahoo.com/quote/%5EGSPC/'],
-  ['Nasdaq Composite', 'https://finance.yahoo.com/quote/%5EIXIC/'],
-  ['Dow Jones', 'https://finance.yahoo.com/quote/%5EDJI/'],
-  ['VIX volatility index', 'https://finance.yahoo.com/quote/%5EVIX/'],
   ['Federal Reserve', 'https://www.federalreserve.gov/'],
   ['FRED economic data', 'https://fred.stlouisfed.org/'],
   ['SEC EDGAR', 'https://www.sec.gov/edgar/search/'],
@@ -225,7 +290,7 @@ function readProgress() {
 
 export default function Finance({ config }) {
   const [index, setIndex] = useState(() =>
-    Math.floor(Date.now() / 86400000) % LESSONS.length
+    BASICS.length
   );
 
   const [answer, setAnswer] = useState(null);
@@ -234,11 +299,6 @@ export default function Finance({ config }) {
   const lesson = LESSONS[index];
   const mastered = Object.values(progress)
     .filter(value => value === true).length;
-
-  const watchlist = config?.financeWatchlist || [
-    'NVDA', 'AMD', 'MSFT', 'AAPL',
-    'GOOGL', 'TSM', 'ASML', 'INTC'
-  ];
 
   function selectAnswer(value) {
     setAnswer(value);
@@ -284,64 +344,8 @@ export default function Finance({ config }) {
         <TrendingUp size={23} />
         <div>
           <h2>The financial desk</h2>
-          <p>Personal finance, investing, and market literacy.</p>
+          <p>Everyday money, banking infrastructure, and quantum security.</p>
         </div>
-      </div>
-
-      <div className="panel">
-        <h3>Market overview</h3>
-        <p>
-          Follow broad market performance, economic releases
-          and volatility. Open each source for current data.
-        </p>
-
-        <div className="finance-grid">
-          {RESOURCES.map(([name, url]) => (
-            <a
-              className="finance-tile"
-              key={name}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {name}
-              <ExternalLink size={13} />
-            </a>
-          ))}
-        </div>
-
-        <p className="muted">
-          External market quotes may be delayed.
-        </p>
-      </div>
-
-      <div className="panel">
-        <h3>Company watchlist</h3>
-        <p>
-          Follow earnings, financial statements and major
-          developments in technology and semiconductors.
-        </p>
-
-        <div className="ticker-grid">
-          {watchlist.map(ticker => (
-            <a
-              key={ticker}
-              href={
-                'https://finance.yahoo.com/quote/' +
-                encodeURIComponent(ticker) + '/'
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {ticker}
-              <ExternalLink size={12} />
-            </a>
-          ))}
-        </div>
-
-        <p className="muted">
-          Educational watchlist, not investment recommendations.
-        </p>
       </div>
 
       <div className="section-title">
@@ -353,8 +357,14 @@ export default function Finance({ config }) {
       </div>
 
       <div className="panel learning-panel">
+        <label>Choose a lesson
+          <select style={{display:'block',width:'100%',maxWidth:'100%',margin:'8px 0 16px',font:'inherit',color:'inherit',background:'transparent',padding:8,borderRadius:10}} value={index} onChange={e=>{setIndex(Number(e.target.value));setAnswer(null)}}>
+            {[[BANK,'Banking and quantum security',BASICS.length],[BASICS,'Money basics',0]].map(([list,label,start])=>
+              <optgroup key={label} label={label}>{list.map((l,i)=><option style={{background:'#21212a',color:'#fff'}} key={l.title} value={start+i}>{l.title}</option>)}</optgroup>)}
+          </select>
+        </label>
         <div className="eyebrow">
-          LESSON {index + 1} / {LESSONS.length}
+          {index>=BASICS.length?'BANKING AND QUANTUM SECURITY':'MONEY BASICS'} · LESSON {index>=BASICS.length?index-BASICS.length+1:index+1} / {index>=BASICS.length?BANK.length:BASICS.length}
         </div>
 
         <div className="progress-track">
@@ -376,6 +386,7 @@ export default function Finance({ config }) {
           ))}
         </ul>
 
+        {lesson.source&&<p><a href={lesson.source[1]} target="_blank" rel="noopener noreferrer">{lesson.source[0]} <ExternalLink size={13}/></a></p>}
         <div className="quiz">
           <div className="eyebrow">KNOWLEDGE CHECK</div>
           <h3>{lesson.question}</h3>
@@ -415,6 +426,12 @@ export default function Finance({ config }) {
           <button onClick={() => move(1)}>Next lesson</button>
         </div>
       </div>
+      <details className="panel">
+        <summary>Official data and company filings</summary>
+        <div className="finance-grid">{RESOURCES.map(([label,url])=><a className="finance-tile" key={label} href={url} target="_blank" rel="noopener noreferrer">{label} <ExternalLink size={13}/></a>)}</div>
+        <p>Practice reading company disclosures in SEC EDGAR.</p>
+        <div className="ticker-grid">{(config?.financeWatchlist||['NVDA','AMD','MSFT','AAPL','GOOGL','TSM','ASML','INTC']).map(ticker=><a key={ticker} href={'https://www.sec.gov/edgar/browse/?CIK='+encodeURIComponent(ticker)} target="_blank" rel="noopener noreferrer">{ticker}</a>)}</div>
+      </details>
     </section>
   );
 }

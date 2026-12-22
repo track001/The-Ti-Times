@@ -61,3 +61,15 @@ class Perspectives(unittest.TestCase):
         self.assertFalse(p.match(dict(story, sources=[dict(url=post["url"])]), [post]))
         post.update(title="OpenAI models", topics=p.features("OpenAI models", ""))
         self.assertFalse(p.match(dict(story, title="OpenAI opens an office"), [post]))
+
+    def test_finance_education_only(self):
+        good = dict(title="Interest rates and banking",url="https://www.federalreserve.gov/a")
+        self.assertTrue(p.finance_allowed(good))
+        for label in ("Sponsored", "Referral bonus", "Buy my book", "Join my team", "Guaranteed returns"):
+            self.assertFalse(p.finance_allowed(dict(good, summary=label)))
+        self.assertFalse(p.finance_allowed(dict(good, url="https://www.federalreserve.gov.example.com/a")))
+        self.assertFalse(p.finance_allowed(dict(good, title="Event calendar")))
+        post, = self.read(self.xml)
+        post.update(title="How interest rates change",topics=p.features("Interest rates",""))
+        self.assertFalse(p.match(dict(good, category="Finance"),[post]))
+

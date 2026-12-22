@@ -12,6 +12,10 @@ import xml.etree.ElementTree as ET
 
 from html.parser import HTMLParser
 from pathlib import Path
+if __package__:
+    from .finance_policy import allowed as finance_allowed
+else:
+    from finance_policy import allowed as finance_allowed
 from edition_runs import edition_run_metadata
 from story_tools import cluster_articles, expand_stories
 from entertainment_tools import select_entertainment
@@ -768,7 +772,12 @@ def update_news():
     successes = 0
     failed_sources = []
 
-    all_feeds = FEEDS + DISCOVERY_FEEDS
+    # No aggregator redirects, market-tipping searches, or commercial finance feeds.
+    all_feeds = FEEDS + [f for f in DISCOVERY_FEEDS if f[1] != "Finance"] + [
+        ("NY Fed economics blog", "Finance", "https://libertystreeteconomics.newyorkfed.org/feed/"),
+        ("Bank Underground", "Finance", "https://bankunderground.co.uk/feed/"),
+        ("NIST Cybersecurity Insights", "Finance", "https://www.nist.gov/blogs/cybersecurity-insights/rss.xml"),
+    ]
 
     print(
         f"Collecting from {len(all_feeds)} news sources."
@@ -841,6 +850,9 @@ def update_news():
             "url": normalized_url
         }
 
+        if item.get("category") == "Finance" and not finance_allowed(item):
+            continue
+
         prior = combined.get(normalized_url)
         if prior and usable_summary(prior) and not usable_summary(item):
             item["summary"] = prior["summary"]
@@ -859,7 +871,7 @@ def update_news():
     # reporting the same event.
 
     recover_missing(raw_articles, max_requests=48)
-    articles = cluster_articles(raw_articles)
+    articles = cluster_articles([a for a in raw_articles if a.get("category") != "Finance" or finance_allowed(a)])
     for article in articles:
         if not usable_summary(article):
             article["summary"] = ""
