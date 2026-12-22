@@ -36,6 +36,9 @@ export default function EntertainmentDigest({articles,isSaved,onSave,renderFilm}
  const chosen=ordered.filter(a=>game==='all'||a.game===game);
  const movieArticles=articles.filter(a=>a.entertainmentLane==='film'||a.entertainmentLane==='other'||(!a.entertainmentLane&&/\b(movie|film|cinema|casting|box office|premiere)\b/i.test(a.title||''))).filter(a=>!film||(a.title+' '+(a.summary||'')).toLowerCase().includes(film.toLowerCase())).sort((a,b)=>stamp(b)-stamp(a));
  return <section className="ti-entertainment">
+  <section className="panel ti-film-watchlist"><h3>Film &amp; television</h3><p>Find something to watch tonight.</p><div className="ti-film-picks"><a href="https://www.google.com/search?q=movies+in+theaters+Colorado+Springs" target="_blank" rel="noopener noreferrer">Now in theaters near Colorado Springs</a><a href="https://www.boxofficemojo.com/weekend/" target="_blank" rel="noopener noreferrer">Weekend box office</a><a href="https://www.rottentomatoes.com/browse/movies_in_theaters/" target="_blank" rel="noopener noreferrer">In theaters &amp; reviews</a></div><label className="ti-game-filter">Search film articles <input type="search" value={film} onChange={e=>setFilm(e.target.value)} placeholder="Film, actor, or topic"/></label><div className="ti-film-picks">{films.map(title=><button type="button" className="small-button" key={title} aria-pressed={film===title} onClick={()=>setFilm(title)}>{title}</button>)}<button type="button" className="small-button" aria-pressed={!film} onClick={()=>setFilm('')}>All films</button></div></section>
+  {movieArticles.length?<div className="news-grid">{movieArticles.map(renderFilm)}</div>:<p className="muted">No collected film updates for this selection.</p>}
+
   <section className="panel ti-game-watchlist"><h3>Gaming updates</h3><p>Patch notes, releases, events, and franchise news. {ordered.length} collected stories.</p>
    <div className="ti-game-sources"><strong>Following:</strong>{watchlist.map(g=><a href={g.url} key={g.name} target="_blank" rel="noreferrer">{g.name}</a>)}</div>
    <label className="ti-game-filter">Game <select value={game} onChange={e=>{setGame(e.target.value);setLimit(12)}} aria-label="Filter gaming updates"><option value="all">All games</option>{watchlist.map(g=><option key={g.name}>{g.name}</option>)}</select></label>
@@ -56,7 +59,5 @@ export default function EntertainmentDigest({articles,isSaved,onSave,renderFilm}
    </section>
    <BlockGarden/>
   </div>
-  <section className="panel ti-film-watchlist"><h3>Film & television</h3><div className="ti-film-picks">{films.map(title=><button type="button" className="small-button" key={title} aria-pressed={film===title} onClick={()=>setFilm(title)}>{title}</button>)}<button type="button" className="small-button" aria-pressed={!film} onClick={()=>setFilm('')}>All films</button></div></section>
-  {movieArticles.length?<div className="news-grid">{movieArticles.map(renderFilm)}</div>:<p className="muted">No collected film updates for this selection.</p>}
  </section>
 }

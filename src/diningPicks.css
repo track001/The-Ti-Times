@@ -89,3 +89,5 @@
 
 .dining-dish > div,.dining-meta,.dining-vibe,.dining-address { min-width:0; overflow-wrap:anywhere; }
 @media(max-width:600px){.dining-actions button,.dining-reserve-link,.dining-calendar-form button,.dining-wishlist-status button{min-height:44px}.dining-calendar>summary,.dining-calendar-form>summary{min-height:30px;line-height:1.5;display:list-item}.dining-form-grid input,.dining-form-grid select{min-height:44px;font-size:16px}}
+
+.dining-subnav{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0 18px}.dining-subnav button{flex:1 1 9rem;min-height:42px;padding:10px 12px;font-size:.92rem;font-weight:600;border-radius:11px;border:1px solid #c8b68b42;background:rgba(22,26,29,.72);color:inherit;text-align:center}.dining-subnav button[aria-pressed=true]{background:#ba9d6340;border-color:#d8bd85;box-shadow:0 0 13px #d1ba6d28}.dining-subnav button:hover{border-color:#d8bd85;box-shadow:0 0 10px #e5d49d18}@media(max-width:600px){.dining-subnav{gap:6px}.dining-subnav button{flex-basis:42%;font-size:.84rem;padding:8px}}

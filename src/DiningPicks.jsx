@@ -50,12 +50,12 @@ export default function DiningPicks({wishlist,children}) {
   const weekly=weeklyDiningPicks();
   const calendar=useDiningCalendar(weekly);
   return <section className="dining-page">
-    <h2>Restaurants of the Week</h2>
-    <p className="dining-intro muted">Six date-night picks, refreshed every Monday.</p>
+    <h2>Cooking &amp; Dining</h2>
+    <p className="dining-intro muted">Weekly picks, saved favorites, and recipes.</p>
     
     {!wishlist.shared&&<></>}
     <WishlistStatus wishlist={wishlist}/>
-    {<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='where'} onClick={()=>setView('where')}>Where should we eat?</button>{wishlist.shared&&<><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button><button type="button" aria-pressed={view==='recipes'} onClick={()=>setView('recipes')}>Recipes together</button></>}</div>}{view==='where'?<LocalFavorites/>:wishlist.shared&&view==='recipes'?<SharedRecipeShelf/>:wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
+    {<nav className="dining-subnav" aria-label="Cooking and dining sections"><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='where'} onClick={()=>setView('where')}>Where should we eat?</button>{wishlist.shared&&<><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button><button type="button" aria-pressed={view==='recipes'} onClick={()=>setView('recipes')}>Recipes together</button></>}</nav>}{view==='where'?<LocalFavorites/>:wishlist.shared&&view==='recipes'?<SharedRecipeShelf/>:wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
     {children}<DiningCalendarControls calendar={calendar}/>
     {DINING_REGIONS.map(region=><section className="dining-region" key={region}>
       <h3 className="dining-region-heading">{region}</h3>
