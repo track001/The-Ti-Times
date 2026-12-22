@@ -52,7 +52,7 @@ export async function signIn(connect=false,{returnToTab=false,travelDocs=false}=
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_stream_watch?')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_stream_watch?')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings')||path.startsWith('/rest/v1/newspaper_desk?')&&path.includes('item_key=eq.ti-address-history-vault'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -291,6 +291,30 @@ export async function deleteDiaryRecord(owner,key){
  await request(diaryFilter(owner)+'&item_key=eq.'+encodeURIComponent(key),'DELETE');
  if(generation!==epoch)throw Error('Account changed');
  requireDiaryOwner(owner);cache.delete(key);
+}
+
+
+// Owner-only address history: fresh reads, insert-only creation, and version-checked writes.
+const ADDRESS_KEY='ti-address-history-vault';
+async function checkAddressOwner(owner){requireDiaryOwner(owner);if(await canReadAuditLog()!==true)throw Error('Address book access unavailable');requireDiaryOwner(owner)}
+const addressPath=owner=>diaryFilter(owner)+'&item_key=eq.'+ADDRESS_KEY;
+export async function loadAddressVault(owner){
+ await checkAddressOwner(owner);const list=await request(addressPath(owner)+'&select=payload,updated_at');
+ requireDiaryOwner(owner);if(!Array.isArray(list)||list.length>1)throw Error('Address book could not be read');
+ if(!list.length)return null;const r=list[0];if(!r.updated_at||!r.payload?.value||!validPayload(ADDRESS_KEY,r.payload.value))throw Error('Invalid encrypted address book');
+ return {value:r.payload.value,version:r.updated_at};
+}
+export async function saveAddressVault(owner,value,version){
+ await checkAddressOwner(owner);if(!value||!validPayload(ADDRESS_KEY,value))throw Error('Invalid encrypted address book');
+ const updated_at=new Date().toISOString();
+ if(version===null){
+  await request('/rest/v1/newspaper_desk?select=item_key','POST',[{user_id:owner,newspaper:SITE,item_key:ADDRESS_KEY,payload:{value},updated_at}]);
+ }else{
+  const result=await request(addressPath(owner)+'&updated_at=eq.'+encodeURIComponent(version)+'&select=updated_at','PATCH',{payload:{value},updated_at});
+  if(!Array.isArray(result)||result.length!==1)throw Error('Address book changed in another tab. Lock and reopen it before saving.');
+ }
+ const fresh=await loadAddressVault(owner);if(!fresh||fresh.value!==value)throw Error('Address book changed. Lock and reopen it.');
+ requireDiaryOwner(owner);cache.set(ADDRESS_KEY,value);return fresh.version;
 }
 
 // Public listening data contains only provider IDs and optional display labels.
