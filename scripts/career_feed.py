@@ -37,7 +37,7 @@ ALIGNED={'RMF','STIG','ACAS','SCAP','Security+','NIST','Cyber risk','Technical w
 SENIOR=r'\b(senior|sr\.?|principal|staff|lead|manager|director|chief|vice president|architect|executive|head of)\b'
 EARLY=r'\b(entry.level|junior|jr\.?|associate|early career|new grad|level [12]|engineer i|analyst i|specialist i|developer i)\b'
 YEAR=r'\b(\d{1,2})(?:\s*(?:[-–—]|to)\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)(?:\b|\')'
-BOARDS=[('andurilindustries','Anduril'),('palantir','Palantir'),('rocketlab','Rocket Lab'),('trueanomaly','True Anomaly'),('redwire','Redwire'),('sierraware','Sierra Space'),('shieldai','Shield AI'),('ispace','ispace'),('lunaroutpost','Lunar Outpost'),('bluestaq','Bluestaq'),('canonical','Canonical'),('elastic','Elastic'),('cloudflare','Cloudflare'),('grafanalabs','Grafana Labs'),('hashicorp','HashiCorp'),('datadog','Datadog'),('huntress','Huntress'),('tenable','Tenable'),('lts','LTS'),('fivetran','Fivetran'),('relativity','Relativity'),('carbonblack','Carbon Black'),('sentinelone','SentinelOne'),('crowdstrike','CrowdStrike')]
+BOARDS=[('andurilindustries','Anduril'),('rocketlab','Rocket Lab'),('trueanomalyinc','True Anomaly'),('ispace','ispace'),('bluestaq','Bluestaq'),('canonical','Canonical'),('elastic','Elastic'),('cloudflare','Cloudflare'),('grafanalabs','Grafana Labs'),('hashicorp','HashiCorp'),('datadog','Datadog'),('huntress','Huntress'),('tenableinc','Tenable'),('lts','LTS'),('fivetran','Fivetran'),('relativity','Relativity'),('carbonblack','Carbon Black'),('sentinelone','SentinelOne'),]
 WORKDAY=[('ngc','wd1','Northrop_Grumman_External_Site','Northrop Grumman'),('motorolasolutions','wd5','Careers','Motorola Solutions'),('leidos','wd5','External','Leidos'),('parsons','wd5','Search','Parsons'),('boeing','wd1','EXTERNAL_CAREERS','Boeing'),('blueorigin','wd5','BlueOrigin','Blue Origin'),('caci','wd1','External','CACI'),('gdit','wd5','External_Career_Site','GDIT'),('bentleysystems','wd5','External','Bentley Systems'),('rtx','wd5','RTX','RTX'),('l3harris','wd5','L3Harris','L3Harris')]
 LEVER=[('truezerotech','True Zero Technologies'),('reversinglabs','ReversingLabs'),('sophos','Sophos'),('vanta','Vanta'),('cgsfederal','Contact Government Services'),('TrilogyFederal','Trilogy Federal')]
 ASHBY=[('openai','OpenAI'),('ramp','Ramp'),('notion','Notion'),('drata','Drata'),('vanta','Vanta'),('chainguard','Chainguard'),('tailscale','Tailscale')]
@@ -443,6 +443,30 @@ def usajobs(spec):
                 if pay.get('MinimumRange') and pay.get('MaximumRange'):item['salary']=str(pay['MinimumRange'])+' – '+str(pay['MaximumRange'])+' '+str(pay.get('RateIntervalCode',''))
             out.append(item)
     return out
+LEVER.append(('palantir','Palantir'))
+ASHBY.append(('shield','Shield AI'))
+WORKDAY += [('crowdstrike','wd5','crowdstrikecareers','CrowdStrike'),
+            ('sierraspace','wd1','Sierra_Space_External_Career_Site','Sierra Space')]
+
+def employer_directory(spec):
+    if __package__:
+        from .direct_careers import collect
+    else:
+        from direct_careers import collect
+    company=spec[0]
+    status,rows=collect(company)
+    if status['status']=='unavailable':raise ValueError(company)
+    for row in rows:
+        title,loc,url=row['title'],row['location'],row['url']
+        if not region(loc) or not track(title):continue
+        try:
+            if company=='Lunar Outpost':
+                description=get(url+'/detail').get('description','')
+            else:
+                description=job_schema(get(url,as_json=False)).get('description','')
+            yield make(title,company,loc,url,description,'Employer careers')
+        except (ValueError,AttributeError,OSError):continue
+
 def collect_task(task):
     fn,spec=task
     try:return True,[j for j in fn(spec) if j]
@@ -487,7 +511,7 @@ def main():
     pages=[('SAIC','https://jobs.saic.com/search/jobs/in/'+city) for city in ('colorado-springs','denver','seattle','chicago')]
     pages += [('Leidos','https://careers.leidos.com/search/cfm15/'+city+'/jobs') for city in ('colorado-springs','denver','seattle','keyport','chicago')]
     pages += [('I2X Technologies','https://careers-i2xisys.icims.com/jobs/search'),('NexOne','https://nexone.applicantpro.com/jobs/'),('CACI','https://www.caci.jobs/locations/colorado/jobs/'),('L3Harris','https://jobs.l3harris.com/search/?q=Colorado+Springs'),('Peraton','https://careers-peraton.icims.com/jobs/search'),('BAE Systems','https://jobs.baesystems.com/global/en/search-results')]
-    tasks=[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,c)) for b in WORKDAY for c in CITIES]+[(employer_page,b) for b in pages]+[(gym_board,b) for b in GYM_BOARDS]+[(remotive,('Remotive',))]
+    tasks=[(employer_directory,(company,)) for company in ('Redwire','Lunar Outpost')]+[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,c)) for b in WORKDAY for c in (CITIES+['Louisville','Centennial'] if b[0]=='sierraspace' else CITIES)]+[(employer_page,b) for b in pages]+[(gym_board,b) for b in GYM_BOARDS]+[(remotive,('Remotive',))]
     queries=['cyber security analyst','RMF ISSO','technical writer','configuration analyst','systems test engineer','junior frontend developer','junior application developer','IT support']
     areas=['Colorado Springs, CO','Denver, CO','Seattle, WA','Chicago, IL','Remote']
     if os.getenv('ADZUNA_APP_ID') and os.getenv('ADZUNA_APP_KEY'):
