@@ -29,3 +29,13 @@ class TestDirect(unittest.TestCase):
         with patch.object(d, 'fetch', side_effect=[{'jobs': []}, TimeoutError()]):
             self.assertEqual(d.collect('Shield AI')[0]['status'], 'empty')
             self.assertEqual(d.collect('Lunar Outpost')[0]['status'], 'unavailable')
+
+    def test_redwire_overlap(self):
+        def listing(page, key):
+            return f'<a href="/jobs/{key}">{key}</a>Displaying {page} - {page} of 3'
+        pages = [listing(1, 'A'), listing(2, 'A'), listing(3, 'C'),
+                 listing(1, 'A'), listing(2, 'B'), listing(3, 'C')]
+        with patch.object(d, 'fetch', side_effect=pages):
+            source, jobs = d.collect('Redwire')
+        self.assertEqual(source['status'], 'collected')
+        self.assertEqual(len(jobs), 3)

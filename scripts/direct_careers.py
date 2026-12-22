@@ -82,15 +82,26 @@ def collect(name):
                 loc = row.get('location') or {}
                 add(row['jobOpeningName'], ', '.join(filter(None, [loc.get('city'), loc.get('state')])), page+'/'+str(row['id']))
         elif name == 'Redwire':
-            for number in range(1, 51):
-                before = len(jobs)
-                body = fetch(page+'?page='+str(number), raw=True)
-                for item in redwire(body):
-                    add(*item)
-                count = re.search(r'Displaying\s+[\d,]+\s*[-–]\s*[\d,]+\s+of\s+([\d,]+)', plain(body), re.I)
-                if count:
-                    expected = int(count[1].replace(',', ''))
-                if len(jobs) == expected or before == len(jobs) or time.monotonic() > deadline:
+            # Redwire may serve overlapping pages during a listing change.
+            # Follow the displayed range even if an entire page is repeated.
+            for query in ('?page=', '?query=&page='):
+                for number in range(1, 51):
+                    if time.monotonic() > deadline:
+                        break
+                    body = fetch(page+query+str(number), raw=True)
+                    items = list(redwire(body))
+                    before = len(jobs)
+                    for item in items:
+                        add(*item)
+                    count = re.search(r'Displaying\s+([\d,]+)\s*[-–]\s*([\d,]+)\s+of\s+([\d,]+)', plain(body), re.I)
+                    if count:
+                        start, end, expected = (int(v.replace(',', '')) for v in count.groups())
+                        print('Redwire range', start, end, expected, 'parsed', len(items), 'new', len(jobs)-before)
+                        if end >= expected or (number > 1 and start == 1):
+                            break
+                    elif before == len(jobs):
+                        break
+                if expected is None or len(jobs) >= expected:
                     break
         else:
             origin, site = page.rsplit('/', 1)
