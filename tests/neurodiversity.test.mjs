@@ -12,9 +12,9 @@ test('original instrument response scoring and incomplete state',()=>{
 });
 test('Denver local time and accurate status on both sides of DST',()=>{
  const winter=editionSlots(Date.parse('2026-12-20T14:00:00Z'));
- assert.match(winter[0].time,/6:00 AM MST/);assert.equal(winter[0].status,'Awaiting publication');assert.equal(winter[1].status,'Upcoming');
+ assert.match(winter[0].time,/06:00 MST/);assert.equal(winter[0].status,'Awaiting publication');assert.equal(winter[1].status,'Upcoming');
  const summer=editionSlots(Date.parse('2026-07-01T15:00:00Z'));
- assert.match(summer[0].time,/7:00 AM MDT/);assert.match(summer[1].time,/7:00 PM MDT/);
+ assert.match(summer[0].time,/07:00 MDT/);assert.match(summer[1].time,/19:00 MDT/);
  const record={day:winter[0].day,run:1,scheduledAt:new Date(winter[0].at).toISOString(),completedAt:'2026-12-20T13:10:00Z'};
  assert.equal(editionSlots(Date.parse('2026-12-20T14:00:00Z'),[record])[0].status,'Published');
 });
