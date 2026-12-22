@@ -193,6 +193,10 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                 assert json.loads(encoded)["resume"]=="PowerShell"
                 prefs.get_by_role("button",name="Show standard results").click()
                 expect(prefs.get_by_role("button",name="Resume preferences")).to_be_visible()
+            if not signed_in:
+                expect(page.get_by_role("button",name="Toolbelt",exact=True)).to_have_count(0)
+                expect(page.locator(".tb-workspace")).to_have_count(0)
+                print(f"PASS {width}px guest Toolbelt hidden",flush=True)
             print(f"PASS {width}px career preferences {signed_in=}",flush=True)
             print(f"PASS {width}px recipes and applicable learning features, {'authorized fixture' if signed_in else 'guest'}",flush=True)
         finally:

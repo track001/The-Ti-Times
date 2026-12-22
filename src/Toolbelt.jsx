@@ -39,7 +39,10 @@ export default function Toolbelt(props){
  const active=tools.find(t=>t[0]===selected),terms=searchTerms(query);
  const matches=tools.filter(t=>(!filter||t[5]===filter)&&terms.every(term=>searchable(t).includes(term))),Active=active?.[4];
  function choose(id){clearPushLink();lastTool.current=id;navigate.current=true;S(id)}
- function allTools(){clearPushLink();navigate.current=true;S(null)}
+ const dirty=useRef(false);
+ function allTools(){
+   if(dirty.current&&!window.confirm('Leave this editor? Your working copy will close. Downloaded files are safe.'))return;
+   dirty.current=false;clearPushLink();navigate.current=true;S(null)}
  function clearSearch(){Q('');searchInput.current?.focus()}
  
  useEffect(()=>{
@@ -62,7 +65,9 @@ export default function Toolbelt(props){
      </section>)}
      {!matches.length&&<p className="tb-muted">No tools match. Try a shorter task or choose a suggested tool below.</p>}
      {!matches.length&&terms.length>0&&<div className="tb-group"><h3>Suggested tools</h3>{tools.map(t=>[t,terms.filter(word=>searchable(t).includes(word)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([t])=><button key={t[0]} onClick={()=>choose(t[0])}>{t[1]}</button>)}<p className="tb-muted">External options: <a href="https://www.overleaf.com/" target="_blank" rel="noreferrer">Overleaf (LaTeX)</a> · <a href="https://www.photopea.com/" target="_blank" rel="noreferrer">Photopea (image editing)</a> · <a href="https://tools.pdf24.org/" target="_blank" rel="noreferrer">PDF24 (PDF utilities)</a>. Review their privacy and pricing before uploading files.</p></div>}{props.openStreaming&&(!terms.length||terms.some(word=>/^(iptv|tv|television|stream|streaming|live|netflix|hulu|youtube|prime)$/.test(word)))&&<button className="tb-streaming-shortcut" type="button" onClick={props.openStreaming}>Live television is in Streaming</button>}
-   </>:<div className="tb-workspace" key={selected}>
+   </>:<div className="tb-workspace" key={(auth.user?.id||auth.state)+selected} onInputCapture={e=>{
+   if(['pdf','word','markdown','latex','json','image','ocr','compare'].includes(selected)&&e.target.type!=='file')dirty.current=true
+ }}>
      <div className="tb-head tb-workspace-head"><div><h3 ref={heading} tabIndex={-1}>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><div className="tb-actions">{auth.state==='signed-in'&&<button type="button" aria-pressed={favs.includes(selected)} onClick={()=>favorite(selected)}>{favs.includes(selected)?'Remove favorite':'Save to favorites'}</button>}<button type="button" onClick={allTools}>All tools</button></div><small role="status">{favNotice}</small></div>
      <React.Suspense fallback={<p role="status">Loading tool…</p>}><Active {...props}/></React.Suspense><ExportShelf workspace={selected}/>
    </div>}</div>}

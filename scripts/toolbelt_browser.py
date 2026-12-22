@@ -25,7 +25,7 @@ def check_toolbelt(browser,url,check_width):
     tv_fail=False
     tv_requests=[]
     tv_segment=gzip.decompress(base64.b64decode((Path(__file__).parent/"fixtures"/"tv-test-segment.ts.gz.b64").read_text()))
-    context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce",accept_downloads=True)
+    context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce",accept_downloads=True,has_touch=True)
     context.add_init_script("sessionStorage.setItem("+json.dumps("newspaper-session:solafliy" if camera else "newspaper-session:ti")+","+json.dumps(json.dumps(session))+")")
     context.add_init_script("""(() => {
         if(!window.PushManager)return;
@@ -205,16 +205,27 @@ def check_toolbelt(browser,url,check_width):
         expect(first).to_be_focused()
         def choose(name):
             back=tb.get_by_role("button",name="All tools",exact=True)
-            if back.count(): back.click()
+            if back.count():
+                def leave(prompt):
+                    assert prompt.message.startswith("Leave this editor?")
+                    prompt.accept()
+                page.on("dialog",leave)
+                try: back.click()
+                finally: page.remove_listener("dialog",leave)
             tb.get_by_role("button",name=re.compile("^"+re.escape(name))).click()
             expect(tb.get_by_role("heading",name=name,exact=True)).to_be_focused()
             expect(tb.get_by_text("Loading tool…",exact=True)).to_have_count(0)
+            for width in (1440,390):
+                page.set_viewport_size({"width":width,"height":900})
+                check_width(page,f"{width}px {name}")
         def get_download(label):
             with page.expect_download(timeout=25000) as info:
                 tb.get_by_role("button",name=label,exact=True).click()
             return Path(info.value.path()).read_bytes()
         def upload(label,data,name,mime):
             tb.get_by_label(label,exact=True).set_input_files({"name":name,"mimeType":mime,"buffer":data})
+        from toolbelt_edges import check_edges
+        check_edges(page,tb,choose,upload,get_download,uploaded,check_width)
         choose("Unit converter");expect(tb.get_by_role("status").filter(has_text="3.280839895")).to_be_visible()
         choose("Password generator");tb.get_by_role("button",name="Generate password").click();assert len(tb.get_by_label("Generated password").input_value())==24
         choose("JSON formatter");tb.get_by_role("textbox",name="JSON",exact=True).fill('{"a":1}');tb.get_by_role("button",name="Validate and format").click();expect(tb.get_by_role("textbox",name="JSON",exact=True)).to_have_value('{\n  "a": 1\n}')
@@ -370,6 +381,9 @@ def check_toolbelt(browser,url,check_width):
         print("PASS QR code maker local logo, PNG/SVG export, contrast and mobile/desktop layout",flush=True)
         choose("PDF sharing & QR");tb.get_by_role("textbox",name="Link or text for QR code").fill("https://example.test/document");tb.get_by_role("button",name="Generate QR code").click();expect(tb.get_by_alt_text("Generated QR code")).to_be_visible();assert get_download("Download QR image").startswith(b"\x89PNG")
         upload("Choose PDF to share",pdf,"fixture.pdf","application/pdf");tb.get_by_text("I intend to upload this file",exact=False).click();tb.get_by_role("button",name="Upload PDF and create link").click();expect(tb.get_by_role("textbox",name="Link or text for QR code")).to_have_value(re.compile("storage/v1/object/sign/"));assert len(uploaded)==1
+        page.once("dialog",lambda d:d.dismiss())
+        tb.get_by_role("button",name="Delete and revoke").click()
+        assert len(uploaded)==1
         page.once("dialog",lambda d:d.accept());tb.get_by_role("button",name="Delete and revoke").click();expect(tb.get_by_role("button",name="Delete and revoke")).to_have_count(0);assert not uploaded
         choose("Word finder");tb.get_by_label("Word or description").fill("longing for the past");tb.get_by_role("button",name="Find words").click();expect(tb.get_by_text("nostalgia",exact=True)).to_be_visible()
         choose("Recipe reader");tb.get_by_label("Recipe URL").fill("https://www.recipetineats.com/rice/");tb.get_by_role("button",name="Extract recipe",exact=True).click();expect(tb.get_by_text("1 cup rice",exact=True)).to_be_visible();expect(tb.get_by_text("Cook rice",exact=True)).to_be_visible()
