@@ -298,14 +298,14 @@ function RainPlay({active}){
    const rig=pool.current.closest('.ti-puppy-meadow').querySelector('.meadow-dog-snow .dog-rig')
    const frames=[]
    let last=0
-   for(const [start,duration,height,x] of jumps){
+   for(const [i,[start,duration,height,x]] of jumps.entries()){
      const pose=(t,dx,y,sy=1)=>frames.push({offset:t/21500,transform:'translate('+dx+'px,'+y+'px) scale('+(2-sy)+','+sy+')'})
-     pose(start-240,last,0);pose(start-95,last,0,.935)
+     pose(Math.max(start-240,(frames.at(-1)?.offset??0)*21500),last,0);pose(start-95,last,0,.935)
      for(let i=0;i<=18;i++){
        const f=i/18
        pose(start+duration*f,last+(x-last)*f,-4*height*f*(1-f))
      }
-     pose(start+duration+75,x,0,.92);pose(start+duration+280,x,0)
+     pose(start+duration+75,x,0,.92);pose(Math.min(start+duration+280,(jumps[i+1]?.[0]??21740)-245),x,0)
      last=x
    }
    const motion=rig.animate(frames,{duration:21500,fill:'both'})
