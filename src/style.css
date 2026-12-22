@@ -1808,3 +1808,33 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .app details.section-guide :is(h3,h4){margin:8px 0 3px!important;font-weight:650}
 .app details.section-guide p{margin:3px 0 8px!important}
 .app details.section-guide details{padding:6px 8px!important;margin:6px 0 2px!important}
+
+/* Compact masthead: primary navigation and account share the left column. */
+.compact-masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;margin:4px 0 12px;padding:6px 0 10px}
+.compact-masthead .masthead-left{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;width:auto;max-width:100%}
+.compact-masthead .masthead-primary-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,350px)}
+.compact-masthead .masthead-account{justify-content:flex-start;gap:6px}
+.compact-masthead .masthead-email{text-align:left;font-size:11px}
+.compact-masthead .masthead-email small{display:inline;margin-right:4px;font-size:10px}
+.compact-masthead .masthead-account>button:not(.google-signin-button){padding:6px 9px;min-height:36px}
+.compact-masthead .masthead-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0;max-width:100%;width:auto}
+.compact-masthead .masthead-right>div{max-width:100%}
+@media(max-width:719px){
+ .compact-masthead{grid-template-columns:minmax(0,1fr);gap:8px}
+ .compact-masthead .masthead-left,.compact-masthead .masthead-right{width:100%;min-width:0}
+ .compact-masthead .masthead-primary-nav{width:100%}
+ .compact-masthead .masthead-right{align-items:stretch}
+ .compact-masthead .masthead-account>button:not(.google-signin-button){min-height:44px}
+}
+
+/* Ti's UAT buttons use the rose palette and retain the storybook lamp. */
+.compact-masthead{border-bottom:1px solid #ef646f44}
+.ti-masthead-nav-row{display:flex;align-items:center;gap:8px;width:min(100%,380px)}
+.ti-masthead-nav-row>.ti-storybook-lamp{flex:none}
+.app .compact-masthead .masthead-primary-nav button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 15px;min-height:48px;min-width:0;border:1px solid #e9a8b877;border-radius:13px;background:#20252de8;color:#f0b2bf;font-size:15px;font-weight:700;white-space:normal;line-height:1.25;transition:box-shadow .18s,border-color .18s}
+.app .compact-masthead .masthead-primary-nav button svg{flex:none}
+.app .compact-masthead .masthead-primary-nav button[aria-pressed=true]{background:#e9a8b829;border-color:#e9a8b8;box-shadow:0 0 12px #e9a8b855}
+.app .compact-masthead .masthead-primary-nav button:is(:hover,:focus-visible){border-color:#f5bfca;box-shadow:0 0 10px #e9a8b855}
+.compact-masthead .ti-masthead-options{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;max-width:100%}
+@media(max-width:719px){.ti-masthead-nav-row{width:100%}.app .compact-masthead .masthead-primary-nav button{padding:9px 8px;font-size:14px}.compact-masthead .ti-masthead-options{justify-content:flex-start}.compact-masthead .ti-atmosphere-options{left:0;right:auto}.compact-masthead .ti-nav-preference-menu .ti-atmosphere-options{right:0;left:auto}}
+@media(prefers-reduced-motion:reduce){.app .compact-masthead .masthead-primary-nav button{transition:none}}
