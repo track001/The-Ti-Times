@@ -539,7 +539,7 @@
  .ti-puppy-meadow .meadow-tools button{flex:1 1 auto;line-height:1.1;padding:3px;overflow-wrap:normal}
 }
 .meadow-actors .meadow-dog:not([data-rain=true]) .park-portrait{scale:1.045 1.025;transform-origin:center bottom}
-.meadow-actors .dog-rig .park-body{scale:.94 .97;transform-origin:50% 100%}
+.meadow-actors .dog-rig .park-body{scale:1.015 .90;transform-origin:50% 53%}
 .plush-foot{transform-origin:19px 75px}
 .meadow-actors [data-running=true] .plush-foot{animation:plush-stride 1s ease-in-out infinite}
 .meadow-actors [data-running=true] .right-paw{animation-delay:-.5s}
@@ -651,7 +651,9 @@
  transform:none;background:none;border:0;border-bottom:4px solid #89c5ef;border-radius:50%;z-index:6;box-shadow:none
 }
 .ti-puppy-meadow .meadow-actors .meadow-dog-snow .dog-collar :is(i,b){display:none}
-.quilt-pair{gap:0}
+.pond-camp.quilt-pair{gap:0;width:min(46%,178px);bottom:5px}
+.quilt-pair .bedroll::before{content:"";position:absolute;inset:auto 3% 0;height:9%;border-radius:50%;background:radial-gradient(ellipse,#22304659,transparent 72%)}
+.ti-puppy-meadow[data-scene=nap] .howie[data-action=bed]{left:calc(57% - min(23%,89px) - var(--w) - 7px);bottom:13px}
 .quilt-pair .bedroll svg{overflow:hidden}
 .quilt-pair .dreams{top:2%}
 .ti-puppy-meadow[data-scene=pushie] .meadow-dog-snow .dog-rig>:not(.seated-maltese){display:none!important}

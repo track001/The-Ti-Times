@@ -280,7 +280,7 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
      <i className="dog-eye dog-eye-left"/><i className="dog-eye dog-eye-right"/>
      <i className="dog-cheek dog-cheek-left"/><i className="dog-cheek dog-cheek-right"/>
      <svg className="plush-mouth" viewBox="0 0 28 22" stroke="#171214" strokeWidth="3.1" strokeLinecap="round" strokeLinejoin="round" fill="none">
-      <ellipse cx="14" cy="4" rx="3.6" ry="2.6" fill="#171214" stroke="none"/>
+      <path className="plush-nose" d="M9.9 3.1C10 .7 18 .7 18.1 3.1Q18.2 4.7 15.2 6.8Q14 7.7 12.8 6.8Q9.8 4.7 9.9 3.1Z" fill="#171214" stroke="none"/>
       <path className="tiny-tongue" d="M8 12 C9 23 19 22 20 12 Q17 12 14 10 Q11 12 8 12Z" fill="#c97567" strokeWidth="2.6"/>
       <path className="dog-smile" d="M14 5L14 9 M3 10 Q9 15 14 9 Q19 15 25 10"/>
      </svg>
