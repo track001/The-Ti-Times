@@ -6,6 +6,7 @@ import json
 import re
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit, urljoin
 from urllib.request import Request, urlopen
 
@@ -108,7 +109,19 @@ def collect(name):
             api = origin+'/wday/cxs/'+urlsplit(origin).hostname.split('.')[0]+'/'+site+'/jobs'
             for offset in range(0, 2000, 20):
                 before = len(jobs)
-                data = fetch(api, dict(limit=20, offset=offset, appliedFacets={}, searchText=''))
+                payload = dict(limit=20, offset=offset, appliedFacets={}, searchText='')
+                if offset:
+                    time.sleep(0.35)
+                try:
+                    data = fetch(api, payload)
+                except HTTPError as err:
+                    if err.code != 429:
+                        raise
+                    delay = err.headers.get('Retry-After') or '15'
+                    if not delay.isdecimal() or time.monotonic()+int(delay) > deadline:
+                        raise
+                    time.sleep(max(1, int(delay)))
+                    data = fetch(api, payload)
                 if offset == 0:
                     expected = data['total']
                 for row in data['jobPostings']:

@@ -120,6 +120,12 @@ def check_toolbelt(browser,url,check_width):
             else: route.fulfill(status=200,body="#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:5.0,\nfixture.ts\n#EXT-X-ENDLIST\n",headers={**cors,"Content-Type":"application/vnd.apple.mpegurl"})
         else: route.abort()
     context.route("https://**/*",mock)
+    # Keep live employer churn out of deterministic notification assertions.
+    context.route("**/data/direct-careers.json*",lambda r:r.fulfill(json={
+        "updated":"2026-12-20T12:00:00Z",
+        "sources":[{"name":"Direct fixture","url":"https://example.test/board","count":2,"status":"collected"}],
+        "jobs":[{"title":job_title,"company":"Direct fixture","location":"Colorado Springs","url":"https://example.test/"+path}
+                for path in ("fixture-job","second-job")]}))
     context.route("**/data/careers.json*",lambda r:r.fulfill(json={"updated":"2026-12-20T12:00:00Z","jobs":[]}))
     if camera:
         context.route("**/data/edition.json?refresh=*",lambda r:r.fulfill(json={"updated":"2026-12-20T12:00:00Z","careerFeed":{"jobs":[]}}))
@@ -399,6 +405,7 @@ def check_toolbelt(browser,url,check_width):
         expect(tb.get_by_text(re.compile("^Fixture pasta"))).to_be_visible()
         print("PASS shared recipes browse, source, and search",flush=True)
         choose("Job watch");expect(tb.get_by_text(job_title,exact=True).first).to_be_visible(timeout=30000);expect(tb.get_by_text(re.compile("Live boards reached: 13/13"))).to_be_visible()
+        expect(tb.get_by_text(re.compile("Direct career pages .*1/1 collected"))).to_be_visible()
         push=tb.get_by_role("region",name="Background job notifications")
         expect(push.get_by_role("button",name="Enable background alerts")).to_be_enabled(timeout=20000)
         assert "enable" not in push_actions, "No opt-in until a user clicks"
@@ -408,7 +415,7 @@ def check_toolbelt(browser,url,check_width):
         push.get_by_label("Exclude titles containing").fill("Director\nSenior")
         push.get_by_label("Notification frequency").select_option("120")
         push.get_by_role("button",name="Preview matching jobs").click()
-        expect(push.get_by_text(re.compile(r"1 of \d+ loaded listings match"))).to_be_visible()
+        expect(push.get_by_text(re.compile(r"2 of 2 loaded listings match"))).to_be_visible()
         push.get_by_role("button",name="Enable background alerts").click()
         expect(push.get_by_text("Enabled on this device",exact=False)).to_be_visible()
         assert push_config["preferences"]=={"roles":roles.splitlines(),"locations":["Colorado Springs","Seattle metro"],"exclude":["Director","Senior"],"interval":120}
