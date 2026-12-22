@@ -311,14 +311,36 @@ def check_toolbelt(browser,url,check_width):
         # Generate a real raster fixture locally in the browser.
         png=base64.b64decode(page.evaluate("""()=>{let c=document.createElement('canvas');c.width=800;c.height=220;let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.font='bold 55px Arial';g.fillStyle='black';g.fillText('TOOLBELT TEST',40,130);return c.toDataURL().split(',')[1]}"""))
         choose("Image studio");upload("Open image",png,"fixture.png","image/png");expect(tb.get_by_role("button",name="Download image")).to_be_enabled();preview=tb.locator(".tb-image-preview")
-        for slider in ["Saturation","Tone","Sharpness","Contrast","Brightness","Opacity"]:
-            control=tb.get_by_role("slider",name=slider,exact=True)
+        studio=tb.locator(".photo-studio")
+        def image_button(label):
+            studio.get_by_role("button",name=label,exact=True).click()
+        adjustments=[("Color","Saturation"),("Color","Warmth"),("Effects","Sharpness"),
+                     ("Light","Contrast"),("Light","Brightness"),("Skin","Skin tint"),
+                     ("Color mix","Hue shift"),("Transparency","Opacity")]
+        for panel,slider in adjustments:
+            image_button(panel)
+            control=studio.get_by_role("slider",name=slider,exact=True)
             control.fill("45")
             expect(control).to_have_value("45")
         page.wait_for_function("()=>document.querySelector('.tb-image-preview').getContext('2d').getImageData(0,0,1,1).data[3]<150")
-        for slider in ["Saturation","Tone","Sharpness","Contrast","Brightness","Opacity"]:
-            tb.get_by_role("slider",name=slider,exact=True).fill("0" if slider in ["Tone","Sharpness"] else "100")
-        tb.get_by_role("button",name="Remove sampled color").click();expect(tb.get_by_text(re.compile("pixels made transparent"))).to_be_visible();assert preview.evaluate("c=>c.getContext('2d').getImageData(0,0,1,1).data[3]===0");assert get_download("Download image").startswith(b"\x89PNG")
+        image_button("Restore original")
+        for panel,slider in adjustments:
+            image_button(panel)
+            expect(studio.get_by_role("slider",name=slider,exact=True)).to_have_value("100" if slider=="Opacity" else "0")
+        image_button("Remove sampled color")
+        expect(studio.get_by_text(re.compile("pixels made transparent"))).to_be_visible()
+        page.wait_for_function("()=>document.querySelector('.tb-image-preview').getContext('2d').getImageData(0,0,1,1).data[3]===0")
+        image_button("Crop")
+        image_button("1:1")
+        page.wait_for_function("()=>document.querySelector('.tb-image-preview').width===220")
+        exported=get_download("Download image")
+        assert exported.startswith(b"\x89PNG")
+        assert page.evaluate("""async data=>{
+          const b=await createImageBitmap(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:'image/png'}))
+          const g=document.createElement('canvas').getContext('2d')
+          g.drawImage(b,0,0)
+          return b.width===220&&b.height===220&&g.getImageData(0,0,1,1).data[3]===0
+        }""",base64.b64encode(exported).decode())
         choose("OCR & searchable PDFs");upload("Choose scan or photo",png,"scan.png","image/png");tb.get_by_role("button",name="Recognize text").click();expect(tb.get_by_role("textbox",name="Recognized text")).to_have_value(re.compile(r"TOOLBELT\s+TEST",re.I),timeout=85000)
         tb.get_by_text("Generate a searchable PDF",exact=True).click();searchable=get_download("Recognize text");assert searchable.startswith(b"%PDF-")
         choose("PDF editor");upload("Open PDF",searchable,"searchable.pdf","application/pdf");expect(tb.get_by_text("Page 1 of 1",exact=True)).to_be_visible();assert re.search(r"TOOLBELT\s+TEST",get_download("Extract text").decode(),re.I)
