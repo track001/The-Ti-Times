@@ -21,7 +21,7 @@ function Detail({place,forecast,now,deviceZone,units,busy}){
  return <section className="wx-detail" aria-label={'Forecast for '+place.name}>
   <div className="wx-detail-heading"><div><h3>{cityName(place)}</h3><ClockText place={actual} now={now} deviceZone={deviceZone}/><small className="wx-muted">{tz}</small></div>
    <CitySkyline place={place}/><div className="wx-hero-condition"><Condition code={c?.weather_code} day={c?.is_day!==0} size={52}/><strong>{temp(c?.temperature_2m,units)}{Number.isFinite(c?.temperature_2m)?units:''}</strong><small className="wx-secondary-temp">{dual(c?.temperature_2m,units)}</small><span>{weatherLabel(c?.weather_code)}</span></div></div>
-  {c?<><div>{Number.isFinite(d?.snowfall_sum?.[0])&&(d.snowfall_sum[0]>0||weatherKind(c.weather_code)==='snow')&&<strong>Today’s snowfall · {d.snowfall_sum[0].toFixed(1)} in</strong>}<details><summary>What does the precipitation percentage mean?</summary><small>The chance of measurable precipitation at your location during the forecast period. A 40% chance does not mean 40% area coverage. Daily values here show the highest hourly chance. Snow totals are forecast accumulation for the day.</small></details></div><div className="wx-metrics">
+  {c?<><div>{Number.isFinite(d?.snowfall_sum?.[0])&&(d.snowfall_sum[0]>0||weatherKind(c.weather_code)==='snow')&&<strong>Today’s forecast snowfall · {d.snowfall_sum[0].toFixed(1)} in</strong>}<details><summary>What does the precipitation percentage mean?</summary><small>The chance of measurable precipitation at your location during the forecast period. A 40% chance does not mean 40% area coverage. Daily values here show the highest hourly chance. Snow totals are forecast accumulation for the day.</small></details><WeatherLesson/></div><div className="wx-metrics">
     <div><span>Feels like</span><strong>{temp(c.apparent_temperature,units)}{Number.isFinite(c.apparent_temperature)?units:''}</strong></div>
     <div><span><Wind size={15}/> Wind</span><strong>{numberLabel(c.wind_speed_10m,' mph')}</strong><small className="wx-muted">Gusts {numberLabel(c.wind_gusts_10m,' mph')}</small></div>
     <div><span><Droplets size={15}/> Humidity</span><strong>{numberLabel(c.relative_humidity_2m,'%')}</strong></div>
@@ -71,3 +71,18 @@ function CityWeather({edition='ti'}){
 }
 
 export default function Weather({edition='ti'}){const [tab,setTab]=useState('cities');const account=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const [admin,setAdmin]=useState(null);React.useEffect(()=>{let active=true;setAdmin(null);if(account.state==='signed-in'&&!account.diningOnly)canReadAuditLog().then(ok=>{if(active&&ok===true)setAdmin(account.user.id)}).catch(()=>{});return()=>{active=false}},[account.state,account.user?.id,account.diningOnly]);const signed=edition==='ti'&&!!account.user?.id&&admin===account.user.id;return <div className="wx-outer"><nav className="wx-subtabs" aria-label="Weather sections"><button aria-pressed={tab==='cities'} onClick={()=>setTab('cities')}>City weather & clocks</button><button aria-pressed={tab==='climbing'} onClick={()=>setTab('climbing')}>Climbing</button>{signed&&<button aria-pressed={tab==='traffic'} onClick={()=>setTab('traffic')}>Traffic cameras</button>}</nav>{tab==='traffic'&&signed?<PrivateTraffic/>:tab==='cities'||tab==='traffic'?<CityWeather edition={edition}/>:<div className="panel wx-panel"><SavedClimbWeather/><ClimbingWeather/></div>}</div>}
+
+const weatherLessons=[
+ ['Dew point','The temperature at which moisture starts to condense as air cools. Higher dew points feel muggier.'],
+ ['Relative humidity','How close the air is to saturation at its current temperature. Cool the same air and the percentage rises.'],
+ ['Wind direction','The direction wind comes from. A north wind blows toward the south.'],
+ ['Gusts','Brief bursts of faster wind. Compare gusts with steady wind before heading out on a bike.'],
+ ['Snowfall and depth','Snowfall counts new snow during a period. Depth measures what remains on the ground after settling or melting.'],
+ ['Visibility','How far you can see. Fog, smoke, or blowing snow can shorten that distance even when no new snow is falling.'],
+ ['Wind chill','How cold air feels on exposed skin in the wind. Wind speeds up heat loss.'],
+ ['Precipitation chance','A 40% forecast means a 4 in 10 chance of measurable precipitation at your spot during that period.']
+];
+function WeatherLesson(){
+ const [i,next]=React.useState(()=>Math.floor(Date.now()/86400000)%weatherLessons.length);
+ return <div style={{fontSize:14,lineHeight:1.45,marginBlock:8,maxWidth:'60ch'}}><span aria-live="polite"><b style={{color:'var(--accent,inherit)'}}>{weatherLessons[i][0]}</b> · {weatherLessons[i][1]}</span>{' '}<button type="button" style={{padding:'4px 9px',fontSize:13}} onClick={()=>next(n=>(n+1)%weatherLessons.length)}>Next term</button></div>
+}
