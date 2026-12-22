@@ -21,7 +21,7 @@ def check(browser, url, width, role, rows):
         elif "/auth/v1/user" in u: route.fulfill(json=user,headers=headers)
         elif "/auth/v1/logout" in u: route.fulfill(status=204,headers=headers)
         elif "/rpc/newspaper_account_access" in u: route.fulfill(json=True,headers=headers)
-        elif "/rpc/paper_pair_access" in u: route.fulfill(json=role=="owner",headers=headers)
+        elif "/rpc/newspaper_dining_access" in u: route.fulfill(json=role=="owner",headers=headers)
         elif "/newspaper_stream_watch_public?" in u: route.fulfill(json=[{k:r[k] for k in ("id","title","url")} for r in rows if r["state"]=="active"],headers=headers)
         elif "/newspaper_stream_watch?" in u or u.endswith("/newspaper_stream_watch"):
             private_requests.append(req.method)
