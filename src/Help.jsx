@@ -49,6 +49,7 @@ export function Inbox({audit}){
  <small>{titles[x.paper]} · {entryUser(x)} · {x.section} · {new Date(x.created_at).toLocaleString('en-US',{timeZone:'America/Denver'})} MT</small>
  <div style={{whiteSpace:'pre-wrap'}}>{x.message}</div>{!notes&&x.sender&&<Respond report={x}/>}</details></div>)}</div>}</section>
 }
+function readerKey(who){return who?.id||(who?'help-only':null)}
 function useReplies(reader){
  const [items,set]=useState([]),[error,E]=useState(''),seq=useRef(0)
  async function refresh(item){
@@ -56,7 +57,7 @@ function useReplies(reader){
   const run=++seq.current
   try{
    const rows=await helpReplies(item?'read':'inbox',item)
-   if(run===seq.current && reader===helpUser()?.id){set(Array.isArray(rows)?rows:[]);E('')}
+   if(run===seq.current && reader===readerKey(helpUser())){set(Array.isArray(rows)?rows:[]);E('')}
   }catch{if(run===seq.current)E('Could not check replies. Try again or sign back in.')}
  }
  useEffect(()=>{
@@ -111,7 +112,7 @@ function Respond({report}){
 export default function Help({tab}){
  const ref=useRef(),[msg,M]=useState(''),[busy,B]=useState(false),[sent,S]=useState(''),[error,E]=useState(''),[kind,K]=useState('Bug')
  const who=helpUser()
- const {unread,inbox,refresh}=useReplies(who?.id)
+ const {unread,inbox,refresh}=useReplies(readerKey(who))
  useEffect(()=>{if(sessionStorage.getItem('feedback-open')){sessionStorage.removeItem('feedback-open');ref.current.showModal()}},[])
  async function send(e){e.preventDefault();B(true);E('');try{
  await feedbackCall('','POST',{category:kind,section:tab.slice(0,90)+(innerWidth<720?' · mobile':' · desktop'),message:msg.trim()})
