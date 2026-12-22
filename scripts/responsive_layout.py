@@ -1068,6 +1068,10 @@ def check_meadow_phone(browser,url,width):
             expect(field).to_have_attribute("data-snack",str(kind))
             p.wait_for_timeout(450)
             if kind in (2,3,4):
+                if kind==2:
+                    field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=1720})")
+                    p.wait_for_timeout(80)
+                    assert field.evaluate("""e=>{const eyes=e.querySelector('.meadow-dog-snow .dog-eye').getBoundingClientRect();const bread=e.querySelector('.her-cup').getBoundingClientRect();return bread.top>eyes.bottom-1}"""),"Sandwich covers eyes"
                 field.evaluate("""(e,t)=>{for(const a of e.getAnimations({subtree:true})){a.pause();a.currentTime=t}}""", [0,0,5050,5100,2100][kind])
                 p.wait_for_timeout(80)
                 if kind==2:
