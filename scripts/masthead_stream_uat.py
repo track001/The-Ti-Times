@@ -64,6 +64,10 @@ def check(browser, url, width, role, rows):
             control.click()
         check_width(page,f"{width}px {role} masthead")
         navigate(page,"Streaming")
+        disney=page.get_by_role("link",name="Open Disney+",exact=True).locator("img")
+        expect(disney).to_be_visible()
+        page.wait_for_function("document.querySelector('[aria-label=\\\"Open Disney+\\\"] img')?.naturalWidth > 0")
+        page.locator(".streaming-subnav .stream-tab-climb").click()
         watch=page.locator(".shared-stream-watch").first
         expect(watch.get_by_text("Fixture competition",exact=True)).to_be_visible()
         logos=page.locator('[aria-label="Climbing publishers"]')
@@ -71,9 +75,6 @@ def check(browser, url, width, role, rows):
             expect(logos.get_by_role("link",name=name,exact=False)).to_be_visible()
         expect(logos.locator("img")).to_have_count(3)
         assert all(x.startswith("https://") for x in logos.locator("img").evaluate_all("els=>els.map(el=>el.src)"))
-        disney=page.get_by_role("link",name="Open Disney+",exact=True).locator("img")
-        expect(disney).to_be_visible()
-        page.wait_for_function("document.querySelector('[aria-label=\\\"Open Disney+\\\"] img')?.naturalWidth > 0")
         if role=="owner":
             expect(watch.get_by_text("Private notes: fixture only",exact=True)).to_be_visible()
             watch.get_by_role("button",name="Add stream alert").click()
