@@ -52,7 +52,7 @@ export async function signIn(connect=false,{returnToTab=false,travelDocs=false}=
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -321,3 +321,8 @@ export async function saveSharedGrocery(version,payload){if(!Number.isSafeIntege
 export const getSharedRecipes=()=>request('/rest/v1/newspaper_shared_recipes?select=id,title,cuisine,source,ingredients,steps,added_at&order=added_at.desc&limit=200');
 export const addSharedRecipe=recipe=>request('/rest/v1/newspaper_shared_recipes','POST',recipe);
 export const getNewspaperSignins=()=>request('/rest/v1/newspaper_signin_events?select=account_email,newspaper,signed_in_at&order=signed_in_at.desc&limit=100');
+
+export const loadOmakase=()=>request('/rest/v1/newspaper_omakase_visits?select=*,newspaper_omakase_ratings(user_id,rating)&order=visit_date.desc.nullslast,created_at.desc&limit=200');
+export const createOmakase=body=>request('/rest/v1/newspaper_omakase_visits','POST',body);
+export async function updateOmakase(id,version,body){const rows=await request('/rest/v1/newspaper_omakase_visits?id=eq.'+encodeURIComponent(id)+'&version=eq.'+version,'PATCH',{...body,version:version+1});if(!Array.isArray(rows)||rows.length!==1)throw Error('This visit changed. Refresh and reopen before editing.');}
+export async function saveOmakaseRating(id,rating){const uid=getAccountSnapshot().user?.id;if(!uid)throw Error('Sign in first.');const rows=await request('/rest/v1/newspaper_omakase_ratings?visit_id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(uid),'PATCH',{rating});if(!rows?.length)await request('/rest/v1/newspaper_omakase_ratings','POST',{visit_id:id,rating});}
