@@ -91,26 +91,27 @@ export function pastureDecor(effects=[]){
 
 const meadowScenes=[
  {name:'run',x:[.22,.30],duration:15500,walk:13000},
- {name:'gift',x:[.51,.60],duration:18000,walk:15000},
- {name:'hug',x:[.51,.60],duration:10000,walk:1200},
+ {name:'gift',x:[.34,.44],duration:18000,walk:15000},
+ {name:'hug',x:[.34,.44],duration:10000,walk:1200},
  {name:'run',x:[.69,.79],duration:18000,walk:15000},
- {name:'rest',x:[.71,.81],duration:24000,walk:2500}
+ {name:'rest',x:[.39,.49],duration:24000,walk:2500}
 ];
-function MaltesePuppet({variant,scene,x,walk}){
+function MaltesePuppet({variant,scene,x,walk,frozen,winter}){
  const running=scene==='run'||scene==='meet'||scene==='approach';
- const pair=scene==='gift'||scene==='hug'||scene==='rest'||scene==='bench'||scene==='meet'||scene==='eat'||scene==='approach';const pairCenter=scene==='bench'?33:scene==='rest'?82:scene==='eat'||scene==='approach'?50:55;const spread=scene==='hug'?30:scene==='gift'?39:scene==='rest'?32:37;
- return <span className={'meadow-dog meadow-dog-'+variant} data-scene={scene} data-running={running} style={{'--dog-x':pair?'calc('+pairCenter+'% + '+(variant==='snow'?-spread:spread)+'px)':x*100+'%','--dog-travel':walk+'ms'}} aria-hidden="true">
+ const pair=scene==='gift'||scene==='hug'||scene==='rest'||scene==='bench'||scene==='meet'||scene==='eat'||scene==='approach';const pairCenter=scene==='bench'?33:scene==='rest'?47:scene==='eat'||scene==='approach'?43:40;const spread=scene==='hug'?30:scene==='gift'?39:scene==='rest'?32:37;
+ return <span className={'meadow-dog meadow-dog-'+variant} data-scene={scene} data-running={running} data-winter={winter} data-ice={scene==='ice'&&frozen} style={{'--dog-x':pair?'calc('+pairCenter+'% + '+(variant==='snow'?-spread:spread)+'px)':x*100+'%','--dog-travel':walk+'ms'}} aria-hidden="true">
   <span className="dog-ground-shadow"/>
   <span className="dog-rig">
    <span className="dog-tail"/>
    <span className="dog-back-leg dog-leg-left"><i/></span><span className="dog-back-leg dog-leg-right"><i/></span>
    <span className="dog-torso"><i className="dog-chest"/></span>
    <span className="dog-front-leg dog-arm-left"><i/></span><span className="dog-front-leg dog-arm-right"><i/></span>
-   <span className="dog-collar"><i/></span>
+   <span className="dog-collar"><i/></span>{winter&&<span className="dog-winter-scarf"/>}
    {variant==='honey'&&scene==='gift'&&<span className="dog-flower"><i/><b/></span>}
    <span className="dog-head">
     <span className="dog-ear dog-ear-left"/><span className="dog-ear dog-ear-right"/>
     <span className="dog-fluff dog-fluff-left"/><span className="dog-fluff dog-fluff-right"/>
+    {winter&&<span className="dog-beanie"/>}
     <span className="dog-face">
      <i className="dog-eye dog-eye-left"/><i className="dog-eye dog-eye-right"/>
      <i className="dog-cheek dog-cheek-left"/><i className="dog-cheek dog-cheek-right"/>
@@ -121,16 +122,16 @@ function MaltesePuppet({variant,scene,x,walk}){
  </span>
 }
 export function SheepProcession({effects=[]}){
- const m=useMeadowWeather();const scenes=[{name:'run',x:[.25,.34],duration:30000,walk:18000},{name:'hug',x:[.51,.60],duration:30000,walk:4000},{name:m.season==='spring'?'gift':m.season==='winter'?'build':'ducks',x:[.62,.72],duration:30000,walk:9000},{name:'bench',x:[.28,.38],duration:30000,walk:7000},{name:'rest',x:[.71,.81],duration:30000,walk:7000}];
+ const m=useMeadowWeather();const scenes=[{name:'run',x:[.25,.34],duration:30000,walk:18000},{name:'hug',x:[.34,.44],duration:30000,walk:4000},{name:m.season==='spring'?'gift':m.frozen?'ice':m.season==='winter'?'build':'ducks',x:m.frozen?[.78,.88]:[.45,.55],duration:30000,walk:9000},{name:'bench',x:[.28,.38],duration:30000,walk:7000},{name:'rest',x:[.39,.49],duration:30000,walk:7000}];
  const [index,setIndex]=useState(0),[treat,setTreat]=useState(null),[reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)'),onChange=()=>setReduced(m.matches);m.addEventListener('change',onChange);return()=>m.removeEventListener('change',onChange)},[]);
  useEffect(()=>{if(reduced||treat)return;const timer=setTimeout(()=>setIndex(v=>(v+1)%scenes.length),scenes[index].duration);return()=>clearTimeout(timer)},[index,treat,reduced]);
  useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(treat==='approach'?'eat':null),treat==='approach'?1300:3000);return()=>clearTimeout(timer)},[treat]);
- const current=treat?{name:treat,x:[.43,.57],walk:1000}:reduced?{name:'rest',x:[.71,.81],walk:0}:scenes[index];
- const status={run:'Two little Maltese dogs running and wagging their tails',meet:'The two puppies turn to meet one another',gift:'The apricot puppy offers a flower to the white puppy',hug:'The puppies hug',rest:'The puppies rest together beneath the tree',approach:'The puppies run to the apple treat',eat:'The puppies share the apple treat',bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks'}[current.name];
- return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-season={m.season} data-light={m.light} data-weather={m.condition} data-scene={current.name} role="region" aria-label="Animated Maltese meadow">
+ const current=treat?{name:treat,x:[.43,.57],walk:1000}:reduced?{name:'rest',x:[.39,.49],walk:0}:scenes[index];
+ const status={run:'Two little Maltese dogs running and wagging their tails',meet:'The two puppies turn to meet one another',gift:'The apricot puppy offers a flower to the white puppy',hug:'The puppies hug',rest:'The puppies rest together beneath the tree',approach:'The puppies run to the apple treat',eat:'The puppies share the apple treat',bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks from the shore',ice:'The puppies and ducks stand on the frozen cartoon pond'}[current.name];
+ return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} role="region" aria-label="Animated Maltese meadow">
   <MeadowBackdrop m={m} scene={current.name}/>
-  <div className="meadow-actors" aria-label={status}><MaltesePuppet variant="snow" scene={current.name} x={current.x[0]} walk={current.walk}/><MaltesePuppet variant="honey" scene={current.name} x={current.x[1]} walk={current.walk}/></div>
+  <div className="meadow-actors" aria-label={status}><MaltesePuppet key={'snow-'+m.frozen} frozen={m.frozen} winter={m.frozen||m.season==='winter'} variant="snow" scene={current.name} x={current.x[0]} walk={current.walk}/><MaltesePuppet key={'honey-'+m.frozen} frozen={m.frozen} winter={m.frozen||m.season==='winter'} variant="honey" scene={current.name} x={current.x[1]} walk={current.walk}/></div>
   {current.name==='hug'&&<span className="meadow-love" aria-hidden="true">♥</span>}
   {treat&&<span data-eating={treat==='eat'} className="meadow-treat-apple" aria-hidden="true"/>}
   <div className="meadow-tools"><button type="button" onClick={()=>setTreat(reduced?'eat':'approach')} disabled={!!treat}>{treat?'Enjoying a treat':'Give a treat'}</button></div>

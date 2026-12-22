@@ -22,3 +22,46 @@
 
 .meadow-wrap .meadow-dog[data-scene=bench]{bottom:47px}.meadow-wrap .meadow-dog[data-scene=bench] .dog-back-leg{transform:rotate(60deg) translateY(-4px)}.meadow-wrap .meadow-dog[data-scene=bench] .dog-front-leg{transform:rotate(15deg)}.meadow-wrap .meadow-dog[data-scene=bench] .dog-rig{animation:dog-breathe 6s ease-in-out infinite;--rest-lean:0deg}.meadow-wrap .meadow-bench{left:calc(33% - 49px);width:98px}.meadow-wrap .meadow-bench span{box-shadow:80px 0 #493e38}
 @media(max-width:600px){.meadow-wrap .meadow-dog[data-scene=bench]{bottom:44px}}
+/* Weather-specific storybook details. Water is out of the walking path. */
+.meadow-wrap .meadow-clock-board{left:4%;bottom:auto;top:12px;z-index:4;font-variant-numeric:tabular-nums;min-width:104px}
+.meadow-wrap .meadow-clock-board:after{height:17px}
+.meadow-wrap .meadow-pond{left:68%;width:29%;height:46px;bottom:2px;overflow:visible}
+.meadow-pond[data-frozen=true]{background:linear-gradient(155deg,#deedf0,#a7c7d4 60%,#e0f3f2);border-color:#a0c0cb;box-shadow:inset 0 2px 0 #f0ffffab}
+.meadow-ice-cracks{position:absolute;inset:0;width:100%;height:100%;color:#8baebf;opacity:.24}
+[data-weather=snow] .meadow-ice-cracks{opacity:.6}
+[data-weather=hail] .meadow-ice-cracks{opacity:.82;animation:ice-crackle 4s ease-in-out infinite}
+@keyframes ice-crackle{0%,100%{opacity:.55}55%{opacity:.95}}
+.meadow-ice-duck{position:absolute;width:19px;height:20px;transform:translate(-50%,-50%);z-index:1}
+.meadow-ice-duck span{position:absolute;display:block}
+.ice-duck-body{bottom:2px;left:1px;width:16px;height:10px;background:#f2d995;border:1px solid #ba9b61;border-radius:55% 50% 60% 55%}
+.ice-duck-head{top:4px;right:1px;width:9px;height:9px;background:#f2d995;border-radius:50%;border:1px solid #ba9b61}
+.ice-duck-head:before{content:"";position:absolute;right:1px;top:3px;width:1.5px;height:1.5px;background:#46382e;border-radius:50%}
+.ice-duck-head:after{content:"";position:absolute;right:-4px;top:4px;width:4px;height:3px;background:#d59250;border-radius:0 50% 50% 0}
+.ice-duck-hat{right:1px;top:0;width:10px;height:6px;background:var(--duck-winter-color);border-radius:6px 6px 1px 1px;border-bottom:2px solid #efe6c8}
+.ice-duck-hat:before{content:"";position:absolute;top:-3px;left:4px;width:4px;height:4px;background:var(--duck-winter-color);border-radius:50%}
+.ice-duck-scarf{right:1px;top:11px;width:9px;height:3px;background:var(--duck-winter-color);border-radius:2px}
+.ice-duck-scarf:after{content:"";position:absolute;right:1px;top:1px;width:3px;height:5px;background:var(--duck-winter-color);transform:rotate(-14deg)}
+.ice-duck-boots{bottom:-3px;left:4px;width:5px;height:5px;background:#6e5144;border-radius:2px;box-shadow:7px 0 #6e5144}
+.meadow-wrap .meadow-dog[data-ice=false]{left:clamp(38px,var(--dog-x),calc(68% - 46px))}
+.meadow-wrap .meadow-dog[data-ice=true]{bottom:18px;left:clamp(calc(68% + 14px),var(--dog-x),calc(97% - 26px))}
+.meadow-wrap .meadow-snowman{left:55%;bottom:28px}
+.meadow-wrap .meadow-love{left:40%}
+.meadow-wrap .meadow-treat-apple{left:calc(43% - 7px)}
+.meadow-wrap .meadow-crumbs i{left:69%;bottom:25px}
+.meadow-wrap .meadow-dog[data-winter=true]{--winter-knit:#7899b1}
+.meadow-wrap .meadow-dog-honey[data-winter=true]{--winter-knit:#b46e74}
+.dog-beanie{z-index:6;left:17px;top:-7px;width:48px;height:23px;background:var(--winter-knit);border:2px solid var(--ink);border-radius:50% 50% 15% 15%;box-shadow:inset 0 -5px #f5e8d0}
+.dog-beanie:before{content:"";position:absolute;left:17px;top:-9px;width:12px;height:12px;border-radius:50%;background:#f2e6cf;border:2px solid var(--ink)}
+.dog-winter-scarf{z-index:5;top:56px;left:21px;width:46px;height:10px;background:var(--winter-knit);border:2px solid var(--ink);border-radius:6px}
+.dog-winter-scarf:after{content:"";position:absolute;right:4px;top:6px;height:20px;width:10px;border-radius:2px;background:var(--winter-knit);border:1px solid var(--ink);transform:rotate(-14deg);box-shadow:inset 0 -3px #f5e8d0}
+.meadow-wrap .meadow-dog[data-winter=true] .dog-back-leg i{display:block;bottom:-2px;background:#715748;border:1.5px solid var(--ink);border-radius:5px;box-shadow:inset 0 2px #d2b79b}
+.meadow-precip{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.meadow-precip i{top:-22px;animation:meadow-precip-drop var(--fall) var(--delay) linear infinite;background:none;border-radius:0}
+.meadow-precip[data-type=rain] i{width:1px;height:18px;background:linear-gradient(transparent,#9cc8f5);opacity:.45;rotate:12deg;border-radius:0;animation-name:meadow-rain}
+@keyframes meadow-rain{from{transform:translate3d(0,0,0)}to{transform:translate3d(-47px,290px,0)}}
+.meadow-precip[data-type=snow] i{width:var(--flake-size);height:var(--flake-size);color:#f4fbff;background:none;opacity:.84;animation-name:meadow-snow}
+.meadow-precip[data-type=snow] svg{display:block;width:100%;height:100%}
+@keyframes meadow-snow{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(12px,145px) rotate(65deg)}100%{transform:translate(-6px,290px) rotate(120deg)}}
+.meadow-precip[data-type=hail] i{width:var(--flake-size);height:var(--flake-size);border-radius:45%;background:radial-gradient(circle at 28% 28%,#f5fcff,#b0c5d9 60%,#829eb5);animation-name:meadow-hail}
+@keyframes meadow-hail{0%{transform:translate(0,0);opacity:1}85%{transform:translate(-10px,260px)}92%{transform:translate(-14px,246px)}100%{transform:translate(-18px,290px);opacity:0}}
+@media(max-width:600px){.meadow-wrap .meadow-clock-board{left:5px;top:7px;min-width:90px;font-size:9px}.meadow-wrap .meadow-dog[data-ice=false]{left:clamp(31px,var(--dog-x),calc(68% - 35px))}.meadow-wrap .meadow-dog[data-ice=true]{bottom:17px;transform:translateX(-50%) scale(.62)}.meadow-wrap .meadow-pond{height:37px}.meadow-wrap .meadow-snowman{left:57%;transform:scale(.8)}}
