@@ -3,6 +3,7 @@ from unittest.mock import patch
 from scripts import direct_careers as d
 
 
+@patch.object(d.time, "sleep", lambda seconds: None)
 class TestDirect(unittest.TestCase):
     def test_partial_paging(self):
         data = {'total': 25, 'jobPostings': [

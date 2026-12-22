@@ -53,7 +53,7 @@ def collect(name):
     page = PAGES[name]
     jobs = {}
     expected = None
-    deadline = time.monotonic() + 65
+    deadline = time.monotonic() + 115
 
     def add(title, location, url, posted=''):
         parsed = urlsplit(url)
@@ -85,26 +85,37 @@ def collect(name):
         elif name == 'Redwire':
             # Redwire may serve overlapping pages during a listing change.
             # Follow the displayed range even if an entire page is repeated.
-            for query in ('?page=', '?query=&page='):
-                for number in range(1, 51):
-                    if time.monotonic() > deadline:
+            pending = []
+            for number in range(1, 51):
+                if time.monotonic() > deadline:
+                    break
+                if number > 1:
+                    time.sleep(2.5)
+                body = fetch(page+'?page='+str(number), raw=True)
+                items = list(redwire(body))
+                for item in items:
+                    add(*item)
+                count = re.search(r'Displaying\s+([\d,]+)\s*[-–]\s*([\d,]+)\s+of\s+([\d,]+)', plain(body), re.I)
+                if count:
+                    start, end, expected = (int(v.replace(',', '')) for v in count.groups())
+                    if len(items) < end-start+1 or (number > 1 and start == 1):
+                        pending.append(number)
+                    if end >= expected or (number > 1 and start == 1):
                         break
-                    body = fetch(page+query+str(number), raw=True)
-                    items = list(redwire(body))
-                    if not items:
-                        print('Redwire missing results on page', number)
-                    before = len(jobs)
-                    for item in items:
-                        add(*item)
-                    count = re.search(r'Displaying\s+([\d,]+)\s*[-–]\s*([\d,]+)\s+of\s+([\d,]+)', plain(body), re.I)
-                    if count:
-                        start, end, expected = (int(v.replace(',', '')) for v in count.groups())
-                        print('Redwire range', start, end, expected, 'parsed', len(items), 'new', len(jobs)-before)
-                        if end >= expected or (number > 1 and start == 1):
-                            break
-                    elif before == len(jobs) and (expected is None or number >= (expected + 9) // 10):
+                else:
+                    pending.append(number)
+                    if expected is None or number >= (expected+9)//10:
                         break
-                if expected is not None and len(jobs) >= expected:
+            if expected is not None and len(jobs)<expected and not pending:
+                # Recheck overlapping ranges when pagination shifted.
+                pending = list(range(1,number+1))
+            for number in pending:
+                if time.monotonic()+6 > deadline:
+                    break
+                time.sleep(6)
+                for item in redwire(fetch(page+'?page='+str(number), raw=True)):
+                    add(*item)
+                if len(jobs)==expected:
                     break
         else:
             origin, site = page.rsplit('/', 1)
@@ -113,7 +124,7 @@ def collect(name):
                 before = len(jobs)
                 payload = dict(limit=20, offset=offset, appliedFacets={}, searchText='')
                 if offset:
-                    time.sleep(0.35)
+                    time.sleep(1.6)
                 try:
                     data = fetch(api, payload)
                 except HTTPError as err:
