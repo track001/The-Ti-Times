@@ -48,3 +48,11 @@
 .listening-body{max-height:min(76vh,660px);overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:650px){.listening-body{max-height:none;overflow-y:visible}.listening-now .listening-provider-link{font-size:12px;min-height:34px}.listening-now .listening-inline-player{font-size:12px;min-height:34px}}
 .listening-match{display:grid;gap:6px;border-top:1px solid #ffffff18;padding-top:6px}.listening-match small{overflow-wrap:anywhere;color:#d4c3ce}.listening-frame.youtube{width:100%;height:auto;aspect-ratio:16/9;min-height:200px;background:#111}.listening-embed .listening-track-actions{margin-top:5px}.listening-embed .listening-track-actions button{font-size:11px}
+
+.listening-form .listening-publish{position:sticky;top:0;z-index:3;margin:0;padding:7px 4px;background:#1a191ff7;border-radius:10px}
+.listening-now .listening-publish button[type=submit]{flex:1;font-weight:700;transition:box-shadow .2s,border-color .2s,background .2s}
+.listening-now .listening-publish button[data-reordered=true]:not(:disabled){
+ border-color:var(--listening-accent);color:#fff;
+ background:color-mix(in srgb,var(--listening-accent) 23%,#201c29);
+ box-shadow:0 0 14px color-mix(in srgb,var(--listening-accent) 50%,transparent),inset 0 0 8px #fff2
+}
