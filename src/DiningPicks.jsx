@@ -55,7 +55,7 @@ export default function DiningPicks({wishlist,children}) {
     
     {!wishlist.shared&&<></>}
     <WishlistStatus wishlist={wishlist}/>
-    {<nav className="dining-subnav" aria-label="Cooking and dining sections"><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='where'} onClick={()=>setView('where')}>Where should we eat?</button>{wishlist.shared&&<><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button><button type="button" aria-pressed={view==='recipes'} onClick={()=>setView('recipes')}>Recipes together</button></>}</nav>}{view==='where'?<LocalFavorites/>:wishlist.shared&&view==='recipes'?<SharedRecipeShelf/>:wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
+    {<nav className="dining-subnav" aria-label="Cooking and dining sections"><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='where'} onClick={()=>setView('where')}>Where should we eat?</button>{wishlist.shared&&<><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase list</button><button type="button" aria-pressed={view==='recipes'} onClick={()=>setView('recipes')}>Recipes together</button></>}</nav>}{view==='where'?<LocalFavorites wishlist={wishlist}/>:wishlist.shared&&view==='recipes'?<SharedRecipeShelf/>:wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
     {children}<DiningCalendarControls calendar={calendar}/>
     {DINING_REGIONS.map(region=><section className="dining-region" key={region}>
       <h3 className="dining-region-heading">{region}</h3>
