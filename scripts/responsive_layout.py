@@ -37,7 +37,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def navigate(page, route):
     nav = page.get_by_role("navigation", name="Newspaper sections")
-    labels = [route] if TI else LABELS.get(route, [route])
+    labels = ["Cooking & Dining", "Dining"] if route == "Restaurants of the Week" else ([route] if TI else LABELS.get(route, [route]))
     for label in labels:
         button = nav.get_by_role("button", name=label, exact=True)
         if button.count() and button.first.is_visible():
@@ -279,7 +279,7 @@ def check_private_travel(browser, url, width):
                    "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
         if request.method == "OPTIONS":
             route.fulfill(status=204, headers=headers)
-        elif "/rest/v1/rpc/newspaper_account_access" in request.url:
+        elif "/rest/v1/rpc/newspaper_account_access" in request.url or "/rest/v1/rpc/newspaper_can_read_audit_log" in request.url:
             route.fulfill(json=True, headers=headers)
         elif "/auth/v1/user" in request.url:
             route.fulfill(json=user, headers=headers)
@@ -301,12 +301,12 @@ def check_private_travel(browser, url, width):
         page.locator("main[data-topic]").wait_for()
         if TI:
             expect(page.get_by_role("button",name="Traffic cameras & routes")).to_have_count(0)
-            navigate(page, "Streaming")
-            page.get_by_role("navigation",name="Streaming sections").get_by_role("button",name="Traffic cameras & routes").click()
+            navigate(page, "Weather")
+            page.get_by_role("navigation",name="Weather sections").get_by_role("button",name="Traffic cameras",exact=True).click()
             traffic=page.locator(".private-traffic")
             expect(traffic.get_by_text("1 saved routes · 2 saved locations")).to_be_visible()
             assert not traffic_calls, "Private locations transmitted before request"
-            traffic.get_by_text("Fixture commute",exact=True).click()
+            traffic.get_by_text("Fixture start to Fixture finish",exact=True).click()
             traffic.get_by_role("button",name="Match cameras to driving route").click()
             expect(traffic.get_by_text("Fixture route camera",exact=True)).to_be_visible(timeout=20000)
             expect(traffic.get_by_text("Off route camera",exact=True)).to_have_count(0)
