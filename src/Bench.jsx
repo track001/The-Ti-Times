@@ -1,13 +1,11 @@
 import Piece from './Piece.jsx'
 import React,{useEffect,useState} from 'react'
-// R,L,U,D,F,B with white up, red right and green front. Rotate the
-// entire frame by quarter turns, never permute individual sticker colors.
-const colors=['#ff5945','#ff9b39','#f6fbff','#ffe64a','#2ec381','#308af0']
-const orientations=[colors]
-for(const [r,l,u,d,f,b] of orientations){
- for(const next of [[f,b,u,d,l,r],[r,l,f,b,d,u]]){
-   if(!orientations.some(o=>o.every((c,i)=>c===next[i])))orientations.push(next)
- }
+// R,L,U,D,F,B. Roll the standard white-up, green-front cube 180 degrees.
+// Between solves turn the entire cube a quarter turn around its vertical axis.
+const orientations=[['#ff9b39','#ff5945','#ffe64a','#f6fbff','#2ec381','#308af0']]
+for(let i=0;i<3;i++){
+ const [right,left,up,down,front,back]=orientations[i]
+ orientations.push([front,back,up,down,left,right])
 }
 // Standard triggers, OLL and PLL. Start each cycle at its inverse scramble.
 const sequences=[
@@ -84,5 +82,5 @@ export default function Bench({chess,onFinish}){
  {done&&<span className="solve-heart" aria-hidden="true">♥</span>}<div className="tiny-book">≋<br/>≋</div><svg className="tiny-cube" viewBox="-18 -18 36 36">{frames[done?frames.length-1:Math.floor(elapsed*(frames.length-1)/duration)].map(({p,n,color},i)=>{
  const j=n.indexOf(1),a=(j+1)%3,b=(j+2)%3
  const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=p.slice();q[j]=1.5;q[a]+=u*.49;q[b]+=v*.49;return [(q[0]-q[2])*5,(q[0]+q[2])*2.5-q[1]*5].join(',')}).join(' ')
- return <polygon key={i} points={points} fill={palette[color]} stroke="#191826" strokeWidth=".6"/>})}</svg></>
+ return <polygon key={i} data-face={"RUF"[j]} points={points} fill={palette[color]} stroke="#191826" strokeWidth=".6"/>})}</svg></>
 }

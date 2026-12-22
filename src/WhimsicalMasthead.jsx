@@ -289,11 +289,57 @@ const treatNames=['Tong Tong tteokbokki','LA galbi on rice','Japanese strawberry
 function PinkDuck({scene}){
  return <span className="meadow-shared-ducky" data-play={scene}><span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span></span>;
 }
-function RainPlay(){return <div className="meadow-rain-props" aria-hidden="true"><span className="rain-puddle"><i/><i/><i/><i/></span></div>}
-export function SheepProcession({effects=[]}){
- const m=useMeadowWeather(),rain=m.condition==='rain';
+// Takeoff time, flight duration, peak height, and lateral landing offset.
+const jumps=[[1100,410,9,-4],[1990,560,17,3],[3900,340,6,6],[4570,410,10,0],[6360,690,22,-7],[8920,500,14,-1],[9790,380,8,5],[11600,570,17,1],[13800,370,7,-6],[14430,340,6,-2],[15310,650,21,6],[17780,460,11,2],[19600,540,15,0]]
+function RainPlay({active}){
+ const pool=useRef(null)
+ React.useLayoutEffect(()=>{
+   if(!active)return
+   const rig=pool.current.closest('.ti-puppy-meadow').querySelector('.meadow-dog-snow .dog-rig')
+   const frames=[]
+   let last=0
+   for(const [start,duration,height,x] of jumps){
+     const pose=(t,dx,y,sy=1)=>frames.push({offset:t/21500,transform:'translate('+dx+'px,'+y+'px) scale('+(2-sy)+','+sy+')'})
+     pose(start-240,last,0);pose(start-95,last,0,.935)
+     for(let i=0;i<=18;i++){
+       const f=i/18
+       pose(start+duration*f,last+(x-last)*f,-4*height*f*(1-f))
+     }
+     pose(start+duration+75,x,0,.92);pose(start+duration+280,x,0)
+     last=x
+   }
+   const motion=rig.animate(frames,{duration:21500,fill:'both'})
+   return()=>motion.cancel()
+ },[active])
+ return <div className="meadow-rain-props" aria-hidden="true"><span ref={pool} className="rain-puddle">
+ {active&&jumps.map(([t,d,h,x])=><span className="splash-hit" key={t} style={{'--hit':(t+d)+'ms','--splash':(-h-4)+'px',left:'calc(50% + '+x+'px)'}}><i/><i/><i/><i/></span>)}
+ </span></div>
+}
+
+function AppleTree(){
+ return <svg viewBox="0 0 168 164" className="apple-tree" aria-hidden="true">
+ <defs><g id="ripe-apple"><path fill="#b7342a" stroke="#712c22" strokeWidth="1.4" d="M0 -5C-11 -11 -10 9 -2 7Q0 6 2 7C10 9 11 -11 0 -5Z"/><path d="M0 -4L-1 -10" stroke="#63432b" strokeWidth="2"/><path fill="#607331" d="M0 -7Q2 -14 8 -11Q6 -6 0 -7"/><circle cx="-4" cy="-2" r="1.6" fill="#ffd6a5"/></g></defs>
+ <path d="M70 158Q82 128 78 94L46 53 81 81 97 38 91 89 128 61 93 105Q88 136 99 158" fill="#845033" stroke="#563923" strokeWidth="3"/>
+ <path d="M23 78C-6 64 12 30 35 33Q41 5 69 14Q95 -4 117 20Q151 14 149 48C177 69 145 102 122 90Q104 108 82 92Q48 105 23 78" fill="#aa622e" stroke="#784429" strokeWidth="3"/>
+ {[[42,52,28],[71,40,29],[112,44,30],[135,59,18],[83,70,25],[34,70,19]].map(([x,y,r],i)=><circle key={x} cx={x} cy={y} r={r} fill={['#dc9033','#e7a745','#d98932'][i%3]}/>)}
+ {[[43,43],[103,30],[123,57],[81,64],[23,65],[70,33]].map(([x,y])=><use key={x} href="#ripe-apple" x={x} y={y}/>)}
+ <path d="M68 148Q84 120 100 148" fill="none" stroke="#754327" strokeWidth="4"/>
+ {[-1,1,-1,1].map((side,i)=><g key={i} transform={'translate('+(84+side*18)+' 85)'}><use href="#ripe-apple" className="pick-fruit" style={{'--wait':(3+i*6)+'s','--dx':(-side*(i<2?10:15))+'px','--dy':(i<2?64:57)+'px'}}/></g>)}
+ <path d="M62 146H106L101 161H67Z" fill="#d09350" stroke="#724323" strokeWidth="2"/><path d="M64 151H104M66 156H102" stroke="#89572d" strokeWidth="2"/>
+ </svg>
+}
+
+export function SheepProcession(){
+ const m=useMeadowWeather(),[expanded,show]=useState(true)
+ return <div className="meadow-wrap">
+  {expanded&&<PuppyScene m={m}/>}
+  <div className="park-controls"><MeadowControls m={m}/><button type="button" aria-expanded={expanded} onClick={()=>show(v=>!v)}>{expanded?'Hide Puppies':'Show Puppies'}</button></div>
+ </div>
+}
+function PuppyScene({m}){
+ const rain=m.condition==='rain'
  const pair=(name, duration=7000,x=[.34,.44])=>({name,x,duration,walk:950});
- const scenes=[pair(rain?'rainplay':'run',rain?21500:9000,[.25,.34]),pair('hug'),pair('squish',8500),pair('catch',7500),pair('balance',8500),pair(m.frozen?'ice':'ducks',m.frozen?10500:8000,m.frozen?[.78,.88]:[.57,.64]),pair(m.frozen?'build':'fish',9000,[.55,.64]),pair(m.flowers?'gift':'breeze'),pair(rain?'rainhold':'sun',rain?14000:8000),pair('breeze',6500),pair('carry'),pair('bench'),m.condition==='snow'?pair('camp',16500):pair('rest',14000),pair('chess',23000),pair('rest',13000),pair('readcube',17300),pair('rest',12000)];
+ const scenes=[pair(rain?'rainplay':'run',rain?21500:9000,[.25,.34]),pair('hug'),pair('squish',8500),pair('catch',7500),pair('balance',8500),pair(m.frozen?'ice':'ducks',m.frozen?10500:8000,m.frozen?[.78,.88]:[.57,.64]),pair(m.frozen?'build':'fish',9000,[.55,.64]),pair(m.flowers?'gift':'breeze'),pair(rain?'rainhold':'sun',rain?14000:8000),m.season==='fall'&&!m.frozen?pair('apples',30000):pair('breeze',6500),pair('carry'),pair('bench'),m.condition==='snow'?pair('camp',16500):pair('rest',14000),pair('chess',23000),pair('rest',13000),pair('readcube',17300),pair('rest',12000)];
  const [transfer,stage]=useState(null),[pushie,hugToy]=useState(false)
  const lastIce=useRef(m.frozen),cancelTrip=useRef(()=>{})
  const [nap,sleep]=useState(false)
@@ -317,11 +363,28 @@ export function SheepProcession({effects=[]}){
  const tea=kind===4&&serving>=treatNames.length
  const treatName=tea?'Starbucks Medicine Ball tea and a temperature check':treatNames[kind]
  useEffect(()=>{if(!pushie)return;const t=setTimeout(()=>hugToy(false),16200);return()=>clearTimeout(t)},[pushie])
- useEffect(()=>{if(nap||pushie||transfer||reduced||treat)return;const timer=setTimeout(()=>setIndex(v=>(v+1)%scenes.length),scenes[index].duration);return()=>clearTimeout(timer)},[index,treat,reduced,nap,rain,m.condition,pushie,transfer]);
- useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(treat==='approach'?'eat':null),treat==='approach'?1300:[6400,6500,11600,14000,21000][kind]);return()=>clearTimeout(timer)},[treat,kind]);
+ const [snack,serve]=useState(null),nextSnack=React.useRef('Pig Ear')
+ const untilSnack=useRef(3),automatic=useRef(false)
+ const duration=scenes[index].duration
+ useEffect(()=>{
+   if(nap||pushie||transfer||reduced||treat)return
+   const timer=setTimeout(()=>{
+     if(!snack&&--untilSnack.current<=0){
+       untilSnack.current=3+Math.floor(Math.random()*4)
+       automatic.current=true
+       setServing(v=>(v+1)%(2*treatNames.length))
+       setTreat('approach')
+     }else setIndex(v=>(v+1)%scenes.length)
+   },duration)
+   return()=>clearTimeout(timer)
+ },[index,treat,reduced,nap,rain,m.condition,pushie,transfer,snack,duration])
+ useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>{
+   if(treat==='approach'){setTreat('eat');return}
+   if(automatic.current)setIndex(v=>(v+1)%scenes.length)
+   setTreat(null)
+ },treat==='approach'?1300:[6400,6500,11600,14000,21000][kind]);return()=>clearTimeout(timer)},[treat,kind]);
  const current=nap?{name:'nap'}:transfer?pair('handoff'):pushie?pair('pushie',16200,[.33,.52]):treat?{name:treat,x:[.43,.57],walk:850}:reduced?{name:rain?'rainplay':'rest',x:[.39,.49],walk:0}:scenes[index];
  const tucked=nap||current.name==='camp'
- const [snack,serve]=useState(null),nextSnack=React.useRef('Pig Ear')
  useEffect(()=>{
   if(!snack)return
   const end=setTimeout(()=>serve(null),15000)
@@ -342,10 +405,10 @@ export function SheepProcession({effects=[]}){
  const activity=cleaning&&current.name==='rest'?'Cleanup':treat?['Rice Cakes','Galbi','Sandos','COATI',tea?'Hot Tea':'Coffee'][kind]:({
    nap:'Nap Time',camp:'Cocoa',handoff:'Betta Move',pushie:'Plushie',rainhold:'Warm Up',chess:'Chess',readcube:'Cube Solve',
    run:'Running',carry:'Duck Walk',squish:'Squishy Duck',catch:'Catch',balance:'Balance',gift:'Sunflower',hug:'Hug',
-   rest:'Resting',bench:'Bench',build:'Snowman',ducks:'Feed Ducks',ice:'Ice Watch',fish:'Fish Watch',sun:'Sky Watch',breeze:'Breeze',rainplay:'Splash'
+   apples:'Apples',rest:'Resting',bench:'Bench',build:'Snowman',ducks:'Feed Ducks',ice:'Ice Watch',fish:'Fish Watch',sun:'Sky Watch',breeze:'Breeze',rainplay:'Splash'
  })[current.name]
- const status={pushie:'Three squeezes, a cheek kiss and two pats. The toy says i love you once more.',handoff:m.frozen?'Bringing the bettas to their warm bowl':'Returning the bettas to open water',rainhold:'Howie asks to warm up inside the white puppy’s coat',chess:'Bench chess · open game',readcube:'E-reader and nine-second cube solve',run:'Two puppies running together',carry:'The white puppy carries her pink squishy duck',squish:'The puppies squeeze the pink duck together',catch:'The puppies toss and catch their pink duck',balance:'The puppies balance their pink duck on each other’s heads and laugh',gift:'The apricot puppy picks a flower for the white puppy',hug:'The puppies hug',rest:'The puppies rest together',approach:'The puppies approach their '+treatName,eat:'The puppies share '+treatName,bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks from the shore',ice:'The puppies turn to watch a shooting star over the frozen pond',fish:'The puppies watch the betta fish swim',sun:'The puppies point at the sky',breeze:'The puppies shiver in the breeze',rainplay:'The apricot puppy holds a large green leaf over the white puppy as she splashes in a puddle'}[current.name];
- return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-tea={tea&&treat==="eat"} data-transfer={transfer} data-feeder={feeder} data-mate={solved&&current.name==="chess"} data-solved={solved&&current.name==='readcube'} data-snack={treat==='eat'?kind:-1} data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} style={{'--twilight-depth':m.twilightDepth}} role="region" aria-label="Animated Maltese meadow">
+ const status={apples:'Picking apples together and filling the basket',pushie:'Three squeezes, a cheek kiss and two pats. The toy says i love you once more.',handoff:m.frozen?'Bringing the bettas to their warm bowl':'Returning the bettas to open water',rainhold:'Howie asks to warm up inside the white puppy’s coat',chess:'Bench chess · open game',readcube:'E-reader and nine-second cube solve',run:'Two puppies running together',carry:'The white puppy carries her pink squishy duck',squish:'The puppies squeeze the pink duck together',catch:'The puppies toss and catch their pink duck',balance:'The puppies balance their pink duck on each other’s heads and laugh',gift:'The apricot puppy picks a flower for the white puppy',hug:'The puppies hug',rest:'The puppies rest together',approach:'The puppies approach their '+treatName,eat:'The puppies share '+treatName,bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks from the shore',ice:'The puppies turn to watch a shooting star over the frozen pond',fish:'The puppies watch the betta fish swim',sun:'The puppies point at the sky',breeze:'The puppies shiver in the breeze',rainplay:'The apricot puppy holds a large green leaf over the white puppy as she splashes in a puddle'}[current.name];
+ return <div className="ti-puppy-meadow" data-tea={tea&&treat==="eat"} data-transfer={transfer} data-feeder={feeder} data-mate={solved&&current.name==="chess"} data-solved={solved&&current.name==='readcube'} data-snack={treat==='eat'?kind:-1} data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} style={{'--twilight-depth':m.twilightDepth}} role="region" aria-label="Animated Maltese meadow">
   {solved&&current.name==='chess'&&<span className="mate-heart" aria-hidden="true">♥</span>}
   {current.name==='ice'&&<div className="ice-sky" aria-hidden="true"><i/><b/></div>}
   <MeadowBackdrop transfer={transfer} m={m} scene={current.name}/>
@@ -353,13 +416,13 @@ export function SheepProcession({effects=[]}){
   {tucked?<TuckedIn nap={nap}/>:<div className="meadow-actors" aria-label={status}>{['snow','honey'].map((variant,i)=><MaltesePuppet key={variant} frozen={m.frozen} winter={m.frozen||m.season==='winter'} fall={m.season==='fall'} summer={m.season==='summer'} rain={rain} variant={variant} scene={['chess','readcube'].includes(current.name)?'bench':current.name} x={current.x[i]} walk={current.walk}/>)}</div>}
   {['chess','readcube'].includes(current.name)&&<Bench onFinish={finish} key={current.name} chess={current.name==='chess'}/>}
   {['squish','catch','balance'].includes(current.name)&&<PinkDuck scene={current.name}/>}
-  {rain&&!m.frozen&&<span className="pool-still"/>}{['rainplay','rainhold'].includes(current.name)&&<RainPlay/>}
+  {rain&&!m.frozen&&<span className="pool-still"/>}{['rainplay','rainhold'].includes(current.name)&&<RainPlay active={!reduced&&current.name==='rainplay'}/>}{current.name==='apples'&&<AppleTree/>}
   {current.name==='hug'&&<span className="meadow-love" aria-hidden="true">♥</span>}
   {treat==='eat'&&<div className="snack-stage"><Picnic tea={tea} kind={kind} label={treatName}/></div>}
-  <div className="meadow-tools"><button aria-label={treat?'Sharing '+treatName:'Give a treat'} type="button" onClick={()=>{setServing(v=>(v+1)%(2*treatNames.length));setTreat(reduced?'eat':'approach')}} disabled={nap||pushie||!!transfer||!!treat||!!snack}><span className="tool-long">{treat?'Sharing…':'Give a treat'}</span><span className="tool-short">Treat</span></button><button type="button" onClick={()=>{if(pushie){hugToy(false);return}if(transfer){cancelTrip.current();stage(null);return}setTreat(null);setIndex(v=>(v+1)%scenes.length)}} disabled={nap||reduced} className="next-activity" aria-label="Next activity" aria-describedby="meadow-now"><span className="tool-long">Next Activity</span><span className="tool-short">Next</span><small id="meadow-now">{activity}</small></button><button type="button" aria-label="Give Howie a Treat" disabled={pushie||!!transfer||tucked||!!snack||!!treat||current.name==='rainhold'} onClick={giveHowie}><span className="tool-long">{snack||'Give Howie a Treat'}</span><span className="tool-short">Howie</span></button>
+  <div className="meadow-tools"><button aria-label={treat?'Sharing '+treatName:'Give a treat'} type="button" onClick={()=>{automatic.current=false;setServing(v=>(v+1)%(2*treatNames.length));setTreat(reduced?'eat':'approach')}} disabled={nap||pushie||!!transfer||!!treat||!!snack}><span className="tool-long">{treat?'Sharing…':'Give a treat'}</span><span className="tool-short">Treat</span></button><button type="button" onClick={()=>{if(pushie){hugToy(false);return}if(transfer){cancelTrip.current();stage(null);return}setTreat(null);setIndex(v=>(v+1)%scenes.length)}} disabled={nap||reduced} className="next-activity" aria-label="Next activity" aria-describedby="meadow-now"><span className="tool-long">Next Activity</span><span className="tool-short">Next</span><small id="meadow-now">{activity}</small></button><button type="button" aria-label="Give Howie a Treat" disabled={pushie||!!transfer||tucked||!!snack||!!treat||current.name==='rainhold'} onClick={giveHowie}><span className="tool-long">{snack||'Give Howie a Treat'}</span><span className="tool-short">Howie</span></button>
   <label className="nap-switch"><input type="checkbox" checked={nap} onChange={e=>{setTreat(null);serve(null);hugToy(false);sleep(e.target.checked);if(!e.target.checked)setIndex(0)}}/>Nap Time</label>
   <button type="button" aria-pressed={pushie} disabled={nap||!!transfer||!!snack||!!treat} onClick={()=>hugToy(v=>!v)}>Plushie</button></div>
- </div><MeadowControls m={m}/></div>;
+ </div>;
 }
 
 export function Snowfall(){

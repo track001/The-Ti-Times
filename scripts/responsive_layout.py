@@ -1046,6 +1046,10 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".howie")).to_be_visible()
         expect(field.locator(".park-portrait")).to_have_count(2)
         assert field.locator(".dog-eye").evaluate_all("es=>es.length===4&&es.every(e=>getComputedStyle(e).width===getComputedStyle(e).height)")
+        p.get_by_role("button",name="Hide Puppies").tap()
+        expect(field).to_have_count(0)
+        p.get_by_role("button",name="Show Puppies").tap()
+        expect(field).to_be_visible()
         p.locator(".meadow-settings summary").first.tap()
         season=p.locator(".meadow-config select").nth(0)
         weather=p.locator(".meadow-config select").nth(1)
@@ -1093,6 +1097,10 @@ def check_meadow_phone(browser,url,width):
                 clock=field.locator(".cube-clock")
                 expect(clock).to_be_visible()
                 expect(clock).to_have_attribute("data-finished","true",timeout=13500)
+                assert field.locator(".tiny-cube").evaluate("""e=>['R','U','F'].every(f=>{
+                    const tiles=[...e.querySelectorAll('[data-face="'+f+'"]')]
+                    return tiles.length===9&&tiles.every(t=>t.getAttribute("fill")===tiles[0].getAttribute("fill"))&&(f!=='U'||tiles[0].getAttribute("fill")==='#ffe64a')
+                })""")
                 stamp=clock.inner_text()
                 assert 9<float(stamp.split()[0])<10,stamp
                 expect(field).to_have_attribute("data-solved","true")
@@ -1127,6 +1135,11 @@ def check_meadow_phone(browser,url,width):
                 skip.tap()
         assert len(seen)>=15,seen
         season.select_option("fall")
+        for _ in range(17):
+            if field.get_attribute("data-scene")=="apples":break
+            skip.tap()
+        expect(field.locator(".pick-fruit")).to_have_count(4)
+        skip.tap()
         for kind in range(5):
             field.locator(".meadow-tools button").first.tap()
             expect(field.locator(".picnic")).to_be_visible()
@@ -1200,6 +1213,18 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".paw-pool")).to_be_visible()
         expect(field.locator(".howie-coat")).to_have_attribute("data-rain","true")
         expect(field.locator(".rain-puddle")).to_be_visible()
+        expect(field.locator(".splash-hit")).to_have_count(13)
+        for ms in [1510,2550,7050,18360]:
+            field.evaluate("(e,ms)=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=ms})",ms)
+            p.wait_for_timeout(70)
+            assert field.evaluate("""e=>{
+                const pool=e.querySelector('.rain-puddle').getBoundingClientRect()
+                return [...e.querySelectorAll('.meadow-dog-snow .plush-foot')].every(foot=>{
+                    const b=foot.getBoundingClientRect()
+                    return b.bottom>=pool.top-1 && b.bottom<=pool.bottom+1 && b.x+b.width/2>pool.left && b.x+b.width/2<pool.right
+                })
+            }"""),("puddle contact",ms)
+        field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")
         expect(field.locator(".fish-water")).to_have_css("overflow","hidden")
         for _ in range(8):
             skip.tap()
@@ -1250,6 +1275,13 @@ def check_meadow_phone(browser,url,width):
         for ms in [2550,4750,6950]:
             pose(ms,".toy-speech:not(.toy-reply)")
         pose(7000,".whistling")
+        assert field.evaluate("""e=>{
+            const pond=e.querySelector('.meadow-pond').getBoundingClientRect()
+            return [...e.querySelectorAll('.meadow-dog-honey .plush-foot')].every(foot=>{
+                const box=foot.getBoundingClientRect()
+                return box.bottom<=pond.top || box.right<=pond.left
+            })
+        }""")
         assert field.locator(".meadow-dog-honey .dog-face").evaluate("e=>getComputedStyle(e).opacity==='0'")
         pose(9200,".toy-tears")
         pose(12200,".cheek-kiss")
