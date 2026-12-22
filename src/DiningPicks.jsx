@@ -1,3 +1,4 @@
+import OmakaseJournal from './OmakaseJournal.jsx';
 import React from 'react';
 import {DINING_CHECKED,DINING_REGIONS,DINING_LABELS,weeklyDiningPicks,currentDiningOffers} from './diningPicks.js';
 import './diningPicks.css';
@@ -43,6 +44,7 @@ function DiningCard({pick,saved,toggle,result,checked,shared=false,blocked=false
   </details>;
 }
 export default function DiningPicks({wishlist,children}) {
+  const [view,setView]=React.useState('picks');
   const weekly=weeklyDiningPicks();
   const calendar=useDiningCalendar(weekly);
   return <section className="dining-page">
@@ -50,12 +52,14 @@ export default function DiningPicks({wishlist,children}) {
     <p className="dining-intro muted">Six date-night picks, refreshed every Monday.</p>
     {children}
     <WishlistStatus wishlist={wishlist}/>
+    {wishlist.shared&&<div className="dining-actions" style={{margin:'12px 0'}}><button type="button" aria-pressed={view==='picks'} onClick={()=>setView('picks')}>Weekly picks</button><button type="button" aria-pressed={view==='omakase'} onClick={()=>setView('omakase')}>Omakase we tried</button></div>}{wishlist.shared&&view==='omakase'?<OmakaseJournal/>:<>
     <DiningCalendarControls calendar={calendar}/>
     {DINING_REGIONS.map(region=><section className="dining-region" key={region}>
       <h3 className="dining-region-heading">{region}</h3>
       <div className="dining-grid">{weekly.filter(p=>p.region===region).map(p=><DiningCard key={p.name} pick={p} saved={wishlist.saved} toggle={wishlist.toggle} shared={wishlist.shared} blocked={wishlist.blocked} pending={wishlist.pending} result={calendar.results[p.name]} checked={calendar.checked}/>)}</div>
     </section>)}
     <p className="dining-source-note muted">Menus and offers checked {DINING_CHECKED}. Prices, seasonal dishes, hours, and promotions may change, especially on holidays. Confirm with the restaurant before visiting.</p>
+    </>}
   </section>;
 }
 
