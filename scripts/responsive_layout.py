@@ -1146,7 +1146,15 @@ def check_meadow_phone(browser,url,width):
                 field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")
             skip.tap()
         weather.select_option("rain")
-        expect(field.locator(".rain-leaf")).to_be_visible()
+        expect(field.locator(".meadow-dog-honey .dog-rig .rain-leaf")).to_be_visible()
+        expect(field.locator(".dog-head .clear-hood")).to_have_count(2)
+        expect(field.locator(".dog-rig svg.raincoat")).to_have_count(2)
+        for _ in range(5):
+            assert field.locator(".meadow-dog").evaluate_all("""dogs=>dogs.every(d=>{
+              const rect=s=>d.querySelector(s).getBoundingClientRect(),b=rect('.park-body'),c=rect('.raincoat'),h=rect('.clear-hood')
+              return Math.abs(b.left+b.right-c.left-c.right)<4&&c.bottom<=b.bottom+3&&h.bottom>c.top
+            })""")
+            p.wait_for_timeout(125)
         expect(field.locator(".paw-pool")).to_be_visible()
         expect(field.locator(".howie-coat")).to_have_attribute("data-rain","true")
         expect(field.locator(".rain-puddle")).to_be_visible()

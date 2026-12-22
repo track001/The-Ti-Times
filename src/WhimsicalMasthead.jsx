@@ -99,6 +99,25 @@ const meadowScenes=[
  {name:'run',x:[.69,.79],duration:18000,walk:15000},
  {name:'rest',x:[.39,.49],duration:24000,walk:2500}
 ];
+function RainShell({hood=false}){
+ return hood?<svg className="clear-hood" viewBox="0 0 100 74" fill="#b7deff" stroke="#75b3de" strokeWidth="3" strokeLinejoin="round">
+ <path fillRule="evenodd" fillOpacity=".45" d="M7 58Q-4 44 6 18Q10 -2 32 6Q49 1 69 6Q94 -4 96 25Q105 56 84 63L52 69L14 63ZM19 53Q13 19 48 19Q84 18 81 53L52 61Z"/>
+ <path d="M12 30Q14 16 27 13M87 24L89 30" stroke="white" strokeLinecap="round" fill="none" strokeWidth="2"/>
+ </svg>:<svg className="raincoat" viewBox="0 0 80 48" fill="#bde3fb" stroke="#71abd4" strokeWidth="2.8" strokeLinejoin="round">
+ <path fillOpacity=".54" d="M10 6L40 1L69 6Q76 20 73 42Q50 47 40 42Q29 47 6 42Q4 21 10 6Z"/>
+ <path d="M40 4V42M11 32L10 38" strokeLinecap="round" fill="none"/>
+ {[12,23,34].map(y=><circle key={y} cx="40" cy={y} r="1.8" fill="#f7ffff" strokeWidth="1"/>)}
+ </svg>
+}
+function LeafUmbrella(){
+ return <svg className="rain-leaf" viewBox="0 0 160 128" fill="none" stroke="#233f22" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+ <path d="M130 125L146 34" strokeWidth="8"/><path d="M130 125L146 34" strokeWidth="4" stroke="#608546"/>
+ <path d="M155 47Q143 10 111 9Q60 -6 32 18Q16 26 4 53Q36 46 58 54Q65 40 73 56Q123 65 155 47Z" fill="#568445"/>
+ <path d="M144 44Q105 21 22 44M110 32L87 16M90 31L70 45M123 35L105 51" stroke="#385f32" strokeWidth="2"/>
+ <path d="M41 20Q62 8 77 12" stroke="#99bc69" strokeWidth="4"/>
+ <ellipse cx="92" cy="15" rx="6" ry="4" fill="#d6f4ce" stroke="#acc990" strokeWidth="1.5"/>
+ </svg>
+}
 function Crossbody({white}){
  const color=white?'#ead0a1':'#fff'
  return <svg className="buddy-bag" viewBox="0 0 88 104" fill={color} stroke="#191414" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
@@ -189,14 +208,15 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
    <span className="dog-back-leg dog-leg-left"/><span className="dog-back-leg dog-leg-right"/>
    <ParkBody white={variant==='snow'}/>
    <span className="dog-front-leg dog-arm-left"/><span className="dog-front-leg dog-arm-right"/>
-   <span className="dog-collar"><i/></span>{rain&&<span className="raincoat"><i/><b/><em/></span>}
+   <span className="dog-collar"><i/></span>{rain&&<RainShell/>}
+   {variant==='honey'&&['rainplay','rainhold'].includes(scene)&&<LeafUmbrella/>}
    {variant==='snow'&&['carry','run'].includes(scene)&&<span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span>}
    {summer&&!rain&&<span className="dog-summer-visor"/>}{scene==='icecream'&&<span className="dog-icecream"><i/><b/></span>}
    {variant==='honey'&&scene==='gift'&&<span className="dog-flower"><i/><b/></span>}
    <Crossbody white={variant==="snow"}/>
    <span className="dog-head">
     <ParkPortrait white={variant==='snow'}/>{(winter||fall)&&!rain&&<span className="dog-winter-scarf"/>}
-    {winter&&!rain&&<span className="dog-beanie"/>}{rain&&variant==='snow'&&<span className="rain-hood"/>}
+    {winter&&!rain&&<span className="dog-beanie"/>}{rain&&<RainShell hood/>}
     <span className="dog-face">
     {variant==='honey'&&scene==='eat'&&<><i className="cream-dot"/><i className="wipe-tissue"/></>}
     {variant==='snow'&&scene==='gift'&&<i className="kiss-mark">♥</i>}
@@ -212,7 +232,7 @@ const treatNames=['Tong Tong tteokbokki','LA galbi on rice','Japanese strawberry
 function PinkDuck({scene}){
  return <span className="meadow-shared-ducky" data-play={scene}><span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span></span>;
 }
-function RainPlay(){return <div className="meadow-rain-props" aria-hidden="true"><span className="rain-leaf"><i/><b/></span><span className="rain-puddle"><i/><i/><i/><i/></span></div>}
+function RainPlay(){return <div className="meadow-rain-props" aria-hidden="true"><span className="rain-puddle"><i/><i/><i/><i/></span></div>}
 export function SheepProcession({effects=[]}){
  const m=useMeadowWeather(),rain=m.condition==='rain';
  const pair=(name, duration=7000,x=[.34,.44])=>({name,x,duration,walk:950});
