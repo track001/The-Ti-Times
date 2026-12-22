@@ -1,3 +1,4 @@
+import {accountStorage,getAccountSnapshot,subscribeAccount} from './accountStorage.js';
 import ExportShelf from './toolbelt/ExportShelf.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import {Wrench,FileText,FilePenLine,FileStack,ScanText,Image,FileDiff,KeyRound,Braces,BookOpen,Calculator,Briefcase,Utensils,QrCode,Newspaper,Code2,Sigma} from 'lucide-react';
@@ -32,10 +33,11 @@ const searchable=t=>[t[1],t[2],t[5],t[6]].join(' ').toLowerCase();
 export default function Toolbelt(props){
  const fromPush=new URLSearchParams(window.location.search).get('jobwatch')==='1';
  const [open,O]=useState(fromPush),[selected,S]=useState(fromPush?'jobs':null),[query,Q]=useState('');
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const favKey='ti-toolbelt-favorites-v1';let favs=[];try{favs=JSON.parse(accountStorage.getItem(favKey)||'[]');if(!Array.isArray(favs))favs=[]}catch{}const [filter,F]=useState(''),[favNotice,N]=useState('');const favorite=async id=>N(await accountStorage.setItem(favKey,JSON.stringify(favs.includes(id)?favs.filter(v=>v!==id):[...favs,id]))?'Favorites updated.':'Could not save favorite.');
  const root=useRef(null),heading=useRef(null),searchInput=useRef(null),lastTool=useRef(null),navigate=useRef(fromPush);
  function clearPushLink(){const url=new URL(window.location.href);if(url.searchParams.has('jobwatch')){url.searchParams.delete('jobwatch');window.history.replaceState(null,'',url.href)}}
  const active=tools.find(t=>t[0]===selected),terms=searchTerms(query);
- const matches=tools.filter(t=>terms.every(term=>searchable(t).includes(term))),Active=active?.[4];
+ const matches=tools.filter(t=>(!filter||t[5]===filter)&&terms.every(term=>searchable(t).includes(term))),Active=active?.[4];
  function choose(id){clearPushLink();lastTool.current=id;navigate.current=true;S(id)}
  function allTools(){clearPushLink();navigate.current=true;S(null)}
  function clearSearch(){Q('');searchInput.current?.focus()}
@@ -53,15 +55,15 @@ export default function Toolbelt(props){
    </div>
    {open&&<div className="tb-content">{!active?<>
      <div className="tb-search"><label className="tb-field">Find a tool<input ref={searchInput} type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Try sign PDF, QR code, scan text, or recipes" /></label>{query&&<button type="button" onClick={clearSearch} aria-label="Clear tool search">Clear</button>}</div>
-     {query.trim()&&<p className="tb-small" role="status">{matches.length} matching {matches.length===1?'tool':'tools'}</p>}
+     <label className="tb-field">Category<select value={filter} onChange={e=>F(e.target.value)}><option value="">All categories</option>{groups.map(g=><option key={g}>{g}</option>)}</select></label>{auth.state==='signed-in'&&favs.length>0&&<section className="tb-group" style={{'--tool-color':'#f0cd85'}}><h3>Favorites</h3><div className="tb-tool-grid">{matches.filter(t=>favs.includes(t[0])).map(([id,title,description,Icon])=><button key={id} type="button" className="tb-tool" onClick={()=>choose(id)}><Icon size={21}/><span className="tb-tool-copy"><strong>{title}</strong><small>{description}</small></span></button>)}</div></section>}{query.trim()&&<p className="tb-small" role="status">{matches.length} matching {matches.length===1?'tool':'tools'}</p>}
      {groups.filter(group=>matches.some(t=>t[5]===group)).map(group=><section key={group} className="tb-group" style={{'--tool-color':palette[group]}}>
        <h3>{group}</h3>
        <div className="tb-tool-grid">{matches.filter(t=>t[5]===group).map(([id,title,description,Icon])=><button type="button" key={id} data-tool-id={id} onClick={()=>choose(id)} className="tb-tool"><Icon size={21} aria-hidden="true"/><span className="tb-tool-copy"><strong>{title}</strong><small>{description}</small></span></button>)}</div>
      </section>)}
-     {!matches.length&&<p className="tb-muted">No tools match. Try a file type, task, or shorter search.</p>}
-     {props.openStreaming&&(!terms.length||terms.some(word=>/^(iptv|tv|television|stream|streaming|live|netflix|hulu|youtube|prime)$/.test(word)))&&<button className="tb-streaming-shortcut" type="button" onClick={props.openStreaming}>Live television is in Streaming</button>}
+     {!matches.length&&<p className="tb-muted">No exact match. Try a shorter task or choose a suggested tool below.</p>}
+     {!matches.length&&terms.length>0&&<div className="tb-group"><h3>Suggested tools</h3>{tools.map(t=>[t,terms.filter(word=>searchable(t).includes(word)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([t])=><button key={t[0]} onClick={()=>choose(t[0])}>{t[1]}</button>)}<p className="tb-muted">External options: <a href="https://www.overleaf.com/" target="_blank" rel="noreferrer">Overleaf (LaTeX)</a> · <a href="https://www.photopea.com/" target="_blank" rel="noreferrer">Photopea (image editing)</a> · <a href="https://tools.pdf24.org/" target="_blank" rel="noreferrer">PDF24 (PDF utilities)</a>. Review their privacy and pricing before uploading files.</p></div>}{props.openStreaming&&(!terms.length||terms.some(word=>/^(iptv|tv|television|stream|streaming|live|netflix|hulu|youtube|prime)$/.test(word)))&&<button className="tb-streaming-shortcut" type="button" onClick={props.openStreaming}>Live television is in Streaming</button>}
    </>:<div className="tb-workspace" key={selected}>
-     <div className="tb-head tb-workspace-head"><div><h3 ref={heading} tabIndex={-1}>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><button type="button" onClick={allTools}>All tools</button></div>
+     <div className="tb-head tb-workspace-head"><div><h3 ref={heading} tabIndex={-1}>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><div className="tb-actions">{auth.state==='signed-in'&&<button type="button" aria-pressed={favs.includes(selected)} onClick={()=>favorite(selected)}>{favs.includes(selected)?'Remove favorite':'Save to favorites'}</button>}<button type="button" onClick={allTools}>All tools</button></div><small role="status">{favNotice}</small></div>
      <React.Suspense fallback={<p role="status">Loading tool…</p>}><Active {...props}/></React.Suspense><ExportShelf workspace={selected}/>
    </div>}</div>}
  </section>
