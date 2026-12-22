@@ -1,3 +1,4 @@
+import {competitionDateText,competitionCountdown} from './sharedCompetitions.js';
 import CompetitionReviewNotice from './CompetitionReviewNotice.jsx';
 import SigninNotice from './SigninNotice.jsx';
 import TravelLinkReminder from './TravelLinkReminder.jsx';
@@ -628,8 +629,9 @@ function NewsCard({ item, saved, onSave, deskTopic, onRename }) {
 // ============================================================
 
 function CompetitionCard({ event }) {
+  const start=/^\d{4}-\d{2}-\d{2}$/.test(event.date||"")?event.date:"";
   return (
-    <details className="panel competition-card"><summary style={{cursor:"pointer",padding:"8px 0"}}><strong>{event.name}</strong> · {event.date || "TBA"} · {event.venue || "Venue unverified"}</summary>
+    <details className="panel competition-card"><summary style={{cursor:"pointer",padding:"8px 0"}}><strong>{event.name}</strong> · {start?competitionDateText(start,event.endDate):event.date || "TBA"} · {event.venue || "Venue unverified"}{start&&<small style={{display:"block",color:"#f4d89b",fontWeight:700}}>{competitionCountdown(start,event.endDate)}</small>}<small style={{display:"block",opacity:.8}}>Expand / collapse details</small></summary>
       <div className="card-top">
         <Priority type="timeSensitive" />
 
@@ -1796,4 +1798,3 @@ function AccountPrompt(){
 class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(){return {failed:true}}render(){return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
 function AccountRoot(){const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);return <StartupBoundary key={auth.user?.id||'guest'}><App/><AccountPrompt/></StartupBoundary>}
 const root=createRoot(document.getElementById('root'));root.render(<p role="status" style={{padding:24}}>Loading newspaper and account data…</p>);initializeAccount().finally(()=>root.render(<AccountRoot/>));
-
