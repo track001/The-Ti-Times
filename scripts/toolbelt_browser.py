@@ -35,6 +35,8 @@ def check_toolbelt(browser,url,check_width):
         PushManager.prototype.subscribe=async()=>{window.__fixturePush=true;return fixture};
     })()""")
     cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, PATCH, DELETE, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer, x-upsert"}
+    allow_admin=False
+    progress=[]
     def mock(route):
         r=route.request
         if r.method=="OPTIONS":
@@ -81,6 +83,14 @@ def check_toolbelt(browser,url,check_width):
         elif "/storage/v1/object/ti-toolbelt-pdfs" in r.url and r.method=="DELETE":
             for n in r.post_data_json["prefixes"]: uploaded.pop(n.split("/")[-1])
             route.fulfill(json=[],headers=cors)
+        elif "/rest/v1/rpc/newspaper_can_read_audit_log" in r.url:
+            route.fulfill(json=allow_admin,headers=cors)
+        elif "/rest/v1/rpc/newspaper_" in r.url and "audit" in r.url:
+            route.fulfill(json=[],headers=cors)
+        elif "/rest/v1/paper_feedback" in r.url:
+            if r.method=="POST":
+                progress.append(dict(r.post_data_json,id="note",sender=user["id"],created_at="2026-12-22T02:00:00Z",done=False))
+            route.fulfill(json=progress,headers=cors)
         elif "/rest/v1/rpc/newspaper_account_access" in r.url:
             route.fulfill(json=True,headers=cors)
         elif "/auth/v1/user" in r.url:
@@ -370,6 +380,22 @@ def check_toolbelt(browser,url,check_width):
         page.goto(url+"?jobwatch=1",wait_until="domcontentloaded")
         expect(page.get_by_role("region",name="Toolbelt").get_by_role("heading",name="Job watch",exact=True)).to_be_visible(timeout=20000)
         print("PASS Toolbelt browser file transforms, OCR, QR sharing, online providers, video decoding, stream fallback, and job notification opt-in/deep link",flush=True)
+        expect(page.locator(".audit-nav")).to_have_count(0)
+        allow_admin=True
+        page.goto(url,wait_until="domcontentloaded")
+        page.get_by_role("button",name="Admin/Dev",exact=True).click()
+        room=page.locator(".dev-room")
+        room.get_by_label("Note Category").select_option("Testing")
+        room.get_by_label("Private developer note").fill("Check signed-in controls")
+        room.get_by_role("button",name="Save Note").click()
+        expect(room.get_by_text("Check signed-in controls")).to_be_visible()
+        room.get_by_role("button",name="Design",exact=True).click()
+        expect(room.get_by_text("Check signed-in controls")).to_have_count(0)
+        room.get_by_role("button",name="Feedback",exact=True).click()
+        expect(room.get_by_label("Private developer note")).to_have_count(0)
+        room.get_by_role("button",name="Audit Log",exact=True).click()
+        expect(room.locator(".audit-log")).to_be_visible()
+        print("PASS admin-only tabs, progress note, category filter and audit",flush=True)
     finally:
         context.close()
 

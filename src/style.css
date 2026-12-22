@@ -1779,3 +1779,11 @@ dialog.home-glass{margin:auto 12px 60px auto;width:min(400px,calc(100vw - 24px))
 .home-glass .bill-usage{font-size:13px;line-height:1.4}.bill-usage p{margin:5px 0}.bill-usage a{color:#9ee3e0}
 button.home-pig[data-due=true]{box-shadow:0 0 14px #fac49496;border-color:#ffdca6}
 .rent-nudge{max-width:760px;margin:6px auto 10px;border-radius:15px;padding:10px 14px;background:#182538d4;border:1px solid #f8d9a455;color:#fff3d9;font-size:14px;line-height:1.6}.rent-nudge button{padding:4px 7px;font-size:12px}.rent-nudge button:first-child{float:right}
+.dev-room nav,.dev-room .dev-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+.dev-room nav button,.dev-room .dev-line :is(button,select,input[type=search]){color:var(--tone,#e9e7fc);padding:8px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--tone,#bdc6e6) 38%,transparent);background:#171821d9;font:inherit;max-width:100%}
+.dev-room nav button{font-weight:650}
+.dev-room button[aria-pressed=true]{background:color-mix(in srgb,var(--tone) 17%,#161720);border-color:var(--tone);box-shadow:0 0 12px color-mix(in srgb,var(--tone) 17%,transparent)}
+.dev-room .dev-line input[type=search]{flex:1 1 220px;min-width:0}
+.dev-room textarea{width:100%;min-height:78px;box-sizing:border-box;resize:vertical}
+.dev-room .paper-log{min-width:0}
+.dev-room .audit-role{color:#a7dbff}.dev-room .audit-role[data-unknown=true]{color:#ffac91}

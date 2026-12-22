@@ -1111,11 +1111,18 @@ def check_meadow_phone(browser,url,width):
                     assert field.locator(".sip-wow").evaluate("e=>+getComputedStyle(e).opacity>.85")
                     assert field.locator(".meadow-dog-honey .cream-dot").evaluate("e=>+getComputedStyle(e).opacity>.8")
                     expect(field.locator(".howie")).to_have_attribute("data-action","berry")
+                    field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.currentTime=9600)")
+                    p.wait_for_timeout(80)
+                    assert field.locator(".wipe-tissue").evaluate("e=>+getComputedStyle(e).opacity>.8")
+                    field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.currentTime=12100)")
+                    p.wait_for_timeout(80)
+                    assert field.locator(".cream-dot").evaluate("e=>+getComputedStyle(e).opacity===0")
                     for ms in [8400,12400]:
                         field.evaluate(" (e,ms)=>e.getAnimations({subtree:true}).forEach(a=>a.currentTime=ms)",ms)
                         p.wait_for_timeout(80)
                         assert field.locator(".loose-berry").evaluate("e=>+getComputedStyle(e).opacity>.85")
                 else:
+                    expect(field.locator(".picnic")).to_contain_text("breve latte")
                     expect(field.locator(".snack-stage")).to_have_css("animation-duration","21s")
                 field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")
             skip.tap()

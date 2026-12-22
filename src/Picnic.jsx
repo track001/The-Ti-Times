@@ -17,7 +17,7 @@ function Glass({hot,coffee,him}){return <g>
  </g>
  {coffee&&<path d="M-15 34Q-5 41 0 34T15 34V39Q4 46 0 40T-15 39Z" fill="#fff4dc"/>}
  {hot?<path d="M-19 24H19V31H-19ZM-16 43H16L14 63H-14Z" fill="#825232"/>:<path d="M-18 28H18M1 31L-6 9" stroke="#f1fff6" strokeWidth="3"/>}
- <text y="53" fill={hot?'white':'#402322'} textAnchor="middle" fontSize={coffee?4.9:7} fontWeight="bold">{coffee?(hot?'Irish cream':'Iced vanilla'):'COATI'}</text>{coffee&&<text y="59" textAnchor="middle" fontSize="4.8" fill={hot?'white':'#402322'}>{hot?'breve':'latte'}</text>}
+ <text y="53" fill={hot?'white':'#402322'} textAnchor="middle" fontSize={coffee?4.9:7} fontWeight="bold">{coffee?(hot?'Irish cream':'Iced vanilla'):'COATI'}</text>{coffee&&<text y="59" textAnchor="middle" fontSize="4.8" fill={hot?'white':'#402322'}>{hot?'breve':'breve latte'}</text>}
  </g>}
 export default function Picnic({kind,label}){
  return <svg className="picnic" viewBox="0 0 144 94" role="img" aria-label={label}>

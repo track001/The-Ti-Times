@@ -362,3 +362,16 @@
 [data-scene=rainhold] .dog-arm-right{--fold:54deg}
 @keyframes snug-arms{0%,25%,90%,100%{transform:none}31%,85%{transform:translateY(10px)}36%,78%{transform:translateY(6px) rotate(var(--fold))}}
 @media(max-width:600px){.howie[data-action=warm]{bottom:-5px}}
+.ti-puppy-meadow .sunflower-slope{left:1.5%;width:47%;bottom:78px;transform:rotate(3deg)}
+.ti-puppy-meadow .sunflower-slope i{transform-origin:bottom center}
+.ti-puppy-meadow .wipe-tissue{display:none}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-honey .cream-dot{left:21px;top:35px;width:29px;height:6px;border-radius:48% 46% 60% 35%;background:#602706;box-shadow:inset 3px 1px #fff0cf,4px 2px #713013,-2px 1px #863817;animation:chocolate 14s linear both}
+.cream-dot:after{content:'';position:absolute;right:3px;top:4px;width:4px;height:6px;border-radius:50%;background:#632705;box-shadow:-15px -2px #763219}
+@keyframes chocolate{0%,19%{opacity:0}23%,62%{opacity:1;clip-path:inset(-4px -6px -8px -4px)}68%{opacity:1;clip-path:inset(-4px -6px -8px 48%)}74%,100%{opacity:0;clip-path:inset(-4px -6px -8px 110%)}}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-honey .wipe-tissue{display:block;position:absolute;z-index:12;top:31px;left:24px;width:22px;height:17px;border:1px solid #8099ae;background:linear-gradient(130deg,white 48%,#d7e7f1 50%,#fff 61%);border-radius:3px 1px 5px 2px;animation:wipe-face 14s ease-in-out both}
+.wipe-tissue:before{content:'';position:absolute;top:6px;left:-10px;width:14px;height:12px;border-radius:55%;border:2px solid #493329;background:#fffaf0}
+.wipe-tissue:after{content:'';position:absolute;left:10px;top:7px;width:9px;height:4px;background:#804225;border-radius:50%;animation:stain 14s both}
+@keyframes stain{0%,64%{opacity:0}75%,100%{opacity:.8}}
+@keyframes wipe-face{0%,51%,88%,100%{opacity:0;transform:translate(-55px,25px) rotate(-15deg)}55%,84%{opacity:1;transform:translate(-38px,14px) rotate(-18deg)}61%{opacity:1;transform:translate(-11px,1px) rotate(-12deg)}66%{transform:translate(3px,2px)}69%{transform:translate(-3px,0)}75%{opacity:1;transform:translate(14px,2px) rotate(12deg)}}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .dog-arm-right{z-index:8;transform-origin:top;animation:offer-tissue 14s both}
+@keyframes offer-tissue{0%,50%,88%,100%{transform:none}57%,81%{transform:rotate(-98deg) scaleY(1.6)}65%,75%{transform:rotate(-116deg) scaleY(2.25)}}

@@ -118,7 +118,7 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
     <span className="dog-fluff dog-fluff-left"/><span className="dog-fluff dog-fluff-right"/>
     {winter&&!rain&&<span className="dog-beanie"/>}{rain&&variant==='snow'&&<span className="rain-hood"/>}
     <span className="dog-face">
-    {variant==='honey'&&scene==='eat'&&<i className="cream-dot"/>}
+    {variant==='honey'&&scene==='eat'&&<><i className="cream-dot"/><i className="wipe-tissue"/></>}
     {variant==='snow'&&scene==='gift'&&<i className="kiss-mark">♥</i>}
      <i className="dog-eye dog-eye-left"/><i className="dog-eye dog-eye-right"/>
      <i className="dog-cheek dog-cheek-left"/><i className="dog-cheek dog-cheek-right"/>
@@ -128,7 +128,7 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
   </span>
  </span>
 }
-const treatNames=['Tong Tong tteokbokki','LA galbi on rice','Japanese strawberry sandos','COATI strawberries and cream','Iced vanilla latte and hot Irish cream breve'];
+const treatNames=['Tong Tong tteokbokki','LA galbi on rice','Japanese strawberry sandos','COATI strawberries and cream','Iced vanilla breve latte and hot Irish cream breve'];
 function PinkDuck({scene}){
  return <span className="meadow-shared-ducky" data-play={scene}><span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span></span>;
 }

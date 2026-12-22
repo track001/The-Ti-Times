@@ -122,7 +122,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{if(diningOnly&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has dining-list access only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/paper_competition_reader'&&!(method==='GET'&&path.startsWith('/rest/v1/newspaper_shared_competitions?'))&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has access to shared lists only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -135,7 +135,7 @@ async function request(path,method='GET',body){
 }
 export const accountReady=()=>snapshot.state==='signed-in'&&!!session&&expiry(session.access_token)>Date.now();
 export function requireAccount(){
- if(accountReady()){if(diningOnly){alert('This account has dining-list access only.');return false;}return true;}
+ if(accountReady()){if(diningOnly){alert('This account has access to shared lists only.');return false;}return true;}
  if(snapshot.state==='unavailable'){alert('Account connection unavailable. Please retry or sign in again.');return false}
  if(session){ensureSession().catch(()=>{});alert('Renewing your session. Please try again shortly.');return false}
  window.dispatchEvent(new Event('ti-account-request'));return false;
@@ -317,6 +317,7 @@ export async function deleteToolbeltPDF(name){const owner=toolbeltOwner();if(!/^
 
 export function jobWatchPush(body){return request('/functions/v1/newspaper-job-watch','POST',{...body,newspaper:SITE})}
 
+export const canViewCompetitions=()=>request('/rest/v1/rpc/paper_competition_reader','POST',{});
 export function loadSharedCompetitions(){return request('/rest/v1/newspaper_shared_competitions?select=*&order=event_date.asc.nullslast')}
 export async function createSharedCompetition(row){await request('/rest/v1/newspaper_shared_competitions','POST',row)}
 export async function updateSharedCompetition(id,row,version){
