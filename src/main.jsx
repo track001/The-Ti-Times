@@ -109,6 +109,7 @@ const TABS = [
   { name: 'Space & Aviation', icon: Satellite },
   { name: 'Climbing', icon: Mountain },
   { name: 'Learning', icon: BookOpen },
+  { name: 'Daily Games', icon: Gamepad2 },
   { name: 'Wellbeing', icon: Brain },
   { name: 'Finance', icon: TrendingUp },
   { name: 'Restaurants of the Week', icon: Utensils },
@@ -719,7 +720,30 @@ function ComputerScienceLab(){
  return <><SectionTitle icon={Cpu} title="Computer Science Lab" subtitle="Daily degree refresher · core computing concepts"/><article className="panel learning-panel cs-lab"><div className="eyebrow">{domain} · {index+1} / {CS_LESSONS.length}</div><h2>{name}</h2><label>Browse concepts <select value={index} onChange={e=>choose(Number(e.target.value))}>{CS_LESSONS.map((l,i)=><option key={l[0]} value={i}>{l[0]}</option>)}</select></label><div className="lab-study-grid"><section className="lab-block lab-concept"><h3>Concept summary</h3><p>{concept}</p><svg viewBox="0 0 360 100" width="100%" role="img" aria-label={diagram.join(' to ')} style={{maxWidth:540,display:'block',margin:'12px auto'}}>{diagram.map((d,i)=><g key={i}><rect x={i*120+4} y="23" width="110" height="54" rx="8" fill="#281720" stroke="#d77b91"/>{d.split(' ').reduce((lines,w)=>{if(!lines.length||lines[lines.length-1].length+w.length>16)lines.push(w);else lines[lines.length-1]+=' '+w;return lines},[]).map((line,j)=><text key={j} x={i*120+59} y={45+j*14} textAnchor="middle" fontSize="10" fill="#f2c4d0">{line}</text>)}{i<2&&<path d={`M${i*120+114} 50h10`} stroke="#e8bc69" strokeWidth="2"/>}</g>)}</svg><div className="lab-focus" aria-label="Diagram steps">{diagram.map((label,i)=><button type="button" key={i} aria-pressed={activeStep===i} onClick={()=>setActiveStep(i)}>{label}</button>)}</div><p className="muted" role="status">{diagram[activeStep]}: {activeStep===0?'What information or inputs does this step need?':'How does this step connect to '+diagram[activeStep-1]+'?'}</p></section><section className="lab-block lab-recall"><h3>TL;DR · Three key takeaways</h3><ul>{[b1,b2,b3].map(b=><li key={b}>{displayProse(b)}</li>)}</ul></section><section className="lab-block lab-practice"><h3>Engineering relevance</h3><p>{application}</p></section><section className="lab-block lab-quiz"><h3>Knowledge check</h3><p>{question}</p><div style={{display:'grid',gap:8}}>{options.map((o,i)=><button key={o} className="small-button" aria-pressed={answer===i} onClick={()=>setAnswer(i)} style={{textAlign:'left',borderColor:answer===i?(i===correct?'#86b69a':'#f05c6e'):undefined}}>{o}</button>)}</div>{answer!==null&&<p role="status">{answer===correct?'Correct. ':'Not quite. '}{explanation}</p>}</section></div><div style={{display:'flex',gap:8,marginTop:16,flexWrap:'wrap'}}><button className="small-button" onClick={()=>choose(index-1)}>Previous concept</button><button className="small-button" onClick={()=>choose(index+1)}>Next concept</button></div></article></>
 }
 
-function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
+function DailyGamesSection({openWhiteboard,openPiano}) {
+  const key='ti-puzzle-progress';
+  const [played,setPlayed]=useState(()=>loadLocal(key,{}));
+  const [busy,setBusy]=useState(false),[message,setMessage]=useState('');
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Denver'});
+  async function togglePlayed(name){
+    if(!requireAccount()||busy)return;
+    setBusy(true);setMessage('');
+    try{
+      const current=loadLocal(key,{});
+      const dateKey=today+':'+name;
+      const next={...current,[dateKey]:!current[dateKey]};
+      if(!await accountStorage.setItem(key,JSON.stringify(next)))throw Error('Save failed');
+      setPlayed(next);
+    }catch{setMessage('Could not save today’s progress. Please try again.')}
+    finally{setBusy(false)}
+  }
+  return <>
+    <SectionTitle icon={Gamepad2} title="Daily Games" subtitle="Daily puzzles, creative breaks, and piano practice."/>
+    <DailyGameShelf games={GAMES} isComplete={name=>!!played[today+':'+name]} onToggle={togglePlayed} openWhiteboard={openWhiteboard} openPiano={openPiano} busy={busy} message={message}/>
+  </>;
+}
+
+function LearningSection({ papers,saved,onSave }) {
   const dayIndex = Math.floor(
     Date.now() / 86400000
   ) % LESSONS.length;
@@ -733,10 +757,6 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
 
   const [progress, setProgress] = useState(() =>
     loadLocal('ti-learning-progress', {})
-  );
-
-  const [played, setPlayed] = useState(() =>
-    loadLocal('ti-puzzle-progress', {})
   );
 
   const lesson = LESSONS[lessonIndex];
@@ -794,33 +814,15 @@ function LearningSection({ papers,saved,onSave,openWhiteboard,openPiano }) {
     }
   }
 
-  function togglePlayed(name) {
-    const key = today + ':' + name;
-
-    const next = {
-      ...played,
-      [key]: !played[key]
-    };
-
-    setPlayed(next);
-
-    saveLocal(
-      'ti-puzzle-progress',
-      next
-    );
-  }
-
   return (
     <>
       <SectionTitle
         icon={Brain}
         title="Daily learning"
-        subtitle="Puzzles, practical InfoSec, certification review and relationship learning."
+        subtitle="Practical InfoSec, certification review, and relationship learning."
       />
 
       <TogetherToday accent="#b8b5e7"/>
-
-      <DailyGameShelf games={GAMES} isComplete={name=>!!played[today+':'+name]} onToggle={togglePlayed} openWhiteboard={openWhiteboard} openPiano={openPiano}/>
 
       <SectionTitle
         icon={Shield}
@@ -991,7 +993,7 @@ function MyDesk({ saved, onSave, onRename }) {
 
 
 function TabGuide({tab}) {
- const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority, and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities, and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools, and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space, and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation, and related alerts. Verify operational information with official sources.","Climbing":"Explore elite ascents, routesetting, competitions, and Front Range events. Select a topic and check organizer links before attending.","Entertainment":"Follow major movie and game releases, trailers, announcements, and franchise updates. Search for specific titles.","Weather":"Compare current conditions, seven-day forecasts, and world clocks for Colorado, Washington, and travel destinations. Search a city, ZIP/postal code, or known airport code. Forecasts refresh independently of the daily edition.","Streaming":"Open our favorite streaming services or watch free live public television here.","Art Gallery":"Explore a daily artwork and the history behind its technique. Save your favorite pieces in Curated Art in My Desk and use them as your wallpaper.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research, and daily puzzles at your own pace.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Signed-in account records sync automatically. Calendar and Tasks are optional connections."};
+ const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority, and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities, and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools, and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space, and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation, and related alerts. Verify operational information with official sources.","Climbing":"Explore elite ascents, routesetting, competitions, and Front Range events. Select a topic and check organizer links before attending.","Entertainment":"Follow major movie and game releases, trailers, announcements, and franchise updates. Search for specific titles.","Weather":"Compare current conditions, seven-day forecasts, and world clocks for Colorado, Washington, and travel destinations. Search a city, ZIP/postal code, or known airport code. Forecasts refresh independently of the daily edition.","Streaming":"Open our favorite streaming services or watch free live public television here.","Art Gallery":"Explore a daily artwork and the history behind its technique. Save your favorite pieces in Curated Art in My Desk and use them as your wallpaper.","Finance":"Learn financial concepts and follow market developments. Use lessons and source links; market information may be delayed.","Learning":"Work through learning resources, research, and knowledge checks at your own pace.","Daily Games":"Take a creative break with daily puzzles, whiteboard drawing, and piano practice. Sign in to keep your daily puzzle completion progress.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Signed-in account records sync automatically. Calendar and Tasks are optional connections."};
  return <details key={tab} className="panel section-guide" style={{margin:"8px 0",padding:"6px 12px",borderRadius:10}}><summary style={{cursor:"pointer",fontWeight:500,fontSize:13}}>Why this section exists · How to use it</summary><p>{guides[tab]||"Explore the resources in this section and open original sources for more information."}</p><p className="muted">Morning and evening editions: collection is scheduled at 6 AM and 6 PM MST (7 AM and 7 PM MDT). GitHub Actions collects and publishes updates automatically; delays are possible. This page checks for published data every five minutes while open. Code changes may also trigger publication.</p><a href="https://github.com/track001/The-Ti-Times/actions" target="_blank" rel="noreferrer">View update history</a></details>;
 }
 
@@ -1369,7 +1371,7 @@ function App() {
     },
     {
       title: 'Daily learning',
-      subtitle: 'InfoSec lessons, quizzes, and puzzles',
+      subtitle: 'InfoSec lessons, quizzes, and research',
       icon: Brain,
       target: 'Learning'
     },
@@ -1687,8 +1689,10 @@ function App() {
         
 
         {tab === 'Learning' && (
-          <LearningSection papers={papers} saved={saved} onSave={toggleSaved} openWhiteboard={()=>navigate('Whiteboard')} openPiano={()=>navigate('Piano')}/>
+          <LearningSection papers={papers} saved={saved} onSave={toggleSaved}/>
         )}
+
+        {tab === 'Daily Games' && <DailyGamesSection openWhiteboard={()=>navigate('Whiteboard')} openPiano={()=>navigate('Piano')}/>}
 
         {/* PERSONAL DESK */}
 
