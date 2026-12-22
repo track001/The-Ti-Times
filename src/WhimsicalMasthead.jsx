@@ -114,8 +114,11 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
    {summer&&!rain&&<span className="dog-summer-visor"/>}{scene==='icecream'&&<span className="dog-icecream"><i/><b/></span>}
    {variant==='honey'&&scene==='gift'&&<span className="dog-flower"><i/><b/></span>}
    <span className="dog-head">
-    <span className="dog-ear dog-ear-left"/><span className="dog-ear dog-ear-right"/>
-    <span className="dog-fluff dog-fluff-left"/><span className="dog-fluff dog-fluff-right"/>
+    <svg className="park-portrait" viewBox="0 0 88 60" fill="var(--fur)" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+     {variant==='snow'?<path d="M27 57 Q12 48 17 34 Q19 28 17 24 C-4 24 4 -5 23 9 Q33 0 44 8 Q54 0 66 9 C84 -4 93 23 72 24 Q70 26 72 33 Q77 47 61 57"/>:
+      <><path d="M25 57 Q19 54 17 47 C8 55 -6 44 5 33 L20 18 Q30 6 44 7 Q57 6 68 18 L83 33 C94 46 78 54 71 47 Q69 54 63 57"/>
+      <path d="M17 47 Q19 45 20 41 M71 47 Q69 45 68 41" fill="none"/></>}
+    </svg>
     {winter&&!rain&&<span className="dog-beanie"/>}{rain&&variant==='snow'&&<span className="rain-hood"/>}
     <span className="dog-face">
     {variant==='honey'&&scene==='eat'&&<><i className="cream-dot"/><i className="wipe-tissue"/></>}

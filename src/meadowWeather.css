@@ -375,3 +375,24 @@
 @keyframes wipe-face{0%,51%,88%,100%{opacity:0;transform:translate(-55px,25px) rotate(-15deg)}55%,84%{opacity:1;transform:translate(-38px,14px) rotate(-18deg)}61%{opacity:1;transform:translate(-11px,1px) rotate(-12deg)}66%{transform:translate(3px,2px)}69%{transform:translate(-3px,0)}75%{opacity:1;transform:translate(14px,2px) rotate(12deg)}}
 .ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .dog-arm-right{z-index:8;transform-origin:top;animation:offer-tissue 14s both}
 @keyframes offer-tissue{0%,50%,88%,100%{transform:none}57%,81%{transform:rotate(-98deg) scaleY(1.6)}65%,75%{transform:rotate(-116deg) scaleY(2.25)}}
+/* Short, rounded park companions based on the case drawings. */
+.ti-puppy-meadow .meadow-actors .meadow-dog{--ink:#382619;--fur:#fffdf6}
+.ti-puppy-meadow .meadow-actors .meadow-dog-honey{--fur:#ffdf9f}
+.meadow-actors .dog-head .park-portrait{position:absolute;display:block;left:-3px;top:3px;width:88px;height:60px;overflow:visible;z-index:1}
+.meadow-actors .meadow-dog .dog-head .dog-face{background:transparent;border:none;inset:7px 5px 0;overflow:visible;z-index:4}
+.meadow-actors .meadow-dog .dog-head .dog-face:before{content:none}
+.ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-face .dog-eye{width:4.2px;height:4.2px;top:25px;background:#281a12;border-radius:50%;border:0;animation:none}
+.meadow-actors .dog-face .dog-eye-left{left:25px}
+.meadow-actors .dog-face .dog-eye-right{right:25px}
+.meadow-actors .dog-face .dog-muzzle{left:25px;top:29px}
+.meadow-actors .dog-face .dog-nose{left:8px;width:6px;height:4px}
+.meadow-actors .meadow-dog .dog-torso{top:52px;left:15px;width:58px;height:42px;border-radius:42% 42% 47% 47%;background:var(--fur)}
+.meadow-actors .dog-rig .dog-back-leg{width:25px;height:20px;top:79px;background:var(--fur);border-radius:40% 40% 55% 55%}
+.meadow-actors .dog-rig .dog-leg-left{left:19px}
+.meadow-actors .dog-rig .dog-leg-right{left:44px}
+.meadow-actors .dog-rig .dog-front-leg{background:var(--fur);width:19px;border-radius:45% 48% 56% 56%}
+.meadow-actors .dog-rig .dog-arm-left{left:10px}
+.meadow-actors .dog-rig .dog-arm-right{left:59px}
+.meadow-actors .dog-rig .dog-collar{display:none}
+.meadow-actors .meadow-dog[data-rain=true] .rain-hood{z-index:2;inset:2px 5px -1px}
+.meadow-actors .meadow-dog-snow[data-rain=true] .park-portrait{scale:.8}

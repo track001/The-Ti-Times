@@ -1044,6 +1044,8 @@ def check_meadow_phone(browser,url,width):
         field=p.locator(".ti-puppy-meadow")
         expect(field).to_be_visible()
         expect(field.locator(".howie")).to_be_visible()
+        expect(field.locator(".park-portrait")).to_have_count(2)
+        assert field.locator(".dog-eye").evaluate_all("es=>es.length===4&&es.every(e=>getComputedStyle(e).width===getComputedStyle(e).height)")
         p.locator(".meadow-settings summary").first.tap()
         season=p.locator(".meadow-config select").nth(0)
         weather=p.locator(".meadow-config select").nth(1)
