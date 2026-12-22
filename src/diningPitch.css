@@ -1,0 +1,4 @@
+.local-pick-card .pick-pitch{margin:10px 0 6px;padding:10px 12px;border-radius:10px;background:linear-gradient(130deg,#dbb57018,#dbb57005);overflow-wrap:anywhere}
+.local-pick-card .pick-pitch strong{display:block;color:#f6d99e;font:italic 600 1.06rem/1.3 Georgia,serif;margin-bottom:5px}
+.local-pick-card .pick-pitch p{line-height:1.55;font-size:.92rem}
+.local-pick-card .pick-offer{color:#9dceff}
