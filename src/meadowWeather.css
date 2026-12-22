@@ -431,17 +431,17 @@
 @keyframes wrap-paw{0%,12%,100%{transform:rotate(0)}30%,81%{transform:rotate(-91deg) scaleY(1.54)}49%,60%{transform:rotate(-99deg) scaleY(1.66)}}
 .meadow-actors .meadow-dog-honey:is([data-scene=hug],[data-scene=balance],[data-scene=catch]) .flop,.ti-puppy-meadow[data-solved=true] .meadow-dog-honey .flop{animation:ears-up 4.6s .75s both}
 .meadow-actors .meadow-dog-honey .dog-head .flop.far-ear{animation-delay:1s}
-@keyframes ears-up{0%,17%,100%{rotate:0deg}32%{rotate:112deg}43%{rotate:89deg}55%,74%{rotate:99deg}}
+@keyframes ears-up{0%,17%,100%{rotate:0deg}32%{rotate:20deg}43%{rotate:-6deg}55%,74%{rotate:10deg}}
 .meadow-actors .meadow-dog-honey[data-running=true] .flop{animation:floppy-step 1.05s ease-in-out infinite}
 @keyframes floppy-step{40%{rotate:27deg}65%{rotate:-3deg}}
 .ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .dog-head .dog-smile{animation:little-oh 14s both}
 @keyframes little-oh{0%,25%,58%,100%{scale:1}32%,49%{width:8px;height:10px;left:7px;border:2px solid #1c1112;border-radius:50%;background:#9e554f}}
 /* Quiet pose: the retriever stretches out, then the Maltese settles over him. */
-.meadow-actors .pillow-pup{display:none}
+.meadow-actors .pillow-pup{position:absolute;left:-1px;bottom:0;width:120px;transform:scaleX(-1);opacity:0;transition:opacity .35s}
 .ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-actors .meadow-dog-honey{z-index:4}
 .ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .dog-rig{animation:lie-down 9s ease-in-out infinite}
-.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .dog-rig>:is(.park-body,.dog-tail,.dog-collar,.dog-front-leg,.dog-winter-scarf){display:none}
-.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .pillow-pup{display:block;position:absolute;left:-1px;bottom:0;width:120px;transform:scaleX(-1)}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .dog-rig>:is(.park-body,.dog-tail,.dog-collar,.dog-front-leg){opacity:0}
+.ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .pillow-pup{opacity:1;display:block;position:absolute;left:-1px;bottom:0;width:120px;transform:scaleX(-1)}
 .ti-puppy-meadow[data-scene=rest]:not([data-weather=rain]) .meadow-dog-honey .dog-head{top:24px;left:-10px;rotate:6deg}
 .meadow-actors .meadow-dog-honey[data-scene=rest] .dog-face{translate:-5px 1px}
 .meadow-actors .meadow-dog-snow[data-scene=rest] .dog-arm-right{animation:soft-pat 4.8s ease-in-out infinite}
@@ -454,3 +454,37 @@
 .meadow-actors .meadow-dog-honey[data-scene=hug] .dog-rig{translate:-5px 0}
 .meadow-actors .meadow-dog-snow[data-scene=rest] .dog-rig{translate:10px 0}
 }
+
+/* Short plush silhouettes, ears that tip independently and consistent neck layers. */
+.meadow-actors .meadow-dog{transition:left var(--dog-travel) cubic-bezier(.35,0,.35,1),bottom .55s ease}
+.meadow-actors .meadow-dog .dog-head{transition:top .4s,left .4s;overflow:visible}
+.meadow-actors .dog-rig>:is(.park-body,.dog-tail,.dog-collar,.dog-front-leg){transition:opacity .35s,scale .32s}
+.meadow-actors .meadow-dog .dog-head .dog-winter-scarf{position:absolute;display:block;box-sizing:border-box;z-index:3;top:53px;left:13px;width:56px;height:10px;border-radius:35% 35% 55% 55%;background:var(--winter-knit);pointer-events:none}
+.meadow-actors .meadow-dog .dog-head .dog-winter-scarf:after{right:6px;height:14px;top:6px}
+.meadow-actors .meadow-dog-honey[data-scene=rest] .dog-winter-scarf:after{rotate:-42deg}
+.meadow-actors .meadow-dog-honey .dog-head .flop.far-ear{translate:0 -1px}
+.meadow-actors .dog-head .park-portrait .flop{transform-origin:20px 21px}
+.meadow-actors .meadow-dog-honey .dog-head .dog-face .dog-eye-left{left:22px}
+.meadow-actors .meadow-dog-honey .dog-head .dog-face .dog-eye-right{right:22px}
+.meadow-actors .meadow-dog-honey .dog-head .dog-face .dog-muzzle{top:27px}
+.meadow-actors .meadow-dog-honey[data-scene=eat] .dog-head{animation-delay:-.4s}
+.meadow-actors .meadow-dog-snow[data-scene=eat] .dog-head{animation-duration:2.1s}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-honey{z-index:6}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-honey .dog-rig{animation:winner-lean 5.5s ease-in-out both}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-honey .dog-face{animation:winner-turn 5.5s both}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-snow .dog-head{animation:happy-tilt 5.5s both}
+.ti-puppy-meadow[data-mate=true] .meadow-actors .meadow-dog-snow .dog-face .dog-cheek-right{display:block;right:13px;top:33px;background:#f6a195;border-radius:50%;width:8px;height:5px;animation:kiss-blush 5.5s both}
+.mate-heart{position:absolute;left:calc(33% - 7px);bottom:123px;font:700 17px sans-serif;z-index:9;color:#f06979;text-shadow:0 1px 2px white;animation:kiss-blush 5.5s both;pointer-events:none}
+@keyframes winner-lean{0%,100%{transform:none}32%,55%{transform:translate(-17px,1px) rotate(-13deg)}}
+@keyframes winner-turn{0%,100%{translate:0}27%,58%{translate:-16px 0}}
+@keyframes happy-tilt{0%,20%,100%{rotate:0deg}38%,66%{rotate:7deg}}
+@keyframes kiss-blush{0%,25%,85%,100%{opacity:0;scale:.45}34%,64%{opacity:1;scale:1}}
+.betta-table{position:absolute;bottom:15px;left:max(2px,calc(33% - 123px));width:49px;height:17px;border-top:5px solid #825639;border-radius:3px;z-index:2;pointer-events:none}
+.betta-table:before,.betta-table:after{content:'';position:absolute;top:0;height:16px;width:5px;background:#68422d;left:5px}
+.betta-table:after{left:auto;right:5px}
+.winter-bowl{position:absolute;bottom:100%;margin-bottom:5px;left:3px;width:42px;height:34px;box-sizing:border-box;border:2px solid #edffff;border-radius:38% 38% 48% 48%;background:linear-gradient(transparent 18%,#d9ffff 19%,#94dbef 24%,#5292bf);box-shadow:inset 4px -2px 4px #fffa;overflow:hidden}
+.winter-bowl .meadow-betta{left:20%;bottom:45%;scale:.72;animation:bowl-glide 3.8s ease-in-out infinite alternate}
+.winter-bowl .meadow-betta[data-color=blue]{left:47%;bottom:13%;scale:-.72 .72;animation-delay:-2s}
+@keyframes bowl-glide{to{translate:5px 2px}}
+@media(max-width:600px){.betta-table{scale:.83;transform-origin:bottom left}.mate-heart{bottom:100px}}
+@media(prefers-reduced-motion:reduce){.winter-bowl *,.mate-heart{animation:none!important}}

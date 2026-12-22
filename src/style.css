@@ -1787,3 +1787,18 @@ button.home-pig[data-due=true]{box-shadow:0 0 14px #fac49496;border-color:#ffdca
 .dev-room textarea{width:100%;min-height:78px;box-sizing:border-box;resize:vertical}
 .dev-room .paper-log{min-width:0}
 .dev-room .audit-role{color:#a7dbff}.dev-room .audit-role[data-unknown=true]{color:#ffac91}
+
+dialog.home-glass{width:min(464px,calc(100vw - 24px));padding:16px;line-height:1.4;overflow-wrap:normal}
+dialog.home-glass form,dialog.home-glass .bill-editor,dialog.home-glass form label{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px;min-width:0;width:100%;margin:0;box-sizing:border-box;font-size:14px}
+dialog.home-glass form{margin-top:12px}
+dialog.home-glass form [hidden],dialog.home-glass form label[hidden]{display:none!important}
+dialog.home-glass form :is(input,select,textarea){box-sizing:border-box;min-width:0;width:100%;padding:8px;margin:0}
+dialog.home-glass form textarea{min-height:72px}
+dialog.home-glass .bill-footer{display:flex;gap:8px;flex-wrap:wrap}
+dialog.home-glass .bill-footer span:empty{display:none}
+dialog.home-glass .bill-tabs{display:flex;position:static;flex-wrap:wrap;gap:5px;padding:0;margin:8px 0;background:none;border:none;box-shadow:none}
+dialog.home-glass .bill-tabs button{padding:6px 9px;font-size:13px;white-space:normal}
+dialog.home-glass .bill-usage{padding:0;margin:0;min-width:0}
+dialog.home-glass .bill-usage strong,.trash-tip{color:#ffe1ac}
+dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
+@media(max-width:500px){dialog.home-glass .home-fields:not([hidden]){grid-template-columns:minmax(0,1fr)}}

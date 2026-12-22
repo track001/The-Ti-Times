@@ -40,7 +40,7 @@ function nextTime(){
 export default function Bench({chess,onFinish}){
  const [[opening,side,line,san]]=useState(()=>games[chess?game++%3:0])
  const [frames]=useState(()=>puzzles[chess?0:cycle++%puzzles.length])
- const [duration]=useState(()=>chess?28000:nextTime())
+ const [duration]=useState(()=>chess?line.split(" ").length*2000:nextTime())
  const [elapsed,S]=useState(0)
  const step=elapsed/duration*30,done=elapsed===duration
  useEffect(()=>{
@@ -50,13 +50,13 @@ export default function Bench({chess,onFinish}){
    const ms=Math.min(duration,Math.max(0,t-start))
    S(ms)
    if(ms<duration)id=requestAnimationFrame(draw)
-   else if(!chess)onFinish(true)
+   else onFinish(true)
   }
   id=requestAnimationFrame(draw)
-  return()=>{cancelAnimationFrame(id);if(!chess)onFinish(false)}
+  return()=>{cancelAnimationFrame(id);onFinish(false)}
  },[duration,chess,onFinish])
  if(chess){let b=Array.from('♜♞♝♛♚♝♞♜'+'♟'.repeat(8)+' '.repeat(32)+'♙'.repeat(8)+'♖♘♗♕♔♗♘♖')
- const moves=line.split(' '),n=Math.min(moves.length,Math.floor(elapsed/4000))
+ const moves=line.split(' '),n=Math.min(moves.length,Math.floor(elapsed/2000))
  let from,to
  for(const [f,r,t,u] of moves.slice(0,n)){from=square(f,r);to=square(t,u);b[to]=b[from];b[from]=' '}
  const history=san.split(' ').slice(0,n)

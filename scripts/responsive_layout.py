@@ -1087,16 +1087,27 @@ def check_meadow_phone(browser,url,width):
                 p.wait_for_timeout(900)
                 assert clock.inner_text()==stamp
                 print("PASS cube clock and celebration",width,stamp,flush=True)
-            if scene=="chess": expect(field.locator(".cafe-chess b svg")).to_have_count(32)
+            if scene=="chess":
+                expect(field.locator(".cafe-chess b svg")).to_have_count(32)
+                expect(field).to_have_attribute("data-mate","true",timeout=17500)
+                expect(field.locator(".move-card")).to_contain_text("Retriever wins by mate")
+                expect(field.locator(".mate-heart")).to_be_attached()
+                expect(field.locator(".meadow-dog-snow .dog-smile")).to_be_visible()
             assert field.evaluate("""e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.meadow-tools button')].every(b=>{const q=b.getBoundingClientRect();return q.left>=r.left-1&&q.right<=r.right+1})}"""), scene
             p.wait_for_timeout(115)
             skip.tap()
         assert len(seen)>=15,seen
+        season.select_option("fall")
         for kind in range(5):
             field.locator(".meadow-tools button").first.tap()
             expect(field.locator(".picnic")).to_be_visible()
             expect(field).to_have_attribute("data-snack",str(kind))
             p.wait_for_timeout(450)
+            scarves=field.locator(".dog-head .dog-winter-scarf")
+            expect(scarves).to_have_count(2)
+            for sample in range(4):
+                assert scarves.evaluate_all("""es=>es.every(e=>{const r=e.getBoundingClientRect(),h=e.parentElement.getBoundingClientRect();return r.width>15&&r.height>3&&r.top<h.bottom+1&&getComputedStyle(e).visibility==='visible'&&+getComputedStyle(e).opacity>.9})"""),kind
+                p.wait_for_timeout(115)
             if kind in (2,3,4):
                 if kind==2:
                     field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=1720})")
@@ -1149,7 +1160,10 @@ def check_meadow_phone(browser,url,width):
             assert puppy.evaluate("e=>+getComputedStyle(e).opacity>.8")==visible
         field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")
         print("PASS scoresheet, hug face, and raincoat lift and return",width,flush=True)
+        expect(field.locator(".meadow-betta-jump .betta-fin")).to_have_count(1)
         weather.select_option("snow")
+        expect(field.locator(".winter-bowl .meadow-betta")).to_have_count(2)
+        expect(field.locator(".meadow-betta-jump,.meadow-fish")).to_have_count(0)
         expect(field.locator(".meadow-grass")).to_have_count(0)
         expect(field.locator(".rain-puddle")).not_to_be_visible()
         for i in range(17):
