@@ -60,7 +60,7 @@ export function Inbox({audit}){
  {setups?<span aria-hidden="true">✓</span>:<input type="checkbox" aria-label={'Mark '+x.message.slice(0,45)+' done'} disabled={busy} checked={!!x.done} onChange={()=>change(x.id,{done:!x.done})}/>}
  <details><summary><b style={{color:palette[topic(x)]}}>{topic(x)}</b><span>{!setups&&labels(x,manual[x.id]).filter(v=>v!==topic(x)).map(v=><strong key={v} style={{color:v==='Critical'?'#ffacaa':'#9ad8ff'}}>{v} · </strong>)}{x.message.split('\n')[0]||'View entry'}</span><small>{entryUser(x)}</small><time>{localDay(x.created_at)}</time></summary>
  <small>{titles[x.paper]} · {entryUser(x)} · {x.section} · {new Date(x.created_at).toLocaleString('en-US',{timeZone:'America/Denver'})} MT</small>
- <div style={{whiteSpace:'pre-wrap'}}>{x.message}</div>{!setups&&<div className="dev-line">{labelOptions.map(v=><button type="button" disabled={busy||labels(x,[]).includes(v)} key={v} aria-pressed={labels(x,manual[x.id]).includes(v)} onClick={()=>toggleLabel(x.id,v)}>{v}</button>)}</div>}{!notes&&x.sender&&<Respond report={x}/>}</details></div>)}</div>}</section>
+ <div style={{whiteSpace:'pre-wrap'}}>{x.message}</div>{!setups&&<section className="dev-line" aria-label="Private labels">{labelOptions.map(v=><button type="button" disabled={busy||labels(x,[]).includes(v)} key={v} aria-pressed={labels(x,manual[x.id]).includes(v)} onClick={()=>toggleLabel(x.id,v)}>{v}</button>)}</section>}{!notes&&x.sender&&<Respond report={x}/>}</details></div>)}</div>}</section>
 }
 function readerKey(who){return who?.id||(who?'help-only':null)}
 function useReplies(reader){

@@ -5,6 +5,7 @@ const csp = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src
 const securityPolicy = {name:'newspaper-security-policy',apply:'build',transformIndexHtml(){return [{tag:'meta',attrs:{'http-equiv':'Content-Security-Policy',content:csp},injectTo:'head-prepend'}]}};
 // Serve pinned, locally bundled OCR assets, never a third-party model CDN.
 const ocrFiles = {
+ 'mammoth-1.13.1.js':'node_modules/mammoth/mammoth.browser.js',
  'worker.min.js':'node_modules/tesseract.js/dist/worker.min.js',
  'tesseract-core-lstm.wasm.js':'node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js',
  'eng.traineddata.gz':'node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz'

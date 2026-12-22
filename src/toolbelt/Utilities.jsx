@@ -1,3 +1,4 @@
+import {loadWordReader} from './wordReader.js';
 import React,{useState,useRef,useEffect} from 'react';
 import {Field,Actions,Status,FileInput,Copy,useTask} from './Common.jsx';
 import {password,UNITS,convertUnits,download,checkFile,stem,latexDocument} from './logic.js';
@@ -60,7 +61,7 @@ export function JSONTool(){
  <Status error={task.error}>{task.message}</Status></>
 }
 export function UnitTool(){const [cat,C]=useState('Length'),[from,F]=useState('m'),[to,T]=useState('ft'),[amount,A]=useState('1');let result='',error='';try{if(amount.trim())result=Number(convertUnits(cat,Number(amount),from,to).toPrecision(12)).toLocaleString('en-US',{maximumSignificantDigits:12})}catch(e){error=e.message}if(result.includes('∞')){result='';error='Result exceeds the supported numeric range.'}return <><Field label="Measurement"><select value={cat} onChange={e=>{const v=e.target.value;C(v);const k=Object.keys(UNITS[v]);F(k[0]);T(k[1])}}>{Object.keys(UNITS).map(x=><option key={x}>{x}</option>)}</select></Field><Field label="Value"><input type="number" value={amount} onChange={e=>A(e.target.value)}/></Field><div className="tb-grid2"><Field label="From"><select value={from} onChange={e=>F(e.target.value)}>{Object.keys(UNITS[cat]).map(x=><option key={x}>{x}</option>)}</select></Field><Field label="To"><select value={to} onChange={e=>T(e.target.value)}>{Object.keys(UNITS[cat]).map(x=><option key={x}>{x}</option>)}</select></Field></div><div className="tb-result" role="status">{result?result+' '+to:error||'Enter a value'}</div><Copy value={result?result+' '+to:''}/></>}
-async function comparisonText(file){checkFile(file,10*1024*1024);if(/\.pdf$/i.test(file.name))return pdfExtract(await (await loadPDF(file)).save());if(/\.docx$/i.test(file.name)){const m=await import('mammoth/mammoth.browser.js');return (await (m.default||m).extractRawText({arrayBuffer:await file.arrayBuffer()})).value}return file.text()}
+async function comparisonText(file){checkFile(file,10*1024*1024);if(/\.pdf$/i.test(file.name))return pdfExtract(await (await loadPDF(file)).save());if(/\.docx$/i.test(file.name)){const m=await loadWordReader();return (await (m.default||m).extractRawText({arrayBuffer:await file.arrayBuffer()})).value}return file.text()}
 function sideBySide(changes){
  const rows=[];let left=0,right=0;
  const lines=v=>v.replace(/\n$/,'').split('\n');
