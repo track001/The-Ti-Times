@@ -15,7 +15,7 @@ class TestDirect(unittest.TestCase):
         self.assertIn('Colorado', jobs[0]['location'])
 
     def test_directory(self):
-        with patch.object(d, 'fetch', return_value='<h3><a href="/jobs/test">R&amp;D</a></h3><ul><li>Longmont, Colorado</li></ul><a href="/jobs/test">Read more</a>Displaying 1 - 1 of 1'):
+        with patch.object(d, 'fetch', return_value='<a href="/jobs/search/remote">Remote</a><h3><a href="/jobs/test">R&amp;D</a></h3><ul><li>Longmont, Colorado</li></ul><a href="/jobs/test">Read more</a>Displaying 1 - 1 of 1'):
             source, jobs = d.collect('Redwire')
         self.assertEqual(source['status'], 'collected')
         self.assertEqual(jobs[0]['title'], 'R&D')

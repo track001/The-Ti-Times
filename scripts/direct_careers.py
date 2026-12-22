@@ -41,7 +41,7 @@ def redwire(page):
     links = list(re.finditer(r"""<a\b[^>]*?\bhref=["']((?:https://careers\.rdw\.com)?/jobs/[^"'?#]+)[^"']*["'][^>]*>(.*?)</a>""", page, re.I | re.S))
     for i, link in enumerate(links):
         title = plain(link[2])
-        if not title or title.lower() in ('read more', 'view job') or link[1].endswith('/search'):
+        if not title or title.lower() in ('read more', 'view job') or urlsplit(link[1]).path.startswith('/jobs/search/') or link[1].endswith('/search'):
             continue
         section = page[link.end():links[i+1].start() if i+1 < len(links) else link.end()+4000]
         places = [plain(x) for x in re.findall(r'<li\b[^>]*>(.*?)</li>', section, re.I | re.S)]
@@ -91,6 +91,8 @@ def collect(name):
                         break
                     body = fetch(page+query+str(number), raw=True)
                     items = list(redwire(body))
+                    if not items:
+                        print('Redwire missing results on page', number)
                     before = len(jobs)
                     for item in items:
                         add(*item)
@@ -100,9 +102,9 @@ def collect(name):
                         print('Redwire range', start, end, expected, 'parsed', len(items), 'new', len(jobs)-before)
                         if end >= expected or (number > 1 and start == 1):
                             break
-                    elif before == len(jobs):
+                    elif before == len(jobs) and (expected is None or number >= (expected + 9) // 10):
                         break
-                if expected is None or len(jobs) >= expected:
+                if expected is not None and len(jobs) >= expected:
                     break
         else:
             origin, site = page.rsplit('/', 1)
