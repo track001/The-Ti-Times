@@ -19,6 +19,6 @@ export function readGroceryPanel(raw){
   const url=d.url?parseKeepListURL(d.url):'';
   const items=Array.isArray(d.items)?parseSnapshot(d.items.join('\n')):[];
   const previewUpdatedAt=Number.isFinite(Date.parse(d.previewUpdatedAt))?new Date(d.previewUpdatedAt).toISOString():'';
-  return {version:1,url,items,previewUpdatedAt,previewSource:d.previewSource==='screenshot'?'screenshot':'manual'};
+  return {version:1,url,items,previewUpdatedAt,previewSource:d.previewSource==='screenshot'?'screenshot':'manual',notes:typeof d.notes==='string'?d.notes.slice(0,4000):''};
  }catch{return {version:1,url:'',items:[],previewUpdatedAt:'',previewSource:''}}
 }
