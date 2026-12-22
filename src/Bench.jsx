@@ -1,6 +1,14 @@
 import Piece from './Piece.jsx'
 import React,{useEffect,useState} from 'react'
-const colors=['#ff5945','#ff9b39','#f6fbff','#ffe64a','#308af0','#2ec381']
+// R,L,U,D,F,B with white up, red right and green front. Rotate the
+// entire frame by quarter turns, never permute individual sticker colors.
+const colors=['#ff5945','#ff9b39','#f6fbff','#ffe64a','#2ec381','#308af0']
+const orientations=[colors]
+for(const [r,l,u,d,f,b] of orientations){
+ for(const next of [[f,b,u,d,l,r],[r,l,f,b,d,u]]){
+   if(!orientations.some(o=>o.every((c,i)=>c===next[i])))orientations.push(next)
+ }
+}
 // Standard triggers, OLL and PLL. Start each cycle at its inverse scramble.
 const sequences=[
  "R U R' U' F R U R' U' F' R U R' U R U2 R' R U R' U' R' F R2 U' R' U' R U R' F'",
@@ -26,7 +34,7 @@ function turn(stickers,[axis,dir]){
 function frame(moves){
  let stickers=[]
  for(let face=0;face<6;face++)for(let i=0;i<9;i++){
- let j=face>>1,n=[0,0,0];n[j]=face%2?-1:1;let p=n.slice();p[(j+1)%3]=i%3-1;p[(j+2)%3]=Math.floor(i/3)-1;stickers.push({p,n,color:colors[face]})}
+ let j=face>>1,n=[0,0,0];n[j]=face%2?-1:1;let p=n.slice();p[(j+1)%3]=i%3-1;p[(j+2)%3]=Math.floor(i/3)-1;stickers.push({p,n,color:face})}
  for(const move of moves)turn(stickers,move)
  return stickers.filter(s=>s.n.includes(1))
 }
@@ -39,7 +47,9 @@ function nextTime(){
 }
 export default function Bench({chess,onFinish}){
  const [[opening,side,line,san]]=useState(()=>games[chess?game++%3:0])
- const [frames]=useState(()=>puzzles[chess?0:cycle++%puzzles.length])
+ const [round]=useState(()=>chess?0:cycle++)
+ const frames=puzzles[round%puzzles.length]
+ const palette=orientations[round%orientations.length]
  const [duration]=useState(()=>chess?line.split(" ").length*2000:nextTime())
  const [elapsed,S]=useState(0)
  const step=elapsed/duration*30,done=elapsed===duration
@@ -74,5 +84,5 @@ export default function Bench({chess,onFinish}){
  {done&&<span className="solve-heart" aria-hidden="true">♥</span>}<div className="tiny-book">≋<br/>≋</div><svg className="tiny-cube" viewBox="-18 -18 36 36">{frames[done?frames.length-1:Math.floor(elapsed*(frames.length-1)/duration)].map(({p,n,color},i)=>{
  const j=n.indexOf(1),a=(j+1)%3,b=(j+2)%3
  const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=p.slice();q[j]=1.5;q[a]+=u*.49;q[b]+=v*.49;return [(q[0]-q[2])*5,(q[0]+q[2])*2.5-q[1]*5].join(',')}).join(' ')
- return <polygon key={i} points={points} fill={color} stroke="#191826" strokeWidth=".6"/>})}</svg></>
+ return <polygon key={i} points={points} fill={palette[color]} stroke="#191826" strokeWidth=".6"/>})}</svg></>
 }

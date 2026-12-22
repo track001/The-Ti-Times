@@ -1221,7 +1221,7 @@ def check_meadow_phone(browser,url,width):
         expect(field).to_have_attribute("data-transfer","tip",timeout=8000)
         expect(field.locator(".fish-water .meadow-betta")).to_have_count(2)
         expect(field.locator(".winter-bowl")).to_have_count(0,timeout=6500)
-        push=field.get_by_role("button",name="Pushie")
+        push=field.get_by_role("button",name="Plushie")
         push.tap()
         speech=field.locator(".toy-speech").first
         expect(speech).to_have_text("i love you.")
@@ -1260,6 +1260,20 @@ def check_meadow_phone(browser,url,width):
         expect(field.locator(".buddy-bag")).to_have_count(2)
         for i in range(17):
             expect(field.locator(".dog-flower")).to_have_count(0)
+            if field.get_attribute("data-scene")=="squish":
+                expect(skip.locator("small")).to_have_text("Squishy Duck")
+                p.wait_for_timeout(1100)
+                assert field.evaluate("""e=>e.querySelector('.winter-bowl').getBoundingClientRect().left>e.querySelector('.meadow-dog-honey').getBoundingClientRect().right""")
+            if field.get_attribute("data-scene")=="ice":
+                expect(field.locator(".ice-sky i")).to_be_attached()
+                p.wait_for_timeout(3350)
+                assert field.evaluate("""e=>[...e.querySelectorAll('.dog-face')].every(f=>getComputedStyle(f).opacity<.1)&&getComputedStyle(e.querySelector('.ice-sky i')).opacity>.25""")
+            if field.get_attribute("data-scene")=="build":
+                p.wait_for_timeout(1200)
+                assert field.evaluate("""e=>{
+                    const center=s=>{const b=e.querySelector(s).getBoundingClientRect();return b.x+b.width/2}
+                    return center('.meadow-dog-snow')<center('.meadow-snowman')&&center('.meadow-snowman')<center('.meadow-dog-honey')&&center('.meadow-dog-honey')<e.querySelector('.meadow-pond').getBoundingClientRect().left
+                }""")
             if field.get_attribute("data-scene")=="camp":
                 expect(field.locator(".mug-lift")).to_be_visible()
                 expect(field.locator(".heated-bed")).to_be_visible()
