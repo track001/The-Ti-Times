@@ -100,6 +100,25 @@ def check_edges(page,tb,choose,upload,get_download,uploaded,check_width):
     assert len(downloads)==1,len(downloads)
     page.remove_listener("download",record)
     pdf=downloads[0].path().read_bytes()
+    # Hold only the chosen fixture's read until the next workspace opens.
+    upload("Select files",marker.encode(),"delayed.txt","text/plain")
+    page.evaluate("""()=>{
+      const read=File.prototype.text;
+      File.prototype.text=function(){
+        if(this.name!=='delayed.txt')return read.call(this);
+        File.prototype.text=read;
+        return new Promise(done=>{window.finishRead=()=>done('late output')})
+      }
+    }""")
+    page.on("download",record)
+    go.click()
+    expect(go).to_be_disabled()
+    choose("Markdown editor")
+    page.evaluate("()=>window.finishRead()")
+    page.wait_for_timeout(600)
+    assert len(downloads)==1
+    expect(tb.get_by_role("region",name="Export options")).to_have_count(0)
+    page.remove_listener("download",record)
     choose("PDF editor")
     for data in (b"",b"not a PDF"):
         upload("Open PDF",data,"broken.pdf","application/pdf")

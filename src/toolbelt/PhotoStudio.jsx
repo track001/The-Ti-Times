@@ -1,6 +1,7 @@
+import {useLocalDownload} from './Common.jsx';
 import React,{useState,useRef,useLayoutEffect} from 'react'
 import {FileInput,Status,useTask,Actions} from './Common.jsx'
-import {checkFile,download,stem} from './logic.js'
+import {checkFile,download as saveLocal,stem} from './logic.js'
 import {imageCanvas,canvasBlob} from './pdf.js'
 import {render,layout,defaults,looks,recommend,hex,rgb} from './photoRender.js'
 import './photoStudio.css'
@@ -16,6 +17,8 @@ function Thumb({source,name}){
  return <canvas aria-hidden="true" ref={ref}/>
 }
 export function ImageStudio(){
+ const download=useLocalDownload(saveLocal);
+
  const [original,setOriginal]=useState(null),[name,setName]=useState('image'),[size,setSize]=useState('')
  const [format,F]=useState('image/png'),[quality,Q]=useState(.9),[scale,C]=useState(100)
  const [color,setColor]=useState('#ffffff'),[tolerance,T]=useState(45),[result,R]=useState('')
