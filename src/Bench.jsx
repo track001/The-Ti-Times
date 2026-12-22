@@ -1,3 +1,4 @@
+import Piece from './Piece.jsx'
 import React,{useEffect,useState} from 'react'
 const colors=['#ff5945','#ff9b39','#f6fbff','#ffe64a','#308af0','#2ec381']
 // Standard triggers, OLL and PLL. Start each cycle at its inverse scramble.
@@ -24,17 +25,38 @@ function frame(moves){
  return stickers.filter(s=>s.n.includes(1))
 }
 const puzzles=sequences.map(solve)
-export default function Bench({chess}){
- const [frames]=useState(()=>puzzles[chess?0:cycle++%puzzles.length]);const [step,S]=useState(0)
- useEffect(()=>{const start=performance.now()+1050;let id;function draw(t){let n=Math.max(0,Math.min(30,(t-start)/300));S(n);if(n<30)id=requestAnimationFrame(draw)}id=requestAnimationFrame(draw);return()=>cancelAnimationFrame(id)},[])
+let lastDigit=-1
+function nextTime(){
+ const digit=(lastDigit+1+Math.floor(Math.random()*9))%10
+ lastDigit=digit
+ return (910+Math.floor(Math.random()*9)*10+digit)*10
+}
+export default function Bench({chess,onFinish}){
+ const [frames]=useState(()=>puzzles[chess?0:cycle++%puzzles.length])
+ const [duration]=useState(()=>chess?9000:nextTime())
+ const [elapsed,S]=useState(0)
+ const step=elapsed/duration*30,done=elapsed===duration
+ useEffect(()=>{
+  const start=performance.now()+1050
+  let id
+  function draw(t){
+   const ms=Math.min(duration,Math.max(0,t-start))
+   S(ms)
+   if(ms<duration)id=requestAnimationFrame(draw)
+   else if(!chess)onFinish(true)
+  }
+  id=requestAnimationFrame(draw)
+  return()=>{cancelAnimationFrame(id);if(!chess)onFinish(false)}
+ },[duration,chess,onFinish])
  if(chess){let b=Array.from('♜♞♝♛♚♝♞♜'+'♟'.repeat(8)+' '.repeat(32)+'♙'.repeat(8)+'♖♘♗♕♔♗♘♖')
  for(let [when,a,z] of [[4,52,36],[10,12,28],[16,62,45],[22,1,18]])if(step>=when){b[z]=b[a];b[a]=' '}
  return <div className="cafe-chess"><div className="cafe-board">{b.map((_,i)=><i key={i} style={{background:(i+Math.floor(i/8))%2?'#774632':'#ffdeb1'}}/>)}</div>{b.map((piece,i)=>{
  if(piece===' ')return null
  const rank=Math.floor(i/8),light='♙♖♘♗♕♔'.includes(piece)
- return <b key={i} style={{left:45+(i%8-3.5)*(8.4+rank*.34),top:1+rank*4.05,color:light?'#fff1cd':'#241b21',fontSize:10+rank*.42,zIndex:rank+2}}>{light?'♟♜♞♝♛♚'['♙♖♘♗♕♔'.indexOf(piece)]:piece}</b>
+ return <b key={i} style={{left:45+(i%8-3.5)*(8.4+rank*.34),top:1+rank*4.05,color:light?'#fff1cd':'#241b21',fontSize:10+rank*.42,zIndex:rank+2}}><Piece light={light} type={'prnbqk'[(light?'♙♖♘♗♕♔':'♟♜♞♝♛♚').indexOf(piece)]}/></b>
  })}</div>}
- return <><div className="tiny-book">≋<br/>≋</div><svg className="tiny-cube" viewBox="-18 -18 36 36">{frames[Math.floor(step*(frames.length-1)/30)].map(({p,n,color},i)=>{
+ return <><output className="cube-clock" aria-live="off" data-finished={done} aria-label="Cube time in seconds">{(Math.floor(elapsed/10)/100).toFixed(2)} s</output>
+ {done&&<span className="solve-heart" aria-hidden="true">♥</span>}<div className="tiny-book">≋<br/>≋</div><svg className="tiny-cube" viewBox="-18 -18 36 36">{frames[done?frames.length-1:Math.floor(elapsed*(frames.length-1)/duration)].map(({p,n,color},i)=>{
  const j=n.indexOf(1),a=(j+1)%3,b=(j+2)%3
  const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=p.slice();q[j]=1.5;q[a]+=u*.49;q[b]+=v*.49;return [(q[0]-q[2])*5,(q[0]+q[2])*2.5-q[1]*5].join(',')}).join(' ')
  return <polygon key={i} points={points} fill={color} stroke="#191826" strokeWidth=".6"/>})}</svg></>

@@ -1058,7 +1058,19 @@ def check_meadow_phone(browser,url,width):
             if scene in ["catch","balance","squish"]:
                 expect(field.locator(".meadow-shared-ducky")).to_be_visible()
             if scene=="chess": expect(field.locator(".cafe-board i")).to_have_count(64)
-            if scene=="readcube": expect(field.locator(".tiny-cube polygon")).to_have_count(27)
+            if scene=="readcube":
+                expect(field.locator(".tiny-cube polygon")).to_have_count(27)
+                clock=field.locator(".cube-clock")
+                expect(clock).to_be_visible()
+                expect(clock).to_have_attribute("data-finished","true",timeout=13500)
+                stamp=clock.inner_text()
+                assert 9<float(stamp.split()[0])<10,stamp
+                expect(field).to_have_attribute("data-solved","true")
+                expect(field.locator(".solve-heart")).to_be_visible()
+                p.wait_for_timeout(900)
+                assert clock.inner_text()==stamp
+                print("PASS cube clock and celebration",width,stamp,flush=True)
+            if scene=="chess": expect(field.locator(".cafe-chess b svg")).to_have_count(32)
             assert field.evaluate("""e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.meadow-tools button')].every(b=>{const q=b.getBoundingClientRect();return q.left>=r.left-1&&q.right<=r.right+1})}"""), scene
             p.wait_for_timeout(115)
             skip.tap()

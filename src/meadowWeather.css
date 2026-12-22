@@ -253,3 +253,29 @@
 
 .ti-puppy-meadow[data-snack="4"] .meadow-dog-snow .dog-arm-left{transform:rotate(35deg)}
 .ti-puppy-meadow[data-snack="4"] .meadow-dog-honey .dog-arm-right{transform:rotate(-35deg)}
+.cube-clock{position:absolute;z-index:23;bottom:12px;left:33%;transform:translateX(-50%);padding:3px 8px;background:#192430e6;color:#fff1bd;border:1px solid #fff0caa6;box-shadow:0 2px 6px #23303944;font:bold 12px/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;border-radius:9px;pointer-events:none;white-space:nowrap}
+.cube-clock[data-finished=true]{color:#9ef7ca;border-color:#adffcf}
+.solve-heart{position:absolute;bottom:98px;left:33%;color:#ed6a83;font-size:18px;z-index:26;pointer-events:none;text-shadow:0 1px 2px white}
+.ti-puppy-meadow .meadow-dog:is([data-scene=hug],[data-scene=rest]) .dog-eye,.ti-puppy-meadow[data-solved=true] .meadow-dog .dog-eye{height:6px;width:8px;border-radius:50% 50% 0 0;border:0;border-top:2.4px solid var(--ink);background:none;animation:none;translate:-1px 1px}
+.ti-puppy-meadow .meadow-dog[data-scene=rest] .dog-eye{rotate:180deg}
+.ti-puppy-meadow[data-solved=true] .meadow-dog .dog-cheek,.ti-puppy-meadow .meadow-dog[data-scene=hug] .dog-cheek{display:block;background:#f59a8e;opacity:.6;border-radius:50%;height:4px;width:9px}
+@media(prefers-reduced-motion:no-preference){
+.meadow-wrap .meadow-dog-honey[data-running=true] .dog-rig{animation-duration:1.13s;animation-delay:-.59s}
+.meadow-wrap .meadow-dog-snow[data-running=true] .dog-rig{animation-duration:1.52s;animation-delay:-.09s}
+.meadow-wrap .meadow-dog-honey[data-running=true] :is(.dog-back-leg,.dog-front-leg,.dog-ear){animation-duration:.89s}
+.meadow-wrap .meadow-dog-honey[data-running=true] :is(.dog-leg-right,.dog-arm-left){animation-delay:-.445s}
+.meadow-wrap .meadow-dog-honey[data-scene=balance] .dog-rig{animation-delay:-.36s;animation-duration:.83s}
+.meadow-wrap .ti-puppy-meadow[data-solved=true] .meadow-dog-snow .dog-rig{animation:solve-squeeze 5.6s ease-in-out both}
+.meadow-wrap .ti-puppy-meadow[data-solved=true] .meadow-dog-honey .dog-rig{animation:solve-reply 4.8s .7s ease-in-out both}
+.meadow-wrap .ti-puppy-meadow[data-solved=true] .meadow-dog-snow .dog-arm-right{animation:solve-arm 5.6s both;z-index:8;height:30px;transform-origin:top}
+.meadow-wrap .ti-puppy-meadow[data-solved=true] .meadow-dog-honey .dog-arm-left{animation:solve-arm 4.8s .7s both;--angle:75deg;z-index:8;transform-origin:top}
+.ti-puppy-meadow[data-solved=true] .tiny-book{animation:put-down .45s forwards}
+.ti-puppy-meadow[data-solved=true] .tiny-cube{animation:lower-cube .75s forwards}
+.solve-heart{animation:happy-heart 4.7s .52s both}
+@keyframes happy-heart{0%,100%{opacity:0;transform:translate(-50%,8px) scale(.35)}17%,76%{opacity:1;transform:translate(-50%,-5px) scale(1.1)}}
+@keyframes put-down{to{translate:-16px 13px;rotate:-14deg;opacity:.15}}
+@keyframes lower-cube{to{translate:25px 10px;scale:.76}}
+@keyframes solve-arm{19%,85%{transform:rotate(var(--angle,-82deg))}}
+@keyframes solve-squeeze{8%{transform:translate(0,-8px) rotate(-4deg)}22%,80%{transform:translate(8px,-1px) rotate(9deg)}45%,63%{transform:translate(10px,-3px) rotate(7deg)}}
+@keyframes solve-reply{20%,75%{transform:translate(-4px,0) rotate(-6deg)}50%{transform:translate(-5px,-2px) rotate(-4deg)}}
+}
