@@ -12,7 +12,7 @@ import GiftPlanner from './GiftPlanner.jsx';
 import {Gift as GiftNavIcon,BookUser as AddressNavIcon} from 'lucide-react';
 import TravelLinkReminder from './TravelLinkReminder.jsx';
 import DeskOrganizer from './DeskOrganizer.jsx';
-import SharedCompetitions from './SharedCompetitions.jsx';
+import CompetitionBoard from './CompetitionBoard.jsx';
 import DirectionIcon from './DirectionIcon.jsx';
 import {updateApplication,applicationDetails} from './jobApplicationLogic.js';
 import ListeningNow from './ListeningNow.jsx';
@@ -638,10 +638,9 @@ function NewsCard({ item, saved, onSave, deskTopic, onRename }) {
 // CLIMBING COMPETITIONS
 // ============================================================
 
-function CompetitionCard({ event }) {
+function CompetitionCard({ event, embedded=false }) {
   const start=/^\d{4}-\d{2}-\d{2}$/.test(event.date||"")?event.date:"";
-  return (
-    <details className="panel competition-card"><summary style={{cursor:"pointer",padding:"8px 0"}}><strong>{event.name}</strong> · {start?competitionDateText(start,event.endDate):event.date || "TBA"} · {event.venue || "Venue unverified"}{start&&<small style={{display:"block",color:"#f4d89b",fontWeight:700}}>{competitionCountdown(start,event.endDate)}</small>}<small style={{display:"block",opacity:.8}}>Expand / collapse details</small></summary>
+  const content = <>
       <div className="card-top">
         <Priority type="timeSensitive" />
 
@@ -650,9 +649,7 @@ function CompetitionCard({ event }) {
         </span>
       </div>
 
-      <h3>{event.name}</h3>
-
-      <p>{event.venue || 'Venue unverified'}</p>
+      {!embedded&&<><h3>{event.name}</h3><p>{event.venue || 'Venue unverified'}</p></>}
 
       <div className="event-details">
         <span>Date</span>
@@ -678,8 +675,8 @@ function CompetitionCard({ event }) {
       <External href={event.source}>
         Event announcement
       </External>
-    </details>
-  );
+    </>;
+  return embedded?<div className="competition-card-content">{content}</div>:<details className="panel competition-card"><summary><strong>{event.name}</strong> · {start?competitionDateText(start,event.endDate):event.date || 'TBA'} · {event.venue || 'Venue unverified'}{start&&<small className="shared-comp-countdown">{competitionCountdown(start,event.endDate)}</small>}</summary>{content}</details>;
 }
 
 // ============================================================
@@ -1533,24 +1530,7 @@ function App() {
 
         {tab === 'Climbing' && (
           <>
-            <SharedCompetitions>
-            <SectionTitle
-              icon={Mountain}
-              title="Front Range competitions"
-              subtitle="Open and community climbing competitions in Colorado."
-            />
-
-            
-            {events.length > 0 ? (
-              <div className="news-grid">
-                {events.map((event, index) => (
-                  <CompetitionCard
-                    key={event.registration || index}
-                    event={event}
-                  />
-                ))}
-              </div>
-            ) : null}
+            <CompetitionBoard additional={events.map((event,index)=>({id:event.registration||event.source||index,title:event.name,venue:event.venue,location:event.location,date:/^\d{4}-\d{2}-\d{2}$/.test(event.date||'')?event.date:'',dateHint:event.date,endDate:event.endDate,registration:event.registration,original:event}))} renderAdditional={event=><CompetitionCard event={event} embedded/>}/>
 
             <article className="panel">
               <h3>Competition discovery</h3>
@@ -1568,7 +1548,7 @@ function App() {
               </p>
             </article>
 
-            </SharedCompetitions>
+
             <SectionTitle
               icon={Mountain}
               title="Climbing news"

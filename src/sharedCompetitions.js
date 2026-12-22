@@ -19,3 +19,20 @@ export const localToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/D
 export function competitionDateText(start,end=''){const label=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&Number.isFinite(Date.parse(d))?new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')):'';return label(start)?label(start)+(end&&end!==start&&label(end)?' to '+label(end):''):'Date TBD'}
 export function competitionCountdown(start,end='',today=localToday()){if(!/^\d{4}-\d{2}-\d{2}$/.test(start||''))return 'Date not confirmed';const days=Math.round((Date.parse(start)-Date.parse(today))/86400000);if(!Number.isFinite(days))return 'Date not confirmed';return days>0?days+' '+(days===1?'day':'days')+' until start':days===0?'Starts today':end&&end>=today?'In progress':'Past event'}
 
+
+export function mergeCompetitionRows(shared, reviewed){
+ const norm=v=>String(v||'').toLowerCase().replace(/\b20\d{2}\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const matches=(a,b)=>{
+  if(cleanUrl(a.registration)&&cleanUrl(a.registration)===cleanUrl(b.registration))return true;
+  if(!a.date||a.date!==b.date)return false;
+  const at=norm(a.title),bt=norm(b.title);
+  return !!at&&!!bt&&(at===bt||((at.length>=5&&(' '+bt+' ').includes(' '+at+' '))||(bt.length>=5&&(' '+at+' ').includes(' '+bt+' '))))&&(!a.venue||!b.venue||norm(a.venue)===norm(b.venue));
+ };
+ const out=shared.map(e=>({...e,shared:e,reviewed:null}));
+ for(const p of reviewed){
+  const hit=out.find(e=>!e.reviewed&&matches(e,p));
+  if(hit){hit.reviewed=p;hit.title=p.title||hit.title;hit.date=hit.date||p.date;hit.endDate=hit.endDate||p.endDate;hit.venue=hit.venue||p.venue;hit.location=hit.location||p.location}
+  else {const same=out.find(e=>e.reviewed&&matches(e,p));if(same)same.otherReviewed=[...(same.otherReviewed||[]),p];else out.push({...p,id:'reviewed:'+p.id,shared:null,reviewed:p});}
+ }
+ return out;
+}

@@ -122,7 +122,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/paper_competition_reader'&&!(method==='GET'&&path.startsWith('/rest/v1/newspaper_shared_competitions?'))&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has access to shared lists only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/paper_competition_reader'&&path!=='/rest/v1/rpc/competition_readonly_rows'&&!(method==='GET'&&path.startsWith('/rest/v1/newspaper_shared_competitions?'))&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has access to shared lists only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -318,7 +318,7 @@ export async function deleteToolbeltPDF(name){const owner=toolbeltOwner();if(!/^
 export function jobWatchPush(body){return request('/functions/v1/newspaper-job-watch','POST',{...body,newspaper:SITE})}
 
 export const canViewCompetitions=()=>request('/rest/v1/rpc/paper_competition_reader','POST',{});
-export function loadSharedCompetitions(){return request('/rest/v1/newspaper_shared_competitions?select=*&order=event_date.asc.nullslast')}
+export function loadSharedCompetitions(readonly=false){return readonly?request('/rest/v1/rpc/competition_readonly_rows','POST',{}):request('/rest/v1/newspaper_shared_competitions?select=*&order=event_date.asc.nullslast')}
 export async function createSharedCompetition(row){await request('/rest/v1/newspaper_shared_competitions','POST',row)}
 export async function updateSharedCompetition(id,row,version){
  const result=await request('/rest/v1/newspaper_shared_competitions?id=eq.'+encodeURIComponent(id)+'&updated_at=eq.'+encodeURIComponent(version),'PATCH',row);

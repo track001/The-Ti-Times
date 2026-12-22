@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mergeCompetitionRows,GRITSTONE} from '../src/sharedCompetitions.js';
+const original={id:'shared-id',...GRITSTONE,notes:'private test',waiver_ti:true};
+const reviewed={id:'public-id',title:'Greeley Gritstone',date:original.date,venue:original.venue,registration:original.registration,original:{fees:['60','40','5']}};
+test('unifies public and shared without changing source records',()=>{const before=JSON.stringify(original);const [item,...rest]=mergeCompetitionRows([original],[reviewed]);assert.equal(rest.length,0);assert.equal(item.id,'shared-id');assert.equal(item.shared.notes,'private test');assert.equal(item.shared.waiver_ti,true);assert.deepEqual(item.reviewed.original.fees,['60','40','5']);assert.equal(JSON.stringify(original),before)});
+test('matches aliases when the registration link is absent',()=>assert.equal(mergeCompetitionRows([{...original,registration:''}],[{...reviewed,registration:''}]).length,1));
+test('distinct events at the same gym are not merged',()=>assert.equal(mergeCompetitionRows([original],[{...reviewed,registration:'',title:'Other contest'}]).length,2));
+test('archived and guest records remain separate from private data',()=>{assert.equal(mergeCompetitionRows([{...original,archived:true}],[reviewed])[0].archived,true);const guest=mergeCompetitionRows([],[reviewed]);assert.equal(guest[0].shared,null);assert.equal(JSON.stringify(guest).includes('private test'),false)});
+test('multiple public sources stay attached',()=>{const [item,...rest]=mergeCompetitionRows([original],[reviewed,{...reviewed,id:'additional',original:{source:'legacy'}}]);assert.equal(rest.length,0);assert.equal(item.otherReviewed.length,1)});

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "greeley-gritstone-2027-01-17",
+      "title": "Greeley Gritstone",
+      "discipline": "Bouldering",
+      "date": "2027-01-17",
+      "dateStatus": "confirmed",
+      "venue": "Greeley Climbing Collective",
+      "location": "Greeley, CO",
+      "address": "1516 8th Ave, Greeley, CO 80631",
+      "timezone": "America/Denver",
+      "status": "confirmed",
+      "checked": "2026-12-17",
+      "overview": "Annual community bouldering competition with separate Citizens and Open categories, an evening Open final, prizes, vendors, and a DJ.",
+      "registration": {
+        "value": "Tickets listed",
+        "status": "confirmed",
+        "url": "https://climbingcollective.portal.approach.app/event/3827/booking/73122",
+        "sources": ["registration"],
+        "note": "Prices are listed ticket prices before any additional checkout fees. Availability can change."
+      },
+      "fees": [
+        {"label": "Open", "value": "$60", "status": "confirmed", "sources": ["registration"]},
+        {"label": "Citizens", "value": "$40", "status": "confirmed", "sources": ["registration"]},
+        {"label": "Spectator", "value": "$5", "status": "confirmed", "sources": ["registration"]}
+      ],
+      "schedule": [
+        {"label": "Open · check-in", "value": "7:30 AM", "status": "confirmed", "sources": ["organizer", "registration"]},
+        {"label": "Open · redpoint qualifiers", "value": "8:00–11:00 AM", "status": "confirmed", "sources": ["organizer", "registration"]},
+        {"label": "Citizens · check-in", "value": "11:00 AM", "status": "confirmed", "sources": ["organizer", "registration"]},
+        {"label": "Citizens · redpoint round", "value": "11:30 AM–3:30 PM", "status": "confirmed", "sources": ["organizer", "registration"]},
+        {"label": "Open · onsight finals", "value": "Approx. 5:30–8:00 PM", "status": "estimated", "sources": ["organizer", "registration"], "note": "Approximate timing published by the organizer."},
+        {"label": "Awards", "value": "After finals", "status": "confirmed", "sources": ["organizer", "registration"]}
+      ],
+      "divisions": [
+        {"label": "Citizens", "value": "Redpoint scoring from your five hardest tops. Women's and men's Beginner (V0–V2), Intermediate (V3–V5), and Advanced (V6–V8), plus a non-binary division. Prizes for the top three in each division.", "status": "confirmed", "sources": ["registration"]},
+        {"label": "Open", "value": "Redpoint qualifiers followed by onsight finals. Five competitors per gender category advance. Prizes for the top three.", "status": "confirmed", "sources": ["registration"]}
+      ],
+      "details": [
+        {"label": "Hours", "value": "7:30 AM–9:00 PM MST", "status": "confirmed", "sources": ["registration"], "note": "The submitted flyer advertised 9 AM–9 PM. The organizer's event page and booking portal both specify a 7:30 AM Open check-in."},
+        {"label": "Registration deadline", "value": "", "status": "unknown", "sources": [], "note": "No deadline identified on the public event listing."},
+        {"label": "Open prize amounts", "value": "", "status": "unknown", "sources": [], "note": "Prizes are advertised but dollar amounts were not specified."}
+      ],
+      "notes": "Times are local to Colorado. The organizer states that the schedule may change. Recheck the event page before traveling.",
+      "sources": [
+        {"id": "organizer", "label": "Climbing Collective · official event schedule", "url": "https://climbingcollective.co/"},
+        {"id": "registration", "label": "Official booking portal · prices, categories, schedule", "url": "https://climbingcollective.portal.approach.app/event/3827/booking/73122"},
+        {"id": "venue", "label": "Greeley gym · address and contact", "url": "https://climbingcollective.co/greeley"}
+      ]
+    }
+  ]
+}
