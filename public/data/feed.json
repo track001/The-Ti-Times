@@ -26,20 +26,20 @@
       "completedAt": "2026-12-22T07:26:45.096799+00:00"
     }
   ],
-  "generatedAt": "2026-12-22T08:43:54.430988+00:00",
-  "collectionStartedAt": "2026-12-22T08:43:39.293633+00:00",
-  "latestArticleAt": "2026-12-22T08:06:05+00:00",
+  "generatedAt": "2026-12-22T17:27:15.386679+00:00",
+  "collectionStartedAt": "2026-12-22T17:26:55.905576+00:00",
+  "latestArticleAt": "2026-12-22T17:00:00+00:00",
   "successfulSources": 93,
   "totalSources": 95,
   "failedSources": [
     "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1502,
-  "clusteredStoryCount": 1415,
+  "rawArticleCount": 1533,
+  "clusteredStoryCount": 1445,
   "storyCount": 90,
-  "groupedStories": 25,
-  "duplicatesConsolidated": 87,
+  "groupedStories": 28,
+  "duplicatesConsolidated": 88,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -70,8 +70,8 @@
       "Space systems": 2
     },
     "Climbing": {
-      "Elite ascents": 9,
-      "Competitions": 2,
+      "Elite ascents": 10,
+      "Competitions": 1,
       "Routesetting": 1,
       "Access & local": 1,
       "Coaching & culture": 5
@@ -97,6 +97,288 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "‘I Play Rocky’ Star Anthony Ippolito to Receive Breakthrough Performance Award at Palm Springs Film Fest",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/i-play-rocky-anthony-ippolito-palm-springs-award-1236781706/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "The actor stars as Sylvester Stallone in the film that tells the true story of how 'Rocky' became the ultimate underdog movie at the Oscars…",
+      "category": "Entertainment",
+      "published": "2026-12-22T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘I Play Rocky’ Star Anthony Ippolito to Receive Breakthrough Performance Award at Palm Springs Film Fest",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/i-play-rocky-anthony-ippolito-palm-springs-award-1236781706/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "The actor stars as Sylvester Stallone in the film that tells the true story of how 'Rocky' became the ultimate underdog movie at the Oscars…",
+          "category": "Entertainment",
+          "published": "2026-12-22T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "anthony award breakthrough fest ippolito palm performance play receive rocky springs star"
+    },
+    {
+      "title": "The Black Film Critics Circle Names ‘The Odyssey’ Best Film of 2026",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/2026-black-film-critics-circle-awards-winners-1236781766/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "The Christopher Nolan epic leads with five awards, including best ensemble performance.",
+      "category": "Entertainment",
+      "published": "2026-12-22T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The Black Film Critics Circle Names ‘The Odyssey’ Best Film of 2026",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/2026-black-film-critics-circle-awards-winners-1236781766/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "The Christopher Nolan epic leads with five awards, including best ensemble performance.",
+          "category": "Entertainment",
+          "published": "2026-12-22T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "best black circle critics names odyssey"
+    },
+    {
+      "title": "Seth Green, Ashley Greene Rom-Com ‘Grace Period’ From Director Peter Facinelli Lands Release (Exclusive)",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/grace-period-seth-green-ashley-greene-facinelli-release-1236782012/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "Brainstorm Media will distribute the feature that also stars Beverly D'Angelo, Matt Walsh and Rhys Darby.",
+      "category": "Entertainment",
+      "published": "2026-12-22T16:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Seth Green, Ashley Greene Rom-Com ‘Grace Period’ From Director Peter Facinelli Lands Release (Exclusive)",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/grace-period-seth-green-ashley-greene-facinelli-release-1236782012/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "Brainstorm Media will distribute the feature that also stars Beverly D'Angelo, Matt Walsh and Rhys Darby.",
+          "category": "Entertainment",
+          "published": "2026-12-22T16:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "ashley com director exclusive facinelli grace green greene lands period peter rom seth"
+    },
+    {
+      "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
+      "url": "https://gripped.com/news/brent-barghahn-climbs-magic-line-5-14c-in-yosemite/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Brent Barghahn makes the ninth known ascent of the splitter test-piece The post Brent Barghahn Climbs Magic Line 5.14c in Yosemite appeared first on Gripped…",
+      "category": "Climbing",
+      "published": "2026-12-22T15:45:17+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVGJfdGlJU0lWbGxvSV9CTmtLenVlMGFzN0ZRSkt3SEF0QmxUREZNVl9xUmVwOFR0T1NJaEZYbGg4aGdwMG1sQWFwbEV3WU1fa3hDMmY1WFpLM3haOFpEV3U3b1hWLVhtN2xDME5hMmNXMGc3Z1BOeGNXM3B5bXE4R2pn?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-22T15:46:01+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
+          "url": "https://gripped.com/news/brent-barghahn-climbs-magic-line-5-14c-in-yosemite/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Brent Barghahn makes the ninth known ascent of the splitter test-piece The post Brent Barghahn Climbs Magic Line 5.14c in Yosemite appeared first on Gripped…",
+          "category": "Climbing",
+          "published": "2026-12-22T15:45:17+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+      "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+      "source": "BleepingComputer",
+      "summary": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T15:36:47+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+          "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+          "source": "BleepingComputer",
+          "summary": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T15:36:47+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "USPS says it contained cyberattack after finding suspicious activity on servers",
+      "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
+      "source": "The Record",
+      "summary": "After discovering the hackers in USPS systems, they “took appropriate steps to investigate, contain, and remediate the activity.”",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T15:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "USPS says it contained cyberattack after finding suspicious activity on servers",
+          "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
+          "source": "The Record",
+          "summary": "After discovering the hackers in USPS systems, they “took appropriate steps to investigate, contain, and remediate the activity.”",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T15:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Goodbye, Terra! NASA satellite takes final look at Earth before powering off forever | Space photo of the day for Dec. 22, 2026",
+      "url": "https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026",
+      "source": "Space.com",
+      "summary": "NASA's Terra satellite captured its last image of Earth in this snapshot, which shows the Gulf Coast from the Texas Coastal Bend to the Mississippi…",
+      "category": "Space & Aviation",
+      "published": "2026-12-22T15:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Goodbye, Terra! NASA satellite takes final look at Earth before powering off forever | Space photo of the day for Dec. 22, 2026",
+          "url": "https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026",
+          "source": "Space.com",
+          "summary": "NASA's Terra satellite captured its last image of Earth in this snapshot, which shows the Gulf Coast from the Texas Coastal Bend to the Mississippi…",
+          "category": "Space & Aviation",
+          "published": "2026-12-22T15:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "source": "The Hacker News",
+      "summary": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T14:53:38+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+          "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+          "source": "The Hacker News",
+          "summary": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T14:53:38+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video)",
+      "url": "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video",
+      "source": "Space.com",
+      "summary": "The four astronauts of SpaceX's Crew-13 mission moved their Crew Dragon capsule to a different port at the ISS on Monday (Dec. 21) to make…",
+      "category": "Space & Aviation",
+      "published": "2026-12-22T14:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video)",
+          "url": "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video",
+          "source": "Space.com",
+          "summary": "The four astronauts of SpaceX's Crew-13 mission moved their Crew Dragon capsule to a different port at the ISS on Monday (Dec. 21) to make…",
+          "category": "Space & Aviation",
+          "published": "2026-12-22T14:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Aviation & safety"
+    },
+    {
+      "title": "SpaceX will try to recover Starship upper stage today, wrapping up epic double-catch Flight 16: Watch it live",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase",
+      "source": "Space.com",
+      "summary": "SpaceX will attempt to finish off the historic double-catch Starship Flight 16 with the recovery of the vehicle's Ship upper stage today. Here's how to…",
+      "category": "Space & Aviation",
+      "published": "2026-12-22T11:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "SpaceX will try to recover Starship upper stage today, wrapping up epic double-catch Flight 16: Watch it live",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase",
+          "source": "Space.com",
+          "summary": "SpaceX will attempt to finish off the historic double-catch Starship Flight 16 with the recovery of the vehicle's Ship upper stage today. Here's how to…",
+          "category": "Space & Aviation",
+          "published": "2026-12-22T11:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "summary": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T10:05:05+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+          "source": "BleepingComputer",
+          "summary": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T10:05:05+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "AI in science: 5 existential questions, answered",
+      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+      "source": "MIT Technology Review",
+      "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-22T10:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "AI in science: 5 existential questions, answered",
+          "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+          "source": "MIT Technology Review",
+          "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T10:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
+    },
     {
       "title": "Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made Friends on Mountains Worldwide",
       "url": "https://www.climbing.com/community/freddy-mendoza-lizana/",
@@ -160,29 +442,70 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "Liam Neeson Says ‘Taken 4’ Won’t Happen Because ‘We’ve Exhausted the Storyline’ — Unless It Involves His ‘Grandchild’ Being Kidnapped",
-      "url": "https://variety.com/2026/film/news/liam-neeson-taken-4-wont-happen-exhausted-storyline-1236982285/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Liam Neeson says another “Taken” film will likely never happen because the central plot has run its course, at least in his opinion. “No, there…",
-      "category": "Entertainment",
-      "published": "2026-12-22T05:24:18+00:00",
+      "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
+      "url": "https://arxiv.org/abs/2612.31455",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.31455v1 Announce Type: new Abstract: Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-22T05:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Liam Neeson Says ‘Taken 4’ Won’t Happen Because ‘We’ve Exhausted the Storyline’ — Unless It Involves His ‘Grandchild’ Being Kidnapped",
-          "url": "https://variety.com/2026/film/news/liam-neeson-taken-4-wont-happen-exhausted-storyline-1236982285/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Liam Neeson says another “Taken” film will likely never happen because the central plot has run its course, at least in his opinion. “No, there…",
-          "category": "Entertainment",
-          "published": "2026-12-22T05:24:18+00:00",
+          "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
+          "url": "https://arxiv.org/abs/2612.31455",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.31455v1 Announce Type: new Abstract: Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T05:00:00+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "because being exhausted grandchild happen his involves kidnapped liam neeson says storyline taken unless won"
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Interpretable Multimodal Depression Screening on Cam-CAN via fMRI Connectivity Graph Neural Networks and Clinical Measures",
+      "url": "https://arxiv.org/abs/2612.31555",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.31555v1 Announce Type: new Abstract: Population-based screening for Major Depressive Disorder requires balancing sensitivity against specificity to avoid overwhelming clinical resources. Existing screening pipelines often…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-22T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Interpretable Multimodal Depression Screening on Cam-CAN via fMRI Connectivity Graph Neural Networks and Clinical Measures",
+          "url": "https://arxiv.org/abs/2612.31555",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.31555v1 Announce Type: new Abstract: Population-based screening for Major Depressive Disorder requires balancing sensitivity against specificity to avoid overwhelming clinical resources. Existing screening pipelines often…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Pirates of America: A Simulated Environment for Evaluating Agentic Systems in Conflict Scenarios",
+      "url": "https://arxiv.org/abs/2612.31562",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.31562v1 Announce Type: new Abstract: Evaluating LLM-based agents in conflict settings requires environments that can simulate adversarial dynamics and imperfect information, as well as frameworks…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-22T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Pirates of America: A Simulated Environment for Evaluating Agentic Systems in Conflict Scenarios",
+          "url": "https://arxiv.org/abs/2612.31562",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.31562v1 Announce Type: new Abstract: Evaluating LLM-based agents in conflict settings requires environments that can simulate adversarial dynamics and imperfect information, as well as frameworks…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
     },
     {
       "title": "NASA working to fix faulty cooling unit on the International Space Station",
@@ -254,48 +577,26 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
-      "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
-      "source": "The Hacker News",
-      "summary": "Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of \"unauthorized abuse\" of customer application secrets. \"As a precautionary measure, we…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T02:26:28+00:00",
+      "title": "Opening an OpenAI Office in Canada",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "source": "OpenAI",
+      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-22T00:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
-          "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
-          "source": "The Hacker News",
-          "summary": "Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of \"unauthorized abuse\" of customer application secrets. \"As a precautionary measure, we…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T02:26:28+00:00",
+          "title": "Opening an OpenAI Office in Canada",
+          "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+          "source": "OpenAI",
+          "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T00:00:00+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Yazio data breach exposes personal data of 26.5 million users",
-      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
-      "source": "BleepingComputer",
-      "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-21T23:00:16+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Yazio data breach exposes personal data of 26.5 million users",
-          "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
-          "source": "BleepingComputer",
-          "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-21T23:00:16+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
+      "editorialLane": "Industry & tools"
     },
     {
       "title": "Senate leaves Trump’s cyber nominees unconfirmed",
@@ -308,6 +609,15 @@
       "sources": [
         {
           "title": "Senate leaves Trump’s cyber nominees unconfirmed",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaDQxYzVjZ29rbHJRa0llY1hoN1J1T1Bub1BVZXotSTM5Y3cwd1VJcTdrMGlrMXdnUDRLMENmZTJKQW53R2lIYk1Vd3ZjYnFXUWZFMWk4cVc1UUMyQll6SWlLOGYyVXc0aFZrWWh2a2NmTzQ4T0ZoQ2JJSExrMFlCYzdJXzQ4dlFpa2tTWk40VmUxNXg4ZU9KR1o2TkRqR3JzYnRB?oc=5",
+          "source": "Federal News Network",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-21T22:52:19+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Senate leaves Trump’s cyber nominees unconfirmed",
           "url": "https://federalnewsnetwork.com/cybersecurity/2026/12/senate-leaves-trumps-cyber-nominees-unconfirmed/",
           "source": "Federal News Network",
           "summary": "The Senate is leaving town for the year without taking a final vote on Kirsten Davies’ nomination for national cyber director.",
@@ -316,7 +626,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2
     },
     {
       "title": "NASA Awards Contracts to Expand Moon Base Development",
@@ -341,28 +651,6 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "SpaceX launches Starship Flight 16 megarocket, catches giant booster in double landing attempt (video)",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites",
-      "source": "Space.com",
-      "summary": "For the first time in nearly two years, SpaceX has recovered the first stage of its Starship megarocket —and it has a chance to complete…",
-      "category": "Space & Aviation",
-      "published": "2026-12-21T21:48:39+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "SpaceX launches Starship Flight 16 megarocket, catches giant booster in double landing attempt (video)",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites",
-          "source": "Space.com",
-          "summary": "For the first time in nearly two years, SpaceX has recovered the first stage of its Starship megarocket —and it has a chance to complete…",
-          "category": "Space & Aviation",
-          "published": "2026-12-21T21:48:39+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
       "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
       "source": "NASA",
@@ -378,28 +666,6 @@
           "summary": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA…",
           "category": "Space & Aviation",
           "published": "2026-12-21T21:27:20+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "NASA Looks Ahead to Moon Base Mission Control",
-      "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
-      "source": "NASA",
-      "summary": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
-      "category": "Space & Aviation",
-      "published": "2026-12-21T21:05:16+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA Looks Ahead to Moon Base Mission Control",
-          "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
-          "source": "NASA",
-          "summary": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
-          "category": "Space & Aviation",
-          "published": "2026-12-21T21:05:16+00:00",
           "priority": "informational"
         }
       ],
@@ -491,31 +757,6 @@
       "editorialLane": "Industry & tools"
     },
     {
-      "title": "Ben Affleck Says Lawyers Told Him to ‘Take All the AI Out’ of His ‘Animals’ Movie, but Netflix Changed Course Two Weeks Before Release",
-      "url": "https://variety.com/2026/film/news/ben-affleck-netflix-ai-animals-interpositive-deal-1236981463/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Ben Affleck has heralded his use of AI in his Netflix thriller movie “Animals” as “a good example” of how to ethically use AI in…",
-      "category": "Entertainment",
-      "published": "2026-12-21T18:46:06+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Ben Affleck Says Lawyers Told Him to ‘Take All the AI Out’ of His ‘Animals’ Movie, but Netflix Changed Course Two Weeks Before Release",
-          "url": "https://variety.com/2026/film/news/ben-affleck-netflix-ai-animals-interpositive-deal-1236981463/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Ben Affleck has heralded his use of AI in his Netflix thriller movie “Animals” as “a good example” of how to ethically use AI in…",
-          "category": "Entertainment",
-          "published": "2026-12-21T18:46:06+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "affleck all animals ben but changed course him his lawyers netflix out says take told two weeks"
-    },
-    {
       "title": "A new Senate bill protects critical infrastructure from AI powered cyber attacks",
       "url": "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/",
       "source": "Federal News Network",
@@ -526,6 +767,15 @@
       "sources": [
         {
           "title": "A new Senate bill protects critical infrastructure from AI powered cyber attacks",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNYXpKVHZPWGwteGhtQTZCVEFKaThQOXZJcWFtUGI0SFNhUG00UG5LQVo2NUMxVjRPT3RfdENyTFdWYVkzcjVUOVdyZVZJa180NzVzSG9YdnA5OVkzdXhPWHYyV0YwaVozRGR6cmVyRS1uSVVTb2xNOWNZd3VjYTRaNjdvN0NpYWdRRnNDOGFsODAzWHZMa0hvLXZuZW1rRDJKOGxIN1VNTkw5R2dDaWFkZHg4d0ZzYy1GcDdvN1k1a3hvNnBSVTNIRTQwSUppek9lQlhz?oc=5",
+          "source": "Federal News Network",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-22T00:21:37+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "A new Senate bill protects critical infrastructure from AI powered cyber attacks",
           "url": "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/",
           "source": "Federal News Network",
           "summary": "Sen. King’s bill would require AI developers to contribute to a $1 billion recovery fund for AI-powered hacks into critical infrastructure systems.",
@@ -534,29 +784,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
-    },
-    {
-      "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
-      "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
-      "source": "The Hacker News",
-      "summary": "A threat actor known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group's victimology footprint.…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-21T17:56:57+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
-          "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
-          "source": "The Hacker News",
-          "summary": "A threat actor known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group's victimology footprint.…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-21T17:56:57+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
+      "sourceCount": 2
     },
     {
       "title": "Cyber Force study fails the assignment",
@@ -569,6 +797,15 @@
       "sources": [
         {
           "title": "Cyber Force study fails the assignment",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNT2JUNTZ3QUltbi1sLUlORDk1Y2V5cERVemJWMmtlWTMtdnQzNFNrNXRzNEIxY3lJMzd1S0FHVk15RUxlTzhWTjRhcXljSk5zLVFXVHJMNjdnUXFVMFJ6eEhELWROaUtTTEMxRllTVUlNbWg5aXU3M3FDbk9KX29ZZw?oc=5",
+          "source": "DefenseScoop",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-21T15:38:09+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Cyber Force study fails the assignment",
           "url": "https://defensescoop.com/2026/12/21/cyber-force-study-fails-the-assignment/",
           "source": "DefenseScoop",
           "summary": "None of the report’s proposed recommendations would address the biggest problems in the current force generation model: the fact that five different services organize, train,…",
@@ -577,7 +814,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2
     },
     {
       "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
@@ -747,94 +984,6 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "url": "https://openai.com/index/gpt-ada-physics",
-      "source": "OpenAI",
-      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-21T06:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "GPT-Ada helps physicists make progress on decades-old problems",
-          "url": "https://openai.com/index/gpt-ada-physics",
-          "source": "OpenAI",
-          "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T06:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
-    },
-    {
-      "title": "Consilient persona induction from observed behaviour for user simulation by language models",
-      "url": "https://arxiv.org/abs/2612.29581",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.29581v1 Announce Type: new Abstract: Language models are nowadays used to generate so-called silicon samples by simulating users from personas which are short textual descriptions…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-21T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Consilient persona induction from observed behaviour for user simulation by language models",
-          "url": "https://arxiv.org/abs/2612.29581",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.29581v1 Announce Type: new Abstract: Language models are nowadays used to generate so-called silicon samples by simulating users from personas which are short textual descriptions…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
-      "url": "https://arxiv.org/abs/2612.29645",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.29645v1 Announce Type: new Abstract: Computer-use agents operate a machine through its graphical interface, browser, and shell, which lets them complete workflows that no application…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-21T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
-          "url": "https://arxiv.org/abs/2612.29645",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.29645v1 Announce Type: new Abstract: Computer-use agents operate a machine through its graphical interface, browser, and shell, which lets them complete workflows that no application…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "From Passive Observation to Natural Conversation with a Multimodal fMRI Foundation Model",
-      "url": "https://arxiv.org/abs/2612.29697",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.29697v1 Announce Type: new Abstract: In live conversation, people alternate between listening and speaking, and what they say influences what they hear next. Whole-brain fMRI…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-21T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "From Passive Observation to Natural Conversation with a Multimodal fMRI Foundation Model",
-          "url": "https://arxiv.org/abs/2612.29697",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.29697v1 Announce Type: new Abstract: In live conversation, people alternate between listening and speaking, and what they say influences what they hear next. Whole-brain fMRI…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
       "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
       "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
       "source": "BleepingComputer",
@@ -886,28 +1035,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "source": "OpenAI",
-      "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-21T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-          "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-          "source": "OpenAI",
-          "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
     },
     {
       "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
@@ -972,6 +1099,28 @@
       "editorialLane": "Elite ascents"
     },
     {
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "source": "The Hacker News",
+      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-19T07:23:54+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+          "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+          "source": "The Hacker News",
+          "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-19T07:23:54+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
       "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
       "source": "The Hacker News",
@@ -1014,28 +1163,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Access & local"
-    },
-    {
-      "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
-      "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
-      "source": "NASA",
-      "summary": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging…",
-      "category": "Space & Aviation",
-      "published": "2026-12-19T03:21:02+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
-          "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
-          "source": "NASA",
-          "summary": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging…",
-          "category": "Space & Aviation",
-          "published": "2026-12-19T03:21:02+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Aviation & safety"
     },
     {
       "title": "Faster alerts aren’t enough for federal cyber defense",
@@ -1281,26 +1408,26 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
       "source": "The Hacker News",
-      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content…",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core…",
       "category": "Cyber & Tech",
-      "published": "2026-12-18T11:13:35+00:00",
+      "published": "2026-12-18T08:56:08+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-          "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+          "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
           "source": "The Hacker News",
-          "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content…",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core…",
           "category": "Cyber & Tech",
-          "published": "2026-12-18T11:13:35+00:00",
+          "published": "2026-12-18T08:56:08+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
+      "editorialLane": "Security engineering"
     },
     {
       "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
@@ -1423,28 +1550,6 @@
       "sourceCount": 1,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "brings console driven fell player sell"
-    },
-    {
-      "title": "Climbing Fighting for a Place at 2032 Olympics",
-      "url": "https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/",
-      "source": "Gripped outdoor climbing",
-      "summary": "Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation The post Climbing Fighting for…",
-      "category": "Climbing",
-      "published": "2026-12-17T19:23:45+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Climbing Fighting for a Place at 2032 Olympics",
-          "url": "https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/",
-          "source": "Gripped outdoor climbing",
-          "summary": "Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation The post Climbing Fighting for…",
-          "category": "Climbing",
-          "published": "2026-12-17T19:23:45+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Competitions"
     },
     {
       "title": "Moog to Provide Cruise Stage Thrusters for NASA’s SkyFall Mars Mission",
@@ -1837,61 +1942,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "Toronto Film Critics Association names You Can See Everything best picture",
-      "url": "https://torontofilmcritics.com/features/you-can-see-everything-sweeps-30th-annual-tfca-awards/",
-      "source": "Toronto Film Critics Association",
-      "summary": "Nathan Fielder and Lance Oppenheim's film earned four awards, including direction, documentary, and Amanda Seyfried's supporting performance. It is the association's first documentary best-picture winner.",
-      "category": "Entertainment",
-      "published": "2026-12-13T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSE1hRl90MzlIRXdJekFwUGtLR1ZaR0o4T21uR2Y4ZjNCWV83ZXFKVVpmYkhXa2RReWxucHVKeHdkMndCMmRTVjN4dUcxNVZDZXVVQTlxblRQTmtYNDczQ2F3VUFfTmR4NmFsZXJBTlhUMFVHVEFWWDlTa2t5SXhYbFhWSHBRSGtTUGR3WFQtRGk0djBfOEZJcXlLM05oX2s?oc=5",
-          "source": "The Hollywood Reporter",
-          "feedSource": "You Can See Everything film discovery",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-14T09:46:23+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Toronto Film Critics Association names You Can See Everything best picture",
-          "url": "https://torontofilmcritics.com/features/you-can-see-everything-sweeps-30th-annual-tfca-awards/",
-          "source": "Toronto Film Critics Association",
-          "summary": "Nathan Fielder and Lance Oppenheim's film earned four awards, including direction, documentary, and Amanda Seyfried's supporting performance. It is the association's first documentary best-picture winner.",
-          "category": "Entertainment",
-          "published": "2026-12-13T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "you-can-see-everything"
-    },
-    {
-      "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
-      "source": "Microsoft Security",
-      "summary": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-12T03:20:24+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
-          "source": "Microsoft Security",
-          "summary": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-12T03:20:24+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
-    },
-    {
       "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
       "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
       "source": "Federal Reserve research notes",
@@ -2185,28 +2235,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
-      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
-      "source": "NVIDIA",
-      "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-08T16:12:03+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
-          "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
-          "source": "NVIDIA",
-          "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA,…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-08T16:12:03+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "GDP by County and Personal Income by County, 2025",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T08:43:54.804881+00:00",
+  "generatedAt": "2026-12-22T17:27:15.852343+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
@@ -24,28 +24,6 @@
       "score": 4
     },
     {
-      "title": "CPTFNet: Category-Prototype Guided Attention and Task-Feedback Correction Network for HSI-LiDAR Classification",
-      "url": "http://arxiv.org/abs/2612.35077v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-21T15:57:13+00:00",
-      "authors": [
-        "Qiya Song",
-        "Huiyun Liu",
-        "Shutao Li",
-        "Renwei Dian",
-        "Yuanfa Ji",
-        "Xiangbin Liu"
-      ],
-      "bullets": [
-        "Problem / context: Although hyperspectral image (HSI) and Light Detection and Ranging (LiDAR) data capture complementary spectral and structural information, jointly classifying these two modalities remains challenging.",
-        "Method: To address these limitations, we propose the Category-Prototype Guided Attention and Task-Feedback Correction Network (CPTFNet).",
-        "Author-reported result: Experiments on three public HSI-LiDAR datasets demonstrate the effectiveness of CPTFNet."
-      ],
-      "summary": "Although hyperspectral image (HSI) and Light Detection and Ranging (LiDAR) data capture complementary spectral and structural information, jointly classifying these two modalities remains challenging. Existing HSI-LiDAR fusion methods, however, primarily rely on feature- or token-level interactions, with limited use of category-associated semantic...",
-      "summaryType": "Extractive abstract highlights",
-      "score": 4
-    },
-    {
       "title": "SciDet-Bench: Benchmarking AI-Generated Text Detection in Academic Writing",
       "url": "http://arxiv.org/abs/2612.35160v1",
       "source": "arXiv preprint",
@@ -66,6 +44,27 @@
         "Author-reported result: Our evaluation reveals that only 3 of 27 detectors achieve an overall recall above 50% at a 5% false-positive rate."
       ],
       "summary": "In academic writing, researchers use large language models to draft new passages and revise existing prose. These diverse uses blur the boundary between human and AI writing, complicating the detection of AI-generated academic text. Despite extensive research on AI-generated text detection, existing evaluations offer limited insight into how different...",
+      "summaryType": "Extractive abstract highlights",
+      "score": 3
+    },
+    {
+      "title": "A Compound Framework Combining Rule-Based Scoring, Machine Learning, and Large Language Models for Privilege Document Detection in E-Discovery",
+      "url": "http://arxiv.org/abs/2612.35158v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-21T16:34:58+00:00",
+      "authors": [
+        "Qiang Mao",
+        "Yuxing Sun",
+        "Charles Wang",
+        "Jianping Zhang",
+        "Han Qin"
+      ],
+      "bullets": [
+        "Problem / context: Privilege review is one of the most costly and risk-sensitive stages of e-discovery.",
+        "Method: This paper presents and evaluates an integrated, multi-stage privilege review framework that combines signature and entity detection, hierarchical term-based bucketing, rule-based scoring with explicit privilege-breaker rules, ML...",
+        "Author-reported result: Results suggest that this staged, evidence-enriching approach offers a scalable, explainable, and defensible alternative to standalone privilege classification methods."
+      ],
+      "summary": "Privilege review is one of the most costly and risk-sensitive stages of e-discovery. Traditional approaches, including keyword screening, supervised machine learning (ML), and large language model (LLM) classification, each face limitations in accuracy, explainability, or scalability. This paper presents and evaluates an integrated, multi-stage privilege...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     }

@@ -1,45 +1,37 @@
 {
   "status": "collected",
-  "updated": "2026-12-22T08:43:56.577436+00:00",
+  "updated": "2026-12-22T17:27:31.280965+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
-      "summary": "Israel's military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.",
+      "title": "Iran blames US for deadly drone strike in Iraq",
+      "summary": "The US has not yet commented on the accusation that it struck a car in southern Iraq on Monday, killing three Iranians and an Iraqi.",
       "source": "BBC",
-      "published": "2026-12-21T22:44:35+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeGhqTHZucTU5V2RLX0dxSU1IXzdHZWwtVGJsX1ptbDFKMWVrOG1UZXg2b2ZEdUNjQmE5Vk42LTZ3QllHZmQ1dzg4bkUxU3VwSjJUWUZlM0JkaXQ2VFpWeWdNcGwwbm0tRDNOeWRCREtYai1iMDJzenBZaW1aUG52UlZCSzFMZzBUaWQ1bXFXX0JuMXE1Wl93d0UtUnlrWHBuZTVKOVRRR1RkdTBIa2Uxei1TSGdMVTJwUm9WQjV0NkV4cnBDd0JF?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-21T16:39:59+00:00"
-        }
-      ]
+      "published": "2026-12-22T12:47:13+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+      "responses": []
     },
     {
       "region": "United States",
-      "kind": "policy",
-      "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
-      "summary": "China and the European Commission criticised the bill, with Beijing's Commerce Ministry warning it would take countermeasures if the US presses ahead.",
+      "kind": "disaster",
+      "title": "Top Democrat says a US invasion of Cuba would be an 'invitation to disaster'",
+      "summary": "Military action, which some believe may happen soon, could lead to a costly occupation, the incoming chairman of the Senate Armed Services Committee tells the…",
       "source": "BBC",
-      "published": "2026-12-22T06:54:51+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-22T14:06:08+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckddd7d41nljo?at_medium=RSS&at_campaign=rss",
       "responses": []
     },
     {
       "region": "Europe",
-      "kind": "security",
-      "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
-      "summary": "Zaporizhzhia is closer to the front line than any other major Ukrainian city, and has recently seen a sharp increase in deadly attacks.",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
+      "summary": "The strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.",
       "source": "BBC",
-      "published": "2026-12-21T18:35:49+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-22T15:18:27+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-22T08:43:56.577436+00:00"
+  "attemptedAt": "2026-12-22T17:27:31.280965+00:00"
 }
