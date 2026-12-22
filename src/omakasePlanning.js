@@ -46,7 +46,10 @@ export function service(hours='',promotion='',now=new Date()){
   const active=!warning&&(!dateTag.test(text)||text.includes(date))&&applies(text,day)&&windows(text).some(live)
   return {text,active}
  })
- return {warning,offers}
+ const shift=shifts.find(live)
+ const open=!!shift&&!closed&&!warning.includes('Holiday hours')&&!/^Shop /i.test(hours)
+ const until=open?((Math.floor(shift.end/60)%12||12)+':'+String(shift.end%60).padStart(2,'0')+(shift.end%1440<720?' AM':' PM')):null
+ return {warning,offers,open,until}
 }
 
 export async function locate(query,signal){

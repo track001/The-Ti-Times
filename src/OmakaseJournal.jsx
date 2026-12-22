@@ -39,7 +39,7 @@ function Today({visit}){
   {offers.map(({text,active},i)=><strong className={active?'om-live':'om-deal'} key={i}>{active?'On now':'Offer'} · {text}</strong>)}
  </>
 }
-function Origin({rows,route,setRoute}){
+export function Origin({rows,route,setRoute}){
  const [value,input]=useState(''),[options,choose]=useState([]),[message,notify]=useState('')
  const cache=useRef(new Map()),pending=useRef(null)
  useEffect(()=>()=>pending.current?.abort(),[])
