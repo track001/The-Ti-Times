@@ -3,7 +3,7 @@ export const providers=[
  ['Hulu','Subscription','Movies, series, animation, live (eligible plan)','https://www.hulu.com/','hulu.svg'],
  ['Prime Video','Subscription / rentals','Movies, series, animation','https://www.primevideo.com/','primevideo.svg'],
  ['Peacock','Subscription','Movies, series, sports, live','https://www.peacocktv.com/','peacock.svg'],
- ['Disney+','Subscription','Cartoon, movies, series','https://www.disneyplus.com/','disneyplus.svg'],
+ ['Disney+','Subscription','Cartoon, movies, series','https://www.disneyplus.com/','https://lumiere-a.akamaihd.net/v1/images/disney_logo_march_2024_050fef2e.png?region=0%2C0%2C1920%2C1080'],
  ['YouTube','Free / rentals','Cartoon, movies, live, climbing','https://www.youtube.com/','youtube.svg'],
  ['The Roku Channel','Free with ads','Movies, series, live','https://therokuchannel.roku.com/','roku.svg'],
  ['Tubi','Free with ads','Movies, series, cartoon','https://tubitv.com/','tubi.svg'],
