@@ -2,13 +2,13 @@ import React,{useEffect,useState} from 'react'
 import './howie.css'
 
 const stops=[['wander',5500],['sniff',4200],['lap',5200],['watch',3900],['play',3900],['watch',2800],['home',6400],['sit',7200],['ride',10500],['lick',5200],['home',4700]]
-export default function Howie({frozen,spill,reduced,scene,season,weather,sandwich}){
+export default function Howie({snack,frozen,spill,reduced,scene,season,weather,sandwich}){
  const [i,step]=useState(0)
  useEffect(()=>{
-  if(reduced||spill)return
+  if(reduced||spill||snack)return
   const t=setTimeout(()=>step(n=>(n+1)%stops.length),stops[i][1])
   return()=>clearTimeout(t)
- },[i,spill,reduced])
+ },[i,spill,reduced,snack])
  const cold=['fall','winter'].includes(season)||['hail','snow'].includes(weather)
  const coat=['rain','snow'].includes(weather)
  const [cleanup,setCleanup]=useState(false)
@@ -19,7 +19,7 @@ export default function Howie({frozen,spill,reduced,scene,season,weather,sandwic
    setCleanup(pick)
    if(pick){last.current=now;const t=setTimeout(()=>setCleanup(false),8800);return()=>clearTimeout(t)}
  },[scene,reduced])
- const action=reduced?'sit':spill?'berry':scene==='rainplay'?'splash':cleanup?'cleanup':scene==='ducks'?'sit':frozen?(i%2?'sit':'wander'):stops[i][0]
+ const action=snack?'chew':reduced?'sit':spill?'berry':scene==='rainplay'?'splash':cleanup?'cleanup':scene==='ducks'?'sit':frozen?(i%2?'sit':'wander'):stops[i][0]
  return <div className="howie" data-sando={sandwich} data-action={action} role="img" aria-label="Howie, a little beige Shorkie">
  <svg viewBox="0 0 100 85" stroke="#533e35" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="#dec19b">
  <ellipse cx="50" cy="79" rx="33" ry="4" stroke="none" fill="#37201933"/>
@@ -40,6 +40,9 @@ export default function Howie({frozen,spill,reduced,scene,season,weather,sandwic
  <path d="M41 51Q44 42 59 44Q66 40 73 44Q88 41 90 51Q90 58 76 55Q68 62 58 56Q41 60 41 51Z" fill="#ffe3b7" strokeWidth="1.8"/>
  <ellipse cx="66" cy="46" rx="5" ry="3.6" stroke="none" fill="#42302a"/>
  <path className="howie-tongue" d="M63 52Q66 65 70 52" strokeWidth="1.5" fill="#ed9391"/>
+ {snack&&<g transform="translate(66 52)"><g className="howie-chew" role="img" aria-label={snack}>
+ {snack==='Pig Ear'?<><path d="M-1 0Q-12 1 -9 11Q-5 17 4 20Q15 25 24 22Q28 20 20 11Q12 -1 2 0Z" fill="#d8954c" stroke="#87441c" strokeWidth="2.2"/><path d="M-4 6Q5 3 17 17Q4 16 -4 6" fill="#ae5a2e" stroke="#f7c77b" strokeWidth="2"/></>:<g transform="rotate(19)"><path d="M0 -3L14 -4 19 -3 36 -5 43 -3 42 4 20 6 14 4 0 5Z" fill="#8a422e" stroke="#58281d" strokeWidth="2"/><path d="M5 0L30 -1M15 2L39 1" stroke="#d48952" strokeWidth="1.6"/></g>}
+ </g></g>}
  </g>
  {action==='berry'&&[51,75].map(x=><g key={x} transform={'translate('+x+' 64)'}><ellipse className="beg-paw" rx="6.5" ry="8" fill="#ffe7ba"/></g>)}
  </g></g></svg>

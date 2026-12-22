@@ -80,3 +80,11 @@
 @keyframes meet-howie{0%,100%{opacity:1}23%,96%{opacity:1;left:3%;top:18px}26%,95%{opacity:0;left:3%;top:18px}}
 .howie[data-action=ride] .howie-step{animation:how-step .48s infinite}
 .howie[data-action=ride] .howie-sniff{animation:how-nose .75s 4.45s 3}
+.howie[data-action=chew]{left:14%;transition-duration:.75s;--w:clamp(48px,6vw,69px)}
+.howie[data-action=chew] .howie-step{animation:none}
+.howie-chew{transform-origin:0 0;animation:crunch 15s steps(12,end) forwards}
+@keyframes crunch{0%,7%{scale:1}92%{scale:.24}100%{scale:0}}
+@media(prefers-reduced-motion:no-preference){
+.howie[data-action=chew] .howie-sniff{animation:munch .625s 24 ease-in-out}
+@keyframes munch{0%,100%{transform:translateY(1px)}40%{transform:translateY(6px) rotate(7deg)}72%{transform:translateY(-1px) rotate(-3deg)}}
+}

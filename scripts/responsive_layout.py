@@ -1044,12 +1044,16 @@ def check_meadow_phone(browser,url,width):
         field=p.locator(".ti-puppy-meadow")
         expect(field).to_be_visible()
         expect(field.locator(".howie")).to_be_visible()
-        expect(field.locator(".sunflower-slope i")).to_have_count(44)
         p.locator(".meadow-settings summary").first.tap()
         season=p.locator(".meadow-config select").nth(0)
         weather=p.locator(".meadow-config select").nth(1)
         season.select_option("summer")
         weather.select_option("clear")
+        for month,count in [('winter',0),('spring',44),('fall',0),('summer',44)]:
+            season.select_option(month)
+            expect(field.locator(".sunflower-slope i")).to_have_count(count)
+        dog=field.get_by_role("button",name="Give Howie a Treat",exact=True)
+        assert field.locator(".meadow-tools").evaluate("e=>new Set([...e.children].map(b=>b.offsetTop)).size===1")
         skip=field.get_by_role("button",name="Next activity")
         seen=set()
         for i in range(17):
@@ -1122,6 +1126,13 @@ def check_meadow_phone(browser,url,width):
             seen.add(field.get_attribute("data-scene"))
             skip.tap()
         assert {"ice","build"}.issubset(seen),seen
+        dog.tap()
+        expect(field.locator(".howie-chew")).to_have_attribute("aria-label","Pig Ear")
+        expect(dog).to_be_disabled()
+        if width==390:
+            expect(dog).to_be_enabled(timeout=18000)
+            dog.tap()
+            expect(field.locator(".howie-chew")).to_have_attribute("aria-label","Beef Jerky")
         print(f"PASS mobile meadow {width}px: {sorted(seen)}, all five snacks, rain, snow and touch targets",flush=True)
     finally:
         ctx.close()

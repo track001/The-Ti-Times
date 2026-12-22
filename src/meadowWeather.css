@@ -317,3 +317,6 @@
 @media(prefers-reduced-motion:no-preference){
 .ti-puppy-meadow[data-feeder=snow] .meadow-dog-snow[data-scene=ducks] .dog-arm-right,.ti-puppy-meadow[data-feeder=honey] .meadow-dog-honey[data-scene=ducks] .dog-arm-right{animation:crumb-toss 3s .9s ease-in-out infinite}
 }
+.ti-puppy-meadow .meadow-tools{flex-wrap:nowrap;align-items:stretch}
+.ti-puppy-meadow .meadow-tools button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:420px){.ti-puppy-meadow .meadow-tools{gap:3px}.ti-puppy-meadow .meadow-tools button{padding:5px 4px;font-size:clamp(9px,2.7vw,11px);letter-spacing:0}}
