@@ -1,11 +1,12 @@
 import React,{useState,useEffect,useRef} from 'react'
 import {getAccountSnapshot,feedbackCall,helpUser,signIn,forgetHelp} from './accountStorage.js'
+import {localDay,matchesLog} from './logFilters.js'
 const palette={Progress:'#9ae0c1',Testing:'#9bd9ff',Design:'#e6b9fa',Security:'#ffad9c',Feature:'#f9d78f',Fix:'#f5b5cf',General:'#bbc9df',Bug:'#ffad9c',Idea:'#f9d78f',Question:'#9bd9ff'}
 const groups=['Progress','Testing','Design','Security','Feature','Fix','General']
 const topic=x=>x.category==='Dev note'?(groups.includes(x.section)?x.section:'General'):x.category
 export function Inbox({audit}){
  const [tab,switchTab]=useState('Progress Notes'),[group,G]=useState('Progress'),[filter,F]=useState(''),[busy,B]=useState(false)
- const [paper,P]=useState(''),[author,A]=useState(''),[target,T]=useState('ti')
+ const [paper,P]=useState(''),[target,T]=useState('ti')
  const mine=x=>x.sender?x.sender===getAccountSnapshot().user?.id:x.category==='Dev note'&&!x.contact
  const titles={ti:'Ti Times',solafliy:'Solafliy Times'}
  const papers=Object.entries(titles).map(([id,label])=><option key={id} value={id}>{label}</option>)
@@ -13,24 +14,40 @@ export function Inbox({audit}){
  const notes=tab==='Progress Notes'
  async function load(){try{set(await feedbackCall('?select=*&order=created_at.desc'));E('')}catch{E('Could not load feedback. Retry.')}}
  useEffect(()=>{load();let t=setInterval(load,60000);return()=>clearInterval(t)},[])
- async function change(id,body){if(busy)return;B(true);try{await feedbackCall(id?'?id=eq.'+id:'',id?'PATCH':'POST',body);if(!id){N('');F('');Q('');P('');A('')}await load()}catch{E('Could not save. Please retry.')}finally{B(false)}}
- const visible=rows.filter(x=>(x.category==='Dev note')===notes&&(!filter||topic(x)===filter)&&(!paper||paper===x.paper)&&(!author||mine(x)===(author==='me'))&&(!hide||!x.done)&&[x.message,x.contact,x.section,topic(x),titles[x.paper]].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+ async function change(id,body){if(busy)return;B(true);try{await feedbackCall(id?'?id=eq.'+id:'',id?'PATCH':'POST',body);if(!id){N('');clear()}await load()}catch{E('Could not save. Please retry.')}finally{B(false)}}
+ const [from,start]=useState(''),[to,end]=useState(''),[user,selectUser]=useState(''),[page,show]=useState(0)
+ const entryUser=x=>mine(x)?'Me':x.contact||x.sender||'Unknown'
+ const entries=rows.filter(x=>(x.category==='Dev note')===notes)
+ const users=[...new Set(entries.map(entryUser))].sort()
+ const visible=entries.filter(x=>(!filter||topic(x)===filter)&&(!paper||paper===x.paper)&&(!user||entryUser(x)===user)&&(!hide||!x.done)&&matchesLog(q,from,to,x.created_at,[x.message,x.contact,x.sender,entryUser(x),x.section,topic(x),titles[x.paper],x.done?'done':'open']))
+ const last=Math.max(0,Math.ceil(visible.length/8)-1),current=Math.min(last,page)
+ useEffect(()=>show(0),[from,to,user,filter,hide,paper,q,tab])
+ function clear(){start('');end('');selectUser('');Q('');H(false);F('');P('');show(0)}
  return <section className="dev-room">
- <nav aria-label="Admin/Dev">{['Progress Notes','Feedback','Audit Log'].map((t,i)=><button key={t} style={{'--tone':['#99e1cb','#e4b7fc','#ffc78d'][i]}} aria-pressed={tab===t} onClick={()=>{switchTab(t);F('');Q('');A('');P('')}}>{t}</button>)}</nav>
+ <nav aria-label="Admin/Dev">{['Progress Notes','Feedback','Audit Log'].map((t,i)=><button key={t} style={{'--tone':['#99e1cb','#e4b7fc','#ffc78d'][i]}} aria-pressed={tab===t} onClick={()=>{switchTab(t);clear()}}>{t}</button>)}</nav>
  {tab==='Audit Log'?audit:<div className="panel paper-log">
- {notes&&<form onSubmit={e=>{e.preventDefault();change(null,{paper:target,category:'Dev note',section:group,message:note.trim()})}}>
+ {notes&&<details className="dev-compose"><summary>New progress note</summary><form onSubmit={e=>{e.preventDefault();change(null,{paper:target,category:'Dev note',section:group,message:note.trim()})}}>
  <textarea aria-label="Private developer note" disabled={busy} value={note} required maxLength={1800} placeholder="What changed? What still needs testing?" onChange={e=>N(e.target.value)}/>
  <div className="dev-line"><select aria-label="New Note Paper" value={target} onChange={e=>T(e.target.value)}>{papers}</select>
  <select aria-label="Note Category" style={{color:palette[group]}} value={group} onChange={e=>G(e.target.value)}>{groups.map(g=><option key={g}>{g}</option>)}</select>
- <button disabled={busy||!note.trim()}>Save Note</button></div></form>}
- <div className="dev-line">{(notes?groups:['Bug','Question','Idea']).map(g=><button key={g} style={{'--tone':palette[g]}} aria-pressed={filter===g} onClick={()=>F(filter===g?'':g)}>{g}</button>)}</div>
- <div className="dev-line"><input type="search" aria-label="Search Entries" placeholder="Search notes, pages, or email" value={q} onChange={e=>Q(e.target.value)}/>
- <select aria-label="Filter by Newspaper" value={paper} onChange={e=>P(e.target.value)}><option value="">Both Newspapers</option>{papers}</select>
- <select aria-label="Filter by Author" value={author} onChange={e=>A(e.target.value)}><option value="">Everyone</option><option value="me">Submitted by Me</option><option value="other">Others</option></select>
- <label><input type="checkbox" checked={hide} onChange={e=>H(e.target.checked)}/> Open Only</label><button onClick={load}>Refresh</button></div>
+ <button disabled={busy||!note.trim()}>Save Note</button></div></form></details>}
+ <div className="log-grid">
+ <input type="search" aria-label="Search Entries" placeholder="Keywords, user, or date" value={q} onChange={e=>Q(e.target.value)}/>
+ <select aria-label="Request type" value={filter} onChange={e=>F(e.target.value)} style={{color:palette[filter]}}><option value="">All {notes?'categories':'request types'}</option>{[...new Set([...(notes?groups:['Bug','Question','Idea']),...entries.map(topic)])].map(g=><option key={g}>{g}</option>)}</select>
+ <select aria-label="Filter by Author" value={user} onChange={e=>selectUser(e.target.value)}><option value="">All users</option>{users.map(u=><option key={u}>{u}</option>)}</select>
+ <select aria-label="Filter by Newspaper" value={paper} onChange={e=>P(e.target.value)}><option value="">Both newspapers</option>{papers}</select>
+ <label>From<input type="date" max={to} value={from} onChange={e=>start(e.target.value)}/></label>
+ <label>To<input type="date" min={from} value={to} onChange={e=>end(e.target.value)}/></label>
+ </div>
+ <div className="log-tools"><label><input type="checkbox" checked={hide} onChange={e=>H(e.target.checked)}/> Open only</label>
+ <button onClick={clear}>Clear filters</button><button onClick={load}>Refresh</button>
  <span role="status">{err||visible.length+' '+(visible.length===1?'entry':'entries')}</span>
- {visible.map(x=><p key={x.id}><label><input type="checkbox" disabled={busy} checked={x.done} onChange={()=>change(x.id,{done:!x.done})}/> <b style={{color:palette[topic(x)]}}>{topic(x)} · {titles[x.paper]} · {mine(x)?'Me':'Other'}</b> <small>{new Date(x.created_at).toLocaleString()}</small></label>
- <span style={{display:'block',whiteSpace:'pre-wrap'}}>{x.message}</span><small>{(!notes||topic(x)!==x.section)&&x.section} {x.contact}</small></p>)}</div>}</section>
+ {last>0&&<><button disabled={!current} onClick={()=>show(current-1)}>Previous</button>{current+1} / {last+1}<button disabled={current===last} onClick={()=>show(current+1)}>Next</button></>}</div>
+ {visible.slice(current*8,current*8+8).map(x=><div className="dev-result" key={x.id}>
+ <input type="checkbox" aria-label={'Mark '+x.message.slice(0,45)+' done'} disabled={busy} checked={!!x.done} onChange={()=>change(x.id,{done:!x.done})}/>
+ <details><summary><b style={{color:palette[topic(x)]}}>{topic(x)}</b><span>{x.message.split('\n')[0]||'View entry'}</span><small>{entryUser(x)}</small><time>{localDay(x.created_at)}</time></summary>
+ <small>{titles[x.paper]} · {entryUser(x)} · {x.section} · {new Date(x.created_at).toLocaleString('en-US',{timeZone:'America/Denver'})} MT</small>
+ <div style={{whiteSpace:'pre-wrap'}}>{x.message}</div></details></div>)}</div>}</section>
 }
 export default function Help({tab}){
  const ref=useRef(),[msg,M]=useState(''),[busy,B]=useState(false),[sent,S]=useState(''),[error,E]=useState(''),[kind,K]=useState('Bug')

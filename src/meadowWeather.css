@@ -856,3 +856,12 @@
  .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog{left:calc(40% - 36px)}
  .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog-honey{left:calc(40% + 36px)}
 }
+/* Start the return from the current interpolated position, even mid-stride. */
+.ti-puppy-meadow[data-transfer=return] .meadow-actors .meadow-dog{
+ left:calc(40% - 58px);bottom:9px;transition:left 2.34s ease-in-out .32s,bottom .8s ease 1.8s
+}
+.ti-puppy-meadow[data-transfer=return] .meadow-actors .meadow-dog-honey{left:calc(40% + 58px)}
+@media(prefers-reduced-motion:no-preference){
+ .ti-puppy-meadow[data-transfer=return] .meadow-dog .plush-foot{animation:plush-stride .76s ease-in-out .32s 3}
+ .ti-puppy-meadow[data-transfer=return] .meadow-dog .right-paw{animation-delay:.57s}
+}

@@ -9,7 +9,7 @@ export default function Howie({puddle,onCleanup,snack,frozen,spill,reduced,scene
   const t=setTimeout(()=>step(n=>(n+1)%stops.length),stops[i][1])
   return()=>clearTimeout(t)
  },[i,spill,reduced,snack])
- const cold=['fall','winter'].includes(season)||['hail','snow'].includes(weather)
+ const sweater=weather==='hail'||(!['rain','snow'].includes(weather)&&['fall','winter'].includes(season))
  const coat=['rain','snow'].includes(weather)
  const [cleanup,setCleanup]=useState(false)
  const last=React.useRef(0)
@@ -32,8 +32,8 @@ export default function Howie({puddle,onCleanup,snack,frozen,spill,reduced,scene
  {[23,37,56,68].map((x,n)=><g key={n} transform={'translate('+x+' 60)'}><path className={'howie-step foot'+n} d="M-7 0L-6 12Q-8 19 2 19Q12 19 7 12L6 0" fill="#ffe2b5"/></g>)}
  <path d="M17 62Q10 39 31 37Q48 31 66 41L76 60Q78 70 65 69Q56 75 45 70Q24 76 17 62Z"/>
  <path d="M29 42Q22 44 22 51M44 41L39 44" stroke="#f9e3c4" fill="none"/>
- {(cold||coat)&&<g className="howie-coat" data-rain={coat}><path d="M19 44Q34 28 65 39L75 63Q65 77 19 68Z" fill={coat?'#ffd15e':'#be2638'}/>
- {coat?<path d="M23 48L23 66M30 65H63" stroke="#fff1b9" fill="none"/>:[27,41,55].map(x=><path key={x} transform={'translate('+x+' 61)'} d="M-5 0H5M0 -5V5M-3 -3L3 3M-3 3L3 -3" stroke="#fff" strokeWidth="1.7"/>)}</g>}
+ {(sweater||coat)&&<g className="howie-coat" data-rain={coat} data-outfit={sweater?'christmas':'raincoat'}><path d="M19 44Q34 28 65 39L75 63Q65 77 19 68Z" fill={coat?'#ffd15e':'#be2638'}/>
+ {coat?<path d="M23 48L23 66M30 65H63" stroke="#fff1b9" fill="none"/>:<><path d="M23 46Q40 35 62 42M23 67Q46 73 69 65" fill="none" stroke="#fff2df" strokeWidth="2"/>{[27,41,55].map(x=><path key={x} transform={'translate('+x+' 56)'} d="M-5 0H5M0 -5V5M-3 -3L3 3M-3 3L3 -3" stroke="#fff" strokeWidth="1.7"/>)}</>}</g>}
  <g className="howie-sniff">
  <path d="M41 30Q44 -8 51 6L62 16 71 16Q92 -11 89 29"/>
  <path d="M47 23L50 10 59 20M73 20L85 10 84 25" fill="#f5b799" stroke="none"/>

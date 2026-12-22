@@ -356,14 +356,24 @@ function PuppyScene({m}){
    lastIce.current=m.frozen
    if(nap||reduced){stage(null);return}
    if(!changed)return
-   setTreat(null);serve(null);hugToy(false)
+   setTreat(null);serve(null);hugToy(false);setIndex(scenes.findIndex(s=>s.name==="rest"))
    const steps=m.frozen?['meet','pick','carry','dip','lift','fill','home','place']:['meet','pick','carry','dip','tip','release','home','place']
-   steps.push('stroll','look')
-   const at=[0,3250,4150,7050,8150,9450,10600,13500,14900,18800,21400]
+   steps.push('stroll','look','return')
+   const at=[0,3250,4150,7050,8150,9450,10600,13500,14900,18800,20100]
    stage(steps[0])
    const timers=at.slice(1).map((ms,i)=>setTimeout(()=>stage(steps[i+1]||null),ms))
    cancelTrip.current=()=>timers.forEach(clearTimeout);return cancelTrip.current
  },[m.frozen,nap,reduced])
+ function walkBack(){
+   if(transfer==='return')return
+   cancelTrip.current()
+   stage('return')
+ }
+ useEffect(()=>{
+   if(transfer!=='return')return
+   const end=setTimeout(()=>stage(null),2800)
+   return()=>clearTimeout(end)
+ },[transfer])
  const kind=serving%treatNames.length
  const tea=kind===4&&serving>=treatNames.length
  const treatName=tea?'Starbucks Medicine Ball tea and a temperature check':treatNames[kind]
@@ -408,7 +418,7 @@ function PuppyScene({m}){
  }},[current.name])
  const [cleaning,setCleaning]=useState(false)
  const activity=cleaning&&current.name==='rest'?'Cleanup':treat?['Rice Cakes','Galbi','Sandos','COATI',tea?'Hot Tea':'Coffee'][kind]:({
-   nap:'Nap Time',camp:'Cocoa',handoff:transfer==='stroll'?'Strolling':transfer==='look'?'Pond View':'Betta Move',pushie:'Plushie',rainhold:'Warm Up',chess:'Chess',readcube:'Cube Solve',
+   nap:'Nap Time',camp:'Cocoa',handoff:transfer==='return'?'Walking Back':transfer==='stroll'?'Strolling':transfer==='look'?'Pond View':'Betta Move',pushie:'Plushie',rainhold:'Warm Up',chess:'Chess',readcube:'Cube Solve',
    run:'Running',carry:'Duck Walk',squish:'Squishy Duck',catch:'Catch',balance:'Balance',gift:'Sunflower',hug:'Hug',
    apples:'Apples',rest:'Resting',bench:'Bench',build:'Snowman',ducks:'Feed Ducks',ice:'Ice Watch',fish:'Fish Watch',sun:'Sky Watch',breeze:'Breeze',rainplay:'Splash'
  })[current.name]
@@ -424,7 +434,7 @@ function PuppyScene({m}){
   {rain&&!m.frozen&&<span className="pool-still"/>}{['rainplay','rainhold'].includes(current.name)&&<RainPlay active={!reduced&&current.name==='rainplay'}/>}{current.name==='apples'&&<AppleTree/>}
   {current.name==='hug'&&<span className="meadow-love" aria-hidden="true">♥</span>}
   {treat==='eat'&&<div className="snack-stage"><Picnic tea={tea} kind={kind} label={treatName}/></div>}
-  <div className="meadow-tools"><button aria-label={treat?'Sharing '+treatName:'Give a treat'} type="button" onClick={()=>{automatic.current=false;setServing(v=>(v+1)%(2*treatNames.length));setTreat(reduced?'eat':'approach')}} disabled={nap||pushie||!!transfer||!!treat||!!snack}><span className="tool-long">{treat?'Sharing…':'Give a treat'}</span><span className="tool-short">Treat</span></button><button type="button" onClick={()=>{if(pushie){hugToy(false);return}if(transfer){cancelTrip.current();stage(null);return}setTreat(null);setIndex(v=>(v+1)%scenes.length)}} disabled={nap||reduced} className="next-activity" aria-label="Next activity" aria-describedby="meadow-now"><span className="tool-long">Next Activity</span><span className="tool-short">Next</span><small id="meadow-now">{activity}</small></button><button type="button" aria-label="Give Howie a Treat" disabled={pushie||!!transfer||tucked||!!snack||!!treat||current.name==='rainhold'} onClick={giveHowie}><span className="tool-long">{snack||'Give Howie a Treat'}</span><span className="tool-short">Howie</span></button>
+  <div className="meadow-tools"><button aria-label={treat?'Sharing '+treatName:'Give a treat'} type="button" onClick={()=>{automatic.current=false;setServing(v=>(v+1)%(2*treatNames.length));setTreat(reduced?'eat':'approach')}} disabled={nap||pushie||!!transfer||!!treat||!!snack}><span className="tool-long">{treat?'Sharing…':'Give a treat'}</span><span className="tool-short">Treat</span></button><button type="button" onClick={()=>{if(pushie){hugToy(false);return}if(transfer){walkBack();return}setTreat(null);setIndex(v=>(v+1)%scenes.length)}} disabled={nap||reduced||transfer==='return'} className="next-activity"  aria-label="Next activity" aria-describedby="meadow-now"><span className="tool-long">Next Activity</span><span className="tool-short">Next</span><small id="meadow-now">{activity}</small></button><button type="button" aria-label="Give Howie a Treat" disabled={pushie||!!transfer||tucked||!!snack||!!treat||current.name==='rainhold'} onClick={giveHowie}><span className="tool-long">{snack||'Give Howie a Treat'}</span><span className="tool-short">Howie</span></button>
   <label className="nap-switch"><input type="checkbox" checked={nap} onChange={e=>{setTreat(null);serve(null);hugToy(false);sleep(e.target.checked);if(!e.target.checked)setIndex(0)}}/>Nap Time</label>
   <button type="button" aria-pressed={pushie} disabled={nap||!!transfer||!!snack||!!treat} onClick={()=>hugToy(v=>!v)}>Plushie</button></div>
  </div>;
