@@ -382,3 +382,8 @@ for(const kind of ['pointerdown','keydown','wheel','touchstart','pointermove']){
 window.addEventListener('focus',deadline)
 document.addEventListener('visibilitychange',deadline)
 const deadlineTimer=setInterval(deadline,5000);deadlineTimer?.unref?.()
+
+// Signed-in friendly falling-block leaderboard; no account email is returned.
+export const loadBlockScores=()=>request('/rest/v1/rpc/ti_block_leaderboard','POST',{});
+export const saveBlockScore=(mode,alias,run)=>request('/rest/v1/rpc/ti_block_save','POST',{p_mode:mode,p_alias:alias,p_score:run.score,p_lines:run.lines});
+export const removeBlockScore=()=>request('/rest/v1/rpc/ti_block_remove','POST',{});

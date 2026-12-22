@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {COLS,ROWS,TYPES,bag,cells,emptyBoard,action,tick,newGame,landing} from '../src/blockEngine.js';
+const play=()=>action(newGame(),'pause');
+test('10×20 visible, all seven unique four-cell pieces',()=>{assert.equal(COLS,10);assert.equal(ROWS-2,20);assert.deepEqual([...bag()].sort(),[...TYPES].sort());for(const type of TYPES)for(let rot=0;rot<4;rot++)assert.equal(new Set(cells({type,rot,x:0,y:0}).map(p=>p.join(','))).size,4);assert.equal(cells({type:'I',rot:0,x:0,y:0}).length,4);});
+test('hold once per piece, hard drop, next bag',()=>{let s=play(),first=s.active.type;s=action(s,'hold');assert.equal(s.hold,first);assert.equal(s.held,true);assert.equal(action(s,'hold'),s);let distance=landing(s).y-s.active.y;s=action(s,'hard');assert.equal(s.held,false);assert.equal(s.score,distance*2);assert.equal(s.board.flat().filter(Boolean).length,4);});
+test('four-line clear, combo, back-to-back, perfect clear',()=>{let s=play(),board=emptyBoard();for(let y=ROWS-4;y<ROWS;y++)board[y]=Array.from({length:COLS},(_,x)=>x===4?null:'J');s={...s,board,active:{type:'I',rot:1,x:2,y:ROWS-4},b2b:true,combo:1};s=action(s,'hard');assert.equal(s.lines,4);assert.equal(s.score,3300);assert.match(s.event.label,/Back-to-back/);assert.match(s.event.label,/Perfect clear/);assert.equal(s.board.flat().filter(Boolean).length,0)});
+test('lock delay, blocked movement and pause',()=>{let s=play();s={...s,active:landing(s)};let q=tick(s,100);assert.equal(q.ground,100);assert.equal(q.board.flat().filter(Boolean).length,0);for(let i=0;i<4;i++)q=tick(q,100);assert.equal(q.board.flat().filter(Boolean).length,4);q=action(q,'pause');assert.equal(tick(q,100),q)});
+test('rotation uses wall kicks',()=>{let s={...play(),active:{type:'T',rot:1,x:-1,y:5}};let q=action(s,'ccw');assert.equal(q.active.rot,0);assert.ok(q.active.x>=0);});
