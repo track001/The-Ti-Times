@@ -1,0 +1,39 @@
+.howie{--w:clamp(38px,5vw,55px);position:absolute;bottom:3px;left:calc(68% - var(--w));width:var(--w);z-index:17;pointer-events:none;transition:left 2.3s ease-in-out}
+.howie svg{display:block;width:100%;overflow:visible}
+.howie[data-action=home],.howie[data-action=sit]{left:11%}
+.howie[data-action=wander]{left:26%}
+.howie[data-action=watch]{left:calc(65% - var(--w))}
+.howie[data-action=berry]{left:calc(43% + 56px);transition-duration:3.8s}
+.howie-turn{transform-origin:50px 50px}
+.howie[data-action=home] .howie-turn,.howie[data-action=berry] .howie-turn{transform:scaleX(-1)}
+.howie-tongue{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.howie-wag{transform-origin:24px 53px;animation:how-wag .44s alternate infinite ease-in-out}
+.howie-breathe{transform-origin:50px 78px;animation:how-rest 2.4s ease-in-out infinite}
+.howie-blink{transform-origin:66px 39px;animation:how-blink 4.9s infinite}
+.howie-sniff{transform-origin:60px 52px}
+.howie-step{transform-origin:0 0;animation:how-step .48s 5}
+.howie .foot1,.howie .foot3{animation-direction:reverse}
+.howie[data-action=sit] .howie-step,.howie[data-action=lap] .howie-step{animation:none}
+.howie[data-action=sniff] .howie-sniff{animation:how-nose .65s 2.3s ease-in-out 3}
+.howie[data-action=play] .howie-breathe{animation:how-bow 1.3s 1.3s ease-in-out 2}
+.howie[data-action=play] .foot3{animation:how-paw .65s 1.6s ease-in-out 3}
+.howie[data-action=lap] .howie-sniff{animation:how-dip 1.55s 3}
+.howie[data-action=lap] .howie-tongue{animation:how-lap .32s infinite}
+.howie[data-action=berry] .howie-sniff{animation:how-dip 1.1s 8s ease-in-out 5}
+.howie[data-action=berry] .howie-tongue{animation:how-lap .4s 8s 13}
+@keyframes how-rest{50%{transform:scaleY(1.035)}}
+@keyframes how-wag{to{transform:rotate(30deg)}}
+@keyframes how-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes how-nose{50%{transform:translate(5px,-5px) rotate(-10deg)}}
+@keyframes how-step{0%,100%{transform:rotate(-14deg)}35%{transform:translateY(-6px) rotate(14deg)}70%{transform:rotate(15deg)}}
+@keyframes how-bow{48%{transform:rotate(11deg) translate(-5px,4px)}}
+@keyframes how-paw{55%{transform:rotate(-58deg)}}
+@keyframes how-dip{25%,80%{transform:translate(4px,20px) rotate(17deg)}}
+@keyframes how-lap{45%{opacity:1;transform:translateY(3px)}}
+[data-snack="3"] .coati-tip{transform-origin:12px 74px;animation:cup-tip 14s ease-in-out forwards}
+.loose-berry{opacity:0;animation:berry-roll 14s linear both}
+@keyframes cup-tip{0%,44%{transform:none}51%{transform:translate(1px,-1px) rotate(57deg)}56%,100%{transform:translate(3px,-3px) rotate(40deg)}}
+@keyframes berry-roll{0%,46%{opacity:0;transform:translate(0,0)}47%{opacity:1;transform:translate(0,0)}52%{transform:translate(14px,7px) rotate(60deg)}57%{transform:translate(18px,35px) rotate(135deg)}60%{transform:translate(18px,31px) rotate(160deg)}63%{transform:translate(18px,35px) rotate(190deg)}90%{opacity:1;transform:translate(18px,35px) rotate(190deg) scale(.5)}94%,100%{opacity:0;transform:translate(18px,35px) scale(.05)}}
+}
+@media(max-width:600px){.howie[data-action=berry]{left:calc(43% + 49px)}}

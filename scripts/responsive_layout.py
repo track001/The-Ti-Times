@@ -1043,6 +1043,7 @@ def check_meadow_phone(browser,url,width):
         p.goto(url,wait_until="domcontentloaded")
         field=p.locator(".ti-puppy-meadow")
         expect(field).to_be_visible()
+        expect(field.locator(".howie")).to_be_visible()
         p.locator(".meadow-settings summary").first.tap()
         season=p.locator(".meadow-config select").nth(0)
         weather=p.locator(".meadow-config select").nth(1)
@@ -1079,6 +1080,11 @@ def check_meadow_phone(browser,url,width):
                 elif kind==3:
                     assert field.locator(".sip-wow").evaluate("e=>+getComputedStyle(e).opacity>.85")
                     assert field.locator(".meadow-dog-honey .cream-dot").evaluate("e=>+getComputedStyle(e).opacity>.8")
+                    expect(field.locator(".howie")).to_have_attribute("data-action","berry")
+                    for ms in [8400,12400]:
+                        field.evaluate(" (e,ms)=>e.getAnimations({subtree:true}).forEach(a=>a.currentTime=ms)",ms)
+                        p.wait_for_timeout(80)
+                        assert field.locator(".loose-berry").evaluate("e=>+getComputedStyle(e).opacity>.85")
                 else:
                     expect(field.locator(".snack-stage")).to_have_css("animation-duration","21s")
                 field.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>a.play())")

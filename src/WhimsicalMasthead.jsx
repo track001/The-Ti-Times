@@ -1,3 +1,4 @@
+import Howie from './Howie.jsx';
 import Picnic from './Picnic.jsx';
 import Bench from './Bench.jsx';
 import {useMeadowWeather,MeadowBackdrop,MeadowControls} from './MeadowWeather.jsx';
@@ -140,11 +141,12 @@ export function SheepProcession({effects=[]}){
  useEffect(()=>{const motion=window.matchMedia('(prefers-reduced-motion: reduce)'),onChange=()=>setReduced(motion.matches);motion.addEventListener('change',onChange);return()=>motion.removeEventListener('change',onChange)},[]);
  useEffect(()=>{if(rain){setIndex(0);setTreat(null)}},[rain]);
  useEffect(()=>{if(reduced||treat)return;const timer=setTimeout(()=>setIndex(v=>(v+1)%scenes.length),scenes[index].duration);return()=>clearTimeout(timer)},[index,treat,reduced]);
- useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(treat==='approach'?'eat':null),treat==='approach'?1300:[6400,6500,9800,9700,21000][kind]);return()=>clearTimeout(timer)},[treat,kind]);
+ useEffect(()=>{if(!treat)return;const timer=setTimeout(()=>setTreat(treat==='approach'?'eat':null),treat==='approach'?1300:[6400,6500,9800,14000,21000][kind]);return()=>clearTimeout(timer)},[treat,kind]);
  const current=treat?{name:treat,x:[.43,.57],walk:850}:reduced?{name:rain?'rainplay':'rest',x:[.39,.49],walk:0}:scenes[index];
  const status={chess:'Bench chess · open game',readcube:'E-reader and nine-second cube solve',run:'Two puppies running together',carry:'The white puppy carries her pink squishy duck',squish:'The puppies squeeze the pink duck together',catch:'The puppies toss and catch their pink duck',balance:'The puppies balance their pink duck on each other’s heads and laugh',gift:'The apricot puppy picks a flower for the white puppy',hug:'The puppies hug',rest:'The puppies rest together',approach:'The puppies approach their '+treatNames[kind],eat:'The puppies share '+treatNames[kind],bench:'The puppies sit together on the park bench',build:'The puppies build a snowman',ducks:'The puppies feed the ducks from the shore',ice:'The puppies watch ducks from the frozen pond',fish:'The puppies watch the betta fish swim',sun:'The puppies point at the sky',breeze:'The puppies shiver in the breeze',rainplay:'The apricot puppy holds a large green leaf over the white puppy as she splashes in a puddle'}[current.name];
  return <div className="meadow-wrap"><div className="ti-puppy-meadow" data-snack={treat==='eat'?kind:-1} data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} style={{'--twilight-depth':m.twilightDepth}} role="region" aria-label="Animated Maltese meadow">
   <MeadowBackdrop m={m} scene={current.name}/>
+  <Howie frozen={m.frozen} reduced={reduced} spill={treat==='eat'&&kind===3}/>
   <div className="meadow-actors" aria-label={status}>{['snow','honey'].map((variant,i)=><MaltesePuppet key={variant} frozen={m.frozen} winter={m.frozen||m.season==='winter'} fall={m.season==='fall'} summer={m.season==='summer'} rain={rain} variant={variant} scene={['chess','readcube'].includes(current.name)?'bench':current.name} x={current.x[i]} walk={current.walk}/>)}</div>
   {['chess','readcube'].includes(current.name)&&<Bench key={current.name} chess={current.name==='chess'}/>}
   {['squish','catch','balance'].includes(current.name)&&<PinkDuck scene={current.name}/>}

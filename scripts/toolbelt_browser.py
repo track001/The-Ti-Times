@@ -85,6 +85,8 @@ def check_toolbelt(browser,url,check_width):
             route.fulfill(json=True,headers=cors)
         elif "/auth/v1/user" in r.url:
             route.fulfill(json=user,headers=cors)
+        elif "/rest/v1/paper_home" in r.url:
+            route.fulfill(json=[{"id":"intro","intro":True,"notes":"Household fixture"},{"id":"b","title":"Test power","state":"Due","amount":94,"day":"2027-01-04","changes":[]}],headers=cors)
         elif "/rest/v1/newspaper_shared_grocery" in r.url:
             if r.method=="PATCH":
                 body=r.post_data_json
@@ -113,6 +115,16 @@ def check_toolbelt(browser,url,check_width):
     try:
         page.goto(url,wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
+        bank=page.get_by_role("button",name="Shared Bills",exact=True)
+        bank.click()
+        dialog=page.get_by_role("dialog",name="Our Shared Bills")
+        dialog.get_by_text("Household · 1",exact=True).click()
+        dialog.get_by_text("Test power",exact=False).first.click()
+        expect(dialog.get_by_label("Date Paid")).to_be_visible()
+        expect(dialog.get_by_label("Amount ($)")).to_have_value("94")
+        check_width(page,"shared bills dialog")
+        dialog.get_by_role("button",name="Close Bills").click()
+        print("PASS compact household bills and edit controls",flush=True)
         page.get_by_role("button",name=re.compile("^My Desk")).first.click()
         grocery_panel=page.locator(".dk-grocery")
         grocery_panel.locator("summary").first.click()

@@ -357,7 +357,7 @@ function limited(){try{const x=JSON.parse(sessionStorage.getItem(STORE+':help'))
 export function helpUser(){return snapshot.user?session?.user:limited()?.user}
 export function forgetHelp(){sessionStorage.removeItem(STORE+':help');location.reload()}
 export function feedbackCall(suffix='',method='GET',body){
- const data=method==='POST'?{...body,paper:SITE}:body
+ const data=method==='POST'?{...body,paper:body.category==='Dev note'&&['ti','solafliy'].includes(body.paper)?body.paper:SITE}:body
  const path='/rest/v1/paper_feedback'+suffix
  return snapshot.user?request(path,method,data):raw(path,method,data,limited()?.access_token)
 }

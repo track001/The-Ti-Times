@@ -121,6 +121,48 @@ def select(rows):
             break
     return selected
 
+VOICE = re.compile(r"\b(?:foreign ministry|minister|lawmakers?|senators?|secretary|spokes(?:person|man|woman)|officials?|president|governor|congress|administration|white house|government|military|ministry|diplomat|envoy|commission|embassy|beijing|washington|kremlin|UN|NATO)\b",re.I)
+SOCIAL = re.compile(r"\b(?:social media|online backlash|viral|trending|hashtag|on TikTok|on Instagram|on Bluesky|on X|online reaction)\b",re.I)
+US = re.compile(r"\b(?:US|U\.S\.|American|White House|Pentagon|State Department|Congress|Senate|Washington)\b")
+ACTION = re.compile(r"\b(?:say[s]?|said|warn\w*|vow\w*|criticis\w*|criticiz\w*|urge\w*|condemn\w*|defend\w*|demand\w*|call\w*|reject\w*|support\w*|respond\w*|agree\w*|back[s]?|order\w*|approve\w*|oppose\w*|pledge\w*|insist\w*|denie\w*|accuse\w*|threaten\w*|announce\w*)\b",re.I)
+COMMON = set("officials after talks before against amid former latest report attacks strikes attack government president minister during news last first plan will more other their they into over under killed congress passes warns could country people from what this dead city told after ahead peace world security".split())
+def anchors(title):
+    return [w for w in dict.fromkeys(re.findall(r"[a-z]{4,}", title.lower())) if w not in COMMON]
+
+def responses(story, now, candidates):
+    topic = anchors(story['title'])
+    if len(topic)<2:return []
+    matches=[]
+    def add(title,link,source,published):
+        common=set(anchors(title)).intersection(topic)
+        if len(common)<2 or link==story['url'] or title==story['title'] or not link.startswith('https://'):return
+        if SENSITIVE.search(title) or EXCLUDE.search(title) or len(title)>170:return
+        if SOCIAL.search(title): tag='Online discussion'
+        elif VOICE.search(title) and ACTION.search(title):tag='U.S. response' if US.search(title) and re.search(r'^(?:US |U\.S\. |White House|Pentagon|State Department|Congress|Senate|Washington)',title) else 'Reported position'
+        else:return
+        matches.append((len(common),dict(label=tag,title=title,url=link,source=source,published=published)))
+    for row in candidates:add(row['title'],row['url'],row['source'],row['published'])
+    for angle in ['(minister OR president OR Senator OR "White House" OR officials)', '("social media" OR viral OR "online backlash" OR TikTok)']:
+        q=' '.join(topic[:3])+f' {angle} ({SITES}) when:4d'
+        url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=q,hl='en-US',gl='US',ceid='US:en'))
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (DailyBriefing)'}),timeout=6) as resp:
+                entries=ET.fromstring(resp.read(1000000)).findall('./channel/item')
+            for entry in entries:
+                publisher_tag=entry.find('source')
+                if publisher_tag is None:continue
+                source=publisher(publisher_tag.get('url',''))
+                if not source:continue
+                published=email.utils.parsedate_to_datetime(entry.findtext('pubDate')).astimezone(dt.timezone.utc)
+                if not -dt.timedelta(hours=1)<=now-published<=dt.timedelta(days=4):continue
+                title=html.unescape(entry.findtext('title','')).removesuffix(' - '+(publisher_tag.text or '')).strip()
+                add(title,entry.findtext('link',''),source,published.isoformat())
+        except Exception:continue
+    out=[]
+    for _,m in sorted(matches,key=lambda x:x[0],reverse=True):
+        if not any(m['label']==old['label'] or m['url']==old['url'] for old in out):out.append(m)
+    return out[:3]
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     candidates = []
@@ -151,6 +193,9 @@ def main():
                 continue
         # Freshly retrieved copies of the same article come first; no duplicates.
         stories = select(candidates + recent)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as workers:
+            for row, replies in zip(stories,workers.map(lambda row:responses(row,now,candidates),stories)):
+                row["responses"]=replies
         result = {"status": "collected", "updated": now.isoformat(), "stories": stories}
     else:
         result = {"status": "retained", "updated": previous.get("updated"), "stories": previous.get("stories", [])[:3]}
@@ -163,3 +208,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
