@@ -40,3 +40,10 @@ class TestDirect(unittest.TestCase):
             source, jobs = d.collect('Redwire')
         self.assertEqual(source['status'], 'collected')
         self.assertEqual(len(jobs), 3)
+
+    def test_incomplete_workday_row(self):
+        with patch.object(d, 'fetch', return_value={'total': 2, 'jobPostings': [
+                {'title':'Incomplete'}, {'title':'Engineer','externalPath':'/job/CO/1'}]}):
+            source, jobs = d.collect('CrowdStrike')
+        self.assertEqual(source['status'], 'partial')
+        self.assertEqual(len(jobs), 1)

@@ -53,7 +53,7 @@ def collect(name):
     page = PAGES[name]
     jobs = {}
     expected = None
-    deadline = time.monotonic() + 115
+    deadline = time.monotonic() + 165
 
     def add(title, location, url, posted=''):
         parsed = urlsplit(url)
@@ -90,7 +90,7 @@ def collect(name):
                 if time.monotonic() > deadline:
                     break
                 if number > 1:
-                    time.sleep(2.5)
+                    time.sleep(11)
                 body = fetch(page+'?page='+str(number), raw=True)
                 items = list(redwire(body))
                 for item in items:
@@ -135,13 +135,16 @@ def collect(name):
                         raise
                     time.sleep(max(1, int(delay)))
                     data = fetch(api, payload)
+                if not data.get('jobPostings') and offset and time.monotonic()+20 < deadline:
+                    time.sleep(20)
+                    data = fetch(api, payload)
                 if offset == 0:
                     expected = data['total']
                 for row in data['jobPostings']:
-                    path = row['externalPath']
+                    path = row.get('externalPath') or ''
                     if path.startswith('/job/'):
-                        add(row['title'], row.get('locationsText'), origin+'/en-US/'+site+path)
-                if len(jobs) == expected or before == len(jobs) or time.monotonic() > deadline:
+                        add(row.get('title'), row.get('locationsText'), origin+'/en-US/'+site+path)
+                if offset+20 >= expected or not data['jobPostings'] or time.monotonic() > deadline:
                     break
         status = 'collected' if jobs and len(jobs) == expected else 'partial' if jobs else 'empty' if expected == 0 else 'unavailable'
     except Exception as exc:
