@@ -1910,5 +1910,12 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 /* Align the account row with the inner edge of the segmented navigation. */
 .app .compact-masthead .masthead-account{grid-column:2;margin-left:4px;width:calc(100% - 4px);padding-left:0}
 
-.app .hero .social-links.masthead-quicklinks{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scroll-padding-inline:6px;scrollbar-width:thin;scrollbar-color:#d9899977 transparent}
-.app .hero .social-links.masthead-quicklinks a{flex:none;min-height:36px}
+.app .hero .social-links.masthead-quicklinks{flex-wrap:wrap;container:quicklinks / inline-size;width:100%;gap:3px}
+.app .hero .social-links.masthead-quicklinks a{flex:none;min-height:36px;padding-inline:5px;box-sizing:border-box}
+@container quicklinks (max-width:850px){
+ .app .hero .masthead-quicklinks a svg:last-child{display:none}
+}
+@container quicklinks (max-width:725px){
+ .app .hero .social-links.masthead-quicklinks a{font-size:0;gap:0;justify-content:center;padding-inline:0;width:calc((100% - 26px)/9);max-width:50px}
+ .app .hero .masthead-quicklinks a svg:first-child{width:16px;height:16px}
+}

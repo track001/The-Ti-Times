@@ -1507,7 +1507,7 @@ function App() {
             {Object.entries(config.links)
               .filter(([, url]) => url)
               .map(([name, url]) => (
-                <External key={name} href={url} title={name==='Goodreads'?'My Goodreads profile':name==='Queue' ? 'My movie and TV show reviews, ratings, and watchlist.' : undefined}>
+                <External key={name} href={url} title={name==='Goodreads'?'My Goodreads profile':name==='Queue' ? 'My movie and TV show reviews, ratings, and watchlist.' : name}>
                   {name==="Goodreads"?<BookOpen size={14} aria-hidden="true"/>:<QuickLinkIcon name={name}/>}{name}
                 </External>
               ))}
