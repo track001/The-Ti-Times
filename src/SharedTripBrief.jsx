@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {googleAccessToken,signIn,pairRows,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
+import {checkLegStatus,googleAccessToken,signIn,pairRows,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
 import {localTime,localDate,airport} from './flightTrackerLogic.js'
 
 const call=(body={})=>pairRows('rpc/newspaper_trip_brief','','POST',body)
@@ -120,21 +120,62 @@ function day(d){
 function clock(value,code){
  return new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:airport(code)?.tz||'UTC'}).format(new Date(value))
 }
-function Finder({row,auth,trips,onPick,owner,save,disabled,note,toolsOpen,openTools}){
- const [query,Q]=useState(''),[who,W]=useState(''),[when,D]=useState(''),[which,T]=useState(''),[view,V]=useState('Overview')
+function LegStatus({f,start}){
+ const [data,set]=useState(null),[attempt,retry]=useState(0)
+ const code=f.number.replace(/\s/g,'').toUpperCase(),carrier=code.slice(0,2),num=code.slice(2)
+ const href=carrier==='AS'?'https://www.alaskaair.com/status/'+num+'/'+start:carrier==='UA'?'https://www.united.com/en/us/flightstatus/details/'+num+'/'+start+'/'+f.from+'/'+f.to+'/UA':'https://www.flightstats.com/v2/flight-tracker/'+carrier+'/'+num+'?year='+start.slice(0,4)+'&month='+start.slice(5,7)+'&date='+start.slice(8)
+ const [now,tick]=useState(Date.now)
+ const active=!f.archived&&Date.parse(f.departure)-now<36*3600000&&now-Date.parse(f.arrival)<12*3600000
+ useEffect(()=>{
+  let live=true
+  async function update(){
+   if(document.hidden)return
+   tick(Date.now())
+   if(!active)return
+   try{
+    const result=await checkLegStatus({number:code,date:start,from:f.from,to:f.to})
+    if(live)set(result?.state?result:false)
+   }catch{if(live)set(false)}
+  }
+  update()
+  const timer=setInterval(update,300000)
+  document.addEventListener('visibilitychange',update)
+  return()=>{live=false;clearInterval(timer);document.removeEventListener('visibilitychange',update)}
+ },[active,code,start,f.from,f.to,attempt])
+ const fresh=active&&data&&now-data.at<600000
+ const label=fresh?data.state:!active?(now>Date.parse(f.arrival)?'Past schedule':'Scheduled'):data===null?'Checking status…':'Live status unavailable'
+ return <div className="leg-status"><strong style={{color:/delay|cancel|divert|late/i.test(label)?'#ffc280':/on time/i.test(label)?'#98e9bf':'inherit'}}>{label}</strong>
+ {fresh&&<small>{data.source} · {new Date(data.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZoneName:'short'})}</small>}
+ <a href={href} target="_blank" rel="noreferrer">{carrier==='AS'?'Alaska':carrier==='UA'?'United':'FlightStats'} status</a>
+ {active&&<button type="button" onClick={()=>{set(null);retry(x=>x+1)}}>Refresh status</button>}</div>
+}
+function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save,disabled,note,toolsOpen,openTools}){
+ const [query,Q]=useState(''),[who,W]=useState(''),[when,D]=useState(''),[choice,T]=useState(null),[leg,L]=useState(''),[view,V]=useState('Overview')
  const shared=row?.trip,q=shared?.quick
+ const which=choice??(activeTrip?'mine:'+activeTrip:'')
+ const picked=which==='shared'?shared:trips.find(t=>'mine:'+t.id===which)
+ const legKey=f=>f.number+'-'+f.departure
+ useEffect(()=>{if(toolsOpen){T(null);L('');W('');Q('');D('');V('Overview')}},[activeTrip,toolsOpen])
+ function selectTrip(id){
+  T(id);L('');Q('');D('');W('');V('Overview')
+  const t=trips.find(t=>'mine:'+t.id===id)
+  if(t)chooseTrip(t)
+ }
  const items=[],people=new Set(['Ti','Cameron'])
  const all=[...(shared?[shared]:[]),...trips]
  function add(t,kind,entry,person,start,end,stuff){
   const own=t===shared
   person=person==='Self'?owner:person||t.traveler||owner
-  if(person!=='Both')people.add(person)
+  if(person!=='Both')people.add(person);if(person.includes(' and '))person.split(' and ').forEach(p=>people.add(p))
   const terms=[t.name,own?q?.keywords:'',kind,person,person==='Both'?'Ti Cameron together shared':'',start,end,day(start),day(end),...stuff]
   const index=clean(terms.join(' '))
   items.push({t,kind,entry,person,start,end,index,own})
  }
  for(const t of all){
-  for(const [idx,f] of t.flights.entries()){
+  const home=t.flights[0]?.from, destination=t.flights.at(-1)?.to
+  const back=home===destination?t.flights.findIndex((f,i)=>i>0&&(f.from===t.flights[0].to&&t.flights.length===2||Date.parse(f.departure)-Date.parse(t.flights[i-1].arrival)>36*3600000)):-1
+  for(const [idx,raw] of t.flights.entries()){
+   const f=raw.group||back<1?raw:{...raw,group:idx<back?'Outbound':'Return'}
    const start=localDate(f.departure,f.from),end=localDate(f.arrival,f.to)
    add(t,'Flights',f,f.person||f.traveler||t.traveler,start,end,['flight','leg '+(idx+1),f.group,f.number,f.from,f.to,f.seats,f.stop,f.airline,f.operator,f.details,q?.airports?.[f.from],q?.airports?.[f.to],airport(f.from)?.name,airport(f.to)?.name,clock(f.departure,f.from),clock(f.arrival,f.to)])
   }
@@ -143,10 +184,10 @@ function Finder({row,auth,trips,onPick,owner,save,disabled,note,toolsOpen,openTo
  }
  for(const h of q?.stops||[])add(shared,'Hotels',h,h.person,h.checkIn,h.checkOut,['hotel overnight',h.label,h.description,row.note.split('\n').find(v=>v.startsWith(h.key+' · '))])
  const words=clean(query).split(' ').filter(Boolean)
- const hits=items.filter(r=>(!which||which===(r.own?'shared':'mine:')+r.t.id)&&(!who||r.person===who||r.person==='Both'&&['Ti','Cameron'].includes(who)||r.person.split(' and ').includes(who))&&(!when||r.start<=when&&when<=(r.end||r.start))&&words.every(w=>(w==='ti'?r.person==='Ti'||r.person==='Both'||r.person?.startsWith('Ti and '):r.index.includes(w)))&&
+ const hits=items.filter(r=>(!leg||r.kind==='Flights'&&legKey(r.entry)===leg)&&(!which||which===(r.own?'shared':'mine:')+r.t.id)&&(!who||r.person===who||r.person==='Both'&&['Ti','Cameron'].includes(who)||r.person.split(' and ').includes(who))&&(!when||r.start<=when&&when<=(r.end||r.start))&&words.every(w=>(w==='ti'?r.person==='Ti'||r.person==='Both'||r.person?.startsWith('Ti and '):r.index.includes(w)))&&
  (view==='Overview'||view===r.kind||view===r.entry.group))
- const reset=()=>{Q('');W('');D('');T('');V('Overview');openTools(false)}
- const filtering=!!(words.length||when||who||which)
+ const reset=()=>{Q('');W('');D('');L('');T(null);V('Overview');openTools(false)}
+ const filtering=!!(words.length||when||who||leg||which&&which!=="shared")
  function render({entry:f,t,kind,person,start,end,own}){
   const tone=person==='Both'?'joint':person==='Ti'?'ti':person==='Cameron'?'cam':''
   const edit=!own&&<button type="button" onClick={()=>onPick(t)}>Open itinerary</button>
@@ -157,28 +198,32 @@ function Finder({row,auth,trips,onPick,owner,save,disabled,note,toolsOpen,openTo
    {own?<Stay hotel={f} connected={auth.googleConnected}/>:<><p>{t.name} · {f.address}</p><p>{f.confirmation} {f.price}</p>{edit}</>}
    {own&&f===t.hotels[0]&&<p>{q?.guest}</p>}
   </details>
-  return <details key={t.id+f.number+f.departure+person} className={'leg '+tone}>
+  return <div key={t.id+f.number+f.departure+person}><details key={t.id+f.number+f.departure+person} className={'leg '+tone}>
    <summary><span className="route"><b>{f.from} to {f.to}</b> {f.number} · {person==='Both'?'Together':person}</span>
    <span>{day(start)} · {clock(f.departure,f.from)} to {start!==end?day(end)+' · ':''}{clock(f.arrival,f.to)}</span>
    {f.seats&&<span className="seatline">{f.seats.split('   ').map(v=><strong key={v}>{v}</strong>)}</span>}</summary>
    <p>{t.name} · {f.operator||f.airline} {f.group}</p>
    <p>{localTime(f.departure,f.from)} to {localTime(f.arrival,f.to)}</p>
-   <p>{f.details}</p><p>{f.stop} {f.tip}</p>{edit}
-  </details>
+   <p>{f.details||f.ticket?.requirements}</p><p>{f.stop} {f.tip}</p>{edit}
+  </details><LegStatus f={f} start={start}/></div>
  }
- const categories=shared?['Overview','Outbound','Return','Flights','Hotels','Documents','Tools']:['Overview','Flights','Hotels','Tools']
- const sections=[['Outbound',r=>r.entry.group==='Outbound'],['Return',r=>r.entry.group==='Return'],['Other flights',r=>r.kind==='Flights'&&!r.entry.group],['Hotels',r=>r.kind==='Hotels'],['Saved trips',r=>r.kind==='Trip']]
+ const categories=['Overview',...(items.some(r=>(!picked||r.t===picked)&&r.entry.group)?['Outbound','Return']:[]),'Flights','Hotels',...(shared?['Documents']:[]),'Tools']
+ const sections=[['Outbound',r=>r.entry.group==='Outbound'],['Return',r=>r.entry.group==='Return'],[picked&&picked!==shared?'Flight legs':'Other flights',r=>r.kind==='Flights'&&!r.entry.group],['Hotels',r=>r.kind==='Hotels'],['Saved trips',r=>r.kind==='Trip']]
  return <section className="journey" aria-label="Trip finder">
- <div className="switches">{categories.map(k=><button type="button" key={k} aria-pressed={toolsOpen?k==='Tools':view===k} onClick={()=>{openTools(k==='Tools');V(k)}}>{k}</button>)}</div>
+ <div className="switches">{categories.map(k=><button type="button" key={k} aria-pressed={toolsOpen?k==='Tools':view===k} onClick={()=>{openTools(k==='Tools');V(k);L('');if(k==='Documents'){T('shared');Q('');W('');D('')}}}>{k}</button>)}</div>
  {!toolsOpen&&view!=='Tools'&&<>
+ {shared&&view!=='Documents'&&which!=='shared'&&<button type="button" onClick={()=>selectTrip('shared')}>Shared trip · {shared.name}</button>}
  {view==='Documents'&&shared?<><FlightComparison trip={shared}/>{note}</>:<>
  <div className="find-fields">
  <label>Search<input type="search" placeholder="Flight or city" autoComplete="off" value={query} onChange={e=>Q(e.target.value)}/></label>
- <label>Trip<select aria-label="Trip" value={which} onChange={e=>T(e.target.value)}><option value="">All trips</option>{all.map(t=>{const id=(t===shared?'shared':'mine:')+t.id;return <option key={id} value={id}>{t.name}</option>})}</select></label>
+ <label>Trip<select aria-label="Trip" value={which} onChange={e=>selectTrip(e.target.value)}><option value="">All trips</option>{all.map(t=>{const id=(t===shared?'shared':'mine:')+t.id;return <option key={id} value={id}>{t.name}</option>})}</select></label>
+ {picked?.flights?.length>0&&<label>Flight<select aria-label="Flight" value={leg} onChange={e=>{L(e.target.value);W('');Q('');D('');V(e.target.value?'Flights':'Overview')}}><option value="">All legs in this trip</option>{picked.flights.map(f=><option key={legKey(f)} value={legKey(f)}>{f.number} · {f.from} to {f.to} · {day(localDate(f.departure,f.from))}</option>)}</select></label>}
  <label>Traveler<select aria-label="Traveler" value={who} onChange={e=>W(e.target.value)}><option value="">Everyone</option>{[...people].map(p=><option key={p}>{p}</option>)}</select></label>
  <label>Local date<input type="date" value={when} onChange={e=>D(e.target.value)}/></label>
  </div>
- {filtering&&<div role="status">{hits.length} matches <button type="button" onClick={reset}>Clear filters</button></div>}
+ {picked&&picked!==shared&&<div className="leg-status"><b>{picked.name}</b><select aria-label="Trip shortcuts" value="" onChange={e=>shortcut(e.target.value)}><option value="">Trip tools…</option>{['Your itineraries','Route globe','Find or add a flight','Trip alerts','Departure planning','Connections and layovers','International travel checklist'].map(x=><option key={x}>{x}</option>)}</select></div>}
+ {picked&&picked!==shared&&view==='Overview'&&<small>{picked.traveler} · {day(picked.startDate)} to {day(picked.endDate)} · {picked.status} · Local airport times</small>}
+ {(words.length>0||when||who||leg||choice!==null)&&<div role="status">{hits.length} matches <button type="button" onClick={reset}>Clear filters</button></div>}
  {q&&view==='Overview'&&!filtering&&<>
  <div className="brief-title"><b>{shared.name}</b><span>{q.summary}</span></div>
  <ActionLists q={q} auth={auth} owner={owner}/>
@@ -189,9 +234,9 @@ function Finder({row,auth,trips,onPick,owner,save,disabled,note,toolsOpen,openTo
  {view==='Overview'?sections.map(([label,test])=>{
    const matches=hits.filter(test).filter(r=>filtering||!r.entry.key)
    if(!matches.length)return null
-   return <details className="trip-section" key={label+filtering} open={filtering||label==='Outbound'||!shared}>
-    <summary><b>{label}</b> · {matches.length} {label==='Outbound'?'shared':label==='Return'?'separate':''}</summary>
-    {label==='Return'&&<p>{shared?.comparison?.alert}</p>}{matches.map(render)}
+   return <details className="trip-section" key={label+filtering+which} open={filtering||label==='Outbound'||!shared}>
+    <summary><b>{label}</b> · {matches.length} {picked===shared?(label==='Outbound'?'shared':label==='Return'?'separate':''):''}</summary>
+    {label==='Return'&&picked===shared&&<p>{shared?.comparison?.alert}</p>}{matches.map(render)}
    </details>
  }):[...hits].sort((a,b)=>String(a.entry.departure||a.start).localeCompare(String(b.entry.departure||b.start))).map(render)}
  {q&&['Overview','Hotels'].includes(view)&&!filtering&&<details><summary>Baggage and parking</summary><p>{q.bags}</p><p>{q.parking}</p></details>}
@@ -250,7 +295,7 @@ function FlightComparison({trip}){
  </details>
  </section>
 }
-export default function SharedTripBrief({trips=[],onPick,toolsOpen,openTools}){
+export default function SharedTripBrief({activeTrip,chooseTrip,shortcut,trips=[],onPick,toolsOpen,openTools}){
  const [row,R]=useState(null),[draft,D]=useState(null),[busy,B]=useState(false),[msg,M]=useState(''),[conflict,C]=useState(null)
  const generation=useRef(0)
  const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot)
@@ -285,7 +330,9 @@ export default function SharedTripBrief({trips=[],onPick,toolsOpen,openTools}){
   finally{B(false)}
  }
  return <section className="ft-card ft-pair-brief" aria-label="Shared trip">
-  <style>{`.ft-pair-brief{overflow-wrap:anywhere;margin-block:14px}.ft-pair-brief .pair-text{white-space:pre-wrap;line-height:1.55}.ft-pair-brief textarea{width:100%;min-height:8em;display:block;box-sizing:border-box;margin:10px 0}.ft-pair-brief summary{cursor:pointer;color:var(--ft-accent);padding:10px 0}.ft-pair-brief summary:hover{text-decoration:underline}.ft-pair-brief .pair-rows{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.ft-pair-brief article{padding:12px;border-radius:12px;border:1px solid #b7cdee33;background:#10162380}.ft-pair-brief .stay-draft{margin-top:12px;display:grid;gap:8px;font-size:.86rem}.ft-pair-brief .stay-draft input[type=checkbox]{width:auto;min-height:0}.ft-pair-brief button{white-space:normal;overflow-wrap:anywhere}.ft-pair-brief article small,.ft-pair-brief article span{display:block;line-height:1.55;margin-top:5px}.ft-pair-brief{line-height:1.5;min-width:0}
+  <style>{`
+.journey .leg-status{display:flex;flex-wrap:wrap;gap:6px 13px;align-items:center;font-size:.86rem;padding:6px 4px 13px}.journey .leg-status select{max-width:100%;min-height:38px}.journey .leg-status a{text-decoration:underline;color:inherit}.journey .leg-status button{font-size:.82rem}
+.ft-pair-brief{overflow-wrap:anywhere;margin-block:14px}.ft-pair-brief .pair-text{white-space:pre-wrap;line-height:1.55}.ft-pair-brief textarea{width:100%;min-height:8em;display:block;box-sizing:border-box;margin:10px 0}.ft-pair-brief summary{cursor:pointer;color:var(--ft-accent);padding:10px 0}.ft-pair-brief summary:hover{text-decoration:underline}.ft-pair-brief .pair-rows{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.ft-pair-brief article{padding:12px;border-radius:12px;border:1px solid #b7cdee33;background:#10162380}.ft-pair-brief .stay-draft{margin-top:12px;display:grid;gap:8px;font-size:.86rem}.ft-pair-brief .stay-draft input[type=checkbox]{width:auto;min-height:0}.ft-pair-brief button{white-space:normal;overflow-wrap:anywhere}.ft-pair-brief article small,.ft-pair-brief article span{display:block;line-height:1.55;margin-top:5px}.ft-pair-brief{line-height:1.5;min-width:0}
 .ft-pair-brief .journey{color:#edf4ff;background:#101925;border-radius:16px;padding:clamp(10px,2vw,20px);font-size:.96rem;text-align:left}
 .journey details{margin:8px 0;border:1px solid #adcbf138;padding:0 12px;border-radius:12px;min-width:0}
 .journey details[open]{padding-bottom:10px}
@@ -343,7 +390,7 @@ export default function SharedTripBrief({trips=[],onPick,toolsOpen,openTools}){
 @media(max-width:600px){.ft-root .journey .switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ft-root .journey .switches button{padding:6px 3px;font-size:.85rem}.ft-root .journey>.switches button:last-of-type:nth-of-type(7){grid-column:1/-1}.journey .leg summary .seatline{gap:3px 10px}.journey .leg summary .seatline strong{font-size:.83rem}.ft-root .journey .find-fields :is(input,select){padding-inline:5px}.ft-root .journey .leg{padding-inline:7px}}
 @media(max-width:370px){.find-fields{grid-template-columns:1fr}.ft-root .journey .switches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `}</style>
-  <Finder trips={trips} row={row} auth={auth} onPick={onPick} owner="Ti" toolsOpen={toolsOpen} openTools={openTools} save={save} disabled={busy||draft!==null} note={row&&(
+  <Finder activeTrip={activeTrip} chooseTrip={chooseTrip} shortcut={shortcut} trips={trips} row={row} auth={auth} onPick={onPick} owner="Ti" toolsOpen={toolsOpen} openTools={openTools} save={save} disabled={busy||draft!==null} note={row&&(
   <details><summary>Shared note and booking details</summary>
   {draft===null?<><p className="pair-text">{row.note}</p><button type="button" onClick={()=>{M('');D(row.note)}}>Edit shared note</button></>:<>
   <label>Shared note<textarea maxLength={1800} value={draft} disabled={busy} onChange={e=>D(e.target.value)}/></label>

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "postbuild": "python3 scripts/direct_careers.py && python3 scripts/install_craft.py",
+    "postbuild": "python3 scripts/direct_careers.py && python3 scripts/install_craft.py && python3 scripts/comic_previews.py",
     "preview": "vite preview"
   },
   "dependencies": {

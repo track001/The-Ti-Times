@@ -465,3 +465,5 @@ export const readSetupEvents=()=>request('/rest/v1/rpc/newspaper_setup_events','
 export const familyTravelDocument=()=>request('/rest/v1/rpc/family_travel_document','POST',{});
 export const canManagePlaces=()=>request('/rest/v1/rpc/household_list_editor','POST',{});
 export const manageHouseholds=(op,args={})=>request('/rest/v1/rpc/manage_households','POST',{op,args});
+
+export const checkLegStatus=({number,date,from,to})=>request('/functions/v1/newspaper-leg-status','POST',{number,date,from,to})
