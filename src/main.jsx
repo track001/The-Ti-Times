@@ -1489,7 +1489,7 @@ function App() {
   ];
 
   return (
-    <main className="app" data-topic={tab} style={{'--section-accent':SECTION_COLORS[tab]||'#e9a8b8'}}>
+    <main className="app" data-topic={tab} style={{'--section-accent':SECTION_COLORS[tab]||'#e9a8b8'}}><button type="button" className="release-mini" onClick={()=>document.querySelector('button.paper-help')?.click()}><strong>v1.1.1 · Feature freeze</strong> <span>Security updates and ongoing testing. The next note will list what changed.</span></button>
 
       {/* MASTHEAD */}
       {tab === 'Feed' && <DailyVerse saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote}/>}
@@ -1516,7 +1516,7 @@ function App() {
         </div>
 
       </header>
-      <Help tab={tab}/><TravelLinkReminder/><CompactNavigation tabs={(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)?[...TABS,{name:'Toolbelt',icon:Music2}]:TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></div>:null} privateMenu={audit.allowed?<><button type="button" onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/> Gifts</button><button type="button" onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/> Address book</button></>:null}/>
+      <div className="paper-action-dock"><Help tab={tab}/><TravelLinkReminder/></div><CompactNavigation tabs={(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)?[...TABS,{name:'Toolbelt',icon:Music2}]:TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></div>:null} privateMenu={audit.allowed?<><button type="button" onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/> Gifts</button><button type="button" onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/> Address book</button></>:null}/>
 
       {tab==="Feed"&&<section aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}>
         <div className="edition-stat-grid" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,150px),1fr))',gap:'8px 12px'}}>

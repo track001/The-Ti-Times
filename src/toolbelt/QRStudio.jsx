@@ -1,3 +1,4 @@
+import SavedInputs from '../SavedInputs.jsx'
 import React,{useMemo,useRef,useState} from 'react';
 import {QrCode,ImagePlus,Download,ShieldCheck} from 'lucide-react';
 import {download} from './logic.js';
@@ -20,7 +21,7 @@ export default function QRStudio(){
  return <section className="tb-qr-studio" aria-label="QR code maker workspace">
   <div className="qr-studio-intro"><ShieldCheck size={20}/><div><strong>Free, static QR codes</strong><p className="tb-small">No subscriptions, redirects, tracking, or upload. The code works as long as its destination does.</p></div></div>
   <div className="qr-studio-layout"><div className="qr-studio-controls">
-   <label className="tb-field">Link or text<textarea rows={4} value={text} maxLength={1500} onChange={e=>T(e.target.value)} placeholder="https://example.com/scorecard"/></label>
+   <SavedInputs kind="qr" label="QR text and colors" title={name||text.slice(0,40)} value={text?{text,foreground,background,size,name}:null} restore={v=>{T(v.text);F(v.foreground);B(v.background);S(v.size);Name(v.name);L('');N('')}}/><label className="tb-field">Link or text<textarea rows={4} value={text} maxLength={1500} onChange={e=>T(e.target.value)} placeholder="https://example.com/scorecard"/></label>
    <small className="tb-small">{text.length} / 1500 characters</small>
    <div className="qr-studio-colors"><label className="tb-field">Code color<input type="color" value={foreground} onChange={e=>F(e.target.value)}/></label><label className="tb-field">Background<input type="color" value={background} onChange={e=>B(e.target.value)}/></label><button type="button" onClick={()=>{F('#17202f');B('#ffffff')}}>Reset colors</button></div>
    <p className="tb-small">Contrast: {qrContrast(foreground,background).toFixed(1)}:1 · dark on light required</p>

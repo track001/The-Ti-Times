@@ -10,6 +10,11 @@ const paths=[
   [ShieldCheck,'Row security','May this account write here?','PostgreSQL checks the account against the rules for the requested row. A personal bookmark belongs to its owner. Shared features have their own rules.','Row-level security (RLS) applies inside the database. Hiding a button alone would leave the underlying data unprotected.'],
   [Database,'PostgreSQL','Find it on another device','PostgreSQL stores the bookmark with your account and newspaper. When you sign in again, My Desk loads your saved items.','Postgres is short for PostgreSQL. A table groups related records. SQL is the language used to query and update them.']
  ]],
+ ['Song practice','How can I learn a phrase?',[
+  [Cloud,'Source','Load a player','Spotify and YouTube handle streaming. A song link alone cannot supply the notes.','The player loads after you choose it. Spotify cue times are manual.'],
+  [PanelsTopLeft,'Practice','Check the notes','Enter pitches or use an authorized audio file to estimate them. Play the phrase and follow the staff.','Chord matching treats the entered pitches as simultaneous. Timing is simplified.'],
+  [Database,'Save','Reopen later','Save the link, cue times, score reference, and practice notes to the signed-in desk.','Selected audio stays local.']
+ ]],
  ['Help and updates','How does a report get a reply?',[
   [Newspaper,'Feedback','Report an issue','Help includes the newspaper, current page, screen size category, and optional section with your message.','Ti can filter reports by sender, newspaper, type, and date.'],
   [Database,'Private replies','Check Help for a response','The signed-in reader can open a reply and mark it read.','The database matches the report to the submitting account. Email drafts need a separate send action.'],
