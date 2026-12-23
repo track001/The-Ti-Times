@@ -211,6 +211,26 @@ def check_toolbelt(browser,url,check_width):
         tb.locator("[data-tool-id=craft-photocraft]").click()
         expect(tb.get_by_role("button",name="Open PhotoCraft",exact=True)).to_be_visible()
         expect(tb.locator("iframe")).to_have_count(0)
+        # Use an isolated test frame for deterministic modal geometry and
+        # message-handshake assertions (the real release is separately packed).
+        context.route("**/craft-apps/photocraft/",lambda r:r.fulfill(
+            content_type="text/html",body='<canvas></canvas><script>parent.postMessage({type:"newspaper-craft-ready"},location.origin);addEventListener("message",e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==="newspaper-craft-start")parent.postMessage({type:"newspaper-craft-booted"},location.origin)})</script>'))
+        tb.get_by_role("button",name="Open PhotoCraft",exact=True).click()
+        craft=page.get_by_role("dialog",name="PhotoCraft editor")
+        expect(craft).to_be_visible()
+        frame=craft.locator("iframe")
+        expect(frame).to_have_attribute("sandbox","allow-scripts allow-downloads")
+        handle=frame.element_handle()
+        craft.get_by_role("button",name="Expand editor",exact=False).click()
+        expanded=craft.bounding_box()
+        assert abs(expanded["width"]-390)<2 and abs(expanded["height"]-900)<2 and abs(expanded["x"])<2 and abs(expanded["y"])<2,expanded
+        assert handle.evaluate('el=>el===document.querySelector(".craft-frame")')
+        craft.get_by_role("button",name="Restore size",exact=False).click()
+        assert handle.evaluate('el=>el===document.querySelector(".craft-frame")')
+        page.once("dialog",lambda prompt:prompt.accept())
+        craft.get_by_role("button",name="Close editor",exact=True).click()
+        expect(craft).to_have_count(0)
+        context.unroute("**/craft-apps/photocraft/")
         tb.get_by_role("button",name="All tools",exact=True).click()
         tb.get_by_role("button",name="Clear tool search").click()
         first=tb.get_by_role("button",name=re.compile("^PDF editor"))
