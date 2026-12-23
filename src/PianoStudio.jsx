@@ -6,6 +6,8 @@ import './pianoStudio.css';
 import PianoLessonPanel from './PianoLessonPanel.jsx';
 import PianoAcademy from './PianoAcademy.jsx';
 import PianoScore from './PianoScore.jsx';
+import PianoLinks from './PianoLinks.jsx';
+import {readPianoHash,clipPianoNotes} from './pianoShare.js';
 import {LESSONS,checkPracticeNote,stepMilliseconds} from './pianoLessons.js';
 const KEYMAP='awsedftgyhujkolp;'.split('');
 const black=n=>[1,3,6,8,10].includes(mod(n));
@@ -83,6 +85,7 @@ export default function PianoStudio(){
   const [span,setSpan]=useState(2),[layout,setLayout]=useState('full'),[tone,setTone]=useState('piano');
   const [octave,setOctave]=useState(3),[root,setRoot]=useState('C'),[mode,setMode]=useState('major'),[chordRoot,setChordRoot]=useState('C'),[chordType,setChordType]=useState('Major'),[inversion,setInversion]=useState(0);
   const [pressed,setPressed]=useState([]),[last,setLast]=useState(null),[volume,setVolume]=useState(.75),[compatibility,setCompatibility]=useState(()=>typeof navigator!=='undefined'&&/Chrome\//.test(navigator.userAgent)&&!/Android|Mobile/.test(navigator.userAgent)),[soundStatus,setSoundStatus]=useState('Tap a key or Test Sound.'),[capture,setCapture]=useState(false),[notes,setNotes]=useState([]),[error,setError]=useState(''),[playing,setPlaying]=useState(false),[copied,setCopied]=useState(false),[quiz,setQuiz]=useState(null),[quizResult,setQuizResult]=useState('');
+  const [range,setRange]=useState({start:0,end:null}),[shareNotice,setShareNotice]=useState('');
   const engine=useRef(null),held=useRef(new Map()),timers=useRef([]),generation=useRef(0),state=useRef({}),counter=useRef(0);
   const [labMode,setLabMode]=useState('academy'),[lessonId,setLessonId]=useState('keys'),[custom,setCustom]=useState(null),[step,setStep]=useState(0),[matched,setMatched]=useState([]),[feedback,setFeedback]=useState(''),[demoStep,setDemoStep]=useState(null),[bpm,setBpm]=useState(60);
   const [completed,setCompleted]=useState(()=>{try{const value=JSON.parse(localStorage.getItem('ti-piano-completed-v1')||'[]');return Array.isArray(value)?value.filter(id=>LESSONS.some(l=>l.id===id)):[];}catch{return [];}});
@@ -126,7 +129,7 @@ export default function PianoStudio(){
   function strike(midi,id,record=false,hidden=false,duration=0){
     if(held.current.has(id))return;
     held.current.set(id,hidden?null:midi);updatePressed();if(!hidden)setLast(midi);
-    if(record&&state.current.capture){setCopied(false);setNotes(old=>[...old.slice(-63),midi]);}
+    if(record&&state.current.capture){setCopied(false);setNotes(old=>[...old.slice(-63),midi]);setRange({start:0,end:null});}
     if(record){setPlayedNote({midi,id:++counter.current});applyPractice(midi);}
     if(record&&state.current.quiz&&!state.current.guided){setQuizResult(mod(midi)===mod(state.current.quiz.midi)?'Correct: '+noteName(state.current.quiz.midi)+'.':'Not quite. Listen again, then try another key.');}
     if(!engine.current)engine.current=soundEngine();
@@ -137,6 +140,15 @@ export default function PianoStudio(){
   function release(id){held.current.delete(id);engine.current?.release(id);updatePressed();}
   function stop(){
     generation.current++;timers.current.forEach(clearTimeout);timers.current=[];held.current.clear();engine.current?.stop();setPressed([]);setPlaying(false);setDemoStep(null);setScoreCursor(null);
+  }
+  useEffect(()=>{
+    function loadShared(){if(!location.hash.startsWith('#piano='))return;try{const item=readPianoHash(location.hash);stop();setLabMode('free');setNotes(item.notes);setRange({start:item.start,end:item.end});setShareNotice('Shared notes loaded. Press Play selected clip to hear them.');fitKeyboard(item.notes);requestAnimationFrame(()=>document.querySelector('.piano-note-pad')?.scrollIntoView({block:'start'}));}catch(e){setLabMode('free');setShareNotice(e.message)}}
+    loadShared();window.addEventListener('hashchange',loadShared);return()=>window.removeEventListener('hashchange',loadShared);
+  },[]);
+  function playCapturedRange({notes,start,end}){
+    const events=clipPianoNotes(notes,start,end);stop();fitKeyboard(events.map(x=>x.midi),true);const gen=generation.current;setPlaying(true);
+    events.forEach(event=>{const next=()=>{if(gen!==generation.current)return;const id='clip-'+(++counter.current);strike(event.midi,id);later(()=>release(id),event.duration*1000)};if(event.at===0)next();else later(next,event.at*1000)});
+    later(()=>{if(gen===generation.current)stop()},(end-start)*1000);
   }
   function later(fn,ms){const t=setTimeout(fn,ms);timers.current.push(t);}
   function playSequence(groups,step=650,hidden=false){
@@ -230,7 +242,8 @@ export default function PianoStudio(){
       <EarStudy/><details className="piano-note-pad" open={labMode==='free'}><summary>Note Sketchpad</summary><div><p>Capture pitches as you play, then read them on the staff, replay them, or copy their note names. Captured pitches are written as equal quarter notes; performance rhythm is not recorded.</p></div><label className="piano-capture"><input type="checkbox" checked={capture} onChange={e=>{setCapture(e.target.checked);setCopied(false);}}/> Capture Notes</label>
         <div className="piano-note-list" aria-live="polite">{notes.length?notes.map((n,i)=><span key={i}>{noteName(n)}</span>):<span className="piano-empty">{capture?'Play a note to start capturing.':'Turn on Capture Notes and start playing.'}</span>}</div>
         {notes.length>0&&<PianoScore steps={notes.map(n=>({notes:[n],beats:1}))} clef="grand" label="Your notes on the grand staff"/>}
-        <div className="piano-actions"><button type="button" disabled={!notes.length||playing} onClick={()=>playSequence(notes.map(n=>[n]),350)}><Play size={14}/> Replay</button><button type="button" disabled={!notes.length} onClick={copyNotes}><Copy size={14}/> {copied?'Copied':'Copy Notes'}</button><button type="button" disabled={!notes.length} onClick={()=>{setNotes([]);setCopied(false);}}><Trash2 size={14}/> Clear</button></div>
+        <div className="piano-actions"><button type="button" disabled={!notes.length||playing} onClick={()=>playSequence(notes.map(n=>[n]),350)}><Play size={14}/> Replay</button><button type="button" disabled={!notes.length} onClick={copyNotes}><Copy size={14}/> {copied?'Copied':'Copy Notes'}</button><button type="button" disabled={!notes.length} onClick={()=>{setNotes([]);setCopied(false);setRange({start:0,end:null});}}><Trash2 size={14}/> Clear</button></div>
+        <PianoLinks notes={notes} range={range} setRange={setRange} onPlay={playCapturedRange} playing={playing} notice={shareNotice}/>
       </details>
     </div>
     {academy&&<PianoAcademy onPlay={playNotated} onFit={pitches=>fitKeyboard(pitches)} played={playedNote} cursor={scoreCursor} playing={playing} onStop={stop}/>}

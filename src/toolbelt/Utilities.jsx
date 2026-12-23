@@ -5,6 +5,7 @@ import {password,UNITS,convertUnits,download,checkFile,stem,latexDocument} from 
 import DOMPurify from 'dompurify';
 import {diffLines,diffWordsWithSpace} from 'diff';
 import {marked} from 'marked';
+import {MARKDOWN_LIMIT,importMarkdown,markdownLink} from './markdownLogic.js';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import {pdfExtract,loadPDF} from './pdf.js';
@@ -113,31 +114,43 @@ function markdownFrom(node){
 }
 export function MarkdownTool(){
  const [source,S]=useState('# Notes\n\nWrite in **Markdown**.'),editor=useRef(),input=useRef(),visual=useRef(false),last=useRef('source');
- const html=DOMPurify.sanitize(marked.parse(source,{async:false}),{ALLOWED_TAGS:['p','br','strong','b','i','em','s','del','ul','ol','li','a','hr','h1','h2','h3','h4','h5','h6','blockquote','pre','code','table','thead','tbody','tr','th','td'],ALLOWED_ATTR:['href'],ALLOWED_URI_REGEXP:/^(?:https:\/\/|#)/i});
+ const [readOnly,R]=useState(false),[linkLabel,LL]=useState(''),[linkURL,LU]=useState(''),[importURL,IU]=useState(''),[message,M]=useState(''),[busy,B]=useState(false);
+ const remote=useRef(null),version=useRef(0);
+ useEffect(()=>()=>remote.current?.abort(),[]);
+ function changeSource(value){version.current++;S(value)}
+ function insertFragment(value){const el=input.current,a=el.selectionStart,b=el.selectionEnd;const next=source.slice(0,a)+value+source.slice(b);if(next.length>MARKDOWN_LIMIT){M('Document limit reached.');return}last.current='source';changeSource(next);el.focus();requestAnimationFrame(()=>el.setSelectionRange(a+value.length,a+value.length))}
+ async function loadRemote(){if(busy)return;const rev=version.current;const ac=new AbortController();remote.current=ac;B(true);M('Importing public Markdown…');const timeout=setTimeout(()=>ac.abort(),15000);try{const text=await importMarkdown(importURL,ac.signal);if(ac.signal.aborted)return;if(rev!==version.current||!window.confirm('Replace the current document with this imported file?')){M('Import canceled. Your document is unchanged.');return}changeSource(text);M('Markdown imported.')}catch(e){if(!ac.signal.aborted)M(e.message+' You can also open a local Markdown file.');else M('Import timed out or was canceled.')}finally{clearTimeout(timeout);if(remote.current===ac){remote.current=null;B(false)}}}
+ const html=DOMPurify.sanitize(marked.parse(source,{async:false}),{ALLOWED_TAGS:['p','br','strong','b','i','em','s','del','ul','ol','li','a','hr','h1','h2','h3','h4','h5','h6','blockquote','pre','code','table','thead','tbody','tr','th','td','input'],ALLOWED_ATTR:['href','type','checked','disabled'],ALLOWED_URI_REGEXP:/^(?:https:\/\/|#)/i});
  const complex=/<table|<img|!\[|^\s*[-*] \[[ x]\]/im.test(source)||html.includes('<table');
- useEffect(()=>{if(!visual.current)editor.current.innerHTML=html;visual.current=false},[source,html]);
+ useEffect(()=>{if(!visual.current){editor.current.innerHTML=html;editor.current.querySelectorAll('input').forEach(el=>{if(el.type!=='checkbox')el.remove();else el.disabled=true});editor.current.querySelectorAll('a[href]').forEach(el=>{el.target='_blank';el.rel='noopener noreferrer'})}visual.current=false},[source,html,readOnly]);
  const sync=()=>{
    const next=Array.from(editor.current.childNodes).map(markdownFrom).join('').trimEnd();
-   if(next!==source){visual.current=true;S(next)}
+   if(next!==source){visual.current=true;changeSource(next)}
  };
  function apply(cmd,prefix,suffix='',block){
-   if(last.current==='preview'&&!complex){
+   if(last.current==='preview'&&!complex&&!readOnly){
      const el=editor.current;el.focus();
      document.execCommand(cmd,false,block||null);return;
    }
    const el=input.current,a=el.selectionStart,b=el.selectionEnd,start=block||cmd.includes('List')?source.lastIndexOf('\n',a-1)+1:a;
    const selected=source.slice(start,b)||(!block?'text':'');
    const replacement=block||cmd.includes('List')?selected.split('\n').map((s,i)=>(prefix==='1. '?i+1+'. ':prefix)+s.replace(/^(?:#{1,6} |[-*] |\d+\. |> )/,'')).join('\n'):prefix+selected+suffix;
-   S(source.slice(0,start)+replacement+source.slice(b));
+   changeSource(source.slice(0,start)+replacement+source.slice(b));
    el.focus();requestAnimationFrame(()=>el.setSelectionRange(start+prefix.length,start+replacement.length-suffix.length));
  }
  return <>
+ <details className="tb-details tb-markdown-options"><summary>Links, imports, and formatting</summary>
+ <Field label="Link text"><input value={linkLabel} onChange={e=>LL(e.target.value)} placeholder="Link description"/></Field><Field label="Link URL"><input type="url" value={linkURL} onChange={e=>LU(e.target.value)} placeholder="https://…"/></Field><Actions><button disabled={!linkURL.trim()} onClick={()=>{try{insertFragment(markdownLink(linkLabel||source.slice(input.current.selectionStart,input.current.selectionEnd),linkURL));M('Link inserted. Switch to Read preview to open it.')}catch(e){M(e.message)}}}>Insert link</button></Actions>
+ <Actions><button onClick={()=>insertFragment('\n- [ ] Task\n')}>Task list</button><button onClick={()=>insertFragment('\n```text\ncode\n```\n')}>Code block</button><button onClick={()=>insertFragment('\n| Column | Column |\n| --- | --- |\n| Value | Value |\n')}>Table</button></Actions>
+ <FileInput label="Open Markdown file" accept=".md,.markdown,.txt,text/plain,text/markdown" onChange={async f=>{if(!f.length)return;const rev=version.current;try{if(f[0].size>MARKDOWN_LIMIT*4)throw Error('Choose a file under 100,000 characters.');const text=await f[0].text();if(text.length>MARKDOWN_LIMIT)throw Error('Choose a file under 100,000 characters.');if(rev===version.current&&window.confirm('Replace the current document?')){changeSource(text);M('File opened.')}}catch(e){M(e.message)}}}/>
+ <Field label="Import from public GitHub URL"><input type="url" value={importURL} onChange={e=>IU(e.target.value)} placeholder="https://github.com/owner/repo/blob/main/README.md"/></Field><Actions><button disabled={busy||!importURL.trim()} onClick={loadRemote}>{busy?'Importing…':'Import URL'}</button>{busy&&<button onClick={()=>remote.current?.abort()}>Cancel import</button>}</Actions><p className="tb-small">Public GitHub Markdown files only. For other sites, download the file and open it locally. No newspaper identity or document contents are sent.</p>
+ </details>{message&&<Status>{message}</Status>}
  <p className="tb-small">Type in either pane. Select words to format them. Visual edits normalize basic Markdown. Use source for tables, images, task lists, or advanced syntax.</p>
  <Actions><select aria-label="Paragraph style" value="" onChange={e=>{const tag=e.target.value;apply('formatBlock',tag==='p'?'':'#'.repeat(+tag[1])+' ','',tag)}}>
  <option disabled value="">Text style</option><option value="p">Normal text</option>{[1,2,3,4,5,6].map(n=><option key={n} value={'h'+n}>Heading {n}</option>)}</select>
  {['Bold','Italic','Strike','Bullets','Numbered','Quote'].map((label,i)=><button key={label} onMouseDown={e=>e.preventDefault()} onClick={()=>apply(...[['bold','**','**'],['italic','*','*'],['strikeThrough','~~','~~'],['insertUnorderedList','- '],['insertOrderedList','1. '],['formatBlock','> ','','blockquote']][i])}>{label}</button>)}</Actions>
- <div className="tb-grid2 lab-pair"><Field label="Markdown source"><textarea ref={input} aria-label="Markdown source" className="tb-code" rows={15} value={source} onFocus={()=>last.current='source'} onChange={e=>S(e.target.value)} maxLength={100000}/></Field>
- <div><strong>{complex?'Preview · edit in source':'Live preview · editable'}</strong><div className="tb-preview lab-paper" ref={editor} role="textbox" aria-label="Markdown preview" aria-multiline="true" contentEditable={!complex} suppressContentEditableWarning onFocus={()=>last.current='preview'} onInput={sync} onDrop={e=>e.preventDefault()} onPaste={e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}}/></div></div>
+ <div className="tb-grid2 lab-pair"><Field label="Markdown source"><textarea ref={input} aria-label="Markdown source" className="tb-code" rows={15} value={source} onFocus={()=>last.current='source'} onChange={e=>changeSource(e.target.value)} maxLength={MARKDOWN_LIMIT}/></Field>
+ <div><Actions><button aria-pressed={readOnly} onClick={()=>R(v=>!v)}>{readOnly?'Enable visual editing':'Read preview (open links)'}</button></Actions><strong>{complex||readOnly?'Preview · edit in source':'Live preview · editable'}</strong><div className="tb-preview lab-paper tb-markdown-view"  ref={editor} role="textbox" aria-label="Markdown preview" aria-multiline="true" contentEditable={!complex&&!readOnly} suppressContentEditableWarning onFocus={()=>last.current='preview'} onInput={sync} onDrop={e=>e.preventDefault()} onPaste={e=>{if(!readOnly&&!complex){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}}}/></div></div>
  <Actions><button onClick={()=>download(source,'notes.md','text/markdown')}>Download Markdown</button><button onClick={()=>download('<!doctype html><meta charset="UTF-8">'+html,'notes.html','text/html')}>Download HTML</button><Copy value={source}/></Actions></>
 }
 const report=String.raw`\documentclass[11pt]{article}

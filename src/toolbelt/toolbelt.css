@@ -52,3 +52,17 @@
 .tb-shell .ink-studio .tb-pdf-preview{overflow:auto;justify-content:center;margin-top:10px}
 .tb-shell .ink-page canvas{width:100%;max-height:none}
 @media(max-width:600px){.lab-diff>div>div{font-size:12px;gap:4px;flex-direction:column}.lab-diff small{text-align:left}.tb-shell .lab-pair textarea,.tb-shell .lab-paper{min-height:190px;height:240px}.ink-bar{grid-template-columns:1fr 1fr}}
+
+/* Consistent, readable icons and touch targets, including favorite tiles. */
+.tb-shell .tb-tool{grid-template-columns:clamp(48px,5vw,56px) minmax(0,1fr);gap:12px;align-items:start}
+.tb-shell .tb-tool svg{width:100%;height:auto;aspect-ratio:1;padding:9px;stroke-width:1.8;min-width:44px}
+.tb-shell .tb-tool strong{font-size:1.04rem}
+.tb-shell .tb-tool small{font-size:.83rem}
+.tb-shell .tb-workspace .tb-actions button{min-height:44px}
+.tb-shell .tb-workspace .tb-actions button svg{width:22px;height:22px;flex:none}
+@media(max-width:600px){.tb-shell .tb-tool{grid-template-columns:52px minmax(0,1fr);padding:11px;min-height:88px}.tb-shell .tb-tool small{font-size:.85rem}}
+.tb-markdown-options{display:grid;gap:6px}
+.tb-markdown-options input{min-width:0}
+.tb-markdown-options .tb-actions{margin:4px 0}
+.tb-markdown-view a{color:#90d8fc!important;text-decoration:underline}
+.tb-markdown-view input[type=checkbox]{width:16px;height:16px;margin-right:5px}
