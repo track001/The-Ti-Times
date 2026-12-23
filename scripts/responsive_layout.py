@@ -37,7 +37,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def navigate(page, route):
     nav = page.get_by_role("navigation", name="Newspaper sections")
-    labels = ["Cooking & Dining", "Dining"] if route == "Restaurants of the Week" else ([route] if TI else LABELS.get(route, [route]))
+    labels = ["Gallery"] if TI and route == "Art Gallery" else ["Cooking & Dining", "Dining"] if route == "Restaurants of the Week" else ([route] if TI else LABELS.get(route, [route]))
     for label in labels:
         button = nav.get_by_role("button", name=label, exact=True)
         if button.count() and button.first.is_visible():
@@ -1033,6 +1033,17 @@ def check_art_wallpaper(browser, url, width):
         page.reload(wait_until="domcontentloaded")
         check_layer("saved:fixture-poet", "gogh-poets-garden.webp")
         navigate(page, "Art Gallery")
+        # Keep publisher traffic out of the fixture browser.
+        page.route(re.compile(r"^https://(?:syndication\.andrewsmcmeel\.com|wp\.comicskingdom\.com|[^/]*amuniversal\.com|[^/]*comicskingdom\.com|[^/]*gocomics[^/]*\.com)/"), lambda route: route.fulfill(content_type="image/svg+xml", body='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200"/>') if route.request.resource_type=="image" else route.fallback())
+        gallery = page.locator(".art-museum").first
+        gallery.get_by_role("button", name="Funnies", exact=True).click()
+        expect(gallery.locator("article.ink")).to_have_count(5)
+        expect(gallery.locator("article.ink img")).to_have_count(4)
+        expect(gallery.locator('iframe[src*="youtube-nocookie.com/embed/"]')).to_have_count(2)
+        expect(gallery.get_by_role("button", name="Mark watched")).to_be_visible()
+        gallery.get_by_role("button", name="Enlarge Peanuts").click()
+        check_width(page, f"{width}px gallery strip zoom")
+        gallery.get_by_role("button", name="Art", exact=True).click()
         save = page.locator(".museum-card").get_by_role("button", name=re.compile("^Save ")).first
         save.click()
         expect(layer).to_have_attribute("data-artwork", "saved:fixture-poet")

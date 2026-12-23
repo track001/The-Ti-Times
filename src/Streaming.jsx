@@ -94,7 +94,7 @@ export default function Streaming(){
  </section>
 }
 
-function ShortQueue({play}){
+export function ShortQueue({play}){
  const account=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot)
  const owner=account.state==='signed-in'?account.user?.id:null
  return <WeeklyShort key={owner||'guest'} owner={owner} play={play}/>
@@ -121,7 +121,8 @@ function WeeklyShort({owner,play}){
   <small>Weekly short · Mickey Mouse · {index+1} of {shorts.length}</small>
   <h3>{title}</h3>
   <div style={{display:'flex',gap:12,flexWrap:'wrap',alignItems:'center'}}>
-   {id&&<button type="button" onClick={()=>play({title,video:id,url})}>{done?'Replay':'Watch here'}</button>}
+   {id&&!play&&<iframe key={id} title={title} loading="lazy" style={{width:"100%",aspectRatio:"16/9",border:0,borderRadius:10}} allowFullScreen referrerPolicy="strict-origin-when-cross-origin" src={"https://www.youtube-nocookie.com/embed/"+id}/>}
+   {id&&play&&<button type="button" onClick={()=>play({title,video:id,url})}>{done?'Replay':'Watch here'}</button>}
    <a href={url} target="_blank" rel="noreferrer">{id?'Open on YouTube':'Find on YouTube'}</a>
    <button type="button" disabled={busy} aria-pressed={done} onClick={toggle}>{done?'Undo watched':'Mark watched'}</button>
   </div>

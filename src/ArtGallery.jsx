@@ -1,3 +1,4 @@
+import {ShortQueue} from './Streaming.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import React,{useEffect,useState} from 'react';
 import {Star,ExternalLink,ChevronLeft,ChevronRight} from 'lucide-react';
@@ -206,6 +207,72 @@ function picks(d){
  ['Wallace & Gromit','Cracking Contraptions · '+film,'https://www.youtube.com/watch?v='+video,iso,'#afc9de','Animated short']
  ]
 }
+// Public editor selections from Andrews McMeel and Comics Kingdom.
+const archives=[
+ [
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe_c241031.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe_c241225.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe_c241231.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe_c250301.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe_c250416.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe_c250424.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe_c250816.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe_c251027.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pecl_c501002.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/pe000213comb_hs.png"
+ ],
+ [
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/12/Y2tPZGRseSBFbm91Z2gtRU5HLTY5NTE2NTE.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/12/Y2tPZGRseSBFbm91Z2gtRU5HLTY5NTE2NDc.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/12/Y2tPZGRseSBFbm91Z2gtRU5HLTY5MzQyNzc.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/12/Y2tPZGRseSBFbm91Z2gtRU5HLTY5MjYxNjE.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/12/Y2tPZGRseSBFbm91Z2gtRU5HLTY5MTA0MjU.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/12/Y2tPZGRseSBFbm91Z2gtRU5HLTY5MDU0NzU.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/11/Y2tPZGRseSBFbm91Z2gtRU5HLTY4NzQ0NTU.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/11/Y2tPZGRseSBFbm91Z2gtRU5HLTY4NjIwNTc.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/11/Y2tPZGRseSBFbm91Z2gtRU5HLTY4NjIwNTU.jpg",
+  "https://wp.comicskingdom.com/comicskingdom-redesign-uploads-production/2026/11/Y2tPZGRseSBFbm91Z2gtRU5HLTY4NTg4NDU.jpg"
+ ],
+ [
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch851118.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch250912.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch250531.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch250524.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch250503.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch250419.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch250331.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch241225.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch241028.jpeg",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ch241006comb_hs.png"
+ ],
+ [
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc241030.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc241225.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc250506.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc250526.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc250527.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc250908.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc250909.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc250912.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga_cc780619.png",
+  "https://syndication.andrewsmcmeel.com/wp-content/uploads/2026/02/ga260125comb_ts.png"
+ ]
+]
+function Strip({title,index,day,preview}){
+ const [attempt,advance]=useState(0),[zoom,setZoom]=useState(false)
+ const series=archives[index],offset=((day%series.length)+series.length)%series.length
+ const choices=[...new Set([preview,...series.slice(offset),...series.slice(0,offset)].filter(Boolean))]
+ const src=choices[attempt]
+ if(!src)return <p role="status">The publisher’s images are unavailable right now.</p>
+ return <>
+  {src!==preview&&<small>From the archive · rotating selection</small>}
+  <div style={{overflowX:'auto',maxWidth:'100%'}}>
+  <button type="button" aria-label={(zoom?'Fit ':'Enlarge ')+title} aria-pressed={zoom} onClick={()=>setZoom(!zoom)} style={{width:zoom?'max(100%,900px)':'100%',maxWidth:'none',display:'block',padding:0,border:0,background:'transparent',cursor:zoom?'zoom-out':'zoom-in'}}>
+   <img key={src} alt={title+' comic strip'} loading="lazy" referrerPolicy="no-referrer" src={src} style={{width:'100%',maxHeight:zoom?'none':'75vh'}} onError={()=>advance(n=>n+1)}/>
+  </button></div>
+  <small>{zoom?'Scroll sideways to read. Tap to fit.':'Tap the strip to enlarge.'}</small>
+ </>
+}
 function Funnies({day}){
  const [back,setBack]=useState(0),[previews,set]=useState({})
  const n=day-back
@@ -226,13 +293,13 @@ function Funnies({day}){
  .art-museum .edition-tabs button[aria-pressed=true]{background:#ffedc5;color:#1c1c23;box-shadow:0 0 15px #f6d49038}
  `}</style>
  <div className="issue-bar"><button type="button" disabled={back>=30} onClick={()=>setBack(v=>v+1)}>Previous day</button><b>{readable(issueDate(n))}</b><button type="button" disabled={!back} onClick={()=>setBack(v=>v-1)}>Next day</button>{back>0&&<button onClick={()=>setBack(0)}>Today</button>}</div>
- {picks(n).map(([title,artist,url,iso,color,kind],i)=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="ink" style={{'--ink-paper':color}}>
- <div className="ink-line"><span>0{i+1} / {kind}</span><span>{readable(iso)}</span></div>
+ <ShortQueue/>
+ {picks(n).map(([title,artist,url,iso,color,kind],i)=><article key={url} className="ink" style={{'--ink-paper':color}}>
+ <div className="ink-line"><span>0{i+1} / {i===4?kind:"Comic strip"}</span><span>{readable(iso)}</span></div>
  <strong className="ink-title">{title}</strong><div className="ink-by">{artist}</div>
- {previews[url]&&<img alt={title+' publisher preview'} loading="lazy" referrerPolicy="no-referrer" src={previews[url]} onError={e=>e.currentTarget.remove()} />}
- <div className="ink-line"><span className="ink-read">{i===4?'Watch on the official Wallace & Gromit channel':i===1?'Read at Comics Kingdom':'Read at GoComics'}</span><ExternalLink size={16}/></div></a>)}
- <p className="muted">Previews depend on the publisher. Some editions require an account. For more from Vaughan, visit <a href="https://www.instagram.com/vaughantomlinson/" target="_blank" rel="noreferrer">Instagram</a>.</p>
+ {i===4?<iframe loading="lazy" title={artist} style={{width:'100%',aspectRatio:'16/9',border:0,borderRadius:8}} allowFullScreen referrerPolicy="strict-origin-when-cross-origin" src={'https://www.youtube-nocookie.com/embed/'+new URL(url).searchParams.get('v')}/>:<Strip key={n+':'+(previews[url]||'')} day={n} title={title} index={i} preview={previews[url]}/>}
+ <div className="ink-line"><a className="ink-read" style={{color:'inherit',marginTop:12}} href={url} target="_blank" rel="noopener noreferrer">{i===4?'YouTube':i===1?'Comics Kingdom':'GoComics'} <ExternalLink size={14}/></a></div></article>)}
  </div>
 }
-export function ArtGallery({saved,toggle,setWallpaper,wallpaperKey,openDesk}){const [fun,F]=useState(false);const [extras,X]=useState([]),[day,D]=useState(today),[page,P]=useState(0);useEffect(()=>{const t=setInterval(()=>D(today()),60000);return()=>clearInterval(t)},[]);useEffect(()=>{let alive=true;fetch(import.meta.env.BASE_URL+'data/art-collection.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(alive&&Array.isArray(d.items))X(d.items)}).catch(()=>{});return()=>{alive=false}},[]);const catalog=[...seed,...extras.filter(x=>x?.id&&x.url&&x.source&&x.title&&!seed.some(s=>norm(s.title)===norm(x.title)&&s.artist===x.artist)&&!(/the bedroom/i.test(x.title)))];const index=day%catalog.length,featured=catalog[index];const exhibition=Array.from({length:catalog.length-1},(_,i)=>catalog[(index+i+1)%catalog.length]);const pages=Math.ceil(exhibition.length/6),current=Math.min(page,pages-1);return <section className="art-museum"><style>{style}</style><div className="eyebrow">Gallery</div><h2>{fun?'The Daily Funnies':'Art Gallery'}</h2><div className="edition-tabs"><button type="button" aria-pressed={!fun} onClick={()=>F(false)}>Art</button><button type="button" aria-pressed={fun} onClick={()=>F(true)}>Daily Funnies · 5</button></div>{fun?<Funnies day={day}/>:<><p className="art-intro">A small museum of Impressionism, Post-Impressionism, and the graphic art that shaped illustrated magazines. One featured artwork each day, with a closer look at the artist, history, and technique.</p><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:10}}><strong className="museum-movement">Today's artwork · {new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'long',day:'numeric',year:'numeric'}).format(new Date())}</strong><button onClick={openDesk}>My curated art ({saved.length})</button></div><article className="museum-feature"><ArtImage key={featured.id} art={featured}/><Label art={featured} saved={saved} toggle={toggle} setWallpaper={setWallpaper} wallpaperKey={wallpaperKey}/></article><h2>The exhibition</h2><div className="museum-grid">{exhibition.slice(current*6,current*6+6).map(art=><Card key={art.id} art={art} saved={saved} toggle={toggle} setWallpaper={setWallpaper} wallpaperKey={wallpaperKey}/>)}</div><div className="museum-pager"><button disabled={current===0} onClick={()=>P(current-1)}><ChevronLeft size={14}/> Previous</button><small>Gallery {current+1} of {pages} · {catalog.length} artworks</small><button disabled={current===pages-1} onClick={()=>P(current+1)}>Next <ChevronRight size={14}/></button></div></>}</section>}
-export function CuratedArt({saved,toggle,setWallpaper,wallpaperKey,openGallery}){return <section className="art-museum" style={{margin:'24px 0'}}><style>{style}</style><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,flexWrap:'wrap'}}><div><h2>Curated Art</h2><p className="muted">{saved.length} saved {saved.length===1?'artwork':'artworks'}</p></div><button onClick={openGallery}>Visit Art Gallery</button></div>{saved.length?<div className="museum-grid">{saved.map(art=><Card key={art.id} art={art} saved={saved} toggle={toggle} setWallpaper={setWallpaper} wallpaperKey={wallpaperKey}/>)}</div>:<p className="empty-state">Save pieces from the Art Gallery to build your collection and choose your wallpaper.</p>}</section>}
+export function ArtGallery({saved,toggle,setWallpaper,wallpaperKey,openDesk}){const [fun,F]=useState(false);const [extras,X]=useState([]),[day,D]=useState(today),[page,P]=useState(0);useEffect(()=>{const t=setInterval(()=>D(today()),60000);return()=>clearInterval(t)},[]);useEffect(()=>{let alive=true;fetch(import.meta.env.BASE_URL+'data/art-collection.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(alive&&Array.isArray(d.items))X(d.items)}).catch(()=>{});return()=>{alive=false}},[]);const catalog=[...seed,...extras.filter(x=>x?.id&&x.url&&x.source&&x.title&&!seed.some(s=>norm(s.title)===norm(x.title)&&s.artist===x.artist)&&!(/the bedroom/i.test(x.title)))];const index=day%catalog.length,featured=catalog[index];const exhibition=Array.from({length:catalog.length-1},(_,i)=>catalog[(index+i+1)%catalog.length]);const pages=Math.ceil(exhibition.length/6),current=Math.min(page,pages-1);return <section className="art-museum"><style>{style}</style><h2>Gallery</h2><div className="edition-tabs"><button type="button" aria-pressed={!fun} onClick={()=>F(false)}>Art</button><button type="button" aria-pressed={fun} onClick={()=>F(true)}>Funnies</button></div>{fun?<Funnies day={day}/>:<><p className="art-intro">A small museum of Impressionism, Post-Impressionism, and the graphic art that shaped illustrated magazines. One featured artwork each day, with a closer look at the artist, history, and technique.</p><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:10}}><strong className="museum-movement">Today's artwork · {new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'long',day:'numeric',year:'numeric'}).format(new Date())}</strong><button onClick={openDesk}>My curated art ({saved.length})</button></div><article className="museum-feature"><ArtImage key={featured.id} art={featured}/><Label art={featured} saved={saved} toggle={toggle} setWallpaper={setWallpaper} wallpaperKey={wallpaperKey}/></article><h2>The exhibition</h2><div className="museum-grid">{exhibition.slice(current*6,current*6+6).map(art=><Card key={art.id} art={art} saved={saved} toggle={toggle} setWallpaper={setWallpaper} wallpaperKey={wallpaperKey}/>)}</div><div className="museum-pager"><button disabled={current===0} onClick={()=>P(current-1)}><ChevronLeft size={14}/> Previous</button><small>Gallery {current+1} of {pages} · {catalog.length} artworks</small><button disabled={current===pages-1} onClick={()=>P(current+1)}>Next <ChevronRight size={14}/></button></div></>}</section>}
+export function CuratedArt({saved,toggle,setWallpaper,wallpaperKey,openGallery}){return <section className="art-museum" style={{margin:'24px 0'}}><style>{style}</style><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,flexWrap:'wrap'}}><div><h2>Curated Art</h2><p className="muted">{saved.length} saved {saved.length===1?'artwork':'artworks'}</p></div><button onClick={openGallery}>Visit Gallery</button></div>{saved.length?<div className="museum-grid">{saved.map(art=><Card key={art.id} art={art} saved={saved} toggle={toggle} setWallpaper={setWallpaper} wallpaperKey={wallpaperKey}/>)}</div>:<p className="empty-state">Save pieces from the Gallery to build your collection and choose your wallpaper.</p>}</section>}
