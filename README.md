@@ -64,3 +64,7 @@ Verified newspaper accounts can open ten official open-source Craft WebAssembly 
 The editor is framed with scripts and downloads permitted but no same-origin permission. Its entry point starts only after a handshake from the signed-in Toolbelt. The frame cannot read the newspaper session, account storage, or private desk; no Google token or identity is passed to it. GitHub Pages is public static hosting, so these free program binaries are not server-side access-controlled. Files live on the device; export before closing. Editor preferences, persistent autosave, some clipboard and audio functions, and some file formats may be limited by browser and sandbox support. Phone users can expand the editor or choose the existing touch-friendly quick editors. Neither Craft nor the newspaper is an Adobe product. See [upstream documentation](https://craft.wiki/).
 
 For local repeat builds, set `CRAFT_CACHE_DIR` to a folder containing the exact pinned ZIPs. Cached bytes are verified again before installation.
+
+### Public development notes
+
+The Help bar displays reader-facing announcements from `src/developmentNotes.js`. Add a short, dated entry for major changes only; routine fixes and private feedback stay in Admin/Dev. Keep the two newspapers’ shared announcements consistent. The initial feature-freeze announcement is the only entry. The notes are public, require no sign-in, and never query the private feedback table.

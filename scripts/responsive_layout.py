@@ -1523,6 +1523,23 @@ def main():
                         print(f"PASS {width}px intuitive navigation disclosure", flush=True)
                     except Exception as exc:
                         failures.append(f"{width}px navigation disclosure: {exc}")
+                    try:
+                        help_button=page.get_by_role("button",name=re.compile(r"^Help.*Updates"))
+                        expect(help_button).to_be_visible()
+                        help_button.click()
+                        dialog=page.get_by_role("dialog",name="Help and feedback")
+                        expect(dialog).to_be_visible()
+                        dev_notes=dialog.get_by_role("region",name="Development Notes")
+                        expect(dev_notes.get_by_role("heading",name="Feature freeze")).to_be_visible()
+                        expect(dev_notes.locator("time")).to_have_text("December 22, 2026")
+                        expect(dev_notes).to_contain_text("Daily editions, security updates, and essential fixes")
+                        assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().width <= innerWidth - 16")
+                        dialog.get_by_role("button",name="Close",exact=True).click()
+                        expect(dialog).not_to_be_visible()
+                        print(f"PASS {width}px public Help development notes",flush=True)
+                    except Exception as exc:
+                        failures.append(f"{width}px Help development notes: {exc}")
+                        print(f"FAIL {failures[-1]}",flush=True)
                     for route in (TI_ROUTES if TI else CAM_ROUTES):
                         try:
                             navigate(page, route)

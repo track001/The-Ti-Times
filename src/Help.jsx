@@ -1,3 +1,4 @@
+import DevelopmentNotes,{HelpUpdateLabel} from './DevelopmentNotes.jsx'
 import React,{useState,useEffect,useRef} from 'react'
 import {ordered,labels,labelOptions} from './adminOrder.js'
 import {accountStorage,readSetupEvents,getAccountSnapshot,feedbackCall,helpReplies,helpUser,signIn,forgetHelp} from './accountStorage.js'
@@ -132,7 +133,7 @@ export default function Help({tab}){
  const name=who.user_metadata?.given_name||''
  S(/^[A-Z][a-z]{1,18}$/.test(name)&&!/poop|stink|test|user|admin|guest/i.test(name)?'Thank you, '+name+'!':'Thank you!');M('')
  }catch{E('Could not send. Copy your note and sign in again.')}finally{B(false)}}
- return <><button type="button" className="paper-help" onClick={()=>{S('');refresh();ref.current.showModal()}}>Help{unread>0&&<strong role="status" style={{color:'#ffdc99'}}> · {unread} new</strong>}</button><dialog ref={ref} className="paper-dialog" aria-label="Help and feedback"><button style={{float:'right'}} onClick={()=>ref.current.close()}>Close</button><h3>Help & feedback</h3>{who&&inbox}
+ return <><button type="button" className="paper-help" onClick={()=>{S('');refresh();ref.current.showModal()}}>Help <HelpUpdateLabel/>{unread>0&&<strong role="status" style={{color:'#ffdc99'}}> · {unread} new</strong>}</button><dialog ref={ref} className="paper-dialog" aria-label="Help and feedback"><button style={{float:'right'}} onClick={()=>ref.current.close()}>Close</button><h3>Help & feedback</h3><DevelopmentNotes/>{who&&inbox}
  {sent?<p role="status">{sent} Your message is in Ti’s inbox. Check Help while signed in for replies.</p>:<><p>I keep this newspaper free and plan to maintain it at least monthly. Tell me what happened or what you’d like to see.</p>
  {!who?<button onClick={()=>{sessionStorage.setItem('feedback-open','1');signIn(false,{returnToTab:true})}}>Sign in with Google to send feedback</button>:<form onSubmit={send}><select aria-label="Request type" value={kind} onChange={e=>K(e.target.value)}>{['Bug','Idea','Question'].map(x=><option key={x}>{x}</option>)}</select><textarea required maxLength={1800} aria-label="Message" placeholder="What did you try? What would help?" value={msg} onChange={e=>M(e.target.value)}/><small>Ti receives your email for follow-up, this page ({tab}), and screen category. Leave out passwords and private details.</small><p role="alert">{error}</p><button disabled={busy||!msg.trim()}>Send feedback</button>{!getAccountSnapshot().user&&<button type="button" onClick={forgetHelp}>Sign out</button>}</form>}</>}</dialog></>
 }
