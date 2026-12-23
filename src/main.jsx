@@ -1100,9 +1100,45 @@ function MyDesk({ saved, onSave, onRename }) {
 // ============================================================
 
 
+const sectionGuides={
+  "Feed": "Start with the daily briefing for a quick read across the paper. Open a headline for the source, or save a story to revisit in My Desk.",
+  "Church": "Catch up on a Journey Church sermon or explore the history behind a tradition. Choose Church & sermons for messages or Christian History for lessons and practice.",
+  "Current Events": "Catch up on U.S. policy, the Middle East, and international affairs in up to three stories. Read the context, then open the reporting behind each story.",
+  "Flight Tracker": "Check the next leg of a trip or compare travel plans. Select a trip to see flights and stays, check the status timestamp, or copy departure, return, or both. Search Travel information for a name or KTN after connecting your document.",
+  "Weather": "Compare local conditions and time zones before a trip. Search by city, postal code, or airport code, then check the forecast and world clocks.",
+  "Cyber & Tech": "See which incidents and software vulnerabilities deserve a closer look. Check the original advisory for affected versions and recommended fixes.",
+  "AI & Emerging Technology": "Track model releases, research, and safety findings. Start with the snapshot, then check the linked sources for how a result was measured.",
+  "DoD · Space & Cyber": "Follow public reporting on defense missions, space systems, and cybersecurity. Open the source to distinguish an official announcement from analysis.",
+  "Space & Aviation": "Check FAA notices alongside aviation and spaceflight news. Use the official links for current operational information.",
+  "Climbing": "Find upcoming competitions and follow outdoor climbing news. Use Colorado only for nearby events or Competition highlights for results and broadcasts.",
+  "Learning": "Pick a subject, from networking to banking history, and work through a concept. Try the practice questions before revealing the answers.",
+  "Daily Games": "Pick a puzzle for a short break. Sign in to track completed games, or open Whiteboard or Piano for something creative.",
+  "Wellbeing": "Use Personal Journal for private reflection. Open Neurodiversity for resources on attention and everyday routines.",
+  "Finance": "Connect financial news to everyday money decisions. Explore a financial literacy lesson or follow a bank transfer to see how payments are protected.",
+  "Restaurants of the Week": "Plan a meal at home or choose a place to eat. Browse recipes, narrow restaurant picks by distance and opening hours, or check the omakase list for reservation details.",
+  "Entertainment": "Follow films, games, trailers, and patch notes. Look up a title here for news, or open Streaming to find something to watch.",
+  "Streaming": "Find a service, watch a Mickey short, or check climbing broadcasts and live TV. Choose Mark watched to load the next short and keep your place in Gallery too.",
+  "Whiteboard": "Sketch an idea, write a note, or draw something to share. Open the whiteboard gallery to revisit drawings.",
+  "Piano": "Practice a melody on the keyboard or choose a scale to see its chords. Use Play Progression to hear how those chords fit together.",
+  "Art Gallery": "At midnight Mountain Time, Art gets a new featured work and six fresh exhibition picks. Save a favorite to My Desk or set it as wallpaper. In Funnies, tap a strip to enlarge it or watch Wallace & Gromit and Mickey Mouse.",
+  "Career": "Compare job openings in technical writing, cybersecurity, and engineering. Save a role to track it in My Desk and check the employer’s posting before applying.",
+  "Systems Engineering": "Compare graduate programs and prepare application materials. Try the daily exercise to practice reasoning about systems and design tradeoffs.",
+  "My Desk": "Find saved articles, artwork, and job opportunities alongside your notes and plans. Connect Google Calendar or Tasks if you want to see those here too.",
+  "Technical Overview": "See how the newspaper collects stories, publishes editions, and stores account data. Open Tech Stack for a closer look at how the pieces work together.",
+  "Toolbelt": "Find a tool for editing photos, preparing documents, or comparing text. Search by task or browse the tools by category.",
+  "Pets": "Find emergency contacts, allergies, and medications at the top of Howie’s profile. Search the record or jump to a section. Check care reminders here and refresh from Google Sheets after edits.",
+  "Audit log": "Review sign-ins and submitted reports in Admin/Dev. Choose a newspaper and date range, then search the audit log by user, IP address, or reason.",
+  "Gifts": "Organize gift ideas by recipient and check what still needs to be bought.",
+  "Address book": "Find contact details and past addresses for forms. Unlock the vault, then search by name, date, address, or employer."
+};
 function TabGuide({tab}) {
- const guides={"Feed":"Start here for the latest headlines and research. Search stories, filter by priority, and save anything worth revisiting.","Cyber & Tech":"Follow security incidents, vulnerabilities, and technical developments. Use priority filters and open original sources for details.","AI & Emerging Technology":"Explore AI research, emerging tools, and risks. Compare source reports and save useful developments.","DoD · Space & Cyber":"Track public defense, space, and cyber developments. Use source links for context; editorial priorities are not official assessments.","Space & Aviation":"Follow spaceflight, aviation, and related alerts. Verify operational information with official sources.","Climbing":"Follow outdoor climbs and competition results together. Use Colorado only in the calendar for local events, or choose Competition highlights for coverage and broadcasts.","Entertainment":"Follow major movie and game releases, trailers, announcements, and franchise updates. Search for specific titles.","Weather":"Compare current conditions, seven-day forecasts, and world clocks for Colorado, Washington, and travel destinations. Search a city, ZIP/postal code, or known airport code. Forecasts refresh independently of the daily edition.","Streaming":"Open our favorite streaming services or watch free live public television here.","Art Gallery":"Explore a daily artwork and the history behind its technique. Save your favorite pieces in Curated Art in My Desk and use them as your wallpaper.","Finance":"Practice household finance and trace how banks secure a transfer. Choose a lesson to explore RSA, quantum readiness, or fraud prevention.","Learning":"Work through learning resources, research, and knowledge checks at your own pace.","Daily Games":"Take a creative break with daily puzzles, whiteboard drawing, and piano practice. Sign in to keep your daily puzzle completion progress.","Career":"Find cleared cyber, technical writing, and engineering roles; explore regional missions and public contract sources. Job collection runs daily.","Systems Engineering":"Compare graduate programs, prepare application materials, and practice a rotating daily systems engineering exercise.","My Desk":"Revisit saved articles, manage tasks, and notes, and export or import saved reading. Signed-in account records sync automatically. Calendar and Tasks are optional connections."};
- return <details key={tab} className="panel section-guide" style={{margin:"8px 0",padding:"6px 12px",borderRadius:10}}><summary style={{cursor:"pointer",fontWeight:500,fontSize:13}}>Why this section exists · How to use it</summary><p>{guides[tab]||"Explore the resources in this section and open original sources for more information."}</p><p className="muted">Morning and evening editions: collection is scheduled at 06:00 and 18:00 MST (07:00 and 19:00 MDT). GitHub Actions collects and publishes updates automatically; delays are possible. This page checks for published data every five minutes while open. Code changes may also trigger publication.</p><a href="https://github.com/track001/The-Ti-Times/actions" target="_blank" rel="noreferrer">View update history</a></details>;
+ const guide=sectionGuides[tab]
+ if(!guide)return null
+ return <details key={tab} className="panel section-guide" style={{margin:"8px 0",padding:"6px 12px",borderRadius:10}}>
+  <summary style={{cursor:"pointer",fontWeight:500,fontSize:13}}>Why this section exists · How to use it</summary>
+  <p>{guide}</p>
+  {tab==='Feed'&&<p className="muted">The news feed has morning and evening editions. <a href="https://github.com/track001/The-Ti-Times/actions" target="_blank" rel="noreferrer">View update history</a></p>}
+ </details>
 }
 
 function DailyBriefing({feed,navigate,saved,onSave,savedJobs,toggleJob}){
@@ -1538,7 +1574,7 @@ function App() {
 
       </>}{tab==='My Desk'&&<><CompetitionReviewNotice open={()=>navigate('Climbing')}/></>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start">
         {tab === 'Weather' && sheepEnabled && <SheepProcession effects={activeAtmosphere}/>}
-        {!['Pets','Toolbelt','My Desk','Current Events','Flight Tracker','Wellbeing','Whiteboard','Piano','Church','Technical Overview','Restaurants of the Week','Audit log'].includes(tab)&&<TabGuide tab={tab}/>}
+        <TabGuide tab={tab}/>
         
         {tab === 'Audit log' && audit.allowed && <Inbox audit={<AuditLog audit={audit}/>}/>}
         {tab === 'Gifts' && audit.allowed && <GiftPlanner/>}

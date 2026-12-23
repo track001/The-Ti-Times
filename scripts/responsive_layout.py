@@ -1032,7 +1032,19 @@ def check_art_wallpaper(browser, url, width):
         check_layer("saved:fixture-poet", "gogh-poets-garden.webp")
         page.reload(wait_until="domcontentloaded")
         check_layer("saved:fixture-poet", "gogh-poets-garden.webp")
+        page.clock.set_fixed_time(datetime(2026, 12, 23, 6, 59, tzinfo=timezone.utc))
         navigate(page, "Art Gallery")
+        feature = page.locator(".museum-feature h3")
+        cards = page.locator(".museum-grid .museum-card h3")
+        expect(feature).to_have_text("Divan Japonais")
+        expect(cards).to_have_count(6)
+        yesterday = set(cards.all_text_contents())
+        page.clock.set_fixed_time(datetime(2026, 12, 23, 7, 0, tzinfo=timezone.utc))
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        expect(feature).to_have_text("Almond Blossom")
+        expect(cards).to_have_count(6)
+        assert yesterday.isdisjoint(cards.all_text_contents()), "Repeated exhibition artwork after midnight"
+        page.clock.set_fixed_time(datetime.now(timezone.utc))
         # Keep publisher traffic out of the fixture browser.
         page.route(re.compile(r"^https://(?:syndication\.andrewsmcmeel\.com|wp\.comicskingdom\.com|[^/]*amuniversal\.com|[^/]*comicskingdom\.com|[^/]*gocomics[^/]*\.com)/"), lambda route: route.fulfill(content_type="image/svg+xml", body='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200"/>') if route.request.resource_type=="image" else route.fallback())
         gallery = page.locator(".art-museum").first
