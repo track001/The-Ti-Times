@@ -14,3 +14,25 @@
 .development-note time{font-size:11px;line-height:1.4;color:#c7c9d6}
 .development-note p{font-size:13px;line-height:1.5;margin:7px 0 0;color:inherit;white-space:pre-wrap}
 @media(max-width:480px){.paper-dialog{padding:16px;width:calc(100vw - 24px)}.development-note{padding:10px}}
+
+/* Keep both floating actions in fixed-width slots; unread badges never expand Help. */
+:root{--help-action-width:142px;--help-action-gap:8px;--help-action-right:max(12px,env(safe-area-inset-right))}
+.paper-help{width:var(--help-action-width);height:44px;justify-content:center;white-space:nowrap;right:var(--help-action-right)!important;padding:8px 11px!important}
+button.home-pig{right:calc(var(--help-action-right) + var(--help-action-width) + var(--help-action-gap))!important;width:44px!important;height:44px!important}
+.help-unread{position:absolute;right:4px;top:-8px;display:flex;align-items:center;gap:3px;border:1px solid #ffdfae;background:#6e4129;color:#fff5df;border-radius:14px;padding:3px 6px;font-size:10px;font-weight:700;line-height:1;min-height:17px;box-sizing:border-box;box-shadow:0 0 7px #efcd8a55;pointer-events:none}
+.help-new{font-size:11px;font-weight:700;color:#ffdc99}
+.help-replies,.help-response,.help-publisher,.help-log-entry{min-width:0;overflow-wrap:anywhere}
+.help-replies{margin:15px 0}.help-replies h4{font-size:14px;color:var(--development-accent);margin:8px 0}
+.help-reply,.help-publisher,.help-response,.help-log-entry{padding:10px;border:1px solid #aabbd740;border-radius:10px;margin:9px 0}
+.help-reply summary,.help-publisher summary,.help-response summary{cursor:pointer;color:#b9dcff;font-weight:600;white-space:normal}
+.help-reply p,.help-publish-preview p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.help-publisher :is(input,textarea,select),.help-response textarea{width:100%;box-sizing:border-box;min-width:0;max-width:100%;background:#222634;color:#eff5ff;border:1px solid #808faf80;border-radius:9px;padding:9px;font:inherit}
+.help-publisher label,.help-response label{display:grid;gap:6px;min-width:0;font-size:13px}
+.help-response .help-check{display:flex;align-items:center;gap:7px}
+.help-response textarea[aria-label="Private reply"]{min-height:182px}
+.help-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.help-email{display:inline-flex;align-items:center;min-height:42px;box-sizing:border-box;padding:8px 12px;color:#c8e4ff;text-decoration:underline;border:1px solid #aac4db66;border-radius:9px}
+.help-publish-preview{border:1px solid #aac4db66;border-radius:10px;padding:10px;background:#222634}
+.development-note button{font-size:11px;padding:6px 10px;margin-top:8px}
+.paper-dialog form label{display:grid;gap:5px;min-width:0;font-size:13px}
+.paper-dialog input[aria-label="Specific section"]{font:inherit;width:100%;box-sizing:border-box;background:#222634;color:#eff5ff;border:1px solid #808faf80;border-radius:9px;padding:10px;min-width:0}

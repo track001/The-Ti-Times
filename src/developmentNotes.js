@@ -5,6 +5,6 @@ export const developmentNotes = Object.freeze([
   id:'feature-freeze-2026-12-22',
   date:'2026-12-22',
   title:'Feature freeze',
-  message:'New features are on hold while we focus on stability and usability. Daily editions, security updates, and essential fixes will continue. Please report issues or suggestions through Help.'
+  message:'New features are on hold while Ti focuses on stability and usability. Daily editions, security updates, and essential fixes will continue. Please report issues or suggestions through Help.'
  })
 ]);

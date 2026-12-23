@@ -130,7 +130,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/family_travel_document')throw Error('This sign-in is limited to the shared travel document.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/family_travel_document'&&!(method==='POST'&&((path==='/rest/v1/rpc/newspaper_help_announcements'||path==='/rest/v1/rpc/newspaper_help_replies')&&['inbox','read'].includes(body?.operation)||path==='/rest/v1/paper_feedback'&&['Bug','Idea','Question'].includes(body?.category))))throw Error('This sign-in is limited to the shared travel document.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -405,6 +405,12 @@ export function helpReplies(operation,item=null,edition=SITE,reply=null){
  const path='/rest/v1/rpc/newspaper_help_replies',body={operation,item,edition,reply}
  if(!helpUser())throw Error('Sign in first')
  return snapshot.user?request(path,'POST',body):raw(path,'POST',body,limited()?.access_token)
+}
+
+export function helpAnnouncements(operation,item=null,edition=SITE,heading=null,body=null){
+ const path='/rest/v1/rpc/newspaper_help_announcements',data={operation,edition,item,heading,body}
+ if(!helpUser())throw Error('Sign in first')
+ return snapshot.user?request(path,'POST',data):raw(path,'POST',data,limited()?.access_token)
 }
 
 export function feedbackCall(suffix='',method='GET',body){

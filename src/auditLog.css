@@ -36,3 +36,12 @@
  .dev-room .dev-result summary{grid-template-columns:auto auto minmax(0,1fr);font-size:.83rem}
  .dev-room .dev-result summary :is(time,small),.dev-room .audit-entry:not([open]) .audit-entry-main :is(small,.audit-role){display:none}
 }
+/* The daily audit list is readable at phone widths without hiding account or newspaper. */
+.audit-log .admin-record-list{margin:4px 0}
+.audit-log .admin-record .audit-detail{margin:0;padding:12px;min-width:0;border-radius:0}
+.audit-log .admin-record .audit-review-buttons{grid-column:1/-1;display:flex;flex-wrap:wrap;min-width:0}
+.audit-log .admin-record .audit-review-buttons button{min-height:44px;white-space:normal;max-width:100%}
+.audit-log .admin-log-actions button{min-height:44px}
+.audit-log .admin-filters .visit-analytics{margin-top:10px;min-width:0;max-width:100%;box-sizing:border-box}
+.audit-log .audit-stats{gap:7px}
+@media(max-width:600px){.audit-log .audit-stats>div{display:grid;gap:3px}.audit-log .audit-stats>div:last-child{grid-column:1/-1}}
