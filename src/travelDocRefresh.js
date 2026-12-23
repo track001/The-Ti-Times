@@ -17,3 +17,11 @@ export async function fetchTravelDocument(url,token,fetcher=fetch){
  if(!response.ok)throw Error('Could not refresh the document. Your existing vault is unchanged.');
  const raw=await response.text();if(raw.length>8000000)throw Error('The document response is too large.');return textFromGoogleDoc(JSON.parse(raw));
 }
+
+// Use the owner-preferred link first, then the existing access-controlled family link.
+export async function resolveTravelDocumentLink(pairLink,familyLink){
+ for(const getLink of [pairLink,familyLink]){
+  try{const link=privateDocURL(await getLink());if(link)return link}catch{}
+ }
+ return '';
+}

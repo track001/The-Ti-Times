@@ -233,6 +233,13 @@ def check_piano(page, width):
     studio.get_by_role("button", name="Guided Lab", exact=True).click()
     expect(studio.locator(".piano-lesson-notation svg")).to_be_visible()
     studio.get_by_role("button", name="Free Play & Harmony", exact=True).click()
+    studio.get_by_role("checkbox",name="Capture Notes").click()
+    page.keyboard.press("s")
+    expect(studio.locator(".piano-last strong")).not_to_have_text("None")
+    expect(studio.locator(".piano-note-list span")).not_to_have_count(0)
+    studio.get_by_role("button",name="Use computer keyboard").click()
+    page.keyboard.press("a")
+    expect(studio.locator(".piano-note-list span")).not_to_have_count(1)
     studio.get_by_label("Scale", exact=True).select_option("dorian")
     studio.get_by_label("Chord type", exact=True).select_option("Diminished 7")
     studio.get_by_label("Bass / inversion", exact=True).select_option("1")
@@ -1528,6 +1535,25 @@ def main():
                                 check_width(page, f"{width}px Colorado calendar")
                                 local.uncheck()
                                 news = page.get_by_role("navigation",name="Climbing news filters")
+                                # Exercise the actual navigation with remote website favicons blocked.
+                                regions = page.locator(".climb-news-nav, .climb-resource-nav")
+                                for region in regions.all():
+                                    assert region.evaluate("""nav => {
+                                        const bounds=nav.getBoundingClientRect();
+                                        const items=[...nav.children].map(el=>{
+                                            const r=el.getBoundingClientRect(), icon=el.querySelector('.climb-nav-icon,.climb-logo-slot'), label=el.querySelector('.climb-nav-label');
+                                            const i=icon.getBoundingClientRect(), l=label.getBoundingClientRect();
+                                            return {r,i,l,font:getComputedStyle(label).fontSize,overflow:el.scrollWidth>el.clientWidth+1};
+                                        });
+                                        return items.every(({r,i,l,font,overflow})=>
+                                            r.left>=bounds.left-1 && r.right<=bounds.right+1 && r.height>=44 && !overflow &&
+                                            i.width===18 && i.height===18 && Math.abs(i.top+i.height/2-l.top-l.height/2)<2 &&
+                                            font===items[0].font && items.every(b=>Math.abs(b.r.top-r.top)>1 || Math.abs(b.r.height-r.height)<2));
+                                    }"""), f"{width}px climbing tab alignment"
+                                if not TI:
+                                    source=page.get_by_role("navigation",name="Climbing community and media sources")
+                                    expect(source.get_by_role("link")).to_have_count(7)
+                                    expect(source.locator(".climb-logo-slot>svg")).to_have_count(7)
                                 expect(news.get_by_role("button",name="Front Range events",exact=True)).to_have_count(0)
                                 focus = news.get_by_role("button",name="Competition highlights",exact=True)
                                 if focus.count():

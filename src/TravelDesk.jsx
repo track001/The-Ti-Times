@@ -4,7 +4,7 @@ import {accountStorage,getAccountSnapshot,subscribeAccount,googleAccessToken,sig
 import {CHECKED_ON,AIRLINES,LOUNGES,RESOURCES,privateDocURL,tripCarriers,tripAirports,connectionAdvice} from './travelDeskData.js';
 import {parseTravelText,searchTravel,searchReference} from './travelSearch.js';
 import {combineTravelHits} from './travelFields.js';
-import {fetchTravelDocument} from './travelDocRefresh.js';
+import {fetchTravelDocument,resolveTravelDocumentLink} from './travelDocRefresh.js';
 import {sealTravelVault,openTravelVault} from './travelVault.js';
 import {localTime} from './flightTrackerLogic.js';
 import TicketNotes from './TicketNotes.jsx';
@@ -25,7 +25,7 @@ function DocumentSearch({storageKey,owner}){
  const [secret,setSecret]=useState(''),[confirmSecret,setConfirmSecret]=useState(''),[unlockSecret,setUnlockSecret]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const [keepEncrypted,setKeepEncrypted]=useState(true),[refreshedAt,setRefreshedAt]=useState('');
  React.useEffect(()=>{const lock=()=>{clear();setBusy(false);setMessage('Travel vault locked after inactivity.')};window.addEventListener('paper-lock',lock);return()=>window.removeEventListener('paper-lock',lock)},[])
- React.useEffect(()=>{let active=true;if(!url)sharedLink('travel').then(x=>{if(active&&x){setURL(privateDocURL(x));setEdit(false)}}).catch(()=>{});return()=>{active=false}},[owner])
+ React.useEffect(()=>{let active=true;const generation=accountGeneration;if(!url)resolveTravelDocumentLink(()=>sharedLink('travel'),familyTravelDocument).then(link=>{if(active&&link&&sameOwner(owner,generation)){setURL(current=>current||link);setEdit(false)}});return()=>{active=false}},[owner])
  function applyText(text){const blocks=parseTravelText(text);privateIndex={owner,blocks};setIndex(blocks)}
  function clear(){privateIndex={owner:null,blocks:[]};accountGeneration++;setRefreshedAt('');setIndex([]);setPaste('');setQuery('');setSecret('');setConfirmSecret('');setUnlockSecret('');setImportOpen(false);setMessage('Private search locked.')}
  // Back/forward caches may preserve a live React tree. Lock before a page is frozen or left.
@@ -57,7 +57,7 @@ function DocumentSearch({storageKey,owner}){
   <FamilyTravelDocument key={owner}/>
   {url&&<div className="ft-actions"><a href={url} target="_blank" rel="noreferrer">Open current Google Doc</a><small>Open for the latest changes. Refresh search separately after editing. Encrypted copies update only when you save.</small></div>}
   <aside className="ft-card" style={{padding:".65rem .85rem",marginBottom:".65rem"}}><strong>Booking reminder · Global Entry</strong><p style={{margin:".3rem 0",fontSize:".85rem"}}>For upcoming reservations, use the approved Global Entry PASSID as the Known Traveler Number. For existing bookings made with a valid TSA PreCheck KTN, such as the Sicily itinerary, verify with the airline rather than rebooking.</p><Link url="https://ttp.cbp.dhs.gov/dashboard">Trusted Traveler dashboard</Link></aside><div className="travel-search-head"><div><h3>Travel information</h3><small className="ft-muted">{index.length?'Private search ready':vault?'Encrypted vault locked':'Private travel vault'}</small></div><div className="travel-search-tools">{url&&<button type="button" className="travel-refresh" onClick={refreshDocument} disabled={busy}>Hard refresh document</button>}{index.length>0&&<button type="button" className="travel-lock" onClick={clear} disabled={busy}>Lock</button>}</div></div>
-  {url&&<div className="travel-search-tools"><small>{refreshedAt?'Document refreshed '+refreshedAt:'Refresh reads the linked Google Doc using optional read-only Google authorization.'}</small>{refreshedAt&&paste&&<button type="button" disabled={busy} onClick={()=>{setImportOpen(true);setKeepEncrypted(true)}}>Save refreshed encrypted copy</button>}</div>}
+  {url&&<div className="travel-search-tools"><button type="button" disabled={busy} onClick={()=>signIn(true,{returnToTab:true,travelDocs:true})}>Connect read-only Google Docs</button><small>{refreshedAt?'Document refreshed '+refreshedAt:'Connect read-only Google Docs, then refresh the document to search its contents. No copy is saved unless you encrypt it.'}</small>{refreshedAt&&paste&&<button type="button" disabled={busy} onClick={()=>{setImportOpen(true);setKeepEncrypted(true)}}>Save refreshed encrypted copy</button>}</div>}
   {vault&&!index.length&&<form className="travel-unlock" onSubmit={unlock}><label>Vault passphrase<input type="password" autoComplete="off" minLength={12} maxLength={256} value={unlockSecret} onChange={e=>setUnlockSecret(e.target.value)} required/></label><button disabled={busy||!unlockSecret}>Unlock search</button></form>}
   {!vault&&!index.length&&!importOpen&&<div className="travel-setup"><p>Import your travel document once, then unlock it with your own passphrase whenever you sign in.</p><button type="button" onClick={()=>{setImportOpen(true);setKeepEncrypted(true)}}>Set up private travel vault</button></div>}
   <label className="travel-search-input"><span className="sr-only">Search travel information</span><input type="search" autoComplete="off" autoCorrect="off" spellCheck={false} placeholder="Global Entry, passport, license plate, vehicle…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
@@ -89,7 +89,7 @@ function TravelContents({storageKey,trips,selectedId,onSelect,onTicketSave,busy,
  <details className="travel-disclosure"><summary>Travel documents & memberships</summary><div className="travel-disclosure-body travel-resource-grid">{RESOURCES.map(([name,url])=><Link key={name} url={url}>{name}</Link>)}</div></details>
  </div>;
 }
-export default function TravelDesk(props){const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);if(auth.state!=='signed-in'||!auth.user?.id)return null;return <TravelContents key={auth.user.id} owner={auth.user.id} {...props}/>}
+export default function TravelDesk(props){const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);if(auth.state!=='signed-in'||!auth.user?.id||auth.diningOnly||auth.helpOnly)return null;return <TravelContents key={auth.user.id} owner={auth.user.id} {...props}/>}
 
 
 export function FamilyTravelDocument({guest=false}){

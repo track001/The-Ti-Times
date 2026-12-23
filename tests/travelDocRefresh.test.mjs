@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {textFromGoogleDoc,fetchTravelDocument} from '../src/travelDocRefresh.js';
+import {textFromGoogleDoc,fetchTravelDocument,resolveTravelDocumentLink} from '../src/travelDocRefresh.js';
 test('refresh reads all tabs, nested tables and child tabs without writing to the source',async()=>{
  const para=s=>({paragraph:{elements:[{textRun:{content:s+'\n'}}]}});
  const doc={tabs:[{documentTab:{body:{content:[para('EXAMPLE PASSPORT'),{table:{tableRows:[{tableCells:[{content:[para('Date: fictional')]}]}]}}]}},childTabs:[{documentTab:{body:{content:[para('VEHICLE INFORMATION')]}}}]}]};
@@ -9,4 +9,12 @@ test('refresh reads all tabs, nested tables and child tabs without writing to th
  await assert.rejects(()=>fetchTravelDocument('https://evil.test/document/d/fixture_document_id123/edit','fixture-token',()=>{throw Error('must not call')}),/Connect Google Docs/);
  await assert.rejects(()=>fetchTravelDocument('https://docs.google.com/document/d/fixture_document_id123/edit','fixture-token',async()=>({status:403,ok:false})),/Google Docs access/);
  assert.throws(()=>textFromGoogleDoc({tabs:[]}),/No readable text/);
+});
+
+test('shared family document can be searched without copying its URL into personal storage',async()=>{
+ const url='https://docs.google.com/document/d/fixture_document_id123/edit';
+ assert.equal(await resolveTravelDocumentLink(async()=>'',async()=>url),url);
+ assert.equal(await resolveTravelDocumentLink(async()=>{throw Error('no household access')},async()=>url),url);
+ assert.equal(await resolveTravelDocumentLink(async()=>url,async()=>{throw Error('must not call')}),url);
+ assert.equal(await resolveTravelDocumentLink(async()=>'',async()=>'https://example.test/document/d/fixture_document_id123/edit'),'');
 });
