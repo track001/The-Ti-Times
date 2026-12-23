@@ -16,6 +16,8 @@ export default function SecurityOverview({accent,repository}){
    <strong style={{color:'var(--security-accent)'}}>Feature freeze · December 22, 2026</strong>
    <p style={{margin:'5px 0 0'}}>New features are on hold. Daily editions, security updates, and essential fixes continue. You can still send feedback through Help.</p>
   </aside>
+  <details><summary>Feedback and privacy</summary><p>Ti receives your email, newspaper, page, optional section, screen category, and message. Private replies are available to Ti and the submitting account. Help records when you mark an item read. Development Notes are shared announcements. Keep sensitive details out of reports.</p><p>Sign-in reviews are separate from feedback. They do not track which pages an individual reads.</p></details>
+
   <header><h3 id="cyber-posture-heading">Cybersecurity posture</h3><small>Engineering review · December 2026</small></header>
   <details><summary>Security assessment <small>December 22 checks and review history</small></summary>
   <p><strong>December 22, 2026</strong> · The dependency audit and public file scan passed. CodeQL completed its JavaScript and Python checks. <a href="https://github.com/track001/The-Ti-Times/actions/runs/51170663016">View the security run</a>.</p>

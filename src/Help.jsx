@@ -46,13 +46,13 @@ export function Inbox({audit}){
  <div className="dev-line"><select aria-label="New Note Paper" value={target} onChange={e=>T(e.target.value)}>{papers}</select>
  <select aria-label="Note Category" style={{color:palette[group]}} value={group} onChange={e=>G(e.target.value)}>{groups.map(g=><option key={g}>{g}</option>)}</select>
  <button disabled={busy||!note.trim()}>Save Note</button></div></form></details>}
- {setups?<p>Encrypted setup events record feature, newspaper, and time only. No user details or unlocks are collected. {issue}</p>:<p className="admin-result-count">{entries.filter(x=>!x.done).length} open · {entries.length} total</p>}
+ {setups?<p>Encrypted setup events record feature, newspaper, and time only. No user details or unlocks are collected. {issue}</p>:null}
  <div className="admin-search">
- <input type="search" aria-label="Search Entries" placeholder="Search message, user, page, or date" value={q} onChange={e=>Q(e.target.value)}/>
- <select aria-label="Request type" value={filter} onChange={e=>F(e.target.value)} style={{color:palette[filter]}}><option value="">All {notes?'categories':'request types'}</option>{[...new Set([...(notes?groups:['Bug','Question','Idea']),...entries.map(topic)])].map(g=><option key={g}>{g}</option>)}</select>
+ <input type="search" aria-label="Search Entries" placeholder="Search feedback and notes" value={q} onChange={e=>Q(e.target.value)}/>
+
  </div>
  <details className="admin-filters"><summary>Filters &amp; sorting</summary>
- <div className="admin-filter-grid">
+ <div className="admin-filter-grid"><label>Type <select aria-label="Request type" value={filter} onChange={e=>F(e.target.value)} style={{color:palette[filter]}}><option value="">All {notes?'categories':'request types'}</option>{[...new Set([...(notes?groups:['Bug','Question','Idea']),...entries.map(topic)])].map(g=><option key={g}>{g}</option>)}</select></label>
  <label>Sort<select aria-label="Sort entries" value={sort} onChange={e=>order(e.target.value)}>{(setups?['Newest','Oldest','Open']:['Newest','Oldest','Open',...labelOptions]).map(v=><option key={v} value={v}>{v} first</option>)}</select></label>
  {!setups&&<label>Label<select aria-label="Filter labels" value={focus} onChange={e=>focusOn(e.target.value)}><option value="">All labels</option>{labelOptions.map(v=><option key={v}>{v}</option>)}</select></label>}
  <label>Submitter<select aria-label="Filter by Author" value={user} onChange={e=>selectUser(e.target.value)}><option value="">All users</option>{users.map(u=><option key={u}>{u}</option>)}</select></label>
@@ -61,7 +61,7 @@ export function Inbox({audit}){
  <label>To<input type="date" min={from} value={to} onChange={e=>end(e.target.value)}/></label>
  </div><button onClick={clear}>Clear filters</button></details>
  <div className="admin-log-actions">{!setups&&<label><input type="checkbox" checked={hide} onChange={e=>H(e.target.checked)}/> Open only</label>}
- <button onClick={load}>Refresh</button><span role="status">{err||visible.length+' '+(visible.length===1?'entry':'entries')}</span></div>
+ <button onClick={load}>Refresh</button><span role="status">{err||(setups?visible.length+' events':visible.filter(x=>!x.done).length+' open · '+visible.length+' shown')}</span></div>
  <div className="admin-record-list">{visible.slice(current*8,current*8+8).map(x=><DevRecord key={x.id} report={x} author={entryUser(x)} category={topic(x)} tags={setups?[]:labels(x,manual[x.id])} setup={setups}>
  {!setups&&<><div className="admin-log-actions"><label><input type="checkbox" aria-label={'Mark '+x.message.slice(0,45)+' done'} disabled={busy} checked={!!x.done} onChange={()=>change(x.id,{done:!x.done})}/> Mark resolved</label></div>
  <details className="admin-filters"><summary>Private labels</summary><div className="dev-line" aria-label="Private labels">{labelOptions.map(v=><button type="button" disabled={busy||labels(x,[]).includes(v)} key={v} aria-pressed={labels(x,manual[x.id]).includes(v)} onClick={()=>toggleLabel(x.id,v)}>{v}</button>)}</div></details>

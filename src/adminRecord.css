@@ -39,3 +39,38 @@
 }
 /* Preserve the original case of reports, email addresses, and timestamps. */
 .admin-record>summary,.admin-record>summary *,.admin-full-message{text-transform:none!important}
+/* One compact summary per record. Expanded rows retain full field labels. */
+.dev-room .admin-record-list{gap:0;border-block:1px solid #b6c5dc38}
+.dev-room .admin-record{background:transparent;border:0;border-radius:0}
+.dev-room .admin-record+.admin-record{border-top:1px solid #b6c5dc30}
+.dev-room .admin-record>summary{gap:4px!important;padding:11px 4px!important}
+.dev-room .admin-record:is([open],:hover){background:#aac4dc08}
+.dev-room .admin-person strong{font-weight:550;font-size:.88rem}
+.dev-room .admin-record:not([open]) :is(.admin-person,.admin-field,.admin-message) small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dev-room .admin-record:not([open]) .admin-context{display:flex;gap:2px 6px;flex-wrap:wrap;padding:0;background:none;border:none}
+.dev-room .admin-record:not([open]) .admin-field{display:inline-flex;align-items:baseline;gap:6px}
+.dev-room .admin-record:not([open]) .admin-field+.admin-field:before,.dev-room .admin-chip+.admin-chip:before{content:'·';color:#8995a8;margin-right:3px}
+.dev-room .admin-field strong{font-size:.77rem;font-weight:450;color:#bbd8ec}
+.dev-room .admin-chip{padding:0;border:0;background:none;font-size:.74rem;font-weight:500}
+.dev-room .admin-message .admin-preview{font-size:.84rem;line-height:1.4;-webkit-line-clamp:2;font-weight:400}
+.dev-room .admin-time{font-size:.71rem;color:#aab4c3}
+.dev-room .admin-record:not([open]) .admin-badges{order:3}
+.dev-room .admin-time{order:4}
+.dev-room .admin-expanded{padding:10px 5px}
+.dev-room .admin-filters,.dev-room .help-publisher{padding:0;margin:0;border:none}
+.dev-room :is(.admin-filters,.help-publisher)>summary{padding:12px 2px;font-size:.82rem;font-weight:450;line-height:20px}
+.dev-room .admin-search{display:block;margin:5px 0}
+.dev-room .admin-search input{width:100%}
+.dev-room .admin-log-actions{margin:2px 0 6px;gap:7px;font-size:.8rem}
+.dev-room .admin-log-actions [role=status]{flex:1 1 auto}
+.dev-room .admin-log-actions button{font-size:.79rem;padding:6px 9px}
+.dev-room .audit-log{gap:4px}
+.dev-room .audit-brief{color:#c3cfdb;font-size:.78rem;line-height:1.5}
+.dev-room .audit-foot{font-size:.8rem}
+.dev-room .admin-record>summary:focus-visible{outline:2px solid #aedbd6;outline-offset:-2px}
+@media(min-width:760px){
+ .dev-room .admin-record:not([open])>summary{grid-template-columns:minmax(0,1fr) auto!important;column-gap:15px!important}
+ .dev-room .admin-record:not([open]) :is(.admin-record-top,.admin-context,.admin-message){grid-column:1}
+ .dev-room .admin-record:not([open]) .admin-badges{grid-area:1/2;justify-self:end}
+ .dev-room .admin-record:not([open]) .admin-time{grid-area:2/2;justify-self:end}
+}

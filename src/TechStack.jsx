@@ -10,6 +10,11 @@ const paths=[
   [ShieldCheck,'Row security','May this account write here?','PostgreSQL checks the account against the rules for the requested row. A personal bookmark belongs to its owner. Shared features have their own rules.','Row-level security (RLS) applies inside the database. Hiding a button alone would leave the underlying data unprotected.'],
   [Database,'PostgreSQL','Find it on another device','PostgreSQL stores the bookmark with your account and newspaper. When you sign in again, My Desk loads your saved items.','Postgres is short for PostgreSQL. A table groups related records. SQL is the language used to query and update them.']
  ]],
+ ['Help and updates','How does a report get a reply?',[
+  [Newspaper,'Feedback','Report an issue','Help includes the newspaper, current page, screen size category, and optional section with your message.','Ti can filter reports by sender, newspaper, type, and date.'],
+  [Database,'Private replies','Check Help for a response','The signed-in reader can open a reply and mark it read.','The database matches the report to the submitting account. Email drafts need a separate send action.'],
+  [Cloud,'Development Notes','See new announcements','Ti can publish an update to either newspaper or both. Help checks for updates while the page is visible.','A read receipt is saved for each account and announcement.'],
+ ]],
  ['Publish an edition','How does a headline get to your screen?',[
   [Workflow,'GitHub Actions','Start the workflow','A schedule starts collection. Code changes can also start a build. GitHub runs the steps on a temporary machine called a runner.','The workflow file lists the jobs and their dependencies. A failed required check stops the release before publication.'],
   [LockKeyhole,'GitHub Secrets','Supply private configuration','A workflow can supply a saved credential to the step that needs it. The repository contains a reference to the secret.','Anything bundled into the newspaper can be read by visitors. Private credentials belong on the runner or server and must stay out of browser code, logs, and published files.'],
