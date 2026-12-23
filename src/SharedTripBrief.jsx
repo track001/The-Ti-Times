@@ -35,6 +35,57 @@ function Stay({hotel:h,connected}){
   </div>}
  </article>
 }
+function FlightComparison({trip}){
+ const c=trip.comparison
+ const [diff,toggle]=useState(false),[loading,setLoading]=useState(''),[error,setError]=useState('')
+ async function download(id){
+  setLoading(id);setError('')
+  try{
+   const data=await pairRows('rpc/newspaper_trip_document','','POST',{request_trip:trip.id,request_doc:id})
+   if(!data?.pdf)throw Error()
+   const bytes=Uint8Array.from(atob(data.pdf),ch=>ch.charCodeAt(0))
+   const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+   const link=document.createElement('a')
+   link.href=url;link.download=data.filename;document.body.appendChild(link);link.click();link.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),60000)
+  }catch{setError('Could not load the private PDF. Check your sign-in and try again.')}
+  finally{setLoading('')}
+ }
+ if(!c)return null
+ return <section className="pair-compare" aria-label="Compare flights">
+ <style>{`
+ .pair-compare{margin:15px 0 24px;line-height:1.5;font-size:.93rem;color:#edf3ff;background:#101723;padding:clamp(9px,2vw,20px);border-radius:16px;overflow-wrap:anywhere}
+ .pair-compare .pc-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:13px 0 6px}
+ .pair-compare .pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .pair-compare .pc-grid>div{background:#301f2c;color:#ffd5de;border-radius:11px;padding:9px;min-width:0}
+ .pair-compare .pc-grid>div+div{background:#152d42;color:#c0e4ff}
+ .pair-compare .pc-name{font-size:.8rem;letter-spacing:.035em;font-weight:700;color:#ffa4b9}
+ .pair-compare .pc-grid>div+div .pc-name{color:#89cfff}
+ .pair-compare .pc-time{display:block;font-variant-numeric:tabular-nums}
+ .pair-compare .pc-flag{font-size:.8rem;color:#acdfca}
+ .pair-compare .pc-flag.changed{color:#ffda91;font-weight:650}
+ .pair-compare button{min-height:44px;padding:8px;border-radius:10px;background:#202d43;color:#ecf4ff;border:1px solid #526179;cursor:pointer;max-width:100%}
+ .pair-compare button:hover,.pair-compare button[aria-pressed=true]{background:#354967;box-shadow:0 0 12px #92b2ff25}
+ .pair-compare .pc-grid button small{display:block;color:#c4d3ea;margin-top:4px}
+ .pair-compare .pc-title{font-weight:700;font-size:1rem}
+ .pair-compare .pc-sub{color:#bdcbe0;font-size:.85rem}
+ @media(max-width:480px){.pair-compare{font-size:.82rem}.pair-compare .pc-grid>div{padding:7px}.pair-compare .pc-grid button{font-size:.8rem}}
+ `}</style>
+ <div className="pc-sub">{c.heading}</div>
+ <div className="pc-line"><strong className="pc-title">Compare itineraries</strong><button type="button" aria-pressed={diff} onClick={()=>toggle(!diff)}>{diff?'Show all flights':'Different schedules only'}</button></div>
+ <div>{c.alert}</div>
+ {c.rows.filter(r=>!diff||r.diff).map(r=><section key={r.label} aria-label={r.label}>
+ <div className="pc-line"><b>{r.label}</b><span className={'pc-flag'+(r.diff?' changed':'')}>{r.flag}</span></div>
+ <div className="pc-grid">{r.cells.map((lines,i)=><div key={i}>
+ <div className="pc-name">{i?'Cameron':'Ti'}</div>
+ {lines.map((line,k)=><span className="pc-time" key={k}>{k===0?<b>{line}</b>:lines.length===5&&(k===1||k===2)?<>{k===1?'Departs':'Arrives'} {line}</>:line}</span>)}
+ </div>)}</div></section>)}
+ <p>{c.warning}</p>
+ <div className="pc-line"><b>Booking documents</b><span className="pc-sub">Private PDF downloads</span></div>
+ <div className="pc-grid">{c.sources.map(([id,label,detail])=><button key={id} type="button" disabled={!!loading} onClick={()=>download(id)}>{loading===id?'Loading…':label}<small>{detail}</small></button>)}</div>
+ {error&&<p role="alert">{error}</p>}
+ </section>
+}
 export default function SharedTripBrief(){
  const [row,R]=useState(null),[draft,D]=useState(null),[busy,B]=useState(false),[msg,M]=useState(''),[conflict,C]=useState(null)
  const generation=useRef(0)
@@ -73,7 +124,7 @@ export default function SharedTripBrief(){
  return <section className="ft-card ft-pair-brief" aria-label="Shared trip">
   <style>{`.ft-pair-brief{overflow-wrap:anywhere;margin-block:14px}.ft-pair-brief .pair-text{white-space:pre-wrap;line-height:1.55}.ft-pair-brief textarea{width:100%;min-height:8em;display:block;box-sizing:border-box;margin:10px 0}.ft-pair-brief summary{cursor:pointer;color:var(--ft-accent);padding:10px 0}.ft-pair-brief summary:hover{text-decoration:underline}.ft-pair-brief .pair-rows{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.ft-pair-brief article{padding:12px;border-radius:12px;border:1px solid #b7cdee33;background:#10162380}.ft-pair-brief .stay-draft{margin-top:12px;display:grid;gap:8px;font-size:.86rem}.ft-pair-brief .stay-draft input[type=checkbox]{width:auto;min-height:0}.ft-pair-brief button{white-space:normal;overflow-wrap:anywhere}.ft-pair-brief article small,.ft-pair-brief article span{display:block;line-height:1.55;margin-top:5px}`}</style>
   <small className="ft-muted">Shared trip · Both of you can edit this note</small>
-  <h3>{trip.name}</h3>
+  <h3>{trip.name}</h3><FlightComparison key={trip.id} trip={trip}/>
   {draft===null?<><p className="pair-text">{row.note}</p><button type="button" onClick={()=>{M('');D(row.note)}}>Edit shared note</button></>:<>
   <label>Shared note<textarea maxLength={1800} value={draft} disabled={busy} onChange={e=>D(e.target.value)}/></label>
   {conflict&&<div role="alert">The note changed while you were editing. Here’s the latest version.<p className="pair-text">{conflict.note}</p><button type="button" onClick={()=>{R(conflict);C(null);D(conflict.note+'\n'+draft)}}>Combine and review</button></div>}
