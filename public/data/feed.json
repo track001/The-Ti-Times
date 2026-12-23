@@ -36,22 +36,27 @@
       "run": 2,
       "scheduledAt": "2026-12-23T01:00:00+00:00",
       "completedAt": "2026-12-23T06:58:38.889710+00:00"
+    },
+    {
+      "day": "2026-12-23",
+      "run": 1,
+      "scheduledAt": "2026-12-23T13:00:00+00:00",
+      "completedAt": "2026-12-23T19:30:43.700340+00:00"
     }
   ],
-  "generatedAt": "2026-12-23T06:58:38.889710+00:00",
-  "collectionStartedAt": "2026-12-23T06:58:22.122281+00:00",
-  "latestArticleAt": "2026-12-23T05:00:00+00:00",
-  "successfulSources": 88,
+  "generatedAt": "2026-12-23T19:30:43.700340+00:00",
+  "collectionStartedAt": "2026-12-23T19:30:27.845502+00:00",
+  "latestArticleAt": "2026-12-23T18:33:14+00:00",
+  "successfulSources": 89,
   "totalSources": 90,
   "failedSources": [
-    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1282,
-  "clusteredStoryCount": 1206,
+  "rawArticleCount": 1291,
+  "clusteredStoryCount": 1212,
   "storyCount": 91,
-  "groupedStories": 25,
-  "duplicatesConsolidated": 76,
+  "groupedStories": 29,
+  "duplicatesConsolidated": 79,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -109,6 +114,484 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "W3C resets all account passwords after hackers breach its systems",
+      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "source": "BleepingComputer",
+      "summary": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T18:33:14+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "W3C resets all account passwords after hackers breach its systems",
+          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+          "source": "BleepingComputer",
+          "summary": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T18:33:14+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+      "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+      "source": "Ars Technica",
+      "summary": "Feared China crackdown on rare earths could slow chip production globally.",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T17:22:03+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+          "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+          "source": "Ars Technica",
+          "summary": "Feared China crackdown on rare earths could slow chip production globally.",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T17:22:03+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+      "source": "NASA",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones…",
+      "category": "Space & Aviation",
+      "published": "2026-12-23T17:00:09+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+          "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+          "source": "NASA",
+          "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones…",
+          "category": "Space & Aviation",
+          "published": "2026-12-23T17:00:09+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+      "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+      "source": "The Hacker News",
+      "summary": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T16:50:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+          "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+          "source": "The Hacker News",
+          "summary": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T16:50:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Fidelity becomes latest UK investment platform to report data breach",
+      "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
+      "source": "The Record",
+      "summary": "The British arm of Fidelity International joins Hargreaves Lansdown and AJ Bell amid an outbreak of cyber incidents against U.K. investment platforms in the run-up…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T16:30:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Fidelity becomes latest UK investment platform to report data breach",
+          "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
+          "source": "The Record",
+          "summary": "The British arm of Fidelity International joins Hargreaves Lansdown and AJ Bell amid an outbreak of cyber incidents against U.K. investment platforms in the run-up…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T16:30:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
+      "url": "https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026",
+      "source": "Space.com",
+      "summary": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research…",
+      "category": "Space & Aviation",
+      "published": "2026-12-23T16:25:26+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
+          "url": "https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026",
+          "source": "Space.com",
+          "summary": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research…",
+          "category": "Space & Aviation",
+          "published": "2026-12-23T16:25:26+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Theater Employee Who Re-Created the ‘Doomsday’ Post-Credits Scene Reveals Backstory of Viral Video (Exclusive)",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/backstory-funny-doomsday-post-credits-scene-interview-1236782649/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "Joshua Mekeel, who works at Crown City Cinemas in upstate New York, shares that he made the video in about an hour: \"For us, it…",
+      "category": "Entertainment",
+      "published": "2026-12-23T16:17:31+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Theater Employee Who Re-Created the ‘Doomsday’ Post-Credits Scene Reveals Backstory of Viral Video (Exclusive)",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/backstory-funny-doomsday-post-credits-scene-interview-1236782649/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "Joshua Mekeel, who works at Crown City Cinemas in upstate New York, shares that he made the video in about an hour: \"For us, it…",
+          "category": "Entertainment",
+          "published": "2026-12-23T16:17:31+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
+    },
+    {
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+      "source": "NASA",
+      "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the…",
+      "category": "Space & Aviation",
+      "published": "2026-12-23T16:02:41+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+          "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+          "source": "NASA",
+          "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the…",
+          "category": "Space & Aviation",
+          "published": "2026-12-23T16:02:41+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "5,253 days! NASA's Curiosity rover is now the longest-serving rover on Mars — and it's not done yet",
+      "url": "https://www.space.com/astronomy/mars/5-253-days-nasas-curiosity-rover-is-now-the-longest-serving-rover-on-mars-and-its-not-done-yet",
+      "source": "Space.com",
+      "summary": "NASA's Curiosity Mars rover is still going strong after operating for more than 5,200 days on the Red Planet, with plans to climb even higher…",
+      "category": "Space & Aviation",
+      "published": "2026-12-23T16:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "5,253 days! NASA's Curiosity rover is now the longest-serving rover on Mars — and it's not done yet",
+          "url": "https://www.space.com/astronomy/mars/5-253-days-nasas-curiosity-rover-is-now-the-longest-serving-rover-on-mars-and-its-not-done-yet",
+          "source": "Space.com",
+          "summary": "NASA's Curiosity Mars rover is still going strong after operating for more than 5,200 days on the Red Planet, with plans to climb even higher…",
+          "category": "Space & Aviation",
+          "published": "2026-12-23T16:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "How Clint Eastwood Earned the Respect of Climbers on The Eiger in 1974",
+      "url": "https://www.climbing.com/culture-climbing/clint-eastwood-eiger-sanction/",
+      "source": "Rock and Ice",
+      "summary": "Eastwood, who died on Dec. 22 at 96, filmed The Eiger Sanction on the real north face, where the actor performed a \"psychologically damaging\" stunt…",
+      "category": "Climbing",
+      "published": "2026-12-23T15:21:41+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "How Clint Eastwood Earned the Respect of Climbers on The Eiger in 1974",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB6NmtINVBxT2Robl9jcVg4cmtpTWlxa0RSOWtYdHZfckoxQU1wQ2cxUjB4MWFfYnJCNjNIM1ltQ3lyWk5rSi1CVXZpak43XzcwSXN3SzBMZFBPQ2pkZ1hmcGFtX2MwdWN5N1lGR2hLT0lrSk9JOXk0TjFYbGU?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-23T15:28:20+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "How Clint Eastwood Earned the Respect of Climbers on The Eiger in 1974",
+          "url": "https://www.climbing.com/culture-climbing/clint-eastwood-eiger-sanction/",
+          "source": "Rock and Ice",
+          "summary": "Eastwood, who died on Dec. 22 at 96, filmed The Eiger Sanction on the real north face, where the actor performed a \"psychologically damaging\" stunt…",
+          "category": "Climbing",
+          "published": "2026-12-23T15:21:41+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+      "source": "BleepingComputer",
+      "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T15:00:10+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+          "source": "BleepingComputer",
+          "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T15:00:10+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Curry Barker’s ‘Anything But Ghosts’ Trailer Reveals First Footage of Horror Comedy With Cooper Tomlinson, Bryce Dallas Howard, Aaron Paul",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/anything-but-ghosts-trailer-curry-barker-1236782632/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "The 27-year-old filmmaker behind the breakout hit 'Obsession' also co-writes and stars alongside Tomlinson in the Focus Features and Blumhouse movie, which hits theaters May…",
+      "category": "Entertainment",
+      "published": "2026-12-23T13:32:17+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Curry Barker’s ‘Anything But Ghosts’ Trailer Reveals First Footage of Horror Comedy With Cooper Tomlinson, Bryce Dallas Howard, Aaron Paul",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRk1DdlpVNlRTM3RlVjVwQnBiWUVlRWlGMnZJZlBLYmNUcVVfUHowekMybFZzV1hQNVoxOGg0SFUxaDY4V3dpOTRuYl9GeGY0Vmc2S0ZVcW41MkpuZFhHeG1yM3oxNmpsb3NqS1lVcnFUcHIydHluYmFkTUpIRmJlZ1ltX1VuSGpKcGRzRFpZdGVQRWU5Y2wtMkkwYlFNMjBPcjk2MFRrbw?oc=5",
+          "source": "The Hollywood Reporter",
+          "feedSource": "Film and television premieres",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-23T13:32:37+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Curry Barker’s ‘Anything But Ghosts’ Trailer Reveals First Footage of Horror Comedy With Cooper Tomlinson, Bryce Dallas Howard, Aaron Paul",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/anything-but-ghosts-trailer-curry-barker-1236782632/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "The 27-year-old filmmaker behind the breakout hit 'Obsession' also co-writes and stars alongside Tomlinson in the Focus Features and Blumhouse movie, which hits theaters May…",
+          "category": "Entertainment",
+          "published": "2026-12-23T13:32:17+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "aaron anything barker bryce but comedy cooper curry dallas footage ghosts horror howard paul tomlinson"
+    },
+    {
+      "title": "‘Anything but Ghosts’ Trailer: ‘Obsession’ Director Curry Barker Unveils His Wild Next Horror Movie",
+      "url": "https://variety.com/2026/film/news/anything-but-ghosts-trailer-curry-barker-obsession-director-1236981495/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "“Obsession” director Curry Barker has unveiled the trailer for his second feature-length film, “Anything but Ghosts.” Focus Features has slated the horror comedy to release…",
+      "category": "Entertainment",
+      "published": "2026-12-23T13:30:36+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘Anything but Ghosts’ Trailer: ‘Obsession’ Director Curry Barker Unveils His Wild Next Horror Movie",
+          "url": "https://variety.com/2026/film/news/anything-but-ghosts-trailer-curry-barker-obsession-director-1236981495/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "“Obsession” director Curry Barker has unveiled the trailer for his second feature-length film, “Anything but Ghosts.” Focus Features has slated the horror comedy to release…",
+          "category": "Entertainment",
+          "published": "2026-12-23T13:30:36+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "‘Anything but Ghosts’ Trailer: ‘Obsession’ Director Curry Barker Unveils His Wild Next Horror Movie",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQkFrLWVESnZWU3VwRWFTbElncWxqdllsYTdpSXdSR2JzVkEyUFVaT09xd3BRUTNsaU41SElreWNqT2wxNkNvdDRMZkh0LUF0cnJfZUw3LU1idV9TOHVLa1NvWFJ6V0xmc3NLOGpwNW5meDJjNlk2MEZWaDlReUNDbi11ZFY4Zjh2RjZVSExNekRuTWJEc2x0NXgxT0VMakJnYmFkVW5lc2dxQQ?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and television premieres",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-23T13:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "anything barker but curry director ghosts his horror next obsession wild"
+    },
+    {
+      "title": "Personal Income and Outlays, November 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "source": "Bureau of Economic Analysis",
+      "summary": "Personal income increased $94.3 billion (0.3 percent at a monthly rate) in November, according to estimates released today by the U.S. Bureau of Economic Analysis…",
+      "category": "Finance",
+      "published": "2026-12-23T13:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Personal Income and Outlays, November 2026",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "source": "Bureau of Economic Analysis",
+          "summary": "Personal income increased $94.3 billion (0.3 percent at a monthly rate) in November, according to estimates released today by the U.S. Bureau of Economic Analysis…",
+          "category": "Finance",
+          "published": "2026-12-23T13:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Economy & employment"
+    },
+    {
+      "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+      "source": "Bureau of Economic Analysis",
+      "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to…",
+      "category": "Finance",
+      "published": "2026-12-23T13:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "source": "Bureau of Economic Analysis",
+          "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to…",
+          "category": "Finance",
+          "published": "2026-12-23T13:30:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Economy & employment"
+    },
+    {
+      "title": "Watch the biggest full moon of the year today with this free supermoon livestream",
+      "url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream",
+      "source": "Space.com",
+      "summary": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
+      "category": "Space & Aviation",
+      "published": "2026-12-23T13:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Watch the biggest full moon of the year today with this free supermoon livestream",
+          "url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream",
+          "source": "Space.com",
+          "summary": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
+          "category": "Space & Aviation",
+          "published": "2026-12-23T13:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
+      "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
+      "source": "IEEE Spectrum",
+      "summary": "This article is brought to you by The Lee Company . Cooling accounts for up to 40 percent of a data center’s overall energy consumption…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T12:17:45+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
+          "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
+          "source": "IEEE Spectrum",
+          "summary": "This article is brought to you by The Lee Company . Cooling accounts for up to 40 percent of a data center’s overall energy consumption…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T12:17:45+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+      "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
+      "source": "The Hacker News",
+      "summary": "The Linux kernel project announced 548 CVEs in a single day yesterday, 71% more than in the previous two weeks combined. Among them is a…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T12:16:48+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+          "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
+          "source": "The Hacker News",
+          "summary": "The Linux kernel project announced 548 CVEs in a single day yesterday, 71% more than in the previous two weeks combined. Among them is a…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T12:16:48+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "summary": "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T09:34:17+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+          "source": "BleepingComputer",
+          "summary": "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T09:34:17+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
+      "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+      "source": "The Hacker News",
+      "summary": "WhatsApp has begun rolling out hybrid post-quantum protection for the end-to-end encryption of one-on-one chats on mobile and the web, parent company Meta said on…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T08:21:46+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
+          "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+          "source": "The Hacker News",
+          "summary": "WhatsApp has begun rolling out hybrid post-quantum protection for the end-to-end encryption of one-on-one chats on mobile and the web, parent company Meta said on…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T08:21:46+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
     {
       "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
       "url": "https://arxiv.org/abs/2612.35695",
@@ -176,28 +659,6 @@
       "editorialLane": "Research & evaluations"
     },
     {
-      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
-      "source": "Microsoft Security",
-      "summary": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T02:43:08+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Defending against a critical JSON.parse vulnerability in Node.js",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
-          "source": "Microsoft Security",
-          "summary": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T02:43:08+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
-    },
-    {
       "title": "Domestic Box Office Crosses $10B in First Since 2019",
       "url": "https://www.hollywoodreporter.com/movies/movie-news/domestic-2026-box-office-10-billion-spider-man-doomsday-1236782584/",
       "source": "The Hollywood Reporter",
@@ -253,94 +714,6 @@
       "sourceCount": 2
     },
     {
-      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-      "source": "BleepingComputer",
-      "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T22:32:06+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-          "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-          "source": "BleepingComputer",
-          "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T22:32:06+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
-      "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
-      "source": "NASA",
-      "summary": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo…",
-      "category": "Space & Aviation",
-      "published": "2026-12-22T22:28:49+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
-          "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
-          "source": "NASA",
-          "summary": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo…",
-          "category": "Space & Aviation",
-          "published": "2026-12-22T22:28:49+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
-      "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-      "source": "NASA",
-      "summary": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage…",
-      "category": "Space & Aviation",
-      "published": "2026-12-22T21:57:06+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
-          "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-          "source": "NASA",
-          "summary": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage…",
-          "category": "Space & Aviation",
-          "published": "2026-12-22T21:57:06+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-      "source": "BleepingComputer",
-      "summary": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T21:25:12+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-          "source": "BleepingComputer",
-          "summary": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T21:25:12+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "Movement Gym Harlem workers strike for a fifth day",
       "url": "https://climbingbusinessjournal.com/movement-gym-harlem-workers-strike-for-a-fifth-day/",
       "source": "Climbing Business Journal",
@@ -385,31 +758,6 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "‘Avengers: Doomsday’ Crosses $1B in 6 Days as Its Record Monday Box Office Tops ‘Spider-Man: Brand New Day’",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/avengers-doomsday-grosses-1-billion-box-office-spider-man-1236782468/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "Disney's superhero blockbuster stands as the fourth-highest-grossing 2026 release globally after notching the biggest domestic weekend ever.",
-      "category": "Entertainment",
-      "published": "2026-12-22T20:49:55+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "‘Avengers: Doomsday’ Crosses $1B in 6 Days as Its Record Monday Box Office Tops ‘Spider-Man: Brand New Day’",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/avengers-doomsday-grosses-1-billion-box-office-spider-man-1236782468/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "Disney's superhero blockbuster stands as the fourth-highest-grossing 2026 release globally after notching the biggest domestic weekend ever.",
-          "category": "Entertainment",
-          "published": "2026-12-22T20:49:55+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
-    },
-    {
       "title": "An 8-year-old Linux kernel flaw gives attackers root access",
       "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
       "source": "Ars Technica",
@@ -441,50 +789,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
-      "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
-      "source": "NASA",
-      "summary": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home…",
-      "category": "Space & Aviation",
-      "published": "2026-12-22T20:29:55+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
-          "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
-          "source": "NASA",
-          "summary": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home…",
-          "category": "Space & Aviation",
-          "published": "2026-12-22T20:29:55+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
-      "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
-      "source": "Ars Technica",
-      "summary": "Accused ShinyHunters hackers face decades in prison if convicted.",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T19:55:05+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
-          "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
-          "source": "Ars Technica",
-          "summary": "Accused ShinyHunters hackers face decades in prison if convicted.",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T19:55:05+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
       "source": "OpenAI",
@@ -507,28 +811,6 @@
       "editorialLane": "Industry & tools"
     },
     {
-      "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control",
-      "url": "https://www.space.com/space-exploration/artemis/nasa-looks-to-legendary-apollo-director-gene-kranz-for-advice-on-moon-base-command-and-control",
-      "source": "Space.com",
-      "summary": "NASA welcomed back legendary Apollo flight director Gene Kranz for a discussion about the past and soon-to-be-future of command and control, with a focus on…",
-      "category": "Space & Aviation",
-      "published": "2026-12-22T19:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control",
-          "url": "https://www.space.com/space-exploration/artemis/nasa-looks-to-legendary-apollo-director-gene-kranz-for-advice-on-moon-base-command-and-control",
-          "source": "Space.com",
-          "summary": "NASA welcomed back legendary Apollo flight director Gene Kranz for a discussion about the past and soon-to-be-future of command and control, with a focus on…",
-          "category": "Space & Aviation",
-          "published": "2026-12-22T19:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
       "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
       "source": "Xbox Wire",
@@ -540,6 +822,16 @@
       "sources": [
         {
           "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdjZZbHpDOWdrdXBONE9ROU5YelZuUmNfZnN5Nk8zUkVFTmZNSi1LOVZuRG50OTFqbHRRLUViTG56Q3hObUlIR3Jwal94UEFDYkFfcDZlSk1xOExCTEIwemFBLVZHY3lta3Mtamdfbm5tQ1NHYkNpdDNZaC1FZFNXYjV4UjJFWWxKc0HSAY8BQVVfeXFMTU9kZVc5d2pRSmh4ZERORWtuT2pYcVpzd1oxREZ0WFZiWmFodFlXNXVXSHRRSXp3Y3F1Q01vaWhJTXJTXzZGQmxHZTRvUVFmYU0yanY2ZmhzNUxJUUNsaE9jbXNSb3FBU1o2SlhLSkltUTlMWE9pQVJZZGF1bUJoci11bG4wR2xwMGN4UURkVTA?oc=5",
+          "source": "XBOX Wire",
+          "feedSource": "Gaming official announcements",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-22T18:52:47+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
           "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
           "source": "Xbox Wire",
           "feedSource": "Xbox Wire",
@@ -549,7 +841,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "cast chill fishing hurry out series xbox"
     },
@@ -595,6 +887,15 @@
       "sources": [
         {
           "title": "Space Force mulls data integration effort worth billions",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZzd5S2JUYkFqSW1NYmlPTGtZZFd6UnF5R1JDM1ZBbHlPV3pUQXNSaUFCUGN3dlI5N1F3UlpZanZELTFxSWE4MWh4aGpxZlNSajdYTmJ3d2wyUkZDWmpXajd4eWRzU1NRdmlPTFFBRExuUjRFMFFNTU9yUk84ejNacVNKMHdSa3VkUGV5dmFWYWhGNVd6a2FQZA?oc=5",
+          "source": "DefenseScoop",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-22T18:14:17+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Space Force mulls data integration effort worth billions",
           "url": "https://defensescoop.com/2026/12/22/space-force-mulls-data-integration-effort-worth-billions/",
           "source": "DefenseScoop",
           "summary": "The “autonomous tactical fabric” could shape into a multi-billion dollar program through the next five years, according to an RFI. The post Space Force mulls…",
@@ -603,57 +904,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
-    },
-    {
-      "title": "‘I Play Rocky’ Star Anthony Ippolito to Receive Breakthrough Performance Award at Palm Springs Film Fest",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/i-play-rocky-anthony-ippolito-palm-springs-award-1236781706/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "The actor stars as Sylvester Stallone in the film that tells the true story of how 'Rocky' became the ultimate underdog movie at the Oscars…",
-      "category": "Entertainment",
-      "published": "2026-12-22T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "‘I Play Rocky’ Star Anthony Ippolito to Receive Breakthrough Performance Award at Palm Springs Film Fest",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/i-play-rocky-anthony-ippolito-palm-springs-award-1236781706/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "The actor stars as Sylvester Stallone in the film that tells the true story of how 'Rocky' became the ultimate underdog movie at the Oscars…",
-          "category": "Entertainment",
-          "published": "2026-12-22T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "anthony award breakthrough fest ippolito palm performance play receive rocky springs star"
-    },
-    {
-      "title": "The Black Film Critics Circle Names ‘The Odyssey’ Best Film of 2026",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/2026-black-film-critics-circle-awards-winners-1236781766/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "The Christopher Nolan epic leads with five awards, including best ensemble performance.",
-      "category": "Entertainment",
-      "published": "2026-12-22T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "The Black Film Critics Circle Names ‘The Odyssey’ Best Film of 2026",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/2026-black-film-critics-circle-awards-winners-1236781766/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "The Christopher Nolan epic leads with five awards, including best ensemble performance.",
-          "category": "Entertainment",
-          "published": "2026-12-22T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "best black circle critics names odyssey"
+      "sourceCount": 2
     },
     {
       "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
@@ -685,28 +936,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "Goodbye, Terra! NASA satellite takes final look at Earth before powering off forever | Space photo of the day for Dec. 22, 2026",
-      "url": "https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026",
-      "source": "Space.com",
-      "summary": "NASA's Terra satellite captured its last image of Earth in this snapshot, which shows the Gulf Coast from the Texas Coastal Bend to the Mississippi…",
-      "category": "Space & Aviation",
-      "published": "2026-12-22T15:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Goodbye, Terra! NASA satellite takes final look at Earth before powering off forever | Space photo of the day for Dec. 22, 2026",
-          "url": "https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026",
-          "source": "Space.com",
-          "summary": "NASA's Terra satellite captured its last image of Earth in this snapshot, which shows the Gulf Coast from the Texas Coastal Bend to the Mississippi…",
-          "category": "Space & Aviation",
-          "published": "2026-12-22T15:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "Sparkwing is ready for GEO: First geostationary flight wing completed for SWISSto12’s HummingSat",
@@ -865,37 +1094,6 @@
           "summary": "A Climber We Lost: Freddy “Saúl” Mendoza Lizana passed away on July 14, 2026. The post Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made…",
           "category": "Climbing",
           "published": "2026-12-22T08:06:05+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Coaching & culture"
-    },
-    {
-      "title": "Nadhira Al Harthy, the First Omani Woman to Summit Everest, Had a “ Warm and Loving Heart”",
-      "url": "https://www.climbing.com/community/nadhira-al-harthy/",
-      "source": "Rock and Ice",
-      "summary": "A Climber We Lost: Nadhira Al Harthy passed away on July 30, 2026. The post Nadhira Al Harthy, the First Omani Woman to Summit Everest,…",
-      "category": "Climbing",
-      "published": "2026-12-22T06:59:14+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Nadhira Al Harthy, the First Omani Woman to Summit Everest, Had a “ Warm and Loving Heart”",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE45THNLVU9SVDFJMHRaektNY1VWYWxEU1dsNEI1Uk1fVEZGa1NhVHJmdk15YWtrekVtdXZPbGdIN0duNENrazVRQlZrTHJ1aTloczlxNU9LM3ZyR3phU2ZNMjV2SQ?oc=5",
-          "source": "Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-22T07:02:30+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Nadhira Al Harthy, the First Omani Woman to Summit Everest, Had a “ Warm and Loving Heart”",
-          "url": "https://www.climbing.com/community/nadhira-al-harthy/",
-          "source": "Rock and Ice",
-          "summary": "A Climber We Lost: Nadhira Al Harthy passed away on July 30, 2026. The post Nadhira Al Harthy, the First Omani Woman to Summit Everest,…",
-          "category": "Climbing",
-          "published": "2026-12-22T06:59:14+00:00",
           "priority": "informational"
         }
       ],
@@ -1178,28 +1376,6 @@
       "editorialLane": "Security engineering"
     },
     {
-      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
-      "source": "BleepingComputer",
-      "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-21T03:53:54+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
-          "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
-          "source": "BleepingComputer",
-          "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-21T03:53:54+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
-    },
-    {
       "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
       "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
       "source": "OpenAI",
@@ -1291,50 +1467,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-      "source": "The Hacker News",
-      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-19T07:23:54+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-          "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-          "source": "The Hacker News",
-          "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-19T07:23:54+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
-      "source": "The Hacker News",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-19T06:49:06+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
-          "source": "The Hacker News",
-          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-19T06:49:06+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
@@ -1642,28 +1774,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
-      "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
-      "source": "Ars Technica",
-      "summary": "Memory production for Apple's in-house modems is expected to begin in 2028.",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T19:51:27+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
-          "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
-          "source": "Ars Technica",
-          "summary": "Memory production for Apple's in-house modems is expected to begin in 2028.",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T19:51:27+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "Moog to Provide Cruise Stage Thrusters for NASA’s SkyFall Mars Mission",
       "url": "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/",
       "source": "SpaceNews",
@@ -1902,28 +2012,6 @@
       "editorialLane": "Space systems"
     },
     {
-      "title": "AI Exposure and the Rise of Labor Market Pessimism",
-      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
-      "source": "NY Fed economics blog",
-      "summary": "There is growing evidence that artificial intelligence (AI) is changing the labor market. AI is reshaping the tasks workers perform, and recent studies point to…",
-      "category": "Finance",
-      "published": "2026-12-16T15:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "AI Exposure and the Rise of Labor Market Pessimism",
-          "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
-          "source": "NY Fed economics blog",
-          "summary": "There is growing evidence that artificial intelligence (AI) is changing the labor market. AI is reshaping the tasks workers perform, and recent studies point to…",
-          "category": "Finance",
-          "published": "2026-12-16T15:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Economy & employment"
-    },
-    {
       "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
       "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
       "source": "BleepingComputer",
@@ -2066,28 +2154,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
-    },
-    {
-      "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
-      "source": "Microsoft Security",
-      "summary": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-11T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
-          "source": "Microsoft Security",
-          "summary": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-11T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
     },
     {
       "title": "Bill Atkinson, Gunks Climber and Mentor, Was “A Role Model for All of Us”",
@@ -2330,28 +2396,6 @@
           "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
           "source": "Bureau of Economic Analysis",
           "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to…",
-          "category": "Finance",
-          "published": "2026-11-25T13:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Economy & employment"
-    },
-    {
-      "title": "Personal Income and Outlays, October 2026",
-      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-      "source": "Bureau of Economic Analysis",
-      "summary": "Personal income increased $201.8 billion (0.7 percent at a monthly rate) in October, according to estimates released today by the U.S. Bureau of Economic Analysis…",
-      "category": "Finance",
-      "published": "2026-11-25T13:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Personal Income and Outlays, October 2026",
-          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-          "source": "Bureau of Economic Analysis",
-          "summary": "Personal income increased $201.8 billion (0.7 percent at a monthly rate) in October, according to estimates released today by the U.S. Bureau of Economic Analysis…",
           "category": "Finance",
           "published": "2026-11-25T13:30:00+00:00",
           "priority": "informational"

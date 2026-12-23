@@ -1,19 +1,39 @@
 {
-  "checkedAt": "2026-12-23T07:00:54.546763+00:00",
+  "checkedAt": "2026-12-23T19:32:57.392858+00:00",
   "liveCheckedAt": null,
   "sources": {
-    "Tension Climbing": "unavailable; previous metadata retained",
-    "World Climbing": "unavailable; previous metadata retained",
+    "Tension Climbing": "ok",
+    "World Climbing": "ok",
     "BetaBreakerz": "ok"
   },
   "videos": [
+    {
+      "id": "XrsAfpOWjEA",
+      "title": "BOARD LORDS SPOTLIGHT: Ritsu Kayotani",
+      "channel": "Tension Climbing",
+      "published": "2026-12-23T19:06:36+00:00",
+      "description": "Official channel upload. Watch the original for details."
+    },
+    {
+      "id": "ces4zp_snh0",
+      "title": "Betabreak Episode 25 - with Melina Costanza",
+      "channel": "BetaBreakerz",
+      "published": "2026-12-23T13:47:27+00:00",
+      "description": "Official channel upload. Watch the original for details."
+    },
+    {
+      "id": "6kpBVyX2fHc",
+      "title": "BOARD LORDS 👑 Ep. 12—CHRISTMAS DAY (12/25) with Rei Kawamata, Ritsu Kayotani, and Daiju Bonsho",
+      "channel": "Tension Climbing",
+      "published": "2026-12-22T23:20:41+00:00",
+      "description": "Official channel upload. Watch the original for details."
+    },
     {
       "id": "g9LzWe931P0",
       "title": "GUILLERMO PEINADO makes his home crowd proud! 🇪🇸",
       "channel": "World Climbing",
       "published": "2026-12-22T13:42:26+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "-y3KBWZkA3c",
@@ -27,21 +47,13 @@
       "title": "Bay Baes: Quinn and Michael Learn to Comp Climb",
       "channel": "Tension Climbing",
       "published": "2026-12-18T17:00:15+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "iPT4Ec-LDp8",
       "title": "Full Commit Slab Flash Attempt 🤯 | Sophie Pošarlie at Tough Love 2026 #bouldering #shorts",
       "channel": "BetaBreakerz",
       "published": "2026-12-18T16:25:48+00:00",
-      "description": "Official channel upload. Watch the original for details."
-    },
-    {
-      "id": "ces4zp_snh0",
-      "title": "Betabreak Episode 25 - with Melina Costanza",
-      "channel": "BetaBreakerz",
-      "published": "2026-12-17T03:43:06+00:00",
       "description": "Official channel upload. Watch the original for details."
     },
     {
@@ -63,8 +75,7 @@
       "title": "@ErinMcNeiceClimbing tops the IMPOSSIBLE boulder! 💪",
       "channel": "World Climbing",
       "published": "2026-12-11T10:12:07+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "fodsI6Vun_k",
@@ -92,104 +103,77 @@
       "title": "Day two | World Climbing Summit 2026",
       "channel": "World Climbing",
       "published": "2026-12-06T10:32:55+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "zxaDfgcCx1A",
       "title": "Day one | World Climbing Summit 2026",
       "channel": "World Climbing",
       "published": "2026-12-05T11:08:38+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "-FV3B4SEo-s",
       "title": "Welcome to the World Climbing House! 🏠",
       "channel": "World Climbing",
       "published": "2026-12-05T10:47:31+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "Xxq3SlD8NP4",
       "title": "The Wheel of Misfortune: Beast Setting Edition",
       "channel": "Tension Climbing",
       "published": "2026-12-02T17:26:02+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "70p9mihHDGw",
       "title": "Pavitra Vandenhoven 🇧🇪 with some EXTRA MOTIVATION from the crowd! 🔥",
       "channel": "World Climbing",
       "published": "2026-11-24T09:40:11+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "X3S4aLnfduk",
       "title": "BOARD LORDS: Episode 11 with Annie Sanders and Jenny Buckley",
       "channel": "Tension Climbing",
       "published": "2026-11-20T17:00:39+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "d6z8U67gLx0",
       "title": "BOARD LORDS SPOTLIGHT: Annie Sanders 👑 BL11 with Annie Sanders and Jenny Buckley out TOMORROW 👀",
       "channel": "Tension Climbing",
       "published": "2026-11-19T16:46:06+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "5ytbXR1cp7E",
       "title": "BOARD LORDS SPOTLIGHT: Jenny Buckley 👑. Watch Board Lords Ep.11- This Friday 👀",
       "channel": "Tension Climbing",
       "published": "2026-11-18T19:12:30+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "aT18lhxAfsM",
       "title": "BOARD LORDS Ep. 11 - THIS FRIDAY 👑 FT. Annie Sanders + Jenny Buckley 👀",
       "channel": "Tension Climbing",
       "published": "2026-11-17T21:24:50+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "AH315a5F8-g",
       "title": "SEASON FINALE! 🎉 Japan takes another win as the 2026 season comes to a close 🇯🇵",
       "channel": "World Climbing",
       "published": "2026-11-09T02:10:21+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "-Cn3nfEqow0",
       "title": "Lead Mixed Team final | Fukuoka 2026",
       "channel": "World Climbing",
       "published": "2026-11-08T11:27:49+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
-    },
-    {
-      "id": "Alm-wgGUL8k",
-      "title": "Wall Stars Ep.2 - OUT NOW on our channel 🎥",
-      "channel": "Tension Climbing",
-      "published": "2026-10-28T20:12:36+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
-    },
-    {
-      "id": "tWXPSgpH274",
-      "title": "Wall-Stars: A New Format for Competition Climbing | Episode 2",
-      "channel": "Tension Climbing",
-      "published": "2026-10-16T17:16:58+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     }
   ]
 }

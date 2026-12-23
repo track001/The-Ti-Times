@@ -67,6 +67,14 @@
       "topic": "Women & autism/ADHD"
     },
     {
+      "id": "43229599",
+      "title": "Dimensions of Emotional Dysregulation in Adult Women With ADHD.",
+      "date": "2026-12-15",
+      "journal": "Actas espanolas de psiquiatria",
+      "type": "IM, Journal Article",
+      "topic": "Masking & everyday life"
+    },
+    {
       "id": "43190787",
       "title": "Factor structure and clinical correlates of ADHD-like symptoms in adults with mood disorders.",
       "date": "2026-12-15",
@@ -90,14 +98,6 @@
       "type": "Editorial",
       "topic": "ADHD & masking",
       "note": "A discussion of questions that research on ADHD masking needs to address, rather than a new clinical trial."
-    },
-    {
-      "id": "43156904",
-      "title": "Co-occurring neurodevelopmental and mental health conditions and timing of recorded autism diagnosis in pediatric patients: A retrospective electronic health record cohort study.",
-      "date": "2026-12-07",
-      "journal": "PCN reports : psychiatry and clinical neurosciences",
-      "type": "Journal Article",
-      "topic": "ADHD & autism"
     }
   ]
 }

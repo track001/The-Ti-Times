@@ -33,6 +33,15 @@
     ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
+        "author": "Belle Kwan",
+        "published": "2026-12-23T16:12:36+00:00",
+        "source": "Security Boulevard",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "Black October Proved Agentic AI Security Isn’t Just About Attackers",
+        "url": "https://securityboulevard.com/2026/12/black-october-proved-agentic-ai-security-isnt-just-about-attackers/"
+      },
+      {
         "author": "",
         "published": "2026-12-23T02:11:00+00:00",
         "source": "CSO",
@@ -40,18 +49,18 @@
         "subtitle": "",
         "title": "Your AI coding agent’s next skill could be a malware delivery system",
         "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
-      },
-      {
-        "author": "Elizabeth Montalbano",
-        "published": "2026-12-14T15:33:19+00:00",
-        "source": "Dark Reading",
-        "subject": "AI agents",
-        "subtitle": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
-        "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
-        "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
+      {
+        "author": "Guest Author",
+        "published": "2026-12-23T18:32:28+00:00",
+        "source": "Security Boulevard",
+        "subject": "Critical infrastructure",
+        "subtitle": "",
+        "title": "Post-Quantum Safe Does Not Mean Cryptographically Secure",
+        "url": "https://securityboulevard.com/2026/12/post-quantum-safe-does-not-mean-cryptographically-secure/"
+      },
       {
         "author": "Nate Nelson",
         "published": "2026-12-18T21:36:22+00:00",
@@ -186,6 +195,28 @@
         "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
       }
     ],
+    "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling": [
+      {
+        "author": "ash ponders",
+        "published": "2026-12-23T14:41:02+00:00",
+        "source": "404 Media",
+        "subject": "Data centers",
+        "subtitle": "In photos and video: Arizona's Willcox Playa and migrating Sandhill cranes are at the center of a controversy surrounding the newest proposed SpaceX data center project.",
+        "title": "This Is Where Elon Musk Wants To Put the Next SpaceX Data Center",
+        "url": "https://www.404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3/"
+      }
+    ],
+    "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html": [
+      {
+        "author": "",
+        "published": "2026-12-23T12:05:48+00:00",
+        "source": "Malwarebytes Labs",
+        "subject": "Apple security updates",
+        "subtitle": "Update now: Apple has released security fixes for iPhone, iPad, Mac, and other devices, including a flaw used in targeted attacks.",
+        "title": "Apple fixes exploited iPhone flaw in latest security update",
+        "url": "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-exploited-iphone-flaw-in-latest-security-update"
+      }
+    ],
     "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html": [
       {
         "author": "",
@@ -228,6 +259,17 @@
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
       }
     ],
+    "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/": [
+      {
+        "author": "",
+        "published": "2026-12-23T12:05:48+00:00",
+        "source": "Malwarebytes Labs",
+        "subject": "Apple security updates",
+        "subtitle": "Update now: Apple has released security fixes for iPhone, iPad, Mac, and other devices, including a flaw used in targeted attacks.",
+        "title": "Apple fixes exploited iPhone flaw in latest security update",
+        "url": "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-exploited-iphone-flaw-in-latest-security-update"
+      }
+    ],
     "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/": [
       {
         "author": "",
@@ -266,6 +308,26 @@
         "subtitle": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.",
         "title": "Emperador Ransomware Attack Spills From One Company to Another",
         "url": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another"
+      }
+    ],
+    "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/": [
+      {
+        "author": "Ron Pessner",
+        "published": "2026-12-22T02:00:00+00:00",
+        "source": "Microsoft Security Blog",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+      },
+      {
+        "author": "",
+        "published": "2026-12-22T00:33:35+00:00",
+        "source": "CSO",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
+        "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
       }
     ],
     "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
@@ -312,44 +374,37 @@
         "url": "https://bankunderground.co.uk/2026/11/26/beyond-banks-what-non-banks-do-and-dont-do-to-monetary-policy/"
       }
     ],
-    "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/": [
+    "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/": [
       {
-        "author": "Matthew Williams",
-        "published": "2026-12-22T20:09:32+00:00",
-        "source": "Universe Today",
-        "subject": "Lunar exploration",
+        "author": "Victoria Woodburn",
+        "published": "2026-12-17T13:55:00+00:00",
+        "source": "Payload",
+        "subject": "Mars exploration",
         "subtitle": "",
-        "title": "NASA Selects Voyager Technologies To Deliver Technology Demonstrator For Their Moon Base",
-        "url": "https://www.universetoday.com/articles/nasa-selects-voyager-technologies-to-deliver-technology-demonstrator-for-their-moon-base"
-      },
-      {
-        "author": "",
-        "published": "2026-12-18T15:00:00+00:00",
-        "source": "The Planetary Society",
-        "subject": "Lunar exploration",
-        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
-        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
-        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
+        "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
+        "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
       }
     ],
-    "https://www.space.com/space-exploration/artemis/nasa-looks-to-legendary-apollo-director-gene-kranz-for-advice-on-moon-base-command-and-control": [
+    "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/": [
       {
-        "author": "Douglas Gorman",
-        "published": "2026-12-18T01:29:56+00:00",
+        "author": "Victoria Woodburn",
+        "published": "2026-12-17T13:55:00+00:00",
         "source": "Payload",
-        "subject": "Moon base",
+        "subject": "Mars exploration",
         "subtitle": "",
-        "title": "NASA Shares Details of its Moon Base Buildout Plan",
-        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
-      },
+        "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
+        "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
+      }
+    ],
+    "https://www.space.com/astronomy/mars/5-253-days-nasas-curiosity-rover-is-now-the-longest-serving-rover-on-mars-and-its-not-done-yet": [
       {
-        "author": "Matthew Williams",
-        "published": "2026-12-22T20:09:32+00:00",
-        "source": "Universe Today",
-        "subject": "Moon base",
+        "author": "Victoria Woodburn",
+        "published": "2026-12-17T13:55:00+00:00",
+        "source": "Payload",
+        "subject": "Mars exploration",
         "subtitle": "",
-        "title": "NASA Selects Voyager Technologies To Deliver Technology Demonstrator For Their Moon Base",
-        "url": "https://www.universetoday.com/articles/nasa-selects-voyager-technologies-to-deliver-technology-demonstrator-for-their-moon-base"
+        "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
+        "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
       }
     ],
     "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video": [
@@ -363,13 +418,13 @@
         "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/"
       },
       {
-        "author": "Justin Davenport",
-        "published": "2026-12-22T05:26:53+00:00",
-        "source": "NASASpaceflight",
+        "author": "Eric Berger",
+        "published": "2026-12-14T20:12:41+00:00",
+        "source": "Ars Technica Space",
         "subject": "International Space Station",
-        "subtitle": "",
-        "title": "International Space Station down to one coolant loop after failure",
-        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
+        "title": "The looming shortage of astronaut transportation is no longer theoretical",
+        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
       }
     ],
     "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/": [
