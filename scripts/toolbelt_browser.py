@@ -174,7 +174,7 @@ def check_toolbelt(browser,url,check_width):
         page.locator(".cam-nav-trigger,.compact-nav-trigger").first.click()
         page.get_by_role("button",name="Toolbelt",exact=True).first.click()
         tb=page.get_by_role("region",name="Toolbelt")
-        expect(tb.locator(".tb-tool")).to_have_count(17,timeout=15000)
+        expect(tb.locator(".tb-tool")).to_have_count(27,timeout=15000)
         expect(tb.get_by_role("button",name="Open Toolbelt")).to_have_count(0)
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
@@ -187,7 +187,7 @@ def check_toolbelt(browser,url,check_width):
                textTop:t.top-b.top,iconTop:i.top-b.top,description:desc.textContent.trim(),
                fits:d.right<=b.right&&t.right<=b.right};
             })""")
-            assert len(layout)==17, f"Missing tool cards at {width}px"
+            assert len(layout)==27, f"Missing tool cards at {width}px"
             for prop in ("iconInset","textInset","descriptionInset","textTop","iconTop"):
                 values=[r[prop] for r in layout]
                 assert max(values)-min(values)<=1.1, f"Toolbelt alignment {prop} at {width}px: {values}"
@@ -205,7 +205,14 @@ def check_toolbelt(browser,url,check_width):
         search.fill("no-match-test")
         expect(tb.get_by_text("No tools match.",exact=False)).to_be_visible()
         tb.get_by_role("button",name="Clear tool search").click()
-        expect(tb.locator(".tb-tool")).to_have_count(17)
+        expect(tb.locator(".tb-tool")).to_have_count(27)
+        search.fill("PhotoCraft")
+        expect(tb.locator("[data-tool-id=craft-photocraft]")).to_be_visible()
+        tb.locator("[data-tool-id=craft-photocraft]").click()
+        expect(tb.get_by_role("button",name="Open PhotoCraft",exact=True)).to_be_visible()
+        expect(tb.locator("iframe")).to_have_count(0)
+        tb.get_by_role("button",name="All tools",exact=True).click()
+        tb.get_by_role("button",name="Clear tool search").click()
         first=tb.get_by_role("button",name=re.compile("^PDF editor"))
         first.click()
         expect(tb.get_by_role("heading",name="PDF editor",exact=True)).to_be_focused()
@@ -279,6 +286,13 @@ def check_toolbelt(browser,url,check_width):
         with zipfile.ZipFile(io.BytesIO(docx)) as z: assert b"Fixture document created in Toolbelt" in z.read("word/document.xml")
         upload("Open DOCX or text",docx,"fixture.docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document")
         expect(tb.get_by_role("textbox",name="Document editor")).to_contain_text("Fixture document created in Toolbelt")
+        # Editing cannot race an asynchronous DOCX import.
+        editor=tb.get_by_role("textbox",name="Document editor")
+        expect(editor).to_have_attribute("contenteditable","true")
+        editor.fill("Revised fixture document")
+        revised=get_download("Download DOCX")
+        with zipfile.ZipFile(io.BytesIO(revised)) as z: assert b"Revised fixture document" in z.read("word/document.xml")
+        editor.fill("Fixture document created in Toolbelt")
         pdf=get_download("Export text PDF");assert pdf.startswith(b"%PDF-")
         special=io.BytesIO()
         with zipfile.ZipFile(io.BytesIO(docx)) as z, zipfile.ZipFile(special,"w") as out:

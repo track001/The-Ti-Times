@@ -1514,7 +1514,7 @@ function App() {
         </div>
 
       </header>
-      <Help tab={tab}/><TravelLinkReminder/><CompactNavigation tabs={helpUser()?[...TABS,{name:'Toolbelt',icon:Music2}]:TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></div>:null} privateMenu={audit.allowed?<><button type="button" onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/> Gifts</button><button type="button" onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/> Address book</button></>:null}/>
+      <Help tab={tab}/><TravelLinkReminder/><CompactNavigation tabs={(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)?[...TABS,{name:'Toolbelt',icon:Music2}]:TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></div>:null} privateMenu={audit.allowed?<><button type="button" onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/> Gifts</button><button type="button" onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/> Address book</button></>:null}/>
 
       {tab==="Feed"&&<section aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}>
         <div className="edition-stat-grid" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,150px),1fr))',gap:'8px 12px'}}>
@@ -1544,7 +1544,7 @@ function App() {
         {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
         {tab === 'Flight Tracker' && <React.Suspense fallback={<p role="status">Loading section…</p>}><FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Wellbeing' && <Wellbeing saved={saved} onSave={toggleSaved}/>}
-        {tab==='Toolbelt'&&helpUser()&&<React.Suspense fallback={<p role="status">Loading Toolbelt…</p>}><Toolbelt feed={feed} savedJobs={savedJobs} toggleJob={toggleJob} openStreaming={()=>navigate('Streaming')}/></React.Suspense>}{tab === 'Piano' && <React.Suspense fallback={<p role="status">Loading piano…</p>}><PianoStudio/></React.Suspense>}
+        {tab==='Toolbelt'&&(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)&&<React.Suspense fallback={<p role="status">Loading Toolbelt…</p>}><Toolbelt feed={feed} savedJobs={savedJobs} toggleJob={toggleJob} openStreaming={()=>navigate('Streaming')}/></React.Suspense>}{tab === 'Piano' && <React.Suspense fallback={<p role="status">Loading piano…</p>}><PianoStudio/></React.Suspense>}
         {tab === 'Whiteboard' && <React.Suspense fallback={<p role="status">Loading section…</p>}><Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Technical Overview' && <TechStack account={getAccountSnapshot()} tint="#ffbace"><TechnicalOverview/></TechStack>}
         {tab === 'Art Gallery' && <ArtGallery saved={curated} toggle={toggleArt} setWallpaper={chooseSavedArt} wallpaperKey={wallpaper.current.key} openDesk={()=>navigate('My Desk')}/>}

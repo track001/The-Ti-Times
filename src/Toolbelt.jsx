@@ -2,12 +2,13 @@ import {releaseLazy} from './releaseRecovery.jsx';
 import {accountStorage,getAccountSnapshot,subscribeAccount} from './accountStorage.js';
 import ExportShelf from './toolbelt/ExportShelf.jsx';
 import React,{useEffect,useRef,useState} from 'react';
-import {Wrench,FileText,FilePenLine,FileStack,ScanText,Image,FileDiff,KeyRound,Braces,BookOpen,Calculator,Briefcase,Utensils,QrCode,Newspaper,Code2,Sigma} from 'lucide-react';
+import {Wrench,FileText,FilePenLine,FileStack,ScanText,Image,FileDiff,KeyRound,Braces,BookOpen,Calculator,Briefcase,Utensils,QrCode,Newspaper,Code2,Sigma,Film,PenTool,Presentation,Table2,LayoutTemplate,AudioLines,Ruler} from 'lucide-react';
 import './toolbelt/toolbelt.css';
 
 const lazy=(load,key)=>releaseLazy(()=>load().then(m=>({default:m[key]})));
 const docs=()=>import('./toolbelt/Documents.jsx'),images=()=>import('./toolbelt/Images.jsx'),utils=()=>import('./toolbelt/Utilities.jsx'),online=()=>import('./toolbelt/Online.jsx');
 const qr=()=>import('./toolbelt/QRStudio.jsx');
+const Craft=releaseLazy(()=>import('./toolbelt/CraftWorkspace.jsx'));
 let prepared=false;
 function prepareTools(){
  if(prepared)return;
@@ -18,6 +19,16 @@ function prepareTools(){
  });
 }
 const tools=[
+ ['craft-photocraft','PhotoCraft','Layered photo editing, masks, typography, and PSD files.',Image,Craft,'Craft suite','photoshop photo image layers psd graphics'],
+ ['craft-vectorcraft','VectorCraft','Draw logos, icons, and scalable vector illustrations.',PenTool,Craft,'Craft suite','illustrator vector svg paths logo art design'],
+ ['craft-filmcraft','FilmCraft','Cut video, arrange clips, and work with audio.',Film,Craft,'Craft suite','premiere video edit movie timeline clips'],
+ ['craft-pdfcraft','PdfCraft','Read, organize, annotate, and work with PDF documents.',FilePenLine,Craft,'Craft suite','acrobat pdf read merge organize protect'],
+ ['craft-wordcraft','WordCraft','Create and edit rich documents, including DOCX.',FileText,Craft,'Craft suite','word docx document office formatting writing'],
+ ['craft-deckcraft','DeckCraft','Make and edit slide presentations.',Presentation,Craft,'Craft suite','powerpoint pptx presentation slides deck'],
+ ['craft-gridcraft','GridCraft','Work with spreadsheets, cells, and data.',Table2,Craft,'Craft suite','excel xlsx csv spreadsheet data table finance'],
+ ['craft-figcraft','FigCraft','Design interface mockups and prototypes.',LayoutTemplate,Craft,'Craft suite','figma ui ux interface web app prototype'],
+ ['craft-soundcraft','SoundCraft','Edit audio and arrange tracks.',AudioLines,Craft,'Craft suite','audition audio sound music recording mixing'],
+ ['craft-cadcraft','CADCraft','Create technical drawings and CAD designs.',Ruler,Craft,'Craft suite','cad drafting engineering technical drawing architecture dxf'],
  ['qr','QR code maker','Create a free static QR code with colors, optional center icon, and printable PNG or SVG.',QrCode,releaseLazy(qr),'Sharing & QR','qrcode qr code generate maker logo icon url static free svg png print scorecard'],
  ['pdf','PDF editor','Edit visible text, fill forms, sign, and organize pages.',FilePenLine,lazy(docs,'PDFStudio'),'Files & documents','acrobat dochub edit replace text form signature combine rotate extract page'],
  ['word','Word editor','Write a document, revise DOCX text, and export to Word or PDF.',FileText,lazy(docs,'WordStudio'),'Files & documents','microsoft docx document text resume letter'],
@@ -36,12 +47,17 @@ const tools=[
  ['jobs','Job watch','Find matching openings by role and location, with optional background alerts.',Briefcase,lazy(online,'JobWatch'),'Everyday & career','first2apply career jobs employment hiring job alerts greenhouse openings push notifications background'],
  ['recipe','Recipe reader','Paste a recipe link, extract the steps, and check off ingredients.',Utensils,lazy(online,'RecipeReader'),'Everyday & career','justtherecipe cooking meal ingredient instructions recipe url']
 ];
-const groups=['Files & documents','Images & scanning','Writing & research','Developer & security','Sharing & QR','Everyday & career'];
-const palette={'Files & documents':'#efb5ca','Images & scanning':'#8ddad0','Writing & research':'#c6b2ef','Developer & security':'#9ec8f6','Sharing & QR':'#f1ca8c','Everyday & career':'#a8daa1'};
+const groups=['Files & documents','Images & scanning','Craft suite','Writing & research','Developer & security','Sharing & QR','Everyday & career'];
+const palette={'Craft suite':'#b9c9ef','Files & documents':'#efb5ca','Images & scanning':'#8ddad0','Writing & research':'#c6b2ef','Developer & security':'#9ec8f6','Sharing & QR':'#f1ca8c','Everyday & career':'#a8daa1'};
 const searchTerms=value=>value.toLowerCase().trim().split(/[^a-z0-9]+/).filter(term=>term&&!['to','a','an','the','and','for','of','in'].includes(term));
 const searchable=t=>[t[1],t[2],t[5],t[6]].join(' ').toLowerCase();
 
 export default function Toolbelt(props){
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ if(auth.state!=='signed-in'||!auth.user?.id||auth.diningOnly)return <section className="panel tb-shell" aria-label="Toolbelt"><h2>Toolbelt</h2><p role="status">Sign in with an eligible newspaper account to use the Toolbelt.</p></section>;
+ return <SignedToolbelt key={auth.user.id} {...props}/>;
+}
+function SignedToolbelt(props){
  useEffect(prepareTools,[]);
  const fromPush=new URLSearchParams(window.location.search).get('jobwatch')==='1';
  const [open,O]=useState(true),[selected,S]=useState(fromPush?'jobs':null),[query,Q]=useState('');
@@ -65,11 +81,11 @@ export default function Toolbelt(props){
  },[selected,open]);
  return <section ref={root} className="panel tb-shell" aria-label="Toolbelt">
    <div className="tb-head">
-     <div><h2><Wrench size={20} aria-hidden="true"/> Toolbelt</h2><p className="tb-muted">Free browser tools for documents, writing, research, and everyday tasks.</p></div>
+     <div><h2><Wrench size={20} aria-hidden="true"/> Toolbelt</h2><p className="tb-muted">Free browser tools for documents, creative work, writing, research, and everyday tasks.</p></div>
      
    </div>
    {open&&<div className="tb-content">{!active?<>
-     <div className="tb-search"><label className="tb-field">Find a tool<input ref={searchInput} type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Try sign PDF, QR code, scan text, or recipes" /></label>{query&&<button type="button" onClick={clearSearch} aria-label="Clear tool search">Clear</button>}</div>
+     <div className="tb-search"><label className="tb-field">Find a tool<input ref={searchInput} type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Try edit PDF, PhotoCraft, slides, or QR code" /></label>{query&&<button type="button" onClick={clearSearch} aria-label="Clear tool search">Clear</button>}</div>
      <label className="tb-field">Category<select value={filter} onChange={e=>F(e.target.value)}><option value="">All categories</option>{groups.map(g=><option key={g}>{g}</option>)}</select></label>{auth.state==='signed-in'&&favs.length>0&&<section className="tb-group" style={{'--tool-color':'#f0cd85'}}><h3>Favorites</h3><div className="tb-tool-grid">{matches.filter(t=>favs.includes(t[0])).map(([id,title,description,Icon])=><button key={id} type="button" className="tb-tool" onClick={()=>choose(id)}><Icon size={21}/><span className="tb-tool-copy"><strong>{title}</strong><small>{description}</small></span></button>)}</div></section>}{query.trim()&&<p className="tb-small" role="status">{matches.length} matching {matches.length===1?'tool':'tools'}</p>}
      {groups.filter(group=>matches.some(t=>t[5]===group)).map(group=><section key={group} className="tb-group" style={{'--tool-color':palette[group]}}>
        <h3>{group}</h3>
@@ -81,7 +97,7 @@ export default function Toolbelt(props){
    if(['pdf','word','markdown','latex','json','image','ocr','compare'].includes(selected)&&e.target.type!=='file')dirty.current=true
  }}>
      <div className="tb-head tb-workspace-head"><div><h3 ref={heading} tabIndex={-1}>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><div className="tb-actions">{auth.state==='signed-in'&&<button type="button" aria-pressed={favs.includes(selected)} onClick={()=>favorite(selected)}>{favs.includes(selected)?'Remove favorite':'Save to favorites'}</button>}<button type="button" onClick={allTools}>All tools</button></div><small role="status">{favNotice}</small></div>
-     <React.Suspense fallback={<p role="status">Loading tool…</p>}><Active {...props}/></React.Suspense><ExportShelf workspace={selected}/>
+     <React.Suspense fallback={<p role="status">Loading tool…</p>}><Active {...props} craftId={selected} openQuickTool={choose} markDirty={value=>{dirty.current=value}}/></React.Suspense><ExportShelf workspace={selected}/>
    </div>}</div>}
  </section>
 }
