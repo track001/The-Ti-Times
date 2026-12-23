@@ -18,3 +18,10 @@ test('shared family document can be searched without copying its URL into person
  assert.equal(await resolveTravelDocumentLink(async()=>url,async()=>{throw Error('must not call')}),url);
  assert.equal(await resolveTravelDocumentLink(async()=>'',async()=>'https://example.test/document/d/fixture_document_id123/edit'),'');
 });
+
+test('document permission failures explain the next step without echoing private error text',async()=>{
+ const url='https://docs.google.com/document/d/fixture_document_id123/edit'
+ for(const [reason,match] of [['SERVICE_DISABLED',/Google Cloud/],['ACCESS_TOKEN_SCOPE_INSUFFICIENT',/select permission/],['RATE_LIMIT_EXCEEDED',/temporarily limited/]]){
+  await assert.rejects(fetchTravelDocument(url,'example',async()=>({status:403,json:async()=>({error:{message:'sensitive fixture',details:[{reason}]}})})),e=>match.test(e.message)&&!e.message.includes('sensitive fixture'))
+ }
+})

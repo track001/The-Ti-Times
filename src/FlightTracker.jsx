@@ -1,7 +1,7 @@
 import SharedTripBrief,{LegStatus} from './SharedTripBrief.jsx';
 import DirectionIcon from './DirectionIcon.jsx';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {accountStorage,getAccountSnapshot,signIn,lookupAircraft} from './accountStorage.js';
+import {returningTravel,accountStorage,getAccountSnapshot,signIn,lookupAircraft} from './accountStorage.js';
 import {AIRPORTS,airport,cleanCode,localTime,localToUTC,duration,mins,emptyDesk,normalizeDesk,tripStart,tripEnd,countdown,tripOverview,layovers,stateFor,initialSelection,airportPlan,shoreTime,suggestedFlights,TRACKER_LINK,AIRPORT_LINK,calendarFlightURL,calendarTripURL,localDate,localInput} from './flightTrackerLogic.js';
 import TravelDesk,{FamilyTravelDocument} from './TravelDesk.jsx';
 import TicketNotes from './TicketNotes.jsx';
@@ -116,7 +116,7 @@ export default function FlightTracker({storageKey,accent}){
  const [desk,setDesk]=useState(()=>{try{return normalizeDesk(JSON.parse(accountStorage.getItem(storageKey)))}catch{return emptyDesk()}});
  const [now,setNow]=useState(Date.now()),[chosen,setChosen]=useState(null),[positions,setPositions]=useState({}),[live,setLive]=useState(false),[feedback,setFeedback]=useState(''),[telemetryMessage,setTelemetryMessage]=useState(''),[busy,setBusy]=useState(false),[apiKey,setApiKey]=useState('');
  const [toolsOpen,openTools]=useState(false);
- const [flightTab,setFlightTab]=useState('tracker');
+ const [flightTab,setFlightTab]=useState(returningTravel?'travel':'tracker');
  const [tripID,setTripID]=useState(''),[settings,setSettings]=useState(null),[importText,setImportText]=useState('');
  const [mapMode,setMapMode]=useState('trips'),[mapTripIds,setMapTripIds]=useState(null),mapSection=useRef(null);
  const mounted=useRef(true);useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[]);

@@ -17,3 +17,10 @@ test('every Ti Times topic is reachable once in primary navigation or More at al
  }
  assert.equal(TOPIC_GROUPS.flatMap(([,names])=>names).length,routes.length-1);
 });
+
+test('Howie is reachable from the phone menu only when the account has a pet record',()=>{
+ const menu=(signed,access)=>groupedRemaining(['Feed'],signed,access).flatMap(([,routes])=>routes)
+ assert.ok(menu(true,true).includes('Pets'))
+ assert.ok(!menu(true,false).includes('Pets'))
+ assert.ok(!menu(false,true).includes('Pets'))
+})
