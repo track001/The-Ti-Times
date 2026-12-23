@@ -1909,3 +1909,6 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 
 /* Align the account row with the inner edge of the segmented navigation. */
 .app .compact-masthead .masthead-account{grid-column:2;margin-left:4px;width:calc(100% - 4px);padding-left:0}
+
+.app .hero .social-links.masthead-quicklinks{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scroll-padding-inline:6px;scrollbar-width:thin;scrollbar-color:#d9899977 transparent}
+.app .hero .social-links.masthead-quicklinks a{flex:none;min-height:36px}

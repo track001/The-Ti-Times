@@ -1,3 +1,4 @@
+import FlightShare from './FlightShare.jsx'
 import React,{useEffect,useRef,useState} from 'react'
 import {checkLegStatus,googleAccessToken,signIn,pairRows,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
 import {localTime,localDate,airport} from './flightTrackerLogic.js'
@@ -120,31 +121,32 @@ function day(d){
 function clock(value,code){
  return new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:airport(code)?.tz||'UTC'}).format(new Date(value))
 }
-function LegStatus({f,start}){
+export function LegStatus({f,start}){
  const [data,set]=useState(null),[attempt,retry]=useState(0)
  const code=f.number.replace(/\s/g,'').toUpperCase(),carrier=code.slice(0,2),num=code.slice(2)
  const href=carrier==='AS'?'https://www.alaskaair.com/status/'+num+'/'+start:carrier==='UA'?'https://www.united.com/en/us/flightstatus/details/'+num+'/'+start+'/'+f.from+'/'+f.to+'/UA':'https://www.flightstats.com/v2/flight-tracker/'+carrier+'/'+num+'?year='+start.slice(0,4)+'&month='+start.slice(5,7)+'&date='+start.slice(8)
  const [now,tick]=useState(Date.now)
  const active=!f.archived&&Date.parse(f.departure)-now<36*3600000&&now-Date.parse(f.arrival)<12*3600000
  useEffect(()=>{
-  let live=true
+  let live=true,pending=false
   async function update(){
-   if(document.hidden)return
+   if(document.hidden||pending)return
    tick(Date.now())
    if(!active)return
    try{
+    pending=true
     const result=await checkLegStatus({number:code,date:start,from:f.from,to:f.to})
     if(live)set(result?.state?result:false)
-   }catch{if(live)set(false)}
+   }catch{if(live)set(false)}finally{pending=false}
   }
   update()
-  const timer=setInterval(update,300000)
-  document.addEventListener('visibilitychange',update)
-  return()=>{live=false;clearInterval(timer);document.removeEventListener('visibilitychange',update)}
+  const timer=setInterval(update,120000)
+  document.addEventListener('visibilitychange',update);window.addEventListener('focus',update)
+  return()=>{live=false;clearInterval(timer);document.removeEventListener('visibilitychange',update);window.removeEventListener('focus',update)}
  },[active,code,start,f.from,f.to,attempt])
- const fresh=active&&data&&now-data.at<600000
- const label=fresh?data.state:!active?(now>Date.parse(f.arrival)?'Past schedule':'Scheduled'):data===null?'Checking status…':'Live status unavailable'
- return <div className="leg-status"><strong style={{color:/delay|cancel|divert|late/i.test(label)?'#ffc280':/on time/i.test(label)?'#98e9bf':'inherit'}}>{label}</strong>
+ const fresh=active&&data&&Date.now()-data.at<300000
+ const label=fresh?data.state:!active?(now>Date.parse(f.arrival)?'Past schedule':'Scheduled · Live check starts 36 hours before departure'):data===null?'Checking status…':'Live status unavailable'
+ return <div className="leg-status" style={{display:'flex',gap:8,alignItems:'center',flexWrap:'wrap'}}><strong aria-live="polite" style={{color:/delay|cancel|divert|late/i.test(label)?'#ffc280':/on time/i.test(label)?'#98e9bf':'inherit'}}>{label}</strong>
  {fresh&&<small>{data.source} · {new Date(data.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZoneName:'short'})}</small>}
  <a href={href} target="_blank" rel="noreferrer">{carrier==='AS'?'Alaska':carrier==='UA'?'United':'FlightStats'} status</a>
  {active&&<button type="button" onClick={()=>{set(null);retry(x=>x+1)}}>Refresh status</button>}</div>
@@ -221,6 +223,7 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
  <label>Traveler<select aria-label="Traveler" value={who} onChange={e=>W(e.target.value)}><option value="">Everyone</option>{[...people].map(p=><option key={p}>{p}</option>)}</select></label>
  <label>Local date<input type="date" value={when} onChange={e=>D(e.target.value)}/></label>
  </div>
+ {picked&&picked.flights?.length>0&&!toolsOpen&&<FlightShare key={picked.id} trip={{...picked,flights:picked.flights.filter(f=>!f.archived)}}/>}
  {picked&&picked!==shared&&<div className="leg-status"><b>{picked.name}</b><select aria-label="Trip shortcuts" value="" onChange={e=>shortcut(e.target.value)}><option value="">Trip tools…</option>{['Your itineraries','Route globe','Find or add a flight','Trip alerts','Departure planning','Connections and layovers','International travel checklist'].map(x=><option key={x}>{x}</option>)}</select></div>}
  {picked&&picked!==shared&&view==='Overview'&&<small>{picked.traveler} · {day(picked.startDate)} to {day(picked.endDate)} · {picked.status} · Local airport times</small>}
  {(words.length>0||when||who||leg||choice!==null)&&<div role="status">{hits.length} matches <button type="button" onClick={reset}>Clear filters</button></div>}

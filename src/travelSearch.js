@@ -20,12 +20,19 @@ const CATEGORIES=[
  ['National / Emerald Club',/\b(?:national car|emerald club)\b/i,'national emerald club car rental account number login'],
  ['Concur',/\bconcur\b/i,'concur travel booking login']
 ];
-const clean=x=>String(x||'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const clean=x=>String(x||'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/['’]s\b/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 export function parseTravelText(text){
  const lines=String(text||'').replace(/\r\n?/g,'\n').slice(0,500000).split(/\n|\f/).map(l=>l.trim()).filter(Boolean);
  const blocks=[];let block={title:'Travel information',aliases:'travel information',lines:[]};
  const flush=()=>{if(block.lines.length)blocks.push(block)};
- for(const line of lines){
+ for(const [i,line] of lines.entries()){
+  const identity=line.match(/^([\p{L} .-]{1,45}?)(?:[’']s)?\s+(passport(?: document)?(?: number)?|KTN|known traveler number|PASSID)\s*:/iu);
+  const heading=/^[\p{L}.-]{2,24}:?$/u.test(line)&&/^(passport(?: number)?|KTN|known traveler number|PASSID)\s*:/i.test(lines[i+1]||'');
+  if(heading||identity&&!/^(known|global entry|tsa precheck|passport|document|travel)$/i.test(identity[1])){
+   flush();const name=heading?line.replace(/:$/,''):identity[1];
+   const kind=heading?'Travel':/passport/i.test(identity[2])?'Passport':'Known Traveler Number';
+   block={title:name+' · '+kind,aliases:name+' '+(heading?'':kind==='Passport'?'passport travel identity number issuance issue issued expiration expiry date':'ktn passid known traveler number global entry tsa precheck'),lines:[line]};continue
+  }
   const person=line.match(/^(.{1,45}?)[’']s\s+(passport(?:\s+document)?\s+number|vehicle)\s*:/i);
   if(person){flush();const passport=/passport/i.test(person[2]);block={title:person[1]+' · '+(passport?'Passport':'Vehicle'),aliases:person[1]+' '+(passport?'passport travel identity number issuance issue issued expiration expiry date':'vehicle car license plate registration number automobile'),lines:[line]};continue}
   const label=line.match(/^([^:]{1,110}):\s*(.*)$/), candidate=label?label[1]:line;

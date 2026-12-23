@@ -1,3 +1,5 @@
+import {accountStorage,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
+import {currentShort,issueWeek,shorts} from './weekly.js'
 import {releaseLazy} from './releaseRecovery.jsx';
 import React from 'react';
 import SharedStreamWatch from './SharedStreamWatch.jsx';
@@ -81,6 +83,7 @@ export default function Streaming(){
   {(view==='watch'||view==='climb')&&<div className="stream-filters"><label>Search streaming<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Movie, platform, channel, climbing…"/></label><label>Platform<select value={platform} onChange={e=>setPlatform(e.target.value)}>{['All',...providers.map(p=>p.platform)].map(v=><option key={v}>{v}</option>)}</select></label><label>Type<select value={type} onChange={e=>{setType(e.target.value);if(e.target.value==='Climbing')setView('climb');else if(view==='climb'&&e.target.value!=='All')setView('watch')}}>{['All','Platform','Cartoon','Movies','TV shows','Movie catalog','Live','Climbing'].map(v=><option key={v}>{v}</option>)}</select></label></div>}
   {view==='climb'&&<ClimbingBrands/>}
   {view==='watch'&&serviceRows.length>0&&<details className="stream-shelf" open key={filterKey}><summary><span>Streaming services</span><small>{serviceRows.length} platforms</small></summary><div className="streaming-services" aria-label="Streaming services">{serviceRows.map(p=><a className="streaming-service" key={p.title} href={p.url} {...external} aria-label={'Open '+p.title}><span className="streaming-mark">{p.logo?<img src={logoSrc(p.logo)} alt="" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true}} width="48" height="48"/>:<span>{p.title}</span>}</span><strong>{p.title}</strong><small>{p.access}</small></a>)}</div></details>}
+  {view==='watch'&&!query&&(type==='All'||type==='Cartoon')&&<ShortQueue play={play}/>}
   {playing&&<section className="panel stream-video" id="stream-selected-video" aria-label="Selected video"><div><h3>{playing.title}</h3><button type="button" onClick={()=>setPlaying(null)}>Close video</button></div><iframe key={playing.video} title={playing.title} src={'https://www.youtube-nocookie.com/embed/'+videoId(playing.video)} allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><p>Some publishers block embedding or require age verification or a Google sign-in. <a href={playing.url} {...external}>Open directly on YouTube</a> if playback fails.</p></section>}
   {view==='climb'&&<section className="panel stream-alerts"><h3>Climbing stream alerts</h3>{recent.filter(v=>v.live).length?recent.filter(v=>v.live).map(v=><p key={v.video}><strong className="stream-live-badge">Live at last check:</strong> <a href={v.url} {...external}>{v.title}</a> <button onClick={()=>play(v)}>Watch here</button></p>):<p>No verified live broadcasts in the last collected data. Check the official channels for immediate coverage.</p>}<SharedStreamWatch/><NextCompetition event={nextCompetition()}/><small>{data?.checkedAt?'Video feed last checked '+new Date(data.checkedAt).toLocaleString():'Automatic channel feed not checked yet.'} {data?.liveCheckedAt?'Live status checked '+new Date(data.liveCheckedAt).toLocaleString():'Live status requires an authorized YouTube Data API feed; channel upload dates alone do not prove live playback.'}</small></section>}
   {view==='watch'&&<StreamShelf key={'other'+filterKey} title="Movies, cartoons & TV" rows={otherRows} play={play} initialOpen={true} filterKey={filterKey}/>}
@@ -88,5 +91,40 @@ export default function Streaming(){
   {view==='calendar'&&<Calendar/>}
   {view==='live'&&<section className="panel tb-shell" aria-label="Live television"><PlayerBoundary><React.Suspense fallback={<p role="status">Loading television player…</p>}><TVPlayer/></React.Suspense></PlayerBoundary></section>}
   <p className="streaming-note muted">Free catalogs rotate; no account details are stored here. Subscription services require your own login. Horror titles are excluded from listed recommendations; provider storefronts may still contain them. Future feature: private, account-specific username hints, not passwords.</p>
+ </section>
+}
+
+function ShortQueue({play}){
+ const account=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot)
+ const owner=account.state==='signed-in'?account.user?.id:null
+ return <WeeklyShort key={owner||'guest'} owner={owner} play={play}/>
+}
+function WeeklyShort({owner,play}){
+ const key=owner?'ti-mickey-weekly-v1':'ti-guest-mickey-weekly-v1'
+ const [saved,set]=React.useState(()=>{try{return JSON.parse((owner?accountStorage:localStorage).getItem(key))}catch{return null}})
+ const [week,update]=React.useState(issueWeek),[busy,wait]=React.useState(false),[error,warn]=React.useState(false)
+ React.useEffect(()=>{const id=setInterval(()=>update(issueWeek()),60000);return()=>clearInterval(id)},[])
+ const {index,done}=currentShort(saved,week,shorts.length)
+ const [title,id]=shorts[index]
+ const url=id?'https://www.youtube.com/watch?v='+id:'https://www.youtube.com/results?search_query='+encodeURIComponent(title+' Mickey Mouse Disney shorts @disneykids')
+ async function toggle(){
+  const next={index,watched:done?null:week}
+  wait(true);warn(false)
+  try{
+   if(owner){
+    if(getAccountSnapshot().user?.id!==owner||!await accountStorage.setItem(key,JSON.stringify(next)))throw Error()
+   }else localStorage.setItem(key,JSON.stringify(next))
+   set(next)
+  }catch{warn(true)}finally{wait(false)}
+ }
+ return <section className="panel stream-brief" aria-label="Weekly Mickey Mouse short">
+  <small>Weekly short · Mickey Mouse · {index+1} of {shorts.length}</small>
+  <h3>{title}</h3>
+  <div style={{display:'flex',gap:12,flexWrap:'wrap',alignItems:'center'}}>
+   {id&&<button type="button" onClick={()=>play({title,video:id,url})}>{done?'Replay':'Watch here'}</button>}
+   <a href={url} target="_blank" rel="noreferrer">{id?'Open on YouTube':'Find on YouTube'}</a>
+   <button type="button" disabled={busy} aria-pressed={done} onClick={toggle}>{done?'Undo watched':'Mark watched'}</button>
+  </div>
+  <small role="status">{error?'Could not save. Try again.':done?index===shorts.length-1?'Series complete.':'Watched. The next short arrives Monday.':'This short stays until you mark it watched.'} {!owner&&'Progress stays on this device.'}</small>
  </section>
 }

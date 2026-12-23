@@ -7,7 +7,7 @@ export function dateForText(iso,code){
  const weekday=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'short'}).format(new Date(date+'T00:00:00Z'));
  return date.slice(5,10).replace('-','/')+'/'+date.slice(2,4)+' ('+weekday+')';
 }
-export function flightShareText(trip){
+export function flightShareText(trip,direction='both'){
  const flights=[...(trip?.flights||[])].filter(f=>airport(f.from)&&airport(f.to)&&f.number&&Number.isFinite(Date.parse(f.departure))&&Number.isFinite(Date.parse(f.arrival))).sort((a,b)=>Date.parse(a.departure)-Date.parse(b.departure));
  if(!flights.length)return '';
  // For a discontinuous or overlapping multi-traveler itinerary, avoid guessing departure and return groups.
@@ -21,14 +21,19 @@ export function flightShareText(trip){
    if(gaps[0]?.ms>=12*3600000)returnAt=gaps[0].i;
   }
  }
+ const explicit=flights.every(f=>['Outbound','Return'].includes(f.group))
+ const group=(f,i)=>explicit?f.group:inferredGroup(i)
+ function inferredGroup(i){return returnAt>=0&&i>=returnAt?'Return':'Outbound'}
  const lines=flights.map((f,i)=>{
+  if(direction==='return'&&group(f,i)!=='Return'||direction==='departure'&&group(f,i)!=='Outbound')return null
   const gap=i?Date.parse(f.departure)-Date.parse(flights[i-1].arrival):0;
-  const label=!sequential?'Flight':i===0?'Depart':i===returnAt?'Return':returnAt>=0&&i>returnAt&&gap<36*3600000?'Return connection':gap>=36*3600000?'Depart':'Connect';
+  const label=explicit?(group(f,i)==='Return'?'Return':'Depart'):!sequential?'Flight':i===0?'Depart':i===returnAt?'Return':returnAt>=0&&i>returnAt&&gap<36*3600000?'Return connection':gap>=36*3600000?'Depart':'Connect';
   const departDate=dateForText(f.departure,f.from),arriveDate=dateForText(f.arrival,f.to);
   return '- '+label+' '+f.from+' to '+f.to+' flight '+f.number+' on '+departDate+', '+localTime(f.departure,f.from,false)+'; arrives '+(arriveDate!==departDate?arriveDate+', ':'')+localTime(f.arrival,f.to,false);
  });
+ if(!lines.some(Boolean))return ''
  const heading=trip.status==='Planned'?'Planned itinerary (not confirmed, local times):':trip.status==='Awaiting approval'?'Itinerary awaiting approval (local times):':trip.status==='Completed'?'Past itinerary (scheduled local times):':'Scheduled flights (all times local):';
- return [heading,...lines,'Check the airline for any schedule changes.'].join('\n');
+ return [heading,...lines.filter(Boolean),'Check the airline for any schedule changes.'].join('\n');
 }
 export function sortedMapTrips(trips,now){
  return [...(trips||[])].filter(t=>t.flights?.length).sort((a,b)=>Number(tripEnd(a)<=now||a.status==='Completed')-Number(tripEnd(b)<=now||b.status==='Completed')||tripStart(a)-tripStart(b));

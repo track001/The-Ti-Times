@@ -96,6 +96,7 @@ const DEFAULT_CONFIG = {
     VSCO: 'https://vsco.co/tischwarz/gallery',
     Linktree: 'https://linktr.ee/tischwarz',
     Spotify: 'https://open.spotify.com/user/tianas.17',
+    Goodreads: 'https://www.goodreads.com/user/show/168387831?ref_src=ios_share',
     Queue: 'https://www.link.queue.co/N0kxVklmbi10'
   }
 };
@@ -1506,8 +1507,8 @@ function App() {
             {Object.entries(config.links)
               .filter(([, url]) => url)
               .map(([name, url]) => (
-                <External key={name} href={url} title={name==='Queue' ? 'My movie and TV show reviews, ratings, and watchlist.' : undefined}>
-                  <QuickLinkIcon name={name}/>{name}
+                <External key={name} href={url} title={name==='Goodreads'?'My Goodreads profile':name==='Queue' ? 'My movie and TV show reviews, ratings, and watchlist.' : undefined}>
+                  {name==="Goodreads"?<BookOpen size={14} aria-hidden="true"/>:<QuickLinkIcon name={name}/>}{name}
                 </External>
               ))}
           </div>
@@ -1809,8 +1810,8 @@ function App() {
           {Object.entries(config.links)
             .filter(([, url]) => url)
             .map(([name, url]) => (
-              <External key={name} href={url} title={name==='Queue' ? 'My movie and TV show reviews, ratings, and watchlist.' : undefined}>
-                <QuickLinkIcon name={name}/>{name}
+              <External key={name} href={url} title={name==='Goodreads'?'My Goodreads profile':name==='Queue' ? 'My movie and TV show reviews, ratings, and watchlist.' : undefined}>
+                {name==="Goodreads"?<BookOpen size={14} aria-hidden="true"/>:<QuickLinkIcon name={name}/>}{name}
               </External>
             ))}
         </div>

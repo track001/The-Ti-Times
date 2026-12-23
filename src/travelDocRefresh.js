@@ -12,8 +12,19 @@ export function textFromGoogleDoc(doc){
 export async function fetchTravelDocument(url,token,fetcher=fetch){
  const safe=privateDocURL(url);if(!safe||!token)throw Error('Connect Google Docs and save a restricted document link first.');
  const id=safe.split('/')[5];const endpoint='https://docs.googleapis.com/v1/documents/'+encodeURIComponent(id)+'?includeTabsContent=true';
- const response=await fetcher(endpoint,{method:'GET',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,Accept:'application/json'}});
- if(response.status===401||response.status===403)throw Error('Google Docs access is unavailable. Connect read-only Docs access or import a fresh text file.');
+ const options={method:'GET',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,Accept:'application/json'}};
+ const response=await fetcher(endpoint,options);
+ if(response.status===401)throw Error('Google Docs access expired. Reconnect Google Docs with the account that can open the document.');
+ if(response.status===403){
+  const exported=await fetcher('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'/export?mimeType=text%2Fplain',{...options,headers:{...options.headers,Accept:'text/plain'}});
+  if(exported.ok){
+   const text=(await exported.text()).trim();
+   if(!text||text.length>500000||/^<!doctype html/i.test(text))throw Error('Check that the linked document has readable text under 500,000 characters.');
+   return text;
+  }
+  throw Error('Google Docs access denied. Open the document to check sharing, then reconnect Docs with that same account or use the options below.');
+ }
+ if(response.status===404)throw Error('Document unavailable. Check the saved link and Google account.');
  if(!response.ok)throw Error('Could not refresh the document. Your existing vault is unchanged.');
  const raw=await response.text();if(raw.length>8000000)throw Error('The document response is too large.');return textFromGoogleDoc(JSON.parse(raw));
 }
