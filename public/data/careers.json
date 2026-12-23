@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
-  "updated": "2026-12-22T13:12:38.255852-07:00",
-  "checked": 60,
+  "updated": "2026-12-22T23:58:47.178259-07:00",
+  "checked": 78,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -1368,7 +1368,7 @@
         "Java / C#"
       ],
       "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-12-11",
+      "posted": "2026-12-22",
       "deadline": "",
       "checked": "2026-12-22",
       "requiredYears": null,
@@ -2318,7 +2318,7 @@
         "MATLAB / STK"
       ],
       "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-12-11",
+      "posted": "2026-12-22",
       "deadline": "",
       "checked": "2026-12-22",
       "requiredYears": null,
@@ -2715,7 +2715,7 @@
       ],
       "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
       "workplace": "",
-      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5226943007?gh_jid=5226943007",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335050007?gh_jid=5335050007",
       "track": "Software / Front-end",
       "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
       "salary": "",
@@ -2737,7 +2737,7 @@
         "Experience with web development technologies (JavaScript, React, Node.js) for building visualization and analysis tools",
         "Experience working in agile development environments",
         "Active U.S. Top Secret SCI clearance",
-        "We request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process"
+        "We may request transcripts and/or cumulative GPA from all university degrees obtained as part of the early application process. This helps us understand your academic background and how your coursework supports the skills we consider critical for the role. Transcripts and GPA hel"
       ],
       "skills": [
         "Test & evaluation",
@@ -2749,7 +2749,7 @@
         "MATLAB / STK"
       ],
       "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-12-11",
+      "posted": "2026-12-22",
       "deadline": "",
       "checked": "2026-12-22",
       "requiredYears": 2,
@@ -5217,7 +5217,7 @@
         "Vulnerability management"
       ],
       "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-12-11",
+      "posted": "2026-12-22",
       "deadline": "",
       "checked": "2026-12-22",
       "requiredYears": 3,

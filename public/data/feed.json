@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "push",
+  "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -30,21 +30,27 @@
       "run": 1,
       "scheduledAt": "2026-12-22T13:00:00+00:00",
       "completedAt": "2026-12-22T19:51:37.962501+00:00"
+    },
+    {
+      "day": "2026-12-22",
+      "run": 2,
+      "scheduledAt": "2026-12-23T01:00:00+00:00",
+      "completedAt": "2026-12-23T06:58:38.889710+00:00"
     }
   ],
-  "generatedAt": "2026-12-22T20:12:29.813194+00:00",
-  "collectionStartedAt": "2026-12-22T20:12:15.715003+00:00",
-  "latestArticleAt": "2026-12-22T19:55:05+00:00",
+  "generatedAt": "2026-12-23T06:58:38.889710+00:00",
+  "collectionStartedAt": "2026-12-23T06:58:22.122281+00:00",
+  "latestArticleAt": "2026-12-23T05:00:00+00:00",
   "successfulSources": 88,
   "totalSources": 90,
   "failedSources": [
     "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1266,
-  "clusteredStoryCount": 1190,
+  "rawArticleCount": 1282,
+  "clusteredStoryCount": 1206,
   "storyCount": 91,
-  "groupedStories": 22,
+  "groupedStories": 25,
   "duplicatesConsolidated": 76,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
@@ -103,6 +109,359 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
+      "url": "https://arxiv.org/abs/2612.35695",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.35695v1 Announce Type: new Abstract: Running dozens or hundreds of stateful AI agents alongside a local open-weights LLM on a single tight-RAM Linux host exposes…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-23T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
+          "url": "https://arxiv.org/abs/2612.35695",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.35695v1 Announce Type: new Abstract: Running dozens or hundreds of stateful AI agents alongside a local open-weights LLM on a single tight-RAM Linux host exposes…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-23T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "HERMES: A Pre-trained Foundation Model for Intraday Forecasting",
+      "url": "https://arxiv.org/abs/2612.35709",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.35709v1 Announce Type: new Abstract: Forecasts of intraday volatility and volume are central to trade execution and risk control, and one-minute bars are the most…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-23T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "HERMES: A Pre-trained Foundation Model for Intraday Forecasting",
+          "url": "https://arxiv.org/abs/2612.35709",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.35709v1 Announce Type: new Abstract: Forecasts of intraday volatility and volume are central to trade execution and risk control, and one-minute bars are the most…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-23T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
+      "url": "https://arxiv.org/abs/2612.35713",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.35713v1 Announce Type: new Abstract: Structured clinical harnesses are a promising way to improve large language model reliability in medicine, as standalone completions frequently omit…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-23T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
+          "url": "https://arxiv.org/abs/2612.35713",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.35713v1 Announce Type: new Abstract: Structured clinical harnesses are a promising way to improve large language model reliability in medicine, as standalone completions frequently omit…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-23T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "source": "Microsoft Security",
+      "summary": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T02:43:08+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+          "source": "Microsoft Security",
+          "summary": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T02:43:08+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Domestic Box Office Crosses $10B in First Since 2019",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/domestic-2026-box-office-10-billion-spider-man-doomsday-1236782584/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "'Spider-Man: Brand New Day,' 'The Odyssey' and 'Avengers: Doomsday' were among the year's top performers.",
+      "category": "Entertainment",
+      "published": "2026-12-23T00:16:57+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Domestic Box Office Crosses $10B in First Since 2019",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/domestic-2026-box-office-10-billion-spider-man-doomsday-1236782584/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "'Spider-Man: Brand New Day,' 'The Odyssey' and 'Avengers: Doomsday' were among the year's top performers.",
+          "category": "Entertainment",
+          "published": "2026-12-23T00:16:57+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "10b box crosses domestic office since"
+    },
+    {
+      "title": "The paradox of the CMMC pause",
+      "url": "https://federalnewsnetwork.com/commentary/2026/12/the-paradox-of-the-cmmc-pause/",
+      "source": "Federal News Network",
+      "summary": "Mike Lipinski, a partner with Plante Moran, explains why the suspension of the DoD’s cyber certification can’t soften vendors’ cybersecurity oversight.",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-23T00:05:29+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The paradox of the CMMC pause",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONWlMbVFvS0dfLVptTkNHMXQzX0pMSF9qY09CVUR2bG0wcTBiSkhRUF80VzZaSkRHanZsRUd5WUtjLXhJQjN1THo0WGVUTndVeFBDU0VTLUxydzNrSDBhWFI2ak5xSnNMalFLdlhaS3NReS1sQS1jVm9VcmdBMHNPTDVlbWY3T1U?oc=5",
+          "source": "Federal News Network",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-23T00:07:56+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "The paradox of the CMMC pause",
+          "url": "https://federalnewsnetwork.com/commentary/2026/12/the-paradox-of-the-cmmc-pause/",
+          "source": "Federal News Network",
+          "summary": "Mike Lipinski, a partner with Plante Moran, explains why the suspension of the DoD’s cyber certification can’t soften vendors’ cybersecurity oversight.",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-23T00:05:29+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
+    },
+    {
+      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+      "source": "BleepingComputer",
+      "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T22:32:06+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+          "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+          "source": "BleepingComputer",
+          "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T22:32:06+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+      "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "source": "NASA",
+      "summary": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo…",
+      "category": "Space & Aviation",
+      "published": "2026-12-22T22:28:49+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+          "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+          "source": "NASA",
+          "summary": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo…",
+          "category": "Space & Aviation",
+          "published": "2026-12-22T22:28:49+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+      "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "source": "NASA",
+      "summary": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage…",
+      "category": "Space & Aviation",
+      "published": "2026-12-22T21:57:06+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+          "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+          "source": "NASA",
+          "summary": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage…",
+          "category": "Space & Aviation",
+          "published": "2026-12-22T21:57:06+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+      "source": "BleepingComputer",
+      "summary": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T21:25:12+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+          "source": "BleepingComputer",
+          "summary": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T21:25:12+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Movement Gym Harlem workers strike for a fifth day",
+      "url": "https://climbingbusinessjournal.com/movement-gym-harlem-workers-strike-for-a-fifth-day/",
+      "source": "Climbing Business Journal",
+      "summary": "Workers at Harlem, NY climbing gym plan unfair labor practice strike following employee firing that workers allege was racially motivated Movement Gyms workers say firing…",
+      "category": "Climbing",
+      "published": "2026-12-22T21:09:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Movement Gym Harlem workers strike for a fifth day",
+          "url": "https://climbingbusinessjournal.com/movement-gym-harlem-workers-strike-for-a-fifth-day/",
+          "source": "Climbing Business Journal",
+          "summary": "Workers at Harlem, NY climbing gym plan unfair labor practice strike following employee firing that workers allege was racially motivated Movement Gyms workers say firing…",
+          "category": "Climbing",
+          "published": "2026-12-22T21:09:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "Touchstone Climbing Co-Founder Mark Melvin Retires; Jeffery Bowling Named CEO",
+      "url": "https://climbingbusinessjournal.com/touchstone-climbing-co-founder-mark-melvin-retires-jeffery-bowling-named-ceo/",
+      "source": "Climbing Business Journal",
+      "summary": "Touchstone stays independent and climber-owned as a Public Benefit Corporation BERKELEY, CA — December 18, 2026 — Touchstone Climbing co-founder and CEO Mark Melvin will…",
+      "category": "Climbing",
+      "published": "2026-12-22T20:50:20+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Touchstone Climbing Co-Founder Mark Melvin Retires; Jeffery Bowling Named CEO",
+          "url": "https://climbingbusinessjournal.com/touchstone-climbing-co-founder-mark-melvin-retires-jeffery-bowling-named-ceo/",
+          "source": "Climbing Business Journal",
+          "summary": "Touchstone stays independent and climber-owned as a Public Benefit Corporation BERKELEY, CA — December 18, 2026 — Touchstone Climbing co-founder and CEO Mark Melvin will…",
+          "category": "Climbing",
+          "published": "2026-12-22T20:50:20+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "‘Avengers: Doomsday’ Crosses $1B in 6 Days as Its Record Monday Box Office Tops ‘Spider-Man: Brand New Day’",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/avengers-doomsday-grosses-1-billion-box-office-spider-man-1236782468/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "Disney's superhero blockbuster stands as the fourth-highest-grossing 2026 release globally after notching the biggest domestic weekend ever.",
+      "category": "Entertainment",
+      "published": "2026-12-22T20:49:55+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘Avengers: Doomsday’ Crosses $1B in 6 Days as Its Record Monday Box Office Tops ‘Spider-Man: Brand New Day’",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/avengers-doomsday-grosses-1-billion-box-office-spider-man-1236782468/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "Disney's superhero blockbuster stands as the fourth-highest-grossing 2026 release globally after notching the biggest domestic weekend ever.",
+          "category": "Entertainment",
+          "published": "2026-12-22T20:49:55+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel"
+    },
+    {
+      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+      "source": "Ars Technica",
+      "summary": "The privilege escalation flaw dates back to December 2018.",
+      "category": "Cyber & Tech",
+      "published": "2026-12-22T20:30:45+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+          "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+          "source": "Ars Technica",
+          "summary": "The privilege escalation flaw dates back to December 2018.",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T20:30:45+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZkowZ2xpdkNCUW1wb0NpRnVnRF9XMF9RcmY3c3J5eXJ6N2FKQktXUnRJbEhtamNkTVAyOV9wQVlzdnYyQkNOcm04cWx4NnBqSEIzR29nUVFKNElvZEZpaXdxMjZxMHZUTEZPbVRQY050bVB0c2NpVVlSUV9tZ1hvU0xVblIxV0FsZi1sWmlKNnJSeWh5Wk1MeDh4eHVWZng1aVQ2TEd2Rzc5LU5kbFE?oc=5",
+          "source": "Ars Technica",
+          "summary": "",
+          "category": "Cyber & Tech",
+          "published": "2026-12-22T20:30:45+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+      "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+      "source": "NASA",
+      "summary": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home…",
+      "category": "Space & Aviation",
+      "published": "2026-12-22T20:29:55+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+          "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+          "source": "NASA",
+          "summary": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home…",
+          "category": "Space & Aviation",
+          "published": "2026-12-22T20:29:55+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
     {
       "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
       "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
@@ -170,28 +529,6 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
-      "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
-      "source": "The Record",
-      "summary": "The California-based company filed breach notifications in four states telling victims that it suffered a cyberattack on its e-commerce system on November 27. Most of…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T18:51:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
-          "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
-          "source": "The Record",
-          "summary": "The California-based company filed breach notifications in four states telling victims that it suffered a cyberattack on its e-commerce system on November 27. Most of…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T18:51:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
       "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
       "source": "Xbox Wire",
@@ -231,7 +568,7 @@
           "source": "Gripped Climbing Magazine",
           "summary": "",
           "category": "Climbing",
-          "published": "2026-12-22T18:27:40+00:00",
+          "published": "2026-12-22T20:40:38+00:00",
           "priority": "informational"
         },
         {
@@ -267,28 +604,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
-      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
-      "source": "The Hacker News",
-      "summary": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T17:42:41+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
-          "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
-          "source": "The Hacker News",
-          "summary": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T17:42:41+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "‘I Play Rocky’ Star Anthony Ippolito to Receive Breakthrough Performance Award at Palm Springs Film Fest",
@@ -339,56 +654,6 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "best black circle critics names odyssey"
-    },
-    {
-      "title": "‘Avengers: Doomsday’ Shatters U.K., Ireland Box Office Records as ‘Dune: Part Three’ Hits Franchise High",
-      "url": "https://variety.com/2026/film/news/uk-ireland-box-office-avengers-doomsday-records-dune-part-three-1236982783/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Disney’s Marvel tentpole “Avengers: Doomsday” dominated the U.K. and Ireland box office, debuting at No. 1 with £44.1 million ($56.4 million) across five days (Wednesday…",
-      "category": "Entertainment",
-      "published": "2026-12-22T16:44:57+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "‘Avengers: Doomsday’ Shatters U.K., Ireland Box Office Records as ‘Dune: Part Three’ Hits Franchise High",
-          "url": "https://variety.com/2026/film/news/uk-ireland-box-office-avengers-doomsday-records-dune-part-three-1236982783/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Disney’s Marvel tentpole “Avengers: Doomsday” dominated the U.K. and Ireland box office, debuting at No. 1 with £44.1 million ($56.4 million) across five days (Wednesday…",
-          "category": "Entertainment",
-          "published": "2026-12-22T16:44:57+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
-    },
-    {
-      "title": "Seth Green, Ashley Greene Rom-Com ‘Grace Period’ From Director Peter Facinelli Lands Release (Exclusive)",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/grace-period-seth-green-ashley-greene-facinelli-release-1236782012/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "Brainstorm Media will distribute the feature that also stars Beverly D'Angelo, Matt Walsh and Rhys Darby.",
-      "category": "Entertainment",
-      "published": "2026-12-22T16:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Seth Green, Ashley Greene Rom-Com ‘Grace Period’ From Director Peter Facinelli Lands Release (Exclusive)",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/grace-period-seth-green-ashley-greene-facinelli-release-1236782012/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "Brainstorm Media will distribute the feature that also stars Beverly D'Angelo, Matt Walsh and Rhys Darby.",
-          "category": "Entertainment",
-          "published": "2026-12-22T16:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "ashley com director exclusive facinelli grace green greene lands period peter rom seth"
     },
     {
       "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
@@ -532,28 +797,6 @@
       "editorialLane": "Industry & tools"
     },
     {
-      "title": "SpaceX will try to recover Starship upper stage today, wrapping up epic double-catch Flight 16: Watch it live",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase",
-      "source": "Space.com",
-      "summary": "SpaceX will attempt to finish off the historic double-catch Starship Flight 16 with the recovery of the vehicle's Ship upper stage today. Here's how to…",
-      "category": "Space & Aviation",
-      "published": "2026-12-22T11:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "SpaceX will try to recover Starship upper stage today, wrapping up epic double-catch Flight 16: Watch it live",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase",
-          "source": "Space.com",
-          "summary": "SpaceX will attempt to finish off the historic double-catch Starship Flight 16 with the recovery of the vehicle's Ship upper stage today. Here's how to…",
-          "category": "Space & Aviation",
-          "published": "2026-12-22T11:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
       "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -660,94 +903,6 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
-      "url": "https://arxiv.org/abs/2612.31455",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.31455v1 Announce Type: new Abstract: Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-22T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
-          "url": "https://arxiv.org/abs/2612.31455",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.31455v1 Announce Type: new Abstract: Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-22T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Interpretable Multimodal Depression Screening on Cam-CAN via fMRI Connectivity Graph Neural Networks and Clinical Measures",
-      "url": "https://arxiv.org/abs/2612.31555",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.31555v1 Announce Type: new Abstract: Population-based screening for Major Depressive Disorder requires balancing sensitivity against specificity to avoid overwhelming clinical resources. Existing screening pipelines often…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-22T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Interpretable Multimodal Depression Screening on Cam-CAN via fMRI Connectivity Graph Neural Networks and Clinical Measures",
-          "url": "https://arxiv.org/abs/2612.31555",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.31555v1 Announce Type: new Abstract: Population-based screening for Major Depressive Disorder requires balancing sensitivity against specificity to avoid overwhelming clinical resources. Existing screening pipelines often…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-22T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Pirates of America: A Simulated Environment for Evaluating Agentic Systems in Conflict Scenarios",
-      "url": "https://arxiv.org/abs/2612.31562",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.31562v1 Announce Type: new Abstract: Evaluating LLM-based agents in conflict settings requires environments that can simulate adversarial dynamics and imperfect information, as well as frameworks…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-22T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Pirates of America: A Simulated Environment for Evaluating Agentic Systems in Conflict Scenarios",
-          "url": "https://arxiv.org/abs/2612.31562",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.31562v1 Announce Type: new Abstract: Evaluating LLM-based agents in conflict settings requires environments that can simulate adversarial dynamics and imperfect information, as well as frameworks…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-22T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "NASA working to fix faulty cooling unit on the International Space Station",
-      "url": "https://www.space.com/space-exploration/international-space-station/nasa-working-to-fix-faulty-cooling-unit-on-the-international-space-station",
-      "source": "Space.com",
-      "summary": "One of the ISS' two external cooling systems shut down unexpectedly today (Dec. 21), but the astronauts are safe and the orbiting lab is stable,…",
-      "category": "Space & Aviation",
-      "published": "2026-12-22T02:49:33+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA working to fix faulty cooling unit on the International Space Station",
-          "url": "https://www.space.com/space-exploration/international-space-station/nasa-working-to-fix-faulty-cooling-unit-on-the-international-space-station",
-          "source": "Space.com",
-          "summary": "One of the ISS' two external cooling systems shut down unexpectedly today (Dec. 21), but the astronauts are safe and the orbiting lab is stable,…",
-          "category": "Space & Aviation",
-          "published": "2026-12-22T02:49:33+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
       "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
       "source": "The Hacker News",
@@ -820,28 +975,6 @@
         }
       ],
       "sourceCount": 2
-    },
-    {
-      "title": "NASA Awards Contracts to Expand Moon Base Development",
-      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
-      "source": "NASA",
-      "summary": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as…",
-      "category": "Space & Aviation",
-      "published": "2026-12-21T22:06:50+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA Awards Contracts to Expand Moon Base Development",
-          "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
-          "source": "NASA",
-          "summary": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as…",
-          "category": "Space & Aviation",
-          "published": "2026-12-21T22:06:50+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "Michaela Kiersch Sending Juneru V15",
@@ -980,6 +1113,15 @@
       "sources": [
         {
           "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1PUUQ1QUdLS0ppUVI3bTR6dUhwTUUxWGJHbUtuaUZ1U21IV0pDM0F3RGJreHRCZUllcW00eWp3TDF0SWwtRmltY3NQMEc4dmN0aFhVQzctX1NPMjVCeFE?oc=5",
+          "source": "IEEE Spectrum",
+          "summary": "",
+          "category": "Cyber & Tech",
+          "published": "2026-12-21T15:00:25+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
           "url": "https://spectrum.ieee.org/chinese-memory-industry",
           "source": "IEEE Spectrum",
           "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
@@ -988,7 +1130,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "editorialLane": "Computing & systems"
     },
     {
@@ -1014,28 +1156,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "Artidoro “Arti” Salas Gaytán “Knew How to Share Whatever Little He Had”",
-      "url": "https://www.climbing.com/community/artidoro-salas-gaytan/",
-      "source": "Rock and Ice",
-      "summary": "A Climber We Lost: Artidoro “Arti” Salas Gaytán passed away on July 14. The post Artidoro “Arti” Salas Gaytán “Knew How to Share Whatever Little…",
-      "category": "Climbing",
-      "published": "2026-12-21T11:33:51+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Artidoro “Arti” Salas Gaytán “Knew How to Share Whatever Little He Had”",
-          "url": "https://www.climbing.com/community/artidoro-salas-gaytan/",
-          "source": "Rock and Ice",
-          "summary": "A Climber We Lost: Artidoro “Arti” Salas Gaytán passed away on July 14. The post Artidoro “Arti” Salas Gaytán “Knew How to Share Whatever Little…",
-          "category": "Climbing",
-          "published": "2026-12-21T11:33:51+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Coaching & culture"
-    },
-    {
       "title": "Your Post-Quantum Migration Needs Five Deadlines",
       "url": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
       "source": "The Hacker News",
@@ -1056,28 +1176,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Security engineering"
-    },
-    {
-      "title": "Alejandro “Chicho” Ugarte Jordán Was “Spontaneous, Genuine, and an Absolute Laugh”",
-      "url": "https://www.climbing.com/community/alejandro-manuel-ugarte-jordan/",
-      "source": "Rock and Ice",
-      "summary": "A Climber We Lost: Alejandro \"Chicho\" Ugarte Jordán passed away on July 14. The post Alejandro “Chicho” Ugarte Jordán Was “Spontaneous, Genuine, and an Absolute…",
-      "category": "Climbing",
-      "published": "2026-12-21T11:25:51+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Alejandro “Chicho” Ugarte Jordán Was “Spontaneous, Genuine, and an Absolute Laugh”",
-          "url": "https://www.climbing.com/community/alejandro-manuel-ugarte-jordan/",
-          "source": "Rock and Ice",
-          "summary": "A Climber We Lost: Alejandro \"Chicho\" Ugarte Jordán passed away on July 14. The post Alejandro “Chicho” Ugarte Jordán Was “Spontaneous, Genuine, and an Absolute…",
-          "category": "Climbing",
-          "published": "2026-12-21T11:25:51+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Coaching & culture"
     },
     {
       "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
@@ -1305,28 +1403,6 @@
       "sourceCount": 1,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "beyond carx elite limits street tournaments"
-    },
-    {
-      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-      "source": "The Hacker News",
-      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T17:44:35+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-          "source": "The Hacker News",
-          "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T17:44:35+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "Accelerating the transition to stronger cryptography",
@@ -1901,27 +1977,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "December Cyber AB town hall reviews CMMC reform status",
-      "url": "https://www.cmmc.com/newsroom/cyber-ab-town-hall-12-26",
-      "source": "CMMC.com",
-      "summary": "The accreditation body's December town hall reported no announced reform decision, and reviewed revised assessor training, potential assessment grants, and proposals for future compliance monitoring.",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-16T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "December Cyber AB town hall reviews CMMC reform status",
-          "url": "https://www.cmmc.com/newsroom/cyber-ab-town-hall-12-26",
-          "source": "CMMC.com",
-          "summary": "The accreditation body's December town hall reported no announced reform decision, and reviewed revised assessor training, potential assessment grants, and proposals for future compliance monitoring.",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-16T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "Inside Roblox Reality’s First Player Preview",
       "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
       "source": "Roblox",
@@ -2092,7 +2147,7 @@
           "source": "USA Climbing",
           "summary": "",
           "category": "Climbing",
-          "published": "2026-12-11T17:43:56+00:00",
+          "published": "2026-12-11T08:00:00+00:00",
           "priority": "informational"
         },
         {
@@ -2173,28 +2228,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
-    },
-    {
-      "title": "New Data Center Demos an Energy-Saving Mode",
-      "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
-      "source": "IEEE Spectrum",
-      "summary": "As power- grid operators scramble to meet the skyrocketing electricity needs of AI data centers, one data center is being built the other way around:…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-09T14:00:01+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New Data Center Demos an Energy-Saving Mode",
-          "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
-          "source": "IEEE Spectrum",
-          "summary": "As power- grid operators scramble to meet the skyrocketing electricity needs of AI data centers, one data center is being built the other way around:…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-09T14:00:01+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",

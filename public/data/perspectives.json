@@ -11,36 +11,7 @@
         "url": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/"
       }
     ],
-    "https://arxiv.org/abs/2612.31562": [
-      {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
-        "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
-      },
-      {
-        "author": "Ryan Liles",
-        "published": "2026-12-01T11:00:00+00:00",
-        "source": "Cisco Talos Blog",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
-        "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/"
-      }
-    ],
-    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
-      {
-        "author": "",
-        "published": "2026-12-22T17:01:17+00:00",
-        "source": "CSO",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Shai-Hulud-like worm targeting AI agents via GitHub",
-        "url": "https://www.csoonline.com/article/4264509/shai-hulud-like-worm-targeting-ai-agents-via-github.html"
-      },
+    "https://arxiv.org/abs/2612.35695": [
       {
         "author": "Latent.Space",
         "published": "2026-12-15T21:51:03+00:00",
@@ -49,6 +20,35 @@
         "subtitle": "",
         "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
         "url": "https://latent.space/p/harbor/"
+      },
+      {
+        "author": "App Economy Insights",
+        "published": "2026-12-15T13:02:36+00:00",
+        "source": "App Economy Insights",
+        "subject": "AI agents",
+        "subtitle": "How AI is rewriting the economics of enterprise software",
+        "title": "Who Pays for AI Agents?",
+        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
+      }
+    ],
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
+      {
+        "author": "",
+        "published": "2026-12-23T02:11:00+00:00",
+        "source": "CSO",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "Your AI coding agent’s next skill could be a malware delivery system",
+        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
+      },
+      {
+        "author": "Elizabeth Montalbano",
+        "published": "2026-12-14T15:33:19+00:00",
+        "source": "Dark Reading",
+        "subject": "AI agents",
+        "subtitle": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
+        "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
+        "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -137,6 +137,15 @@
     ],
     "https://openai.com/index/human-oversight-of-ai-research": [
       {
+        "author": "",
+        "published": "2026-12-23T02:11:00+00:00",
+        "source": "CSO",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "Your AI coding agent’s next skill could be a malware delivery system",
+        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
+      },
+      {
         "author": "Latent.Space",
         "published": "2026-12-10T21:51:50+00:00",
         "source": "Latent Space",
@@ -144,27 +153,9 @@
         "subtitle": "",
         "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
         "url": "https://latent.space/p/lovable/"
-      },
-      {
-        "author": "",
-        "published": "2026-12-18T13:00:00+00:00",
-        "source": "Infosecurity Magazine Opinion",
-        "subject": "AI oversight",
-        "subtitle": "Passing a regulatory audit confirms legal baseline compliance, but long-term enterprise resilience depends on active data governance",
-        "title": "AI Governance: Why Regulatory Compliance isn’t Enough to Protect Your Enterprise",
-        "url": "https://www.infosecurity-magazine.com/opinions/ai-governance-compliance-isnt/"
       }
     ],
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
-      {
-        "author": "Jon Swartz",
-        "published": "2026-12-22T18:07:21+00:00",
-        "source": "Security Boulevard",
-        "subject": "AI and cyber defense",
-        "subtitle": "",
-        "title": "AI-Powered Cyberattacks Overwhelm Global Security Firms as Fully Autonomous Breaches Loom",
-        "url": "https://securityboulevard.com/2026/12/ai-powered-cyberattacks-overwhelm-global-security-firms-as-fully-autonomous-breaches-loom/"
-      },
       {
         "author": "Ron Pessner",
         "published": "2026-12-22T02:00:00+00:00",
@@ -173,6 +164,15 @@
         "subtitle": "",
         "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
         "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+      },
+      {
+        "author": "",
+        "published": "2026-12-22T00:33:35+00:00",
+        "source": "CSO",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
+        "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
       }
     ],
     "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/": [
@@ -184,17 +184,6 @@
         "subtitle": "",
         "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
         "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
-      }
-    ],
-    "https://spectrum.ieee.org/aurora-energy-flexible-data-center": [
-      {
-        "author": "Matthew Gault",
-        "published": "2026-12-18T14:41:11+00:00",
-        "source": "404 Media",
-        "subject": "Data centers",
-        "subtitle": "Citizens turned out wearing Santa hats in Spartanburg to demand the county council stop three data canter projects.",
-        "title": "South Carolina County Bypasses Moratorium, Approves 3 New Data Centers",
-        "url": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/"
       }
     ],
     "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html": [
@@ -237,15 +226,6 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
-      },
-      {
-        "author": "Daphna Singer",
-        "published": "2026-12-22T14:30:00+00:00",
-        "source": "Security Boulevard",
-        "subject": "Ransomware",
-        "subtitle": "",
-        "title": "2027 Cybersecurity Predictions: 5 Hot Takes for the SOC",
-        "url": "https://securityboulevard.com/2026/12/2027-cybersecurity-predictions-5-hot-takes-for-the-soc/"
       }
     ],
     "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/": [
@@ -332,15 +312,15 @@
         "url": "https://bankunderground.co.uk/2026/11/26/beyond-banks-what-non-banks-do-and-dont-do-to-monetary-policy/"
       }
     ],
-    "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/": [
+    "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/": [
       {
-        "author": "Douglas Gorman",
-        "published": "2026-12-18T01:29:56+00:00",
-        "source": "Payload",
-        "subject": "Moon base",
+        "author": "Matthew Williams",
+        "published": "2026-12-22T20:09:32+00:00",
+        "source": "Universe Today",
+        "subject": "Lunar exploration",
         "subtitle": "",
-        "title": "NASA Shares Details of its Moon Base Buildout Plan",
-        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
+        "title": "NASA Selects Voyager Technologies To Deliver Technology Demonstrator For Their Moon Base",
+        "url": "https://www.universetoday.com/articles/nasa-selects-voyager-technologies-to-deliver-technology-demonstrator-for-their-moon-base"
       },
       {
         "author": "",
@@ -363,36 +343,25 @@
         "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
       },
       {
-        "author": "",
-        "published": "2026-12-18T15:00:00+00:00",
-        "source": "The Planetary Society",
-        "subject": "Lunar exploration",
-        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
-        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
-        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
+        "author": "Matthew Williams",
+        "published": "2026-12-22T20:09:32+00:00",
+        "source": "Universe Today",
+        "subject": "Moon base",
+        "subtitle": "",
+        "title": "NASA Selects Voyager Technologies To Deliver Technology Demonstrator For Their Moon Base",
+        "url": "https://www.universetoday.com/articles/nasa-selects-voyager-technologies-to-deliver-technology-demonstrator-for-their-moon-base"
       }
     ],
     "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video": [
       {
-        "author": "Justin Davenport",
-        "published": "2026-12-22T05:26:53+00:00",
-        "source": "NASASpaceflight",
+        "author": "Marcia Smith",
+        "published": "2026-12-22T23:20:54+00:00",
+        "source": "SpacePolicyOnline",
         "subject": "International Space Station",
         "subtitle": "",
-        "title": "International Space Station down to one coolant loop after failure",
-        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+        "title": "Sudden ISS Cooling Loop Failure Prompts At Least Two EVAs This Week",
+        "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/"
       },
-      {
-        "author": "Eric Berger",
-        "published": "2026-12-14T20:12:41+00:00",
-        "source": "Ars Technica Space",
-        "subject": "International Space Station",
-        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
-        "title": "The looming shortage of astronaut transportation is no longer theoretical",
-        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
-      }
-    ],
-    "https://www.space.com/space-exploration/international-space-station/nasa-working-to-fix-faulty-cooling-unit-on-the-international-space-station": [
       {
         "author": "Justin Davenport",
         "published": "2026-12-22T05:26:53+00:00",
@@ -401,35 +370,6 @@
         "subtitle": "",
         "title": "International Space Station down to one coolant loop after failure",
         "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
-      },
-      {
-        "author": "Eric Berger",
-        "published": "2026-12-14T20:12:41+00:00",
-        "source": "Ars Technica Space",
-        "subject": "International Space Station",
-        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
-        "title": "The looming shortage of astronaut transportation is no longer theoretical",
-        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
-      }
-    ],
-    "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase": [
-      {
-        "author": "Douglas Gorman",
-        "published": "2026-12-22T19:58:01+00:00",
-        "source": "Payload",
-        "subject": "Starship",
-        "subtitle": "",
-        "title": "SpaceX Starship’s First Double Catch Marks Start of Full Reusability",
-        "url": "https://payloadspace.com/spacex-starships-first-double-catch-marks-start-of-full-reusability/"
-      },
-      {
-        "author": "Stephen Clark",
-        "published": "2026-12-22T03:49:39+00:00",
-        "source": "Ars Technica Space",
-        "subject": "Starship",
-        "subtitle": "\"This vehicle, it’s operational, and it’s time to really start to scale.\"",
-        "title": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
-        "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/"
       }
     ],
     "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/": [

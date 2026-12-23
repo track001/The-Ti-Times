@@ -1,72 +1,69 @@
 {
-  "generatedAt": "2026-12-22T20:12:31.457627+00:00",
+  "generatedAt": "2026-12-23T06:58:39.325416+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Utilizing Explainable AI Concepts for Audio Emotion detection",
-      "url": "http://arxiv.org/abs/2612.35203v1",
+      "title": "Towards Lightweight Federated Distillation via Post-Hoc Out-of-Distribution Detection",
+      "url": "http://arxiv.org/abs/2612.37660v1",
       "source": "arXiv preprint",
-      "published": "2026-12-21T16:54:57+00:00",
+      "published": "2026-12-22T18:26:51+00:00",
       "authors": [
-        "Eran Kaufman",
-        "Leead Gotlieb",
-        "Riva Shalom"
+        "Ahmed Mujtaba",
+        "Gleb Radchenko",
+        "March Masana",
+        "Radu Prodan"
       ],
       "bullets": [
-        "Problem / context: This interpretable framework offers actionable insights into model-latent decision making processes and can be extended to various speech processing tasks, help debug the system, enhancing transparency and fostering trust in automated...",
-        "Method: This paper proposes a novel approach of concept-based explainability for auditory artificial intelligence systems.Unlike conventional methods, our approach provides human-interpretable explanations by identifying explicit voice attributes...",
-        "Author-reported result: We demonstrate that our approach achieves definitive results."
+        "Problem / context: Federated distillation enables collaborative learning across heterogeneous client models by exchanging soft labels on a shared proxy dataset.",
+        "Method: We propose Fed-OOD, which applies post-hoc OOD detection to proxy data, removing the distribution-learning stage and reducing the filtering overhead by reusing each client's own outputs.",
+        "Author-reported result: Overall, our results demonstrate that Fed-OOD is a lightweight framework suitable for edge platforms and maintains competitive distillation performance across heterogeneous edge environments."
       ],
-      "summary": "This paper proposes a novel approach of concept-based explainability for auditory artificial intelligence systems.Unlike conventional methods, our approach provides human-interpretable explanations by identifying explicit voice attributes that are both intuitive prosodic cues and also visually apparent in spectrograms. We demonstrate that our approach...",
+      "summary": "Federated distillation enables collaborative learning across heterogeneous client models by exchanging soft labels on a shared proxy dataset. Advanced methods employ density-ratio estimators to learn each client's data distribution and filter out-of-distribution (OOD) proxy samples, adding a distribution-learning stage whose cost grows from linear to cubic...",
       "summaryType": "Extractive abstract highlights",
       "score": 4
     },
     {
-      "title": "SciDet-Bench: Benchmarking AI-Generated Text Detection in Academic Writing",
-      "url": "http://arxiv.org/abs/2612.35160v1",
+      "title": "Architecture-Driven Medical Device Threat Modeling Using the Ten-Layer Rubric",
+      "url": "http://arxiv.org/abs/2612.37489v1",
       "source": "arXiv preprint",
-      "published": "2026-12-21T16:35:26+00:00",
+      "published": "2026-12-22T17:03:46+00:00",
       "authors": [
-        "Zhixin Cai",
-        "Zhangchi Feng",
-        "Yangyifei Luo",
-        "Yaowei Zheng",
-        "Shiqi Gao",
-        "Wenge Rong",
-        "Jianxin Li",
-        "Richong Zhang"
+        "Jeffrey S. Chavis",
+        "Daniel P. Syed",
+        "Shelby A. Thomas",
+        "Mayalen Brock"
       ],
       "bullets": [
-        "Problem / context: In academic writing, researchers use large language models to draft new passages and revise existing prose.",
-        "Method: To address this gap, we introduce SciDet-Bench, a benchmark in which eight generators perform four academic writing tasks on the same 1,000 human-written paragraphs, and six humanizers independently rewrite the resulting AI-generated...",
-        "Author-reported result: Our evaluation reveals that only 3 of 27 detectors achieve an overall recall above 50% at a 5% false-positive rate."
+        "Problem / context: The Ten-Layer Rubric (10LR) provides a systems engineering methodology for decomposing complex information systems spanning multiple enterprise boundaries.",
+        "Method: Building upon published research, the proposed approach addresses all four fundamental threat-modeling questions while complementing established threat-modeling methodologies.",
+        "Author-reported result: The results demonstrate internal feasibility and traceability within the illustrative model; they are not evidence of clinical performance, measured risk, or superiority over alternative methods."
       ],
-      "summary": "In academic writing, researchers use large language models to draft new passages and revise existing prose. These diverse uses blur the boundary between human and AI writing, complicating the detection of AI-generated academic text. Despite extensive research on AI-generated text detection, existing evaluations offer limited insight into how different...",
+      "summary": "The Ten-Layer Rubric (10LR) provides a systems engineering methodology for decomposing complex information systems spanning multiple enterprise boundaries. This paper extends the 10LR to architecture-driven threat modeling for connected medical device ecosystems. Building upon published research, the proposed approach addresses all four fundamental...",
       "summaryType": "Extractive abstract highlights",
-      "score": 3
+      "score": 4
     },
     {
-      "title": "A Compound Framework Combining Rule-Based Scoring, Machine Learning, and Large Language Models for Privilege Document Detection in E-Discovery",
-      "url": "http://arxiv.org/abs/2612.35158v1",
+      "title": "From Detection to Fixing: A Root-Cause-Driven Agentic Repair Framework for RTL Power Side-Channel Leakage",
+      "url": "http://arxiv.org/abs/2612.37414v1",
       "source": "arXiv preprint",
-      "published": "2026-12-21T16:34:58+00:00",
+      "published": "2026-12-22T16:25:46+00:00",
       "authors": [
-        "Qiang Mao",
-        "Yuxing Sun",
-        "Charles Wang",
-        "Jianping Zhang",
-        "Han Qin"
+        "Yingjie Xia",
+        "Hao Tong",
+        "Li Kuang",
+        "Jiaji He",
+        "Qian Peng"
       ],
       "bullets": [
-        "Problem / context: Privilege review is one of the most costly and risk-sensitive stages of e-discovery.",
-        "Method: This paper presents and evaluates an integrated, multi-stage privilege review framework that combines signature and entity detection, hierarchical term-based bucketing, rule-based scoring with explicit privilege-breaker rules, ML...",
-        "Author-reported result: Results suggest that this staged, evidence-enriching approach offers a scalable, explainable, and defensible alternative to standalone privilege classification methods."
+        "Problem / context: To address these limitations, this paper presents a root-cause-driven agentic repair framework for RTL PSC leakage.",
+        "Method: RTL power side-channel (PSC) leakage assessment can detect leakage weaknesses in chip design, but automated repair from these observations remains limited: leakage observations do not reveal the leakage root cause; large language models...",
+        "Author-reported result: First, the framework adopts a root-cause localization method based on leakage propagation graph analysis, which traces secret-related paths backward and aggregates leakage observations into repair root causes to reduce area overhead."
       ],
-      "summary": "Privilege review is one of the most costly and risk-sensitive stages of e-discovery. Traditional approaches, including keyword screening, supervised machine learning (ML), and large language model (LLM) classification, each face limitations in accuracy, explainability, or scalability. This paper presents and evaluates an integrated, multi-stage privilege...",
+      "summary": "RTL power side-channel (PSC) leakage assessment can detect leakage weaknesses in chip design, but automated repair from these observations remains limited: leakage observations do not reveal the leakage root cause; large language models (LLMs) still lack the knowledge required for PSC leakage repair; a repair may itself introduce new leakage. To address...",
       "summaryType": "Extractive abstract highlights",
-      "score": 3
+      "score": 4
     }
   ]
 }

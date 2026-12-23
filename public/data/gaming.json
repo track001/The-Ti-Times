@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T20:12:31.534309+00:00",
+  "generatedAt": "2026-12-23T06:58:39.405848+00:00",
   "items": [
     {
       "game": "Fortnite",
@@ -50,6 +50,14 @@
       "official": false
     },
     {
+      "game": "BioShock",
+      "title": "BioShock returns, with a ground-up remake, a Legacy Collection, and a brand new entry",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYXRTOVdKZWw5ZmZXT3ZENlVJRzRCcy1kUEhud3UwNlpRRUtqNERaU0xOQ1ZZUFptSWxZeFdBbkd3UmpiYTBnZG4yQmNDZlF6QktoakdWajlvcXd4Ujc0dTg4ZnB2YjVzM252MmZHeUUxMXJNS1ZSdGtHS1NlWTZkRmhUZ0VDaEh5UFNMMlAwX3BzM21NZGx3YVlDbTVsSVpMb1M2VzluMjdoMXBsTHdGQ3RGaFnSAbQBQVVfeXFMTWF0UzlXSmVsOWZmV092RDZVSUc0QnMtZFBIbnd1MDZaUUVLajREWlNMTkNWWVBabUlsWXhXQW5Hd1JqYmEwZ2RuMkJjQ2ZRekJLaGpHVmo5b3F3eFI3NHU4OGZwdmI1czNudjJmR3lFMTFyTUtWUnRrR0tTZVk2ZEZoVGdFQ2hIeVBTTDJQMF9wczNtTWRsd2FZQ201bElaTG9TNlc5bjI3aDFwbEx3RkN0RmhZ?oc=5",
+      "published": "2026-12-18",
+      "source": "Gaming Age",
+      "official": false
+    },
+    {
       "game": "Fortnite",
       "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
       "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
@@ -91,6 +99,14 @@
       "official": false
     },
     {
+      "game": "GTA VI",
+      "title": "Will GTA 6 Get Story DLC? Here's What Rockstar Said",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPWnBrd05IS3pGNTFTaVA4bVBoa3l6VW5UVGktZ2p0dG5mZU5OZEwxcE9IcDh0QjZoS2FOQWhMeXI3NS1QUmpmRUZrM1ZsRmFIQV9GNGZocjY2Y0lHV3IyRDNpblllWTRxSHVYeVJXZmpMTnQxQkNtRUpURDh4Yk1RSDJVNjhpQnlldWpmb0lObTBQV0VJTnIycHdTMDFNOHQ5SVFSM05oOFhwbGFXYmVfTUV5ZWJQeEVNT1lyUU9rTWJjUjQ3Tk9nYmdkYXBGcThpbHJSZFpsR2NuOU9sTEtvLXFnT0Q?oc=5",
+      "published": "2026-12-16",
+      "source": "Forbes",
+      "official": false
+    },
+    {
       "game": "Roblox",
       "title": "The 2026 Roblox Replay",
       "url": "https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next",
@@ -115,14 +131,6 @@
       "source": "Epic Games",
       "official": true,
       "summary": "A Marvel-themed Reload island arrives December 17 with rival factions and new locations."
-    },
-    {
-      "game": "BioShock",
-      "title": "BioShock returns, with a ground-up remake, a Legacy Collection, and a brand new entry",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYXRTOVdKZWw5ZmZXT3ZENlVJRzRCcy1kUEhud3UwNlpRRUtqNERaU0xOQ1ZZUFptSWxZeFdBbkd3UmpiYTBnZG4yQmNDZlF6QktoakdWajlvcXd4Ujc0dTg4ZnB2YjVzM252MmZHeUUxMXJNS1ZSdGtHS1NlWTZkRmhUZ0VDaEh5UFNMMlAwX3BzM21NZGx3YVlDbTVsSVpMb1M2VzluMjdoMXBsTHdGQ3RGaFnSAbQBQVVfeXFMTWF0UzlXSmVsOWZmV092RDZVSUc0QnMtZFBIbnd1MDZaUUVLajREWlNMTkNWWVBabUlsWXhXQW5Hd1JqYmEwZ2RuMkJjQ2ZRekJLaGpHVmo5b3F3eFI3NHU4OGZwdmI1czNudjJmR3lFMTFyTUtWUnRrR0tTZVk2ZEZoVGdFQ2hIeVBTTDJQMF9wczNtTWRsd2FZQ201bElaTG9TNlc5bjI3aDFwbEx3RkN0RmhZ?oc=5",
-      "published": "2026-12-14",
-      "source": "Gaming Age",
-      "official": false
     },
     {
       "game": "Spyro",
@@ -214,14 +222,6 @@
       "source": "Activision",
       "official": true,
       "summary": "The gameplay reveal announced an April 2 release across consoles and PC."
-    },
-    {
-      "game": "GTA VI",
-      "title": "Native Floridian experiences ‘GTA VI’ release",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd3FBX0I4YlU1YU5SV1h0VXhfM1dvNkZ1MWpuVkJWOGxkdTZCU0NnekMxbFU5UEpyNER0UGhralZEd05HSVY3ZnpOb3FzM3lEUjZiT1pHeGdnZTlER0xRNVlBby0wdE1QTU1UZ2tZQ2pJUnBNNTZaZUxpYW9LZFJZUXJmZ1ZzNldyekc2ejh3NWg?oc=5",
-      "published": "2026-12-09",
-      "source": "The Miscellany News",
-      "official": false
     },
     {
       "game": "Roblox",
