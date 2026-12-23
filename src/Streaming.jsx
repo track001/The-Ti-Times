@@ -1,5 +1,5 @@
 import {accountStorage,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
-import {currentShort,issueWeek,shorts} from './weekly.js'
+import {currentShort,markWatched,shorts} from './weekly.js'
 import {releaseLazy} from './releaseRecovery.jsx';
 import React from 'react';
 import SharedStreamWatch from './SharedStreamWatch.jsx';
@@ -102,30 +102,34 @@ export function ShortQueue({play}){
 function WeeklyShort({owner,play}){
  const key=owner?'ti-mickey-weekly-v1':'ti-guest-mickey-weekly-v1'
  const [saved,set]=React.useState(()=>{try{return JSON.parse((owner?accountStorage:localStorage).getItem(key))}catch{return null}})
- const [week,update]=React.useState(issueWeek),[busy,wait]=React.useState(false),[error,warn]=React.useState(false)
- React.useEffect(()=>{const id=setInterval(()=>update(issueWeek()),60000);return()=>clearInterval(id)},[])
- const {index,done}=currentShort(saved,week,shorts.length)
+ const [busy,wait]=React.useState(false),[error,warn]=React.useState(false)
+ const {index,done}=currentShort(saved,shorts.length)
  const [title,id]=shorts[index]
  const url=id?'https://www.youtube.com/watch?v='+id:'https://www.youtube.com/results?search_query='+encodeURIComponent(title+' Mickey Mouse Disney shorts @disneykids')
- async function toggle(){
-  const next={index,watched:done?null:week}
+ async function move(back=false){
+  const next=back?{index:done?index:index-1,done:false}:markWatched(index,shorts.length)
   wait(true);warn(false)
   try{
    if(owner){
     if(getAccountSnapshot().user?.id!==owner||!await accountStorage.setItem(key,JSON.stringify(next)))throw Error()
    }else localStorage.setItem(key,JSON.stringify(next))
    set(next)
+   if(play&&next.index!==index){
+    const [title,video]=shorts[next.index]
+    play(video?{title,video,url:'https://www.youtube.com/watch?v='+video}:null)
+   }
   }catch{warn(true)}finally{wait(false)}
  }
- return <section className="panel stream-brief" aria-label="Weekly Mickey Mouse short">
-  <small>Weekly short · Mickey Mouse · {index+1} of {shorts.length}</small>
+ return <section className="panel stream-brief" aria-label="Mickey Mouse short">
+  <small>Mickey Mouse shorts · {index+1} of {shorts.length}</small>
   <h3>{title}</h3>
   <div style={{display:'flex',gap:12,flexWrap:'wrap',alignItems:'center'}}>
    {id&&!play&&<iframe key={id} title={title} loading="lazy" style={{width:"100%",aspectRatio:"16/9",border:0,borderRadius:10}} allowFullScreen referrerPolicy="strict-origin-when-cross-origin" src={"https://www.youtube-nocookie.com/embed/"+id}/>}
    {id&&play&&<button type="button" onClick={()=>play({title,video:id,url})}>{done?'Replay':'Watch here'}</button>}
    <a href={url} target="_blank" rel="noreferrer">{id?'Open on YouTube':'Find on YouTube'}</a>
-   <button type="button" disabled={busy} aria-pressed={done} onClick={toggle}>{done?'Undo watched':'Mark watched'}</button>
+   {!done&&<button type="button" disabled={busy} onClick={()=>move()}>Mark watched</button>}
+   {(done||index>0)&&<button type="button" disabled={busy} onClick={()=>move(true)}>Undo watched</button>}
   </div>
-  <small role="status">{error?'Could not save. Try again.':done?index===shorts.length-1?'Series complete.':'Watched. The next short arrives Monday.':'This short stays until you mark it watched.'} {!owner&&'Progress stays on this device.'}</small>
+  <small role="status">{error?'Could not save. Try again.':done?'Series complete.':'Mark watched to load the next short.'} {!owner&&'Progress stays on this device.'}</small>
  </section>
 }

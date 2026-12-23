@@ -1,13 +1,12 @@
-// Monday boundaries in the paper's time zone, independent of device time and DST.
-export function issueWeek(now=new Date()){
- const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Denver'}).format(now)
- return Math.floor((Date.parse(day+'T00:00:00Z')/86400000-4)/7)
+export function currentShort(saved,count){
+ const valid=Number.isInteger(saved?.index)&&saved.index>=0&&saved.index<count
+ if(!valid)return {index:0,done:false}
+ // Older records saved a week number when the current episode was finished.
+ if(Number.isInteger(saved.watched))return markWatched(saved.index,count)
+ return {index:saved.index,done:saved.done===true&&saved.index===count-1}
 }
-export function currentShort(saved,week,count){
- const n=Number.isInteger(saved?.index)&&saved.index>=0&&saved.index<count?saved.index:0
- const watched=Number.isInteger(saved?.watched)
- if(watched&&week>saved.watched&&n<count-1)return {index:n+1,done:false}
- return {index:n,done:watched}
+export function markWatched(index,count){
+ return index<count-1?{index:index+1,done:false}:{index,done:true}
 }
 
 export const shorts=[
