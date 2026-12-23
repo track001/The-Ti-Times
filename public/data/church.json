@@ -1,6 +1,30 @@
 {
   "sermons": [
     {
+      "id": "812776",
+      "date": "2026-12-22",
+      "title": "Christmas at Journey",
+      "speaker": "Scotty Priest",
+      "scriptures": [
+        {
+          "reference": "Matthew 1:22-23",
+          "code": "MAT.1.22-23"
+        },
+        {
+          "reference": "Luke 2:10-11",
+          "code": "LUK.2.10-11"
+        },
+        {
+          "reference": "Matthew 1:21",
+          "code": "MAT.1.21"
+        },
+        {
+          "reference": "John 1:12",
+          "code": "JHN.1.12"
+        }
+      ]
+    },
+    {
       "id": "809978",
       "date": "2026-12-20",
       "title": "Part 4 - God With Us",
