@@ -334,6 +334,8 @@ def check_private_travel(browser, url, width):
             check_width(page,f"{width}px private traffic routes and autocomplete")
             print(f"PASS {width}px private traffic address opt-in, automatic ordered camera matching, route exclusion and responsive layout",flush=True)
         navigate(page, "Flight Tracker")
+        expect(page.get_by_role("searchbox", name="Search", exact=True)).to_be_visible()
+        page.locator(".journey").get_by_role("button", name="Tools", exact=True).click()
         expect(page.locator(".ft-journey-route time")).to_have_count(10)
         expect(page.locator(".ft-booking-details")).not_to_have_attribute("open", "")
         expect(page.locator(".ft-booking-details p")).not_to_be_visible()

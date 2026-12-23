@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {pairRows,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
-import {localTime} from './flightTrackerLogic.js'
+import {googleAccessToken,signIn,pairRows,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
+import {localTime,localDate,airport} from './flightTrackerLogic.js'
 
 const call=(body={})=>pairRows('rpc/newspaper_trip_brief','','POST',body)
 const date=value=>new Date(value+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
@@ -35,24 +35,176 @@ function Stay({hotel:h,connected}){
   </div>}
  </article>
 }
-function TripList({trip,auth,canImport}){
- const plan=trip.quick?.plan
- if(!plan?.tasks?.length)return null
- return <details className="journey-list">
- <summary><b>Cameron’s checklist</b> · {plan.tasks.length} tasks
- <span>{plan.tasks.slice(0,3).map(t=>t.title).join(' · ')}</span></summary>
- {<p>Cameron can import these reminders in his newspaper. Google Tasks completion stays private.</p>}
- {plan.tasks.map(t=><details key={t.id}><summary><time dateTime={t.due}>{date(t.due)}</time> · {t.title}</summary>
- <p>{t.notes}</p>{t.urls.map(u=>/^https:\/\//.test(u)?<a key={u} href={u} target="_blank" rel="noopener noreferrer">{new URL(u).hostname} </a>:null)}
- </details>)}
+async function importPlan(plan,owner,signal,progress){
+ const valid=()=>!signal.aborted&&getAccountSnapshot().state==='signed-in'&&getAccountSnapshot().user?.id===owner
+ const token=await googleAccessToken()
+ async function api(path,body){
+  if(!valid())throw Error('Stopped')
+  const response=await fetch('https://tasks.googleapis.com/tasks/v1/'+path,{
+   method:body?'POST':'GET',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',
+   signal:AbortSignal.any([signal,AbortSignal.timeout(20000)]),
+   headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+   body:body?JSON.stringify(body):undefined
+  })
+  if(!response.ok)throw Error([401,403].includes(response.status)?'Connect':'Retry')
+  return response.json()
+ }
+ async function all(path){
+  let page='',rows=[]
+  do{
+   const data=await api(path+(page?'&pageToken='+encodeURIComponent(page):''))
+   rows.push(...(data.items||[]))
+   page=data.nextPageToken
+  }while(page)
+  return rows
+ }
+ const lists=await all('users/@me/lists?maxResults=100')
+ const list=lists.find(x=>x.title===plan.title)||await api('users/@me/lists',{title:plan.title})
+ if(!list.id)throw Error('Retry')
+ const path='lists/'+encodeURIComponent(list.id)+'/tasks'
+ const existing=await all(path+'?maxResults=100&showCompleted=true&showHidden=true')
+ let added=0,skipped=0
+ for(const t of [...plan.tasks].reverse()){
+  if(existing.some(x=>x.title===t.title||x.notes?.includes('['+t.id+']'))){skipped++;continue}
+  await api(path,{title:t.title,due:t.due+'T00:00:00.000Z',notes:[t.notes,'',...t.urls,'','['+t.id+']'].join('\n')})
+  added++;progress(added+skipped)
+ }
+ return added+' added, '+skipped+' already on the list.'
+}
+function TaskPlan({auth,plan}){
+ const [message,M]=useState(''),[busy,B]=useState(false),[reconnect,R]=useState(false)
+ const pending=useRef(null)
+ useEffect(()=>{
+  const stop=()=>pending.current?.abort()
+  window.addEventListener('paper-lock',stop)
+  return()=>{stop();window.removeEventListener('paper-lock',stop)}
+ },[])
+ if(!plan?.tasks?.length||!auth.user)return null
+ async function add(){
+  if(pending.current)return
+  const controller=new AbortController(),owner=auth.user.id
+  pending.current=controller;B(true);M('Checking existing Google Tasks…')
+  const run=()=>importPlan(plan,owner,controller.signal,count=>M(count+' of '+plan.tasks.length+' checked'))
+  try{
+   const result=navigator.locks?await navigator.locks.request('travel-tasks-'+owner,{signal:controller.signal},run):await run()
+   if(!controller.signal.aborted)M(result)
+  }catch(err){
+   const connect=err.message==='Connect'
+   R(connect);M(connect?'Reconnect Google Tasks, then try again.':'Import stopped. Retry to add only missing tasks.')
+  }finally{pending.current=null;B(false)}
+ }
+ return <div>
+ <p>{plan.title} · Suggested due dates. Review the list, then import it to {auth.user.email}. Existing tasks keep their dates and completion status.</p>
+ <div className="ft-actions">{auth.googleConnected&&!reconnect?
+ <button type="button" disabled={busy} onClick={add}>{busy?'Importing…':'Import '+plan.tasks.length+' tasks'}</button>:
+ <button type="button" onClick={()=>signIn(true,{returnToTab:true,travelDocs:false})}>Connect Google to import</button>}
+ <a href="https://tasks.google.com/" rel="noopener noreferrer" target="_blank">Open Google Tasks</a></div>
+ <p role="status">{message}</p>
+ </div>
+}
+function ActionLists({q,auth,owner}){
+ const [person,setPerson]=useState(owner)
+ const plan=person==='Ti'?q.tiPlan:q.plan
+ if(!plan||!q.tiPlan||!q.plan)return null
+ return <details className="prep"><summary>Before departure · {owner==='Ti'?q.tiPlan.tasks.length:q.plan.tasks.length} actions for you <small>Google Tasks</small></summary>
+ <div className="switches">{['Ti','Cameron'].map(p=><button key={p} type="button" aria-pressed={person===p} onClick={()=>setPerson(p)}>{p} · {(p==='Ti'?q.tiPlan:q.plan).tasks.length}</button>)}</div>
+ {person===owner?<TaskPlan key={plan.id} plan={plan} auth={auth}/>:<p>{person} can import this list in their own newspaper. Google Tasks completion stays private.</p>}
+ {plan.tasks.map(t=><details key={t.id}><summary><time dateTime={t.due}>{date(t.due)}</time> · {t.title}</summary><p>{t.notes}</p>
+ {t.urls.map(u=>/^https:\/\//.test(u)?<a href={u} target="_blank" rel="noreferrer" key={u}>{new URL(u).hostname} </a>:null)}</details>)}
  </details>
+}
+const clean=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/([a-z])0+(\d)/g,'$1$2').replace(/[^a-z0-9]+/g,' ').trim()
+function day(d){
+ return d?new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):''
+}
+function clock(value,code){
+ return new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:airport(code)?.tz||'UTC'}).format(new Date(value))
+}
+function Finder({row,auth,trips,onPick,owner,save,disabled,note,toolsOpen,openTools}){
+ const [query,Q]=useState(''),[who,W]=useState(''),[when,D]=useState(''),[which,T]=useState(''),[view,V]=useState('Overview')
+ const shared=row?.trip,q=shared?.quick
+ const items=[],people=new Set(['Ti','Cameron'])
+ const all=[...(shared?[shared]:[]),...trips]
+ function add(t,kind,entry,person,start,end,stuff){
+  const own=t===shared
+  person=person==='Self'?owner:person||t.traveler||owner
+  if(person!=='Both')people.add(person)
+  const terms=[t.name,own?q?.keywords:'',kind,person,person==='Both'?'Ti Cameron together shared':'',start,end,day(start),day(end),...stuff]
+  const index=clean(terms.join(' '))
+  items.push({t,kind,entry,person,start,end,index,own})
+ }
+ for(const t of all){
+  for(const [idx,f] of t.flights.entries()){
+   const start=localDate(f.departure,f.from),end=localDate(f.arrival,f.to)
+   add(t,'Flights',f,f.person||f.traveler||t.traveler,start,end,['flight','leg '+(idx+1),f.group,f.number,f.from,f.to,f.seats,f.stop,f.airline,f.operator,f.details,q?.airports?.[f.from],q?.airports?.[f.to],airport(f.from)?.name,airport(f.to)?.name,clock(f.departure,f.from),clock(f.arrival,f.to)])
+  }
+  for(const h of t.hotels||[])add(t,'Hotels',h,h.person||t.traveler,h.checkIn,h.checkOut,['hotel overnight',h.airport,h.name,h.address,h.phone,h.room,h.notes,h.approval,h.confirmation])
+  if(t!==shared&&!t.flights.length&&!t.hotels?.length)add(t,'Trip',t,t.traveler,t.startDate,t.endDate,[t.status])
+ }
+ for(const h of q?.stops||[])add(shared,'Hotels',h,h.person,h.checkIn,h.checkOut,['hotel overnight',h.label,h.description,row.note.split('\n').find(v=>v.startsWith(h.key+' · '))])
+ const words=clean(query).split(' ').filter(Boolean)
+ const hits=items.filter(r=>(!which||which===(r.own?'shared':'mine:')+r.t.id)&&(!who||r.person===who||r.person==='Both'&&['Ti','Cameron'].includes(who)||r.person.split(' and ').includes(who))&&(!when||r.start<=when&&when<=(r.end||r.start))&&words.every(w=>(w==='ti'?r.person==='Ti'||r.person==='Both'||r.person?.startsWith('Ti and '):r.index.includes(w)))&&
+ (view==='Overview'||view===r.kind||view===r.entry.group))
+ const reset=()=>{Q('');W('');D('');T('');V('Overview');openTools(false)}
+ const filtering=!!(words.length||when||who||which)
+ function render({entry:f,t,kind,person,start,end,own}){
+  const tone=person==='Both'?'joint':person==='Ti'?'ti':person==='Cameron'?'cam':''
+  const edit=!own&&<button type="button" onClick={()=>onPick(t)}>Open itinerary</button>
+  if(kind==='Trip')return <div key={t.id}>{t.name} · {person} {edit}</div>
+  if(kind==='Hotels'&&f.key)return <Overnight key={f.key} stop={f} row={row} save={save} disabled={disabled}/>
+  if(kind==='Hotels')return <details className={'leg '+tone} key={t.id+f.id+f.name+start}>
+   <summary><b>{f.airport} · {f.name}</b><span>{person} · {day(start)} to {day(end)} · {f.approval||'Stay'}</span></summary>
+   {own?<Stay hotel={f} connected={auth.googleConnected}/>:<><p>{t.name} · {f.address}</p><p>{f.confirmation} {f.price}</p>{edit}</>}
+   {own&&f===t.hotels[0]&&<p>{q?.guest}</p>}
+  </details>
+  return <details key={t.id+f.number+f.departure+person} className={'leg '+tone}>
+   <summary><span className="route"><b>{f.from} to {f.to}</b> {f.number} · {person==='Both'?'Together':person}</span>
+   <span>{day(start)} · {clock(f.departure,f.from)} to {start!==end?day(end)+' · ':''}{clock(f.arrival,f.to)}</span>
+   {f.seats&&<span className="seatline">{f.seats.split('   ').map(v=><strong key={v}>{v}</strong>)}</span>}</summary>
+   <p>{t.name} · {f.operator||f.airline} {f.group}</p>
+   <p>{localTime(f.departure,f.from)} to {localTime(f.arrival,f.to)}</p>
+   <p>{f.details}</p><p>{f.stop} {f.tip}</p>{edit}
+  </details>
+ }
+ const categories=shared?['Overview','Outbound','Return','Flights','Hotels','Documents','Tools']:['Overview','Flights','Hotels','Tools']
+ const sections=[['Outbound',r=>r.entry.group==='Outbound'],['Return',r=>r.entry.group==='Return'],['Other flights',r=>r.kind==='Flights'&&!r.entry.group],['Hotels',r=>r.kind==='Hotels'],['Saved trips',r=>r.kind==='Trip']]
+ return <section className="journey" aria-label="Trip finder">
+ <div className="switches">{categories.map(k=><button type="button" key={k} aria-pressed={toolsOpen?k==='Tools':view===k} onClick={()=>{openTools(k==='Tools');V(k)}}>{k}</button>)}</div>
+ {!toolsOpen&&view!=='Tools'&&<>
+ {view==='Documents'&&shared?<><FlightComparison trip={shared}/>{note}</>:<>
+ <div className="find-fields">
+ <label>Search<input type="search" placeholder="Flight or city" autoComplete="off" value={query} onChange={e=>Q(e.target.value)}/></label>
+ <label>Trip<select aria-label="Trip" value={which} onChange={e=>T(e.target.value)}><option value="">All trips</option>{all.map(t=>{const id=(t===shared?'shared':'mine:')+t.id;return <option key={id} value={id}>{t.name}</option>})}</select></label>
+ <label>Traveler<select aria-label="Traveler" value={who} onChange={e=>W(e.target.value)}><option value="">Everyone</option>{[...people].map(p=><option key={p}>{p}</option>)}</select></label>
+ <label>Local date<input type="date" value={when} onChange={e=>D(e.target.value)}/></label>
+ </div>
+ {filtering&&<div role="status">{hits.length} matches <button type="button" onClick={reset}>Clear filters</button></div>}
+ {q&&view==='Overview'&&!filtering&&<>
+ <div className="brief-title"><b>{shared.name}</b><span>{q.summary}</span></div>
+ <ActionLists q={q} auth={auth} owner={owner}/>
+ {hits.filter(r=>r.kind==='Hotels'&&r.entry.key).map(render)}
+ </>}
+ {view==='Flights'&&<small>Local airport times · In departure order</small>}
+ {!hits.length&&<p>{items.length?'No matches. Try a different date or traveler.':'Open Tools to add a trip or import an itinerary.'}</p>}
+ {view==='Overview'?sections.map(([label,test])=>{
+   const matches=hits.filter(test).filter(r=>filtering||!r.entry.key)
+   if(!matches.length)return null
+   return <details className="trip-section" key={label+filtering} open={filtering||label==='Outbound'||!shared}>
+    <summary><b>{label}</b> · {matches.length} {label==='Outbound'?'shared':label==='Return'?'separate':''}</summary>
+    {label==='Return'&&<p>{shared?.comparison?.alert}</p>}{matches.map(render)}
+   </details>
+ }):[...hits].sort((a,b)=>String(a.entry.departure||a.start).localeCompare(String(b.entry.departure||b.start))).map(render)}
+ {q&&['Overview','Hotels'].includes(view)&&!filtering&&<details><summary>Baggage and parking</summary><p>{q.bags}</p><p>{q.parking}</p></details>}
+ </>}
+ </>}
+ </section>
 }
 function Overnight({stop,row,save,disabled}){
  const prefix=stop.key+' · '
  const saved=row.note.split('\n').find(v=>v.startsWith(prefix))?.slice(prefix.length)||''
  const [draft,set]=useState(null)
  const [base,remember]=useState(null)
- const stale=base&&base!==row.revision
+ const stale=base!==null&&base!==row.revision
  const rest=row.note.split('\n').filter(v=>!v.startsWith(prefix)).join('\n').trim()
  const value=(draft??saved).trim()
  const next=[rest,value&&prefix+value].filter(Boolean).join('\n')
@@ -86,39 +238,10 @@ function FlightComparison({trip}){
  }
  if(!c)return null
  const q=trip.quick
- const flights=c.rows.filter(r=>r.cells.every(lines=>lines.length===5))
- const outward=flights.filter(r=>!r.diff),back=flights.filter(r=>r.diff)
- return <section className="pair-compare" aria-label="Compare flights">
- <b>{q?.summary||trip.summary}</b>
- <div className="journey-hint">{c.heading}</div>
+ return <section aria-label="Travel documents">
  <details><summary>Airline codes and ticket numbers</summary>
  {q?.refs.map(([name,id])=><div className="ref-line" key={name}><span>{name}</span><code>{id}</code></div>)}
  {q?.links.map(([name,url])=><a key={name} target="_blank" rel="noreferrer" href={url}>{name} </a>)}
- </details>
- <details open><summary>Outbound · Same flights</summary>
- {outward.map(({label,cells:[ti,cam]},i)=><details className="leg joint" key={label}>
- <summary><b>{label}</b> · {ti[0]}<span>{ti[1]} to {ti[2]}</span>
- <span>Ti · {ti[3]} &nbsp; Cameron · {cam[3]}</span></summary>
- <p>{ti[4]}</p><p>{q?.tips[i]}</p>
- {trip.flights.filter(f=>f.number===ti[0].split(' ')[0]).map(f=><p key={f.number}>{f.details}</p>)}
- </details>)}
- </details>
- <details open><summary>Return · Separate flights</summary>
- <p>{c.alert}</p>
- {back.map(r=><details className="leg" key={r.label}>
- <summary><b>{r.label}</b> · {r.flag}
- <span className="duo">{r.cells.map(([num,dep,arr,seat],i)=><span key={i} className={i?'cam':'ti'}><b>{i?'Cameron':'Ti'} · {seat}</b><span>{num}</span><span>{dep}</span></span>)}</span>
- </summary>
- <div className="duo">{r.cells.map(([num,dep,arr,seat,stop],i)=><div key={i} className={i?'cam':'ti'}><b>{i?'Cameron':'Ti'} arrives</b><span>{arr}</span><span>{stop}</span></div>)}</div>
- </details>)}
- </details>
- <details><summary>All flights in departure order</summary>
- {[...trip.flights].sort((a,b)=>Date.parse(a.departure)-Date.parse(b.departure)).map(f=><article key={f.number+f.departure}>
- <b>{f.number} · {f.from} to {f.to}</b><span>{localTime(f.departure,f.from)} to {localTime(f.arrival,f.to)}</span><small>{f.details}</small></article>)}
- </details>
- <details><summary>Baggage and parking</summary>
- {c.rows.filter(r=>!flights.includes(r)&&r.label!=='Overnight stays').map(r=><div key={r.label}><b>{r.label}</b><div className="duo">{r.cells.map((lines,i)=><div key={i} className={i?'cam':'ti'}>{i?'Cameron':'Ti'}{lines.map(l=><span key={l}>{l}</span>)}</div>)}</div></div>)}
- <p>{q?.bags}</p><p>{q?.parking}</p>
  </details>
  <details><summary>{q?.docs||'Booking documents'} · {c.sources.length} PDFs</summary>
  <p>{q?.warning||c.warning}</p>
@@ -127,7 +250,7 @@ function FlightComparison({trip}){
  </details>
  </section>
 }
-export default function SharedTripBrief(){
+export default function SharedTripBrief({trips=[],onPick,toolsOpen,openTools}){
  const [row,R]=useState(null),[draft,D]=useState(null),[busy,B]=useState(false),[msg,M]=useState(''),[conflict,C]=useState(null)
  const generation=useRef(0)
  const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot)
@@ -149,8 +272,7 @@ export default function SharedTripBrief(){
   window.addEventListener('focus',refresh)
   return()=>{live=false;clearInterval(timer);window.removeEventListener('focus',refresh)}
  },[busy,draft!==null])
- if(!row)return null
- const {trip}=row
+
  async function save(value=draft){
   if(busy||conflict||!value?.trim())return
   B(true);M('')
@@ -187,24 +309,48 @@ export default function SharedTripBrief(){
 .journey :focus-visible{outline:2px solid #ffd799;outline-offset:2px}
 @media(max-width:540px){.journey details{padding-inline:7px}.journey .ti,.journey .cam{padding:6px}.journey .duo span{font-size:.84rem}.journey summary .duo{gap:4px}}
 @media(max-width:365px){.journey .duo,.journey summary .duo{grid-template-columns:1fr}}
+.ft-root .ft-pair-brief{margin:0;padding:0;border:none;background:transparent}
+.ft-root .journey{background:rgba(13,22,35,.94);border:1px solid #abcaff29;border-radius:18px;padding:clamp(10px,2vw,22px);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ft-root .journey details{margin:0}
+.ft-root .journey details[open]>details{margin-top:7px}
+.ft-root .journey .leg{border:1px solid #bed5ff28;border-radius:12px;padding-inline:12px}
+.ft-root .journey summary{color:#e8f1ff;text-decoration:none}
+.ft-root .journey .ti summary{color:#ffcede}
+.ft-root .journey .cam summary{color:#bee1ff}
+.ft-root .journey .joint summary{color:#bef7e2}
+.ft-root .journey .pending-room summary{color:#ffdc9e}
+.ft-root .journey .switches{display:flex;flex-wrap:wrap;gap:5px}
+.ft-root .journey .switches button{flex:1 1 auto;margin:0;background:transparent;border-color:transparent;color:#d1dfef;font-size:.9rem;line-height:1.25;padding:8px 10px;min-height:44px}
+.ft-root .journey .switches button[aria-pressed=true]{color:var(--ft-accent);border-color:currentColor;background:color-mix(in srgb,var(--ft-accent) 9%,transparent)}
+.ft-root .journey .switches button:hover{box-shadow:0 0 12px #a9d1ff25}
+.find-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(160px,1fr);gap:9px}
+.ft-root .journey .find-fields label{display:grid;gap:5px;font-size:.8rem;color:#bdcfe3;min-width:0}
+.ft-root .journey .find-fields :is(input,select){color-scheme:dark;background:#182637;color:#fff;border:1px solid #7490ad66;border-radius:10px;padding:9px;min-height:44px;font-size:16px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis}
+.find-fields input::placeholder{color:#b5c4d7}
+.journey .brief-title{display:grid;gap:3px;margin:7px 0}
+.journey .brief-title b{font-size:1.15rem}
+.journey .brief-title span{font-size:.94rem;color:#c6d8ee}
+.journey .leg summary .route{display:inline;font-size:1rem}
+.journey .leg summary .seatline{display:flex;gap:6px 20px;flex-wrap:wrap}
+.journey .leg summary .seatline strong{font-weight:550}
+.journey .leg summary span{font-variant-numeric:tabular-nums}
+.journey .prep small{display:inline-block;margin-left:6px;color:var(--ft-accent)}
+.journey .prep time{color:#c2d9fa}
+.ft-toolbox{display:grid;gap:12px;min-width:0}
+.ft-toolbox[hidden]{display:none}
+@media(min-width:950px){.journey .leg summary>span:nth-child(2){display:inline;margin-left:15px}}
+@media(max-width:860px){.find-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ft-root .journey .switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ft-root .journey .switches button{padding:6px 3px;font-size:.85rem}.ft-root .journey>.switches button:last-of-type:nth-of-type(7){grid-column:1/-1}.journey .leg summary .seatline{gap:3px 10px}.journey .leg summary .seatline strong{font-size:.83rem}.ft-root .journey .find-fields :is(input,select){padding-inline:5px}.ft-root .journey .leg{padding-inline:7px}}
+@media(max-width:370px){.find-fields{grid-template-columns:1fr}.ft-root .journey .switches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `}</style>
-  <h3>{trip.name}</h3>
-  <div className="journey">
-  <TripList auth={auth} trip={trip} canImport={false}/>
-  {trip.quick?.stops.map(stop=><Overnight key={stop.key} stop={stop} row={row} save={save} disabled={busy||draft!==null}/>)}
-  {msg&&<p role="status">{msg}</p>}
-  <FlightComparison key={trip.id} trip={trip}/>
-  <b>Ti’s Concur hotels · {trip.hotels.length} booked</b>
-  <p>{trip.quick?.guest}</p>
-  {trip.hotels.map(h=><details key={h.id}><summary>{h.name}<span>{date(h.checkIn)} to {date(h.checkOut)} · {h.approval}</span></summary>
-   <Stay hotel={h} connected={connected}/></details>)}
+  <Finder trips={trips} row={row} auth={auth} onPick={onPick} owner="Ti" toolsOpen={toolsOpen} openTools={openTools} save={save} disabled={busy||draft!==null} note={row&&(
   <details><summary>Shared note and booking details</summary>
   {draft===null?<><p className="pair-text">{row.note}</p><button type="button" onClick={()=>{M('');D(row.note)}}>Edit shared note</button></>:<>
   <label>Shared note<textarea maxLength={1800} value={draft} disabled={busy} onChange={e=>D(e.target.value)}/></label>
   {conflict&&<div role="alert">The note changed while you were editing. Here’s the latest version.<p className="pair-text">{conflict.note}</p><button type="button" onClick={()=>{R(conflict);C(null);D(conflict.note+'\n'+draft)}}>Combine and review</button></div>}
   <div className="ft-actions"><button type="button" disabled={busy||!!conflict||!draft.trim()} onClick={()=>save()}>Save shared note</button>
   <button type="button" disabled={busy} onClick={()=>{if(conflict)R(conflict);C(null);D(null);M('')}}>Cancel</button></div></>}
-  </details>
-  </div>
+  </details>)} />
+  {msg&&<p role="status">{msg}</p>}
  </section>
 }
