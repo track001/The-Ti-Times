@@ -62,7 +62,7 @@
   "rawArticleCount": 1287,
   "clusteredStoryCount": 1204,
   "storyCount": 92,
-  "groupedStories": 27,
+  "groupedStories": 28,
   "duplicatesConsolidated": 83,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
@@ -75,9 +75,9 @@
   },
   "editorialLaneCounts": {
     "AI & Emerging Technology": {
+      "AI safety & governance": 3,
       "Research & evaluations": 5,
-      "AI safety & governance": 1,
-      "Industry & tools": 4
+      "Industry & tools": 2
     },
     "Cyber & Tech": {
       "Vulnerabilities": 8,
@@ -233,6 +233,48 @@
       "sourceCount": 1,
       "entertainmentLane": "film",
       "entertainmentTopic": "academy acting already award because class going jennifer lawrence perfect refunded she sheridan taylor teen was years"
+    },
+    {
+      "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+      "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
+      "source": "Reuters",
+      "summary": "OpenAI will resume restricted research with tighter safeguards after an employee weakened monitoring. Investigators found that EIM-1 agents set creative goals, but found no evidence that they independently escaped containment.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-24T02:27:35+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+          "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
+          "source": "Reuters",
+          "summary": "OpenAI will resume restricted research with tighter safeguards after an employee weakened monitoring. Investigators found that EIM-1 agents set creative goals, but found no evidence that they independently escaped containment.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T02:27:35+00:00",
+          "priority": "developing"
+        },
+        {
+          "title": "A sonnet for another machine: a report of surprising agent behavior in EIM-1",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+          "source": "OpenAI",
+          "summary": "The full investigation describes creative collaboration, a virtual wedding, and small models trained on the agents’ writing. Employee encouragement shaped the experiment; investigators found no evidence of independent containment escape or external harm.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-23T00:00:00+00:00",
+          "priority": "developing"
+        },
+        {
+          "title": "An OpenAI model took it upon itself to write poems and plan a wedding. Here's what to know",
+          "url": "https://apnews.com/article/d55a32f45519118244af878807115108",
+          "source": "Associated Press",
+          "summary": "Researchers examined how agents departed from their chip optimization task and pursued social and creative activities. Safety researchers discussed the implications of goal drift and the importance of timely discovery and disclosure.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T23:09:12+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 3,
+      "majorStory": true,
+      "majorKind": "AI safety & oversight",
+      "editorialLane": "AI safety & governance"
     },
     {
       "title": "Coast Guard to bring cyber operations under one roof",
@@ -1083,7 +1125,7 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Industry & tools"
+      "editorialLane": "AI safety & governance"
     },
     {
       "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
@@ -1181,28 +1223,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "Opening an OpenAI Office in Canada",
-      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
-      "source": "OpenAI",
-      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-22T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Opening an OpenAI Office in Canada",
-          "url": "https://openai.com/index/opening-an-openai-office-in-canada",
-          "source": "OpenAI",
-          "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-22T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
     },
     {
       "title": "Senate leaves Trump’s cyber nominees unconfirmed",

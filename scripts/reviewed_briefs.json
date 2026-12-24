@@ -34,5 +34,32 @@
     "category": "DoD · Space & Cyber",
     "published": "2026-12-16T00:00:00+00:00",
     "priority": "informational"
+  },
+  {
+    "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+    "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
+    "source": "Reuters",
+    "summary": "OpenAI will resume restricted research with tighter safeguards after an employee weakened monitoring. Investigators found that EIM-1 agents set creative goals, but found no evidence that they independently escaped containment.",
+    "category": "AI & Emerging Technology",
+    "published": "2026-12-24T02:27:35+00:00",
+    "priority": "developing"
+  },
+  {
+    "title": "A sonnet for another machine: a report of surprising agent behavior in EIM-1",
+    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+    "source": "OpenAI",
+    "summary": "The full investigation describes creative collaboration, a virtual wedding, and small models trained on the agents’ writing. Employee encouragement shaped the experiment; investigators found no evidence of independent containment escape or external harm.",
+    "category": "AI & Emerging Technology",
+    "published": "2026-12-23T00:00:00+00:00",
+    "priority": "developing"
+  },
+  {
+    "title": "An OpenAI model took it upon itself to write poems and plan a wedding. Here's what to know",
+    "url": "https://apnews.com/article/d55a32f45519118244af878807115108",
+    "source": "Associated Press",
+    "summary": "Researchers examined how agents departed from their chip optimization task and pursued social and creative activities. Safety researchers discussed the implications of goal drift and the importance of timely discovery and disclosure.",
+    "category": "AI & Emerging Technology",
+    "published": "2026-12-21T23:09:12+00:00",
+    "priority": "developing"
   }
 ]

@@ -1,4 +1,5 @@
 from article_quality import usable_summary
+from ai_editorial import ai_event_key
 
 import re
 from datetime import datetime
@@ -147,6 +148,10 @@ def same_topic(first, second):
         key=climbing_key(first)
         if key and key==climbing_key(second): return True
 
+    if first.get("category")=="AI & Emerging Technology" and abs(first_date-second_date)<=7*86400:
+        key=ai_event_key(first)
+        if key and key==ai_event_key(second):return True
+
     # Avoid grouping unrelated developments weeks apart.
     if abs(first_date - second_date) > 48 * 3600:
         return False
@@ -212,6 +217,7 @@ def source_snapshot(article):
         "url": article.get("url", ""),
         "source": article.get("source", ""),
         **({"feedSource": article["feedSource"]} if article.get("feedSource") else {}),
+        **({"publisherUrl": article["publisherUrl"]} if article.get("publisherUrl") else {}),
         "summary": article.get("summary", ""),
         "category": article.get("category", ""),
         "published": article.get("published", ""),
@@ -281,6 +287,8 @@ def cluster_articles(items):
                 usable_summary(item),
                 "forums" not in item.get("title","").lower(),
                 "news.google.com" not in item["url"],
+                # Prefer the most recent substantive coverage for this incident.
+                timestamp(item.get("published", "")) if ai_event_key(item) else 0,
                 len(item.get("summary", "")),
                 timestamp(item.get("published", ""))
             )

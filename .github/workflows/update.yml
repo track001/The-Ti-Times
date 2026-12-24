@@ -12,6 +12,8 @@ on:
       - 'scripts/update_feed.py'
       - 'scripts/perspectives.py'
       - 'scripts/briefing_editorial.py'
+      - 'scripts/ai_editorial.py'
+      - 'tests/test_ai_editorial.py'
       - 'tests/test_briefing_editorial.py'
       - 'scripts/edition_runs.py'
       - 'scripts/neurodiversity_research.py'

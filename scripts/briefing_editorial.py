@@ -7,6 +7,7 @@ from article_quality import usable_summary, trusted_url
 from defense_briefing import select_defense
 from entertainment_tools import select_entertainment
 from story_tools import tokens, cve_ids
+from ai_editorial import major_evidence
 
 LIMITS = {"Cyber & Tech":24,"Climbing":24,"DoD · Space & Cyber":10,"AI & Emerging Technology":10,"Space & Aviation":10,"Finance":10,"Entertainment":10}
 NOISE = re.compile(r"\b(climbing jobs weekly|job boards?|job listings?|job postings?|now hiring|is hiring|apply now|help wanted|climb insider|sponsored|advertorial|discount|coupon|best deals|best gloves|buy now|pre.order|product review|gift guide|patch notes|hotfix|changelog|minor update|maintenance update|driver update|on this day in space|calorie diet|extreme diet|termination of enforcement action|enforcement actions? with|former employee|photo gallery|rumou?rs?|conference registration|webinar registration|platinum status|preferred supplier|suppliers say|launch(?:es|ed)? .* live updates)\b",re.I)
@@ -27,7 +28,7 @@ LANES = {
  ],
  "AI & Emerging Technology": [
    ("Research & evaluations", r"\b(benchmark[s]?|evaluation[s]?|inference|reasoning|architecture|neural|machine learning|multimodal|language model|llm[s]?|diffusion|model[s]?|agent[s]?|agentic|deep learning|research|training)\b",5),
-   ("AI safety & governance", r"\b(ai safety|prompt injection|ai security|ai governance|ai regulation|ai risk|human oversight|red.team|model security|ai vulnerability|ai platform|exploited|reliability|privacy)\b",3),
+   ("AI safety & governance", r"\b(ai safety|prompt injection|ai security|ai governance|ai regulation|ai risk|human oversight|red.team|model security|ai vulnerability|ai platform|exploited|reliability|privacy|goal drift|misalignment|agent behavior|agent behaviour|containment|safety cases?|virtual (?:group )?wedding)\b",3),
    ("Industry & tools", r"\b(openai|anthropic|claude|gemini|gpt|deepmind|hugging face|ai|artificial intelligence|open.weight|open.source|copilot|compute|robotics|accelerator[s]?)\b",2),
  ],
  "Space & Aviation": [
@@ -110,7 +111,8 @@ def choose(items,category,now,limit=None):
     for a in items:
         title=str(a.get("title",""))
         date=stamp(a)
-        if not date or not title or not a.get("url") or NOISE.search(title) or not evidence(a):continue
+        major,corroboration=major_evidence(a) if category=="AI & Emerging Technology" else ("",0)
+        if not date or not title or not a.get("url") or NOISE.search(title) or not (evidence(a) or major):continue
         age=(now-date).total_seconds()/86400
         window=90 if category=="Climbing" and SETTING.search(title) else 30 if category in ("Finance","Climbing","DoD · Space & Cyber") else 21
         if category=="Entertainment":window=14
@@ -119,22 +121,31 @@ def choose(items,category,now,limit=None):
             admitted.append(a);continue
         summary=a.get("summary","") if usable_summary(a) else ""
         lane,title_match=lane_for(category,title,summary)
+        if major:
+            lane="AI safety & governance" if major!="Major model & industry news" else "Industry & tools"
+            title_match=True
         if not lane or (not title_match and not summary):continue
         # Generic gym-opening and industry promotions are not useful by
         # themselves; include meaningful access, education, or setting context.
         if category=="Climbing" and lane=="Coaching & culture" and re.search(r"\b(opening|opens?|rebrand|business analyst|market analysis|pizza|platinum status|podcast)\b",title,re.I) and not re.search(r"\b(coaching|training|safety|access|routesetting|first.time)\b",title,re.I):continue
         if category=="Finance" and re.search(r"\b(enforcement|individual employee|bank application|approval of application|bank merger|cease and desist|sec charges|sec settles)\b",title,re.I):continue
         if category=="Climbing" and re.search(r"\b(my journey|climber.s guide|mountaineer survives)\b",title,re.I):continue
-        if category=="AI & Emerging Technology" and not re.search(r"\b(ai|artificial intelligence|llm|language model|gpt|agentic|agent[s]?|machine learning|inference|qwen\w*|deep learning|neural|model[s]?|openai|anthropic|gemini|claude|multimodal)\b",title,re.I):continue
+        if category=="AI & Emerging Technology" and not major and not re.search(r"\b(ai|artificial intelligence|llm|language model|gpt|agentic|agent[s]?|machine learning|inference|qwen\w*|deep learning|neural|model[s]?|openai|anthropic|gemini|claude|multimodal)\b",title,re.I):continue
         research="arxiv" in str(a.get("source","")).lower()
         score=(6 if title_match else 2)+(3 if summary else 0)+(2 if direct(a) else 0)+(4 if URGENT.search(title) else 0)+(1 if age<=7 else 0)
+        # Major coverage stays eligible for seven days, then returns to ordinary ranking.
+        if major and age<=7:
+            score+=18+corroboration*2+(4 if major=="AI safety & oversight" else 0)
+            a={**a,"majorStory":True,"majorKind":major}
+        else:
+            a={k:v for k,v in a.items() if k not in ("majorStory","majorKind")}
         admitted.append((score,date,lane,research,a))
     if category=="DoD · Space & Cyber":return select_defense(admitted,now,limit=limit)
     if category=="Entertainment":return select_entertainment(admitted,limit=limit,now=now)
     ranked=sorted(admitted,key=lambda r:(r[0],r[1]),reverse=True)
     selected=[]; counts=Counter(); sources=Counter(); papers=0
     targets={name:target for name,_,target in COMPILED[category]}
-    def add(r,spill=False):
+    def add(r,spill=False,featured=False):
         nonlocal papers
         _,_,lane,research,a=r
         source=str(a.get("source","")).lower()
@@ -142,9 +153,13 @@ def choose(items,category,now,limit=None):
         if research and papers>=3:return False
         if sources[source]>= (9 if category in ("Cyber & Tech","Climbing") else 5):return False
         if counts[lane]>=targets[lane]+(3 if spill else 0):return False
+        if not featured:a={k:v for k,v in a.items() if k not in ("majorStory","majorKind")}
         selected.append({**a,"editorialLane":lane})
         counts[lane]+=1;sources[source]+=1;papers+=int(research)
         return True
+    # Reserve up to two headline slots, not additional cards; then balance the rest.
+    if category=="AI & Emerging Technology":
+        for r in [r for r in ranked if r[4].get("majorStory")][:2]:add(r,featured=True)
     # Reserve a variety of topics before admitting qualified overflow.
     for lane in targets:
         for r in ranked:

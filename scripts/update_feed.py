@@ -241,6 +241,10 @@ DISCOVERY_FEEDS = [
     ("Hold innovation", "Climbing", google_news_feed("(\"climbing holds\" OR \"hold shaping\" OR \"climbing macros\" OR \"climbing volumes\") (polyurethane OR fiberglass OR polyester OR recycled OR texture OR \"new shapes\" OR launch OR design) when:180d")),
     ("Hold brands", "Climbing", google_news_feed("(\"Secret Holds\" OR \"Flat Holds\" OR \"Crux Forged\" OR \"Escape Climbing\" OR \"Kilter Grips\" OR \"ArtLine\" OR \"Cheeta Holds\" OR \"Teknik Handholds\" OR \"Flathold\" OR \"Rock Candy Holds\") (holds OR routesetting OR shapes OR macros) when:180d")),
     ("Routesetting news", "Climbing", google_news_feed("(routesetting OR \"route setting\" OR routesetter OR \"hold shaping\" OR \"climbing holds\") (clinic OR technique OR competition OR design OR safety OR interview OR workshop) -hiring -jobs when:90d")),
+    ("AI major headlines", "AI & Emerging Technology", google_news_feed('(site:reuters.com OR site:apnews.com OR site:npr.org OR site:nytimes.com OR site:bbc.com OR site:cnbc.com OR site:washingtonpost.com OR site:abcnews.com OR site:cbsnews.com) (AI OR OpenAI OR Anthropic OR DeepMind OR ChatGPT) when:7d')),
+    ("AI agent incidents and oversight", "AI & Emerging Technology", google_news_feed('(AI OR OpenAI OR Anthropic OR DeepMind OR "language model") ("goal drift" OR "unexpected behavior" OR "safety incident" OR "security incident" OR misalignment OR "agent behavior" OR containment OR "investigation" OR "shutdown") when:14d')),
+    ("AI primary safety disclosures", "AI & Emerging Technology", google_news_feed('(site:openai.com OR site:anthropic.com OR site:deepmind.google OR site:nist.gov OR site:aisi.gov.uk) (agent OR model) (incident OR misalignment OR oversight OR containment OR "safety report" OR "safety case" OR "goal drift") when:14d')),
+    ("AI public policy and releases", "AI & Emerging Technology", google_news_feed('(AI OR OpenAI OR Anthropic OR Gemini OR ChatGPT) (regulation OR law OR ruling OR investigation OR "new model" OR "flagship model" OR outage) (site:reuters.com OR site:apnews.com OR site:bbc.com OR site:technologyreview.com OR site:arstechnica.com OR site:theverge.com) when:7d')),
     ("AI Breakthroughs", "AI & Emerging Technology", google_news_feed("(site:openai.com OR site:anthropic.com OR site:deepmind.google OR site:ai.meta.com OR site:mistral.ai OR site:arxiv.org) (AI OR model OR reasoning OR multimodal) (release OR research OR benchmark OR capability) when:30d")),
     ("AI Risks & alerts", "AI & Emerging Technology", google_news_feed("(site:cisa.gov OR site:nist.gov OR site:owasp.org OR site:aisi.gov.uk OR site:anthropic.com) (AI OR LLM) (vulnerability OR prompt injection OR safety OR advisory OR evaluation) when:30d")),
     ("Cyber specialist reporting", "Cyber & Tech", google_news_feed("(site:securityweek.com OR site:darkreading.com OR site:therecord.media) (cybersecurity OR vulnerability OR malware OR breach OR encryption OR NIST OR privacy) when:21d")),
@@ -623,7 +627,8 @@ def collect_feed(feed):
                     "url": item.findtext("link"),
                     "summary": item.findtext("description"),
                     "published": item.findtext("pubDate") or item.findtext("{http://purl.org/dc/elements/1.1/}date"),
-                    "source": item.findtext("source")
+                    "source": item.findtext("source"),
+                    "publisherUrl": item.find("source").get("url", "") if item.find("source") is not None else ""
                 })
 
         else:
@@ -709,7 +714,8 @@ def collect_feed(feed):
                 "url": canonical_url(link),
                 "summary": summary,
                 "source": publisher,
-                **({"feedSource": source} if category == "Entertainment" else {}),
+                **({"feedSource": source} if category in ("Entertainment", "AI & Emerging Technology") else {}),
+                **({"publisherUrl": entry["publisherUrl"]} if category == "AI & Emerging Technology" and entry.get("publisherUrl") else {}),
                 "category": category,
                 "published": published.isoformat(),
                 "priority": priority_for(
