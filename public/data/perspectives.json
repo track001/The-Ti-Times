@@ -1,17 +1,37 @@
 {
   "byUrl": {
-    "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/": [
+    "http://arxiv.org/abs/2612.39325v1": [
       {
-        "author": "Matthew Gault",
-        "published": "2026-12-18T14:41:11+00:00",
-        "source": "404 Media",
-        "subject": "Data centers",
-        "subtitle": "Citizens turned out wearing Santa hats in Spartanburg to demand the county council stop three data canter projects.",
-        "title": "South Carolina County Bypasses Moratorium, Approves 3 New Data Centers",
-        "url": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/"
+        "author": "Latent.Space",
+        "published": "2026-12-17T02:22:56+00:00",
+        "source": "Latent Space",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+        "url": "https://latent.space/p/dyno/"
       }
     ],
-    "https://arxiv.org/abs/2612.35695": [
+    "http://arxiv.org/abs/2612.39579v1": [
+      {
+        "author": "Latent.Space",
+        "published": "2026-12-17T02:22:56+00:00",
+        "source": "Latent Space",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+        "url": "https://latent.space/p/dyno/"
+      },
+      {
+        "author": "Sven Sauleau",
+        "published": "2026-12-11T14:00:00+00:00",
+        "source": "Cloudflare Blog",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+        "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+      }
+    ],
+    "https://arxiv.org/abs/2612.37838": [
       {
         "author": "Latent.Space",
         "published": "2026-12-15T21:51:03+00:00",
@@ -33,22 +53,22 @@
     ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
-        "author": "Belle Kwan",
-        "published": "2026-12-23T16:12:36+00:00",
+        "author": "Deepak Gupta",
+        "published": "2026-12-24T04:30:00+00:00",
         "source": "Security Boulevard",
         "subject": "AI agents",
         "subtitle": "",
-        "title": "Black October Proved Agentic AI Security Isn’t Just About Attackers",
-        "url": "https://securityboulevard.com/2026/12/black-october-proved-agentic-ai-security-isnt-just-about-attackers/"
+        "title": "When AI Agents Talk to Each Other: 6 Real Cases and the Identity Fix",
+        "url": "https://securityboulevard.com/2026/12/when-ai-agents-talk-to-each-other-6-real-cases-and-the-identity-fix/"
       },
       {
         "author": "",
-        "published": "2026-12-23T02:11:00+00:00",
+        "published": "2026-12-24T00:32:02+00:00",
         "source": "CSO",
         "subject": "AI agents",
         "subtitle": "",
-        "title": "Your AI coding agent’s next skill could be a malware delivery system",
-        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
+        "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
+        "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -250,6 +270,17 @@
     ],
     "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS": [
       {
+        "author": "Jai Vijayan",
+        "published": "2026-12-10T16:33:02+00:00",
+        "source": "Dark Reading",
+        "subject": "Ransomware",
+        "subtitle": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.",
+        "title": "Emperador Ransomware Attack Spills From One Company to Another",
+        "url": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another"
+      }
+    ],
+    "https://therecord.media/omaha-cyberattack-ransomware-nebraska": [
+      {
         "author": "Nate Nelson",
         "published": "2026-12-11T21:13:30+00:00",
         "source": "Dark Reading",
@@ -292,22 +323,13 @@
     ],
     "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/": [
       {
-        "author": "",
-        "published": "2026-12-18T19:55:35+00:00",
-        "source": "CSO",
-        "subject": "VMware",
-        "subtitle": "",
-        "title": "Critical VMware vulnerabilities allow code execution on the host",
-        "url": "https://www.csoonline.com/article/4263252/broadcom-issues-advisories-about-four-critical-vmware-vulnerabilities.html"
-      },
-      {
-        "author": "Jai Vijayan",
-        "published": "2026-12-10T16:33:02+00:00",
+        "author": "Nate Nelson",
+        "published": "2026-12-11T21:13:30+00:00",
         "source": "Dark Reading",
         "subject": "Ransomware",
-        "subtitle": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.",
-        "title": "Emperador Ransomware Attack Spills From One Company to Another",
-        "url": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another"
+        "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
+        "title": "International Police Take Down Chaos Ransomware, Arrest 4",
+        "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
       }
     ],
     "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/": [
@@ -418,13 +440,13 @@
         "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/"
       },
       {
-        "author": "Eric Berger",
-        "published": "2026-12-14T20:12:41+00:00",
-        "source": "Ars Technica Space",
+        "author": "Justin Davenport",
+        "published": "2026-12-22T05:26:53+00:00",
+        "source": "NASASpaceflight",
         "subject": "International Space Station",
-        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
-        "title": "The looming shortage of astronaut transportation is no longer theoretical",
-        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
+        "subtitle": "",
+        "title": "International Space Station down to one coolant loop after failure",
+        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
       }
     ],
     "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/": [

@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-23T19:30:44.926317+00:00",
+  "generatedAt": "2026-12-24T07:13:26.683827+00:00",
   "items": [
+    {
+      "game": "Fortnite",
+      "title": "The Lord of the Rings headed to Fortnite in New Year's event",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1zdlpzcjJBbHp1d3NDUkYyQ1ZVYXZ6RU12T3FXTGdwbEdTM3dfa2tIZ3lnWXhjRF9RbEIwWXFZWlQ2aUhpclA1VnRqNG4xbE5FWTRWX0N6b2VFSDI0SHRKUFVwNndZSzJrdzhQckcxWW1pb1NrODJBcTZFMVhtMGc?oc=5",
+      "published": "2026-12-23",
+      "source": "Polygon.com",
+      "official": false
+    },
     {
       "game": "Fortnite",
       "title": "Fortnite Smiling Friends Skins Revealed – Release Date and Pricing",
@@ -67,14 +75,6 @@
       "summary": "Winterfest runs through January 8, with daily cabin gifts, a snowy map, and seasonal cosmetics."
     },
     {
-      "game": "Fortnite",
-      "title": "Fortnite Winterfest 2026 Patch Notes – Everything New in Update 44.10",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOY0pkRWNGR2NfVUk4XzVVYXg3S1JCb2FUdEs4M3RSeDJsX0JjVzNjZEV0T3pIanIxU2VZTmpoV0ZEQ2xXOWJEaUdwR2d1RVQ3NjE2S0lxYkozUmN2UzdzU3otcEdEY2U2c29CVGJUQWhXalVicHNGTkJoS2d5Y2xMSF9hN3pUNGNGeWpGLS0ySks0a25zczRKMVJHTjUzbmdjX0E?oc=5",
-      "published": "2026-12-17",
-      "source": "VICE",
-      "official": false
-    },
-    {
       "game": "Roblox",
       "title": "Roblox Giftsplosion Event: Dates, Free Items and Gifts",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWVdxT2RBLVBqQzJhN2RRcThDaHRHSzloM09Rd2RvSFd3bElZX1M1V0ZvWFVRQnJ1ZmlBVERTcnZHTGtibENicFk5XzBpbkdXSDR3Z05FM0xHUFVsVmdfZE9QRDJEZGEzWGo1SS01a29ScXM0Z3FCQTJoSzdvaEs2SVBfREpjTWRvR0xVLWZsZ1NZcGs1QnYwUVJtWWZMMVJBcEhVZGRlTWI?oc=5",
@@ -92,18 +92,18 @@
     },
     {
       "game": "GTA VI",
-      "title": "GTA 6 DLC: 5 Reasons Why Rockstar Needs A Story Expansion",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1aTWwyMlhYS0EwMnYzQS1ibUVTWUFvdFdPUG5JcDN0TGJHUDFuN01UeDFlOTVnUnV1R0dleEVMX2pXQjlpSmpjM0pWX2Y4dzV0QWY3anBKUWVtVktUSlpjWHlsenBVWGZOOTlsY3BlVXpTTzdxQTI2TEFlRQ?oc=5",
-      "published": "2026-12-16",
-      "source": "SVG",
-      "official": false
-    },
-    {
-      "game": "GTA VI",
       "title": "Will GTA 6 Get Story DLC? Here's What Rockstar Said",
       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPWnBrd05IS3pGNTFTaVA4bVBoa3l6VW5UVGktZ2p0dG5mZU5OZEwxcE9IcDh0QjZoS2FOQWhMeXI3NS1QUmpmRUZrM1ZsRmFIQV9GNGZocjY2Y0lHV3IyRDNpblllWTRxSHVYeVJXZmpMTnQxQkNtRUpURDh4Yk1RSDJVNjhpQnlldWpmb0lObTBQV0VJTnIycHdTMDFNOHQ5SVFSM05oOFhwbGFXYmVfTUV5ZWJQeEVNT1lyUU9rTWJjUjQ3Tk9nYmdkYXBGcThpbHJSZFpsR2NuOU9sTEtvLXFnT0Q?oc=5",
       "published": "2026-12-16",
       "source": "Forbes",
+      "official": false
+    },
+    {
+      "game": "GTA VI",
+      "title": "GTA 6 DLC: 5 Reasons Why Rockstar Needs A Story Expansion",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1aTWwyMlhYS0EwMnYzQS1ibUVTWUFvdFdPUG5JcDN0TGJHUDFuN01UeDFlOTVnUnV1R0dleEVMX2pXQjlpSmpjM0pWX2Y4dzV0QWY3anBKUWVtVktUSlpjWHlsenBVWGZOOTlsY3BlVXpTTzdxQTI2TEFlRQ?oc=5",
+      "published": "2026-12-15",
+      "source": "SVG",
       "official": false
     },
     {

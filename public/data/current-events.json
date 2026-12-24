@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-23T19:30:46.228397+00:00",
+  "updated": "2026-12-24T07:13:27.861104+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -14,40 +14,32 @@
     },
     {
       "region": "United States",
-      "kind": "policy",
-      "title": "What we know about the deal to sell a historic property near the White House to Trump's foundation",
-      "summary": "The Trump administration's sale of Red Cross headquarters to his library foundation has raised concerns.",
+      "kind": "diplomacy",
+      "title": "US-China trade truce extended by six months",
+      "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
       "source": "BBC",
-      "published": "2026-12-23T18:47:59+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/c50mm0gknjn0o?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump announces sale of Red Cross HQ in Washington to his presidential library foundation",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-23T07:59:34+00:00"
-        }
-      ]
+      "published": "2026-12-24T04:50:47+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+      "responses": []
     },
     {
       "region": "Europe",
       "kind": "diplomacy",
-      "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-      "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+      "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+      "summary": "Ukrainians are hoping the first nationwide truce since the spring will bring some relief at the end of another year of war.",
       "source": "BBC",
-      "published": "2026-12-23T18:43:15+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-24T07:09:37+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
           "label": "Reported position",
-          "title": "Russian shelling kills two in Ukraine's Zaporizhzhia, governor says",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQNTk3R3pUdXZkQnplSWlpdzloU2FOc1luVW03TFFVYzhDVlpCRjNhQmhpSE5LZzlDQWMtMFBhRWluM0NXV2hvNDhqbll3Y2U4aGZrYVJwQjJfRzdRYTZTLXJUaXpCUHZXS1I5Q0p4QXIzZnMxZE5DTkwxdnBEejZndjhuU0NOYWcxSWxDcG1uTXBQblJ4Wkw3Z2xkX25IYUMtUTd3ZDRqUQ?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-19T21:33:43+00:00"
+          "title": "Myanmar’s military-backed leader announces 36-hour unilateral ceasefire for Christmas",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbV95S2ZZWlZwVmxQSEIwT2J2Q0JkTnJJTWxSa2NHRlQ4UnRsU2hJSDhxdnZPUzRsTnRxZnZOdHVZdGc2SnNmeVl0bnZ5YWNxSklBbjM2N29uR1U4bXVZYU5YRzBsTnZ0MjEyb2ctNFNqazc5SWNtWTdVTF9iWGlwVDkwYkpGQ1FIbVFBclJyZFlyMDk3cFl1WlJJSDhWZw?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-23T16:16:00+00:00"
         }
       ]
     }
   ],
-  "attemptedAt": "2026-12-23T19:30:46.228397+00:00"
+  "attemptedAt": "2026-12-24T07:13:27.861104+00:00"
 }

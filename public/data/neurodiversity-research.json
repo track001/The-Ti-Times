@@ -1,7 +1,15 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "status": "verified",
   "items": [
+    {
+      "id": "43231085",
+      "title": "Repetitive Behaviors, Inattention, and Living \"In One's Own World\": Distinguishing Autism Symptoms From a Proposed Daydreaming Condition.",
+      "date": "2026-12-23",
+      "journal": "Autism : the international journal of research and practice",
+      "type": "Journal Article",
+      "topic": "Women & autism/ADHD"
+    },
     {
       "id": "43226039",
       "title": "Borderline Personality Traits and Related Clinical Features in Patients with Mood Disorders and Controls.",
@@ -35,20 +43,20 @@
       "topic": "Women & autism/ADHD"
     },
     {
-      "id": "43209664",
-      "title": "Motor impairments and clinical characteristics in Brazilian individuals with autism spectrum disorder: a cross-sectional study.",
-      "date": "2026-12-18",
-      "journal": "Revista paulista de pediatria : orgao oficial da Sociedade de Pediatria de Sao Paulo",
-      "type": "research-article, Journal Article",
-      "topic": "Women & autism/ADHD"
-    },
-    {
       "id": "43223011",
       "title": "Latent profile analysis of psychosis symptoms and ADHD and autistic traits in first-episode psychosis.",
       "date": "2026-12-18",
       "journal": "Psychiatry research",
       "type": "Journal Article",
       "topic": "ADHD & autism"
+    },
+    {
+      "id": "43209664",
+      "title": "Motor impairments and clinical characteristics in Brazilian individuals with autism spectrum disorder: a cross-sectional study.",
+      "date": "2026-12-18",
+      "journal": "Revista paulista de pediatria : orgao oficial da Sociedade de Pediatria de Sao Paulo",
+      "type": "research-article, Journal Article",
+      "topic": "Women & autism/ADHD"
     },
     {
       "id": "43197124",
@@ -71,7 +79,7 @@
       "title": "Dimensions of Emotional Dysregulation in Adult Women With ADHD.",
       "date": "2026-12-15",
       "journal": "Actas espanolas de psiquiatria",
-      "type": "IM, Journal Article",
+      "type": "Journal Article",
       "topic": "Masking & everyday life"
     },
     {
@@ -89,15 +97,6 @@
       "journal": "Autism in adulthood",
       "type": "Journal Article",
       "topic": "Masking & everyday life"
-    },
-    {
-      "id": "43162152",
-      "title": "ADHD masking: foundational research questions to inform clinical practice",
-      "date": "2026-12-10",
-      "journal": "British Journal of Psychiatry",
-      "type": "Editorial",
-      "topic": "ADHD & masking",
-      "note": "A discussion of questions that research on ADHD masking needs to address, rather than a new clinical trial."
     }
   ]
 }

@@ -42,25 +42,32 @@
       "run": 1,
       "scheduledAt": "2026-12-23T13:00:00+00:00",
       "completedAt": "2026-12-23T19:30:43.700340+00:00"
+    },
+    {
+      "day": "2026-12-23",
+      "run": 2,
+      "scheduledAt": "2026-12-24T01:00:00+00:00",
+      "completedAt": "2026-12-24T07:13:09.392772+00:00"
     }
   ],
-  "generatedAt": "2026-12-23T19:30:43.700340+00:00",
-  "collectionStartedAt": "2026-12-23T19:30:27.845502+00:00",
-  "latestArticleAt": "2026-12-23T18:33:14+00:00",
-  "successfulSources": 89,
+  "generatedAt": "2026-12-24T07:13:09.392772+00:00",
+  "collectionStartedAt": "2026-12-24T07:12:53.582957+00:00",
+  "latestArticleAt": "2026-12-24T05:48:28+00:00",
+  "successfulSources": 88,
   "totalSources": 90,
   "failedSources": [
+    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1291,
-  "clusteredStoryCount": 1212,
-  "storyCount": 91,
-  "groupedStories": 29,
-  "duplicatesConsolidated": 79,
+  "rawArticleCount": 1287,
+  "clusteredStoryCount": 1204,
+  "storyCount": 92,
+  "groupedStories": 27,
+  "duplicatesConsolidated": 83,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
-    "DoD · Space & Cyber": 9,
+    "DoD · Space & Cyber": 10,
     "Space & Aviation": 10,
     "Climbing": 18,
     "Entertainment": 10,
@@ -79,7 +86,7 @@
       "Computing & systems": 5
     },
     "DoD · Space & Cyber": {
-      "General": 9
+      "General": 10
     },
     "Space & Aviation": {
       "Missions & launches": 5,
@@ -115,26 +122,306 @@
   "retentionDays": 30,
   "items": [
     {
-      "title": "W3C resets all account passwords after hackers breach its systems",
-      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-      "source": "BleepingComputer",
-      "summary": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]",
+      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "source": "The Hacker News",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known…",
       "category": "Cyber & Tech",
-      "published": "2026-12-23T18:33:14+00:00",
+      "published": "2026-12-24T05:48:28+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+          "source": "The Hacker News",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-24T05:48:28+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "(Why) Are AI Models Dishonest?",
+      "url": "https://arxiv.org/abs/2612.37768",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.37768v1 Announce Type: new Abstract: Large language models may generate \"dishonest\" claims that contradict their internal beliefs when pressured to do so. Prior work attributes…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-24T05:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "W3C resets all account passwords after hackers breach its systems",
-          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-          "source": "BleepingComputer",
-          "summary": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]",
+          "title": "(Why) Are AI Models Dishonest?",
+          "url": "https://arxiv.org/abs/2612.37768",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.37768v1 Announce Type: new Abstract: Large language models may generate \"dishonest\" claims that contradict their internal beliefs when pressured to do so. Prior work attributes…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+      "url": "https://arxiv.org/abs/2612.37838",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-24T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+          "url": "https://arxiv.org/abs/2612.37838",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+      "url": "https://arxiv.org/abs/2612.37840",
+      "source": "arXiv · AI",
+      "summary": "arXiv:2612.37840v1 Announce Type: new Abstract: Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-24T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+          "url": "https://arxiv.org/abs/2612.37840",
+          "source": "arXiv · AI",
+          "summary": "arXiv:2612.37840v1 Announce Type: new Abstract: Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
+      "url": "https://variety.com/2026/film/news/taylor-sheridan-jennifer-lawrence-acting-lesson-perfect-1236984143/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Before Taylor Sheridan created the megahit TV series “Yellowstone,” the writer-producer worked as an acting coach in Los Angeles. One of his clients was then-17-year-old…",
+      "category": "Entertainment",
+      "published": "2026-12-24T03:51:12+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
+          "url": "https://variety.com/2026/film/news/taylor-sheridan-jennifer-lawrence-acting-lesson-perfect-1236984143/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Before Taylor Sheridan created the megahit TV series “Yellowstone,” the writer-producer worked as an acting coach in Los Angeles. One of his clients was then-17-year-old…",
+          "category": "Entertainment",
+          "published": "2026-12-24T03:51:12+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "academy acting already award because class going jennifer lawrence perfect refunded she sheridan taylor teen was years"
+    },
+    {
+      "title": "Coast Guard to bring cyber operations under one roof",
+      "url": "https://federalnewsnetwork.com/facilities-construction/2026/12/coast-guard-to-bring-cyber-operations-under-one-roof/",
+      "source": "Federal News Network",
+      "summary": "The service is turning a 120,000-square-foot building into a secure facility for its Cyber Command.",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-23T22:59:18+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Coast Guard to bring cyber operations under one roof",
+          "url": "https://federalnewsnetwork.com/facilities-construction/2026/12/coast-guard-to-bring-cyber-operations-under-one-roof/",
+          "source": "Federal News Network",
+          "summary": "The service is turning a 120,000-square-foot building into a secure facility for its Cyber Command.",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-23T22:59:18+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "At the tactical edge, zero trust protects the data that drives the mission",
+      "url": "https://federalnewsnetwork.com/commentary/2026/12/at-the-tactical-edge-zero-trust-protects-the-data-that-drives-the-mission/",
+      "source": "Federal News Network",
+      "summary": "As military operations become more distributed, data-driven and AI-enabled, securing that access is increasingly tied to national security.",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-23T22:40:01+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "At the tactical edge, zero trust protects the data that drives the mission",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZ3hOZDhqQXJGaWFJVUNDZjhnaG5nRW9HeF9uUFlMVXpJWHQwbVh5UDhGTGxNcGRPMnRQWEtuX1g1MGNzZ0IxZlFwMkpuRGFSZEFISkJsMG43T1lPNm5kWjloODJyU1F3S2lUS2xrajdiN2ZzQ2Q1ZUdoT0sxNlllX0hnNzJCNzlUby1DS1NTckNKUWVxSm4xZ1psSFBNaGZGc202WUtoWTJtMXFYdEZ1Qm9SN0VWZ0ZRSktFZHNvU3JZQQ?oc=5",
+          "source": "Federal News Network",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-23T22:48:27+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "At the tactical edge, zero trust protects the data that drives the mission",
+          "url": "https://federalnewsnetwork.com/commentary/2026/12/at-the-tactical-edge-zero-trust-protects-the-data-that-drives-the-mission/",
+          "source": "Federal News Network",
+          "summary": "As military operations become more distributed, data-driven and AI-enabled, securing that access is increasingly tied to national security.",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-23T22:40:01+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2
+    },
+    {
+      "title": "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
+      "url": "https://therecord.media/moneygram-new-york-state-5-million-settlement",
+      "source": "The Record",
+      "summary": "New York state's Department of Financial Services said MoneyGram violated several cybersecurity regulations before the attack. The digital payment company said it was pleased to…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T21:25:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
+          "url": "https://therecord.media/moneygram-new-york-state-5-million-settlement",
+          "source": "The Record",
+          "summary": "New York state's Department of Financial Services said MoneyGram violated several cybersecurity regulations before the attack. The digital payment company said it was pleased to…",
           "category": "Cyber & Tech",
-          "published": "2026-12-23T18:33:14+00:00",
+          "published": "2026-12-23T21:25:00+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
       "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+      "source": "BleepingComputer",
+      "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T20:56:29+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+          "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+          "source": "BleepingComputer",
+          "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T20:56:29+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "City of Omaha confirms ransomware attack as states declare cyber emergencies",
+      "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
+      "source": "The Record",
+      "summary": "The government of Omaha, Nebraska, confirmed it is being extorted by hackers who stole data related to the city’s nearly 500,000 residents amid a raft…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T20:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "City of Omaha confirms ransomware attack as states declare cyber emergencies",
+          "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
+          "source": "The Record",
+          "summary": "The government of Omaha, Nebraska, confirmed it is being extorted by hackers who stole data related to the city’s nearly 500,000 residents amid a raft…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T20:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "M. Night Shyamalan’s Next Movie Sets 2028 Release From Warner Bros. as Ryan Reynolds’ ‘Animal Friends’ Removed From Calendar",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/m-night-shyamalan-release-warner-bros-animal-friends-nasty-1236783254/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "Also landing release dates are the Jenna Ortega thriller 'Nasty' and the horror sequel 'The Revenge of La Llorona.'",
+      "category": "Entertainment",
+      "published": "2026-12-23T20:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "M. Night Shyamalan’s Next Movie Sets 2028 Release From Warner Bros. as Ryan Reynolds’ ‘Animal Friends’ Removed From Calendar",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/m-night-shyamalan-release-warner-bros-animal-friends-nasty-1236783254/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "Also landing release dates are the Jenna Ortega thriller 'Nasty' and the horror sequel 'The Revenge of La Llorona.'",
+          "category": "Entertainment",
+          "published": "2026-12-23T20:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "animal bros calendar friends next night removed reynolds ryan sets shyamalan warner"
+    },
+    {
+      "title": "Jenna Ortega’s ‘Nasty’ Sets September Release Date After Movie Title Dispute With Jennifer Aniston’s ‘Naughty’ (EXCLUSIVE)",
+      "url": "https://variety.com/2026/film/news/jenna-ortega-nasty-movie-wins-title-aniston-naughty-1236983975/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Christmas has come early for Mary Bronstein. The director’s latest film “Nasty” will keep its title, despite recent opposition from Universal Pictures and its forthcoming…",
+      "category": "Entertainment",
+      "published": "2026-12-23T19:55:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Jenna Ortega’s ‘Nasty’ Sets September Release Date After Movie Title Dispute With Jennifer Aniston’s ‘Naughty’ (EXCLUSIVE)",
+          "url": "https://variety.com/2026/film/news/jenna-ortega-nasty-movie-wins-title-aniston-naughty-1236983975/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Christmas has come early for Mary Bronstein. The director’s latest film “Nasty” will keep its title, despite recent opposition from Universal Pictures and its forthcoming…",
+          "category": "Entertainment",
+          "published": "2026-12-23T19:55:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "aniston dispute exclusive jenna jennifer nasty naughty ortega september sets title"
+    },
+    {
+      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "source": "The Hacker News",
+      "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T19:36:16+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+          "source": "The Hacker News",
+          "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T19:36:16+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
@@ -179,50 +466,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
-      "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
-      "source": "The Hacker News",
-      "summary": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T16:50:51+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
-          "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
-          "source": "The Hacker News",
-          "summary": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T16:50:51+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Fidelity becomes latest UK investment platform to report data breach",
-      "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
-      "source": "The Record",
-      "summary": "The British arm of Fidelity International joins Hargreaves Lansdown and AJ Bell amid an outbreak of cyber incidents against U.K. investment platforms in the run-up…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T16:30:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Fidelity becomes latest UK investment platform to report data breach",
-          "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
-          "source": "The Record",
-          "summary": "The British arm of Fidelity International joins Hargreaves Lansdown and AJ Bell amid an outbreak of cyber incidents against U.K. investment platforms in the run-up…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T16:30:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
@@ -369,76 +612,6 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "Curry Barker’s ‘Anything But Ghosts’ Trailer Reveals First Footage of Horror Comedy With Cooper Tomlinson, Bryce Dallas Howard, Aaron Paul",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/anything-but-ghosts-trailer-curry-barker-1236782632/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "The 27-year-old filmmaker behind the breakout hit 'Obsession' also co-writes and stars alongside Tomlinson in the Focus Features and Blumhouse movie, which hits theaters May…",
-      "category": "Entertainment",
-      "published": "2026-12-23T13:32:17+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Curry Barker’s ‘Anything But Ghosts’ Trailer Reveals First Footage of Horror Comedy With Cooper Tomlinson, Bryce Dallas Howard, Aaron Paul",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRk1DdlpVNlRTM3RlVjVwQnBiWUVlRWlGMnZJZlBLYmNUcVVfUHowekMybFZzV1hQNVoxOGg0SFUxaDY4V3dpOTRuYl9GeGY0Vmc2S0ZVcW41MkpuZFhHeG1yM3oxNmpsb3NqS1lVcnFUcHIydHluYmFkTUpIRmJlZ1ltX1VuSGpKcGRzRFpZdGVQRWU5Y2wtMkkwYlFNMjBPcjk2MFRrbw?oc=5",
-          "source": "The Hollywood Reporter",
-          "feedSource": "Film and television premieres",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-23T13:32:37+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Curry Barker’s ‘Anything But Ghosts’ Trailer Reveals First Footage of Horror Comedy With Cooper Tomlinson, Bryce Dallas Howard, Aaron Paul",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/anything-but-ghosts-trailer-curry-barker-1236782632/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "The 27-year-old filmmaker behind the breakout hit 'Obsession' also co-writes and stars alongside Tomlinson in the Focus Features and Blumhouse movie, which hits theaters May…",
-          "category": "Entertainment",
-          "published": "2026-12-23T13:32:17+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "aaron anything barker bryce but comedy cooper curry dallas footage ghosts horror howard paul tomlinson"
-    },
-    {
-      "title": "‘Anything but Ghosts’ Trailer: ‘Obsession’ Director Curry Barker Unveils His Wild Next Horror Movie",
-      "url": "https://variety.com/2026/film/news/anything-but-ghosts-trailer-curry-barker-obsession-director-1236981495/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "“Obsession” director Curry Barker has unveiled the trailer for his second feature-length film, “Anything but Ghosts.” Focus Features has slated the horror comedy to release…",
-      "category": "Entertainment",
-      "published": "2026-12-23T13:30:36+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "‘Anything but Ghosts’ Trailer: ‘Obsession’ Director Curry Barker Unveils His Wild Next Horror Movie",
-          "url": "https://variety.com/2026/film/news/anything-but-ghosts-trailer-curry-barker-obsession-director-1236981495/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "“Obsession” director Curry Barker has unveiled the trailer for his second feature-length film, “Anything but Ghosts.” Focus Features has slated the horror comedy to release…",
-          "category": "Entertainment",
-          "published": "2026-12-23T13:30:36+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "‘Anything but Ghosts’ Trailer: ‘Obsession’ Director Curry Barker Unveils His Wild Next Horror Movie",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQkFrLWVESnZWU3VwRWFTbElncWxqdllsYTdpSXdSR2JzVkEyUFVaT09xd3BRUTNsaU41SElreWNqT2wxNkNvdDRMZkh0LUF0cnJfZUw3LU1idV9TOHVLa1NvWFJ6V0xmc3NLOGpwNW5meDJjNlk2MEZWaDlReUNDbi11ZFY4Zjh2RjZVSExNekRuTWJEc2x0NXgxT0VMakJnYmFkVW5lc2dxQQ?oc=5",
-          "source": "Variety",
-          "feedSource": "Film and television premieres",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-23T13:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "anything barker but curry director ghosts his horror next obsession wild"
-    },
-    {
       "title": "Personal Income and Outlays, November 2026",
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
       "source": "Bureau of Economic Analysis",
@@ -527,28 +700,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
-      "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
-      "source": "The Hacker News",
-      "summary": "The Linux kernel project announced 548 CVEs in a single day yesterday, 71% more than in the previous two weeks combined. Among them is a…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T12:16:48+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
-          "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
-          "source": "The Hacker News",
-          "summary": "The Linux kernel project announced 548 CVEs in a single day yesterday, 71% more than in the previous two weeks combined. Among them is a…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T12:16:48+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
-    },
-    {
       "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
       "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -591,97 +742,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Security engineering"
-    },
-    {
-      "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
-      "url": "https://arxiv.org/abs/2612.35695",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.35695v1 Announce Type: new Abstract: Running dozens or hundreds of stateful AI agents alongside a local open-weights LLM on a single tight-RAM Linux host exposes…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-23T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
-          "url": "https://arxiv.org/abs/2612.35695",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.35695v1 Announce Type: new Abstract: Running dozens or hundreds of stateful AI agents alongside a local open-weights LLM on a single tight-RAM Linux host exposes…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-23T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "HERMES: A Pre-trained Foundation Model for Intraday Forecasting",
-      "url": "https://arxiv.org/abs/2612.35709",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.35709v1 Announce Type: new Abstract: Forecasts of intraday volatility and volume are central to trade execution and risk control, and one-minute bars are the most…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-23T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "HERMES: A Pre-trained Foundation Model for Intraday Forecasting",
-          "url": "https://arxiv.org/abs/2612.35709",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.35709v1 Announce Type: new Abstract: Forecasts of intraday volatility and volume are central to trade execution and risk control, and one-minute bars are the most…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-23T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
-      "url": "https://arxiv.org/abs/2612.35713",
-      "source": "arXiv · AI",
-      "summary": "arXiv:2612.35713v1 Announce Type: new Abstract: Structured clinical harnesses are a promising way to improve large language model reliability in medicine, as standalone completions frequently omit…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-23T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
-          "url": "https://arxiv.org/abs/2612.35713",
-          "source": "arXiv · AI",
-          "summary": "arXiv:2612.35713v1 Announce Type: new Abstract: Structured clinical harnesses are a promising way to improve large language model reliability in medicine, as standalone completions frequently omit…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-23T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Domestic Box Office Crosses $10B in First Since 2019",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/domestic-2026-box-office-10-billion-spider-man-doomsday-1236782584/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "'Spider-Man: Brand New Day,' 'The Odyssey' and 'Avengers: Doomsday' were among the year's top performers.",
-      "category": "Entertainment",
-      "published": "2026-12-23T00:16:57+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Domestic Box Office Crosses $10B in First Since 2019",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/domestic-2026-box-office-10-billion-spider-man-doomsday-1236782584/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "'Spider-Man: Brand New Day,' 'The Odyssey' and 'Avengers: Doomsday' were among the year's top performers.",
-          "category": "Entertainment",
-          "published": "2026-12-23T00:16:57+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "10b box crosses domestic office since"
     },
     {
       "title": "The paradox of the CMMC pause",
@@ -1332,28 +1392,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "“The answer is no”: What comes next after Americans voted against data centers?",
-      "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
-      "source": "Ars Technica",
-      "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
-      "category": "Cyber & Tech",
-      "published": "2026-12-21T12:00:51+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "“The answer is no”: What comes next after Americans voted against data centers?",
-          "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
-          "source": "Ars Technica",
-          "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
-          "category": "Cyber & Tech",
-          "published": "2026-12-21T12:00:51+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "Your Post-Quantum Migration Needs Five Deadlines",
       "url": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
       "source": "The Hacker News",
@@ -1579,36 +1617,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Security engineering"
-    },
-    {
-      "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
-      "url": "https://defensescoop.com/2026/12/18/army-500m-contract-dzyne-counter-uas-dronebuster/",
-      "source": "DefenseScoop",
-      "summary": "The deal includes a delivery order for handheld Dronebuster systems for the Army’s Western Hemisphere Command. The post U.S. military adding to counter-drone arsenal via…",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-18T16:07:05+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQWljZXY0Q1B0TXJkSUtBaEItWlJlQV9nQjV0Um4xRTJtLUVqUFJGU3FKeHk1UmZzNkVFbWlScGQ2Qjh2UDZpeGRCaFpfcUo4QlN3aXZOREYxNU12dE9uY2Vlb09IbHlteG5icDZuNXZyLVByYjRtSElCcXI0Q2tjMHJmTEtaSWFKZ09YMG5B?oc=5",
-          "source": "DefenseScoop",
-          "summary": "",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-18T16:07:38+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "U.S. military adding to counter-drone arsenal via $500M contract award to DZYNE",
-          "url": "https://defensescoop.com/2026/12/18/army-500m-contract-dzyne-counter-uas-dronebuster/",
-          "source": "DefenseScoop",
-          "summary": "The deal includes a delivery order for handheld Dronebuster systems for the Army’s Western Hemisphere Command. The post U.S. military adding to counter-drone arsenal via…",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-18T16:07:05+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
     },
     {
       "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
