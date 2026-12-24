@@ -5,21 +5,52 @@ import './compactNavigation.css';
 import {COLORS,SHORT_LABELS,primaryTopics,groupedRemaining} from './compactNavigationLogic.js';
 import {isChurchSunday} from './churchLogic.js';
 const primaryNames=()=>primaryTopics(window.innerWidth,isChurchSunday());
+// Modal disclosure: preserve the reading position and prevent a swipe from
+// behaving like a tab selection. The top-layer dialog also makes the page inert.
+function useNavigationDrawer(open,setOpen,trigger){
+ const dialog=useRef(null),unlock=useRef(()=>{}),gesture=useRef(null);
+ React.useLayoutEffect(()=>{
+  if(!open)return;
+  const el=dialog.current;if(!el)return;
+  const root=document.documentElement,body=document.body,x=window.scrollX,y=window.scrollY;
+  const oldRoot=root.style.overflow,oldBody={};
+  const gutter=Math.max(0,window.innerWidth-root.clientWidth);
+  const padding=parseFloat(getComputedStyle(body).paddingRight)||0;
+  const styles={position:'fixed',top:`-${y}px`,left:`-${x}px`,right:'0',width:'100%',boxSizing:'border-box',overflow:'hidden',paddingRight:`${padding+gutter}px`};
+  for(const name of Object.keys(styles))oldBody[name]=body.style[name];
+  root.style.overflow='hidden';Object.assign(body.style,styles);
+  gesture.current=null;
+  el.showModal();
+  unlock.current=()=>{
+   if(el.open)el.close();
+   Object.assign(body.style,oldBody);root.style.overflow=oldRoot;
+   window.scrollTo({top:y,left:x,behavior:'instant'});
+   unlock.current=()=>{};
+  };
+  return ()=>unlock.current();
+ },[open]);
+ const close=()=>{unlock.current();setOpen(false);trigger.current?.focus({preventScroll:true})};
+ const onPointerDownCapture=e=>{gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}};
+ const onPointerMoveCapture=e=>{const g=gesture.current;if(g?.id===e.pointerId&&Math.hypot(e.clientX-g.x,e.clientY-g.y)>10)g.moved=true};
+ const onPointerCancelCapture=e=>{if(gesture.current?.id===e.pointerId)gesture.current.moved=true};
+ const onClickCapture=e=>{if(e.detail!==0&&gesture.current?.moved){e.preventDefault();e.stopPropagation()}};
+ return {dialog,close,gestureProps:{onPointerDownCapture,onPointerMoveCapture,onPointerCancelCapture,onClickCapture}};
+}
+
 export default function CompactNavigation({tabs,active,navigate,privateActions,privateMenu}){
  const [defaults,setPrimary]=useState(primaryNames),[pinned,setPinned]=useState(false);
  const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='ti-navigation-presets-v1';const fixed='Feed';const available=tabs.map(t=>t.name).filter(x=>x!=='My Desk'&&x!==fixed);const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600,isChurchSunday());const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);const preferred=chosen?[fixed,...normalize(chosen.routes)]:defaults.slice(0,7);const width=window.innerWidth,limit=width>=1450?7:width>=1150?5:width>=880?4:width>=720?3:1;const primary=chosen?preferred:privateActions?preferred.slice(0,limit):preferred;const [,setRevision]=useState(0);useEffect(()=>{const refresh=()=>setRevision(v=>v+1);window.addEventListener('navigation-prefs-changed',refresh);return()=>window.removeEventListener('navigation-prefs-changed',refresh)},[]);
- const menu=useRef(null),trigger=useRef(null);const open=pinned,activeHidden=!primary.includes(active)&&active!=='My Desk'&&!['Audit log'].includes(active);
- const close=()=>setPinned(false);
+ const trigger=useRef(null);const open=pinned,activeHidden=!primary.includes(active)&&active!=='My Desk'&&!['Audit log'].includes(active);
+ const {dialog,close,gestureProps}=useNavigationDrawer(open,setPinned,trigger);
  useEffect(()=>{const update=()=>setPrimary(primaryNames());const sizes=['(min-width: 1450px)','(min-width: 720px)','(min-width: 1150px)','(min-width: 880px)','(min-width: 580px)'].map(x=>window.matchMedia(x));sizes.forEach(x=>x.addEventListener('change',update));const timer=setInterval(update,30000);window.addEventListener('focus',update);return()=>{sizes.forEach(x=>x.removeEventListener('change',update));clearInterval(timer);window.removeEventListener('focus',update)}},[]);
- useEffect(()=>{const outside=e=>{if(!menu.current?.contains(e.target))close()};const esc=e=>{if(e.key==='Escape'){close();if(menu.current?.contains(document.activeElement))trigger.current?.focus()}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc)}},[]);
  const byName=new Map(tabs.map(t=>[t.name,t]));
- const choose=name=>{const fromMenu=menu.current?.contains(document.activeElement);navigate(name);close();if(fromMenu)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}))};
+ const choose=name=>{if(open)close();navigate(name)};
  const tabButton=name=>{const t=byName.get(name);if(!t)return null;const Icon=t.icon;return <button key={name} type="button" className={active===name?'active':''} style={{'--tab-accent':COLORS[name]||'#e6b0bc'}} aria-current={active===name?'page':undefined} aria-pressed={active===name} onClick={()=>choose(name)}><Icon size={16}/><span>{name==='Restaurants of the Week'?'Cooking & Dining':name==='Art Gallery'?'Gallery':name==='Current Events'?'News & Trends':name}</span></button>};
  return <nav data-custom-tabs={chosen?"true":undefined} className="navigation compact-navigation" aria-label="Newspaper sections"><div className="compact-nav-primary">{chosen?tabButton(fixed):primary.map(tabButton)}</div>
  {chosen&&<div className="compact-favorites">{primary.slice(1).map(tabButton)}</div>}
- {privateActions}<div className="compact-nav-more" ref={menu} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))close()}}>
+ {privateActions}<div className="compact-nav-more">
  <button ref={trigger} type="button" className={'compact-nav-trigger'+(activeHidden?' active':'')} style={{'--tab-accent':COLORS[active]||'#e6b0bc'}} aria-expanded={open} aria-current={activeHidden&&!open?'page':undefined} aria-label={activeHidden?(SHORT_LABELS[active]||active)+', more topics':'More'} title={activeHidden?(SHORT_LABELS[active]||active):'More topics'} aria-controls={open?"compact-nav-menu":undefined} onClick={()=>{if(pinned)close();else setPinned(true)}}><span className="compact-nav-trigger-label">{activeHidden?(SHORT_LABELS[active]||active):'More'}</span><ChevronDown size={16} aria-hidden="true"/></button>
- {open&&<div className="compact-nav-popover" id="compact-nav-menu">{groupedRemaining(primary,(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly),byName.has('Pets')).map(([label,names])=><div key={label}><h3>{label}</h3><div className="compact-nav-group">{names.map(tabButton)}</div></div>)}{privateMenu&&<div><h3>Private desk</h3><div className="compact-nav-group" onClick={close}>{privateMenu}</div></div>}</div>}</div></nav>
+ {open&&<dialog ref={dialog} className="compact-nav-popover nav-drawer" id="compact-nav-menu" aria-labelledby="compact-nav-menu-title" onCancel={e=>{e.preventDefault();close()}} {...gestureProps}><header className="nav-drawer-header"><h2 id="compact-nav-menu-title">Newspaper sections</h2><button type="button" autoFocus className="nav-drawer-close" onClick={close}>Close navigation</button></header><div className="nav-drawer-scroll" tabIndex={0} aria-label="Scrollable sections">{groupedRemaining(primary,(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly),byName.has('Pets')).map(([label,names])=><div key={label}><h3>{label}</h3><div className="compact-nav-group">{names.map(tabButton)}</div></div>)}{privateMenu&&<div><h3>Private desk</h3><div className="compact-nav-group" onClick={e=>{if(e.target.closest("button,a"))close()}}>{privateMenu}</div></div>}</div></dialog>}</div></nav>
 }
 
 export function NavigationPreferences({tabs}){
