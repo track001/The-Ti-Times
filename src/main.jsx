@@ -43,6 +43,7 @@ import {COLORS as SECTION_COLORS} from './compactNavigationLogic.js';
 import TogetherToday from './TogetherToday.jsx';
 import TripDates from './TripDates.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
+import {settleAccountLanding} from './loginLanding.js';
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,returningAccountTab,rememberAccountTab,returningFromWhiteboardOAuth,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync,{GoogleButton} from './DeskSync.jsx';
 import EntertainmentDigest from './EntertainmentDigest.jsx';
@@ -1419,7 +1420,7 @@ function App() {
     setQuery('');
     setPriorityFilter('all');
     setVisibleCount(10);
-    requestAnimationFrame(()=>document.getElementById('reading-start')?.scrollIntoView({block:'start',behavior:'instant'}));
+    requestAnimationFrame(()=>{if(['Feed','My Desk'].includes(name))window.scrollTo({top:0,left:0,behavior:'instant'});else document.getElementById('reading-start')?.scrollIntoView({block:'start',behavior:'instant'})});
   }
 
   const date = new Date().toLocaleDateString('en-US', {
@@ -1895,7 +1896,7 @@ function AccountPrompt(){
  return <dialog ref={ref} className="gift-signin-dialog" aria-labelledby="gift-signin-title" onClick={e=>{if(e.target===ref.current)close()}} onClose={()=>previous.current?.focus?.()}><div className="gift-signin-inner"><div className="gift-signin-heading"><h2 id="gift-signin-title">Save to My Desk</h2><button type="button" aria-label="Close sign-in window" onClick={close}>×</button></div><p>Sign in to keep your saved items private. You’ll return to this section to select the save button again.</p><GoogleButton onClick={()=>signIn(false,{returnToTab:true})}/><p className="desk-login-note">You can keep reading without signing in. Authentication security logs record sign-ins and available network metadata, not your reading or desk activity.</p><button type="button" className="gift-not-now" onClick={close}>Not now</button></div></dialog>;
 }
 class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(error){return {failed:true,releaseError:isReleaseAssetError(error)}}render(){if(this.state.releaseError)return <ReleaseRecovery/>;return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><p><button type="button" onClick={()=>{void signOut();location.replace(location.pathname)}}>Sign out and return to briefing</button></p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
-function AccountRoot(){const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);React.useLayoutEffect(()=>{if(!auth.user?.id)return;const top=()=>window.scrollTo({top:0,left:0,behavior:'instant'});top();const raf=requestAnimationFrame(top);return()=>cancelAnimationFrame(raf)},[auth.user?.id]);return <StartupBoundary key={auth.user?.id||'guest'}><App/><AccountPrompt/></StartupBoundary>}
+function AccountRoot(){const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);React.useLayoutEffect(()=>{if(auth.user?.id)return settleAccountLanding()},[auth.user?.id]);return <StartupBoundary key={auth.user?.id||'guest'}><App/><AccountPrompt/></StartupBoundary>}
 if(returningFromOAuth&&'scrollRestoration' in history)history.scrollRestoration='manual';
 installMilitaryClockHints();
 const root=createRoot(document.getElementById('root'));root.render(<p role="status" style={{padding:24}}>Loading newspaper and account data…</p>);initializeAccount().finally(()=>root.render(<AccountRoot/>));

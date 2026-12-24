@@ -38,3 +38,13 @@ export function combineTravelHits(hits){
  const groups=new Map();for(const b of hits){if(!groups.has(b.title))groups.set(b.title,[]);groups.get(b.title).push(b)}
  return [...groups].map(([title,blocks])=>({title,fields:travelFields(blocks)}));
 }
+
+// Only explicit, non-secret HTTPS URLs and recognized login providers become links.
+export function travelFieldHref(label,value){
+ const name=String(label||''),raw=String(value||'').trim();
+ if(/password|hint|passcode|token|authentication code|username|email|number|membership|passid|ktn/i.test(name))return '';
+ if(/login|website|url|link|provider/i.test(name)&&/^login\.gov$/i.test(raw))return 'https://secure.login.gov/';
+ const safe=safeTravelLink(raw);if(!safe)return '';
+ const u=new URL(safe);
+ return !u.search&&!u.hash?safe:'';
+}

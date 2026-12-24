@@ -5,7 +5,7 @@ import React,{useState,useEffect,useSyncExternalStore} from 'react';
 import {accountStorage,getAccountSnapshot,subscribeAccount,googleAccessToken,signIn} from './accountStorage.js';
 import {CHECKED_ON,AIRLINES,LOUNGES,RESOURCES,privateDocURL,tripCarriers,tripAirports,connectionAdvice} from './travelDeskData.js';
 import {parseTravelText,searchTravel,searchReference} from './travelSearch.js';
-import {combineTravelHits} from './travelFields.js';
+import {combineTravelHits,travelFieldHref} from './travelFields.js';
 import {fetchTravelDocument,resolveTravelDocumentLink} from './travelDocRefresh.js';
 import {sealTravelVault,openTravelVault} from './travelVault.js';
 import {localTime} from './flightTrackerLogic.js';
@@ -103,7 +103,7 @@ function DocumentSearch({storageKey,owner}){
    }}>{hit.title}</button>)}</div></>}
   {(query.trim()||index.length>0)&&<div className="travel-results">{index.length>0&&<span className="sr-only" role="status">{hits.length} matching travel records</span>}
    {!index.length&&!url&&<small className="ft-muted">{url?'Refresh the document or use an optional backup.':vault?'Unlock your vault for personal account details.':'Set up the vault to find personal account details.'}</small>}
-   {index.length>0&&hits.map((hit,i)=><details id={'travel-section-'+i} open={query.trim()?true:undefined} className="travel-result travel-private-result" key={hit.title+i+Boolean(query.trim())}><summary>{hit.title}</summary><header>{officialFor(hit.title)&&<Link url={officialFor(hit.title).url}>{officialFor(hit.title).name}</Link>}</header><dl>{hit.fields.filter(f=>!/^note$/i.test(f.label)).map((f,j)=><div key={j}><dt>{f.label}</dt><dd>{f.url?<Link url={f.url}>Open {new URL(f.url).hostname}</Link>:f.value}</dd></div>)}</dl>{hit.fields.some(f=>/^note$/i.test(f.label))&&<details><summary>Additional notes</summary>{hit.fields.filter(f=>/^note$/i.test(f.label)).map((f,j)=><p key={j}>{f.value}</p>)}</details>}</details>)}
+   {index.length>0&&hits.map((hit,i)=><details id={'travel-section-'+i} open={query.trim()?true:undefined} className="travel-result travel-private-result" key={hit.title+i+Boolean(query.trim())}><summary>{hit.title}</summary><header>{officialFor(hit.title)&&<Link url={officialFor(hit.title).url}>{officialFor(hit.title).name}</Link>}</header><dl>{hit.fields.filter(f=>!/^note$/i.test(f.label)).map((f,j)=><div key={j}><dt>{f.label}</dt><dd>{travelFieldHref(f.label,f.value)?<Link url={travelFieldHref(f.label,f.value)}>{f.value}</Link>:f.url?<Link url={f.url}>Open {new URL(f.url).hostname}</Link>:f.value}</dd></div>)}</dl>{hit.fields.some(f=>/^note$/i.test(f.label))&&<details><summary>Additional notes</summary>{hit.fields.filter(f=>/^note$/i.test(f.label)).map((f,j)=><p key={j}>{f.value}</p>)}</details>}</details>)}
    {index.length>0&&!hits.length&&<p className="ft-muted">No matching personal details. Try the program or document name.</p>}
    {publicHits.length>0&&<details className="travel-reference-results" open={!url&&!hits.length?true:undefined}><summary>Official websites</summary>{publicHits.map(r=><div className="travel-result travel-public" key={r.name}><div><span><strong>{r.name}</strong> <small>{r.detail}</small></span><Link url={r.url}>Open</Link></div></div>)}</details>}
   </div>}

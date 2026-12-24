@@ -1,3 +1,4 @@
+import {travelFieldHref} from './travelFields.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {getAccountSnapshot,pairRows} from './accountStorage.js';
 import './householdTravel.css';
@@ -50,7 +51,7 @@ export default function HouseholdTravel({owner,children}){
   }}>{title}</button>)}</div></details>}
   {searching&&<small role="status">{results.length?results.length+' matching sections':'No matches. Try KTN or a traveler’s name.'}</small>}
   {results.map(({title,fields},i)=><details key={title+query} ref={el=>{sections.current[i]=el}} open={searching||undefined}>
-   <summary>{title}</summary>{serviceFor(title)&&<BrandLink service={serviceFor(title)}/>}<dl>{fields.map(([label,value],j)=>{const name=personFor(title,label);return <div key={label+j}><dt><span style={{color:travelerColor(name),fontWeight:700}}>{name}</span> · {label}</dt><dd>{/password hint/i.test(label)?<details><summary>Show hint</summary>{value}</details>:value}</dd></div>})}</dl>
+   <summary>{title}</summary>{serviceFor(title)&&<BrandLink service={serviceFor(title)}/>}<dl>{fields.map(([label,value],j)=>{const name=personFor(title,label),href=travelFieldHref(label,value);return <div key={label+j}><dt><span style={{color:travelerColor(name),fontWeight:700}}>{name}</span> · {label}</dt><dd>{/password hint/i.test(label)?<details><summary>Show hint</summary>{value}</details>:href?<a href={href} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" style={{textDecoration:'underline',textUnderlineOffset:3,overflowWrap:'anywhere'}}>{value}</a>:value}</dd></div>})}</dl>
   </details>)}
   <details><summary>Google Doc &amp; personal vault</summary>{children}</details>
  </section>

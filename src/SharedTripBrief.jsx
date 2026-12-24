@@ -1,3 +1,4 @@
+import {uniqueHotelRows,isPastFlight} from './tripFinderLogic.js';
 import {travelerName,travelerMatches,FlightBrands} from './travelIdentity.jsx';
 import GoogleMark from './GoogleMark.jsx';
 import FlightShare from './FlightShare.jsx'
@@ -156,7 +157,7 @@ export function LegStatus({f,start}){
 function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save,disabled,note,toolsOpen,openTools}){
  const [query,Q]=useState(''),[who,W]=useState(''),[when,D]=useState(''),[choice,T]=useState(null),[leg,L]=useState(''),[view,V]=useState('Overview')
  const shared=row?.trip,q=shared?.quick
- const which=choice??(who?'':shared?'shared':activeTrip?'mine:'+activeTrip:'')
+ const which=choice??(who||when||query.trim()||view==='Past flights'?'':shared?'shared':activeTrip?'mine:'+activeTrip:'')
  const picked=which==='shared'?shared:trips.find(t=>'mine:'+t.id===which)
  const legKey=f=>f.number+'-'+f.departure
  useEffect(()=>{if(toolsOpen){T(null);L('');W('');Q('');D('');V('Overview')}},[activeTrip,toolsOpen])
@@ -188,19 +189,19 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
  }
  for(const h of q?.stops||[])add(shared,'Hotels',h,h.person,h.checkIn,h.checkOut,['hotel overnight',h.label,h.description,row.note.split('\n').find(v=>v.startsWith(h.key+' · '))])
  const words=clean(query).split(' ').filter(Boolean)
- const hits=items.filter(r=>(!leg||r.kind==='Flights'&&legKey(r.entry)===leg)&&(!which||which===(r.own?'shared':'mine:')+r.t.id)&&travelerMatches(r.person,who,owner)&&(!when||r.start<=when&&when<=(r.end||r.start))&&words.every(w=>(w==='ti'?travelerMatches(r.person,'Ti',owner):r.index.includes(w)))&&
- (view==='Overview'||view===r.kind||view===r.entry.group))
+ const hits=uniqueHotelRows(items.filter(r=>(!leg||r.kind==='Flights'&&legKey(r.entry)===leg)&&(!which||which===(r.own?'shared':'mine:')+r.t.id)&&travelerMatches(r.person,who,owner)&&(!when||r.start<=when&&when<=(r.end||r.start))&&words.every(w=>(w==='ti'?travelerMatches(r.person,'Ti',owner):r.index.includes(w)))&&
+ (view==='Overview'||view===r.kind||view===r.entry.group||view==='Past flights'&&isPastFlight(r))))
  const reset=()=>{Q('');W('');D('');L('');T(null);V('Overview');openTools(false)}
  const filtering=!!(words.length||when||who||leg||which&&which!=="shared")
- function render({entry:f,t,kind,person,start,end,own}){
+ function render({entry:f,t,kind,person,start,end,own,linkedTrips=[]}){
   const tone=person==='Ti & Cameron'?'joint':person==='Ti'?'ti':person==='Cameron'?'cam':''
   const edit=!own&&<button type="button" onClick={()=>onPick(t)}>Open itinerary</button>
   if(kind==='Trip')return <div key={t.id}>{t.name} · {person} {edit}</div>
   if(kind==='Hotels'&&f.key)return <Overnight key={f.key} stop={f} row={row} save={save} disabled={disabled}/>
   if(kind==='Hotels')return <details className={'leg '+tone} key={t.id+f.id+f.name+start}>
-   <summary><b>{f.airport} · {f.name}</b><span>{person} · {day(start)} to {day(end)} · {f.approval||'Stay'}</span></summary>
+   <summary><b>{f.airport?f.airport+' · ':''}{f.name}</b><span>{person} · {day(start)} to {day(end)} · {f.approval||'Stay'}</span></summary>
    {own?<Stay hotel={f} connected={auth.googleConnected}/>:<><p>{t.name} · {f.address}</p><p>{f.confirmation} {f.price}</p>{edit}</>}
-   {own&&f===t.hotels[0]&&<p>{q?.guest}</p>}
+   {own&&f.name===t.hotels[0]?.name&&<p>{q?.guest}</p>}{linkedTrips.filter(x=>x.id!==t.id).map(x=><button key={x.id} type="button" onClick={()=>onPick(x)}>Open saved itinerary · {x.name}</button>)}
   </details>
   return <div key={t.id+f.number+f.departure+person}><details key={t.id+f.number+f.departure+person} className={'leg '+tone}>
    <summary><span className="route"><b>{f.from} to {f.to}</b> {f.number} · {person}</span>
@@ -211,10 +212,10 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
    <p>{f.details||f.ticket?.requirements}</p><p>{f.stop} {f.tip}</p>{edit}
   </details><FlightBrands flight={f}/><LegStatus f={f} start={start}/></div>
  }
- const categories=['Overview',...(items.some(r=>(!picked||r.t===picked)&&r.entry.group)?['Outbound','Return']:[]),'Flights','Hotels',...(shared?['Documents']:[]),'Tools']
+ const categories=['Overview',...(items.some(r=>(!picked||r.t===picked)&&r.entry.group)?['Outbound','Return']:[]),'Flights','Past flights','Hotels',...(shared?['Documents']:[]),'Tools']
  const sections=[['Outbound',r=>r.entry.group==='Outbound'],['Return',r=>r.entry.group==='Return'],[picked&&picked!==shared?'Flight legs':'Other flights',r=>r.kind==='Flights'&&!r.entry.group],['Hotels',r=>r.kind==='Hotels'],['Saved trips',r=>r.kind==='Trip']]
  return <section className="journey" aria-label="Trip finder">
- <div className="switches">{categories.map(k=><button type="button" key={k} aria-pressed={toolsOpen?k==='Tools':view===k} onClick={()=>{openTools(k==='Tools');V(k);L('');if(k==='Documents'){T('shared');Q('');W('');D('')}}}>{k}</button>)}</div>
+ <div className="switches">{categories.map(k=><button type="button" key={k} aria-pressed={toolsOpen?k==='Tools':view===k} onClick={()=>{openTools(k==='Tools');V(k);L('');if(k==='Past flights'){T('');Q('');D('')}if(k==='Documents'){T('shared');Q('');W('');D('')}}}>{k}</button>)}</div>
  {!toolsOpen&&view!=='Tools'&&<>
  {shared&&view!=='Documents'&&which!=='shared'&&<button type="button" onClick={()=>selectTrip('shared')}>Shared trip · {shared.name}</button>}
  {view==='Documents'&&shared?<><FlightComparison trip={shared}/>{note}</>:<>
@@ -235,7 +236,7 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
  <ActionLists q={q} auth={auth} owner={owner}/>
  {hits.filter(r=>r.kind==='Hotels'&&r.entry.key).map(render)}
  </>}
- {view==='Flights'&&<small>Local airport times · In departure order</small>}
+ {view==='Flights'&&<small>Local airport times · In departure order</small>}{view==='Past flights'&&<small>Past scheduled arrivals · Most recent first. Historical schedules are not proof of arrival; live status may no longer be available.</small>}
  {!hits.length&&<p>{items.length?'No matches. Try a different date or traveler.':'Open Tools to add a trip or import an itinerary.'}</p>}
  {view==='Overview'?sections.map(([label,test])=>{
    const matches=hits.filter(test).filter(r=>filtering||!r.entry.key)
@@ -244,7 +245,7 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
     <summary><b>{label}</b> · {matches.length} {picked===shared?(label==='Outbound'?'shared':label==='Return'?'separate':''):''}</summary>
     {label==='Return'&&picked===shared&&<p>{shared?.comparison?.alert}</p>}{matches.map(render)}
    </details>
- }):[...hits].sort((a,b)=>String(a.entry.departure||a.start).localeCompare(String(b.entry.departure||b.start))).map(render)}
+ }):[...hits].sort((a,b)=>view==='Past flights'?Date.parse(b.entry.arrival)-Date.parse(a.entry.arrival):String(a.entry.departure||a.start).localeCompare(String(b.entry.departure||b.start))).map(render)}
  {q&&['Overview','Hotels'].includes(view)&&!filtering&&<details><summary>Baggage and parking</summary><p>{q.bags}</p><p>{q.parking}</p></details>}
  </>}
  </>}

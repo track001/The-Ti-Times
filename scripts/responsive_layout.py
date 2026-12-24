@@ -300,7 +300,7 @@ def check_private_travel(browser, url, width):
                         "departure": dep.isoformat(), "arrival": (dep + timedelta(hours=2)).isoformat(), "airline": "Fixture airline"})
     note = "Fictional fixture note. " * 25
     desk = {"version": 1, "trips": [{"id": "fixture", "name": "Long fictional itinerary name for a mobile wrapping check",
-            "traveler": "Fixture traveler", "status": "Booked", "bookingNote": note, "flights": flights}]}
+            "traveler": "Fixture traveler", "status": "Booked", "bookingNote": note, "flights": flights, "hotels":[{"id":"hotel-a","name":"Fixture Hotel","checkIn":"2027-02-07","checkOut":"2027-02-19"},{"id":"hotel-b","name":"Fixture Hotel","checkIn":"2027-02-07","checkOut":"2027-02-19"}]}]}
     rows = {key: json.dumps(desk)}
     pet = {"id":"fixture","synced":"2026-12-01","rows":[["Basic information"],["Microchip","SAMPLE" * 15],["Weight"],["2026-12-01","9 lb"]]}
     rows["ti-pet-howie"] = json.dumps(pet)
@@ -377,7 +377,12 @@ def check_private_travel(browser, url, width):
             print(f"PASS {width}px private traffic address opt-in, automatic ordered camera matching, route exclusion and responsive layout",flush=True)
         navigate(page, "Flight Tracker")
         expect(page.get_by_role("searchbox", name="Search", exact=True)).to_be_visible()
-        page.locator(".journey").get_by_role("button", name="Tools", exact=True).click()
+        finder=page.locator(".journey")
+        finder.get_by_role("button",name="Hotels",exact=True).click()
+        expect(finder.locator("summary").filter(has_text="Fixture Hotel")).to_have_count(1)
+        finder.get_by_role("button",name="Past flights",exact=True).click()
+        expect(finder.get_by_text("No matches. Try a different date or traveler.",exact=True)).to_be_visible()
+        finder.get_by_role("button",name="Tools",exact=True).click()
         expect(page.locator(".ft-journey-route time")).to_have_count(10)
         expect(page.locator(".ft-booking-details")).not_to_have_attribute("open", "")
         expect(page.locator(".ft-booking-details p")).not_to_be_visible()
@@ -440,7 +445,7 @@ def check_private_travel(browser, url, width):
         expect(search.get_by_text("Vault unlocked.", exact=True)).to_be_visible()
         query.fill("global entry")
         expect(result.get_by_text("fixture-login@example.test", exact=True)).to_be_visible()
-        shared_record = {"synced":"2026-12-23","sections":[{"title":"TSA PreCheck","fields":[["Known Traveler Number (KTN)","FICTIONAL-KTN"]]},{"title":"Cameron · Passport","fields":[["Passport number","FICTIONAL-PASS"]]}]}
+        shared_record = {"synced":"2026-12-23","sections":[{"title":"TSA PreCheck","fields":[["Known Traveler Number (KTN)","FICTIONAL-KTN"]]},{"title":"Cameron · Passport","fields":[["Passport number","FICTIONAL-PASS"]]},{"title":"Ti · Global Entry","fields":[["Login provider","Login.gov"]]}]}
         navigate(page, "Pets")
         record = page.locator(".pet-record")
         expect(record).to_be_visible()
@@ -466,6 +471,8 @@ def check_private_travel(browser, url, width):
         expect(shared.get_by_text("FICTIONAL-KTN",exact=True)).to_be_visible()
         shared.get_by_role("searchbox",name="Search travel records").fill("Cameron passport")
         expect(shared.get_by_text("FICTIONAL-PASS",exact=True)).to_be_visible()
+        shared.get_by_role("searchbox",name="Search travel records").fill("Global Entry")
+        expect(shared.get_by_role("link",name="Login.gov",exact=True)).to_have_attribute("href","https://secure.login.gov/")
         check_width(page,f"{width}px shared travel record")
         shared.get_by_role("button",name="Hide records").click()
         expect(shared).to_have_count(0)
@@ -473,7 +480,7 @@ def check_private_travel(browser, url, width):
         context.close()
 
 
-def check_auth_navigation(browser, url, width=390):
+def check_auth_navigation(browser, url, width=390, masthead=False):
     # Browser-level PKCE redirect: synthetic identity, no real provider interaction.
     import base64
     import hashlib
@@ -524,8 +531,13 @@ def check_auth_navigation(browser, url, width=390):
     try:
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
-        navigate(page, "Flight Tracker")
-        login = page.locator(".ft-private").get_by_role("button", name="Continue with Google")
+        if masthead:
+            login = page.locator(".masthead-account").get_by_role("button", name="Sign in with Google")
+            # Simulate delayed browser scroll restoration after the auth redirect.
+            context.add_init_script("""if(new URLSearchParams(location.search).has('code')){const watch=new MutationObserver(()=>{if(document.querySelector('.masthead-account .masthead-email')){watch.disconnect();setTimeout(()=>window.scrollTo(0,550),350)}});watch.observe(document,{childList:true,subtree:true})}""")
+        else:
+            navigate(page, "Flight Tracker")
+            login = page.locator(".ft-private").get_by_role("button", name="Continue with Google")
         expect(login.locator("svg.google-action-mark")).to_be_visible()
         assert login.evaluate("b=>b.scrollWidth<=b.clientWidth+1"), "Google button overflowed"
         if width<600:
@@ -538,6 +550,14 @@ def check_auth_navigation(browser, url, width=390):
         assert flow.get("exchanged"), "PKCE code exchange did not occur"
         assert "code=" not in page.url, "authorization code not removed from the address bar"
         assert page.evaluate("() => !Object.keys(sessionStorage).some(k => k.endsWith(':pkce'))"), "PKCE proof was not removed"
+        if masthead:
+            expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Feed")
+            page.wait_for_timeout(1700)
+            assert page.evaluate("window.scrollY <= 1"), "Login did not stay at the masthead after delayed scroll restoration"
+            page.evaluate("window.scrollTo(0,700)")
+            page.wait_for_function("window.scrollY > 100")
+            assert page.evaluate("window.scrollY > 100"), "Reader could not scroll after startup"
+            return
         expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Flight Tracker")
         expect(page.get_by_role("navigation", name="Flight Tracker sections")).to_be_visible()
         page.wait_for_function("window.scrollY <= 1")
@@ -1811,6 +1831,9 @@ def main():
                     print("PASS mobile touch PKCE authorization-code redirect", flush=True)
                     check_auth_navigation(browser, url, 1440)
                     print("PASS desktop PKCE authorization-code redirect", flush=True)
+                    for landing_width in (390, 1440):
+                        check_auth_navigation(browser, url, landing_width, masthead=True)
+                        print(f"PASS {landing_width}px masthead sign-in landing and scrolling", flush=True)
                 except Exception as exc:
                     import traceback
                     failures.append(f"PKCE browser flow: {exc}\n{traceback.format_exc()}")
