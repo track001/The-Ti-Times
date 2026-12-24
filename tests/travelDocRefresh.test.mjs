@@ -25,3 +25,20 @@ test('document permission failures explain the next step without echoing private
   await assert.rejects(fetchTravelDocument(url,'example',async()=>({status:403,json:async()=>({error:{message:'sensitive fixture',details:[{reason}]}})})),e=>match.test(e.message)&&!e.message.includes('sensitive fixture'))
  }
 })
+
+test('Drive can recover a blocked Docs request without changing accounts',async()=>{
+ for(const code of [0,403,404,503]){
+  let calls=0
+  const text=await fetchTravelDocument('https://docs.google.com/document/d/fixture_document_id123/edit','example',async(url,opts)=>{
+   assert.equal(opts.headers.Authorization,'Bearer example')
+   if(!calls++){if(!code)throw Error('offline');return {status:code,ok:false}}
+   assert.match(url,/^https:\/\/www\.googleapis\.com\/drive\/v3\/files\/fixture_document_id123\/export\?mimeType=text%2Fplain$/)
+   return {ok:true,text:async()=>'Example passport'}
+  })
+  assert.equal(text,'Example passport')
+ }
+})
+test('separate API failures give a safe, actionable diagnostic',async()=>{
+ const fail=reason=>({status:403,json:async()=>({error:{message:'private',details:[{reason}]}})})
+ await assert.rejects(fetchTravelDocument('https://docs.google.com/document/d/fixture_document_id123/edit','example',async url=>fail(url.includes('docs.googleapis')?'SERVICE_DISABLED':'ACCESS_TOKEN_SCOPE_INSUFFICIENT')),e=>/Docs 403 disabled .*Drive 403 scope/.test(e.message)&&!e.message.includes('private'))
+})
