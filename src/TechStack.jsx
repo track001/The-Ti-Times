@@ -40,6 +40,11 @@ const paths=[
   [LockKeyhole,'OpenSSL','Encrypt and verify','The backup is encrypted using a public recovery certificate. The corresponding private key and passphrase stay with the owner; a checksum detects file corruption.','The downloaded production archive has passed authenticated decryption and full archive readability checks. That proves it is readable, not that a complete database has been rebuilt.'],
   [Package,'Docker / WSL 2','Isolate the recovery drill (planned)','Docker can run a disposable Supabase-compatible database in a container on a local Windows development computer. WSL 2 provides the Linux environment used by Docker Desktop.','Neither is needed to read or host the newspapers. The planned recovery container will be isolated from production and external services. A container packages software and its dependencies so an environment is repeatable.'],
   [SquareTerminal,'pg_restore','Rebuild and test (pending)','The final drill will load the archive into the isolated database, check records and permissions, and discard the temporary test environment.','Archive validation and a synthetic restoration have already passed. A real archive restoration is still pending; production is never the test target.']
+ ]],
+ ['Release verification','What happens before an update becomes public?',[
+  [GitBranch,'Git','Review the change','A commit records the source change. The build is based on that exact revision.','The daily news collector can update public content separately from application code.'],
+  [Workflow,'GitHub Actions','Run security and browser checks','The workflow runs dependency auditing, source scanning, code analysis and browser regression checks.','A passing CI run is not a proof of complete security or a native iPhone test.'],
+  [Globe,'GitHub Pages','Verify the published result','The production files are published after build gates. Live checks verify public routes separately.','Account permissions, third-party APIs and backup restoration need separate verification.']
  ]]
 ]
 export default function TechStack({account,tint,children}){

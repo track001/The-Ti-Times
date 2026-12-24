@@ -2,7 +2,8 @@ import React,{useState,useEffect} from 'react'
 import {Monitor,Database,Lock,BookOpen,Globe,Search,Play,Pause,ChevronRight,ChevronLeft,RotateCcw,Layers,ChevronDown} from 'lucide-react'
 import './ArchitectureGuide.css'
 
-const lessons=Object.fromEntries(`Partner sharing|Who can see a grocery edit?|You tick an item off your shared list.|The session identifies the person making the change.|The database checks membership in the household that owns this row.|The updated item belongs to that shared list. A private note stays on your desk.
+const lessons=Object.fromEntries(`Release verification|How do we check a newspaper before publishing?|The release builds the static application and executes automated security and browser checks.|Browser tests exercise public routes and fictional account flows at phone, tablet and desktop widths.|After publishing, live checks confirm the public pages; account permissions and provider availability need separate tests.
+Partner sharing|Who can see a grocery edit?|You tick an item off your shared list.|The session identifies the person making the change.|The database checks membership in the household that owns this row.|The updated item belongs to that shared list. A private note stays on your desk.
 Anonymous analytics|What does a visit count reveal?|You open a public topic.|Your privacy choice determines whether counting can run.|The counter sends the approved topic and visit flags without your account token.|The database adds to the day’s totals.|The owner can read the totals. They don’t identify which article you personally read.
 Edition|How does a headline reach the front page?|A publisher makes a headline and link available.|A Python script gathers stories and filters repeated links.|GitHub Actions runs the collection and release steps on a schedule or a change.|Vite prepares the React app and its assets for browsers.|GitHub Pages serves the published files.|Your browser turns those files into the edition you can read.
 Google sign-in|How does the paper know which desk to open?|You choose Google sign-in.|Google confirms your identity through Supabase Auth.|The app receives a session, a temporary way to prove who signed in.|Database rules check which saved records that account can read.
@@ -44,9 +45,11 @@ const groups=[
  ['Accounts & privacy',['Google sign-in','Account save','Password Bank','Vaults','Anonymous analytics']],
  ['Planning together',['Partner sharing','Recipe shopping','Meal plan','Calendar & tasks','Competitions','Flight tracker']],
  ['Reading & practice',['Edition','Career','Learning','Course desk','Human Element readings','Reading & reflection']],
- ['Tools & discovery',['Whiteboard gallery','Garage','Reader discovery','Arcade']]
+ ['Tools & discovery',['Whiteboard gallery','Garage','Reader discovery','Arcade','Release verification']]
 ]
-export default function ArchitectureGuide({nodes,flows,accent}){
+export default function ArchitectureGuide({nodes:baseNodes,flows:baseFlows,accent}){
+ const nodes=[...baseNodes,['Release build','Static build and security gates','Pinned workflows build the release and run dependency, source and code analysis checks.'],['Browser validation','Viewport and account fixtures','Automated tests exercise mobile, tablet and desktop layouts and simulated signed-in workflows.'],['Published release','Live checks and limits','Live public routes and external service responses are checked independently. Fictional account tests are not real OAuth sign-ins.'],['Recent integrations','December 24 feature inventory',"News & Trends separates reported events, opinions and social discussion. Flight Tracker organizes trips by person and leg; private travel search is distinct from public flight status. Pets provides structured health information for authorized readers. Gallery separates exhibitions from funnies and watched shorts. Weather scenes, the falling-blocks game and toolbelt operate in the browser; private saves require account access."]];
+ const flows=[...baseFlows,['Release verification',[baseNodes.length,baseNodes.length+1,baseNodes.length+2]]];
  const [mode,setMode]=useState(0),[step,setStep]=useState(0),[playing,play]=useState(false)
  const [query,search]=useState(''),[selected,select]=useState(null)
  const [topic,path]=flows[mode], [name,subtitle,detail]=nodes[path[step]]

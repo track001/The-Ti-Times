@@ -72,3 +72,14 @@ Report a suspected disclosure privately to the repository owner. Rotate affected
 - Pantry checkboxes are temporary. Grocery additions read the current version, normalize common ingredient names, and retry after an optimistic concurrency conflict. Keep updates are manual. A Calendar draft link includes meal details in the URL and may remain in browser history.
 - Network Studio stores diagram labels in browser local storage. Use fictional examples, including on a shared device. Private study records use account storage. The journal, travel vault, and address history encrypt contents before upload. Vault reminders are ordinary private labels, so never enter a secret there.
 - Technical Overview uses named subsystem paths to illustrate data movement. The diagrams provide no runtime monitoring or permission enforcement.
+
+
+## December 24, 2026 release review
+
+December 24, 2026 release review: the deployed release passed security and responsive checks at 320, 390, 768 and 1440 CSS pixels; the published pages were separately checked at 390 and 1440. The high-severity npm audit gate, public-source scan and JavaScript/Python CodeQL jobs passed. Read-only database role tests using a fictional unapproved identity returned no rows from six restricted record types. All 31 public-schema tables have row-level security enabled; guests have no direct write grants. Three warning-level advisory findings and a private-table defense-in-depth gap remain under review. This is an internal, non-destructive review, not independent penetration-test certification.
+
+The two papers share a browser origin; browser storage keys are not a security boundary. Device compromise, third-party provider outages, real two-account OAuth isolation, native iPhone Safari, and restoration of production backups require separate verification. No production records or permissions were modified in this review.
+
+- Public pages served HTTPS with HSTS, a meta Content Security Policy and no-referrer policy. Header-based CSP and independent origins remain architecture considerations.
+- Public vehicle lookup returned model, recall and complaint records; the fuel-economy endpoint returned a service error. External outages are not proof of access-control failure.
+- [Security workflow](https://github.com/track001/The-Ti-Times/actions/runs/51641906832) and [responsive workflow](https://github.com/track001/The-Ti-Times/actions/runs/51641906904). Findings are held for owner review; no new numerical OWASP rating is assigned.
