@@ -663,6 +663,10 @@ def check_private_diary(browser, url, width):
         expect(page.locator(".diary-entry")).to_have_count(1)
         page.get_by_role("button", name="Open Wellbeing").click()
         page.reload(wait_until="domcontentloaded")
+        # Account hydration can move Wellbeing between primary tabs and More.
+        # Wait for the restored identity before exercising the actual navigation.
+        expect(page.locator(".masthead-account").filter(has_text=user["email"]).first).to_contain_text(user["email"], timeout=10000)
+        expect(page.locator(".compact-nav-primary")).to_be_visible()
         navigate(page, "Wellbeing")
         expect(page.get_by_role("heading", name="Unlock your journal")).to_be_visible()
         page.get_by_label("Journal passphrase", exact=True).fill(passphrase)
