@@ -9,8 +9,8 @@ let snapshot={state:'signed-out',user:null,canSignOut:false,googleConnected:fals
 const listeners=new Set();
 export const subscribeAccount=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
 export const getAccountSnapshot=()=>snapshot;
-function publish(state,message=''){
- snapshot={state,canSignOut:!!session,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,diningOnly:state==='signed-in'&&diningOnly,googleConnected:state==='signed-in'&&!diningOnly&&session?.google_services===true&&!!session?.provider_token,message};
+function publish(state,message='',signInHref=''){
+ snapshot={state,canSignOut:!!session,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,diningOnly:state==='signed-in'&&diningOnly,googleConnected:state==='signed-in'&&!diningOnly&&session?.google_services===true&&!!session?.provider_token,message,signInHref};
  for(const fn of listeners)fn();
 }
 function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}))}
@@ -48,13 +48,16 @@ const ACCOUNT_TAB=STORE+':account-tab';
 export function rememberAccountTab(tab){try{sessionStorage.setItem(ACCOUNT_TAB,tab)}catch{}}
 export async function signIn(connect=false,{returnToTab=false,travelDocs=false,travelDrive=false,petSheets=false}={}){
  clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_RETURN);clearIntent(PKCE);
+ publish(snapshot.state,'Preparing secure Google sign-in…');
  try{
   const optional=connect===true&&snapshot.state==='signed-in'&&!!snapshot.user?.id;
   const p=await createProof(optional?'connect':'signin',optional?snapshot.user.id:null);if(optional&&travelDocs)p.travelDocs=true;if(optional&&travelDrive)p.travelDrive=true;if(optional&&petSheets)p.petSheets=true;
   sessionStorage.setItem(PKCE,JSON.stringify(p));
   if(returnToTab)sessionStorage.setItem(ACCOUNT_RETURN,JSON.stringify({at:Date.now(),tab:sessionStorage.getItem(ACCOUNT_TAB)||'Feed'}));
-  location.assign(authURL(p,optional));
- }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
+  const destination=authURL(p,optional);
+  publish(snapshot.state,'Opening Google. If nothing happens, use Continue to Google below.',destination);
+  location.assign(destination);return true;
+ }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Open the newspaper directly in Safari or Chrome and retry.');return false}
 }
 async function raw(path,method='GET',body,token){
  const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_stream_watch?')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings')||path.startsWith('/rest/v1/newspaper_desk?')&&path.includes('item_key=eq.ti-address-history-vault'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
@@ -205,7 +208,7 @@ export async function initializeAccount(){
  sessionStorage.removeItem(STORE+':help');session={...next,user};persist();if(proof.mode!=='connect')void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},next.access_token).catch(()=>{});
    }catch{notice='Secure sign-in could not be verified. Please try again with the intended Google account.'}
   }else if(oauthError&&validProof(proof))notice=googleConnectIntent?'Google services connection was cancelled. Your newspaper account is still signed in.':'Google sign-in was not completed. Try again.';
-  else notice='Unrequested or expired sign-in callback ignored. Start sign-in from this newspaper.';
+  else notice='Sign-in could not be resumed in this browser tab. Open the newspaper in Safari or Chrome and start sign-in there. Your private data is unchanged.';
  }
  try{
  if(!session?.access_token){clearAccount(notice);return}
