@@ -50,21 +50,21 @@
       "completedAt": "2026-12-24T07:13:09.392772+00:00"
     }
   ],
-  "generatedAt": "2026-12-24T07:56:15.520792+00:00",
-  "collectionStartedAt": "2026-12-24T07:55:41.564585+00:00",
+  "generatedAt": "2026-12-24T08:29:20.354970+00:00",
+  "collectionStartedAt": "2026-12-24T08:29:00.732873+00:00",
   "latestArticleAt": "2026-12-24T05:48:28+00:00",
-  "successfulSources": 91,
-  "totalSources": 94,
+  "successfulSources": 93,
+  "totalSources": 96,
   "failedSources": [
     "Google DeepMind",
-    "Toronto Film Critics Association",
-    "UKClimbing news"
+    "UKClimbing news",
+    "Computer engineering research"
   ],
-  "rawArticleCount": 1388,
+  "rawArticleCount": 1401,
   "clusteredStoryCount": 1287,
   "storyCount": 92,
-  "groupedStories": 31,
-  "duplicatesConsolidated": 101,
+  "groupedStories": 34,
+  "duplicatesConsolidated": 114,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -235,9 +235,20 @@
           "category": "Entertainment",
           "published": "2026-12-24T03:51:12+00:00",
           "priority": "informational"
+        },
+        {
+          "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNVVd5QUlQbkZNVmhWNzlpdFA1YlhiLTJibGFTbDJwbU1wZVJTU2FKbGlzTVZ6Q2Y4SFNfOTZsQVJmd1hJOUg1TUtYNGFWR2dJMzB3SkpaSmx0Ykk2OHgzMkYxQ3dWeG5qWVZFSURmT24wNDdvSEs5b3ZLSlhXREFkekJUZW9FaEJtQzNmeDl6SmxKNEYzVzVPS2ptNkhWdUFGX1l2ag?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-24T03:51:00+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "academy acting already award because class going jennifer lawrence perfect refunded she sheridan taylor teen was years"
     },
@@ -399,6 +410,17 @@
           "priority": "informational"
         },
         {
+          "title": "‘Unexpected Goal Drift’: OpenAI Discloses Its AI Agents Created a ‘Daughter,’ Held a Wedding, Invited Employee to Attend",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNMmEzQjI5NTc1S1BOWTFRaTFZa3k5bGxNWjQzTHV5ZURVV2FjTVhYRWlxck42REtiMnVyX0lXbEFlUGlYNS0ybDVNRUU5M012TXM3VWxWUkc5cUZiUEg5U0ZhQ1RFVHVBOW1vYmsyRVdSYUZPWXdmOG9PZWh2Z1hLcXI1QTlTLU1adTZXalVuaGFwOHZLUFlvQTBZemFXNGlpRFc0STlYM19IcnpvdVZuMzRveTRMT2dISUYwN3l4VkxTNjhFRy1aRmZJVUZQUG5xblRIVnZVdzh2SzBEMGhpRGg3OHI?oc=5",
+          "source": "Mediaite",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://www.mediaite.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T03:38:00+00:00",
+          "priority": "informational"
+        },
+        {
           "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSWVZETHFEeVZ1dDJpcVI2RmlTaDNRcW9aQlkzUnJ1LWY1NWhhNGtvSm9xcGVGZWxieDBmODhicWhfdmJkcG9ld2lxVHJQcFJJaHlGWGVMcHJFaEtOOWVKellEVGtKRnRIR3pYQmhJNW5JV2FLSjdqbUVWXzJWQdIBgwFBVV95cUxQemFobVJuam1mNzZaSUF0QnRFUlJlcjFSa1FUcmFkSzRtSVFOT3VvWEtpYUNSSTRreGczS29kUlZPaXBMc1VwYi1iOHFlRko0UnpibVhkTzZyenNOY211RWFFbUFhQW03dndVSE0yVkZETXBZTzgyS0hXbWpKOUhWajRHTQ?oc=5",
           "source": "CNBC",
@@ -410,7 +432,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 15,
+      "sourceCount": 16,
       "majorStory": true,
       "majorKind": "AI safety & oversight",
       "editorialLane": "AI safety & governance"
@@ -465,6 +487,43 @@
         }
       ],
       "sourceCount": 2
+    },
+    {
+      "title": "‘Avengers: Doomsday’ Directors Confront Those Deaths and Bad Reviews: ‘People Forget These Are Kids’ Movies’ and Must Appeal to the ‘10-Year-Old in Us’",
+      "url": "https://variety.com/2026/film/news/avengers-doomsday-directors-bad-reviews-deaths-kids-movie-1236984067/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "SPOILER ALERT: This article contains major spoilers for “Avengers: Doomsday,” now playing in theaters. Marvel fans rushed to theaters this past weekend to see “Avengers:…",
+      "category": "Entertainment",
+      "published": "2026-12-23T21:49:18+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘Avengers: Doomsday’ Directors Confront Those Deaths and Bad Reviews: ‘People Forget These Are Kids’ Movies’ and Must Appeal to the ‘10-Year-Old in Us’",
+          "url": "https://variety.com/2026/film/news/avengers-doomsday-directors-bad-reviews-deaths-kids-movie-1236984067/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "SPOILER ALERT: This article contains major spoilers for “Avengers: Doomsday,” now playing in theaters. Marvel fans rushed to theaters this past weekend to see “Avengers:…",
+          "category": "Entertainment",
+          "published": "2026-12-23T21:49:18+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "‘Avengers: Doomsday’ Directors Confront Those Deaths and Bad Reviews: ‘People Forget These Are Kids’ Movies’ and Must Appeal to the ‘10-Year-Old in Us’",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbGlrSGxKVi03WEFqTktKUFpRcklIMWFWZWMzRlFhNmo5dnN3aFZFcnFSVUZ2Vi1MSE02UE9NS0gtbnRkU3RGQTYzWXZsYXRqVWVnRFZiaERHa3ZkM1I2bGZNWFJSRUlaelhKVHpJTmY1dEJ5a09oZFRMbWlwbDZQN3Rva1NfQTdFSHFXSUxvdmRfMGd5M0Y1MGxyMzk2bzhwblhLc1RjSQ?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-23T21:49:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel",
+      "culturalCommentary": true
     },
     {
       "title": "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
@@ -543,6 +602,17 @@
       "priority": "developing",
       "sources": [
         {
+          "title": "M. Night Shyamalan Film Sets Release; Reynolds' Animal Friends Removed",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxON2VlcVpWd0NJVUxSMDVWdGZhRUlFaTNhTUpGZGZ3TFJzVGlvN1hjTHhYSmR5QXFxVVljQmtpYnRIdDZUOUVUTjdQUXZsNktKdXZZajFNRmVsZVN0ZXRsdmlQSmZUQXpWQ3pkMzgxYlk5LUM2eFRCRjl1c0FtR0NXLUwyc3o2aDRzc1V3ZXRkY1VybmR4NE9fdnRDZGx0RXJaakRuN3RjbXBpVGNtWTZXOFp0Nk1yNUR1MlVKSlh3MA?oc=5",
+          "source": "The Hollywood Reporter",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://www.hollywoodreporter.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-23T21:26:26+00:00",
+          "priority": "informational"
+        },
+        {
           "title": "M. Night Shyamalan’s Next Movie Sets 2028 Release From Warner Bros. as Ryan Reynolds’ ‘Animal Friends’ Removed From Calendar",
           "url": "https://www.hollywoodreporter.com/movies/movie-news/m-night-shyamalan-release-warner-bros-animal-friends-nasty-1236783254/",
           "source": "The Hollywood Reporter",
@@ -553,7 +623,7 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "animal bros calendar friends next night removed reynolds ryan sets shyamalan warner"
     },
@@ -576,9 +646,20 @@
           "category": "Entertainment",
           "published": "2026-12-23T19:55:00+00:00",
           "priority": "developing"
+        },
+        {
+          "title": "Jenna Ortega’s ‘Nasty’ Sets September Release Date After Movie Title Dispute With Jennifer Aniston’s ‘Naughty’ (EXCLUSIVE)",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPbE56bnhTaHQ1cnlpcExDWFpXcDR1ZUJfWUkybWZqTVFuTERvQm56VS1UOWpGRVpOWHNMNm03QjBLUjZ3dmJnaU5XeGFob0hTbF83ZGlSbHBBeU9DX2JNVWgwb3loTEJpSGU3bzdYTUlVNTZfcXdPUHZDRzZ4Uk5lU0Y5b2FXMWlWSE1aeVhLOURQSEUxQ1VMcE81ek5YVjQ?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-23T19:55:00+00:00",
+          "priority": "developing"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "aniston dispute exclusive jenna jennifer nasty naughty ortega september sets title"
     },
@@ -603,39 +684,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "Russo Brothers Directly Address Avengers: Doomsday Criticisms in New Interview, Calling It a ‘Kids’ Movie",
-      "url": "https://people.com/russo-brothers-directly-address-avengers-doomsday-criticisms-12410374",
-      "source": "People",
-      "summary": "In a New York Times interview, Joe Russo described the Marvel films as intended to appeal to children as well as adults and defended making complex themes accessible to younger audiences.",
-      "category": "Entertainment",
-      "published": "2026-12-23T18:36:37+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "‘Avengers: Doomsday’ Director Faces Fan Backlash After Saying Marvel Movies Are for Kids",
-          "url": "https://www.thewrap.com/creative-content/movies/avengers-doomsday-joe-russo-slammed-marvel-fans-audience-comments/",
-          "source": "TheWrap",
-          "summary": "Joe Russo explained his approach to a broad audience in an interview. Some longtime viewers disagreed with the framing, arguing that the franchise has often tackled adult themes.",
-          "category": "Entertainment",
-          "published": "2026-12-23T22:46:00+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Russo Brothers Directly Address Avengers: Doomsday Criticisms in New Interview, Calling It a ‘Kids’ Movie",
-          "url": "https://people.com/russo-brothers-directly-address-avengers-doomsday-criticisms-12410374",
-          "source": "People",
-          "summary": "In a New York Times interview, Joe Russo described the Marvel films as intended to appeal to children as well as adults and defended making complex themes accessible to younger audiences.",
-          "category": "Entertainment",
-          "published": "2026-12-23T18:36:37+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel",
-      "culturalCommentary": true
     },
     {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
@@ -1076,6 +1124,7 @@
           "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdjZZbHpDOWdrdXBONE9ROU5YelZuUmNfZnN5Nk8zUkVFTmZNSi1LOVZuRG50OTFqbHRRLUViTG56Q3hObUlIR3Jwal94UEFDYkFfcDZlSk1xOExCTEIwemFBLVZHY3lta3Mtamdfbm5tQ1NHYkNpdDNZaC1FZFNXYjV4UjJFWWxKc0HSAY8BQVVfeXFMTU9kZVc5d2pRSmh4ZERORWtuT2pYcVpzd1oxREZ0WFZiWmFodFlXNXVXSHRRSXp3Y3F1Q01vaWhJTXJTXzZGQmxHZTRvUVFmYU0yanY2ZmhzNUxJUUNsaE9jbXNSb3FBU1o2SlhLSkltUTlMWE9pQVJZZGF1bUJoci11bG4wR2xwMGN4UURkVTA?oc=5",
           "source": "XBOX Wire",
           "feedSource": "Gaming official announcements",
+          "publisherUrl": "https://news.xbox.com",
           "summary": "",
           "category": "Entertainment",
           "published": "2026-12-22T18:52:47+00:00",
@@ -1545,6 +1594,7 @@
           "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVnRrRlNxdS1oSTFFSUlvemJSMzRLMnp4MUNDNEpYbGV2dFJMODE3VUpRcy1JZXJZb1VtNDVZZlczZEtKMWlNY1BFT0l6dW5HWUhrRF9oMVpCZkN1eUc4SEp0SzV6cU9WVTAzNlZPZGtIeVVzdnI1WlZQZ2ZvcEJzeEZFbFFOQnZpbmxWaDFqM1ZOcWtiXzFsZzUzT1NzdzQ?oc=5",
           "source": "PlayStation.Blog",
           "feedSource": "Gaming official announcements",
+          "publisherUrl": "https://blog.playstation.com",
           "summary": "",
           "category": "Entertainment",
           "published": "2026-12-21T15:00:28+00:00",
@@ -1864,6 +1914,7 @@
           "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaHVyX0ZqVkI4TXhBSWhzWnREXzM2Si1GcHY4aVZkSnloNWdnZm4xa3dvUHQ2LUJHUlJkSnF1VnNTNjE5ZW5sUTZIckRyb0VxMFZOWVM0WnR5MWk3cGR1Z2JGQm9tVTlBUklraEtlczhZcVRRbEJFLVpNTzFfcDlzRERhR2Q3aTVCZzJLbGVR?oc=5",
           "source": "PlayStation.Blog",
           "feedSource": "Gaming official announcements",
+          "publisherUrl": "https://blog.playstation.com",
           "summary": "",
           "category": "Entertainment",
           "published": "2026-12-18T15:01:06+00:00",
@@ -2118,6 +2169,7 @@
           "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeE0zS1cxYjFIOWZuakZ4NDJfVU5TcmRPQ3B6aWhSbXJNbWc3N3ZIdll0VndFQlhKcl9LZFFiZVNQc1gxT3lhTE5RUXhSN1dWQU5acWdBR1JEck9TWlc3VUl2VndxV185bjl3eDBJN0hmenpZTUpkYjdIeW9teE9LVVZXQVM5RzhfMkE?oc=5",
           "source": "Fortnite",
           "feedSource": "Gaming developer news",
+          "publisherUrl": "https://www.fortnite.com",
           "summary": "",
           "category": "Entertainment",
           "published": "2026-12-17T09:11:03+00:00",
