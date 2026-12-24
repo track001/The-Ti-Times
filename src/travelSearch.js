@@ -26,6 +26,9 @@ export function parseTravelText(text){
  const blocks=[];let block={title:'Travel information',aliases:'travel information',lines:[]};
  const flush=()=>{if(block.lines.length)blocks.push(block)};
  for(const [i,line] of lines.entries()){
+  if(/^known travel{1,2}er number\s*(?:\(KTN\)|KTN)?\s*:/i.test(line)){
+   flush();block={title:'TSA PreCheck',aliases:'known traveler number ktn precheck tsa',lines:[line]};continue
+  }
   const identity=line.match(/^([\p{L} .-]{1,45}?)(?:[’']s)?\s+(passport(?: document)?(?: number)?|KTN|known traveler number|PASSID)\s*:/iu);
   const heading=/^[\p{L}.-]{2,24}:?$/u.test(line)&&/^(passport(?: number)?|KTN|known traveler number|PASSID)\s*:/i.test(lines[i+1]||'');
   if(heading||identity&&!/^(known|global entry|tsa precheck|passport|document|travel)$/i.test(identity[1])){
@@ -52,6 +55,9 @@ export function parseTravelText(text){
 export function searchTravel(blocks,query){
  const terms=clean(query).split(/\s+/).filter(Boolean);
  if(!terms.length)return [];
- return blocks.filter(b=>{const v=clean([b.title,b.aliases,...b.lines].join(' '));return terms.every(term=>v.includes(term))}).slice(0,30);
+ return blocks.filter(b=>{const v=clean([b.title,b.aliases,...b.lines].join(' '));return terms.every(term=>term==='ti'?v.split(' ').some(word=>word==='ti'||word==='tiana'):v.includes(term))}).sort((a,b)=>{
+  if(!terms.includes('ktn'))return 0;
+  return Number(b.title==='TSA PreCheck')-Number(a.title==='TSA PreCheck');
+ }).slice(0,30);
 }
 export function searchReference(entries,query){const terms=clean(query).split(/\s+/).filter(Boolean);if(!terms.length)return [];return entries.filter(e=>{const v=clean(e.search);return terms.every(t=>v.includes(t))}).slice(0,12)}

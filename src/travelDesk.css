@@ -45,3 +45,11 @@
 .travel-reference-results>summary{font-size:.85rem;cursor:pointer;color:var(--ft-accent)}
 .travel-import .ticket-confirm{display:flex;gap:8px;align-items:center}.travel-import .ticket-confirm input{width:auto;flex:none}
 @media(max-width:480px){.travel-unlock{grid-template-columns:1fr}.travel-private-result dl>div{grid-template-columns:minmax(0,100px) minmax(0,1fr);gap:8px}.travel-private-result dt{font-size:.75rem}.travel-private-result dd{font-size:.84rem}.travel-private-result>header{align-items:flex-start;flex-direction:column}.travel-search{padding:12px}.travel-search-head .travel-lock{flex:none}}
+
+.travel-results details.travel-private-result{display:block;min-width:0;overflow-wrap:anywhere}
+.travel-results details.travel-private-result>summary{cursor:pointer;min-height:44px;line-height:1.4;padding:12px 0;box-sizing:border-box;font-weight:650}
+.travel-results details.travel-private-result:not([open])>:not(summary){display:none}
+.travel-search .travel-unlock input{font-size:16px;min-width:0;width:100%;box-sizing:border-box}
+.travel-search .travel-unlock button{min-height:44px}
+.travel-results details.travel-private-result{scroll-margin-top:110px}
+.travel-search .ft-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
