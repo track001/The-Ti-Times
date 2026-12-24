@@ -1,3 +1,4 @@
+import SocialPulse from './SocialPulse.jsx';
 import PlainTerms from './PlainTerms.jsx';
 import StoryConnections from './StoryConnections.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
@@ -20,7 +21,12 @@ const tones = {
 };
 const validLink = value => { try {return new URL(value).protocol === 'https:';} catch {return false;} };
 
-export default function CurrentEvents({saved=[],onSave}) {
+export default function NewsAndTrends({saved=[],onSave}) {
+  const [view,V]=useState('current');
+  return <section className="news-trends-shell" aria-label="News & Trends"><nav className="news-trends-tabs" aria-label="News and trends sections"><button type="button" aria-pressed={view==='current'} onClick={()=>V('current')}>Current Events</button><button type="button" aria-pressed={view==='social'} onClick={()=>V('social')}>Social Pulse</button></nav>{view==='current'?<CurrentEvents saved={saved} onSave={onSave}/>:<SocialPulse saved={saved} onSave={onSave}/>}</section>;
+}
+
+function CurrentEvents({saved=[],onSave}) {
   const [data,setData] = useState(null);
   const [failed,setFailed] = useState(false);
   useEffect(() => {

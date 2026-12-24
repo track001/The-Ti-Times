@@ -20,6 +20,9 @@ on:
       - 'tests/test_neurodiversity_research.py'
       - 'scripts/defense_briefing.py'
       - 'scripts/current_events.py'
+      - 'scripts/social_pulse.py'
+      - 'scripts/social_pulse_reviewed.json'
+      - 'tests/test_social_pulse.py'
       - 'tests/test_defense_briefing.py'
       - 'tests/test_current_events.py'
       - 'scripts/adhd_community.py'
@@ -83,6 +86,9 @@ jobs:
       - name: Collect current events
         run: python scripts/current_events.py
 
+      - name: Collect public conversation and search trends
+        run: python scripts/social_pulse.py
+
       - name: Collect ADHD community discussions
         run: python scripts/adhd_community.py
 
@@ -114,7 +120,7 @@ jobs:
           git config user.name "Ti Times Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add public/data/perspectives.json public/data/film-chart.json public/data/neurodiversity-research.json public/data/gaming.json public/data/adhd-community.json public/data/career-leads.json public/data/careers.json public/data/current-events.json public/data/feed.json public/data/research.json public/data/competitions.json public/data/art-collection.json public/data/climbing-video-feed.json
+          git add public/data/social-pulse.json public/data/perspectives.json public/data/film-chart.json public/data/neurodiversity-research.json public/data/gaming.json public/data/adhd-community.json public/data/career-leads.json public/data/careers.json public/data/current-events.json public/data/feed.json public/data/research.json public/data/competitions.json public/data/art-collection.json public/data/climbing-video-feed.json
 
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"

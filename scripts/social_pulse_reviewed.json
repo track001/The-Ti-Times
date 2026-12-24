@@ -1,0 +1,48 @@
+{
+  "discussions": [
+    {
+      "title": "Marvel fans debate Joe Russo’s comments about the Avengers audience",
+      "url": "https://www.thewrap.com/creative-content/movies/avengers-doomsday-joe-russo-slammed-marvel-fans-audience-comments/",
+      "source": "TheWrap",
+      "lane": "Culture & entertainment",
+      "published": "2026-12-23T22:46:00+00:00",
+      "evidence": "Reported online discussion",
+      "summary": "Joe Russo argued that Marvel films should work for young viewers as well as adults. TheWrap documented criticism from X users who felt the franchise’s appeal and themes extend beyond children.",
+      "topic": "Joe Russo Avengers Doomsday",
+      "related": [
+        {
+          "title": "The Russo brothers respond to criticism of Avengers: Doomsday",
+          "url": "https://people.com/russo-brothers-directly-address-avengers-doomsday-criticisms-12410374",
+          "source": "People"
+        }
+      ]
+    },
+    {
+      "title": "The airport theory travel trend returns during the holiday rush",
+      "url": "https://www.mysanantonio.com/news/austin/article/austin-bergstrom-airport-22593182.php",
+      "source": "MySA",
+      "lane": "Everyday life",
+      "published": "2026-12-22T18:35:19+00:00",
+      "evidence": "Reported TikTok trend",
+      "summary": "A Texas airport warned travelers against social-media advice encouraging them to arrive too close to departure. Travelers should follow the airline and airport’s own arrival guidance instead.",
+      "topic": "airport theory TikTok"
+    },
+    {
+      "title": "The AI-agent wedding story and the research oversight debate",
+      "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
+      "source": "Reuters",
+      "lane": "Technology & AI",
+      "published": "2026-12-24T02:27:35+00:00",
+      "evidence": "Reported public discussion",
+      "summary": "OpenAI’s follow-up attributed the unusual experiment partly to employee interference with monitoring and did not establish an independent containment breach. The Associated Press also reported a researcher’s public response on X.",
+      "topic": "OpenAI EIM1 agents wedding",
+      "related": [
+        {
+          "title": "OpenAI describes its interrupted experimental model research",
+          "url": "https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8",
+          "source": "Associated Press"
+        }
+      ]
+    }
+  ]
+}

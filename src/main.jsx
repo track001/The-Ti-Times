@@ -1103,7 +1103,7 @@ function MyDesk({ saved, onSave, onRename }) {
 const sectionGuides={
   "Feed": "Start with the daily briefing for a quick read across the paper. Open a headline for the source, or save a story to revisit in My Desk.",
   "Church": "Catch up on a Journey Church sermon or explore the history behind a tradition. Choose Church & sermons for messages or Christian History for lessons and practice.",
-  "Current Events": "Catch up on U.S. policy, the Middle East, and international affairs in up to three stories. Read the context, then open the reporting behind each story.",
+  "Current Events": "Current Events collects up to three key U.S. and international stories. Social Pulse follows reported cultural and online discussions, with dated search trends and original source links. Neither a trending search nor an online reaction establishes public consensus.",
   "Flight Tracker": "Check the next leg of a trip or compare travel plans. Select a trip to see flights and stays, check the status timestamp, or copy departure, return, or both. Search Travel information for a name or KTN after connecting your document.",
   "Weather": "Compare local conditions and time zones before a trip. Search by city, postal code, or airport code, then check the forecast and world clocks.",
   "Cyber & Tech": "See which incidents and software vulnerabilities deserve a closer look. Check the original advisory for affected versions and recommended fixes.",

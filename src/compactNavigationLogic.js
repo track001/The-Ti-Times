@@ -12,4 +12,4 @@ export function primaryTopics(width,sunday=false){
 }
 export function groupedRemaining(primary,signedIn=false,pets=false){return TOPIC_GROUPS.map(([label,names])=>[label,(signedIn&&label==='Tools & project'?[...names,'Toolbelt']:signedIn&&pets&&label==='Interests & daily life'?[...names,'Pets']:names).filter(n=>!primary.includes(n))]).filter(([,names])=>names.length)}
 
-export const SHORT_LABELS={'Flight Tracker':'Flights','Current Events':'News','Space & Aviation':'Aviation','Cyber & Tech':'Cyber & Tech','Art Gallery':'Gallery','AI & Emerging Technology':'AI & Tech','DoD · Space & Cyber':'DoD Cyber','Restaurants of the Week':'Cooking & Dining','Systems Engineering':'Systems Eng.','Technical Overview':'Tech Overview'};
+export const SHORT_LABELS={'Flight Tracker':'Flights','Current Events':'News & Trends','Space & Aviation':'Aviation','Cyber & Tech':'Cyber & Tech','Art Gallery':'Gallery','AI & Emerging Technology':'AI & Tech','DoD · Space & Cyber':'DoD Cyber','Restaurants of the Week':'Cooking & Dining','Systems Engineering':'Systems Eng.','Technical Overview':'Tech Overview'};

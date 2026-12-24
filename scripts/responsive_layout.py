@@ -37,7 +37,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def navigate(page, route):
     nav = page.get_by_role("navigation", name="Newspaper sections")
-    labels = ["Gallery"] if TI and route == "Art Gallery" else ["Cooking & Dining", "Dining"] if route == "Restaurants of the Week" else ([route] if TI else LABELS.get(route, [route]))
+    labels = ["News & Trends"] if TI and route == "Current Events" else ["Gallery"] if TI and route == "Art Gallery" else ["Cooking & Dining", "Dining"] if route == "Restaurants of the Week" else ([route] if TI else LABELS.get(route, [route]))
     for label in labels:
         button = nav.get_by_role("button", name=label, exact=True)
         if button.count() and button.first.is_visible():
@@ -1650,6 +1650,15 @@ def main():
                         try:
                             navigate(page, route)
                             check_width(page, f"{width}px {route}")
+                            if TI and route == "Current Events":
+                                pulse_nav=page.get_by_role("navigation",name="News and trends sections")
+                                pulse_nav.get_by_role("button",name="Social Pulse",exact=True).click()
+                                expect(page.get_by_role("heading",name="Social Pulse",exact=True)).to_be_visible()
+                                page.get_by_role("button",name="Culture & entertainment",exact=True).click()
+                                expect(page.get_by_role("button",name="Culture & entertainment",exact=True)).to_have_attribute("aria-pressed","true")
+                                check_width(page,f"{width}px Social Pulse")
+                                pulse_nav.get_by_role("button",name="Current Events",exact=True).click()
+                                expect(page.get_by_role("heading",name="Current Events",exact=True)).to_be_visible()
                             if route in ("Climbing","Competition Climbing"):
                                 local = page.locator(".shared-comp-filters").get_by_role("checkbox",name="Colorado only")
                                 expect(local).not_to_be_checked()
