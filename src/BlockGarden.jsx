@@ -3,6 +3,7 @@ import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {COLS,ROWS,cells,landing,newGame,action,tick} from './blockEngine.js';
 import {subscribeAccount,getAccountSnapshot,signIn,helpUser,loadBlockScores,saveBlockScore,removeBlockScore} from './accountStorage.js';
+import {beginGesture,moveGesture,holdGesture,endGesture,HOLD_MS} from './blockGesture.js';
 import './entertainmentDigest.css';
 import './blockArcade.css';
 const KEY='ti-block-pending-v1';
@@ -20,9 +21,10 @@ function Scoreboard({pending,onSaved}){
 }
 export default function BlockGarden(){
  const [s,S]=useState(newGame),[open,O]=useState(()=>!!pendingScore()),[leader,L]=useState(()=>!!pendingScore()),[pending,P]=useState(pendingScore);
- const board=useRef(null),dialog=useRef(null),keys=useRef(new Map()),prev=useRef(0),frame=useRef(0),launch=useRef(null);
+ const board=useRef(null),dialog=useRef(null),keys=useRef(new Map()),prev=useRef(0),frame=useRef(0),launch=useRef(null),gesture=useRef(null),holdTimer=useRef(null);
  const run=a=>S(v=>action(v,a));
- function clear(){keys.current.clear()}
+ function cancelGesture(){window.clearTimeout(holdTimer.current);holdTimer.current=null;gesture.current=null}
+ function clear(){keys.current.clear();cancelGesture()}
  function pause(){clear();S(v=>!v.paused&&!v.over?action(v,'pause'):v)}
  function start(){S(v=>v.over?action(newGame(),'pause'):v.paused?action(v,'pause'):v);board.current?.focus({preventScroll:true})}
  function remember(v){if(!v.score)return;let result={score:v.score,lines:v.lines};if(!pending||pending.score<result.score){P(result);try{sessionStorage.setItem(KEY,JSON.stringify(result))}catch{}}}
@@ -34,19 +36,30 @@ export default function BlockGarden(){
  const repeated=new Set(['left','right','soft']);
  function down(a){if(keys.current.has(a))return;run(a);if(repeated.has(a))keys.current.set(a,{next:performance.now()+(a==='soft'?35:145)})}
  function up(a){keys.current.delete(a)}
- function keydown(e){const a=mapping[e.key];if(!a||a==='hold')return;e.preventDefault();if(e.repeat)return;down(a)}
- function keyup(e){const a=mapping[e.key];if(a){e.preventDefault();up(a)}}
+ function keydown(e){if(e.target!==board.current||e.ctrlKey||e.metaKey||e.altKey)return;const a=mapping[e.key];if(!a||a==='hold')return;e.preventDefault();if(e.repeat)return;down(a)}
+ function keyup(e){if(e.target!==board.current)return;const a=mapping[e.key];if(a){e.preventDefault();up(a)}}
  function close(){pause();O(false);L(false);launch.current?.focus()}
  function showRanks(){pause();if(s.over)remember(s);L(true)}
- const ghost=landing(s),at=(p,x,y)=>cells(p).some(([a,b])=>a===x&&b===y);
+ function applyGesture(actions){if(actions.length)S(v=>actions.reduce((q,a)=>action(q,a),v))}
+ function touchStart(e){
+  if(s.paused||s.over||gesture.current||e.button!==0||e.target.closest('button'))return;
+  e.preventDefault();board.current?.focus({preventScroll:true});
+  e.currentTarget.setPointerCapture(e.pointerId);
+  gesture.current={id:e.pointerId,g:beginGesture(e.clientX,e.clientY,e.currentTarget.clientWidth/COLS)};
+  holdTimer.current=window.setTimeout(()=>{const current=gesture.current;if(!current)return;const n=holdGesture(current.g);current.g=n.gesture;applyGesture(n.actions)},HOLD_MS);
+ }
+ function touchMove(e){const current=gesture.current;if(!current||current.id!==e.pointerId)return;e.preventDefault();const n=moveGesture(current.g,e.clientX,e.clientY);current.g=n.gesture;if(current.g.mode!=='pending'){window.clearTimeout(holdTimer.current);holdTimer.current=null}applyGesture(n.actions)}
+ function touchEnd(e){const current=gesture.current;if(!current||current.id!==e.pointerId)return;e.preventDefault();const n=moveGesture(current.g,e.clientX,e.clientY);applyGesture([...n.actions,...endGesture(n.gesture)]);cancelGesture()}
+ function touchCancel(e){if(gesture.current?.id===e.pointerId)cancelGesture()}
+ const ghost=landing(s),cellSet=p=>new Set(cells(p).map(([x,y])=>y*COLS+x)),activeCells=cellSet(s.active),ghostCells=cellSet(ghost);
  return <aside className="panel block-garden bg-launch" aria-label="Falling blocks mini game"><div className="block-garden-head"><h3>Falling blocks</h3></div><div className="bg-launch-art" aria-hidden="true">{['T','I','O','S'].map(t=><Preview type={t} key={t}/>)}</div><button ref={launch} onClick={()=>{L(false);O(true)}}>Open arcade</button><button onClick={()=>{L(true);O(true)}}>High scores</button>{open&&createPortal(<dialog ref={dialog} className="bg-dialog" aria-label="Falling blocks arcade" onKeyDown={e=>{
  if(leader||e.ctrlKey||e.altKey||e.metaKey||mapping[e.key]!=='hold')return
  e.preventDefault();e.stopPropagation()
  if(!e.repeat&&!s.paused&&!s.over&&!s.held){run('hold');board.current?.focus({preventScroll:true})}
-}} onCancel={e=>{e.preventDefault();close()}}><header><div><small>Block Garden</small><h2>Falling blocks</h2></div><button onClick={close} aria-label="Close arcade">Close</button></header>{leader?<><button onClick={()=>L(false)}>Back to game</button><Scoreboard pending={pending} onSaved={()=>{P(null);try{sessionStorage.removeItem(KEY)}catch{}}}/></>:<><div className="bg-stats"><span>Score <strong>{s.score.toLocaleString()}</strong></span><span>Lines <strong>{s.lines}</strong></span><span>Level <strong>{s.level}</strong></span></div><div className="bg-play"><div className="bg-side"><small>Hold</small><Preview type={s.hold}/><button disabled={s.paused||s.over||s.held} aria-keyshortcuts="C Shift" onClick={()=>{run('hold');board.current?.focus({preventScroll:true})}}>Hold</button></div><div className="bg-board" role="group" aria-label="Falling blocks board" tabIndex={0} ref={board} onKeyDown={keydown} onKeyUp={keyup} onBlur={clear}>
- {s.board.slice(ROWS-20).flatMap((r,i)=>r.map((v,x)=>{let y=i+ROWS-20,a=at(s.active,x,y),g=!a&&!v&&at(ghost,x,y);return <i key={i*COLS+x} data-block={a?s.active.type:v||undefined} data-ghost={g||undefined} aria-hidden="true"/>}))}
+}} onCancel={e=>{e.preventDefault();close()}}><header><div><small>Block Garden</small><h2>Falling blocks</h2></div><button onClick={close} aria-label="Close arcade">Close</button></header>{leader?<><button onClick={()=>L(false)}>Back to game</button><Scoreboard pending={pending} onSaved={()=>{P(null);try{sessionStorage.removeItem(KEY)}catch{}}}/></>:<><div className="bg-stats"><span>Score <strong>{s.score.toLocaleString()}</strong></span><span>Lines <strong>{s.lines}</strong></span><span>Level <strong>{s.level}</strong></span></div><div className="bg-play"><div className="bg-side"><small>Hold</small><Preview type={s.hold}/><small>{s.held?'Used':'Ready'}</small></div><div className="bg-board" role="group" aria-label="Falling blocks board" tabIndex={0} ref={board} onKeyDown={keydown} onKeyUp={keyup} onBlur={clear} onPointerDown={touchStart} onPointerMove={touchMove} onPointerUp={touchEnd} onPointerCancel={touchCancel} onLostPointerCapture={touchCancel} onContextMenu={e=>e.preventDefault()} data-active-type={s.active.type} data-active-x={s.active.x} data-active-rot={s.active.rot} data-held={s.held}>
+ {s.board.slice(ROWS-20).flatMap((r,i)=>r.map((v,x)=>{let y=i+ROWS-20,a=activeCells.has(y*COLS+x),g=!a&&!v&&ghostCells.has(y*COLS+x);return <i key={i*COLS+x} data-block={a?s.active.type:v||undefined} data-ghost={g||undefined} aria-hidden="true"/>}))}
  {s.event&&<div className="bg-flash" key={s.event.serial} aria-hidden="true"/>}{(s.paused||s.over)&&<div className="bg-cover"><strong>{s.over?'Garden full':s.started?'Paused':'Ready to play?'}</strong><button onClick={start}>{s.over?'Play again':s.started?'Resume':'Play'}</button>{s.over&&<button onClick={showRanks}>Save high score</button>}</div>}</div><div className="bg-side"><small>Next</small>{s.queue.slice(0,3).map((t,i)=><Preview type={t} key={i}/>)}</div></div>
  <div className="bg-bonus" role="status">{s.event?<><strong>{s.event.label}</strong> +{s.event.points.toLocaleString()}</>:null}</div>
- <div className="bg-controls">{[['left','Left','Move left'],['ccw','CCW','Rotate counterclockwise'],['cw','CW','Rotate clockwise'],['right','Right','Move right'],['soft','Soft','Soft drop'],['hard','Drop','Hard drop']].map(([a,label,name])=><button key={a} disabled={s.paused||s.over} aria-label={name} onPointerDown={e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);down(a)}} onPointerUp={()=>up(a)} onPointerCancel={()=>up(a)} onLostPointerCapture={()=>up(a)} onClick={e=>{if(e.detail===0)run(a)}}>{label}</button>)}</div>
- <div className="bg-actions"><button disabled={s.over} onClick={()=>{run('pause');board.current?.focus({preventScroll:true})}}>{s.paused?'Resume':'Pause'}</button><button onClick={()=>{if(s.started&&!s.over&&!confirm('Restart this run?'))return;S(newGame())}}>Restart</button><button onClick={showRanks}>High scores</button></div><p className="bg-keys">Arrow keys move/rotate · Z or X rotate · Space drops · C or Shift holds once per piece · P pauses. Hold left/right/down to repeat.</p><details><summary>Scoring and bonuses</summary><p>Clear one to four rows, rotate a T-piece into tight corners for T-spins, chain clears for combos, and clear the entire board for a perfect-clear bonus. Difficult clears back-to-back earn extra points. Soft and hard drops also score. Gravity gradually speeds up every ten lines.</p></details></>}</dialog>,document.body)}</aside>
+ <div className="bg-controls">{[['left','Left','Move left'],['hold','Hold','Hold piece'],['right','Right','Move right'],['ccw','Rotate L','Rotate counterclockwise'],['soft','Down','Soft drop'],['cw','Rotate R','Rotate clockwise'],['hard','Drop','Hard drop']].map(([a,label,name])=><button key={a} data-action={a} disabled={s.paused||s.over||(a==='hold'&&s.held)} aria-label={name} onPointerDown={e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);board.current?.focus({preventScroll:true});down(a)}} onPointerUp={()=>up(a)} onPointerCancel={()=>up(a)} onLostPointerCapture={()=>up(a)} onClick={e=>{if(e.detail===0)run(a)}}>{label}</button>)}</div>
+ <div className="bg-actions"><button disabled={s.over} onClick={()=>{clear();run('pause');board.current?.focus({preventScroll:true})}}>{s.paused?'Resume':'Pause'}</button><button onClick={()=>{if(s.started&&!s.over&&!confirm('Restart this run?'))return;clear();S(newGame())}}>Restart</button><button onClick={showRanks}>High scores</button></div><p className="bg-touch-hint">Drag left or right · Tap to rotate · Long press to hold · Drag down to soft drop.</p><details className="bg-key-guide"><summary>Keyboard controls</summary><p>Arrow keys move/rotate · Z or X rotate · Space drops · C or Shift holds once per piece · P pauses. Hold left/right/down to repeat.</p></details><details><summary>Scoring and bonuses</summary><p>Clear one to four rows, rotate a T-piece into tight corners for T-spins, chain clears for combos, and clear the entire board for a perfect-clear bonus. Difficult clears back-to-back earn extra points. Soft and hard drops also score. Gravity gradually speeds up every ten lines.</p></details></>}</dialog>,document.body)}</aside>
 }
