@@ -83,3 +83,24 @@ The two papers share a browser origin; browser storage keys are not a security b
 - Public pages served HTTPS with HSTS, a meta Content Security Policy and no-referrer policy. Header-based CSP and independent origins remain architecture considerations.
 - Public vehicle lookup returned model, recall and complaint records; the fuel-economy endpoint returned a service error. External outages are not proof of access-control failure.
 - [Security workflow](https://github.com/track001/The-Ti-Times/actions/runs/51641906832) and [responsive workflow](https://github.com/track001/The-Ti-Times/actions/runs/51641906904). Findings are held for owner review; no new numerical OWASP rating is assigned.
+
+## OWASP Top 10:2025 assessment · December 24, 2026
+
+Assessment dated December 24, 2026: 78/100. This is a new rubric-based baseline, not evidence that the application became less secure. Internal, equal-weight engineering estimate: 0 = no assurance; 5 = partial controls; 8 = implemented controls with some verification and residual gaps; 10 = comprehensive independent verification. The score is not an OWASP-issued rating, certification, probability of safety, or directly comparable with the earlier informal 82/100 estimate.
+
+The latest mail release passed security checks, responsive tests and the deployment workflow. [Security](https://github.com/track001/The-Ti-Times/actions/runs/51647783724) · [Responsive](https://github.com/track001/The-Ti-Times/actions/runs/51647783746) · [Deploy](https://github.com/track001/The-Ti-Times/actions/runs/51647783777).
+
+| Risk | /10 | Evidence | Remaining work |
+|---|---:|---|---|
+| A01 Broken access control | 8 | Public tables enforce RLS; simulated unauthorized roles returned no restricted rows. | Review privileged functions and test real cross-account access. |
+| A02 Security misconfiguration | 7 | HTTPS, restrictive metadata policies and database advisory checks. | Review open advisories and origin/response-header isolation. |
+| A03 Software supply chain failures | 9 | Dependency audit, public-source scan and CodeQL passed for both application commits. | Continue scanning and verify build provenance. |
+| A04 Cryptographic failures | 8 | HTTPS and encrypted-vault controls are documented. | Verify production recovery, session protection and key handling. |
+| A05 Injection | 8 | Source scanning and database policy checks provide partial assurance. | Expand hostile-input and stored-content regression coverage. |
+| A06 Insecure design | 8 | Access boundaries and feedback/shared-art quotas are implemented. | Extend abuse prevention and review threat models. |
+| A07 Authentication failures | 8 | Google sign-in, allowlists and simulated account tests exist. | Retest live multi-account OAuth and mobile session changes. |
+| A08 Software or data integrity failures | 8 | Prepublication gates and stale-write safeguards are implemented. | Strengthen client-submitted score validation and restore testing. |
+| A09 Security logging and alerting failures | 7 | Audit records and administrative review are present. | Verify alert delivery; add abuse detection and escalation. |
+| A10 Mishandling of exceptional conditions | 7 | Release gates and provider error handling have been exercised. | Test failure modes, recovery and interface regressions more broadly. |
+
+**Total: 78/100.** The shared database was inspected earlier on December 24; this assessment is not an independent penetration test. Three advisory warnings remain open. No database permissions were changed. See [OWASP Top 10:2025](https://top10.owasp.org/2025/).
