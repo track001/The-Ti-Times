@@ -59,5 +59,5 @@ export default function PigCoach({cheer=false}){
   }
   frame=requestAnimationFrame(draw);return()=>cancelAnimationFrame(frame);
  },[]);
- return <div className="bg-pig" aria-label="Waddles-inspired cheering pig"><canvas ref={canvas} width="144" height="164" aria-hidden="true"/><span>Waddles</span></div>
+ return <div className="bg-pig" data-coach-design="cartoon-pear-v2" aria-label="Waddles-inspired cheering pig"><canvas ref={canvas} width="144" height="164" aria-hidden="true"/><span>Waddles</span></div>
 }

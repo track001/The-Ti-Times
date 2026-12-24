@@ -38,22 +38,26 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 def navigate(page, route):
     nav = page.get_by_role("navigation", name="Newspaper sections")
     labels = ["News & Trends"] if TI and route == "Current Events" else ["Gallery"] if TI and route == "Art Gallery" else ["Cooking & Dining", "Dining"] if route == "Restaurants of the Week" else ([route] if TI else LABELS.get(route, [route]))
+    drawer = page.locator("dialog.nav-drawer[open]")
+    if drawer.count():
+        drawer.get_by_role("button", name="Close navigation", exact=True).click()
     for label in labels:
         button = nav.get_by_role("button", name=label, exact=True)
         if button.count() and button.first.is_visible():
             button.first.click()
             break
     else:
-        trigger = nav.get_by_role("button", name=re.compile(r"^More$|more topics", re.I))
-        if trigger.get_attribute("aria-expanded") != "true":
-            trigger.click()
+        nav.get_by_role("button", name=re.compile(r"^More$|more topics", re.I)).click()
+        expect(drawer).to_be_visible()
         for label in labels:
-            button = nav.get_by_role("button", name=label, exact=True)
+            button = drawer.get_by_role("button", name=label, exact=True)
             if button.count() and button.first.is_visible():
                 button.first.click()
                 break
         else:
+            drawer.get_by_role("button", name="Close navigation", exact=True).click()
             raise AssertionError(f"Missing navigation route {route}")
+    expect(drawer).to_have_count(0)
     expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", route)
     page.wait_for_timeout(120)
 
@@ -536,6 +540,7 @@ def check_auth_navigation(browser, url, width=390):
         assert page.evaluate("() => !Object.keys(sessionStorage).some(k => k.endsWith(':pkce'))"), "PKCE proof was not removed"
         expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Flight Tracker")
         expect(page.get_by_role("navigation", name="Flight Tracker sections")).to_be_visible()
+        page.wait_for_function("window.scrollY <= 1")
         check_width(page, f"{width}px after simulated secure sign-in")
         if width>=600:
             return
@@ -711,14 +716,26 @@ def check_church(page, width):
 
 
 def check_nav_disclosure(page):
-    nav = page.get_by_role("navigation", name="Newspaper sections")
-    trigger = nav.get_by_role("button", name=re.compile(r"^More$|more topics", re.I))
-    # Navigation is a deliberate disclosure: pointer hover alone does not hide reading content.
+    trigger = page.locator(".compact-nav-trigger, .cam-nav-trigger")
     expect(trigger).to_have_attribute("aria-expanded", "false")
     trigger.hover()
     expect(trigger).to_have_attribute("aria-expanded", "false")
     trigger.click()
+    drawer = page.locator("dialog.nav-drawer[open]")
+    expect(drawer).to_be_visible()
     expect(trigger).to_have_attribute("aria-expanded", "true")
+    assert page.evaluate("getComputedStyle(document.body).position") == "fixed"
+    rect = drawer.bounding_box()
+    point = next(((x,y) for x,y in [(1,1),(page.viewport_size["width"]-2,1),(1,page.viewport_size["height"]-2)] if not (rect["x"]<=x<=rect["x"]+rect["width"] and rect["y"]<=y<=rect["y"]+rect["height"])), None)
+    if point:
+        page.mouse.click(*point)
+        expect(drawer).to_be_visible()
+    drawer.get_by_role("button", name="Close navigation", exact=True).click()
+    expect(drawer).to_have_count(0)
+    expect(trigger).to_have_attribute("aria-expanded", "false")
+    expect(trigger).to_be_focused()
+    trigger.click()
+    expect(drawer).to_be_visible()
     page.keyboard.press("Escape")
     expect(trigger).to_have_attribute("aria-expanded", "false")
     expect(trigger).to_be_focused()
