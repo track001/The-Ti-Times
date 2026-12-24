@@ -272,6 +272,7 @@ def check_private_travel(browser, url, width):
     if TI:
         rows["ti-traffic-routes"]=json.dumps({"places":[{"id":"a","name":"Fixture start","address":"100 Fiction Street, Denver, CO","region":"CO","point":[-104.8,39]},{"id":"b","name":"Fixture finish","address":"200 Fiction Street, Denver, CO","region":"CO","point":[-104.8,39.01]}],"routes":[{"id":"r","name":"Fixture commute","from":"a","to":"b","corridor":"Fixture road","region":"CO"}]})
     traffic_calls=[]
+    shared_record = None
     posts = []
     context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce", device_scale_factor=1)
     context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:" + site) + "," + json.dumps(json.dumps(session)) + ")")
@@ -298,6 +299,8 @@ def check_private_travel(browser, url, width):
             route.fulfill(status=204, headers=headers)
         elif "/rest/v1/rpc/newspaper_account_access" in request.url or "/rest/v1/rpc/newspaper_can_read_audit_log" in request.url:
             route.fulfill(json=True, headers=headers)
+        elif "/rest/v1/rpc/paper_travel_record" in request.url:
+            route.fulfill(body=json.dumps(shared_record),content_type="application/json",headers=headers)
         elif "/auth/v1/user" in request.url:
             route.fulfill(json=user, headers=headers)
         elif "/rest/v1/newspaper_desk" in request.url and request.method == "GET":
@@ -401,6 +404,7 @@ def check_private_travel(browser, url, width):
         expect(search.get_by_text("Vault unlocked.", exact=True)).to_be_visible()
         query.fill("global entry")
         expect(result.get_by_text("fixture-login@example.test", exact=True)).to_be_visible()
+        shared_record = {"synced":"2026-12-23","sections":[{"title":"TSA PreCheck","fields":[["Known Traveler Number (KTN)","FICTIONAL-KTN"]]},{"title":"Cameron · Passport","fields":[["Passport number","FICTIONAL-PASS"]]}]}
         navigate(page, "Pets")
         record = page.locator(".pet-record")
         expect(record).to_be_visible()
@@ -417,6 +421,18 @@ def check_private_travel(browser, url, width):
                 return r.width>0 && r.left>=0 && r.right<=innerWidth && b.scrollWidth<=b.clientWidth+1
             })"""), f"Favorites overflow at {viewport}px"
             check_width(page, f"{viewport}px six custom favorites")
+        navigate(page, "Flight Tracker")
+        page.get_by_role("navigation", name="Flight Tracker sections").get_by_role("button", name="Travel information").click()
+        shared = page.locator(".household-travel")
+        expect(shared).to_be_visible()
+        expect(shared.get_by_text("FICTIONAL-KTN",exact=True)).not_to_be_visible()
+        shared.get_by_role("button",name="KTN",exact=True).click()
+        expect(shared.get_by_text("FICTIONAL-KTN",exact=True)).to_be_visible()
+        shared.get_by_role("searchbox",name="Search travel records").fill("Cameron passport")
+        expect(shared.get_by_text("FICTIONAL-PASS",exact=True)).to_be_visible()
+        check_width(page,f"{width}px shared travel record")
+        shared.get_by_role("button",name="Hide records").click()
+        expect(shared).to_have_count(0)
     finally:
         context.close()
 

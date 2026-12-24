@@ -1,0 +1,12 @@
+.household-travel{min-width:0;overflow-wrap:anywhere}
+.household-travel .ht-heading,.household-travel .ht-links{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0}
+.household-travel .ht-heading{justify-content:space-between}
+.household-travel>label{display:grid;gap:6px;margin-top:15px}
+.household-travel>label input{min-width:0;width:100%;font-size:16px;padding:12px;box-sizing:border-box}
+.household-travel>.ht-heading button,.household-travel .ht-links button{min-height:44px;max-width:100%;white-space:normal}
+.household-travel .ht-links button[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}
+.household-travel>details{border-top:1px solid #aaa5;scroll-margin-top:155px}
+.household-travel>details>summary{padding:14px 3px;font-weight:650;cursor:pointer}
+.household-travel>details>dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:0 0 16px}
+.household-travel>details>dl dt{font-size:.85rem;opacity:.84}
+.household-travel>details>dl dd{margin:4px 0;font-weight:650;user-select:all;-webkit-user-select:all}

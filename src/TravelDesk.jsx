@@ -1,3 +1,4 @@
+import HouseholdTravel from './HouseholdTravel.jsx';
 import GoogleMark from './GoogleMark.jsx';
 import {consumeTravelReturn,sharedLink,familyTravelDocument} from './accountStorage.js';
 import React,{useState,useEffect,useSyncExternalStore} from 'react';
@@ -119,7 +120,7 @@ function TravelContents({storageKey,trips,selectedId,onSelect,onTicketSave,busy,
  const trip=trips.find(t=>t.id===selectedId)||trips[0], airlines=tripCarriers(trip), airports=tripAirports(trip);
  const risks=(trip?.flights||[]).slice(1).map((f,i)=>connectionAdvice(trip.flights[i],f)).filter(Boolean);
  return <div className="travel-desk">
- <DocumentSearch storageKey={storageKey} owner={owner}/>
+ <HouseholdTravel owner={owner}><DocumentSearch storageKey={storageKey} owner={owner}/></HouseholdTravel>
  <section className="travel-trip">
  <div className="travel-section-head"><h3>Ticket & baggage</h3>{trips.length>0&&<label><span className="sr-only">Selected itinerary</span><select value={trip.id} onChange={e=>onSelect(e.target.value)}>{trips.map(t=><option key={t.id} value={t.id}>{t.name} · {t.traveler}</option>)}</select></label>}</div>
  {trip?.flights.length?<div className="travel-ticket-list">{trip.flights.map(f=><article key={f.id} className="travel-ticket-row"><div className="travel-ticket-route"><strong>{f.number} · {f.from} to {f.to}</strong><small className="ft-muted">{localTime(f.departure,f.from)}</small></div><TicketNotes flight={f} busy={busy} onSave={ticket=>onTicketSave(f,ticket)}/></article>)}</div>:<p className="ft-muted">Add a flight to see suggested ticket requirements.</p>}
