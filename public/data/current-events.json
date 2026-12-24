@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-24T09:02:12.957688+00:00",
+  "updated": "2026-12-24T19:27:50.154888+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -18,28 +18,36 @@
       "title": "US-China trade truce extended by six months",
       "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
       "source": "BBC",
-      "published": "2026-12-24T04:50:47+00:00",
+      "published": "2026-12-24T14:25:11+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-      "responses": []
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Trump administration says the US and China have agreed to extend their trade truce for 6 months",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONUtsVWtHVUVfN080WnEtMjZiVHpPNTU2MjN3WG10RXRET3ZMQ2s1X1ZxZjNRVU0wdDZSU0lPQlBlb2lNci1IWHJfX1JFX1I3RjNtS2doTHFKUGRFRzE1RWpGc081XzNxYVpGcGtaTzNjRTNjZHowS2w1QzRCb1B0NWs4MVFULUhlV2ExREFwR0FOX2xfX29wNW9seUR2QTFobC10VkN0WFFKX2RTRHN3MDB1aUZieXFVNlNtSkltNkR1bHlvZlZWaVY3bW90SUtrblBMeU0yUHg3ZFBDZURtUkVVbWw0cmY3?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-23T21:52:00+00:00"
+        }
+      ]
     },
     {
       "region": "Europe",
       "kind": "diplomacy",
-      "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
-      "summary": "Ukrainians are hoping the first nationwide truce since the spring will bring some relief at the end of another year of war.",
+      "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+      "summary": "The Ukrainian leader said the situation was \"calm in most sectors\" while his Russian counterpart said \"minor violations\" were of \"no significant consequence\".",
       "source": "BBC",
-      "published": "2026-12-24T08:44:03+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-24T17:14:35+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
           "label": "Reported position",
-          "title": "Myanmar’s military-backed leader announces 36-hour unilateral ceasefire for Christmas",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbV95S2ZZWlZwVmxQSEIwT2J2Q0JkTnJJTWxSa2NHRlQ4UnRsU2hJSDhxdnZPUzRsTnRxZnZOdHVZdGc2SnNmeVl0bnZ5YWNxSklBbjM2N29uR1U4bXVZYU5YRzBsTnZ0MjEyb2ctNFNqazc5SWNtWTdVTF9iWGlwVDkwYkpGQ1FIbVFBclJyZFlyMDk3cFl1WlJJSDhWZw?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-23T16:16:00+00:00"
+          "title": "Kremlin dismisses calls to extend 48-hour Ukraine truce",
+          "url": "https://www.bbc.co.uk/news/videos/c6800l3d0jxeo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC",
+          "published": "2026-12-24T13:22:27+00:00"
         }
       ]
     }
   ],
-  "attemptedAt": "2026-12-24T09:02:12.957688+00:00"
+  "attemptedAt": "2026-12-24T19:27:50.154888+00:00"
 }

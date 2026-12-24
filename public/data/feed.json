@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "push",
+  "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -48,44 +48,34 @@
       "run": 2,
       "scheduledAt": "2026-12-24T01:00:00+00:00",
       "completedAt": "2026-12-24T07:13:09.392772+00:00"
+    },
+    {
+      "day": "2026-12-24",
+      "run": 1,
+      "scheduledAt": "2026-12-24T13:00:00+00:00",
+      "completedAt": "2026-12-24T19:27:48.000610+00:00"
     }
   ],
-  "generatedAt": "2026-12-24T09:02:08.164663+00:00",
-  "collectionStartedAt": "2026-12-24T09:01:49.836763+00:00",
-  "latestArticleAt": "2026-12-24T05:48:28+00:00",
-  "successfulSources": 78,
+  "generatedAt": "2026-12-24T19:27:48.000610+00:00",
+  "collectionStartedAt": "2026-12-24T19:27:30.741001+00:00",
+  "latestArticleAt": "2026-12-24T19:08:06+00:00",
+  "successfulSources": 94,
   "totalSources": 96,
   "failedSources": [
     "Google DeepMind",
-    "Defense cyber compliance",
-    "Combat Forces Command public news",
-    "Official space cyber news",
-    "Peterson and local Space Force",
-    "Public defense acquisitions",
-    "Colorado Springs gym news",
-    "Seattle gym news",
-    "UKClimbing news",
-    "AI agent incidents and oversight",
-    "AI primary safety disclosures",
-    "AI Breakthroughs",
-    "AI Risks & alerts",
-    "AI Leadership & benchmarks",
-    "ClimbingNoise discovery",
-    "You Can See Everything film discovery",
-    "How to Train Your Dragon film discovery",
-    "Gaming releases and expansions"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1195,
-  "clusteredStoryCount": 1099,
-  "storyCount": 92,
-  "groupedStories": 34,
-  "duplicatesConsolidated": 96,
+  "rawArticleCount": 1439,
+  "clusteredStoryCount": 1320,
+  "storyCount": 93,
+  "groupedStories": 35,
+  "duplicatesConsolidated": 119,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
     "DoD · Space & Cyber": 10,
     "Space & Aviation": 10,
-    "Climbing": 18,
+    "Climbing": 19,
     "Entertainment": 10,
     "Finance": 10
   },
@@ -110,7 +100,7 @@
       "Space systems": 2
     },
     "Climbing": {
-      "Elite ascents": 10,
+      "Elite ascents": 11,
       "Competitions": 1,
       "Routesetting": 1,
       "Access & local": 1,
@@ -138,22 +128,252 @@
   "retentionDays": 30,
   "items": [
     {
-      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line",
+      "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line",
+      "source": "Space.com",
+      "summary": "NASA astronaut Anil Menon and Joshua Kutryk with the Canadian Space Agency performed a Christmas Eve spacewalk outside the International Space Station to begin replacing…",
+      "category": "Space & Aviation",
+      "published": "2026-12-24T19:08:06+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line",
+          "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line",
+          "source": "Space.com",
+          "summary": "NASA astronaut Anil Menon and Joshua Kutryk with the Canadian Space Agency performed a Christmas Eve spacewalk outside the International Space Station to begin replacing…",
+          "category": "Space & Aviation",
+          "published": "2026-12-24T19:08:06+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting satellites could help solve space's sustainability crisis",
+      "url": "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
+      "source": "Space.com",
+      "summary": "Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.",
+      "category": "Space & Aviation",
+      "published": "2026-12-24T18:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting satellites could help solve space's sustainability crisis",
+          "url": "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
+          "source": "Space.com",
+          "summary": "Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.",
+          "category": "Space & Aviation",
+          "published": "2026-12-24T18:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
+      "url": "https://defensescoop.com/2026/12/24/defense-department-2026-cyber-strategy-hegseth/",
+      "source": "DefenseScoop",
+      "summary": "The long-awaited document was signed off by Secretary of Defense Pete Hegseth. The post Pentagon unveils new cyber strategy that highlights AI threats and opportunities…",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-24T17:30:05+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
+          "url": "https://defensescoop.com/2026/12/24/defense-department-2026-cyber-strategy-hegseth/",
+          "source": "DefenseScoop",
+          "summary": "The long-awaited document was signed off by Secretary of Defense Pete Hegseth. The post Pentagon unveils new cyber strategy that highlights AI threats and opportunities…",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-24T17:30:05+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "Seb Bouin Makes First Ascent of Kairos 5.15c in China",
+      "url": "https://gripped.com/news/seb-bouin-makes-first-ascent-of-kairos-5-15c-in-china/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Seb Bouin closes out 2026 by climbing what is now the hardest rock climb in Asia The post Seb Bouin Makes First Ascent of Kairos…",
+      "category": "Climbing",
+      "published": "2026-12-24T17:26:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Seb Bouin Makes First Ascent of Kairos 5.15c in China",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPOE5aNmJ6NjVqeEtqUjgxdWVHbWhxYWdTSTFtSEctdXhfQVZ6YzJZcHZ0YjdUemF1Z2x3VzNsdGg0aTRQOWJySmY0dUlHeVJKazR6RzhyX2RWODBtdG5NUzhlZk9CaTJlNzNEYkozTlF4eC1mNjFQSFd6a1RtcDNpM0ZmMTRKZw?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-24T17:31:14+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Seb Bouin Makes First Ascent of Kairos 5.15c in China",
+          "url": "https://gripped.com/news/seb-bouin-makes-first-ascent-of-kairos-5-15c-in-china/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Seb Bouin closes out 2026 by climbing what is now the hardest rock climb in Asia The post Seb Bouin Makes First Ascent of Kairos…",
+          "category": "Climbing",
+          "published": "2026-12-24T17:26:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
       "source": "The Hacker News",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known…",
+      "summary": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of…",
       "category": "Cyber & Tech",
-      "published": "2026-12-24T05:48:28+00:00",
+      "published": "2026-12-24T14:09:37+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+          "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+          "source": "The Hacker News",
+          "summary": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-24T14:09:37+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+      "source": "The Hacker News",
+      "summary": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-24T14:06:20+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
+          "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+          "source": "The Hacker News",
+          "summary": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-24T14:06:20+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-24T13:02:50+00:00",
       "priority": "developing",
       "sources": [
         {
-          "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-          "source": "The Hacker News",
-          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known…",
+          "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+          "source": "BleepingComputer",
+          "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
           "category": "Cyber & Tech",
-          "published": "2026-12-24T05:48:28+00:00",
+          "published": "2026-12-24T13:02:50+00:00",
           "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the night (photos)",
+      "url": "https://www.space.com/stargazing/biggest-supermoon-of-2026-dazzles-skywatchers-as-decembers-full-cold-moon-lights-up-the-night-photos",
+      "source": "Space.com",
+      "summary": "See gorgeous photos of the December full moon captured from around the world.",
+      "category": "Space & Aviation",
+      "published": "2026-12-24T11:30:37+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the night (photos)",
+          "url": "https://www.space.com/stargazing/biggest-supermoon-of-2026-dazzles-skywatchers-as-decembers-full-cold-moon-lights-up-the-night-photos",
+          "source": "Space.com",
+          "summary": "See gorgeous photos of the December full moon captured from around the world.",
+          "category": "Space & Aviation",
+          "published": "2026-12-24T11:30:37+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "The 12 Photos We Loved Most From a Year of Reporting on Climbing",
+      "url": "https://www.climbing.com/culture-climbing/best-photos-2026/",
+      "source": "Rock and Ice",
+      "summary": "From a trad whipper in Scotland to a first ascent in Greenland, these were the images that blew us away this year. The post The…",
+      "category": "Climbing",
+      "published": "2026-12-24T10:00:23+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The 12 Photos We Loved Most From a Year of Reporting on Climbing",
+          "url": "https://www.climbing.com/culture-climbing/best-photos-2026/",
+          "source": "Rock and Ice",
+          "summary": "From a trad whipper in Scotland to a first ascent in Greenland, these were the images that blew us away this year. The post The…",
+          "category": "Climbing",
+          "published": "2026-12-24T10:00:23+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "AI is giving people an extreme case of future shock",
+      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+      "source": "MIT Technology Review",
+      "feedSource": "MIT Technology Review",
+      "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-24T10:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "AI is giving people an extreme case of future shock",
+          "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+          "source": "MIT Technology Review",
+          "feedSource": "MIT Technology Review",
+          "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T10:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
+    },
+    {
+      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "source": "The Hacker News",
+      "summary": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-24T09:24:16+00:00",
+      "priority": "critical",
+      "sources": [
+        {
+          "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+          "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+          "source": "The Hacker News",
+          "summary": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-24T09:24:16+00:00",
+          "priority": "critical"
         }
       ],
       "sourceCount": 1,
@@ -276,6 +496,61 @@
       "published": "2026-12-24T02:27:35+00:00",
       "priority": "developing",
       "sources": [
+        {
+          "title": "OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSXdueHdFZjEtZC1OS2psYmVrNktTOGZpbWtnNV9HSkoyR004VXJfTFpyVGw0Tk55a1JEcGNhNXhpWnZ4Nzlfakt5UEtnQzR3dlJINjAtRjR5eE5CT18wRnQzQ2V6MklKd0txM1pLd2RQVG5CZVQxSkVpTGRYRkJOc2pR?oc=5",
+          "source": "The New York Times",
+          "feedSource": "AI major headlines",
+          "publisherUrl": "https://www.nytimes.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T18:30:55+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI EIM1 incident: goal drift and uncleared internet",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMTNsbVZQMEctZXdvV1lFb3NHbnhOMk1Rd3JlQ0ViRFVpZXE5QVRUbUlsVUhsOEtRblZ2RXFPRjRYcFR0YnBJMFloMXNEVGZrSlZwUFBZbkZFX0ZkeUE1elB1UzJPOEZQQlpLSXI2dmJDZkw1N1BjaWJ0UDQtNzl6Zy02YmVRM2ttNHhNZ0JOQ1M?oc=5",
+          "source": "OrcaRouter",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://www.orcarouter.ai",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T18:26:13+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI’s EIM-1 Report Reframes Its Agents’ Unexpected Behavior",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBvTlM0MlREeHdLZkU1ZFY5WkVqWWhKdHQ0am1ORnR6RGhWTlM1WGxmNndtRUVoTWl4TjNONzRZQ0tkSkxIYnBMcDJJOWhmdjlUMXV3WWFYYUhhXzg5WWZJT2gwZlNORVJWR05vNzc1ZTFqUQ?oc=5",
+          "source": "WeRSM",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://wersm.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T16:59:21+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOODZnXzRuYi1SbXJxSjQ3dnpLVWQxSllHU19fc2QzNVA2WkYzWlp3ZVNPYUlnamhJMlJ0X2U5N05ZY0Q0eHNTQjBnaDlpNUJDWjV3dVk2ZXdZVmJzbmhGSGQyWGlpTUNid2NWYlpWd01BUWJKTmNoUXBmclE2UWI1Y0tDUlRuOVZZa3JLSHVxcjFfVlZTTjRpeTRkN1FCNWY5a3lWcXk2azBNTm_SAbABQVVfeXFMTWFOTXhja1dyWXA5NVc1eFRPU3NCN05RRVZkNzVnZng2U2pWZ1p1LWVYVHFGNTY2QlhpbC1od0stTzlQOFJ1QzExaG9hNXhPZEZKaC02elZGdWctVTVxTmRBRE1hbk91Y2ljVkk4dExETTVwT0lia1J1X19RRWNjSEEtalRuVm8yM1JvSEpuMGF3WTBJMWZfUEh5Q0lMMWN6Tkc2cmlLa3FWSUNjUXpVT08?oc=5",
+          "source": "CNBC",
+          "feedSource": "AI major headlines",
+          "publisherUrl": "https://www.cnbc.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T13:10:13+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI Reveals New Instances of Unusual AI Agent Behavior Beyond ‘Wedding’ Experiment",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdnJqaE04NVJTeXlIT1R4VXR5NGdJazZySGQ3ak1aWXcxVUgzeWxCY0l5QWtNRU9BNHkxX2gyZXMyNDdhTTgxRnRnTVRPUy1fTjVScXFPem9WZEVyS0RZeEtONU55UTNocS1tdGVzQ3BiMW90Mi1JbGxXelJVQkFrRU9BZWNycDRxUHRMQmxhVC1FVWhKMkxZYWQ2a2xFa2t0X0szdXphWkxwRFU?oc=5",
+          "source": "ForkLog",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://forklog.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T11:15:00+00:00",
+          "priority": "informational"
+        },
         {
           "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
@@ -447,7 +722,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 16,
+      "sourceCount": 21,
       "majorStory": true,
       "majorKind": "AI safety & oversight",
       "editorialLane": "AI safety & governance"
@@ -463,6 +738,15 @@
       "sources": [
         {
           "title": "Coast Guard to bring cyber operations under one roof",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMnVmU3NocHV2MFFHRUZMaExMb3RHRXZUYVVOQXM4Q2dZSDB2cVo4RmFndThvaWF5Z1VOWWpRRE9MeGVFWWxnYXZOM0JSeDAxcWlCOGZ1cE5QSUEwSFJ2czFkeG54d2FyZzFCaGkwcGxMcDFraGtRcXJ2MS1vVE8zNW14ZVhoUDBUYzM4VjNoUjJha2tWSXIweFJnQ1luZXhySTllR1pUZmdkNmJnNDBxLXBXcWROUEU?oc=5",
+          "source": "Federal News Network",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-23T23:01:30+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Coast Guard to bring cyber operations under one roof",
           "url": "https://federalnewsnetwork.com/facilities-construction/2026/12/coast-guard-to-bring-cyber-operations-under-one-roof/",
           "source": "Federal News Network",
           "summary": "The service is turning a 120,000-square-foot building into a secure facility for its Cyber Command.",
@@ -471,7 +755,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2
     },
     {
       "title": "At the tactical edge, zero trust protects the data that drives the mission",
@@ -539,50 +823,6 @@
       "entertainmentLane": "film",
       "entertainmentTopic": "avengers-marvel",
       "culturalCommentary": true
-    },
-    {
-      "title": "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
-      "url": "https://therecord.media/moneygram-new-york-state-5-million-settlement",
-      "source": "The Record",
-      "summary": "New York state's Department of Financial Services said MoneyGram violated several cybersecurity regulations before the attack. The digital payment company said it was pleased to…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T21:25:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
-          "url": "https://therecord.media/moneygram-new-york-state-5-million-settlement",
-          "source": "The Record",
-          "summary": "New York state's Department of Financial Services said MoneyGram violated several cybersecurity regulations before the attack. The digital payment company said it was pleased to…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T21:25:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-      "source": "BleepingComputer",
-      "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T20:56:29+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-          "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-          "source": "BleepingComputer",
-          "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T20:56:29+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "City of Omaha confirms ransomware attack as states declare cyber emergencies",
@@ -679,28 +919,6 @@
       "entertainmentTopic": "aniston dispute exclusive jenna jennifer nasty naughty ortega september sets title"
     },
     {
-      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-      "source": "The Hacker News",
-      "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T19:36:16+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-          "source": "The Hacker News",
-          "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T19:36:16+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
       "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
       "source": "Ars Technica",
@@ -767,50 +985,6 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
-      "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
-      "source": "NASA",
-      "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the…",
-      "category": "Space & Aviation",
-      "published": "2026-12-23T16:02:41+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
-          "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
-          "source": "NASA",
-          "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the…",
-          "category": "Space & Aviation",
-          "published": "2026-12-23T16:02:41+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "5,253 days! NASA's Curiosity rover is now the longest-serving rover on Mars — and it's not done yet",
-      "url": "https://www.space.com/astronomy/mars/5-253-days-nasas-curiosity-rover-is-now-the-longest-serving-rover-on-mars-and-its-not-done-yet",
-      "source": "Space.com",
-      "summary": "NASA's Curiosity Mars rover is still going strong after operating for more than 5,200 days on the Red Planet, with plans to climb even higher…",
-      "category": "Space & Aviation",
-      "published": "2026-12-23T16:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "5,253 days! NASA's Curiosity rover is now the longest-serving rover on Mars — and it's not done yet",
-          "url": "https://www.space.com/astronomy/mars/5-253-days-nasas-curiosity-rover-is-now-the-longest-serving-rover-on-mars-and-its-not-done-yet",
-          "source": "Space.com",
-          "summary": "NASA's Curiosity Mars rover is still going strong after operating for more than 5,200 days on the Red Planet, with plans to climb even higher…",
-          "category": "Space & Aviation",
-          "published": "2026-12-23T16:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "How Clint Eastwood Earned the Respect of Climbers on The Eiger in 1974",
       "url": "https://www.climbing.com/culture-climbing/clint-eastwood-eiger-sanction/",
       "source": "Rock and Ice",
@@ -840,28 +1014,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Coaching & culture"
-    },
-    {
-      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-      "source": "BleepingComputer",
-      "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T15:00:10+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-          "source": "BleepingComputer",
-          "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T15:00:10+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "Personal Income and Outlays, November 2026",
@@ -906,28 +1058,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Economy & employment"
-    },
-    {
-      "title": "Watch the biggest full moon of the year today with this free supermoon livestream",
-      "url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream",
-      "source": "Space.com",
-      "summary": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
-      "category": "Space & Aviation",
-      "published": "2026-12-23T13:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Watch the biggest full moon of the year today with this free supermoon livestream",
-          "url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream",
-          "source": "Space.com",
-          "summary": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
-          "category": "Space & Aviation",
-          "published": "2026-12-23T13:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
@@ -1385,30 +1515,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "AI in science: 5 existential questions, answered",
-      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
-      "source": "MIT Technology Review",
-      "feedSource": "MIT Technology Review",
-      "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-22T10:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "AI in science: 5 existential questions, answered",
-          "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
-          "source": "MIT Technology Review",
-          "feedSource": "MIT Technology Review",
-          "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-22T10:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
     },
     {
       "title": "Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made Friends on Mountains Worldwide",
@@ -2262,9 +2368,18 @@
           "category": "Climbing",
           "published": "2026-12-16T20:15:10+00:00",
           "priority": "informational"
+        },
+        {
+          "title": "Jakob Schubert DNA 5.15d",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUTF1WjBRUm03QUtwc19BVkotQ1RXN1NsYzlFVExxVUZnbS0zTElXdmZzUjc0V3M2Y2pPSFVma29RcDJoSDM0TFRpMXVKZ0ZFRFRTa0FSQ0c3Wm1ObFF6blo5NFVCN0hJUnVyUU55WHZUVEN6NU9TTUlaS0tNWjBBNVlwYlNaeldkMDJzdDBEdUhPZTYydGlkOUhKOEJnWGFmN0ZKanZkcVdXdlU4TEN6OHhEVDFIOFFtM0xYRHdUTQ?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-16T08:00:00+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 2,
+      "sourceCount": 3,
       "editorialLane": "Elite ascents"
     },
     {
@@ -2310,37 +2425,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Michaela Kiersch Climbs V15 in a Session",
-      "url": "https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/",
-      "source": "Gripped outdoor climbing",
-      "summary": "The American climber had a sendy 32nd birthday in Spain The post Michaela Kiersch Climbs V15 in a Session appeared first on Gripped Magazine .",
-      "category": "Climbing",
-      "published": "2026-12-16T08:21:32+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Michaela Kiersch Climbs V15 in a Session",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB5YVM2alhvLXNWNWdYNTh0SVdMLVJ0c1kwODNTeVVKM2F6NXpZTUVmYTh2Zm91LWJvaTRaNk4xcnRQZllCM0dLR2p0RFpvVXlsaG1lX2VFdTZ1MzVmVmJqOVJSdnNtODZlOWRyZHVGcGRoSDJj?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-16T09:03:52+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Michaela Kiersch Climbs V15 in a Session",
-          "url": "https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/",
-          "source": "Gripped outdoor climbing",
-          "summary": "The American climber had a sendy 32nd birthday in Spain The post Michaela Kiersch Climbs V15 in a Session appeared first on Gripped Magazine .",
-          "category": "Climbing",
-          "published": "2026-12-16T08:21:32+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Elite ascents"
     },
     {
       "title": "Inside Roblox Reality’s First Player Preview",
@@ -2456,27 +2540,6 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "Pentagon reportedly approves revised cyber strategy",
-      "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
-      "source": "Defense One",
-      "summary": "Two sources told Defense One the Pentagon approved its first overarching cybersecurity strategy since 2023; whether an unclassified version will be published remains unclear.",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-11T00:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Pentagon reportedly approves revised cyber strategy",
-          "url": "https://www.defenseone.com/policy/2026/12/pentagon-cyber-strategy/417752/",
-          "source": "Defense One",
-          "summary": "Two sources told Defense One the Pentagon approved its first overarching cybersecurity strategy since 2023; whether an unclassified version will be published remains unclear.",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-11T00:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1
-    },
-    {
       "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
       "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
       "source": "Climbing Business Journal",
@@ -2572,6 +2635,28 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
+    },
+    {
+      "title": "New Data Center Demos an Energy-Saving Mode",
+      "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
+      "source": "IEEE Spectrum",
+      "summary": "As power- grid operators scramble to meet the skyrocketing electricity needs of AI data centers, one data center is being built the other way around:…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-09T14:00:01+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New Data Center Demos an Energy-Saving Mode",
+          "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
+          "source": "IEEE Spectrum",
+          "summary": "As power- grid operators scramble to meet the skyrocketing electricity needs of AI data centers, one data center is being built the other way around:…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-09T14:00:01+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",

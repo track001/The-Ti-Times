@@ -1,6 +1,15 @@
 {
   "discussions": [
     {
+      "title": "Couple Who Went Viral for Rockefeller Ice Rink Proposal Say the Special Moment Felt Like It Was ‘Out of a Movie’ (Exclusive)",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeHJNR3EwREJJckxxdm4zZ1d6cTREc21uaVhLSHBDUXVqUHJQbE56dmlMY01QR3RQZHE1RjZuU1pqczkwR2UzUUEySXNUQ1BYLWZxZ0Z6S2lyUE1mY3ZUOHp6aXMtanl1YURJNzhVamJoMW1Cb2E4N2p6eFJFRE14OHRGTXp4eE9hWDdOdFFTYUhXUldoWXNnWHlOR0ROWm41XzlrUHo5MkE?oc=5",
+      "source": "People",
+      "lane": "Culture & entertainment",
+      "published": "2026-12-24T16:45:00+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
       "title": "The AI-agent wedding story and the research oversight debate",
       "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
       "source": "Reuters",
@@ -23,15 +32,6 @@
       "source": "CNBC",
       "lane": "Technology & AI",
       "published": "2026-12-23T23:58:09+00:00",
-      "evidence": "Reported online discussion",
-      "related": []
-    },
-    {
-      "title": "‘Avengers: Doomsday’ Director Faces Fan Backlash After Saying Marvel Movies Are for Kids",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeWg2QVk4b1VZd0xHM1dkQ0pnMEZHTVJBRGVURlhTWWU4MHd5M2N3MDRlbXJnNkE0RjBxcVp5SGhJYU1ROUNlbnBVdkdiVkFJZVc1NHhlZVgwU2kwUUxyM0tYTVJ0alZDcTJzMDVjZU02UEJhNEF2NzNvQXktSnZ0dElUck5SY3hYdVhabFpnMFpmSDM3WFN6Q19KTDkwUVUwSThYeGlreDNIT0tUNTIwSXQ5UlQ?oc=5",
-      "source": "TheWrap",
-      "lane": "Culture & entertainment",
-      "published": "2026-12-23T22:46:36+00:00",
       "evidence": "Reported online discussion",
       "related": []
     },
@@ -75,23 +75,37 @@
   ],
   "searches": [
     {
-      "title": "isabel may",
-      "published": "2026-12-24T07:10:00+00:00",
+      "title": "nba games today",
+      "published": "2026-12-24T18:30:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Isabel May on Her Hollywood Rise, Finding a Mentor in Jennifer Lopez and Embracing Her Inner Underdog (Exclusive)",
-          "url": "https://people.com/isabel-may-on-her-hollywood-rise-and-mentor-jennifer-lopez-exclusive-12382890",
+          "title": "The NBA’s Christmas Day lineup is here. Here’s what to watch - The Athletic",
+          "url": "https://www.nytimes.com/athletic/7886086/2026/12/24/nba-christmas-games-spurs-knicks/",
+          "source": "The New York Times"
+        }
+      ],
+      "traffic": "5000+"
+    },
+    {
+      "title": "meghan markle princess lilibet video",
+      "published": "2026-12-24T18:30:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Meghan Markle Gives New Glimpse of Princess Lilibet, 5, in Cozy Holiday Video",
+          "url": "https://people.com/meghan-markle-gives-new-glimpse-princess-lilibet-5-cozy-holiday-video-12411339",
           "source": "People"
         }
       ],
-      "traffic": "200+"
+      "traffic": "2000+"
     }
   ],
-  "discussionUpdated": "2026-12-24T09:02:14.780596+00:00",
-  "searchUpdated": "2026-12-24T09:02:14.780596+00:00",
+  "discussionUpdated": "2026-12-24T19:27:52.332117+00:00",
+  "searchUpdated": "2026-12-24T19:27:52.332117+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-24T09:02:14.780596+00:00"
+  "attemptedAt": "2026-12-24T19:27:52.332117+00:00"
 }

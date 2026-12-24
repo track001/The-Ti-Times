@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T09:04:31.970046+00:00",
+  "checkedAt": "2026-12-24T19:31:15.584865+00:00",
   "liveCheckedAt": null,
   "sources": {
     "Tension Climbing": "ok",
@@ -7,6 +7,13 @@
     "BetaBreakerz": "ok"
   },
   "videos": [
+    {
+      "id": "6AGgCUldUuo",
+      "title": "President's message Holidays 2026",
+      "channel": "World Climbing",
+      "published": "2026-12-24T09:55:47+00:00",
+      "description": "Official channel upload. Watch the original for details."
+    },
     {
       "id": "XrsAfpOWjEA",
       "title": "BOARD LORDS SPOTLIGHT: Ritsu Kayotani",
@@ -166,13 +173,6 @@
       "title": "SEASON FINALE! 🎉 Japan takes another win as the 2026 season comes to a close 🇯🇵",
       "channel": "World Climbing",
       "published": "2026-11-09T02:10:21+00:00",
-      "description": "Official channel upload. Watch the original for details."
-    },
-    {
-      "id": "-Cn3nfEqow0",
-      "title": "Lead Mixed Team final | Fukuoka 2026",
-      "channel": "World Climbing",
-      "published": "2026-11-08T11:27:49+00:00",
       "description": "Official channel upload. Watch the original for details."
     }
   ]

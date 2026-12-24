@@ -53,15 +53,6 @@
     ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
-        "author": "Deepak Gupta",
-        "published": "2026-12-24T04:30:00+00:00",
-        "source": "Security Boulevard",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "When AI Agents Talk to Each Other: 6 Real Cases and the Identity Fix",
-        "url": "https://securityboulevard.com/2026/12/when-ai-agents-talk-to-each-other-6-real-cases-and-the-identity-fix/"
-      },
-      {
         "author": "",
         "published": "2026-12-24T00:32:02+00:00",
         "source": "CSO",
@@ -69,18 +60,18 @@
         "subtitle": "",
         "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
         "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
+      },
+      {
+        "author": "Elizabeth Montalbano",
+        "published": "2026-12-14T15:33:19+00:00",
+        "source": "Dark Reading",
+        "subject": "AI agents",
+        "subtitle": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
+        "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
+        "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
-      {
-        "author": "Guest Author",
-        "published": "2026-12-23T18:32:28+00:00",
-        "source": "Security Boulevard",
-        "subject": "Critical infrastructure",
-        "subtitle": "",
-        "title": "Post-Quantum Safe Does Not Mean Cryptographically Secure",
-        "url": "https://securityboulevard.com/2026/12/post-quantum-safe-does-not-mean-cryptographically-secure/"
-      },
       {
         "author": "Nate Nelson",
         "published": "2026-12-18T21:36:22+00:00",
@@ -135,15 +126,6 @@
     ],
     "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": [
       {
-        "author": "Jai Vijayan",
-        "published": "2026-12-08T22:35:06+00:00",
-        "source": "Dark Reading",
-        "subject": "Patch management",
-        "subtitle": "December's release included patches for two zero-days under active exploitation and a critical .NET flaw dubbed \"NemesIIS.\"",
-        "title": "Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes",
-        "url": "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes"
-      },
-      {
         "author": "Cisco Talos",
         "published": "2026-12-08T21:47:53+00:00",
         "source": "Cisco Talos Blog",
@@ -175,16 +157,25 @@
         "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
       },
       {
-        "author": "Latent.Space",
-        "published": "2026-12-10T21:51:50+00:00",
-        "source": "Latent Space",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
-        "url": "https://latent.space/p/lovable/"
+        "author": "",
+        "published": "2026-12-18T13:00:00+00:00",
+        "source": "Infosecurity Magazine Opinion",
+        "subject": "AI oversight",
+        "subtitle": "Passing a regulatory audit confirms legal baseline compliance, but long-term enterprise resilience depends on active data governance",
+        "title": "AI Governance: Why Regulatory Compliance isn’t Enough to Protect Your Enterprise",
+        "url": "https://www.infosecurity-magazine.com/opinions/ai-governance-compliance-isnt/"
       }
     ],
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
+      {
+        "author": "",
+        "published": "2026-12-24T15:23:47+00:00",
+        "source": "CSO",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "Attackers ‘sacrificing stealth for speed’ by using noisy ARTEX in AI-powered attacks",
+        "url": "https://www.csoonline.com/article/4265172/attackers-sacrificing-stealth-for-speed-by-using-noisy-artex-in-ai-powered-attacks.html"
+      },
       {
         "author": "Ron Pessner",
         "published": "2026-12-22T02:00:00+00:00",
@@ -193,15 +184,6 @@
         "subtitle": "",
         "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
         "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
-      },
-      {
-        "author": "",
-        "published": "2026-12-22T00:33:35+00:00",
-        "source": "CSO",
-        "subject": "AI and cyber defense",
-        "subtitle": "",
-        "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
-        "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
       }
     ],
     "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/": [
@@ -226,6 +208,17 @@
         "url": "https://www.404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3/"
       }
     ],
+    "https://spectrum.ieee.org/aurora-energy-flexible-data-center": [
+      {
+        "author": "Matthew Gault",
+        "published": "2026-12-18T14:41:11+00:00",
+        "source": "404 Media",
+        "subject": "Data centers",
+        "subtitle": "Citizens turned out wearing Santa hats in Spartanburg to demand the county council stop three data canter projects.",
+        "title": "South Carolina County Bypasses Moratorium, Approves 3 New Data Centers",
+        "url": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/"
+      }
+    ],
     "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html": [
       {
         "author": "",
@@ -238,15 +231,6 @@
       }
     ],
     "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html": [
-      {
-        "author": "",
-        "published": "2026-12-18T23:49:24+00:00",
-        "source": "CSO",
-        "subject": "Barracuda",
-        "subtitle": "",
-        "title": "Barracuda email gateways are under attack again; this time, attackers can erase the logs",
-        "url": "https://www.csoonline.com/article/4263329/barracuda-email-gateways-are-under-attack-again-this-time-attackers-can-erase-the-logs.html"
-      },
       {
         "author": "Alexander Culafi",
         "published": "2026-12-18T18:38:26+00:00",
@@ -277,6 +261,15 @@
         "subtitle": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.",
         "title": "Emperador Ransomware Attack Spills From One Company to Another",
         "url": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another"
+      },
+      {
+        "author": "Dr. Robert Roohparvar",
+        "published": "2026-12-24T16:00:00+00:00",
+        "source": "Security Boulevard",
+        "subject": "Ransomware",
+        "subtitle": "",
+        "title": "An Accounting Firm Waited 16 Months to Report a Breach. It Cost $550,000: What Every Firm Holding Client Data Should Learn",
+        "url": "https://securityboulevard.com/2026/12/an-accounting-firm-waited-16-months-to-report-a-breach-it-cost-550000-what-every-firm-holding-client-data-should-learn/"
       }
     ],
     "https://therecord.media/omaha-cyberattack-ransomware-nebraska": [
@@ -288,6 +281,15 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
+      },
+      {
+        "author": "Dr. Robert Roohparvar",
+        "published": "2026-12-24T16:00:00+00:00",
+        "source": "Security Boulevard",
+        "subject": "Ransomware",
+        "subtitle": "",
+        "title": "An Accounting Firm Waited 16 Months to Report a Breach. It Cost $550,000: What Every Firm Holding Client Data Should Learn",
+        "url": "https://securityboulevard.com/2026/12/an-accounting-firm-waited-16-months-to-report-a-breach-it-cost-550000-what-every-firm-holding-client-data-should-learn/"
       }
     ],
     "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/": [
@@ -302,15 +304,6 @@
       }
     ],
     "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/": [
-      {
-        "author": "",
-        "published": "2026-12-18T23:49:24+00:00",
-        "source": "CSO",
-        "subject": "Barracuda",
-        "subtitle": "",
-        "title": "Barracuda email gateways are under attack again; this time, attackers can erase the logs",
-        "url": "https://www.csoonline.com/article/4263329/barracuda-email-gateways-are-under-attack-again-this-time-attackers-can-erase-the-logs.html"
-      },
       {
         "author": "Alexander Culafi",
         "published": "2026-12-18T18:38:26+00:00",
@@ -330,26 +323,15 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
-      }
-    ],
-    "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/": [
-      {
-        "author": "Ron Pessner",
-        "published": "2026-12-22T02:00:00+00:00",
-        "source": "Microsoft Security Blog",
-        "subject": "AI and cyber defense",
-        "subtitle": "",
-        "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
-        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
       },
       {
-        "author": "",
-        "published": "2026-12-22T00:33:35+00:00",
-        "source": "CSO",
-        "subject": "AI and cyber defense",
+        "author": "Dr. Robert Roohparvar",
+        "published": "2026-12-24T16:00:00+00:00",
+        "source": "Security Boulevard",
+        "subject": "Ransomware",
         "subtitle": "",
-        "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
-        "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
+        "title": "An Accounting Firm Waited 16 Months to Report a Breach. It Cost $550,000: What Every Firm Holding Client Data Should Learn",
+        "url": "https://securityboulevard.com/2026/12/an-accounting-firm-waited-16-months-to-report-a-breach-it-cost-550000-what-every-firm-holding-client-data-should-learn/"
       }
     ],
     "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
@@ -396,29 +378,7 @@
         "url": "https://bankunderground.co.uk/2026/11/26/beyond-banks-what-non-banks-do-and-dont-do-to-monetary-policy/"
       }
     ],
-    "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/": [
-      {
-        "author": "Victoria Woodburn",
-        "published": "2026-12-17T13:55:00+00:00",
-        "source": "Payload",
-        "subject": "Mars exploration",
-        "subtitle": "",
-        "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
-        "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
-      }
-    ],
     "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/": [
-      {
-        "author": "Victoria Woodburn",
-        "published": "2026-12-17T13:55:00+00:00",
-        "source": "Payload",
-        "subject": "Mars exploration",
-        "subtitle": "",
-        "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
-        "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
-      }
-    ],
-    "https://www.space.com/astronomy/mars/5-253-days-nasas-curiosity-rover-is-now-the-longest-serving-rover-on-mars-and-its-not-done-yet": [
       {
         "author": "Victoria Woodburn",
         "published": "2026-12-17T13:55:00+00:00",
@@ -449,15 +409,24 @@
         "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
       }
     ],
-    "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/": [
+    "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line": [
       {
-        "author": "Azeem Azhar",
-        "published": "2026-12-19T11:21:42+00:00",
-        "source": "Exponential View",
-        "subject": "AI in science",
-        "subtitle": "Science has become harder and more expensive. AI could change that – and how we understand the world",
-        "title": "AI in science: oracle or telescope?",
-        "url": "https://www.exponentialview.co/p/fourth-era-science-ai"
+        "author": "Marcia Smith",
+        "published": "2026-12-22T23:20:54+00:00",
+        "source": "SpacePolicyOnline",
+        "subject": "International Space Station",
+        "subtitle": "",
+        "title": "Sudden ISS Cooling Loop Failure Prompts At Least Two EVAs This Week",
+        "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/"
+      },
+      {
+        "author": "Justin Davenport",
+        "published": "2026-12-22T05:26:53+00:00",
+        "source": "NASASpaceflight",
+        "subject": "International Space Station",
+        "subtitle": "",
+        "title": "International Space Station down to one coolant loop after failure",
+        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
       }
     ]
   }
