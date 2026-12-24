@@ -170,6 +170,11 @@ def check_entertainment(page, width):
     game.get_by_role("button", name="Open arcade", exact=True).click()
     arcade = page.get_by_role("dialog", name="Falling blocks arcade")
     expect(arcade.locator(".bg-board > i")).to_have_count(200)
+    expect(arcade.locator(".bg-pig canvas")).to_be_visible()
+    if width <= 520:
+        assert arcade.evaluate("(el)=>el.scrollHeight<=el.clientHeight+2"), "Gameplay must not scroll on phones"
+        bounds=arcade.get_by_role("button",name="Hard drop",exact=True).bounding_box()
+        assert bounds["y"]+bounds["height"] <= page.viewport_size["height"]+1, "Drop must stay visible"
     arcade.get_by_role("button", name="Play", exact=True).click()
     board = arcade.locator(".bg-board")
     left = arcade.get_by_role("button", name="Move left", exact=True)
