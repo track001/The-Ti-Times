@@ -205,33 +205,38 @@ function TuckedIn({nap}){
 }
 
 function ParkPortrait({white}){
- // The approved compact study: the head and torso overlap beneath the collar.
- // The ear roots use local pivots; the face is drawn only once in dog-face.
- return <svg className="park-portrait" viewBox="0 0 88 60" fill="var(--fur)" stroke="var(--ink)" strokeWidth="2.9" strokeLinecap="round" strokeLinejoin="round">
- {white?<g>
-  <path d="M16 53Q5 43 12 30Q2 25 4 14Q4 3 13 5Q19 3 24 11Q29 5 37 8Q43 3 49 8Q56 4 63 10Q71 1 79 7Q87 14 80 25Q76 29 75 30Q82 43 69 53L65 59H20Z" stroke="none"/>
-  <path fill="none" d="M16 53Q5 43 12 30Q2 25 4 14Q4 3 13 5Q19 3 24 11Q29 5 37 8Q43 3 49 8Q56 4 63 10Q71 1 79 7Q87 14 80 25Q76 29 75 30Q82 43 69 53"/>
-  <path d="M12 30Q11 36 15 39M75 30Q76 36 72 39" fill="none" strokeWidth="2.2"/>
- </g>:<>
-  <path d="M15 53Q7 42 14 27Q15 12 29 9Q43 2 58 9Q72 11 76 29Q82 42 70 53L66 59H20Z" stroke="none"/>
-  <path d="M15 53Q7 42 14 27Q15 12 29 9Q43 2 58 9Q72 11 76 29Q82 42 70 53" fill="none"/>
-  {[false,true].map(right=><g key={String(right)} transform={right?'translate(88 0) scale(-1 1)':undefined}>
-   <path className={right?'flop far-ear':'flop near-ear'} d="M23 12C15 5 5 7 3 17C-1 30 5 40 13 38Q23 36 23 27"/>
-  </g>)}
- </>}
+ // Only the ear marks live on the head layer. The head outline is part of
+ // the same continuous silhouette as the torso, just as in the pose study.
+ return <svg className="park-portrait study-ears" viewBox="0 0 88 60" fill="var(--fur)" stroke="var(--ink)" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+ {white?<path d="M16 20Q13 28 16 31M71 21Q74 28 71 30" fill="none" strokeWidth="1.7"/>:
+ [false,true].map(right=><g key={String(right)} transform={right?'translate(88 0) scale(-1 1)':undefined}>
+  <path className={right?'flop far-ear':'flop near-ear'} d="M26 10C17 5 9 5 7 15C4 27 12 37 19 33Q25 30 25 22"/>
+ </g>)}
  </svg>
 }
 function ParkBody({white}){
- return <svg className="park-body" viewBox="0 0 88 104" stroke="var(--ink)" fill="var(--fur)" strokeWidth="2.9" strokeLinecap="round" strokeLinejoin="round">
-  <path d="M18 44Q8 55 9 69Q7 82 12 90Q27 96 44 93Q61 96 76 90Q82 81 79 69Q81 55 70 44Z" stroke="none"/>
-  {[false,true].map(right=><g key={String(right)} transform={right?'translate(88 0) scale(-1 1)':undefined}>
-   <g className={'plush-foot '+(right?'right-paw':'left-paw')}>
-    <path d="M10 72Q7 87 10 94Q12 100 27 98Q35 98 40 94Q42 92 45 93L45 71Z" stroke="none"/>
-    <path d="M10 75Q7 87 10 94Q12 100 27 98Q35 98 40 94Q42 92 44 93" fill="none"/>
-   </g>
-  </g>)}
-  <path className="outline" d={white?'M18 46Q9 54 10 62Q6 67 10 75M78 75Q82 67 78 62Q79 54 70 46':'M18 46Q8 57 10 75M78 75Q80 57 70 46'} fill="none"/>
+ // Canvas study geometry, normalized from its original 160-unit tall
+ // silhouette to the existing 88 × 104 activity rig. Feet share the
+ // flank endpoints and are filled behind the torso without a seam.
+ const upper=white?
+ 'M-40 -128 C-59 -130 -63 -146 -53 -153 Q-46 -160 -37 -149 Q-30 -156 -21 -152 Q-12 -159 -4 -154 Q6 -159 15 -153 Q24 -155 29 -149 C42 -163 57 -152 52 -133 Q51 -128 46 -125 C57 -108 51 -85 44 -79 Q52 -69 46 -61 Q57 -46 49 -36':
+ 'M-40 -128 C-33 -149 -7 -156 14 -150 C34 -147 45 -137 48 -121 C57 -108 51 -85 44 -79 C57 -69 53 -47 51 -34';
+ const lower=white?'M-51 -34 Q-56 -43 -48 -49 Q-53 -70 -44 -79 C-56 -86 -57 -105 -40 -128':'M-51 -34 C-56 -45 -49 -72 -44 -79 C-56 -86 -57 -105 -40 -128';
+ const left=white?-51:-51,right=white?49:51,endY=white?-36:-34;
+ const feet=[
+  {side:'right-paw',d:`M${right} ${endY} C54 -16 60 -3 50 -1 Q38 3 28 0 Q12 -12 0 -8`,fill:`M${right} ${endY} C54 -16 60 -3 50 -1 Q38 3 28 0 Q12 -12 0 -8 L-4 -43 L${right-2} -43Z`},
+  {side:'left-paw',d:`M0 -8 Q-12 -9 -23 -1 Q-39 3 ${left} -2 Q-57 -14 ${left} -34`,fill:`M0 -8 Q-12 -9 -23 -1 Q-39 3 ${left} -2 Q-57 -14 ${left} -34 L-47 -43 L4 -43Z`}
+ ];
+ return <svg className="park-body study-body" viewBox="0 0 88 104" stroke="var(--ink)" fill="var(--fur)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+ <g transform="translate(44 99) scale(.62)">
+  {feet.map(foot=><g key={foot.side} className={'plush-foot '+foot.side}><path d={foot.fill} stroke="none"/><path d={foot.d} fill="none"/></g>)}
+  <path d={upper+' L0 -16 L-51 -34 '+lower.replace(/^M-51 -34/,'')+' Z'} stroke="none"/>
+  <path className="study-contour" d={upper+' '+lower} fill="none"/>
+ </g>
  </svg>
+}
+function StudyArm({right}){
+ return <svg className="study-arm" viewBox="0 0 22 24" overflow="visible" aria-hidden="true"><g transform={right?'translate(22 0) scale(-1 1)':undefined}><path d="M16 2 C5 0 1 5 1 11 C0 18 10 23 20 17" fill="var(--fur)" stroke="var(--ink)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></g></svg>
 }
 // Capture only at scene boundaries. Blend into each new CSS animation's
 // moving pose without polling layout during ordinary animation frames.
@@ -260,7 +265,7 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
    <span className="dog-tail"/>
 
    <ParkBody white={variant==='snow'}/>
-   <span className="dog-front-leg dog-arm-left"/><span className="dog-front-leg dog-arm-right"/>
+   <span className="dog-front-leg dog-arm-left"><StudyArm/></span><span className="dog-front-leg dog-arm-right"><StudyArm right/></span>
    <span className="dog-collar"><i/></span>{rain&&<RainShell/>}
    {variant==='honey'&&['rainplay','rainhold'].includes(scene)&&<LeafUmbrella/>}
    {variant==='snow'&&['carry','run'].includes(scene)&&<span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span>}
