@@ -36,7 +36,7 @@ gripped.com climbing.com climbingbusinessjournal.com ukclimbing.com rockandice.c
 pcgamer.com playstation.com xbox.com variety.com deadline.com hollywoodreporter.com
 torontofilmcritics.com firstshowing.net nintendo.com ea.com ubisoft.com
 newsroom.2k.com fortnite.com minecraft.net arxiv.org federalreserve.gov
-openai.com anthropic.com deepmind.google huggingface.co apnews.com reuters.com npr.org nytimes.com washingtonpost.com bbc.com bbc.co.uk cnbc.com abcnews.com cbsnews.com wired.com theverge.com ft.com therecord.media krebsonsecurity.com arstechnica.com spectrum.ieee.org nvidia.com blogs.nvidia.com usaclimbing.org worldclimbing.com accessfund.org spacenews.com bls.gov bea.gov investor.gov consumerfinance.gov sec.gov
+openai.com anthropic.com deepmind.google huggingface.co apnews.com reuters.com npr.org nytimes.com washingtonpost.com bbc.com bbc.co.uk cnbc.com abcnews.com cbsnews.com wired.com theverge.com ft.com thewrap.com people.com vulture.com theguardian.com indiewire.com theplaylist.net rogerebert.com ign.com gamespot.com eurogamer.net therecord.media krebsonsecurity.com arstechnica.com spectrum.ieee.org nvidia.com blogs.nvidia.com usaclimbing.org worldclimbing.com accessfund.org spacenews.com bls.gov bea.gov investor.gov consumerfinance.gov sec.gov
 '''.split())
 
 def trusted_url(url):

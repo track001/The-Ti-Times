@@ -3,6 +3,7 @@ import datetime as dt
 import re
 from collections import Counter
 from urllib.parse import urlsplit
+from article_quality import usable_summary
 
 # A franchise is not an individual event: multiple reviews, trailers or follow-up
 # coverage of the same franchise compete for a single edition slot.
@@ -128,6 +129,30 @@ def primary_source(article):
     return any(host == domain or host.endswith('.' + domain) for domain in domains)
 
 
+# Credible interviews and cultural arguments are separate from release announcements.
+CULTURE_PUBLISHERS = frozenset("variety.com hollywoodreporter.com deadline.com thewrap.com people.com vulture.com nytimes.com washingtonpost.com apnews.com bbc.com bbc.co.uk npr.org theguardian.com indiewire.com theplaylist.net rogerebert.com ign.com gamespot.com pcgamer.com eurogamer.net".split())
+CULTURE_SIGNAL = r"\b(interview|opinion|essay|criticism|criticisms|controversy|debate|(?:director|creator|filmmaker|showrunner|actor|writer|producer|russo(?: brothers)?|critic)\b.{0,65}\b(?:says?|defends?|addresses?|explains?|argues?|reflects?|discusses?|responds?|calls?|calling|on)|for kids|kids['’]? movies?|childrens? movies?|audience expectations|creative choices)\b"
+CULTURE_NOISE = r"\b(rumou?rs?|leak(?:s|ed)?|fan theor(?:y|ies)|fan art|clickbait|ranked|best deals|how to watch|ending explained|fan(?:s)? reaction(?:s)?|red carpet|dating|relationship rumor)\b"
+def culture_host(url):
+    try:
+        u=urlsplit(url or "")
+        return (u.hostname or "").removeprefix("www.") if u.scheme=="https" and not u.username and not u.password and u.port in (None,443) else ""
+    except ValueError:return ""
+
+def cultural_commentary(article):
+    title=text(article.get("title"))
+    if re.search(CULTURE_NOISE,title) or not re.search(CULTURE_SIGNAL,title):return False
+    lane,topic=lane_and_topic(article)
+    if lane not in ("film","gaming","other"):return False
+    records=[article,*article.get("sources",[])]
+    domains=set()
+    for r in records:
+        h=culture_host(r.get("url"))
+        if h in CULTURE_PUBLISHERS and usable_summary(r):return True
+        if h=="news.google.com":h=culture_host(r.get("publisherUrl"))
+        if h in CULTURE_PUBLISHERS:domains.add(h)
+    return len(domains)>=2
+
 def candidate(article, now):
     title = text(article.get('title'))
     if not title or not article.get('url'):
@@ -142,24 +167,26 @@ def candidate(article, now):
     if age > 14 or age < -1:
         return None
     lane, topic = lane_and_topic(article)
-    if not lane or re.search(LOW_VALUE, title):
+    commentary=cultural_commentary(article)
+    if not lane or (re.search(LOW_VALUE, title) and not commentary):
         return None
     meaningful = bool(re.search(MATERIAL, title))
     review = bool(re.search(REVIEW, title))
     summary_material = bool(re.search(MATERIAL, text(article.get('summary'))[:400]))
     primary = primary_source(article)
-    if not meaningful and not (primary and summary_material) and not (topic in FAVORITES and review):
+    if not commentary and not meaningful and not (primary and summary_material) and not (topic in FAVORITES and review):
         return None
     # Cap keyword bonuses: one headline cannot win just through repetition.
     score = (8 if meaningful else 3) + (4 if topic in FAVORITES else 0) + (3 if primary else 0)
     score += max(0, 14 - age) * .45
-    if review:
+    if commentary:score+=10
+    if review and not commentary:
         score -= 7
     if re.search(r'^(in brief|news roundup)\s*:', title):
         score -= 3
     if re.search(r'\b(could|may|might|predict\w*|project\w*)\b', title):
         score -= 3
-    return dict(article=article, lane=lane, topic=topic, words=subject_words(title), score=score, stamp=stamp)
+    return dict(article=article, lane=lane, topic=topic, words=subject_words(title), score=score, stamp=stamp, commentary=commentary)
 
 
 def select_entertainment(items, limit=10, now=None):
@@ -182,6 +209,9 @@ def select_entertainment(items, limit=10, now=None):
         counts[c['lane']] += 1
         return True
 
+    # A substantive perspective competes for a normal lane slot, not extra volume.
+    for c in ranked:
+        if c['commentary'] and add(c):break
     # Reserve both lanes before considering the spillover; a dominant franchise
     # or publisher cannot monopolize the ten slots.
     for lane, target in [('gaming', 5), ('film', 4), ('other', 1)]:
@@ -197,4 +227,5 @@ def select_entertainment(items, limit=10, now=None):
         if counts[c['lane']] < caps[c['lane']]:
             add(c)
     return [dict(c['article'], entertainmentLane=c['lane'],
-                 entertainmentTopic=c['topic'] or ' '.join(sorted(c['words']))) for c in selected]
+                 entertainmentTopic=c['topic'] or ' '.join(sorted(c['words'])),
+                 **({'culturalCommentary':True} if c['commentary'] else {})) for c in selected]

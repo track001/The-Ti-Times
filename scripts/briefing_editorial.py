@@ -5,7 +5,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 from article_quality import usable_summary, trusted_url
 from defense_briefing import select_defense
-from entertainment_tools import select_entertainment
+from entertainment_tools import select_entertainment, cultural_commentary
 from story_tools import tokens, cve_ids
 from ai_editorial import major_evidence
 
@@ -112,7 +112,7 @@ def choose(items,category,now,limit=None):
         title=str(a.get("title",""))
         date=stamp(a)
         major,corroboration=major_evidence(a) if category=="AI & Emerging Technology" else ("",0)
-        if not date or not title or not a.get("url") or NOISE.search(title) or not (evidence(a) or major):continue
+        if not date or not title or not a.get("url") or NOISE.search(title) or not (evidence(a) or major or (category=='Entertainment' and cultural_commentary(a))):continue
         age=(now-date).total_seconds()/86400
         window=90 if category=="Climbing" and SETTING.search(title) else 30 if category in ("Finance","Climbing","DoD · Space & Cyber") else 21
         if category=="Entertainment":window=14

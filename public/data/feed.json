@@ -63,7 +63,7 @@
   "rawArticleCount": 1388,
   "clusteredStoryCount": 1287,
   "storyCount": 92,
-  "groupedStories": 30,
+  "groupedStories": 31,
   "duplicatesConsolidated": 101,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
@@ -102,8 +102,8 @@
       "Coaching & culture": 5
     },
     "Entertainment": {
-      "gaming": 6,
-      "film": 4
+      "film": 4,
+      "gaming": 6
     },
     "Finance": {
       "Inflation & rates": 4,
@@ -605,6 +605,39 @@
       "editorialLane": "Computing & systems"
     },
     {
+      "title": "Russo Brothers Directly Address Avengers: Doomsday Criticisms in New Interview, Calling It a ‘Kids’ Movie",
+      "url": "https://people.com/russo-brothers-directly-address-avengers-doomsday-criticisms-12410374",
+      "source": "People",
+      "summary": "In a New York Times interview, Joe Russo described the Marvel films as intended to appeal to children as well as adults and defended making complex themes accessible to younger audiences.",
+      "category": "Entertainment",
+      "published": "2026-12-23T18:36:37+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘Avengers: Doomsday’ Director Faces Fan Backlash After Saying Marvel Movies Are for Kids",
+          "url": "https://www.thewrap.com/creative-content/movies/avengers-doomsday-joe-russo-slammed-marvel-fans-audience-comments/",
+          "source": "TheWrap",
+          "summary": "Joe Russo explained his approach to a broad audience in an interview. Some longtime viewers disagreed with the framing, arguing that the franchise has often tackled adult themes.",
+          "category": "Entertainment",
+          "published": "2026-12-23T22:46:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Russo Brothers Directly Address Avengers: Doomsday Criticisms in New Interview, Calling It a ‘Kids’ Movie",
+          "url": "https://people.com/russo-brothers-directly-address-avengers-doomsday-criticisms-12410374",
+          "source": "People",
+          "summary": "In a New York Times interview, Joe Russo described the Marvel films as intended to appeal to children as well as adults and defended making complex themes accessible to younger audiences.",
+          "category": "Entertainment",
+          "published": "2026-12-23T18:36:37+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "avengers-marvel",
+      "culturalCommentary": true
+    },
+    {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
       "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
       "source": "Ars Technica",
@@ -669,31 +702,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Theater Employee Who Re-Created the ‘Doomsday’ Post-Credits Scene Reveals Backstory of Viral Video (Exclusive)",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/backstory-funny-doomsday-post-credits-scene-interview-1236782649/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "Joshua Mekeel, who works at Crown City Cinemas in upstate New York, shares that he made the video in about an hour: \"For us, it…",
-      "category": "Entertainment",
-      "published": "2026-12-23T16:17:31+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Theater Employee Who Re-Created the ‘Doomsday’ Post-Credits Scene Reveals Backstory of Viral Video (Exclusive)",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/backstory-funny-doomsday-post-credits-scene-interview-1236782649/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "Joshua Mekeel, who works at Crown City Cinemas in upstate New York, shares that he made the video in about an hour: \"For us, it…",
-          "category": "Entertainment",
-          "published": "2026-12-23T16:17:31+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "avengers-marvel"
     },
     {
       "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",

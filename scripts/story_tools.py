@@ -160,6 +160,10 @@ def same_topic(first, second):
     second_title = normalized(second.get("title", ""))
 
     if first.get("category") == "Entertainment":
+        def avengers_audience(t):
+            return ("avengers" in t or "marvel" in t) and bool(re.search(r"\b(kids|children|younger audiences)\b",t)) and bool(re.search(r"\b(russo|director|interview|criticism)\b",t))
+        if avengers_audience(first_title) and avengers_audience(second_title):
+            return True
         def film_award(t):
             return "you can see everything" in t and ("toronto film critics" in t or "tfca" in t) and bool(re.search(r"award|best picture|best film", t))
         if film_award(first_title) and film_award(second_title):

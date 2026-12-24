@@ -81,5 +81,18 @@ class EntertainmentTests(unittest.TestCase):
         self.assertEqual(clustered[0]['feedSource'],'Gaming official announcements')
         self.assertEqual(select_entertainment(clustered,now=NOW)[0]['entertainmentLane'],'gaming')
 
+    def test_cultural_interview_is_retained_with_reporting(self):
+        interview=story("Russo Brothers address Avengers criticism: these are kids' movies",1,"People",url="https://people.com/verified",summary="The director explained why younger audiences should be able to understand complex themes while discussing the movie's reception.")
+        release=story("Avengers film breaks box office records",2,"Variety")
+        gossip=story("Avengers fan theory and casting rumors",3,"Unknown")
+        picks=select_entertainment([interview,release,gossip],now=NOW)
+        self.assertEqual(len(picks),1)
+        self.assertTrue(picks[0]["culturalCommentary"])
+        self.assertEqual(picks[0]["url"],interview["url"])
+
+    def test_unverified_commentary_does_not_win(self):
+        opinion=story("Avengers director says movie is for kids",1,"Unknown",url="https://random.invalid/story")
+        self.assertEqual(select_entertainment([opinion],now=NOW),[])
+
 if __name__ == '__main__':
     unittest.main()

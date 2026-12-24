@@ -309,6 +309,8 @@ DISCOVERY_FEEDS = [
     ("How to Train Your Dragon film discovery", "Entertainment", google_news_feed("(\"How to Train Your Dragon\" OR HTTYD) (movie OR film OR sequel OR trailer OR release) when:30d")),
     ("Hunger Games film discovery", "Entertainment", google_news_feed("\"Hunger Games\" (movie OR film OR trailer OR casting OR release) when:30d")),
     ("Avengers film discovery", "Entertainment", google_news_feed("(Avengers OR \"Marvel Studios\") (movie OR film OR trailer OR release OR casting) when:30d")),
+    ("Film and culture interviews", "Entertainment", google_news_feed('(site:variety.com OR site:hollywoodreporter.com OR site:deadline.com OR site:thewrap.com OR site:people.com OR site:vulture.com OR site:indiewire.com OR site:nytimes.com OR site:theguardian.com) (film OR movie OR Avengers OR Marvel OR "Hunger Games" OR "How to Train Your Dragon") (interview OR director OR criticism OR essay OR debate OR opinion OR "creative choices") when:14d')),
+    ("Gaming and cultural analysis", "Entertainment", google_news_feed('(site:pcgamer.com OR site:ign.com OR site:gamespot.com OR site:eurogamer.net OR site:theguardian.com) (gaming OR "video game" OR Fortnite OR Roblox OR GTA) (interview OR creator OR criticism OR essay OR debate OR opinion) when:14d')),
     ("Major movies film discovery", "Entertainment", google_news_feed('(site:variety.com OR site:deadline.com OR site:hollywoodreporter.com OR site:apnews.com) ("release date" OR "official trailer" OR "movie premiere" OR "sequel announced" OR "box office") -Avengers -HTTYD when:14d')),
     ("Gaming official announcements", "Entertainment", google_news_feed('(site:news.xbox.com OR site:blog.playstation.com OR site:nintendo.com) (announcement OR launch OR "new game" OR trailer OR expansion OR "release date") when:14d')),
     ("Gaming developer news", "Entertainment", google_news_feed('(site:rockstargames.com/newswire OR site:fortnite.com/news OR site:about.roblox.com/newsroom) when:14d')),
@@ -715,7 +717,7 @@ def collect_feed(feed):
                 "summary": summary,
                 "source": publisher,
                 **({"feedSource": source} if category in ("Entertainment", "AI & Emerging Technology") else {}),
-                **({"publisherUrl": entry["publisherUrl"]} if category == "AI & Emerging Technology" and entry.get("publisherUrl") else {}),
+                **({"publisherUrl": entry["publisherUrl"]} if category in ("AI & Emerging Technology", "Entertainment") and entry.get("publisherUrl") else {}),
                 "category": category,
                 "published": published.isoformat(),
                 "priority": priority_for(
