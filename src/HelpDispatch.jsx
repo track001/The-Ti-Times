@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {MessageCircle} from 'lucide-react'
+import {MessageCircle,Mail} from 'lucide-react'
+import './mailInbox.css'
 import {helpAnnouncements,helpReplies,helpUser} from './accountStorage.js'
 import {replyDraft,draftEmail,unreadTotal,notificationLabel} from './helpLogic.js'
 
@@ -46,12 +47,25 @@ export function HelpAlert({count}){
  return count>0?<span className="help-unread" aria-hidden="true"><MessageCircle size={11}/>{count>9?'9+':count}</span>:null
 }
 export {notificationLabel}
-export function ReaderReplies({replies,acknowledge,pending}){
- if(!replies.length)return null
- return <section className="help-replies" aria-label="Private replies from Ti"><h4>Private replies from Ti</h4>{replies.map(r=><details key={r.id} className="help-reply">
+export function ReaderReplies({replies,acknowledge,pending,onFollowUp}){
+ const [filter,F]=useState('unread'),[query,Q]=useState(''),[page,P]=useState(0);
+ const unread=replies.filter(r=>!r.seen).length;
+ const selected=replies.filter(r=>(filter==='all'||!r.seen)&&[r.category,r.section,r.question,r.message].join(' ').toLowerCase().includes(query.trim().toLowerCase())).sort((a,b)=>Number(!!a.seen)-Number(!!b.seen)||new Date(b.created)-new Date(a.created));
+ const last=Math.max(0,Math.ceil(selected.length/5)-1),current=Math.min(page,last);
+ return <section className="help-replies mail-triage" aria-label="Private replies from Ti"><h4 className="mail-label"><Mail size={18}/>{unread?'You have mail':'Your mail'} {unread>0&&<span className="mail-unread">· {unread} new</span>}</h4>
+ <div className="mail-filter"><button type="button" aria-pressed={filter==='unread'} onClick={()=>{F('unread');P(0)}}>Unread ({unread})</button><button type="button" aria-pressed={filter==='all'} onClick={()=>{F('all');P(0)}}>All ({replies.length})</button><input type="search" aria-label="Search private replies" placeholder="Search mail" value={query} onChange={e=>{Q(e.target.value);P(0)}}/></div>
+ {!selected.length&&<p role="status">{query?'No matching mail.':filter==='unread'?'You’re caught up.':'No private replies yet.'}</p>}
+ {selected.slice(current*5,current*5+5).map(r=><details key={r.id} className="help-reply">
  <summary>{!r.seen&&<b className="help-new">New · </b>}{r.category} · {r.section} · {new Date(r.created).toLocaleDateString()}</summary>
  <small>You wrote</small><p>{r.question}</p><strong>Ti replied</strong><p>{r.message}</p>
- {!r.seen&&<button type="button" disabled={pending} onClick={()=>acknowledge('reply',r.id)}>Mark reply read</button>}</details>)}</section>
+ <div className="help-actions">{!r.seen&&<button type="button" disabled={pending} onClick={()=>acknowledge('reply',r.id)}>Mark reply read</button>}{onFollowUp&&<button type="button" onClick={()=>onFollowUp(r)}>Write a follow-up</button>}</div></details>)}
+ {last>0&&<div className="mail-reply-pager"><button type="button" disabled={!current} onClick={()=>P(current-1)}>Previous</button><small>{current+1} / {last+1}</small><button type="button" disabled={current===last} onClick={()=>P(current+1)}>Next</button></div>}</section>
+}
+export function AdminMailOverview({rows,onChoose}){
+ const open=rows.filter(r=>!r.done), reports=open.filter(r=>r.category!=='Dev note'),bugs=reports.filter(r=>r.category==='Bug'),security=open.filter(r=>/security/i.test(r.section||'')||r.category==='Security'),dev=open.filter(r=>r.category==='Dev note');
+ return <section className="mail-triage" aria-label="Admin mail overview"><h4 className="mail-label"><Mail size={18}/> Admin mail</h4><p>{reports.length?reports.length+' open reader reports':'Reader reports are caught up.'}</p><div className="mail-triage-actions">
+ <button type="button" onClick={()=>onChoose('bugs')}><strong>{bugs.length}</strong>Open bugs</button><button type="button" onClick={()=>onChoose('reports')}><strong>{reports.length}</strong>Reader reports</button><button type="button" onClick={()=>onChoose('security')}><strong>{security.length}</strong>Security review notes</button><button type="button" onClick={()=>onChoose('dev')}><strong>{dev.length}</strong>Open dev notes</button></div>
+ <small>Security review notes are tracked requests, not a live intrusion-detection feed.</small></section>
 }
 
 export function PublishAnnouncement(){
