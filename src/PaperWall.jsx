@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React,{useEffect,useState,useRef} from 'react'
 import {boardCall,helpUser,signInForWhiteboard} from './accountStorage.js'
 import {gallerySnapshot,galleryDate,isGalleryImage,THUMB_PREFIX,PNG_PREFIX,MAX_PNG_LENGTH,MAX_THUMB_LENGTH} from './whiteboardGalleryLogic.js'
@@ -63,7 +64,7 @@ export default function PaperWall({canvasRef,visible,hasActiveStroke,version}){
  const credit=item=><footer>{item.artist_name==='Ti'&&data.avatar&&<img src={data.avatar} alt=""/>}<span>{item.artist_name}{item.own?' (you)':''}</span><time dateTime={item.created_at}>{galleryDate(item.created_at)}</time></footer>
  return <section className="wb-gallery paper-wall" aria-label="Signed-in gallery"><h3>Paper gallery</h3>
  <p>Anyone signed in can see posts here. Only the artist can edit a note. The date stays with the drawing.</p>
- {!user?<button onClick={signInForWhiteboard}>Sign in to view the gallery</button>:<>
+ {!user?<button onClick={signInForWhiteboard}><GoogleMark/>Sign in to view the gallery</button>:<>
  {visible&&<div className="wall-compose"><label>Artist’s note (optional)<textarea value={note} maxLength={360} onChange={e=>N(e.target.value)} placeholder="A few words about your sketch…"/></label><button disabled={busy} onClick={()=>act('post')}>Post to gallery</button></div>}
  <div className="wall-actions">{Object.entries({shown:'On display',mine:'My posts',...(data.host?{hidden:'Hidden',archived:'Archive'}:{})}).map(([key,label])=><button key={key} disabled={busy} aria-pressed={key===view} onClick={()=>{V(key);P(0)}}>{label}</button>)}<button disabled={busy} onClick={()=>{S('');load()}}>Refresh gallery</button></div>
  {status&&<p role="status">{status}</p>}

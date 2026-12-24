@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import PaperWall,{PersonalNote} from './PaperWall.jsx'
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
@@ -65,7 +66,7 @@ export default function WhiteboardGallery({canvasRef,visible,hasActiveStroke,gue
    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);setStatus('Image copied. Paste it into a message or email.');
   }catch{setStatus('Clipboard unavailable. Download the PNG instead.')}
  };
- const galleryAction=<button type="button" className="wb-save wb-gallery-save" title={owner?'Save this drawing to your private gallery':'Sign in with Google to save drawings to your private gallery'} disabled={!!owner&&(!visible||busy||loading)} onClick={owner?save:signInForWhiteboard}>{owner&&busy&&saveFeedback?.text==='Saving drawing…'?'Saving…':'Save to gallery'}</button>;
+ const galleryAction=<button type="button" className="wb-save wb-gallery-save" title={owner?'Save this drawing to your private gallery':'Sign in with Google to save drawings to your private gallery'} disabled={!!owner&&(!visible||busy||loading)} onClick={owner?save:signInForWhiteboard}>{!owner&&<GoogleMark/>}{owner&&busy&&saveFeedback?.text==='Saving drawing…'?'Saving…':'Save to gallery'}</button>;
  const feedback=<>
   {saveFeedback&&<p className={saveFeedback.error?'wb-gallery-error':'wb-status'} role={saveFeedback.error?'alert':'status'}>{saveFeedback.text}</p>}
   {owner&&guestAvailable&&<div className="wb-draft-restore"><small>A sketch from before sign-in is available on this device.</small><button type="button" onClick={onRestoreGuest}>Restore guest sketch</button></div>}

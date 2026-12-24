@@ -24,3 +24,21 @@
 @media(max-width:719px){.navigation.compact-navigation .compact-nav-group button{min-height:44px}.compact-nav-popover{max-height:65dvh}}
 
 .navigation-preferences{--nav-favorite:#e9a8b8;border-top:1px solid color-mix(in srgb,var(--nav-favorite) 35%,transparent);margin-top:12px;padding:12px 3px 4px;display:grid;gap:10px;min-width:0;color:inherit}.navigation-preferences h3{color:var(--nav-favorite);margin:0;font-size:15px}.navigation-preferences p{font-size:12px;line-height:1.45;margin:0;color:inherit}.navigation-preferences label{display:grid!important;gap:4px;font-size:12px;padding:0!important;min-width:0}.navigation-preferences select,.navigation-preferences input{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:8px;border:1px solid color-mix(in srgb,var(--nav-favorite) 35%,transparent);border-radius:7px;background:#25202b;color:#f3edf2;font:inherit;min-height:36px}.navigation-bookmarks{display:grid;gap:5px}.navigation-bookmarks label{grid-template-columns:31px minmax(0,1fr);align-items:center}.navigation-bookmarks span{color:var(--nav-favorite);font-weight:600;white-space:nowrap}.navigation-preference-actions{display:grid;gap:6px}.navigation-preference-actions button{min-height:38px!important;font-size:12px!important;padding:7px!important;color:var(--nav-favorite);border:1px solid color-mix(in srgb,var(--nav-favorite) 50%,transparent);border-radius:7px}.navigation-preference-actions button:first-child{background:color-mix(in srgb,var(--nav-favorite) 13%,transparent)!important}.navigation-preferences small:empty{display:none}
+
+.navigation.compact-navigation[data-custom-tabs] .compact-nav-primary{flex:0 0 auto}
+.compact-favorites{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.navigation.compact-navigation .compact-favorites button{white-space:normal;max-width:100%;height:auto;line-height:1.2;overflow-wrap:anywhere}
+.navigation.compact-navigation[data-custom-tabs] .compact-nav-more{flex-shrink:0}
+@media(max-width:1100px){
+ .navigation.compact-navigation[data-custom-tabs]{flex-wrap:wrap}
+ .navigation.compact-navigation[data-custom-tabs] .compact-nav-primary{margin-right:auto}
+ .navigation.compact-navigation[data-custom-tabs] .compact-nav-more{margin-left:0}
+ .compact-favorites{order:5;flex:1 0 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .navigation.compact-navigation .compact-favorites button{justify-content:center;padding:5px 3px;min-height:44px;font-size:12px}
+ .compact-favorites button svg{display:none}
+}
+@media(max-width:760px){
+ .compact-favorites{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .navigation.compact-navigation[data-custom-tabs]{position:relative}
+ .navigation.compact-navigation[data-custom-tabs]:has(.compact-nav-popover){position:sticky}
+}

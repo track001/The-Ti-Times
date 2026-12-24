@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {Copy,NotebookPen,Plus,Save,Trash2} from 'lucide-react';
 import {accountStorage,accountReady,getAccountSnapshot,subscribeAccount,signIn} from './accountStorage.js';
@@ -65,7 +66,7 @@ export default function SermonNotebook({sermon,onSaved}){
  }
  return <section className="church-notebook" aria-label="Sermon notebook">
   <div className="church-notebook-head"><div><h3><NotebookPen size={19} aria-hidden="true"/> Your sermon notes</h3><p className="church-note-meta">{sermonDate(draft.date)} · {displayTitle(draft.noteTitle||draft.title)}</p></div>{owner&&<span className="church-save-state">{dirty?'Unsaved changes':status==='Saved to your account.'?'Saved privately':''}</span>}</div>
-  {!owner&&<p className="church-muted">Guest drafts can be copied, but are not saved. <button type="button" className="church-inline-action" onClick={()=>signIn(false,{returnToTab:true})}>Sign in before writing to sync notes.</button></p>}
+  {!owner&&<p className="church-muted">Guest drafts can be copied, but are not saved. <button type="button" className="church-inline-action" onClick={()=>signIn(false,{returnToTab:true})}><GoogleMark/>Sign in before writing to sync notes.</button></p>}
   <label className="church-field">Speaker<input value={draft.speaker} maxLength={120} onChange={e=>update(old=>({...old,speaker:e.target.value}))} placeholder="Speaker's name"/></label>
   <h4>Fill in the blanks</h4>
   {draft.answers.some(p=>p.id.startsWith('blank-'))?<p className="church-muted">Short cues follow the published fill-in order. Fill each blank as you listen, or open the original worksheet for full wording.</p>:<p className="church-muted">No fill-in cues have been collected for this message. Add your own as you listen.</p>}

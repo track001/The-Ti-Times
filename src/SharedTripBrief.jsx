@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import FlightShare from './FlightShare.jsx'
 import React,{useEffect,useRef,useState} from 'react'
 import {checkLegStatus,googleAccessToken,signIn,pairRows,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
@@ -98,7 +99,7 @@ function TaskPlan({auth,plan}){
  <p>{plan.title} · Suggested due dates. Review the list, then import it to {auth.user.email}. Existing tasks keep their dates and completion status.</p>
  <div className="ft-actions">{auth.googleConnected&&!reconnect?
  <button type="button" disabled={busy} onClick={add}>{busy?'Importing…':'Import '+plan.tasks.length+' tasks'}</button>:
- <button type="button" onClick={()=>signIn(true,{returnToTab:true,travelDocs:false})}>Connect Google to import</button>}
+ <button type="button" onClick={()=>signIn(true,{returnToTab:true,travelDocs:false})}><GoogleMark/>Connect Google to import</button>}
  <a href="https://tasks.google.com/" rel="noopener noreferrer" target="_blank">Open Google Tasks</a></div>
  <p role="status">{message}</p>
  </div>

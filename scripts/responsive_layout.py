@@ -266,6 +266,9 @@ def check_private_travel(browser, url, width):
     desk = {"version": 1, "trips": [{"id": "fixture", "name": "Long fictional itinerary name for a mobile wrapping check",
             "traveler": "Fixture traveler", "status": "Booked", "bookingNote": note, "flights": flights}]}
     rows = {key: json.dumps(desk)}
+    pet = {"id":"fixture","synced":"2026-12-01","rows":[["Basic information"],["Microchip","SAMPLE" * 15],["Weight"],["2026-12-01","9 lb"]]}
+    rows["ti-pet-howie"] = json.dumps(pet)
+    rows["ti-navigation-presets-v1"] = json.dumps({"active":"Fixture","presets":[{"name":"Fixture","routes":["Career","Flight Tracker","Cyber & Tech","Learning","Wellbeing","Art Gallery"]}]})
     if TI:
         rows["ti-traffic-routes"]=json.dumps({"places":[{"id":"a","name":"Fixture start","address":"100 Fiction Street, Denver, CO","region":"CO","point":[-104.8,39]},{"id":"b","name":"Fixture finish","address":"200 Fiction Street, Denver, CO","region":"CO","point":[-104.8,39.01]}],"routes":[{"id":"r","name":"Fixture commute","from":"a","to":"b","corridor":"Fixture road","region":"CO"}]})
     traffic_calls=[]
@@ -393,6 +396,22 @@ def check_private_travel(browser, url, width):
         expect(search.get_by_text("Vault unlocked.", exact=True)).to_be_visible()
         query.fill("global entry")
         expect(result.get_by_text("fixture-login@example.test", exact=True)).to_be_visible()
+        navigate(page, "Pets")
+        record = page.locator(".pet-record")
+        expect(record).to_be_visible()
+        record.locator('input[type="search"]').fill("microchip")
+        expect(record.locator(".pet-row").first).to_be_visible()
+        check_width(page, f"{width}px pet results")
+        expect(record.locator("button .google-action-mark").first).to_be_visible()
+        for viewport in (320, 390, 768, 1200, 1440):
+            page.set_viewport_size({"width": viewport, "height": 900})
+            favorites = page.locator(".compact-favorites button")
+            expect(favorites).to_have_text(["Career","Flight Tracker","Cyber & Tech","Learning","Wellbeing","Gallery"])
+            assert favorites.evaluate_all("""buttons => buttons.every(b => {
+                const r=b.getBoundingClientRect()
+                return r.width>0 && r.left>=0 && r.right<=innerWidth && b.scrollWidth<=b.clientWidth+1
+            })"""), f"Favorites overflow at {viewport}px"
+            check_width(page, f"{viewport}px six custom favorites")
     finally:
         context.close()
 
@@ -448,7 +467,10 @@ def check_auth_navigation(browser, url):
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
         navigate(page, "Flight Tracker")
-        page.locator(".ft-private").get_by_role("button", name="Continue with Google").click()
+        login = page.locator(".ft-private").get_by_role("button", name="Continue with Google")
+        expect(login.locator("svg.google-action-mark")).to_be_visible()
+        assert login.evaluate("b=>b.scrollWidth<=b.clientWidth+1 && b.getBoundingClientRect().height>=44")
+        login.click()
         expect(page.locator(".masthead-account").filter(has_text="auth-fixture@example.test").first).to_contain_text("auth-fixture@example.test", timeout=10000)
         assert flow.get("exchanged"), "PKCE code exchange did not occur"
         assert "code=" not in page.url, "authorization code not removed from the address bar"

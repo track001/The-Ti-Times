@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React,{useState,useSyncExternalStore,useRef,useEffect} from 'react';
 import {subscribeAccount,getAccountSnapshot,signIn,googleAccessToken,clearGoogleAccess} from './accountStorage.js';
 import {diningDate} from './diningPicks.js';
@@ -77,7 +78,7 @@ export function DiningCalendarControls({calendar}) {
     <summary>Check shared calendars {checked?'· Checked for upcoming reservations':''}</summary>
     <div className="dining-calendar-content">
       <p>Look for these restaurants in the next 90 days on your own or shared calendars. Private events and unrelated details are not shown.</p>
-      {!auth.googleConnected?<button type="button" onClick={()=>signIn(true,{returnToTab:true})}>Connect Google Calendar</button>:<>
+      {!auth.googleConnected?<button type="button" onClick={()=>signIn(true,{returnToTab:true})}><GoogleMark/>Connect Google Calendar</button>:<>
         <button type="button" disabled={busy} onClick={load}>{calendars.length?'Refresh calendar list':'Choose calendars'}</button>
         {calendars.length>0&&<>
           <div className="dining-calendar-options" aria-label="Calendars to check">{calendars.map(c=><label key={c.id}><input type="checkbox" checked={selected.includes(c.id)} disabled={busy||(!selected.includes(c.id)&&selected.length>=6)} onChange={()=>toggle(c.id)}/><span>{calendarName(c)}{c.primary?' (primary)':''}</span></label>)}</div>

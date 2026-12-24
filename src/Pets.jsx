@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React,{useState,useEffect} from 'react'
 import {accountStorage,getAccountSnapshot,signIn,googleAccessToken} from './accountStorage.js'
 import {sections,findRows,reminders,today} from './petRecord.js'
@@ -51,7 +52,8 @@ export default function Pets({owner}){
  .pet-record .pet-row small{color:#ffdcab;display:block}
  .pet-record input{padding:12px;border:1px solid #ffffff66;border-radius:12px;background:#141925;color:white;width:100%;box-sizing:border-box;font-size:16px}
  .pet-record .pet-tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
- .pet-record button{min-height:40px;white-space:normal;padding:7px 11px}
+ .pet-record .pet-row,.pet-record .pet-tools,.pet-record article{min-width:0;overflow-wrap:anywhere}
+ .pet-record button{max-width:100%;min-height:44px;white-space:normal;padding:7px 11px}
  .pet-record details{scroll-margin-top:100px}
  `}</style>
  <small>Pets · Private record · Synced {pretty(data.synced)} · Sheet updated {data.rows[0]?.[1]}</small>
@@ -80,7 +82,7 @@ export default function Pets({owner}){
  return <details key={g.title+query} id={'pet-section-'+i} open={query.trim()?true:undefined}><summary>{g.title}</summary>
  {g.rows.filter(r=>r!==headers||query.trim()).map((row,n)=><div key={n} className="pet-row">{row.map((cell,j)=>cell&&<div key={j}>{headers?.[j]&&<small>{headers[j]}</small>}{!headers&&!j?<strong>{cell}</strong>:cell}</div>)}
  {/livewell/i.test(row[0])&&headers&&<small>Use the emergency card above for verified contact information.</small>}</div>)}</details>})}
- <div className="pet-tools"><button disabled={busy} onClick={refresh}>Refresh from Google Sheets</button><button disabled={busy} onClick={()=>signIn(true,{returnToTab:true,petSheets:true})}>Connect read-only Sheets</button><a {...external} href={'https://docs.google.com/spreadsheets/d/'+id+'/edit'}>Open master record</a></div>
+ <div className="pet-tools"><button disabled={busy} onClick={refresh}><GoogleMark/>Refresh from Google Sheets</button><button disabled={busy} onClick={()=>signIn(true,{returnToTab:true,petSheets:true})}><GoogleMark/>Connect read-only Sheets</button><a {...external} href={'https://docs.google.com/spreadsheets/d/'+id+'/edit'}>Open master record</a></div>
  <p role="status">{note}</p><small>Search runs on your private desk copy. Refresh after sheet edits. Google grants read access to spreadsheets. This tab requests only the linked health record.</small>
  </section>
 }

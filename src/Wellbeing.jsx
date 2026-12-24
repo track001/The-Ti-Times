@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {BookOpen,Brain,Lock,LockKeyhole,Plus,Search,Copy,PenLine,Trash2,RefreshCw} from 'lucide-react';
 import ADHD from './ADHD.jsx';
@@ -155,7 +156,7 @@ function Diary(){
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot),session=useSyncExternalStore(subscribe,getMemory);
  const owner=auth.state==='signed-in'?auth.user?.id:null;
  return <section className="private-diary" aria-label="Private Journal">
-  {!owner?<div className="diary-gate"><LockKeyhole size={22} aria-hidden="true"/><h3>Your thoughts, just for you.</h3><p>Sign in to write, revisit, and copy private journal entries with their timestamps.</p><button type="button" onClick={()=>signIn(false,{returnToTab:true})}>Continue with Google</button></div>:session.context?.owner===owner?<DiaryUnlocked key={owner} context={session.context} entries={session.entries}/>:<DiaryGate key={owner} owner={owner}/>}
+  {!owner?<div className="diary-gate"><LockKeyhole size={22} aria-hidden="true"/><h3>Your thoughts, just for you.</h3><p>Sign in to write, revisit, and copy private journal entries with their timestamps.</p><button type="button" onClick={()=>signIn(false,{returnToTab:true})}><GoogleMark/>Continue with Google</button></div>:session.context?.owner===owner?<DiaryUnlocked key={owner} context={session.context} entries={session.entries}/>:<DiaryGate key={owner} owner={owner}/>}
  </section>
 }
 export default function Wellbeing({saved,onSave}){
