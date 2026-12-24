@@ -675,6 +675,12 @@ def check_private_diary(browser, url, width):
         page.on("dialog", lambda d: d.accept())
         page.get_by_role("button", name="Delete", exact=True).click()
         expect(page.locator(".diary-entry")).to_have_count(0)
+        navigate(page, "Church")
+        bible = page.locator(".bible-button-form")
+        expect(bible).to_be_visible()
+        assert bible.locator("input[type=date]").evaluate("el=>el.getBoundingClientRect().right <= el.parentElement.getBoundingClientRect().right+1"), "Bible date exceeds field"
+        assert bible.locator(".bible-check input").evaluate("el=>el.getBoundingClientRect().width<=24"), "Bible checkbox stretched"
+        check_width(page, f"{width}px Bible button form")
         diary_keys = [key for key in rows if key.startswith("ti-private-diary-")]
         assert diary_keys == ["ti-private-diary-vault"], "Delete did not remove only the entry"
         assert page.evaluate("() => !JSON.stringify(localStorage).includes('fictional reflection') && !JSON.stringify(sessionStorage).includes('fictional reflection')"), "Plaintext note leaked to browser storage"

@@ -27,3 +27,15 @@
 @media(max-height:480px){.church-player-pinned{position:relative;top:auto;z-index:auto}}
 
 .bible-button-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}.bible-button-form label{display:grid;gap:6px;color:#eac8d9;font-weight:650}.bible-button-form .bible-check{display:flex;align-items:center;align-self:center;gap:9px}.bible-button-form input:not([type=checkbox]),.bible-button-form textarea{box-sizing:border-box;width:100%;padding:9px;border:1px solid #a7a1b766;border-radius:8px;color:inherit;background:#17212b}.bible-button-form button{justify-self:start}.bible-button-log details{margin-top:12px}.bible-button-log summary{cursor:pointer;color:#b4dfce}.bible-button-log li{margin:6px 0}
+
+/* iOS date intrinsic width and global checkbox rules must not break the form. */
+.bible-button-log,.bible-button-form,.bible-button-form label{min-width:0;max-width:100%;box-sizing:border-box}
+.bible-button-form{grid-template-columns:minmax(0,1fr);gap:14px}
+.bible-button-form label{grid-template-columns:minmax(0,1fr);align-content:start;text-align:start}
+.bible-button-form input:not([type=checkbox]),.bible-button-form textarea{display:block;min-width:0;max-width:100%;margin:0;font-size:16px;font-weight:400}
+.bible-button-form input[type=date]{min-height:44px;text-align:left;-webkit-min-logical-width:0}
+.bible-button-form input::-webkit-date-and-time-value{text-align:left;min-width:0}
+.bible-button-form .bible-check{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;justify-content:start;gap:10px;line-height:1.4}
+.bible-button-form .bible-check input{width:20px;min-width:20px;height:20px;margin:0;justify-self:start;accent-color:#e6c59d}
+.bible-button-form textarea{min-height:112px;resize:vertical}
+@media(min-width:800px){.bible-button-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.bible-button-form label:has(textarea){grid-column:1/-1}}

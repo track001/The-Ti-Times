@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import './meadowWeather.css';
+import {createPortal} from 'react-dom';
 const DEFAULT={name:'Colorado Springs, CO 80905',lat:38.81,lon:-104.84,zone:'America/Denver'};
 const labels={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with hail'};
 const wx=code=>[71,73,75,77,85,86].includes(code)?'snow':[96,99].includes(code)?'hail':code>=51?'rain':[2,3,45,48].includes(code)?'cloud':'clear';
@@ -66,19 +67,19 @@ function upcomingChange(m){const z=m.zone||m.loc.zone,base=utcOffset(m.now,z);fo
 const duckColors=['#a65f68','#587c96','#80926d','#bd8764'];
 function Duck({i,frozen,fall,shore=false}){const baby=i>=2;return <span className="meadow-duck" data-baby={baby} data-frozen={frozen} data-shore={shore} style={{'--duck-color':duckColors[i],'--duck-offset':i+'s',left:(shore?[0,4,70,52]:[19,66,40,82])[i]+'%',top:shore?'auto':(i%2?18:9)+'px'}}><span className="duck-feet"/><span className="duck-body"/><span className="duck-neck"><span className="duck-head"/>{(fall||frozen)&&<span className="duck-scarf"/>}{frozen&&<span className="duck-hat"/>}</span></span>}
 function fracture(){
- const rays=3+Math.floor(Math.random()*4),phase=Math.random()*Math.PI*2
+ const rays=2+Math.floor(Math.random()*2),phase=Math.random()*Math.PI*2
  return Array.from({length:rays},(_,i)=>{
    const a=phase+(i+Math.random()*.48)*Math.PI*2/rays
    const point=(r,b)=>[(25+Math.cos(b)*r).toFixed(1),(16+Math.sin(b)*r*.65).toFixed(1)].join(' ')
-   const kink=point(8+Math.random()*4,a+Math.random()*.6-.3)
-   return 'M25 16L'+kink+'L'+point(16+Math.random()*8,a)+(Math.random()<.55?'M'+kink+'L'+point(15,a+.55):'')
+   const kink=point(6+Math.random()*4,a+Math.random()*.6-.3)
+   return 'M25 16L'+kink+'L'+point(13+Math.random()*9,a)+(Math.random()<.28?'M'+kink+'L'+point(15,a+.55):'')
  }).join('')
 }
 function Betta(){return <><span className="betta-body"/><span className="betta-tail"/><span className="betta-fin"/></>}
-function HailField({enabled,frozen}){
+function HailField({enabled,frozen,pondRef}){
  const field=useRef(null),seq=useRef(0),[drops,D]=useState([]),[splats,S]=useState([]),[cracks,C]=useState([]);
  useEffect(()=>{if(!frozen)C([])},[frozen]);
- useEffect(()=>{if(!enabled){D([]);S([]);return;}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ useEffect(()=>{if(!enabled){D([]);S([]);C([]);return;}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const spawn=()=>{const id=++seq.current;D(v=>[...v.slice(-15),{id,x:4+Math.random()*92,bottom:5+Math.random()*40,size:3+Math.random()*4,duration:.55+Math.random()*.55}])};
   const timer=setInterval(spawn,230);return()=>clearInterval(timer);
  },[enabled]);
@@ -86,11 +87,11 @@ function HailField({enabled,frozen}){
  const x=rect.left+rect.width*d.x/100,y=rect.bottom-d.bottom;
  const onPond=((x-(pond.left+pond.width/2))/(pond.width/2))**2+((y-(pond.top+pond.height/2))/(pond.height/2))**2<=1;
  S(v=>[...v.slice(-20),{...d,onPond}]);if(frozen&&onPond){
-   const hit={...d,path:fracture(),hits:1+Math.random()*1.35}
-   C(v=>[...v.slice(-6),hit])
+   const hit={...d,x:(x-pond.left)/pond.width*100,y:(y-pond.top)/pond.height*100,path:fracture(),size:12+Math.random()*8}
+   C(v=>[...v.filter(c=>Math.hypot(c.x-hit.x,c.y-hit.y)>14).slice(-2),hit])
  }
  }
- return <div ref={field} className="meadow-hail-field" aria-hidden="true"><div className="hail-cracks-layer">{cracks.map(d=><span key={d.id} className="hail-crack" style={{left:d.x+'%',bottom:d.bottom,width:(22+d.hits*13)+'px',height:(15+d.hits*7)+'px','--crack-angle':(d.id%9*24-90)+'deg'}}><svg viewBox="0 0 50 32"><path d={d.path} strokeWidth={1+d.hits*.6} fill="none" stroke="currentColor" strokeLinecap="round"/></svg></span>)}</div>{drops.map(d=><span key={d.id} className="hail-pellet" style={{left:d.x+'%',bottom:d.bottom,'--size':d.size+'px','--drop-duration':d.duration+'s'}} onAnimationEnd={()=>impact(d)}/>)}{splats.map(d=><span key={d.id} className="hail-splat" data-pond={d.onPond} style={{left:d.x+'%',bottom:d.bottom}} onAnimationEnd={()=>S(v=>v.filter(x=>x.id!==d.id))}/>)}</div>
+ return <div ref={field} className="meadow-hail-field" aria-hidden="true">{pondRef.current&&frozen&&createPortal(<div className="hail-cracks-layer" aria-hidden="true">{cracks.map(d=><span key={d.id} className="hail-crack" style={{left:d.x+'%',top:d.y+'%',width:d.size+'px',height:(d.size*.65)+'px'}}><svg viewBox="0 0 50 32"><path d={d.path} strokeWidth={1.35} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"/></svg></span>)}</div>,pondRef.current)}{drops.map(d=><span key={d.id} className="hail-pellet" style={{left:d.x+'%',bottom:d.bottom,'--size':d.size+'px','--drop-duration':d.duration+'s'}} onAnimationEnd={()=>impact(d)}/>)}{splats.map(d=><span key={d.id} className="hail-splat" data-pond={d.onPond} style={{left:d.x+'%',bottom:d.bottom}} onAnimationEnd={()=>S(v=>v.filter(x=>x.id!==d.id))}/>)}</div>
 }
 function MountainRange({loc}){return <div className="meadow-mountains" aria-hidden="true"><svg viewBox="0 0 580 155" preserveAspectRatio="none"><path d="M0 155V103L52 61 88 94 147 30 183 69 213 50 266 100 319 44 354 73 415 8 467 81 506 41 580 112V155Z" fill="var(--mountain-back)"/><path d="M0 155V123L67 99 98 125 150 78 198 101 234 85 286 129 335 97 387 120 428 53 472 97 516 76 580 127V155Z" fill="var(--mountain-front)"/><path d="M139 40l8-10 18 19-13-4-6 8-6-8-10 5zM395 31l20-23 24 35-15-9-9 8-8-13-15 8zM495 55l11-14 12 12-8-2-5 7z" fill="var(--mountain-snow)"/></svg></div>}
 // Both ends share one coordinate system even when the rig bends or the viewport scales.
@@ -154,7 +155,7 @@ export function MeadowBackdrop({m,scene,transfer}){
  {fall&&<><div className="meadow-piles"><i/><i/><i/></div>{Array.from({length:7},(_,i)=><span className="meadow-leaf" key={i} style={{left:(10+i*13)+'%','--delay':-i*2.3+'s','--leaf-color':['#cf754d','#e0b35b','#a54e48'][i%3]}}/>)}</>}
  {(season==='winter'||scene==='build')&&<div className="meadow-snowman" data-build={scene==='build'} aria-hidden="true"><i/><b/><span/><em className="snowman-hat"/><em className="snowman-scarf"/><em className="snowman-nose"/></div>}
  {precipitation&&<div className="meadow-precip" data-type={condition} aria-hidden="true">{Array.from({length:condition==='rain'?16:15},(_,i)=><i key={i} style={{left:((i*37+11)%100)+'%','--delay':-i*3.17+'s','--fall':(condition==='rain'?2.8+i%4*.4:6+i%4)+'s','--flake-size':(5+i%4*2)+'px'}}>{condition==='snow'&&<svg viewBox="0 0 16 16"><path d="M8 1v14M2 4.5l12 7M2 11.5l12-7M5.5 3.5L8 6l2.5-2.5M5.5 12.5L8 10l2.5 2.5" stroke="currentColor" strokeWidth="1.25" fill="none" strokeLinecap="round"/></svg>}</i>)}</div>}
- <HailField enabled={condition==='hail'} frozen={m.frozen}/>
+ <HailField enabled={condition==='hail'} frozen={iced} pondRef={pondRef}/>
  {scene==='ducks'&&!m.frozen&&<div className="meadow-crumbs" aria-hidden="true"><i/><i/><i/></div>}
  </>}
 export function MeadowControls({m}){return <details className="meadow-settings"><summary>{m.loc.name} · <span title={m.clock12}>{m.clock}</span> · {m.weather?.current?Math.round(m.weather.current.temperature_2m)+'°F · '+(labels[m.weather.current.weather_code]||'Weather')+' · '+Math.round(m.weather.current.wind_speed_10m)+' mph wind':'Weather unavailable'} {m.preview?' · Preview':''}</summary><p className="meadow-sun-times">{m.sun.times} · {m.zone}</p>{m.owner?<form onSubmit={e=>{e.preventDefault();m.find()}}><label>City or ZIP<input value={m.input} onChange={e=>m.I(e.target.value)} placeholder="Colorado Springs or 80905"/></label><button>Set location</button></form>:<small>Sign in with Google to save a different city.</small>}<div className="meadow-config"><label>Season<select value={m.seasonSetting} onChange={e=>m.S(e.target.value)}>{['auto','spring','summer','fall','winter'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><label>Weather<select value={m.conditionSetting} onChange={e=>m.C(e.target.value)}>{['auto','clear','cloud','rain','snow','hail'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><label>Sky<select value={m.lightSetting} onChange={e=>m.T(e.target.value)}>{['auto','day','sunrise','sunset','night'].map(v=><option key={v} value={v}>{v}</option>)}</select></label><button onClick={()=>{m.S('auto');m.C('auto');m.T('auto')}}>Live weather</button></div>{m.status&&<p role="status">{m.status}</p>}<small>Weather: Open-Meteo. City-level location only. Illustrative south-facing landscape; solar direction uses approximate local sunrise and sunset. Preview does not change reported weather.</small></details>}

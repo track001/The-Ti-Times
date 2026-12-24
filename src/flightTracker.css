@@ -164,3 +164,13 @@
 .ft-root .travel-tabs button[aria-pressed=true]{color:var(--ft-accent);border-color:var(--ft-accent);background:color-mix(in srgb,var(--ft-accent) 12%,#191720);box-shadow:0 0 12px color-mix(in srgb,var(--ft-accent) 15%,transparent)}
 @media(max-width:760px){.ft-root .ft-spotter .ft-spot-actions{grid-template-columns:1fr}.ft-root .ft-spot-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}.ft-root .travel-tabs button{padding:10px 8px}.ft-root .travel-tabs button small{display:none}}
 @media(max-width:380px){.ft-root .travel-tabs button strong{font-size:.78rem}}
+
+/* Native date/time fields and long durations must fit their own grid tracks. */
+.ft-root :is(.ft-form,.ft-form label,.ft-trip-editor,.ft-layover,.ft-plan){min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.ft-root .ft-form label{grid-template-columns:minmax(0,1fr);align-content:start}
+.ft-root .ft-form :is(input:not([type=checkbox]),select,textarea){inline-size:100%;max-inline-size:100%;min-inline-size:0;box-sizing:border-box;margin:0;font-size:16px}
+.ft-root .ft-form input::-webkit-date-and-time-value{text-align:start;min-width:0}
+.ft-root .ft-layover>div:first-child{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ft-root .ft-layover>div:first-child strong{min-inline-size:0;overflow-wrap:anywhere}
+.ft-root .ft-duration{font-variant-numeric:tabular-nums;white-space:normal;max-width:100%}
+@media(max-width:560px){.ft-root .ft-form{grid-template-columns:minmax(0,1fr)}.ft-root .ft-plan>div{flex-wrap:wrap;gap:5px}.ft-root .ft-plan strong{overflow-wrap:anywhere}}
