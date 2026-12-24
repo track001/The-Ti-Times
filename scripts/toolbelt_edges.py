@@ -29,7 +29,7 @@ def check_edges(page,tb,choose,upload,get_download,uploaded,check_width):
     button("Clear copy").click()
     expect(tb.get_by_role("region",name="Export options")).to_have_count(0)
     page.once("dialog",lambda d:d.dismiss())
-    button("All tools").click()
+    button("Back to Tools").click()
     expect(raw).to_have_value('{"item":"'+marker+'","id":9007199254740993}')
     choose("Markdown editor")
     expect(tb.get_by_role("region",name="Export options")).to_have_count(0)
