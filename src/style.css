@@ -1662,7 +1662,7 @@ details.section-guide details{background:transparent!important;box-shadow:none!i
 .masthead-email{overflow-wrap:anywhere;text-align:right;min-width:0;max-width:100%;color:#f2dce4}
 .masthead-email small{display:block;color:#c9c5bc}
 .masthead-account>button:not(.google-signin-button){border:1px solid #d9899966;border-radius:7px;padding:8px 10px;background:#191b21;color:inherit}
-:root button.google-signin-button,:root .app button.google-signin-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:40px;padding:9px 12px;border:1px solid #8e918f;border-radius:6px;background:#131314;color:#e3e3e3;font-family:'Google Sans',Arial,sans-serif;font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;box-shadow:none;transform:none}
+:root button.google-signin-button,:root .app button.google-signin-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:9px 12px;border:1px solid #8e918f;border-radius:6px;background:#131314;color:#e3e3e3;font-family:'Google Sans',Arial,sans-serif;font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;box-shadow:none;transform:none}
 .google-signin-button svg{flex:0 0 18px;width:18px;height:18px}
 :root button.google-signin-button:hover,:root .app button.google-signin-button:hover{background:#232326;border-color:#a9acaa;box-shadow:none}
 :root button.google-signin-button:focus-visible{outline:2px solid #a9c9ee;outline-offset:3px}
