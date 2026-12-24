@@ -231,15 +231,15 @@ def check_toolbelt(browser,url,check_width):
         craft.get_by_role("button",name="Close editor",exact=True).click()
         expect(craft).to_have_count(0)
         context.unroute("**/craft-apps/photocraft/")
-        tb.get_by_role("button",name="All tools",exact=True).click()
+        tb.get_by_role("button",name="Back to Tools",exact=True).click()
         tb.get_by_role("button",name="Clear tool search").click()
         first=tb.get_by_role("button",name=re.compile("^PDF editor"))
         first.click()
         expect(tb.get_by_role("heading",name="PDF editor",exact=True)).to_be_focused()
-        tb.get_by_role("button",name="All tools",exact=True).click()
+        tb.get_by_role("button",name="Back to Tools",exact=True).click()
         expect(first).to_be_focused()
         def choose(name):
-            back=tb.get_by_role("button",name="All tools",exact=True)
+            back=tb.get_by_role("button",name="Back to Tools",exact=True)
             if back.count():
                 def leave(prompt):
                     assert prompt.message.startswith("Leave this editor?")
@@ -470,7 +470,7 @@ def check_toolbelt(browser,url,check_width):
         check_width(page,"390px job notification controls")
         assert page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.active?.scriptURL.includes('job-watch-sw.js')}"), "worker not active"
         choose("Open article finder");tb.get_by_label("Article title or DOI").fill("Fixture open article");tb.get_by_role("button",name="Find open articles").click();expect(tb.get_by_text("Fixture open article",exact=True)).to_be_visible()
-        tb.get_by_role("button",name="All tools",exact=True).click()
+        tb.get_by_role("button",name="Back to Tools",exact=True).click()
         tb.get_by_role("button",name="Live television is in Streaming").click()
         expect(page.locator("main[data-topic]")).to_have_attribute("data-topic","Streaming")
         stream=page.get_by_role("region",name="Streaming",exact=True)

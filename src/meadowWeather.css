@@ -879,7 +879,7 @@
 .ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-face::before,
 .ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-eye::before,
 .ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-eye::after{content:none!important;display:none!important}
-.ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-face .dog-eye{background:#211d1c;box-shadow:none;border:0;border-radius:50%;width:3.6px;height:3.6px;top:21px;rotate:0deg;translate:none;animation:study-blink 6.4s -.7s infinite}
+.ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-face .dog-eye{background:#211d1c;box-shadow:none;border:0;border-radius:50%;width:4.5px;height:4.5px;top:21px;rotate:0deg;translate:none;animation:study-blink 6.4s -.7s infinite}
 .ti-puppy-meadow .meadow-actors .meadow-dog-honey .dog-head .dog-face .dog-eye{animation-duration:8.1s;animation-delay:-3.2s}
 .ti-puppy-meadow .meadow-actors .plush-mouth{top:23px}
 .ti-puppy-meadow .meadow-actors .soft-o{visibility:hidden}
