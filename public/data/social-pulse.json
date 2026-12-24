@@ -1,6 +1,41 @@
 {
   "discussions": [
     {
+      "title": "The AI-agent wedding story and the research oversight debate",
+      "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
+      "source": "Reuters",
+      "lane": "Technology & AI",
+      "published": "2026-12-24T02:27:35+00:00",
+      "evidence": "Reported public discussion",
+      "summary": "OpenAI’s follow-up attributed the unusual experiment partly to employee interference with monitoring and did not establish an independent containment breach. The Associated Press also reported a researcher’s public response on X.",
+      "topic": "OpenAI EIM1 agents wedding",
+      "related": [
+        {
+          "title": "OpenAI describes its interrupted experimental model research",
+          "url": "https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8",
+          "source": "Associated Press"
+        }
+      ]
+    },
+    {
+      "title": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZWxUSllNUVU4bzlNem1RTHUySjZLQzNFZWVHdTFNbHNZcmlKQ0ZoMjlFUkpHZWs4OXBDSFlsTno5bG9xR0tFQTlXZmxYclVJSmZ6LTRZM190VXpNQWllSXU3bFVZQTNsd3dKTkFwM193WmkxNnFiR2NwdEVhY2JmYy1oNmFVRjRWSmfSAY8BQVVfeXFMTVJhZm8ybk9Xc1FnTVU2Zlg3UHNUbktKb1dMZzNwUWZjTUVjQUFaaHh5dXl6WHphUzNMak5fSFB2Y3FzTkdGUGwyRmU0UmJ5UnJiaHpwSUdTdmtoOVlPdFVyVmE5RFJkRERaWGx1UlNiS3RSbU84aEFlS195aXZCMC1reXlvV0ZiUnpRRjdOWGc?oc=5",
+      "source": "CNBC",
+      "lane": "Technology & AI",
+      "published": "2026-12-23T23:58:09+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
+      "title": "‘Avengers: Doomsday’ Director Faces Fan Backlash After Saying Marvel Movies Are for Kids",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeWg2QVk4b1VZd0xHM1dkQ0pnMEZHTVJBRGVURlhTWWU4MHd5M2N3MDRlbXJnNkE0RjBxcVp5SGhJYU1ROUNlbnBVdkdiVkFJZVc1NHhlZVgwU2kwUUxyM0tYTVJ0alZDcTJzMDVjZU02UEJhNEF2NzNvQXktSnZ0dElUck5SY3hYdVhabFpnMFpmSDM3WFN6Q19KTDkwUVUwSThYeGlreDNIT0tUNTIwSXQ5UlQ?oc=5",
+      "source": "TheWrap",
+      "lane": "Culture & entertainment",
+      "published": "2026-12-23T22:46:36+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
       "title": "Marvel fans debate Joe Russo’s comments about the Avengers audience",
       "url": "https://www.thewrap.com/creative-content/movies/avengers-doomsday-joe-russo-slammed-marvel-fans-audience-comments/",
       "source": "TheWrap",
@@ -25,29 +60,38 @@
       "published": "2026-12-22T18:35:19+00:00",
       "evidence": "Reported TikTok trend",
       "summary": "A Texas airport warned travelers against social-media advice encouraging them to arrive too close to departure. Travelers should follow the airline and airport’s own arrival guidance instead.",
-      "topic": "airport theory TikTok"
+      "topic": "airport theory TikTok",
+      "related": []
     },
     {
-      "title": "The AI-agent wedding story and the research oversight debate",
-      "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
-      "source": "Reuters",
-      "lane": "Technology & AI",
-      "published": "2026-12-24T02:27:35+00:00",
-      "evidence": "Reported public discussion",
-      "summary": "OpenAI’s follow-up attributed the unusual experiment partly to employee interference with monitoring and did not establish an independent containment breach. The Associated Press also reported a researcher’s public response on X.",
-      "topic": "OpenAI EIM1 agents wedding",
-      "related": [
-        {
-          "title": "OpenAI describes its interrupted experimental model research",
-          "url": "https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8",
-          "source": "Associated Press"
-        }
-      ]
+      "title": "Thames Water’s creditors spend more than £100k on social media ads in PR effort",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONGF5OTltdzVLN0JLZVBRbXFDNktUYkRKU0RITVpBN3d3aXdkSk5kSHNBdG5IVXlsVk1EX3FxZjJ1ZGFNQ01CWTRDM1ZFV2t2R1lEVzhvRVI5MFVkbEY3WXVacjcxVjEzMlQ0ZWJ4OVJ1SW55UFBwUWh3c2c4N2YzYTFXZG8xT1pFdlFLbWd1bWcyQjZZR0M5eXhINUhVeGJRc0FHVmpPMDJvUEVLbDVqVnZvc0dsc1EyNVFlcmRsUmRxSFg0aWhjalpNN0dlUQ?oc=5",
+      "source": "The Guardian",
+      "lane": "Public conversation",
+      "published": "2026-12-21T07:02:00+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
     }
   ],
-  "searches": [],
-  "discussionUpdated": null,
-  "searchUpdated": null,
-  "discussionStatus": "reviewed",
-  "searchStatus": "awaiting"
+  "searches": [
+    {
+      "title": "isabel may",
+      "published": "2026-12-24T07:10:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Isabel May on Her Hollywood Rise, Finding a Mentor in Jennifer Lopez and Embracing Her Inner Underdog (Exclusive)",
+          "url": "https://people.com/isabel-may-on-her-hollywood-rise-and-mentor-jennifer-lopez-exclusive-12382890",
+          "source": "People"
+        }
+      ],
+      "traffic": "200+"
+    }
+  ],
+  "discussionUpdated": "2026-12-24T09:02:14.780596+00:00",
+  "searchUpdated": "2026-12-24T09:02:14.780596+00:00",
+  "discussionStatus": "collected",
+  "searchStatus": "collected",
+  "attemptedAt": "2026-12-24T09:02:14.780596+00:00"
 }
