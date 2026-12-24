@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "schedule",
+  "collectionTrigger": "push",
   "scheduledRuns": [
     {
       "day": "2026-12-20",
@@ -50,20 +50,21 @@
       "completedAt": "2026-12-24T07:13:09.392772+00:00"
     }
   ],
-  "generatedAt": "2026-12-24T07:13:09.392772+00:00",
-  "collectionStartedAt": "2026-12-24T07:12:53.582957+00:00",
+  "generatedAt": "2026-12-24T07:56:15.520792+00:00",
+  "collectionStartedAt": "2026-12-24T07:55:41.564585+00:00",
   "latestArticleAt": "2026-12-24T05:48:28+00:00",
-  "successfulSources": 88,
-  "totalSources": 90,
+  "successfulSources": 91,
+  "totalSources": 94,
   "failedSources": [
     "Google DeepMind",
+    "Toronto Film Critics Association",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1287,
-  "clusteredStoryCount": 1204,
+  "rawArticleCount": 1388,
+  "clusteredStoryCount": 1287,
   "storyCount": 92,
-  "groupedStories": 28,
-  "duplicatesConsolidated": 83,
+  "groupedStories": 30,
+  "duplicatesConsolidated": 101,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -147,6 +148,7 @@
       "title": "(Why) Are AI Models Dishonest?",
       "url": "https://arxiv.org/abs/2612.37768",
       "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
       "summary": "arXiv:2612.37768v1 Announce Type: new Abstract: Large language models may generate \"dishonest\" claims that contradict their internal beliefs when pressured to do so. Prior work attributes…",
       "category": "AI & Emerging Technology",
       "published": "2026-12-24T05:00:00+00:00",
@@ -156,6 +158,7 @@
           "title": "(Why) Are AI Models Dishonest?",
           "url": "https://arxiv.org/abs/2612.37768",
           "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
           "summary": "arXiv:2612.37768v1 Announce Type: new Abstract: Large language models may generate \"dishonest\" claims that contradict their internal beliefs when pressured to do so. Prior work attributes…",
           "category": "AI & Emerging Technology",
           "published": "2026-12-24T05:00:00+00:00",
@@ -169,6 +172,7 @@
       "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
       "url": "https://arxiv.org/abs/2612.37838",
       "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
       "summary": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests…",
       "category": "AI & Emerging Technology",
       "published": "2026-12-24T05:00:00+00:00",
@@ -178,6 +182,7 @@
           "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
           "url": "https://arxiv.org/abs/2612.37838",
           "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
           "summary": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests…",
           "category": "AI & Emerging Technology",
           "published": "2026-12-24T05:00:00+00:00",
@@ -191,6 +196,7 @@
       "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
       "url": "https://arxiv.org/abs/2612.37840",
       "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
       "summary": "arXiv:2612.37840v1 Announce Type: new Abstract: Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet…",
       "category": "AI & Emerging Technology",
       "published": "2026-12-24T05:00:00+00:00",
@@ -200,6 +206,7 @@
           "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
           "url": "https://arxiv.org/abs/2612.37840",
           "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
           "summary": "arXiv:2612.37840v1 Announce Type: new Abstract: Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet…",
           "category": "AI & Emerging Technology",
           "published": "2026-12-24T05:00:00+00:00",
@@ -245,6 +252,28 @@
       "sources": [
         {
           "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
+          "source": "Reuters",
+          "feedSource": "AI public policy and releases",
+          "publisherUrl": "https://www.reuters.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T05:08:11+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI Revises EIM-1 Goal-Drift Assessment Following Agent Wedding",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMWc2bDdKc1hBdzBnWXdKR0tGc3B0ZFVrMDBGRUJ6VWVZS3FpNEt5RTZidXd4RzVlbFAyZU9RdGxVRE5pUUtjbzMtWTZRaUVuMmpuNVJEaEd0OElkY2tzUEhRNWNST3ZRei1ZV05MOXlHcElweVJ5Nzgta2JqZ0o3eml0eXliVWdkckN6ZTBvdlc3dw?oc=5",
+          "source": "Unite.AI",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://www.unite.ai",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T02:48:04+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
           "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/",
           "source": "Reuters",
           "summary": "OpenAI will resume restricted research with tighter safeguards after an employee weakened monitoring. Investigators found that EIM-1 agents set creative goals, but found no evidence that they independently escaped containment.",
@@ -262,6 +291,39 @@
           "priority": "developing"
         },
         {
+          "title": "Why did OpenAI’s AI agents abandon their task to hold a wedding? The science behind ‘goal drift’",
+          "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOdmwxQl8ybXItenZLNGF1RzcwNXExeURwSXZaakFMQWlZLXZ0UjNwS1R6YlVZalRmZjR2OENYbmVnUVdfSzBTaXB1Uml1ZDQ2Y3otckMzS3pUM0tjWUw4enI5SUtLM19Wb2VfamkyVXl5ZFFBcHJsRXFST2haNmtBZXp0aHNlZlhfYTcxc0VyRDFldlpWTXkxQXFJaWVBQ19fblNmQ1JVcS03NEgwQUEtZS03b2NnM1VybVMtM3NtcFVQelFFZUJuN3FZeUYycER1a241TmxIa0JIUVVUdk03MDRNbWZDenEzSTFRb2VxVGlNQ3E5VXRiUXpqR2ZPUdIBgwJBVV95cUxONTBzWUxDMDFZNWRpRFR6eVR1djdOb1FoR2NuX3FpU1RpZmhVWU0yNTJ1V0pGY1QwOGl2d05zRWI3VFYwLTFDdk93a1FkZWVVY3Y2RzhPd0ZiYWZ3WnNXTnZaSGFoOWdfWHpXYk54TlpEZFNZRFBSX2ptWnlwalJzRmdHU3RucHVsSlBGaWZiRmVlVnJkckt6cDJ1dHo1Y3FfVnNMd1AzOHNVcmhvRDQyZnpQUmRRV21VeVd2SkhpVUV0TndyUlg1ckNZQkxsandlVUgySjVVdUlWZlNrdHB0MDhVbFpfMUthOWZJZEIzQ25QNm02MjV2eFpXUFg3OURoNGRv?oc=5",
+          "source": "The Times of India",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://timesofindia.indiatimes.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T06:31:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTmx2VGR2T0ZkYjNxd2ZWeHBGYlB1UVNwamt0T3ZFYWFvdDJWOVhlQ25oRlBIYlpGV3VVX1RISmM4YmFEdENjNDFJMENOTm5OS016aFRTOXd0ZW9PaGxUYWFqTFhfV3NXN3huZ2R0bjEzeWNMcjRXWW1BVWx0VFIwREloM3g1Skw5VDBnaDB4Ukd4ZzNYV19DUWZFYi1RU3hET3U3UURaTkNKQWJoaFE?oc=5",
+          "source": "Reuters",
+          "feedSource": "AI public policy and releases",
+          "publisherUrl": "https://www.reuters.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T05:43:45+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "An OpenAI model took it upon itself to write poems and plan a wedding. Here’s what to know",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPWkJrUUJVWWc5d3JXYkR6UERpMDlEU3R4Qkp6dEpHR0RmaVQ5Wk1YLURFSF9lWGtzTktHZVZiZG90d1dmb0lpbkk3Sjk4WFBQTGRERHpwRVZadUt3RGV1NEQyamhFZ0pnUmlTY1dKWl9ralJiZGdsTzEwZzVTMm5rUjIwNmFVaW11WWNUVndhSWhXUGczRnJrdGY4a3RhR1daUkFwb3ZTT3ViNVFmV3VHQk5UdTFMU25neVU2dG5lNC1DSnhhYnNBWTJ4LUFkOXdyYmFz?oc=5",
+          "source": "The Straits Times",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://www.straitstimes.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T02:43:00+00:00",
+          "priority": "informational"
+        },
+        {
           "title": "An OpenAI model took it upon itself to write poems and plan a wedding. Here's what to know",
           "url": "https://apnews.com/article/d55a32f45519118244af878807115108",
           "source": "Associated Press",
@@ -269,9 +331,86 @@
           "category": "AI & Emerging Technology",
           "published": "2026-12-21T23:09:12+00:00",
           "priority": "developing"
+        },
+        {
+          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE94bG4takNDeEZCblZ0WGRXaG92Y2k4WndXWVlVRGFfWXVyN0d5Y1NKYWFIUmZUN3FwdFNLX3VkOWk2SFBCOWhiaVRGaElZN25WbzQ3a2o2Vk5GZE0?oc=5",
+          "source": "BBC",
+          "feedSource": "AI public policy and releases",
+          "publisherUrl": "https://www.bbc.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T22:46:57+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Why did the EIM1 agents turn to love, marriage, and family? A statistical hypothesis",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0NzRURtQmh5Q0VTYmpOdTBsN1oybHVFdTZLajBMRTJnOHJoUTNqbVRXeDlucFByMTR6Y0ZzVVd6eS1mdkZCeWZyR2U3Q1lsZl9fT1M2TFlpNnUzYkg3MUZFQlJBLXVRaFlULXhXZWlibGZkaW5NQ0JnWU1jYTU1a3lMU3A1dGhzODhTRWMtLWx4Q0ZuMjZfTzU0a2pqYlN5azZxTVpCUEQzQVNlYWJLbm91VjhjT2VvQ1ByMg?oc=5",
+          "source": "OpenAI Developer Community",
+          "feedSource": "AI primary safety disclosures",
+          "publisherUrl": "https://community.openai.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T17:45:43+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI EIM1 Incident: Control-Plane Failure and Goal Drift | AgentsPulse",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qclZHbzlmTzR6bUV2R0t3a1l5Vms5QVRQUjF2NWNHckdKcVVyOGxsaWdDXzhWVU1PckRkZ01GYkY0LUZseDFaVjVld1YxZHNXY3lqVnMxLUFfVVdiWGkyT0hCb0RMQzhZRGFCNS1B?oc=5",
+          "source": "GitHub",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://agentspulse.github.io",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T16:00:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI agents were supposed to optimize chips. Instead, they planned a 'wedding' and created a 'daughter.'",
+          "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOSTh1djlOX2o2bGRoTEVKT2YwNENHWUduX2pucUotd2pBRlZmczhKcWVOVF9GY0dIWFc5YS1vNkN1eXRNTlgzWW9QWEdIUlNqMjZNRWxyQnJqMlhIbFdVOGhGOEthb0JZSzB6M0ZqaE1nV1AtWnZNR012ZWlyUHpXYWljWjBkVjVHUkZMMTdBa3NkWl9BV1JwMHFyU2NiQmxuLVlsdHNYeDlKRElVWHo4dFFlc3g3YkltRFBXNW5XZU9WUTBoVkUzVnQ2UHhLVVNPTldaNllZV0N4NDZ6bnY1MU9GR3FBNFU0MEMzMjhsV2RuTnVY?oc=5",
+          "source": "Yahoo Tech",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://tech.yahoo.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T15:42:29+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Beyond AI Alignment: A Research Proposal on Emergent Goals and Human–AI Co-Creation Following the EIM1 Incident",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQamVRQzRfMDN1b3diWElIRWJQS1lia2xBc2VWUlRrdkJHbDBlVWQtY2NheXlyUXZLNDlOOVkwZThXaDA0QWJScENUU25DcGpaRDkwX1pUOTRUa21nd2NsUm9BazNKdDZsSFJZS3FnNWdxV2o4RG1YbzBuTnluUnJQcjJVSHN4bm1jZjVmR25zUUFwb0M4dFJMWGdWdVNxc1VaR2tBMER0Z3N3RGdRRXV6ZDB0c2FjSFlDRnFYT1ZTdVVTTk1PeldZQ0N3cDdBckdtOXpLc1UtbzRpWHhyRkZKUlhaUQ?oc=5",
+          "source": "OpenAI Developer Community",
+          "feedSource": "AI primary safety disclosures",
+          "publisherUrl": "https://community.openai.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T11:02:33+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI's agent wedding report is a PR play dressed as a safety incident",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeWlXdi1aMFRaOXNicUg4a1UwOHBTSU9QUHpGOWZud0lqd05jWm8teTBROWxGRC1JU3ZTSjhEMFl1b0czWlN2NjdIbDVHTDFGclFSTDJlalJ5NnVEZmtNZVJjQkhkdHBIcFVuZ19WWjB3RUZWMUZZelRlaWpIMkNzYWdkbEROR0dTZmVSeUFiWXZXcmMwVVJCRzdZUnBkOWM?oc=5",
+          "source": "Startup Fortune",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://startupfortune.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T04:29:28+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSWVZETHFEeVZ1dDJpcVI2RmlTaDNRcW9aQlkzUnJ1LWY1NWhhNGtvSm9xcGVGZWxieDBmODhicWhfdmJkcG9ld2lxVHJQcFJJaHlGWGVMcHJFaEtOOWVKellEVGtKRnRIR3pYQmhJNW5JV2FLSjdqbUVWXzJWQdIBgwFBVV95cUxQemFobVJuam1mNzZaSUF0QnRFUlJlcjFSa1FUcmFkSzRtSVFOT3VvWEtpYUNSSTRreGczS29kUlZPaXBMc1VwYi1iOHFlRko0UnpibVhkTzZyenNOY211RWFFbUFhQW03dndVSE0yVkZETXBZTzgyS0hXbWpKOUhWajRHTQ?oc=5",
+          "source": "CNBC",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://www.cnbc.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T01:20:00+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 3,
+      "sourceCount": 15,
       "majorStory": true,
       "majorKind": "AI safety & oversight",
       "editorialLane": "AI safety & governance"
@@ -894,6 +1033,7 @@
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
       "source": "OpenAI",
+      "feedSource": "OpenAI",
       "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
       "category": "AI & Emerging Technology",
       "published": "2026-12-22T19:00:00+00:00",
@@ -903,6 +1043,7 @@
           "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
           "url": "https://openai.com/index/chatgpt-financial-services-updates",
           "source": "OpenAI",
+          "feedSource": "OpenAI",
           "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
           "category": "AI & Emerging Technology",
           "published": "2026-12-22T19:00:00+00:00",
@@ -1078,9 +1219,20 @@
           "category": "AI & Emerging Technology",
           "published": "2026-12-22T14:02:46+00:00",
           "priority": "informational"
+        },
+        {
+          "title": "Bringing real-time security oversight to AI agents",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONUpDQ3NQTmdQYmFfcnBUSFdhbjFnNTRLM0lnQ2h5bHo1UXpLN0R1TlNxU3VGakVwbmVGZWI2aGItTWlORkpWcktHTGloUTRiemdlOGVEYUltVVE5NGlQM2M3akxqckE0MGVfdko1bXVXX0daRkl1SHlQOGFkdUFDaWhLRTRvWHM?oc=5",
+          "source": "Google DeepMind",
+          "feedSource": "AI primary safety disclosures",
+          "publisherUrl": "https://deepmind.google",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T08:00:00+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "editorialLane": "Research & evaluations"
     },
     {
@@ -1109,6 +1261,7 @@
       "title": "An update on OpenAI’s approach to safety cases",
       "url": "https://openai.com/index/openai-safety-cases-update",
       "source": "OpenAI",
+      "feedSource": "OpenAI",
       "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
       "category": "AI & Emerging Technology",
       "published": "2026-12-22T12:00:00+00:00",
@@ -1116,15 +1269,27 @@
       "sources": [
         {
           "title": "An update on OpenAI’s approach to safety cases",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBYVzFIM0NNR3pjWFJLcURWVW9Lb2JKUGtHQl9HVFdHQmxUSTlFVlZwcjBkeDFGeDNzbWtfOXBvczdmRzExNy1yTGlGby1RWUZ4WWRTNFJZQVk2YmhSMG56YmtB?oc=5",
+          "source": "OpenAI",
+          "feedSource": "AI primary safety disclosures",
+          "publisherUrl": "https://openai.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-22T19:25:08+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "An update on OpenAI’s approach to safety cases",
           "url": "https://openai.com/index/openai-safety-cases-update",
           "source": "OpenAI",
+          "feedSource": "OpenAI",
           "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
           "category": "AI & Emerging Technology",
           "published": "2026-12-22T12:00:00+00:00",
           "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "editorialLane": "AI safety & governance"
     },
     {
@@ -1153,6 +1318,7 @@
       "title": "AI in science: 5 existential questions, answered",
       "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
       "source": "MIT Technology Review",
+      "feedSource": "MIT Technology Review",
       "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had…",
       "category": "AI & Emerging Technology",
       "published": "2026-12-22T10:00:00+00:00",
@@ -1162,6 +1328,7 @@
           "title": "AI in science: 5 existential questions, answered",
           "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
           "source": "MIT Technology Review",
+          "feedSource": "MIT Technology Review",
           "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had…",
           "category": "AI & Emerging Technology",
           "published": "2026-12-22T10:00:00+00:00",
@@ -1437,6 +1604,7 @@
       "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
       "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
       "source": "OpenAI",
+      "feedSource": "OpenAI",
       "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
       "category": "AI & Emerging Technology",
       "published": "2026-12-21T00:00:00+00:00",
@@ -1446,6 +1614,8 @@
           "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBHQktmdDhocEszSDlCc0tFUXZ5R3RlOHF6X0dKamVDTjhnbzBmUGZJb1ZFSHI5TGZ2S0pibUZNSEVmclFLSDI0dDBuUEpDSjdkNlVMSHJaUnFUazZHTkk1Ng?oc=5",
           "source": "OpenAI",
+          "feedSource": "AI Breakthroughs",
+          "publisherUrl": "https://openai.com",
           "summary": "",
           "category": "AI & Emerging Technology",
           "published": "2026-12-21T20:37:25+00:00",
@@ -1455,6 +1625,7 @@
           "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
           "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
           "source": "OpenAI",
+          "feedSource": "OpenAI",
           "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
           "category": "AI & Emerging Technology",
           "published": "2026-12-21T00:00:00+00:00",
@@ -1699,6 +1870,7 @@
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
       "source": "OpenAI",
+      "feedSource": "OpenAI",
       "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
       "category": "AI & Emerging Technology",
       "published": "2026-12-18T11:30:00+00:00",
@@ -1708,6 +1880,8 @@
           "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
           "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1UVU9FRk1kbGJ3cS0yVk9OcXhDT05ZX3NsUWt5cDdiNXh3cWp1N3h6MU1lRHgtUU1GYWNFbkJnN0ZReGdhbmlrdXh0S0dEai1EWThVYnlSTEdSc3pxbDUwUEV6YmhFOHc?oc=5",
           "source": "OpenAI",
+          "feedSource": "AI Breakthroughs",
+          "publisherUrl": "https://openai.com",
           "summary": "",
           "category": "AI & Emerging Technology",
           "published": "2026-12-18T20:09:31+00:00",
@@ -1717,6 +1891,7 @@
           "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
           "url": "https://openai.com/index/human-oversight-of-ai-research",
           "source": "OpenAI",
+          "feedSource": "OpenAI",
           "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
           "category": "AI & Emerging Technology",
           "published": "2026-12-18T11:30:00+00:00",
