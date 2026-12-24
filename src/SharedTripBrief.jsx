@@ -1,3 +1,4 @@
+import {travelerName,travelerMatches,FlightBrands} from './travelIdentity.jsx';
 import GoogleMark from './GoogleMark.jsx';
 import FlightShare from './FlightShare.jsx'
 import React,{useEffect,useRef,useState} from 'react'
@@ -108,7 +109,7 @@ function ActionLists({q,auth,owner}){
  const [person,setPerson]=useState(owner)
  const plan=person==='Ti'?q.tiPlan:q.plan
  if(!plan||!q.tiPlan||!q.plan)return null
- return <details className="prep"><summary>Before departure · {owner==='Ti'?q.tiPlan.tasks.length:q.plan.tasks.length} actions for you <small>Google Tasks</small></summary>
+ return <details className="prep"><summary>Before departure · {owner==='Ti'?q.tiPlan.tasks.length:q.plan.tasks.length} actions for {owner} <small>Google Tasks</small></summary>
  <div className="switches">{['Ti','Cameron'].map(p=><button key={p} type="button" aria-pressed={person===p} onClick={()=>setPerson(p)}>{p} · {(p==='Ti'?q.tiPlan:q.plan).tasks.length}</button>)}</div>
  {person===owner?<TaskPlan key={plan.id} plan={plan} auth={auth}/>:<p>{person} can import this list in their own newspaper. Google Tasks completion stays private.</p>}
  {plan.tasks.map(t=><details key={t.id}><summary><time dateTime={t.due}>{date(t.due)}</time> · {t.title}</summary><p>{t.notes}</p>
@@ -155,12 +156,12 @@ export function LegStatus({f,start}){
 function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save,disabled,note,toolsOpen,openTools}){
  const [query,Q]=useState(''),[who,W]=useState(''),[when,D]=useState(''),[choice,T]=useState(null),[leg,L]=useState(''),[view,V]=useState('Overview')
  const shared=row?.trip,q=shared?.quick
- const which=choice??(activeTrip?'mine:'+activeTrip:'')
+ const which=choice??(who?'':shared?'shared':activeTrip?'mine:'+activeTrip:'')
  const picked=which==='shared'?shared:trips.find(t=>'mine:'+t.id===which)
  const legKey=f=>f.number+'-'+f.departure
  useEffect(()=>{if(toolsOpen){T(null);L('');W('');Q('');D('');V('Overview')}},[activeTrip,toolsOpen])
  function selectTrip(id){
-  T(id);L('');Q('');D('');W('');V('Overview')
+  T(id);L('');Q('');D('');V('Overview')
   const t=trips.find(t=>'mine:'+t.id===id)
   if(t)chooseTrip(t)
  }
@@ -168,9 +169,9 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
  const all=[...(shared?[shared]:[]),...trips]
  function add(t,kind,entry,person,start,end,stuff){
   const own=t===shared
-  person=person==='Self'?owner:person||t.traveler||owner
-  if(person!=='Both')people.add(person);if(person.includes(' and '))person.split(' and ').forEach(p=>people.add(p))
-  const terms=[t.name,own?q?.keywords:'',kind,person,person==='Both'?'Ti Cameron together shared':'',start,end,day(start),day(end),...stuff]
+  person=travelerName(person||t.traveler,owner)
+  people.add(person);person.split(/\s+(?:and|&)\s+/).forEach(p=>people.add(p))
+  const terms=[t.name,own?q?.keywords:'',kind,person,person==='Ti & Cameron'?'Ti Cameron together shared':'',start,end,day(start),day(end),...stuff]
   const index=clean(terms.join(' '))
   items.push({t,kind,entry,person,start,end,index,own})
  }
@@ -187,12 +188,12 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
  }
  for(const h of q?.stops||[])add(shared,'Hotels',h,h.person,h.checkIn,h.checkOut,['hotel overnight',h.label,h.description,row.note.split('\n').find(v=>v.startsWith(h.key+' · '))])
  const words=clean(query).split(' ').filter(Boolean)
- const hits=items.filter(r=>(!leg||r.kind==='Flights'&&legKey(r.entry)===leg)&&(!which||which===(r.own?'shared':'mine:')+r.t.id)&&(!who||r.person===who||r.person==='Both'&&['Ti','Cameron'].includes(who)||r.person.split(' and ').includes(who))&&(!when||r.start<=when&&when<=(r.end||r.start))&&words.every(w=>(w==='ti'?r.person==='Ti'||r.person==='Both'||r.person?.startsWith('Ti and '):r.index.includes(w)))&&
+ const hits=items.filter(r=>(!leg||r.kind==='Flights'&&legKey(r.entry)===leg)&&(!which||which===(r.own?'shared':'mine:')+r.t.id)&&travelerMatches(r.person,who,owner)&&(!when||r.start<=when&&when<=(r.end||r.start))&&words.every(w=>(w==='ti'?travelerMatches(r.person,'Ti',owner):r.index.includes(w)))&&
  (view==='Overview'||view===r.kind||view===r.entry.group))
  const reset=()=>{Q('');W('');D('');L('');T(null);V('Overview');openTools(false)}
  const filtering=!!(words.length||when||who||leg||which&&which!=="shared")
  function render({entry:f,t,kind,person,start,end,own}){
-  const tone=person==='Both'?'joint':person==='Ti'?'ti':person==='Cameron'?'cam':''
+  const tone=person==='Ti & Cameron'?'joint':person==='Ti'?'ti':person==='Cameron'?'cam':''
   const edit=!own&&<button type="button" onClick={()=>onPick(t)}>Open itinerary</button>
   if(kind==='Trip')return <div key={t.id}>{t.name} · {person} {edit}</div>
   if(kind==='Hotels'&&f.key)return <Overnight key={f.key} stop={f} row={row} save={save} disabled={disabled}/>
@@ -202,13 +203,13 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
    {own&&f===t.hotels[0]&&<p>{q?.guest}</p>}
   </details>
   return <div key={t.id+f.number+f.departure+person}><details key={t.id+f.number+f.departure+person} className={'leg '+tone}>
-   <summary><span className="route"><b>{f.from} to {f.to}</b> {f.number} · {person==='Both'?'Together':person}</span>
+   <summary><span className="route"><b>{f.from} to {f.to}</b> {f.number} · {person}</span>
    <span>{day(start)} · {clock(f.departure,f.from)} to {start!==end?day(end)+' · ':''}{clock(f.arrival,f.to)}</span>
    {f.seats&&<span className="seatline">{f.seats.split('   ').map(v=><strong key={v}>{v}</strong>)}</span>}</summary>
-   <p>{t.name} · {f.operator||f.airline} {f.group}</p>
+   <p>{person} · {t.name} · {f.operator||f.airline} {f.group}</p>
    <p>{localTime(f.departure,f.from)} to {localTime(f.arrival,f.to)}</p>
    <p>{f.details||f.ticket?.requirements}</p><p>{f.stop} {f.tip}</p>{edit}
-  </details><LegStatus f={f} start={start}/></div>
+  </details><FlightBrands flight={f}/><LegStatus f={f} start={start}/></div>
  }
  const categories=['Overview',...(items.some(r=>(!picked||r.t===picked)&&r.entry.group)?['Outbound','Return']:[]),'Flights','Hotels',...(shared?['Documents']:[]),'Tools']
  const sections=[['Outbound',r=>r.entry.group==='Outbound'],['Return',r=>r.entry.group==='Return'],[picked&&picked!==shared?'Flight legs':'Other flights',r=>r.kind==='Flights'&&!r.entry.group],['Hotels',r=>r.kind==='Hotels'],['Saved trips',r=>r.kind==='Trip']]
@@ -217,16 +218,17 @@ function Finder({activeTrip,chooseTrip,shortcut,row,auth,trips,onPick,owner,save
  {!toolsOpen&&view!=='Tools'&&<>
  {shared&&view!=='Documents'&&which!=='shared'&&<button type="button" onClick={()=>selectTrip('shared')}>Shared trip · {shared.name}</button>}
  {view==='Documents'&&shared?<><FlightComparison trip={shared}/>{note}</>:<>
+ <div className="ft-actions" aria-label="Quick traveler filters">{['',...Array.from(people).filter(p=>!p.includes(' & ')&&!p.includes(' and '))].map(p=><button key={p||'all'} type="button" aria-pressed={who===p} onClick={()=>{W(p);L('');T(null)}} style={{borderColor:who===p?'var(--ft-accent)':undefined}}>{p||'Everyone'}</button>)}</div>
  <div className="find-fields">
  <label>Search<input type="search" placeholder="Flight or city" autoComplete="off" value={query} onChange={e=>Q(e.target.value)}/></label>
  <label>Trip<select aria-label="Trip" value={which} onChange={e=>selectTrip(e.target.value)}><option value="">All trips</option>{all.map(t=>{const id=(t===shared?'shared':'mine:')+t.id;return <option key={id} value={id}>{t.name}</option>})}</select></label>
- {picked?.flights?.length>0&&<label>Flight<select aria-label="Flight" value={leg} onChange={e=>{L(e.target.value);W('');Q('');D('');V(e.target.value?'Flights':'Overview')}}><option value="">All legs in this trip</option>{picked.flights.map(f=><option key={legKey(f)} value={legKey(f)}>{f.number} · {f.from} to {f.to} · {day(localDate(f.departure,f.from))}</option>)}</select></label>}
- <label>Traveler<select aria-label="Traveler" value={who} onChange={e=>W(e.target.value)}><option value="">Everyone</option>{[...people].map(p=><option key={p}>{p}</option>)}</select></label>
+ {picked?.flights?.length>0&&<label>Flight<select aria-label="Flight" value={leg} onChange={e=>{L(e.target.value);Q('');D('');V(e.target.value?'Flights':'Overview')}}><option value="">All legs in this trip</option>{picked.flights.filter(f=>travelerMatches(f.person||f.traveler||picked.traveler,who,owner)).map(f=><option key={legKey(f)} value={legKey(f)}>{f.number} · {f.from} to {f.to} · {day(localDate(f.departure,f.from))}</option>)}</select></label>}
+ <label>Traveler<select aria-label="Traveler" value={who} onChange={e=>{W(e.target.value);L('');if(choice===null)T(null)}}><option value="">Everyone</option>{[...people].map(p=><option key={p}>{p}</option>)}</select></label>
  <label>Local date<input type="date" value={when} onChange={e=>D(e.target.value)}/></label>
  </div>
- {picked&&picked.flights?.length>0&&!toolsOpen&&<FlightShare key={picked.id} trip={{...picked,flights:picked.flights.filter(f=>!f.archived)}}/>}
+ {picked&&picked.flights?.some(f=>!f.archived&&travelerMatches(f.person||f.traveler||picked.traveler,who,owner))&&!toolsOpen&&<FlightShare key={picked.id+'-'+who} trip={{...picked,flights:picked.flights.filter(f=>!f.archived&&travelerMatches(f.person||f.traveler||picked.traveler,who,owner))}}/>}
  {picked&&picked!==shared&&<div className="leg-status"><b>{picked.name}</b><select aria-label="Trip shortcuts" value="" onChange={e=>shortcut(e.target.value)}><option value="">Trip tools…</option>{['Your itineraries','Route globe','Find or add a flight','Trip alerts','Departure planning','Connections and layovers','International travel checklist'].map(x=><option key={x}>{x}</option>)}</select></div>}
- {picked&&picked!==shared&&view==='Overview'&&<small>{picked.traveler} · {day(picked.startDate)} to {day(picked.endDate)} · {picked.status} · Local airport times</small>}
+ {picked&&picked!==shared&&view==='Overview'&&<small>{travelerName(picked.traveler,owner)} · {day(picked.startDate)} to {day(picked.endDate)} · {picked.status} · Local airport times</small>}
  {(words.length>0||when||who||leg||choice!==null)&&<div role="status">{hits.length} matches <button type="button" onClick={reset}>Clear filters</button></div>}
  {q&&view==='Overview'&&!filtering&&<>
  <div className="brief-title"><b>{shared.name}</b><span>{q.summary}</span></div>
@@ -258,7 +260,7 @@ function Overnight({stop,row,save,disabled}){
  const value=(draft??saved).trim()
  const next=[rest,value&&prefix+value].filter(Boolean).join('\n')
  return <details className="pending-room">
- <summary><b>{stop.label}</b><span>{saved?'Hotel details saved':'Hotel needed · Add reservation'}</span></summary>
+ <summary><b>{stop.label}</b><span>{travelerName(stop.person)} · {saved?'Hotel details saved':'Hotel needed · Add reservation'}</span></summary>
  <p>{stop.description}</p>
  <label>Hotel, dates, confirmation, phone, and shuttle
  <input type="text" value={draft??saved} disabled={disabled} onChange={e=>{if(draft===null)remember(row.revision);set(e.target.value)}}/></label>

@@ -96,7 +96,7 @@ function SignedToolbelt(props){
    </>:<div className="tb-workspace" key={(auth.user?.id||auth.state)+selected} onInputCapture={e=>{
    if(['pdf','word','markdown','latex','json','image','ocr','compare'].includes(selected)&&e.target.type!=='file')dirty.current=true
  }}>
-     <div className="tb-head tb-workspace-head"><div><h3 ref={heading} tabIndex={-1}>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><div className="tb-actions">{auth.state==='signed-in'&&<button type="button" aria-pressed={favs.includes(selected)} onClick={()=>favorite(selected)}>{favs.includes(selected)?'Remove favorite':'Save to favorites'}</button>}<button type="button" onClick={allTools}>All tools</button></div><small role="status">{favNotice}</small></div>
+     <div className="tb-head tb-workspace-head"><div><h3 ref={heading} tabIndex={-1}>{active[1]}</h3><p className="tb-small">Download or copy your work before leaving this tool.</p></div><div className="tb-actions">{auth.state==='signed-in'&&<button type="button" aria-pressed={favs.includes(selected)} onClick={()=>favorite(selected)}>{favs.includes(selected)?'Remove favorite':'Save to favorites'}</button>}<button type="button" onClick={allTools} style={{border:"1px solid var(--tool-color, #e3c8a1)",color:"#fff7e9",background:"#443b32",boxShadow:"0 0 14px #e3c8a166, inset 0 0 8px #e3c8a133",fontWeight:700,minHeight:44,whiteSpace:"nowrap"}}>‹ Back to Tools</button></div><small role="status">{favNotice}</small></div>
      <React.Suspense fallback={<p role="status">Loading tool…</p>}><Active {...props} craftId={selected} openQuickTool={choose} markDirty={value=>{dirty.current=value}}/></React.Suspense><ExportShelf workspace={selected}/>
    </div>}</div>}
  </section>

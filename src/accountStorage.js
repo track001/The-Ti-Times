@@ -5,12 +5,12 @@ const valid=k=>typeof k==='string'&&k.startsWith('ti-');
 const validPayload=(k,v)=>{if((!k.endsWith('-travel-vault')&&k!=='ti-address-history-vault'&&!k.startsWith('ti-private-diary-'))||v==='')return true;try{const x=JSON.parse(v);return Object.keys(x).sort().join(',')==='ciphertext,iterations,iv,kdf,salt,v'&&x.v===1&&x.kdf==='PBKDF2-SHA256'&&x.iterations===600000&&/^[A-Za-z0-9+/]{22}==$/.test(x.salt)&&/^[A-Za-z0-9+/]{16}$/.test(x.iv)&&typeof x.ciphertext==='string'&&x.ciphertext.length>=24&&x.ciphertext.length<=666688&&/^[A-Za-z0-9+/]+={0,2}$/.test(x.ciphertext)}catch{return false}};
 const scopes='https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/tasks';
 let session=null,cache=new Map(),queue=Promise.resolve(),refreshJob=null,timer=null,epoch=0;
-let snapshot={state:'signed-out',user:null,googleConnected:false,message:''};
+let snapshot={state:'signed-out',user:null,canSignOut:false,googleConnected:false,message:''};
 const listeners=new Set();
 export const subscribeAccount=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
 export const getAccountSnapshot=()=>snapshot;
 function publish(state,message=''){
- snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,diningOnly:state==='signed-in'&&diningOnly,googleConnected:state==='signed-in'&&!diningOnly&&session?.google_services===true&&!!session?.provider_token,message};
+ snapshot={state,canSignOut:!!session,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,diningOnly:state==='signed-in'&&diningOnly,googleConnected:state==='signed-in'&&!diningOnly&&session?.google_services===true&&!!session?.provider_token,message};
  for(const fn of listeners)fn();
 }
 function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}))}
@@ -42,7 +42,7 @@ export function signInForWhiteboard(){try{sessionStorage.setItem(WHITEBOARD_RETU
 function stripCallback(){const clean=new URLSearchParams(location.search);for(const k of ['code','error','error_code','error_description','access_token','refresh_token','provider_token','provider_refresh_token'])clean.delete(k);history.replaceState(null,'',location.pathname+(clean.size?'?'+clean:''))}
 const base64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function createProof(mode,owner=null){const verifier=base64url(crypto.getRandomValues(new Uint8Array(32)));const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));return {at:Date.now(),mode,owner,verifier,challenge}}
-function authURL(p,connect=false){const params=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL,code_challenge:p.challenge,code_challenge_method:'s256'});if(connect){params.set('scopes',scopes+(p.travelDocs?' https://www.googleapis.com/auth/documents.readonly':'')+(p.travelDrive?' https://www.googleapis.com/auth/drive.readonly':'')+(p.petSheets?' https://www.googleapis.com/auth/spreadsheets.readonly':''));params.set('include_granted_scopes','true');params.set('prompt',p.travelDocs?'select_account consent':'consent')}return URL+'/auth/v1/authorize?'+params}
+function authURL(p,connect=false){const params=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL,code_challenge:p.challenge,code_challenge_method:'s256'});if(connect){params.set('scopes',scopes+(p.travelDocs?' https://www.googleapis.com/auth/documents.readonly':'')+(p.travelDrive?' https://www.googleapis.com/auth/drive.readonly':'')+(p.petSheets?' https://www.googleapis.com/auth/spreadsheets.readonly':''));params.set('include_granted_scopes','true');params.set('prompt','select_account consent')}else params.set('prompt','select_account');return URL+'/auth/v1/authorize?'+params}
 async function exchangeCode(code,p){if(!validProof(p)||typeof code!=='string'||!code||code.length>512)throw Error('Invalid sign-in callback');const data=await raw('/auth/v1/token?grant_type=pkce','POST',{auth_code:code,code_verifier:p.verifier});if(!data?.access_token||!data?.refresh_token||expiry(data.access_token)<=Date.now())throw Error('Invalid sign-in response');const connected=p.mode==='connect'&&typeof data.provider_token==='string'&&!!data.provider_token;return {access_token:data.access_token,refresh_token:data.refresh_token,provider_token:connected?data.provider_token:null,google_services:connected}}
 const ACCOUNT_TAB=STORE+':account-tab';
 export function rememberAccountTab(tab){try{sessionStorage.setItem(ACCOUNT_TAB,tab)}catch{}}
@@ -181,10 +181,15 @@ async function stopJobWatchOnSignOut(current){
  }catch{}
 }
 export async function signOut(){
- const current=session;clearIntent(PKCE);clearIntent(ACCOUNT_RETURN);clearIntent(WHITEBOARD_RETURN);clearAccount();
+ const current=session;
+ clearIntent(PKCE);clearIntent(ACCOUNT_RETURN);clearIntent(WHITEBOARD_RETURN);clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_TAB);clearIntent(STORE+':help');clearIntent('feedback-open');
+ clearAccount();const generation=epoch;diningOnly=false;
+ // Local sign-out is immediate, including unavailable/limited accounts.
+ // Do not let a delayed revocation failure overwrite a newly signed-in account.
  await stopJobWatchOnSignOut(current);
- if(current?.access_token){try{await raw('/auth/v1/logout?scope=local','POST',undefined,current.access_token)}catch{publish('signed-out','Signed out on this tab. Server session revocation could not be confirmed.')}}
+ if(current?.access_token){try{await raw('/auth/v1/logout?scope=local','POST',undefined,current.access_token)}catch{if(generation===epoch&&!session)publish('signed-out','Signed out on this device. Server session revocation could not be confirmed.')}}
 }
+
 export async function initializeAccount(){
  if(callback){stripCallback();clearIntent(PKCE);clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_RETURN)}
  let notice='';
