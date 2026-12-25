@@ -65,7 +65,7 @@ export default function AdminInbox({audit,readSetupEvents,defaultPaper='ti'}){
  <div className="admin-log-actions">
  <button onClick={load}>Refresh</button><span role="status">{err||(setups?visible.length+' events':visible.length+' shown · '+counts.open+' open · '+counts.resolved+' resolved')}</span></div>
  <div className="admin-record-list">{visible.slice(current*8,current*8+8).map(x=><DevRecord key={x.id} report={x} author={entryUser(x)} category={topic(x)} tags={setups?[]:labels(x,manual[x.id])} setup={setups}>
- {!setups&&<><div className="admin-log-actions"><label><input type="checkbox" aria-label={'Mark '+x.message.slice(0,45)+' done'} disabled={busy} checked={!!x.done} onChange={()=>change(x.id,{done:!x.done})}/> Mark resolved</label></div>
+ {!setups&&<><div className="admin-log-actions"><button type="button" disabled={busy} onClick={()=>change(x.id,{done:!x.done})}>{x.done?"Reopen":"Resolve"}</button></div>
  <details className="admin-filters"><summary>Private labels</summary><div className="dev-line" aria-label="Private labels">{labelOptions.map(v=><button type="button" disabled={busy||labels(x,[]).includes(v)} key={v} aria-pressed={labels(x,manual[x.id]).includes(v)} onClick={()=>toggleLabel(x.id,v)}>{v}</button>)}</div></details>
  {!notes&&['Bug','Idea','Question'].includes(x.category)&&<Respond report={x}/>}</>}
  </DevRecord>)}</div>
