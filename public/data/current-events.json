@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-24T19:27:50.154888+00:00",
+  "updated": "2026-12-25T07:32:03.529870+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -14,40 +14,24 @@
     },
     {
       "region": "United States",
-      "kind": "diplomacy",
-      "title": "US-China trade truce extended by six months",
-      "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
+      "kind": "disaster",
+      "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
+      "summary": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
       "source": "BBC",
-      "published": "2026-12-24T14:25:11+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump administration says the US and China have agreed to extend their trade truce for 6 months",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONUtsVWtHVUVfN080WnEtMjZiVHpPNTU2MjN3WG10RXRET3ZMQ2s1X1ZxZjNRVU0wdDZSU0lPQlBlb2lNci1IWHJfX1JFX1I3RjNtS2doTHFKUGRFRzE1RWpGc081XzNxYVpGcGtaTzNjRTNjZHowS2w1QzRCb1B0NWs4MVFULUhlV2ExREFwR0FOX2xfX29wNW9seUR2QTFobC10VkN0WFFKX2RTRHN3MDB1aUZieXFVNlNtSkltNkR1bHlvZlZWaVY3bW90SUtrblBMeU0yUHg3ZFBDZURtUkVVbWw0cmY3?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-23T21:52:00+00:00"
-        }
-      ]
+      "published": "2026-12-25T01:21:15+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+      "responses": []
     },
     {
-      "region": "Europe",
-      "kind": "diplomacy",
-      "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-      "summary": "The Ukrainian leader said the situation was \"calm in most sectors\" while his Russian counterpart said \"minor violations\" were of \"no significant consequence\".",
+      "region": "Africa",
+      "kind": "disaster",
+      "title": "DR Congo floods kill at least 115 in Kinshasa",
+      "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
       "source": "BBC",
-      "published": "2026-12-24T17:14:35+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Kremlin dismisses calls to extend 48-hour Ukraine truce",
-          "url": "https://www.bbc.co.uk/news/videos/c6800l3d0jxeo?at_medium=RSS&at_campaign=rss",
-          "source": "BBC",
-          "published": "2026-12-24T13:22:27+00:00"
-        }
-      ]
+      "published": "2026-12-24T23:14:26+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "responses": []
     }
   ],
-  "attemptedAt": "2026-12-24T19:27:50.154888+00:00"
+  "attemptedAt": "2026-12-25T07:32:03.529870+00:00"
 }

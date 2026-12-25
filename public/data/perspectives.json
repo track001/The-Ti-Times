@@ -1,17 +1,6 @@
 {
   "byUrl": {
-    "http://arxiv.org/abs/2612.39325v1": [
-      {
-        "author": "Latent.Space",
-        "published": "2026-12-17T02:22:56+00:00",
-        "source": "Latent Space",
-        "subject": "AI hardware",
-        "subtitle": "",
-        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
-        "url": "https://latent.space/p/dyno/"
-      }
-    ],
-    "http://arxiv.org/abs/2612.39579v1": [
+    "http://arxiv.org/abs/2612.41334v1": [
       {
         "author": "Latent.Space",
         "published": "2026-12-17T02:22:56+00:00",
@@ -31,27 +20,16 @@
         "url": "https://blog.cloudflare.com/open-sourcing-infire/"
       }
     ],
-    "https://arxiv.org/abs/2612.37838": [
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
-        "author": "Latent.Space",
-        "published": "2026-12-15T21:51:03+00:00",
-        "source": "Latent Space",
+        "author": "Deepak Gupta",
+        "published": "2026-12-25T04:30:00+00:00",
+        "source": "Security Boulevard",
         "subject": "AI agents",
         "subtitle": "",
-        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-        "url": "https://latent.space/p/harbor/"
+        "title": "How AI Coding Agents Choose Developer Tools: What Four 2026 Studies Show",
+        "url": "https://securityboulevard.com/2026/12/how-ai-coding-agents-choose-developer-tools-what-four-2026-studies-show/"
       },
-      {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
-        "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
-      }
-    ],
-    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
         "author": "",
         "published": "2026-12-24T00:32:02+00:00",
@@ -60,15 +38,6 @@
         "subtitle": "",
         "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
         "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
-      },
-      {
-        "author": "Elizabeth Montalbano",
-        "published": "2026-12-14T15:33:19+00:00",
-        "source": "Dark Reading",
-        "subject": "AI agents",
-        "subtitle": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
-        "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
-        "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -157,13 +126,13 @@
         "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
       },
       {
-        "author": "",
-        "published": "2026-12-18T13:00:00+00:00",
-        "source": "Infosecurity Magazine Opinion",
-        "subject": "AI oversight",
-        "subtitle": "Passing a regulatory audit confirms legal baseline compliance, but long-term enterprise resilience depends on active data governance",
-        "title": "AI Governance: Why Regulatory Compliance isn’t Enough to Protect Your Enterprise",
-        "url": "https://www.infosecurity-magazine.com/opinions/ai-governance-compliance-isnt/"
+        "author": "Deepak Gupta",
+        "published": "2026-12-25T04:30:00+00:00",
+        "source": "Security Boulevard",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "How AI Coding Agents Choose Developer Tools: What Four 2026 Studies Show",
+        "url": "https://securityboulevard.com/2026/12/how-ai-coding-agents-choose-developer-tools-what-four-2026-studies-show/"
       }
     ],
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
@@ -206,17 +175,6 @@
         "subtitle": "In photos and video: Arizona's Willcox Playa and migrating Sandhill cranes are at the center of a controversy surrounding the newest proposed SpaceX data center project.",
         "title": "This Is Where Elon Musk Wants To Put the Next SpaceX Data Center",
         "url": "https://www.404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3/"
-      }
-    ],
-    "https://spectrum.ieee.org/aurora-energy-flexible-data-center": [
-      {
-        "author": "Matthew Gault",
-        "published": "2026-12-18T14:41:11+00:00",
-        "source": "404 Media",
-        "subject": "Data centers",
-        "subtitle": "Citizens turned out wearing Santa hats in Spartanburg to demand the county council stop three data canter projects.",
-        "title": "South Carolina County Bypasses Moratorium, Approves 3 New Data Centers",
-        "url": "https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/"
       }
     ],
     "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html": [

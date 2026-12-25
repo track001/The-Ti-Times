@@ -1,68 +1,79 @@
 {
-  "generatedAt": "2026-12-24T19:27:48.863549+00:00",
+  "generatedAt": "2026-12-25T07:32:01.710682+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving",
-      "url": "http://arxiv.org/abs/2612.39579v1",
+      "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+      "url": "http://arxiv.org/abs/2612.41334v1",
       "source": "arXiv preprint",
-      "published": "2026-12-23T17:32:51+00:00",
+      "published": "2026-12-24T17:56:57+00:00",
       "authors": [
-        "Zhuofan Zhao",
-        "Yang Xu",
-        "Hongli Xu",
-        "Yonghai Gong"
+        "Xinyuan Xie",
+        "Zheng Yu",
+        "Ruijie Zhang",
+        "Yibo Feng",
+        "Peizheng Yuan",
+        "Yexing Zhang",
+        "Xinfei Deng",
+        "Shuncai Wang",
+        "Liang Zhang",
+        "Tian Ding",
+        "Xiang Li",
+        "Bingyi Jing",
+        "Benyou Wang"
       ],
       "bullets": [
-        "Problem / context: Fetching KV state from an SSD can be slower than recomputation.",
-        "Method: This reversal motivates us to develop SluiceKV , a control plane that coordinates storage I/O and GPU admission for requests with different TTFT targets.",
-        "Author-reported result: Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT)."
+        "Problem / context: Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates.",
+        "Method: We introduce NumericBridge, an open-source framework for diagnosing and mitigating numerical discrepancies across inference, supervised fine-tuning, and reinforcement learning.",
+        "Author-reported result: Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline."
       ],
-      "summary": "Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT). Fetching KV state from an SSD can be slower than recomputation. A prefetch timeout lets SGLang recompute missing KV state, but a blocking read can still fetch pages the server discards. Even pages fetched in time may be evicted from DRAM before use....",
+      "summary": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     },
     {
-      "title": "OcMAE: Ocean Masked Autoencoders for Biogeochemistry Prediction",
-      "url": "http://arxiv.org/abs/2612.39547v1",
+      "title": "Utility-Guided Knowledge Sharing for Efficient and Privacy-Preserving Edge-Cloud Collaboration",
+      "url": "http://arxiv.org/abs/2612.41260v1",
       "source": "arXiv preprint",
-      "published": "2026-12-23T17:19:08+00:00",
+      "published": "2026-12-24T17:04:47+00:00",
       "authors": [
-        "Zuchuan Li",
-        "Kaishan Song",
-        "Changyou Chen",
-        "Yibin Huang",
-        "Weiyi Tang",
-        "Weilei Wang"
+        "Kaixuan Sun",
+        "Kangkang Sun",
+        "Xiuzhen Chen",
+        "Jianhua Li",
+        "Feng Sang"
       ],
       "bullets": [
-        "Problem / context: Learning from sparse labeled data remains a central challenge in machine learning.",
-        "Method: We introduce Ocean Masked Autoencoders (OcMAE), a self-supervised framework that learns representations from large-scale satellite observations spanning 2003-2023 to improve downstream prediction tasks in ocean biogeochemistry.",
-        "Author-reported result: These results demonstrate that large-scale self-supervised pretraining on satellite observations can improve predictive performance on selected ocean biogeochemistry tasks."
+        "Problem / context: In edge-cloud systems, sharing private edge knowledge with cloud large language models (LLMs) requires balancing utility, privacy, and communication.",
+        "Method: We propose DUPLEX, a differentially private framework for edge-to-cloud knowledge sharing.",
+        "Author-reported result: These results show that DUPLEX effectively balances utility, privacy, and communication."
       ],
-      "summary": "Learning from sparse labeled data remains a central challenge in machine learning. While large-scale pretraining has driven major advances in domains such as computer vision and natural language processing, its potential for scientific data remains largely unexplored. We introduce Ocean Masked Autoencoders (OcMAE), a self-supervised framework that learns...",
+      "summary": "In edge-cloud systems, sharing private edge knowledge with cloud large language models (LLMs) requires balancing utility, privacy, and communication. We propose DUPLEX, a differentially private framework for edge-to-cloud knowledge sharing. Each client distills knowledge from its local small language model (SLM) into a lightweight proxy using a dynamic...",
       "summaryType": "Extractive abstract highlights",
-      "score": 2
+      "score": 3
     },
     {
-      "title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
-      "url": "http://arxiv.org/abs/2612.39325v1",
+      "title": "REFINE: RAG-based LLM Framework for Network Configuration",
+      "url": "http://arxiv.org/abs/2612.41101v1",
       "source": "arXiv preprint",
-      "published": "2026-12-23T15:17:34+00:00",
+      "published": "2026-12-24T15:11:43+00:00",
       "authors": [
-        "Kashyap Manjusha",
-        "Murali Emani"
+        "Geovanny Palomino Roldan",
+        "Vishnu Komanduri",
+        "Yao Sun",
+        "Ziqian Dong",
+        "Roberto Rojas-cessa"
       ],
       "bullets": [
-        "Problem / context: AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, and RISC-V accelerators, connected through vendor-specific scale-up links and competing scale-out networks.",
-        "Method: We develop a constraint-aware analytical evaluator that captures vendor-specific connectivity restrictions, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding performance...",
-        "Author-reported result: Our results show modeling fidelity can fundamentally change architectural conclusions."
+        "Problem / context: Large Language Models (LLMs) trained primarily on general-purpose knowledge have demonstrated limited effectiveness in generating error-free responses for specialized application domains.",
+        "Method: In this work, we address this challenge by proposing a framework that applies Retrieval-Augmented Generation (RAG) to a Meta-Llama-3.1-8B base model fine-tuned on a network configuration dataset.",
+        "Author-reported result: We further demonstrate that generation accuracy varies across tasks and benefits from targeted prompt partitioning in complex scenarios."
       ],
-      "summary": "AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, and RISC-V accelerators, connected through vendor-specific scale-up links and competing scale-out networks. However, when does such heterogeneity improve performance under an equal-power budget, and how sensitive are conclusions...",
+      "summary": "Large Language Models (LLMs) trained primarily on general-purpose knowledge have demonstrated limited effectiveness in generating error-free responses for specialized application domains. Their broad training objectives prioritize general knowledge across diverse topics, leaving domain-specific tasks such as network configuration insufficiently represented....",
       "summaryType": "Extractive abstract highlights",
-      "score": 2
+      "score": 3
     }
   ]
 }

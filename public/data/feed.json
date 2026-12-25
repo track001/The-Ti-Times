@@ -54,22 +54,37 @@
       "run": 1,
       "scheduledAt": "2026-12-24T13:00:00+00:00",
       "completedAt": "2026-12-24T19:27:48.000610+00:00"
+    },
+    {
+      "day": "2026-12-24",
+      "run": 2,
+      "scheduledAt": "2026-12-25T01:00:00+00:00",
+      "completedAt": "2026-12-25T07:32:01.294722+00:00"
     }
   ],
-  "generatedAt": "2026-12-24T19:27:48.000610+00:00",
-  "collectionStartedAt": "2026-12-24T19:27:30.741001+00:00",
-  "latestArticleAt": "2026-12-24T19:08:06+00:00",
-  "successfulSources": 94,
+  "generatedAt": "2026-12-25T07:32:01.294722+00:00",
+  "collectionStartedAt": "2026-12-25T07:31:40.681040+00:00",
+  "latestArticleAt": "2026-12-25T05:46:28+00:00",
+  "successfulSources": 85,
   "totalSources": 96,
   "failedSources": [
-    "Google DeepMind",
-    "UKClimbing news"
+    "Space command",
+    "DoD cyber policy",
+    "UKClimbing news",
+    "Competition highlights",
+    "Commercial setting clinics",
+    "Routesetting news",
+    "AI agent incidents and oversight",
+    "AI Leadership & benchmarks",
+    "Roblox discovery",
+    "You Can See Everything film discovery",
+    "How to Train Your Dragon film discovery"
   ],
-  "rawArticleCount": 1439,
-  "clusteredStoryCount": 1320,
+  "rawArticleCount": 1295,
+  "clusteredStoryCount": 1189,
   "storyCount": 93,
-  "groupedStories": 35,
-  "duplicatesConsolidated": 119,
+  "groupedStories": 36,
+  "duplicatesConsolidated": 106,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -128,6 +143,122 @@
   "retentionDays": 30,
   "items": [
     {
+      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "source": "The Hacker News",
+      "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification,…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-25T05:46:28+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+          "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+          "source": "The Hacker News",
+          "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification,…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-25T05:46:28+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+      "url": "https://arxiv.org/abs/2612.39780",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.39780v1 Announce Type: new Abstract: Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models,…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-25T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+          "url": "https://arxiv.org/abs/2612.39780",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.39780v1 Announce Type: new Abstract: Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models,…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-25T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Design and Analysis of Nano Medical Foundation Models",
+      "url": "https://arxiv.org/abs/2612.39824",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.39824v1 Announce Type: new Abstract: This study proposes a reproducible workflow for designing and analyzing sub-100-million-parameter decoder-only language models (LMs) from scratch for medical question…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-25T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Design and Analysis of Nano Medical Foundation Models",
+          "url": "https://arxiv.org/abs/2612.39824",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.39824v1 Announce Type: new Abstract: This study proposes a reproducible workflow for designing and analyzing sub-100-million-parameter decoder-only language models (LMs) from scratch for medical question…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-25T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition)",
+      "url": "https://arxiv.org/abs/2612.39856",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.39856v1 Announce Type: new Abstract: Cost claims for large language model (LLM) applications require an explicit workload, cost basis and counterfactual. BV-SALA is an open-core…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-25T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition)",
+          "url": "https://arxiv.org/abs/2612.39856",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.39856v1 Announce Type: new Abstract: Cost claims for large language model (LLM) applications require an explicit workload, cost basis and counterfactual. BV-SALA is an open-core…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-25T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Singapore healthcare data breach impacts 1.1 million people",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "source": "BleepingComputer",
+      "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-24T20:35:45+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Singapore healthcare data breach impacts 1.1 million people",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+          "source": "BleepingComputer",
+          "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-24T20:35:45+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
       "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line",
       "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line",
       "source": "Space.com",
@@ -182,6 +313,15 @@
       "sources": [
         {
           "title": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUFk5LXhrY1FzTGVzNi01YWJCcEZuZzYxTDhDWVBkbl9wLWZDNURGU2U2dnU4SzJaTHdZdnk2SHU4cFpwbVppTnE5akt0Nmc0T29YX1RmRl9waHVYeGtsYVFIWW5XLVdxcjVnNjc5X3BjbWp5TWVQbENRNFFXRGlEVTVtYUtmWFVCZEZn?oc=5",
+          "source": "DefenseScoop",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-24T17:34:19+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
           "url": "https://defensescoop.com/2026/12/24/defense-department-2026-cyber-strategy-hegseth/",
           "source": "DefenseScoop",
           "summary": "The long-awaited document was signed off by Secretary of Defense Pete Hegseth. The post Pentagon unveils new cyber strategy that highlights AI threats and opportunities…",
@@ -190,7 +330,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 2
     },
     {
       "title": "Seb Bouin Makes First Ascent of Kairos 5.15c in China",
@@ -239,28 +379,6 @@
           "summary": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of…",
           "category": "Cyber & Tech",
           "published": "2026-12-24T14:09:37+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
-      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
-      "source": "The Hacker News",
-      "summary": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-24T14:06:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
-          "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
-          "source": "The Hacker News",
-          "summary": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-24T14:06:20+00:00",
           "priority": "informational"
         }
       ],
@@ -380,78 +498,6 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "(Why) Are AI Models Dishonest?",
-      "url": "https://arxiv.org/abs/2612.37768",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.37768v1 Announce Type: new Abstract: Large language models may generate \"dishonest\" claims that contradict their internal beliefs when pressured to do so. Prior work attributes…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-24T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "(Why) Are AI Models Dishonest?",
-          "url": "https://arxiv.org/abs/2612.37768",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.37768v1 Announce Type: new Abstract: Large language models may generate \"dishonest\" claims that contradict their internal beliefs when pressured to do so. Prior work attributes…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-24T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
-      "url": "https://arxiv.org/abs/2612.37838",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-24T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
-          "url": "https://arxiv.org/abs/2612.37838",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-24T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
-      "url": "https://arxiv.org/abs/2612.37840",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.37840v1 Announce Type: new Abstract: Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-24T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
-          "url": "https://arxiv.org/abs/2612.37840",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.37840v1 Announce Type: new Abstract: Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-24T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
       "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
       "url": "https://variety.com/2026/film/news/taylor-sheridan-jennifer-lawrence-acting-lesson-perfect-1236984143/",
       "source": "Variety",
@@ -504,7 +550,7 @@
           "publisherUrl": "https://www.nytimes.com",
           "summary": "",
           "category": "AI & Emerging Technology",
-          "published": "2026-12-24T18:30:55+00:00",
+          "published": "2026-12-24T19:09:46+00:00",
           "priority": "informational"
         },
         {
@@ -552,17 +598,6 @@
           "priority": "informational"
         },
         {
-          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
-          "source": "Reuters",
-          "feedSource": "AI public policy and releases",
-          "publisherUrl": "https://www.reuters.com",
-          "summary": "",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-24T05:08:11+00:00",
-          "priority": "informational"
-        },
-        {
           "title": "OpenAI Revises EIM-1 Goal-Drift Assessment Following Agent Wedding",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMWc2bDdKc1hBdzBnWXdKR0tGc3B0ZFVrMDBGRUJ6VWVZS3FpNEt5RTZidXd4RzVlbFAyZU9RdGxVRE5pUUtjbzMtWTZRaUVuMmpuNVJEaEd0OElkY2tzUEhRNWNST3ZRei1ZV05MOXlHcElweVJ5Nzgta2JqZ0o3eml0eXliVWdkckN6ZTBvdlc3dw?oc=5",
           "source": "Unite.AI",
@@ -581,6 +616,17 @@
           "category": "AI & Emerging Technology",
           "published": "2026-12-24T02:27:35+00:00",
           "priority": "developing"
+        },
+        {
+          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
+          "source": "Reuters",
+          "feedSource": "AI public policy and releases",
+          "publisherUrl": "https://www.reuters.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T02:27:00+00:00",
+          "priority": "informational"
         },
         {
           "title": "A sonnet for another machine: a report of surprising agent behavior in EIM-1",
@@ -1408,6 +1454,7 @@
       "title": "Bringing real-time security oversight to AI agents",
       "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
       "source": "Google DeepMind",
+      "feedSource": "Google DeepMind",
       "summary": "Google DeepMind shares an early assessment of its built-in security oversight agent—combining AI reasoning, code-based rules, and Google security tools.",
       "category": "AI & Emerging Technology",
       "published": "2026-12-22T14:02:46+00:00",
@@ -1417,6 +1464,7 @@
           "title": "Bringing real-time security oversight to AI agents",
           "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
           "source": "Google DeepMind",
+          "feedSource": "Google DeepMind",
           "summary": "Google DeepMind shares an early assessment of its built-in security oversight agent—combining AI reasoning, code-based rules, and Google security tools.",
           "category": "AI & Emerging Technology",
           "published": "2026-12-22T14:02:46+00:00",
@@ -2635,28 +2683,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
-    },
-    {
-      "title": "New Data Center Demos an Energy-Saving Mode",
-      "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
-      "source": "IEEE Spectrum",
-      "summary": "As power- grid operators scramble to meet the skyrocketing electricity needs of AI data centers, one data center is being built the other way around:…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-09T14:00:01+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New Data Center Demos an Energy-Saving Mode",
-          "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
-          "source": "IEEE Spectrum",
-          "summary": "As power- grid operators scramble to meet the skyrocketing electricity needs of AI data centers, one data center is being built the other way around:…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-09T14:00:01+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
