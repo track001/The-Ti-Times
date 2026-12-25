@@ -65,6 +65,8 @@ jobs:
           fi
       - name: Verify responsive layouts and account flows before publication
         run: python scripts/responsive_layout.py
+      - name: Verify admin filters before publication
+        run: python scripts/check_admin_filters.py --local
       - name: Scan production artifact
         run: python3 scripts/security_scan.py dist
       - name: Configure GitHub Pages
@@ -113,3 +115,5 @@ jobs:
           fi
       - name: Verify deployed bookmark refresh using isolated account fixtures
         run: python scripts/check_live_bookmark_refresh.py
+      - name: Verify deployed admin status and search filters
+        run: python scripts/check_admin_filters.py

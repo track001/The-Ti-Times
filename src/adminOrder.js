@@ -5,8 +5,8 @@ export function labels(entry,manual){
  if(type==='Bug'||type==='Fix')result.add('Bug')
  if(type==='Feature'||type==='Idea')result.add('Feature request')
  if(type==='Question')result.add('Question')
- if(type==='Security'||/\b(security|privacy|unauthorized|data leak|password|passphrase|encryption)\b/i.test(entry.message))result.add('Security')
- if(/^(?:\[critical\]|critical\s*:)/i.test(entry.message.trim())||type==='Critical')result.add('Critical')
+ if(type==='Security'||/\b(security|privacy|unauthorized|data leak|password|passphrase|encryption)\b/i.test([entry.message,entry.section,entry.category].join(' ')))result.add('Security')
+ if(/^(?:\[critical\]|critical\s*:)/i.test(String(entry.message||'').trim())||type==='Critical')result.add('Critical')
  return [...result]
 }
 export function ordered(rows,sort,filter,manual){
@@ -17,3 +17,6 @@ export function ordered(rows,sort,filter,manual){
   return Number(priority(b))-Number(priority(a))||(sort==='Oldest'?-date:date)
  }).map(x=>x.r)
 }
+
+export const ADMIN_STATUSES=[['open','Open'],['resolved','Resolved'],['all','All']]
+export function matchesAdminStatus(entry,status){return status==='all'||(status==='resolved'?!!entry.done:!entry.done)}

@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {matchesAdminStatus,ADMIN_STATUSES,labels,ordered} from '../src/adminOrder.js';
+import {matchesLog} from '../src/logFilters.js';
+const rows=[{id:'a',done:false,category:'Bug',section:'Weather',message:'firefly moves',created_at:'2026-12-22T18:00:00Z'},{id:'b',done:true,category:'Bug',section:'Travel',message:'hotel duplicate fixed',created_at:'2026-12-23T18:00:00Z'},{id:'c',done:true,category:'Dev note',section:'Security',message:'Review completed',created_at:'2026-12-24T18:00:00Z'}];
+test('status filters separate closed and open and never discard records',()=>{assert.deepEqual(ADMIN_STATUSES.map(([id])=>id),['open','resolved','all']);assert.deepEqual(rows.filter(r=>matchesAdminStatus(r,'open')).map(r=>r.id),['a']);assert.deepEqual(rows.filter(r=>matchesAdminStatus(r,'resolved')).map(r=>r.id),['b','c']);assert.equal(rows.filter(r=>matchesAdminStatus(r,'all')).length,3);assert.ok(matchesAdminStatus({...rows[1],done:false},'open'));});
+test('status combines with keywords, date ranges, and labels',()=>{const found=rows.filter(r=>matchesAdminStatus(r,'resolved')&&matchesLog('hotel fixed','2026-12-23','2026-12-23',r.created_at,[r.message,r.section]));assert.deepEqual(found.map(r=>r.id),['b']);assert.deepEqual(ordered(rows,'Newest','Security',{}).map(r=>r.id),['c']);assert.ok(labels(rows[2],[]).includes('Security'));});

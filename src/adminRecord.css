@@ -74,3 +74,14 @@
  .dev-room .admin-record:not([open]) .admin-badges{grid-area:1/2;justify-self:end}
  .dev-room .admin-record:not([open]) .admin-time{grid-area:2/2;justify-self:end}
 }
+
+.admin-status-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0;min-width:0}
+.dev-room .admin-status-filter button{min-width:0;min-height:44px;padding:7px 5px;font:inherit;font-size:.84rem;border:1px solid #a4b7ce55;border-radius:9px;background:#20252e99;color:inherit;white-space:normal;line-height:1.2}
+.dev-room .admin-status-filter button[aria-pressed=true]{border-color:var(--section-accent,#d4c3e8);background:color-mix(in srgb,var(--section-accent,#d4c3e8) 17%,#20252e);box-shadow:0 0 10px color-mix(in srgb,var(--section-accent,#d4c3e8) 24%,transparent)}
+.admin-status-filter button span{display:inline-block;font-size:.72rem;opacity:.85;margin-left:3px;font-variant-numeric:tabular-nums}
+.admin-status-filter button:focus-visible{outline:2px solid #aedbd6;outline-offset:2px}
+.admin-filter-grid input[type=date]{max-inline-size:100%;min-inline-size:0}
+.admin-inbox-launch{min-height:44px;white-space:nowrap}
+.admin-inbox-dialog{box-sizing:border-box;width:min(940px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.admin-inbox-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.admin-inbox-heading h2{margin:0}.admin-inbox-heading button{min-height:44px}
+@media(max-width:360px){.admin-filter-grid{grid-template-columns:minmax(0,1fr)}.admin-status-filter button span{display:block;margin:3px 0 0}}
