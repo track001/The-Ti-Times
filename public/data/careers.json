@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
-  "updated": "2026-12-25T00:32:17.841406-07:00",
-  "checked": 70,
+  "updated": "2026-12-25T12:15:17.681902-07:00",
+  "checked": 74,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -4443,7 +4443,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-20",
+      "checked": "2026-12-25",
       "requiredYears": 3,
       "score": 96,
       "profileScore": 97,
@@ -5847,7 +5847,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "requiredYears": 4,
       "score": 81,
       "profileScore": 81,

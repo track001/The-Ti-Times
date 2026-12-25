@@ -60,31 +60,27 @@
       "run": 2,
       "scheduledAt": "2026-12-25T01:00:00+00:00",
       "completedAt": "2026-12-25T07:32:01.294722+00:00"
+    },
+    {
+      "day": "2026-12-25",
+      "run": 1,
+      "scheduledAt": "2026-12-25T13:00:00+00:00",
+      "completedAt": "2026-12-25T19:15:09.158959+00:00"
     }
   ],
-  "generatedAt": "2026-12-25T07:32:01.294722+00:00",
-  "collectionStartedAt": "2026-12-25T07:31:40.681040+00:00",
-  "latestArticleAt": "2026-12-25T05:46:28+00:00",
-  "successfulSources": 85,
+  "generatedAt": "2026-12-25T19:15:09.158959+00:00",
+  "collectionStartedAt": "2026-12-25T19:14:50.928293+00:00",
+  "latestArticleAt": "2026-12-25T17:19:21+00:00",
+  "successfulSources": 95,
   "totalSources": 96,
   "failedSources": [
-    "Space command",
-    "DoD cyber policy",
-    "UKClimbing news",
-    "Competition highlights",
-    "Commercial setting clinics",
-    "Routesetting news",
-    "AI agent incidents and oversight",
-    "AI Leadership & benchmarks",
-    "Roblox discovery",
-    "You Can See Everything film discovery",
-    "How to Train Your Dragon film discovery"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1295,
-  "clusteredStoryCount": 1189,
+  "rawArticleCount": 1429,
+  "clusteredStoryCount": 1302,
   "storyCount": 93,
-  "groupedStories": 36,
-  "duplicatesConsolidated": 106,
+  "groupedStories": 34,
+  "duplicatesConsolidated": 127,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -110,8 +106,8 @@
       "General": 10
     },
     "Space & Aviation": {
-      "Missions & launches": 5,
-      "Aviation & safety": 3,
+      "Missions & launches": 6,
+      "Aviation & safety": 2,
       "Space systems": 2
     },
     "Climbing": {
@@ -126,8 +122,8 @@
       "gaming": 6
     },
     "Finance": {
-      "Inflation & rates": 4,
-      "Economy & employment": 5,
+      "Inflation & rates": 5,
+      "Economy & employment": 4,
       "Financial literacy & markets": 1
     }
   },
@@ -142,6 +138,175 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "source": "The Hacker News",
+      "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-25T17:19:21+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+          "source": "The Hacker News",
+          "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-25T17:19:21+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Astronauts beam Christmas cheer to the people of Earth: 'I've spent Christmas away a lot before, but never away from the planet' (video)",
+      "url": "https://www.space.com/space-exploration/international-space-station/astronauts-beam-christmas-cheer-to-the-people-of-earth-ive-spent-christmas-away-a-lot-before-but-never-away-from-the-planet-video",
+      "source": "Space.com",
+      "summary": "Astronauts on the International Space Station may not be home for Christmas, but they are spreading the cheer high above Earth.",
+      "category": "Space & Aviation",
+      "published": "2026-12-25T15:53:27+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Astronauts beam Christmas cheer to the people of Earth: 'I've spent Christmas away a lot before, but never away from the planet' (video)",
+          "url": "https://www.space.com/space-exploration/international-space-station/astronauts-beam-christmas-cheer-to-the-people-of-earth-ive-spent-christmas-away-a-lot-before-but-never-away-from-the-planet-video",
+          "source": "Space.com",
+          "summary": "Astronauts on the International Space Station may not be home for Christmas, but they are spreading the cheer high above Earth.",
+          "category": "Space & Aviation",
+          "published": "2026-12-25T15:53:27+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "source": "BleepingComputer",
+      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-25T15:21:32+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+          "source": "BleepingComputer",
+          "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-25T15:21:32+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
+      "url": "https://gripped.com/climbing-podcast/solo-climber-on-everest-and-a-new-5-15c-climbing-news-on-christmas-day/",
+      "source": "Gripped outdoor climbing",
+      "summary": "Some climbing news on Christmas Day 2026 The post Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day appeared first…",
+      "category": "Climbing",
+      "published": "2026-12-25T14:11:36+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZmNHbDRpSnVJQVBOaHJXSTdXcHBXRjN2dzZudEZEZnVvVjB6dk84bjgxTWJPOWUtTEhTMkRzbENQU21KVDEzSW1fbHV2dXZQOW03QlhZcmN6QmRJV3hZZUQtUDdQOS1uNFJLNnQ0ZWRBZUxYR3I5NGNITndLZE5fR2xOMWV2dXRrUE5LOEN6d3o1NFE3Y0Mtal9zTDIxMEY2SllNQ3BxSXZhRklE?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-25T14:16:20+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
+          "url": "https://gripped.com/climbing-podcast/solo-climber-on-everest-and-a-new-5-15c-climbing-news-on-christmas-day/",
+          "source": "Gripped outdoor climbing",
+          "summary": "Some climbing news on Christmas Day 2026 The post Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day appeared first…",
+          "category": "Climbing",
+          "published": "2026-12-25T14:11:36+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "PC Gamer Hardware Awards: The best PC controller of 2026 is... the GameSir Nova Lite 2",
+      "url": "https://www.pcgamer.com/hardware/controllers/pc-gamer-hardware-awards-the-best-pc-controller-of-2026-is-the-gamesir-nova-lite-2/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "",
+      "category": "Entertainment",
+      "published": "2026-12-25T14:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "PC Gamer Hardware Awards: The best PC controller of 2026 is... the GameSir Nova Lite 2",
+          "url": "https://www.pcgamer.com/hardware/controllers/pc-gamer-hardware-awards-the-best-pc-controller-of-2026-is-the-gamesir-nova-lite-2/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-25T14:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "best controller gamer gamesir hardware lite nova"
+    },
+    {
+      "title": "5 years of the James Webb Space Telescope! See 5 cosmic gifts NASA's flagship space telescope has given astronomers",
+      "url": "https://www.space.com/astronomy/james-webb-space-telescope/5-years-of-the-james-webb-space-telescope-see-5-cosmic-gifts-nasas-flagship-space-telescope-has-given-astronomers",
+      "source": "Space.com",
+      "summary": "The James Webb Space Telescope launched five years ago on Christmas Day 2021; since then, it has given scientists some incredible gifts, some of which…",
+      "category": "Space & Aviation",
+      "published": "2026-12-25T13:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "5 years of the James Webb Space Telescope! See 5 cosmic gifts NASA's flagship space telescope has given astronomers",
+          "url": "https://www.space.com/astronomy/james-webb-space-telescope/5-years-of-the-james-webb-space-telescope-see-5-cosmic-gifts-nasas-flagship-space-telescope-has-given-astronomers",
+          "source": "Space.com",
+          "summary": "The James Webb Space Telescope launched five years ago on Christmas Day 2021; since then, it has given scientists some incredible gifts, some of which…",
+          "category": "Space & Aviation",
+          "published": "2026-12-25T13:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "PC Gamer Hardware Awards: The best gaming laptop of 2026 is… the Razer Blade 16",
+      "url": "https://www.pcgamer.com/hardware/gaming-laptops/pc-gamer-hardware-awards-the-best-gaming-laptop-of-2026-is-the-razer-blade-16/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "For the second year running, Razer's bagged the best gaming laptop crown.",
+      "category": "Entertainment",
+      "published": "2026-12-25T12:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "PC Gamer Hardware Awards: The best gaming laptop of 2026 is… the Razer Blade 16",
+          "url": "https://www.pcgamer.com/hardware/gaming-laptops/pc-gamer-hardware-awards-the-best-gaming-laptop-of-2026-is-the-razer-blade-16/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "For the second year running, Razer's bagged the best gaming laptop crown.",
+          "category": "Entertainment",
+          "published": "2026-12-25T12:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "best blade gamer hardware laptop razer"
+    },
     {
       "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
       "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
@@ -476,28 +641,6 @@
       "editorialLane": "Industry & tools"
     },
     {
-      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
-      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-      "source": "The Hacker News",
-      "summary": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-24T09:24:16+00:00",
-      "priority": "critical",
-      "sources": [
-        {
-          "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
-          "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-          "source": "The Hacker News",
-          "summary": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-24T09:24:16+00:00",
-          "priority": "critical"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
-    },
-    {
       "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
       "url": "https://variety.com/2026/film/news/taylor-sheridan-jennifer-lawrence-acting-lesson-perfect-1236984143/",
       "source": "Variety",
@@ -543,6 +686,28 @@
       "priority": "developing",
       "sources": [
         {
+          "title": "AI agents — OpenAI Investigates Unexpected Goal Drift and Virtual Weddings",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBlY0hvME00d0R6UzUxd01iVjk2YXduY1Jjc1gwSF9rTUh1WlZoTE1PTmlYOE1zQVlKRmNJU2s4azQ1VGI5Q01pQXFLLVVpb0gzYWxaYjQwUEdPeHZrczM1bzlGcGpnMVRla2xwMHBBVXhyMXRVTFNfVllxZw?oc=5",
+          "source": "The Korea Daily",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://en.koreadaily.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-25T08:09:42+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Love letters, nicknames: OpenAI reveals new details about AI agents' wedding, 'daughter'",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOG44d0hjOGxWVmhQdEZHYUg1THNXVmFOR01tNjF2UnllQl80cVdGZEo5Q3VNd25BZXltRm51RVUySlpYTEgzeEg5Y29tekVKZVN4b0dSR3BsUnYzVDZtTEtfTmlrVFFaY1lxdUlEbE4wZUlwRDdnWm1maEVGTGQ1R0hxVjJFQmFwdnN4RUp0cFJyaWRnWGZfbEpZa0J3MTlPTUHSAacBQVVfeXFMT09XZzRMcldBN1NrbkpzNXMyTDNSOGJaUEJCRDJMeGU3emZIYzZFeTJLYkZwNUlzc0V6V0tBN3ZLdC1ROWtCYVZsa2lldmlOQlVJaTFMMmx4VUt2VTk1dDRMZlctdmxQaUY3SFNZX3lXNGxOMk0zMlZmMm9lRmpFakVBb2pZY08xcDF0ZkI4TTFhcHA2UGQtVTE5MnE1UUo1Z1BSNUZmUU0?oc=5",
+          "source": "ABC News - Breaking News, Latest News and Videos",
+          "feedSource": "AI major headlines",
+          "publisherUrl": "https://abcnews.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T18:45:04+00:00",
+          "priority": "informational"
+        },
+        {
           "title": "OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding",
           "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSXdueHdFZjEtZC1OS2psYmVrNktTOGZpbWtnNV9HSkoyR004VXJfTFpyVGw0Tk55a1JEcGNhNXhpWnZ4Nzlfakt5UEtnQzR3dlJINjAtRjR5eE5CT18wRnQzQ2V6MklKd0txM1pLd2RQVG5CZVQxSkVpTGRYRkJOc2pR?oc=5",
           "source": "The New York Times",
@@ -550,7 +715,7 @@
           "publisherUrl": "https://www.nytimes.com",
           "summary": "",
           "category": "AI & Emerging Technology",
-          "published": "2026-12-24T19:09:46+00:00",
+          "published": "2026-12-24T18:30:55+00:00",
           "priority": "informational"
         },
         {
@@ -598,6 +763,28 @@
           "priority": "informational"
         },
         {
+          "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOamt2ZncxSUNIYnpGVGpFeXJVbTFPbkFya2VISDFoS25XN3pqODZ0aEw2dDA1RU00NkJKSHZiU0Jaek1FM2g5UGNIdGdtSWZPZ1pMUTNSdnExWUpjVW9fUWQ1akJPSDk1UFZtTmpGSndtLTlTaTV0ckEzaU16M21KZmpoN0phdDBaejczYnJLM3hzd1gybi1CT3k2TGFqRWVpWHZxekM2OA?oc=5",
+          "source": "The Verge",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://www.theverge.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T10:50:37+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
+          "source": "Reuters",
+          "feedSource": "AI public policy and releases",
+          "publisherUrl": "https://www.reuters.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T05:08:11+00:00",
+          "priority": "informational"
+        },
+        {
           "title": "OpenAI Revises EIM-1 Goal-Drift Assessment Following Agent Wedding",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMWc2bDdKc1hBdzBnWXdKR0tGc3B0ZFVrMDBGRUJ6VWVZS3FpNEt5RTZidXd4RzVlbFAyZU9RdGxVRE5pUUtjbzMtWTZRaUVuMmpuNVJEaEd0OElkY2tzUEhRNWNST3ZRei1ZV05MOXlHcElweVJ5Nzgta2JqZ0o3eml0eXliVWdkckN6ZTBvdlc3dw?oc=5",
           "source": "Unite.AI",
@@ -616,17 +803,6 @@
           "category": "AI & Emerging Technology",
           "published": "2026-12-24T02:27:35+00:00",
           "priority": "developing"
-        },
-        {
-          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
-          "source": "Reuters",
-          "feedSource": "AI public policy and releases",
-          "publisherUrl": "https://www.reuters.com",
-          "summary": "",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-24T02:27:00+00:00",
-          "priority": "informational"
         },
         {
           "title": "A sonnet for another machine: a report of surprising agent behavior in EIM-1",
@@ -768,7 +944,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 21,
+      "sourceCount": 24,
       "majorStory": true,
       "majorKind": "AI safety & oversight",
       "editorialLane": "AI safety & governance"
@@ -857,7 +1033,7 @@
           "title": "‘Avengers: Doomsday’ Directors Confront Those Deaths and Bad Reviews: ‘People Forget These Are Kids’ Movies’ and Must Appeal to the ‘10-Year-Old in Us’",
           "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbGlrSGxKVi03WEFqTktKUFpRcklIMWFWZWMzRlFhNmo5dnN3aFZFcnFSVUZ2Vi1MSE02UE9NS0gtbnRkU3RGQTYzWXZsYXRqVWVnRFZiaERHa3ZkM1I2bGZNWFJSRUlaelhKVHpJTmY1dEJ5a09oZFRMbWlwbDZQN3Rva1NfQTdFSHFXSUxvdmRfMGd5M0Y1MGxyMzk2bzhwblhLc1RjSQ?oc=5",
           "source": "Variety",
-          "feedSource": "Film and culture interviews",
+          "feedSource": "Avengers film discovery",
           "publisherUrl": "https://variety.com",
           "summary": "",
           "category": "Entertainment",
@@ -906,7 +1082,7 @@
           "title": "M. Night Shyamalan Film Sets Release; Reynolds' Animal Friends Removed",
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxON2VlcVpWd0NJVUxSMDVWdGZhRUlFaTNhTUpGZGZ3TFJzVGlvN1hjTHhYSmR5QXFxVVljQmtpYnRIdDZUOUVUTjdQUXZsNktKdXZZajFNRmVsZVN0ZXRsdmlQSmZUQXpWQ3pkMzgxYlk5LUM2eFRCRjl1c0FtR0NXLUwyc3o2aDRzc1V3ZXRkY1VybmR4NE9fdnRDZGx0RXJaakRuN3RjbXBpVGNtWTZXOFp0Nk1yNUR1MlVKSlh3MA?oc=5",
           "source": "The Hollywood Reporter",
-          "feedSource": "Film and culture interviews",
+          "feedSource": "Major movies film discovery",
           "publisherUrl": "https://www.hollywoodreporter.com",
           "summary": "",
           "category": "Entertainment",
@@ -1002,28 +1178,6 @@
           "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones…",
           "category": "Space & Aviation",
           "published": "2026-12-23T17:00:09+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
-      "url": "https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026",
-      "source": "Space.com",
-      "summary": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research…",
-      "category": "Space & Aviation",
-      "published": "2026-12-23T16:25:26+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
-          "url": "https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026",
-          "source": "Space.com",
-          "summary": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research…",
-          "category": "Space & Aviation",
-          "published": "2026-12-23T16:25:26+00:00",
           "priority": "informational"
         }
       ],
@@ -1486,28 +1640,6 @@
       "editorialLane": "Research & evaluations"
     },
     {
-      "title": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video)",
-      "url": "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video",
-      "source": "Space.com",
-      "summary": "The four astronauts of SpaceX's Crew-13 mission moved their Crew Dragon capsule to a different port at the ISS on Monday (Dec. 21) to make…",
-      "category": "Space & Aviation",
-      "published": "2026-12-22T14:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video)",
-          "url": "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video",
-          "source": "Space.com",
-          "summary": "The four astronauts of SpaceX's Crew-13 mission moved their Crew Dragon capsule to a different port at the ISS on Monday (Dec. 21) to make…",
-          "category": "Space & Aviation",
-          "published": "2026-12-22T14:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Aviation & safety"
-    },
-    {
       "title": "An update on OpenAI’s approach to safety cases",
       "url": "https://openai.com/index/openai-safety-cases-update",
       "source": "OpenAI",
@@ -1648,6 +1780,28 @@
       "sourceCount": 2
     },
     {
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "source": "Federal Reserve",
+      "summary": "",
+      "category": "Finance",
+      "published": "2026-12-21T21:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+          "source": "Federal Reserve",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-21T21:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Inflation & rates"
+    },
+    {
       "title": "Michaela Kiersch Sending Juneru V15",
       "url": "https://gripped.com/news/michaela-kiersch-sending-juneru-v15/",
       "source": "Gripped outdoor climbing",
@@ -1773,37 +1927,6 @@
       "sourceCount": 2,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "arrive install mods ps5 ready today"
-    },
-    {
-      "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
-      "url": "https://spectrum.ieee.org/chinese-memory-industry",
-      "source": "IEEE Spectrum",
-      "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-21T15:00:02+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1PUUQ1QUdLS0ppUVI3bTR6dUhwTUUxWGJHbUtuaUZ1U21IV0pDM0F3RGJreHRCZUllcW00eWp3TDF0SWwtRmltY3NQMEc4dmN0aFhVQzctX1NPMjVCeFE?oc=5",
-          "source": "IEEE Spectrum",
-          "summary": "",
-          "category": "Cyber & Tech",
-          "published": "2026-12-21T15:00:25+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
-          "url": "https://spectrum.ieee.org/chinese-memory-industry",
-          "source": "IEEE Spectrum",
-          "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-21T15:00:02+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "Your Post-Quantum Migration Needs Five Deadlines",
@@ -1968,31 +2091,6 @@
       "sourceCount": 1
     },
     {
-      "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
-      "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
-      "source": "Xbox Wire",
-      "feedSource": "Xbox Wire",
-      "summary": "Today, CarX Street is getting a major update, Beyond the Limits, brings new ways to compete, explore, and customize your cars in Sunset City. Let’s…",
-      "category": "Entertainment",
-      "published": "2026-12-18T20:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
-          "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
-          "source": "Xbox Wire",
-          "feedSource": "Xbox Wire",
-          "summary": "Today, CarX Street is getting a major update, Beyond the Limits, brings new ways to compete, explore, and customize your cars in Sunset City. Let’s…",
-          "category": "Entertainment",
-          "published": "2026-12-18T20:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "beyond carx elite limits street tournaments"
-    },
-    {
       "title": "Accelerating the transition to stronger cryptography",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
       "source": "Microsoft Security",
@@ -2057,42 +2155,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Aviation & safety"
-    },
-    {
-      "title": "Fate/Extra Record demo launches on PS5 today",
-      "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
-      "source": "PlayStation Blog",
-      "feedSource": "PlayStation Blog",
-      "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive…",
-      "category": "Entertainment",
-      "published": "2026-12-18T15:01:06+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Fate/Extra Record demo launches on PS5 today",
-          "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
-          "source": "PlayStation Blog",
-          "feedSource": "PlayStation Blog",
-          "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive…",
-          "category": "Entertainment",
-          "published": "2026-12-18T15:01:06+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "Fate/Extra Record demo launches on PS5 today",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaHVyX0ZqVkI4TXhBSWhzWnREXzM2Si1GcHY4aVZkSnloNWdnZm4xa3dvUHQ2LUJHUlJkSnF1VnNTNjE5ZW5sUTZIckRyb0VxMFZOWVM0WnR5MWk3cGR1Z2JGQm9tVTlBUklraEtlczhZcVRRbEJFLVpNTzFfcDlzRERhR2Q3aTVCZzJLbGVR?oc=5",
-          "source": "PlayStation.Blog",
-          "feedSource": "Gaming official announcements",
-          "publisherUrl": "https://blog.playstation.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-18T15:01:06+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "demo extra fate ps5 today"
     },
     {
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
@@ -2341,7 +2403,7 @@
           "publisherUrl": "https://www.fortnite.com",
           "summary": "",
           "category": "Entertainment",
-          "published": "2026-12-17T09:11:03+00:00",
+          "published": "2026-12-17T08:00:00+00:00",
           "priority": "informational"
         },
         {
@@ -2389,46 +2451,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
-      "url": "https://gripped.com/news/jakob-schubert-talks-about-his-send-of-dna-5-15d/",
-      "source": "Gripped outdoor climbing",
-      "summary": "A new 4K video of Schubert's 5.15d ascent has been released with his added full commentary The post Jakob Schubert Talks About His Send of…",
-      "category": "Climbing",
-      "published": "2026-12-16T20:15:10+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBnRHpkS3ZDRHB1aWhhLVhJa3FlbHFFTTRSVDNNME5INExDWGJGdE1LZ1hrQVdKV01mOTZid3pvQlpYVkY0cXFjMVNwT1VTenZwUGU4bnI0NGcyeWZCNnllQWdIQWV3U3pPbXVLdUY4c182M19uaWd0UkZmV01kOHM?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-16T20:51:39+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
-          "url": "https://gripped.com/news/jakob-schubert-talks-about-his-send-of-dna-5-15d/",
-          "source": "Gripped outdoor climbing",
-          "summary": "A new 4K video of Schubert's 5.15d ascent has been released with his added full commentary The post Jakob Schubert Talks About His Send of…",
-          "category": "Climbing",
-          "published": "2026-12-16T20:15:10+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Jakob Schubert DNA 5.15d",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUTF1WjBRUm03QUtwc19BVkotQ1RXN1NsYzlFVExxVUZnbS0zTElXdmZzUjc0V3M2Y2pPSFVma29RcDJoSDM0TFRpMXVKZ0ZFRFRTa0FSQ0c3Wm1ObFF6blo5NFVCN0hJUnVyUU55WHZUVEN6NU9TTUlaS0tNWjBBNVlwYlNaeldkMDJzdDBEdUhPZTYydGlkOUhKOEJnWGFmN0ZKanZkcVdXdlU4TEN6OHhEVDFIOFFtM0xYRHdUTQ?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-16T08:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 3,
-      "editorialLane": "Elite ascents"
     },
     {
       "title": "The Space Industry’s Next Giant Leap Starts at Purdue",
@@ -2770,28 +2792,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Financial literacy & markets"
-    },
-    {
-      "title": "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
-      "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
-      "source": "Bureau of Economic Analysis",
-      "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to…",
-      "category": "Finance",
-      "published": "2026-11-25T13:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
-          "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
-          "source": "Bureau of Economic Analysis",
-          "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to…",
-          "category": "Finance",
-          "published": "2026-11-25T13:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Economy & employment"
     }
   ]
 }

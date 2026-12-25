@@ -22,13 +22,13 @@
     ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
-        "author": "Deepak Gupta",
-        "published": "2026-12-25T04:30:00+00:00",
+        "author": "Jon Swartz",
+        "published": "2026-12-25T14:00:00+00:00",
         "source": "Security Boulevard",
         "subject": "AI agents",
         "subtitle": "",
-        "title": "How AI Coding Agents Choose Developer Tools: What Four 2026 Studies Show",
-        "url": "https://securityboulevard.com/2026/12/how-ai-coding-agents-choose-developer-tools-what-four-2026-studies-show/"
+        "title": "Best of 2026: AI Agents Present ‘Insider Threat’ as Rogue Behaviors Bypass Cyber Defenses: Study",
+        "url": "https://securityboulevard.com/2026/12/best-of-2026-ai-agents-present-insider-threat-as-rogue-behaviors-bypass-cyber-defenses-study/"
       },
       {
         "author": "",
@@ -117,15 +117,6 @@
     ],
     "https://openai.com/index/human-oversight-of-ai-research": [
       {
-        "author": "",
-        "published": "2026-12-23T02:11:00+00:00",
-        "source": "CSO",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Your AI coding agent’s next skill could be a malware delivery system",
-        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
-      },
-      {
         "author": "Deepak Gupta",
         "published": "2026-12-25T04:30:00+00:00",
         "source": "Security Boulevard",
@@ -133,6 +124,15 @@
         "subtitle": "",
         "title": "How AI Coding Agents Choose Developer Tools: What Four 2026 Studies Show",
         "url": "https://securityboulevard.com/2026/12/how-ai-coding-agents-choose-developer-tools-what-four-2026-studies-show/"
+      },
+      {
+        "author": "",
+        "published": "2026-12-23T02:11:00+00:00",
+        "source": "CSO",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "Your AI coding agent’s next skill could be a malware delivery system",
+        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
       }
     ],
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
@@ -219,15 +219,6 @@
         "subtitle": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.",
         "title": "Emperador Ransomware Attack Spills From One Company to Another",
         "url": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another"
-      },
-      {
-        "author": "Dr. Robert Roohparvar",
-        "published": "2026-12-24T16:00:00+00:00",
-        "source": "Security Boulevard",
-        "subject": "Ransomware",
-        "subtitle": "",
-        "title": "An Accounting Firm Waited 16 Months to Report a Breach. It Cost $550,000: What Every Firm Holding Client Data Should Learn",
-        "url": "https://securityboulevard.com/2026/12/an-accounting-firm-waited-16-months-to-report-a-breach-it-cost-550000-what-every-firm-holding-client-data-should-learn/"
       }
     ],
     "https://therecord.media/omaha-cyberattack-ransomware-nebraska": [
@@ -239,15 +230,6 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
-      },
-      {
-        "author": "Dr. Robert Roohparvar",
-        "published": "2026-12-24T16:00:00+00:00",
-        "source": "Security Boulevard",
-        "subject": "Ransomware",
-        "subtitle": "",
-        "title": "An Accounting Firm Waited 16 Months to Report a Breach. It Cost $550,000: What Every Firm Holding Client Data Should Learn",
-        "url": "https://securityboulevard.com/2026/12/an-accounting-firm-waited-16-months-to-report-a-breach-it-cost-550000-what-every-firm-holding-client-data-should-learn/"
       }
     ],
     "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/": [
@@ -281,15 +263,6 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
-      },
-      {
-        "author": "Dr. Robert Roohparvar",
-        "published": "2026-12-24T16:00:00+00:00",
-        "source": "Security Boulevard",
-        "subject": "Ransomware",
-        "subtitle": "",
-        "title": "An Accounting Firm Waited 16 Months to Report a Breach. It Cost $550,000: What Every Firm Holding Client Data Should Learn",
-        "url": "https://securityboulevard.com/2026/12/an-accounting-firm-waited-16-months-to-report-a-breach-it-cost-550000-what-every-firm-holding-client-data-should-learn/"
       }
     ],
     "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
@@ -347,7 +320,7 @@
         "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
       }
     ],
-    "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video": [
+    "https://www.space.com/space-exploration/international-space-station/astronauts-beam-christmas-cheer-to-the-people-of-earth-ive-spent-christmas-away-a-lot-before-but-never-away-from-the-planet-video": [
       {
         "author": "Marcia Smith",
         "published": "2026-12-22T23:20:54+00:00",

@@ -1,6 +1,15 @@
 {
   "discussions": [
     {
+      "title": "From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNdEE5elZySDhxNGg4STBUYmVULUpHMzRGUi1vSEtRbXF5UVRlVDY1MTBNSV84TlBiWHR3Q2xPc0w2anBxd1ZBaDlVTXpNejRzZ1o3Nmo4eFNDLUZLOFVkSVBqaUNNLWNUUUxkMm5GdW1zR3NxdTdqdmtWRTdKcV9aQkZ4MzhrR3BURk9PS0luRnRCY09xOHZZSmw2UEVtaEdsb2xOWnlKNmNkV2piUGEzalpPS2x2YXNDOFhkdkdxZEJ6bFBSXzVHSGpYLWdCak52TU1fVFRRblBoUWc5REw4Q0RsLVEtaHYxNTc2dTVoRQ?oc=5",
+      "source": "The Guardian",
+      "lane": "Technology & AI",
+      "published": "2026-12-25T14:01:00+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
       "title": "Couple Who Went Viral for Rockefeller Ice Rink Proposal Say the Special Moment Felt Like It Was ‘Out of a Movie’ (Exclusive)",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeHJNR3EwREJJckxxdm4zZ1d6cTREc21uaVhLSHBDUXVqUHJQbE56dmlMY01QR3RQZHE1RjZuU1pqczkwR2UzUUEySXNUQ1BYLWZxZ0Z6S2lyUE1mY3ZUOHp6aXMtanl1YURJNzhVamJoMW1Cb2E4N2p6eFJFRE14OHRGTXp4eE9hWDdOdFFTYUhXUldoWXNnWHlOR0ROWm41XzlrUHo5MkE?oc=5",
       "source": "People",
@@ -36,15 +45,6 @@
       ]
     },
     {
-      "title": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZWxUSllNUVU4bzlNem1RTHUySjZLQzNFZWVHdTFNbHNZcmlKQ0ZoMjlFUkpHZWs4OXBDSFlsTno5bG9xR0tFQTlXZmxYclVJSmZ6LTRZM190VXpNQWllSXU3bFVZQTNsd3dKTkFwM193WmkxNnFiR2NwdEVhY2JmYy1oNmFVRjRWSmfSAY8BQVVfeXFMTVJhZm8ybk9Xc1FnTVU2Zlg3UHNUbktKb1dMZzNwUWZjTUVjQUFaaHh5dXl6WHphUzNMak5fSFB2Y3FzTkdGUGwyRmU0UmJ5UnJiaHpwSUdTdmtoOVlPdFVyVmE5RFJkRERaWGx1UlNiS3RSbU84aEFlS195aXZCMC1reXlvV0ZiUnpRRjdOWGc?oc=5",
-      "source": "CNBC",
-      "lane": "Technology & AI",
-      "published": "2026-12-23T23:58:09+00:00",
-      "evidence": "Reported online discussion",
-      "related": []
-    },
-    {
       "title": "Marvel fans debate Joe Russo’s comments about the Avengers audience",
       "url": "https://www.thewrap.com/creative-content/movies/avengers-doomsday-joe-russo-slammed-marvel-fans-audience-comments/",
       "source": "TheWrap",
@@ -75,51 +75,23 @@
   ],
   "searches": [
     {
-      "title": "celine dion",
-      "published": "2026-12-25T06:20:00+00:00",
+      "title": "wemby injury",
+      "published": "2026-12-25T18:50:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Jack Black Details Rocking Out with Céline Dion at Metallica’s Sphere Residency: ‘She Was Headbanging So Hard’",
-          "url": "https://people.com/jack-black-details-rocking-out-with-celine-dion-at-metallica-sphere-residency-12410097",
-          "source": "People"
-        }
-      ],
-      "traffic": "200+"
-    },
-    {
-      "title": "miami heat dancer collapse",
-      "published": "2026-12-25T05:20:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Miami Heat Dancer Collapses During Holiday Halftime Performance in Scary Scene",
-          "url": "https://people.com/miami-heat-dancer-collapses-during-halftime-performance-12412879",
-          "source": "People"
-        }
-      ],
-      "traffic": "1000+"
-    },
-    {
-      "title": "gabriel iglesias",
-      "published": "2026-12-25T05:10:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Gabriel Iglesias on His 10th Comedy Special, Staying Out of Politics and His Joke About Being in the Epstein Files",
-          "url": "https://variety.com/2026/tv/news/gabriel-iglesias-netflix-special-epstein-files-joke-1236984346/",
-          "source": "Variety"
+          "title": "Victor Wembanyama injury update: Spurs star taken out vs Knicks",
+          "url": "https://www.usatoday.com/story/sports/nba/2026/12/25/victor-wembanyama-injury-spurs-update-knicks/93378275007/",
+          "source": "USA Today"
         }
       ],
       "traffic": "1000+"
     }
   ],
-  "discussionUpdated": "2026-12-25T07:32:05.522723+00:00",
-  "searchUpdated": "2026-12-25T07:32:05.522723+00:00",
+  "discussionUpdated": "2026-12-25T19:15:13.517293+00:00",
+  "searchUpdated": "2026-12-25T19:15:13.517293+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-25T07:32:05.522723+00:00"
+  "attemptedAt": "2026-12-25T19:15:13.517293+00:00"
 }

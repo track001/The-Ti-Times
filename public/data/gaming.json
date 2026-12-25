@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T07:32:01.814655+00:00",
+  "generatedAt": "2026-12-25T19:15:09.678661+00:00",
   "items": [
     {
       "game": "Fortnite",
@@ -7,6 +7,22 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQY1FFWHFzNC1rMlB4Q3JjY3ZYT0MxMHYzd2Q0RVBZd1NNOHVVTWxEa3BfUVVKTG1Ra1ZHM3ZGR1M4U3ZTZ19xZGpLRHdvNV9DekJEb25yOHRGUlN3LWVLWTc3T3A4SWs0VUNtTnIxbEYyV05pcVlhamFhX01CbWpPdzZuQ3BQNk5WVWdla0Jzbw?oc=5",
       "published": "2026-12-24",
       "source": "VICE",
+      "official": false
+    },
+    {
+      "game": "BioShock",
+      "title": "BioShock Infinite: Legacy Edition, What the Update Changes",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9PWUNZbzBYTmhFeWU4UWNXaWJmUmJPUm03MkZsbmR3V3lWYjU4UVQtU1VyMEcwZ1U3WXZIb0F5d2VaUXYybUNvSXBxaG1leTZvWXhqZjI1QU83X1d3S2NZcUtfM282TXZTVV9QY09QSkJUMENhdXczR2xLNFI?oc=5",
+      "published": "2026-12-24",
+      "source": "Kazi Magazine",
+      "official": false
+    },
+    {
+      "game": "Spyro",
+      "title": "Spyro: A Realm Beyond sparks up socials as announcement trailer gets millions of views and reactions",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSTZ0NkRKRkMxLUt1YUVYb2xPUkRtaWN4eGJHcW9DWmxlcFd0Mkd3amhwZVlfbVUtbWc0UV9oOEpkdGhYQ2QyOUdaa3B5TE9yWmxQeEhQUElZcXJVWGxOYThlNlc3bEs0aVF5Mm5md1FUZzFDQVpQS2JVVWU0Nlh4WUFjdHN2elpkc2h3T3hMUUNhRXYwT09lMl9NakNsdkFYZXlwaGY4UGZXQXA5OGNmN0NkRHVXX1N4dlA4S09DdWtVMURENkNSZmFuZ9IB0AFBVV95cUxPVGVTWE85aHlXUTJpQjlmbVRPSE9TZVdGZmtCM2plWnNQLWN0QzFwbWFNdGlKLWl6eWVJbUZrbm80RkEtWFp5OTdBNzhSb0dGeTVXSGdmejltOVpBR0xRZmlyNU9YWThPR3Nra05kUTVraFp4ay1TaGlHOEc2VEhnYWExYXZxTHF3ZEVLZEpZN2Y0Y2E0Smwxb2NjVmZwb3pseFQydFJxS01CdzdnbUpCYUZmMXlMdkprWGoxUGIxTERQaWxRYUZ0cXRKZGdqS1dN?oc=5",
+      "published": "2026-12-24",
+      "source": "Gaming Age",
       "official": false
     },
     {
@@ -31,14 +47,6 @@
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqc3JjVmhTMWJ5UkxSVWxsdlBYTWVibHRTbjBZVWEyZzB3LXo5d19lOWFvU0hoWmNrSXhKWEF5UHdvZE1wbDFBTHZXdkZrRVVSeE9TMG0xYWRkOGtlck5F0gFkQVVfeXFMTTRrSlhKTFNybFBWTFB6aVlkUnVndXF1cGhmc2RvTndJV0hmemhjVWlnVVRmRHR0RHRpMzhkX09VRHBBRWpla2VRVzFyYUd5TFNkTEdwU2hMcy14RldvWnRHZ2ZaXw?oc=5",
       "published": "2026-12-22",
       "source": "Beebom",
-      "official": false
-    },
-    {
-      "game": "Spyro",
-      "title": "Spyro: A Realm Beyond sparks up socials as announcement trailer gets millions of views and reactions",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSTZ0NkRKRkMxLUt1YUVYb2xPUkRtaWN4eGJHcW9DWmxlcFd0Mkd3amhwZVlfbVUtbWc0UV9oOEpkdGhYQ2QyOUdaa3B5TE9yWmxQeEhQUElZcXJVWGxOYThlNlc3bEs0aVF5Mm5md1FUZzFDQVpQS2JVVWU0Nlh4WUFjdHN2elpkc2h3T3hMUUNhRXYwT09lMl9NakNsdkFYZXlwaGY4UGZXQXA5OGNmN0NkRHVXX1N4dlA4S09DdWtVMURENkNSZmFuZ9IB0AFBVV95cUxPVGVTWE85aHlXUTJpQjlmbVRPSE9TZVdGZmtCM2plWnNQLWN0QzFwbWFNdGlKLWl6eWVJbUZrbm80RkEtWFp5OTdBNzhSb0dGeTVXSGdmejltOVpBR0xRZmlyNU9YWThPR3Nra05kUTVraFp4ay1TaGlHOEc2VEhnYWExYXZxTHF3ZEVLZEpZN2Y0Y2E0Smwxb2NjVmZwb3pseFQydFJxS01CdzdnbUpCYUZmMXlMdkprWGoxUGIxTERQaWxRYUZ0cXRKZGdqS1dN?oc=5",
-      "published": "2026-12-21",
-      "source": "Gaming Age",
       "official": false
     },
     {
@@ -179,14 +187,6 @@
       "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNb1NJOENPQ2ZTQkxPUzN1cklkU2Z4eU1CeG13M3FhQXJnX3VfVE9oX2FwaENITzVRRkJ6SXRrdDRGV0NrLV9BR1d2SEN4SVNfSmVXWkpYSl9Ob0Mxd0EwOGFlMUdJbGpPQ2JsOFNQNDBsUjA4WEo3ZXltRUFwUVdqMGJWR2NzaXZUX3h1RG1HemxuUVUtdWtlNURZRFhvWHg5TFMwZ09HZ0t3Q0RsUXJ2eWNsQmEwS1ZiY0FTc09KMF9wWXpKVVgtbXYxczRERTJTM1E?oc=5",
       "published": "2026-12-11",
       "source": "Empire",
-      "official": false
-    },
-    {
-      "game": "BioShock",
-      "title": "Here's Every Announcement From The Game Awards 2026, From BioShock Memento Mori To New Armored Core And More",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc0l4WjAzSS0wbFhRa1J6VENkOHJJZ3VOUXNESENIcktqeENWS19WOE94VTg1RWd6YjItWU1XNktjdW1lS0lRVE9LZHg3d191SWVKQ3gxSXhYcXNJN3BHMjllOHFSLTRmRGt6alNSc0dhYUVrOTdNbmxtbURweGd6MFhNZFN6ZERqZnFFUXV5TEQ2OVZiMDNRYlZPdTkzT1gweEw0MUxOVUhibTB3VjVvUDZTZjJkVnBhQS1PN3hn?oc=5",
-      "published": "2026-12-11",
-      "source": "Game Informer",
       "official": false
     },
     {
