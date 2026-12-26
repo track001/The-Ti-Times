@@ -60,3 +60,19 @@
 .private-diary .diary-check-in textarea{min-height:80px}
 .diary-check-in>small{display:block;margin-top:8px;line-height:1.5}
 .diary-check-in-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Feedback is an independent reading surface: no masthead or animated companions. */
+.diary-check-in-launch{margin:6px 0 12px;color:var(--diary-accent);border-color:#d9b6c85c}
+.diary-check-in-resume{display:block;margin-bottom:12px}
+dialog.diary-feedback-dialog{box-sizing:border-box;background:#1c1923;color:#f4eaf0;border:1px solid #d9b6c85c;border-radius:16px;padding:0;width:min(760px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:hidden;text-align:left;margin:auto}
+dialog.diary-feedback-dialog[open]{display:flex;flex-direction:column}
+dialog.diary-feedback-dialog::backdrop{background:#15121b;backdrop-filter:none}
+.diary-feedback-heading,.diary-feedback-footer{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #d9b6c82c;background:#1c1923}
+.diary-feedback-heading h2{font-weight:600;line-height:1.25;margin:0;font-size:clamp(19px,4vw,24px);color:#f0d7e4}
+.diary-feedback-heading small{display:block;color:#c8b5c1;margin-top:5px}
+.diary-feedback-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 18px}
+.diary-feedback-body .diary-check-in-fields{grid-template-columns:minmax(0,1fr)}
+.diary-feedback-source{font-size:.88rem;line-height:1.55;color:#c8b5c1;margin:0 0 14px}
+.diary-feedback-footer{border-bottom:0;border-top:1px solid #d9b6c82c;justify-content:flex-end}
+.diary-feedback-footer button{white-space:normal;max-width:100%;min-height:44px}
+@media(max-width:560px){.diary-feedback-heading,.diary-feedback-footer{padding:11px 12px}.diary-feedback-body{padding:10px 12px}.diary-feedback-footer button{width:100%}}

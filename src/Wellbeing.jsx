@@ -83,16 +83,16 @@ function DiaryGate({owner}){
 }
 
 const CHECK_IN_FIELDS=[
- ['event','What happened?','Describe the moment or change of plans without assuming anyone’s motives.'],
- ['feeling','How did I feel?','Disappointed, hurt, lonely, overlooked, or something else…'],
- ['meaning','Why did it matter to me?','What did this moment mean to me? What value or expectation was involved?'],
- ['need','What did I need?','Presence, initiative, communication, reassurance, or something else…'],
- ['request','What would help next time?','Describe a specific, reasonable request.'],
- ['share','What would I like to say? (optional)','Write the part you might want to share after you feel ready.']
+ ['event','What I want to talk about','Describe what happened without judging your character.'],
+ ['feeling','How it affected me','I felt…'],
+ ['meaning','Why this matters to me','I want you to understand why this is important to me…'],
+ ['need','What I needed from you','I was hoping for…'],
+ ['request','What I would like us to do differently','Next time, could we…'],
+ ['share','Message for you (optional)','Write the exact message you want Cameron to read. Only this field is copied by Copy message.']
 ];
 const blankCheckIn=()=>Object.fromEntries(CHECK_IN_FIELDS.map(([key])=>[key,'']));
 function formatCheckIn(fields){
- return ['Emotional check-in',...CHECK_IN_FIELDS.filter(([key])=>fields[key]?.trim()).map(([key,label])=>label.replace(' (optional)','')+'\n'+fields[key].trim())].join('\n\n');
+ return ['Feedback for Cameron',...CHECK_IN_FIELDS.filter(([key])=>fields[key]?.trim()).map(([key,label])=>label.replace(' (optional)','')+'\n'+fields[key].trim())].join('\n\n');
 }
 
 function DiaryUnlocked({context,entries}){
@@ -101,7 +101,9 @@ function DiaryUnlocked({context,entries}){
  const [expanded,setExpanded]=useState(()=>new Set());
  const [checkIn,setCheckIn]=useState(blankCheckIn),[checkInOpen,setCheckInOpen]=useState(false);
  const checkInDirty=Object.values(checkIn).some(value=>value.trim());
- const editor=useRef(null);
+ const editor=useRef(null),checkInDialog=useRef(null);
+ const [checkInStatus,setCheckInStatus]=useState('');
+ useEffect(()=>{const dialog=checkInDialog.current;if(!dialog)return;if(checkInOpen&&!dialog.open)dialog.showModal();else if(!checkInOpen&&dialog.open)dialog.close()},[checkInOpen]);
  const active=()=>mounted.current&&memory.context===context&&ownerIs(owner);
  function message(text){setFeedback(text);setError('')}
  function fail(text){setError(text);setFeedback('')}
@@ -109,8 +111,13 @@ function DiaryUnlocked({context,entries}){
  function addCheckIn(){
   if(!checkInDirty||busy||!active())return;
   const next=[draft.trim(),formatCheckIn(checkIn)].filter(Boolean).join('\n\n');
-  if(next.length>MAX_NOTE){fail('This check-in would exceed the journal entry limit. Shorten the draft or save it separately.');return;}
-  setDraft(next);setCategory('Relationship');setCheckIn(blankCheckIn());setCheckInOpen(false);message('Check-in added to your draft. Edit it and save when ready. Nothing has been shared.');editor.current?.focus();
+  if(next.length>MAX_NOTE){setCheckInStatus('This feedback would exceed the journal entry limit. Shorten the draft or save it separately.');return;}
+  setDraft(next);setCategory('Relationship');setCheckIn(blankCheckIn());setCheckInOpen(false);message('Feedback added to your private draft. Edit and save when ready. Nothing has been shared.');setCheckInStatus('');requestAnimationFrame(()=>editor.current?.focus());
+ }
+ async function copyFeedback(){
+  if(!active()||!checkIn.share.trim())return;
+  try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(checkIn.share.trim());if(active())setCheckInStatus('Message copied. Nothing has been sent.');}
+  catch{if(active())setCheckInStatus('Could not copy. Select your message to copy it manually.');}
  }
  async function save(event){
   event.preventDefault();if(busy||!draft.trim()||checkInDirty)return;
@@ -159,7 +166,19 @@ function DiaryUnlocked({context,entries}){
   <form className="diary-editor" onSubmit={save}>
    <div className="diary-editor-heading"><h3>{editing?'Edit entry':'A moment to yourself'}</h3><label>Topic <select value={category} onChange={e=>setCategory(e.target.value)} disabled={busy}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label></div>
    {editing&&<small>Original entry: {formatDiaryTime(editing)}</small>}
-   <details className="diary-check-in" open={checkInOpen} onToggle={event=>setCheckInOpen(event.currentTarget.open)}><summary>Emotional check-in</summary><p>A private place to understand what you feel before deciding what you want to share. Skip any prompt that does not fit.</p><div className="diary-check-in-fields">{CHECK_IN_FIELDS.map(([key,label,placeholder])=><label key={key}>{label}<textarea value={checkIn[key]} onChange={e=>setCheckIn(old=>({...old,[key]:e.target.value}))} rows={2} maxLength={1400} placeholder={placeholder} disabled={busy}/></label>)}</div><div className="diary-check-in-actions"><button className="diary-save" type="button" onClick={addCheckIn} disabled={busy||!checkInDirty}>Add check-in to journal draft</button><button type="button" disabled={busy||!checkInDirty} onClick={()=>{if(window.confirm('Clear your unfinished check-in?'))setCheckIn(blankCheckIn())}}>Clear responses</button></div><small>Nothing is sent or saved until you choose to save your private entry.</small></details>
+   <button className="diary-check-in-launch" type="button" onClick={()=>{setCheckInStatus('');setCheckInOpen(true)}}>{checkInDirty?'Resume feedback for Cameron':'Feedback for Cameron'}</button>
+   {checkInDirty&&<small className="diary-check-in-resume">Unfinished feedback. Open it to add it to your journal draft or clear it.</small>}
+   <dialog className="diary-feedback-dialog" ref={checkInDialog} aria-label="Feedback for Cameron" onCancel={e=>{e.preventDefault();setCheckInOpen(false)}} onClose={()=>setCheckInOpen(false)}>
+    <header className="diary-feedback-heading"><div><h2>Feedback for Cameron</h2><small>Private draft · not sent</small></div><button type="button" onClick={()=>setCheckInOpen(false)}>Close</button></header>
+    <div className="diary-feedback-body">
+     <p className="diary-feedback-source">Inspired by Understanding Each Other, “Start With The Actual Problem.” Name what happened, how it affected you, and one reasonable request.</p>
+     <div className="diary-check-in-fields">{CHECK_IN_FIELDS.map(([key,label,placeholder])=><label key={key}>{label}<textarea value={checkIn[key]} onChange={e=>{setCheckIn(old=>({...old,[key]:e.target.value}));setCheckInStatus('')}} rows={key==='share'?7:3} maxLength={key==='share'?3000:1400} placeholder={placeholder} disabled={busy}/></label>)}</div>
+     <div className="diary-check-in-actions"><button type="button" onClick={copyFeedback} disabled={busy||!checkIn.share.trim()}>Copy message</button><button type="button" disabled={busy||!checkInDirty} onClick={()=>{if(window.confirm('Clear your unfinished feedback?')){setCheckIn(blankCheckIn());setCheckInStatus('')}}}>Clear responses</button></div>
+     <p className="diary-feedback-source">Only your message is copied; the other responses remain private. Nothing is sent automatically.</p>
+     {checkInStatus&&<p role="status" className="diary-feedback">{checkInStatus}</p>}
+    </div>
+    <div className="diary-feedback-footer"><button className="diary-save" type="button" onClick={addCheckIn} disabled={busy||!checkInDirty}>Add feedback to private journal draft</button></div>
+   </dialog>
    <label htmlFor="diary-note" className="diary-visually-hidden">Your thoughts</label>
    <textarea id="diary-note" ref={editor} value={draft} onChange={e=>setDraft(e.target.value)} maxLength={MAX_NOTE} placeholder="What's on your mind?" rows={5} disabled={busy} required/>
    <div className="diary-editor-actions"><small>{draft.length.toLocaleString()} / {MAX_NOTE.toLocaleString()}</small><div>{editing&&<button type="button" onClick={cancel} disabled={busy}>Cancel</button>}<button className="diary-save" type="submit" disabled={busy||!draft.trim()||checkInDirty}><Plus size={16} aria-hidden="true"/>{busy?'Saving…':editing?'Save changes':'Save entry'}</button></div></div>
