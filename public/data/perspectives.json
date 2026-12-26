@@ -117,15 +117,6 @@
     ],
     "https://openai.com/index/human-oversight-of-ai-research": [
       {
-        "author": "Deepak Gupta",
-        "published": "2026-12-25T04:30:00+00:00",
-        "source": "Security Boulevard",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "How AI Coding Agents Choose Developer Tools: What Four 2026 Studies Show",
-        "url": "https://securityboulevard.com/2026/12/how-ai-coding-agents-choose-developer-tools-what-four-2026-studies-show/"
-      },
-      {
         "author": "",
         "published": "2026-12-23T02:11:00+00:00",
         "source": "CSO",
@@ -133,6 +124,15 @@
         "subtitle": "",
         "title": "Your AI coding agent’s next skill could be a malware delivery system",
         "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
+      },
+      {
+        "author": "",
+        "published": "2026-12-18T13:00:00+00:00",
+        "source": "Infosecurity Magazine Opinion",
+        "subject": "AI oversight",
+        "subtitle": "Passing a regulatory audit confirms legal baseline compliance, but long-term enterprise resilience depends on active data governance",
+        "title": "AI Governance: Why Regulatory Compliance isn’t Enough to Protect Your Enterprise",
+        "url": "https://www.infosecurity-magazine.com/opinions/ai-governance-compliance-isnt/"
       }
     ],
     "https://openai.com/index/introducing-gpt-6-2-cyber": [

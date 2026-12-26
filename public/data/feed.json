@@ -66,21 +66,30 @@
       "run": 1,
       "scheduledAt": "2026-12-25T13:00:00+00:00",
       "completedAt": "2026-12-25T19:15:09.158959+00:00"
+    },
+    {
+      "day": "2026-12-25",
+      "run": 2,
+      "scheduledAt": "2026-12-26T01:00:00+00:00",
+      "completedAt": "2026-12-26T07:05:36.953776+00:00"
     }
   ],
-  "generatedAt": "2026-12-25T19:15:09.158959+00:00",
-  "collectionStartedAt": "2026-12-25T19:14:50.928293+00:00",
-  "latestArticleAt": "2026-12-25T17:19:21+00:00",
-  "successfulSources": 95,
+  "generatedAt": "2026-12-26T07:05:36.953776+00:00",
+  "collectionStartedAt": "2026-12-26T07:05:18.330261+00:00",
+  "latestArticleAt": "2026-12-25T21:21:27+00:00",
+  "successfulSources": 92,
   "totalSources": 96,
   "failedSources": [
-    "UKClimbing news"
+    "UKClimbing news",
+    "AI Leadership & benchmarks",
+    "Roblox discovery",
+    "Semiconductor industry discovery"
   ],
-  "rawArticleCount": 1429,
-  "clusteredStoryCount": 1302,
+  "rawArticleCount": 1310,
+  "clusteredStoryCount": 1193,
   "storyCount": 93,
-  "groupedStories": 34,
-  "duplicatesConsolidated": 127,
+  "groupedStories": 33,
+  "duplicatesConsolidated": 117,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -123,8 +132,7 @@
     },
     "Finance": {
       "Inflation & rates": 5,
-      "Economy & employment": 4,
-      "Financial literacy & markets": 1
+      "Economy & employment": 5
     }
   },
   "editorialBudget": {
@@ -138,6 +146,31 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened On Set",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/donald-trump-home-alone-2-cameo-macaulay-culkin-on-set-1236783968/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "The president made the case for the sequel and his few seconds in it while taking Santa-tracking calls at Mar-a-Lago.",
+      "category": "Entertainment",
+      "published": "2026-12-25T21:21:27+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened On Set",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/donald-trump-home-alone-2-cameo-macaulay-culkin-on-set-1236783968/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "The president made the case for the sequel and his few seconds in it while taking Santa-tracking calls at Mar-a-Lago.",
+          "category": "Entertainment",
+          "published": "2026-12-25T21:21:27+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "alone cameo culkin happened home macaulay set touts trump"
+    },
     {
       "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
@@ -281,31 +314,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "PC Gamer Hardware Awards: The best gaming laptop of 2026 is… the Razer Blade 16",
-      "url": "https://www.pcgamer.com/hardware/gaming-laptops/pc-gamer-hardware-awards-the-best-gaming-laptop-of-2026-is-the-razer-blade-16/",
-      "source": "PC Gamer",
-      "feedSource": "PC Gamer",
-      "summary": "For the second year running, Razer's bagged the best gaming laptop crown.",
-      "category": "Entertainment",
-      "published": "2026-12-25T12:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "PC Gamer Hardware Awards: The best gaming laptop of 2026 is… the Razer Blade 16",
-          "url": "https://www.pcgamer.com/hardware/gaming-laptops/pc-gamer-hardware-awards-the-best-gaming-laptop-of-2026-is-the-razer-blade-16/",
-          "source": "PC Gamer",
-          "feedSource": "PC Gamer",
-          "summary": "For the second year running, Razer's bagged the best gaming laptop crown.",
-          "category": "Entertainment",
-          "published": "2026-12-25T12:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "best blade gamer hardware laptop razer"
     },
     {
       "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
@@ -774,17 +782,6 @@
           "priority": "informational"
         },
         {
-          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
-          "source": "Reuters",
-          "feedSource": "AI public policy and releases",
-          "publisherUrl": "https://www.reuters.com",
-          "summary": "",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-24T05:08:11+00:00",
-          "priority": "informational"
-        },
-        {
           "title": "OpenAI Revises EIM-1 Goal-Drift Assessment Following Agent Wedding",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMWc2bDdKc1hBdzBnWXdKR0tGc3B0ZFVrMDBGRUJ6VWVZS3FpNEt5RTZidXd4RzVlbFAyZU9RdGxVRE5pUUtjbzMtWTZRaUVuMmpuNVJEaEd0OElkY2tzUEhRNWNST3ZRei1ZV05MOXlHcElweVJ5Nzgta2JqZ0o3eml0eXliVWdkckN6ZTBvdlc3dw?oc=5",
           "source": "Unite.AI",
@@ -803,6 +800,17 @@
           "category": "AI & Emerging Technology",
           "published": "2026-12-24T02:27:35+00:00",
           "priority": "developing"
+        },
+        {
+          "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
+          "source": "Reuters",
+          "feedSource": "AI public policy and releases",
+          "publisherUrl": "https://www.reuters.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T02:27:00+00:00",
+          "priority": "informational"
         },
         {
           "title": "A sonnet for another machine: a report of surprising agent behavior in EIM-1",
@@ -1103,42 +1111,6 @@
       "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "animal bros calendar friends next night removed reynolds ryan sets shyamalan warner"
-    },
-    {
-      "title": "Jenna Ortega’s ‘Nasty’ Sets September Release Date After Movie Title Dispute With Jennifer Aniston’s ‘Naughty’ (EXCLUSIVE)",
-      "url": "https://variety.com/2026/film/news/jenna-ortega-nasty-movie-wins-title-aniston-naughty-1236983975/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Christmas has come early for Mary Bronstein. The director’s latest film “Nasty” will keep its title, despite recent opposition from Universal Pictures and its forthcoming…",
-      "category": "Entertainment",
-      "published": "2026-12-23T19:55:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Jenna Ortega’s ‘Nasty’ Sets September Release Date After Movie Title Dispute With Jennifer Aniston’s ‘Naughty’ (EXCLUSIVE)",
-          "url": "https://variety.com/2026/film/news/jenna-ortega-nasty-movie-wins-title-aniston-naughty-1236983975/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Christmas has come early for Mary Bronstein. The director’s latest film “Nasty” will keep its title, despite recent opposition from Universal Pictures and its forthcoming…",
-          "category": "Entertainment",
-          "published": "2026-12-23T19:55:00+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "Jenna Ortega’s ‘Nasty’ Sets September Release Date After Movie Title Dispute With Jennifer Aniston’s ‘Naughty’ (EXCLUSIVE)",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPbE56bnhTaHQ1cnlpcExDWFpXcDR1ZUJfWUkybWZqTVFuTERvQm56VS1UOWpGRVpOWHNMNm03QjBLUjZ3dmJnaU5XeGFob0hTbF83ZGlSbHBBeU9DX2JNVWgwb3loTEJpSGU3bzdYTUlVNTZfcXdPUHZDRzZ4Uk5lU0Y5b2FXMWlWSE1aeVhLOURQSEUxQ1VMcE81ek5YVjQ?oc=5",
-          "source": "Variety",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://variety.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-23T19:55:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "aniston dispute exclusive jenna jennifer nasty naughty ortega september sets title"
     },
     {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
@@ -2091,6 +2063,31 @@
       "sourceCount": 1
     },
     {
+      "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
+      "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "Today, CarX Street is getting a major update, Beyond the Limits, brings new ways to compete, explore, and customize your cars in Sunset City. Let’s…",
+      "category": "Entertainment",
+      "published": "2026-12-18T20:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
+          "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "Today, CarX Street is getting a major update, Beyond the Limits, brings new ways to compete, explore, and customize your cars in Sunset City. Let’s…",
+          "category": "Entertainment",
+          "published": "2026-12-18T20:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "beyond carx elite limits street tournaments"
+    },
+    {
       "title": "Accelerating the transition to stronger cryptography",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
       "source": "Microsoft Security",
@@ -2475,6 +2472,28 @@
       "editorialLane": "Space systems"
     },
     {
+      "title": "AI Exposure and the Rise of Labor Market Pessimism",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+      "source": "NY Fed economics blog",
+      "summary": "There is growing evidence that artificial intelligence (AI) is changing the labor market. AI is reshaping the tasks workers perform, and recent studies point to…",
+      "category": "Finance",
+      "published": "2026-12-16T15:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "AI Exposure and the Rise of Labor Market Pessimism",
+          "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+          "source": "NY Fed economics blog",
+          "summary": "There is growing evidence that artificial intelligence (AI) is changing the labor market. AI is reshaping the tasks workers perform, and recent studies point to…",
+          "category": "Finance",
+          "published": "2026-12-16T15:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Economy & employment"
+    },
+    {
       "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
       "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
       "source": "BleepingComputer",
@@ -2770,28 +2789,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
-      "source": "Federal Reserve",
-      "summary": "The Federal Reserve Board and the Consumer Financial Protection Bureau today announced the dollar thresholds used to determine whether certain consumer credit",
-      "category": "Finance",
-      "published": "2026-11-25T20:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
-          "source": "Federal Reserve",
-          "summary": "The Federal Reserve Board and the Consumer Financial Protection Bureau today announced the dollar thresholds used to determine whether certain consumer credit",
-          "category": "Finance",
-          "published": "2026-11-25T20:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Financial literacy & markets"
     }
   ]
 }

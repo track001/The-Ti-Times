@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-25T19:15:11.753645+00:00",
+  "updated": "2026-12-26T07:05:38.825862+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -23,15 +23,23 @@
       "responses": []
     },
     {
-      "region": "Africa",
-      "kind": "disaster",
-      "title": "DR Congo floods kill at least 115 in Kinshasa",
-      "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor",
+      "summary": "At least 11 people were reported injured, and water supply cut to the entire eastern part of Ukraine's capital.",
       "source": "BBC",
-      "published": "2026-12-24T23:14:26+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-      "responses": []
+      "published": "2026-12-26T04:59:12+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYX2oxVkZEUmxVMjZGc0E3SW5FOWtRVndGRWxqZ0JDSG1mWjZOYlNPVFRnUTJ1UldxV2huMlBfR0EtOHBBSnlrclc1SnFObnM3c3diYmJnbU1RN0E?oc=5",
+          "source": "BBC",
+          "published": "2026-12-25T13:03:48+00:00"
+        }
+      ]
     }
   ],
-  "attemptedAt": "2026-12-25T19:15:11.753645+00:00"
+  "attemptedAt": "2026-12-26T07:05:38.825862+00:00"
 }
