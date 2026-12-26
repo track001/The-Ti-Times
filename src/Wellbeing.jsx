@@ -82,17 +82,38 @@ function DiaryGate({owner}){
  </section>
 }
 
+const CHECK_IN_FIELDS=[
+ ['event','What happened?','Describe the moment or change of plans without assuming anyone’s motives.'],
+ ['feeling','How did I feel?','Disappointed, hurt, lonely, overlooked, or something else…'],
+ ['meaning','Why did it matter to me?','What did this moment mean to me? What value or expectation was involved?'],
+ ['need','What did I need?','Presence, initiative, communication, reassurance, or something else…'],
+ ['request','What would help next time?','Describe a specific, reasonable request.'],
+ ['share','What would I like to say? (optional)','Write the part you might want to share after you feel ready.']
+];
+const blankCheckIn=()=>Object.fromEntries(CHECK_IN_FIELDS.map(([key])=>[key,'']));
+function formatCheckIn(fields){
+ return ['Emotional check-in',...CHECK_IN_FIELDS.filter(([key])=>fields[key]?.trim()).map(([key,label])=>label.replace(' (optional)','')+'\n'+fields[key].trim())].join('\n\n');
+}
+
 function DiaryUnlocked({context,entries}){
  const owner=context.owner,mounted=useMounted();
  const [draft,setDraft]=useState(''),[category,setCategory]=useState('Relationship'),[editing,setEditing]=useState(null),[query,setQuery]=useState(''),[filter,setFilter]=useState('All'),[busy,setBusy]=useState(false),[feedback,setFeedback]=useState(''),[error,setError]=useState('');
  const [expanded,setExpanded]=useState(()=>new Set());
+ const [checkIn,setCheckIn]=useState(blankCheckIn),[checkInOpen,setCheckInOpen]=useState(false);
+ const checkInDirty=Object.values(checkIn).some(value=>value.trim());
  const editor=useRef(null);
  const active=()=>mounted.current&&memory.context===context&&ownerIs(owner);
  function message(text){setFeedback(text);setError('')}
  function fail(text){setError(text);setFeedback('')}
- function cancel(){setEditing(null);setDraft('')}
+ function cancel(){setEditing(null);setDraft('');setCheckIn(blankCheckIn());setCheckInOpen(false)}
+ function addCheckIn(){
+  if(!checkInDirty||busy||!active())return;
+  const next=[draft.trim(),formatCheckIn(checkIn)].filter(Boolean).join('\n\n');
+  if(next.length>MAX_NOTE){fail('This check-in would exceed the journal entry limit. Shorten the draft or save it separately.');return;}
+  setDraft(next);setCategory('Relationship');setCheckIn(blankCheckIn());setCheckInOpen(false);message('Check-in added to your draft. Edit it and save when ready. Nothing has been shared.');editor.current?.focus();
+ }
  async function save(event){
-  event.preventDefault();if(busy||!draft.trim())return;
+  event.preventDefault();if(busy||!draft.trim()||checkInDirty)return;
   setBusy(true);setError('');setFeedback('');
   try{
    const entry=makeEntry(draft,category,editing);
@@ -131,16 +152,17 @@ function DiaryUnlocked({context,entries}){
   try{await navigator.clipboard.writeText(copyEntryText(entry));if(active())message('Copied with its original timestamp. Nothing has been sent.')}
   catch{if(active())fail('Clipboard unavailable. Expand the entry and select the text to copy it manually.')}
  }
- function edit(entry){setEditing(entry);setDraft(entry.text);setCategory(entry.category);editor.current?.focus()}
+ function edit(entry){if(checkInDirty&&!window.confirm('Discard your unfinished check-in to edit this entry?'))return;setCheckIn(blankCheckIn());setCheckInOpen(false);setEditing(entry);setDraft(entry.text);setCategory(entry.category);editor.current?.focus()}
  const visible=filterEntries(entries,query,filter);
  return <div className="diary-unlocked">
-  <div className="diary-toolbar"><span className="diary-private"><Lock size={15} aria-hidden="true"/> Encrypted · unlocked</span><div><button type="button" onClick={refresh} disabled={busy}><RefreshCw size={15} aria-hidden="true"/> Refresh</button><button type="button" onClick={()=>{if((!draft.trim()||window.confirm('Lock the journal and discard your unsaved draft?')))lockDiary()}}><Lock size={15} aria-hidden="true"/> Lock</button></div></div>
+  <div className="diary-toolbar"><span className="diary-private"><Lock size={15} aria-hidden="true"/> Encrypted · unlocked</span><div><button type="button" onClick={refresh} disabled={busy}><RefreshCw size={15} aria-hidden="true"/> Refresh</button><button type="button" onClick={()=>{if((!draft.trim()&&!checkInDirty||window.confirm('Lock the journal and discard your unsaved draft?')))lockDiary()}}><Lock size={15} aria-hidden="true"/> Lock</button></div></div>
   <form className="diary-editor" onSubmit={save}>
    <div className="diary-editor-heading"><h3>{editing?'Edit entry':'A moment to yourself'}</h3><label>Topic <select value={category} onChange={e=>setCategory(e.target.value)} disabled={busy}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label></div>
    {editing&&<small>Original entry: {formatDiaryTime(editing)}</small>}
+   <details className="diary-check-in" open={checkInOpen} onToggle={event=>setCheckInOpen(event.currentTarget.open)}><summary>Emotional check-in</summary><p>A private place to understand what you feel before deciding what you want to share. Skip any prompt that does not fit.</p><div className="diary-check-in-fields">{CHECK_IN_FIELDS.map(([key,label,placeholder])=><label key={key}>{label}<textarea value={checkIn[key]} onChange={e=>setCheckIn(old=>({...old,[key]:e.target.value}))} rows={2} maxLength={1400} placeholder={placeholder} disabled={busy}/></label>)}</div><div className="diary-check-in-actions"><button className="diary-save" type="button" onClick={addCheckIn} disabled={busy||!checkInDirty}>Add check-in to journal draft</button><button type="button" disabled={busy||!checkInDirty} onClick={()=>{if(window.confirm('Clear your unfinished check-in?'))setCheckIn(blankCheckIn())}}>Clear responses</button></div><small>Nothing is sent or saved until you choose to save your private entry.</small></details>
    <label htmlFor="diary-note" className="diary-visually-hidden">Your thoughts</label>
    <textarea id="diary-note" ref={editor} value={draft} onChange={e=>setDraft(e.target.value)} maxLength={MAX_NOTE} placeholder="What's on your mind?" rows={5} disabled={busy} required/>
-   <div className="diary-editor-actions"><small>{draft.length.toLocaleString()} / {MAX_NOTE.toLocaleString()}</small><div>{editing&&<button type="button" onClick={cancel} disabled={busy}>Cancel</button>}<button className="diary-save" type="submit" disabled={busy||!draft.trim()}><Plus size={16} aria-hidden="true"/>{busy?'Saving…':editing?'Save changes':'Save entry'}</button></div></div>
+   <div className="diary-editor-actions"><small>{draft.length.toLocaleString()} / {MAX_NOTE.toLocaleString()}</small><div>{editing&&<button type="button" onClick={cancel} disabled={busy}>Cancel</button>}<button className="diary-save" type="submit" disabled={busy||!draft.trim()||checkInDirty}><Plus size={16} aria-hidden="true"/>{busy?'Saving…':editing?'Save changes':'Save entry'}</button></div></div>
   </form>
   <div className="diary-timeline-heading"><h3>Past entries</h3><small>{entries.length} {entries.length===1?'entry':'entries'}</small></div>
   <div className="diary-filters"><label><Search size={16} aria-hidden="true"/><input type="search" aria-label="Search journal entries" placeholder="Find a thought…" value={query} onChange={e=>setQuery(e.target.value)}/></label><select aria-label="Filter journal topic" value={filter} onChange={e=>setFilter(e.target.value)}><option>All</option>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>

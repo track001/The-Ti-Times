@@ -50,3 +50,13 @@
 .diary-open-wellbeing{margin:12px 0}
 .diary-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:560px){.diary-gate,.diary-editor,.diary-entry{padding:12px}.diary-filters{grid-template-columns:1fr}.diary-editor-heading label{width:100%}.diary-editor-heading select{flex:1}.diary-toolbar{align-items:flex-start}.diary-entry-actions button{flex:0 1 auto}.diary-entry summary>div{flex-direction:column;align-items:flex-start}.diary-editor-actions small{font-size:.72rem}}
+
+/* Guided emotional reflection uses the existing encrypted journal draft. */
+.diary-check-in{margin:10px 0 14px;padding:12px;border:1px solid #d9b6c85c;border-radius:10px;background:#d9b6c80d;min-width:0}
+.diary-check-in>summary{color:var(--diary-accent);font-weight:650;cursor:pointer;min-height:44px;align-content:center}
+.diary-check-in p{font-size:.88rem;line-height:1.55;margin:8px 0 12px}
+.diary-check-in-fields{display:grid;gap:12px;margin-bottom:12px}
+.diary-check-in-fields label{display:grid;gap:6px;font-size:.88rem;min-width:0}
+.private-diary .diary-check-in textarea{min-height:80px}
+.diary-check-in>small{display:block;margin-top:8px;line-height:1.5}
+.diary-check-in-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
