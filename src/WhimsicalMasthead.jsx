@@ -205,38 +205,30 @@ function TuckedIn({nap}){
 }
 
 function ParkPortrait({white}){
- // Only the ear marks live on the head layer. The head outline is part of
- // the same continuous silhouette as the torso, just as in the pose study.
- return <svg className="park-portrait study-ears" viewBox="0 0 88 60" fill="var(--fur)" stroke="var(--ink)" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
- {white?<path d="M16 20Q13 28 16 31M71 21Q74 28 71 30" fill="none" strokeWidth="1.7"/>:
- [false,true].map(right=><g key={String(right)} transform={right?'translate(88 0) scale(-1 1)':undefined}>
-  <path className={right?'flop far-ear':'flop near-ear'} d="M26 10C17 5 9 5 7 15C4 27 12 37 19 33Q25 30 25 22"/>
- </g>)}
+ return <svg className="park-portrait" viewBox="0 0 88 60" fill="var(--fur)" stroke="var(--ink)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+ {white?<g>
+   <path d="M24 58 Q9 51 13 35 Q14 29 17 24 L10 23 Q5 22 6 16 L8 6 Q10 1 15 3 L25 11 Q33 6 39 9 Q45 6 55 10 L62 3 Q66 0 70 4 L79 14 Q83 22 72 24 Q74 28 75 35 Q79 50 65 58" stroke="none"/>
+   <path fill="none" d="M21 55 Q13 50 13 42 M13 37 Q13 32 17 26 M14 23 Q5 25 6 16 Q4 10 9 8 Q10 1 16 5 L23 10 M19 15 Q24 9 31 9 M37 9 Q44 6 53 10 M57 10 Q60 1 67 4 Q72 2 74 9 Q85 21 70 23 M72 28 Q76 33 75 38 M75 44 Q75 51 67 55"/>
+  </g>:<>
+   <path d="M21 56 Q10 46 15 30 L17 26 L24 16 Q41 4 63 16 L71 29 Q80 47 67 56" stroke="none"/>
+   <path d="M21 55 Q9 45 17 26 M22 17 Q40 3 64 16 M71 29 Q80 45 67 55" fill="none"/>
+   {[false,true].map(right=><g key={String(right)} transform={right?'translate(88 0) scale(-1 1)':undefined}>
+    <path className={right?'flop far-ear':'flop near-ear'} d={right?'M24 16 C15 13 12 0 3 6 C-6 16 7 30 18 29':'M24 16 C16 12 17 0 7 3 C-5 8 2 26 17 26'}/>
+   </g>)}
+  </>}
  </svg>
 }
 function ParkBody({white}){
- // Canvas study geometry, normalized from its original 160-unit tall
- // silhouette to the existing 88 × 104 activity rig. Feet share the
- // flank endpoints and are filled behind the torso without a seam.
- const upper=white?
- 'M-40 -128 C-59 -130 -63 -146 -53 -153 Q-46 -160 -37 -149 Q-30 -156 -21 -152 Q-12 -159 -4 -154 Q6 -159 15 -153 Q24 -155 29 -149 C42 -163 57 -152 52 -133 Q51 -128 46 -125 C57 -108 51 -85 44 -79 Q52 -69 46 -61 Q57 -46 49 -36':
- 'M-40 -128 C-33 -149 -7 -156 14 -150 C34 -147 45 -137 48 -121 C57 -108 51 -85 44 -79 C57 -69 53 -47 51 -34';
- const lower=white?'M-51 -34 Q-56 -43 -48 -49 Q-53 -70 -44 -79 C-56 -86 -57 -105 -40 -128':'M-51 -34 C-56 -45 -49 -72 -44 -79 C-56 -86 -57 -105 -40 -128';
- const left=white?-51:-51,right=white?49:51,endY=white?-36:-34;
- const feet=[
-  {side:'right-paw',d:`M${right} ${endY} C54 -16 60 -3 50 -1 Q38 3 28 0 Q12 -12 0 -8`,fill:`M${right} ${endY} C54 -16 60 -3 50 -1 Q38 3 28 0 Q12 -12 0 -8 L-4 -43 L${right-2} -43Z`},
-  {side:'left-paw',d:`M0 -8 Q-12 -9 -23 -1 Q-39 3 ${left} -2 Q-57 -14 ${left} -34`,fill:`M0 -8 Q-12 -9 -23 -1 Q-39 3 ${left} -2 Q-57 -14 ${left} -34 L-47 -43 L4 -43Z`}
- ];
- return <svg className="park-body study-body" viewBox="0 0 88 104" stroke="var(--ink)" fill="var(--fur)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
- <g transform="translate(44 99) scale(.62)">
-  {feet.map(foot=><g key={foot.side} className={'plush-foot '+foot.side}><path d={foot.fill} stroke="none"/><path d={foot.d} fill="none"/></g>)}
-  <path d={upper+' L0 -16 L-51 -34 '+lower.replace(/^M-51 -34/,'')+' Z'} stroke="none"/>
-  <path className="study-contour" d={upper+' '+lower} fill="none"/>
- </g>
+ return <svg className="park-body" viewBox="0 0 88 104" stroke="var(--ink)" fill="var(--fur)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+  <path d="M22 44 Q10 54 14 63 Q9 73 14 78 Q17 91 44 90 Q71 91 74 78 Q79 71 74 64 Q78 51 66 44Z" stroke="none"/>
+  {[false,true].map(right=><g key={String(right)} transform={right?'translate(88 0) scale(-1 1)':undefined}>
+   <g className={'plush-foot '+(right?'right-paw':'left-paw')}>
+    <path d="M14 72 Q12 97 24 98 Q34 100 39 92 Q41 89 45 89 L45 71Z" stroke="none"/>
+    <path d={white?'M14 75 Q13 81 15 86 M16 91 Q18 99 27 98 M33 97 Q38 96 40 91 L44 89':'M14 74 Q12 97 24 98 Q34 100 39 92 Q41 89 44 89'} fill="none"/>
+   </g>
+  </g>)}
+  <path className="outline" d={white?'M21 48 Q12 51 14 60 M14 64 Q9 69 14 76 M74 76 Q79 71 74 65 M75 59 Q78 53 68 48':'M20 47 Q11 55 14 63 Q10 69 14 76 M74 76 Q78 70 74 64 Q77 54 68 47'} fill="none"/>
  </svg>
-}
-function StudyArm({right}){
- return <svg className="study-arm" viewBox="0 0 22 24" overflow="visible" aria-hidden="true"><g transform={right?'translate(22 0) scale(-1 1)':undefined}><path d="M16 2 C5 0 1 5 1 11 C0 18 10 23 20 17" fill="var(--fur)" stroke="var(--ink)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></g></svg>
 }
 // Capture only at scene boundaries. Blend into each new CSS animation's
 // moving pose without polling layout during ordinary animation frames.
@@ -258,14 +250,14 @@ class PoseBlend extends React.Component {
 }
 function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
  const running=scene==='run'||scene==='meet'||scene==='approach'||scene==='carry';
- const pair=['gift','hug','rest','bench','meet','eat','approach','squish','icecream','catch','balance','rainplay','rainhold','sun','breeze'].includes(scene);const pairCenter=scene==='bench'?33:scene==='rest'?40:scene==='eat'||scene==='approach'?43:40;const spread=scene==='squish'?33:['rainplay','rainhold'].includes(scene)?45:scene==='hug'?38:scene==='gift'?39:scene==='rest'?58:37;
+ const pair=['gift','hug','rest','bench','meet','eat','approach','squish','icecream','catch','balance','rainplay','rainhold','sun','breeze'].includes(scene);const pairCenter=scene==='bench'?33:scene==='rest'?40:scene==='eat'||scene==='approach'?43:40;const spread=scene==='squish'?33:['rainplay','rainhold'].includes(scene)?45:scene==='hug'?30:scene==='gift'?39:scene==='rest'?58:37;
  return <PoseBlend pose={scene+rain}><span className={'meadow-dog meadow-dog-'+variant} data-scene={scene==='rest'?'pause':scene} data-running={running} data-rain={rain} data-winter={winter} data-fall={fall} data-summer={summer} data-ice={scene==='ice'&&frozen} style={{'--dog-x':pair?'calc('+pairCenter+'% + '+(variant==='snow'?-spread:spread)+'px)':x*100+'%','--dog-travel':walk+'ms'}} aria-hidden="true">
   <span className="dog-ground-shadow"/>
   <span className="dog-rig">
    <span className="dog-tail"/>
 
    <ParkBody white={variant==='snow'}/>
-   <span className="dog-front-leg dog-arm-left"><StudyArm/></span><span className="dog-front-leg dog-arm-right"><StudyArm right/></span>
+   <span className="dog-front-leg dog-arm-left"/><span className="dog-front-leg dog-arm-right"/>
    <span className="dog-collar"><i/></span>{rain&&<RainShell/>}
    {variant==='honey'&&['rainplay','rainhold'].includes(scene)&&<LeafUmbrella/>}
    {variant==='snow'&&['carry','run'].includes(scene)&&<span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span>}
@@ -288,7 +280,6 @@ function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
       <path className="plush-nose" d="M9.9 3.1C10 .7 18 .7 18.1 3.1Q18.2 4.7 15.2 6.8Q14 7.7 12.8 6.8Q9.8 4.7 9.9 3.1Z" fill="#171214" stroke="none"/>
       <path className="tiny-tongue" d="M8 12 C9 23 19 22 20 12 Q17 12 14 10 Q11 12 8 12Z" fill="#c97567" strokeWidth="2.6"/>
       <path className="dog-smile" d="M14 5L14 9 M3 10 Q9 15 14 9 Q19 15 25 10"/>
-      <g className="soft-o"><path d="M14 5V9" fill="none"/><ellipse cx="14" cy="15" rx="4.4" ry="5.3" fill="#171214" stroke="none"/><ellipse cx="14" cy="17.3" rx="2.8" ry="1.9" fill="#d28b87" stroke="none"/></g>
      </svg>
     </span>
    </span>
