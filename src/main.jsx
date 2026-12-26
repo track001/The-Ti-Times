@@ -1587,7 +1587,7 @@ function App() {
         {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
         {tab==='Pets'&&getAccountSnapshot().state==='signed-in'&&accountStorage.getItem('ti-pet-howie')&&<Pets key={getAccountSnapshot().user.id} owner={getAccountSnapshot().user.id}/>}
         {tab === 'Flight Tracker' && <React.Suspense fallback={<p role="status">Loading section…</p>}><FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/></React.Suspense>}
-        {tab === 'Wellbeing' && <Wellbeing saved={saved} onSave={toggleSaved}/>}
+        {tab === 'Wellbeing' && <Wellbeing saved={saved} onSave={toggleSaved} openDesk={()=>navigate('My Desk')}/>}
         {tab==='Toolbelt'&&(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)&&<React.Suspense fallback={<p role="status">Loading Toolbelt…</p>}><Toolbelt feed={feed} savedJobs={savedJobs} toggleJob={toggleJob} openStreaming={()=>navigate('Streaming')}/></React.Suspense>}{tab === 'Piano' && <React.Suspense fallback={<p role="status">Loading piano…</p>}><PianoStudio/></React.Suspense>}
         {tab === 'Whiteboard' && <React.Suspense fallback={<p role="status">Loading section…</p>}><Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Technical Overview' && <TechStack account={getAccountSnapshot()} tint="#ffbace"><TechnicalOverview/></TechStack>}

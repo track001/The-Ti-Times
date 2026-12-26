@@ -93,3 +93,11 @@ dialog.diary-feedback-dialog::backdrop{background:#15121b;backdrop-filter:none}
  .private-diary .diary-editor-heading select{width:100%;max-width:100%}
  .private-diary .diary-editor-actions>div{max-width:100%}
 }
+
+/* Check-in is available before unlocking the encrypted journal. */
+.wellbeing .diary-feedback-launch-panel,.diary-desk .diary-feedback-launch-panel{display:grid;gap:6px;margin:12px 0 16px;padding:12px;border:1px solid #d9b6c85c;border-radius:12px;background:#d9b6c813;min-width:0}
+.wellbeing .diary-check-in-launch,.diary-desk .diary-check-in-launch{margin:0;width:100%;min-height:44px;background:#d9b6c826;border:1px solid #d9b6c8;color:#f0d7e4;font-weight:650;white-space:normal}
+.diary-feedback-launch-panel p{margin:0;font-size:.78rem;line-height:1.5;opacity:.85;text-align:center}
+.diary-feedback-dialog .check-layout{margin:0}
+.diary-feedback-dialog .check-layout button{min-height:44px}
+.diary-feedback-dialog .check-layout textarea{font-size:16px}

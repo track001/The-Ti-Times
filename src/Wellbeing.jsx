@@ -2,6 +2,7 @@ import GoogleMark from './GoogleMark.jsx';
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {BookOpen,Brain,Lock,LockKeyhole,Plus,Search,Copy,PenLine,Trash2,RefreshCw} from 'lucide-react';
 import ADHD from './ADHD.jsx';
+import QuickCheckIn from './QuickCheckIn.jsx';
 import {subscribeAccount,getAccountSnapshot,signIn,loadDiaryRecords,createDiaryVaultRecord,saveDiaryRecord,deleteDiaryRecord} from './accountStorage.js';
 import {VAULT_KEY,ENTRY_PREFIX,CATEGORIES,MAX_NOTE,createDiaryVault,unlockDiaryVault,makeEntry,encryptDiaryEntry,decryptDiaryEntry,formatDiaryTime,copyEntryText,filterEntries} from './diaryVault.js';
 import './diary.css';
@@ -82,45 +83,17 @@ function DiaryGate({owner}){
  </section>
 }
 
-const CHECK_IN_FIELDS=[
- ['event','What I want to talk about','Describe what happened without judging your character.'],
- ['feeling','How it affected me','I felt…'],
- ['meaning','Why this matters to me','I want you to understand why this is important to me…'],
- ['need','What I needed from you','I was hoping for…'],
- ['request','What I would like us to do differently','Next time, could we…'],
- ['share','Message for you (optional)','Write the exact message you want Cameron to read. Only this field is copied by Copy message.']
-];
-const blankCheckIn=()=>Object.fromEntries(CHECK_IN_FIELDS.map(([key])=>[key,'']));
-function formatCheckIn(fields){
- return ['Feedback for Cameron',...CHECK_IN_FIELDS.filter(([key])=>fields[key]?.trim()).map(([key,label])=>label.replace(' (optional)','')+'\n'+fields[key].trim())].join('\n\n');
-}
-
 function DiaryUnlocked({context,entries}){
  const owner=context.owner,mounted=useMounted();
  const [draft,setDraft]=useState(''),[category,setCategory]=useState('Relationship'),[editing,setEditing]=useState(null),[query,setQuery]=useState(''),[filter,setFilter]=useState('All'),[busy,setBusy]=useState(false),[feedback,setFeedback]=useState(''),[error,setError]=useState('');
  const [expanded,setExpanded]=useState(()=>new Set());
- const [checkIn,setCheckIn]=useState(blankCheckIn),[checkInOpen,setCheckInOpen]=useState(false);
- const checkInDirty=Object.values(checkIn).some(value=>value.trim());
- const editor=useRef(null),checkInDialog=useRef(null);
- const [checkInStatus,setCheckInStatus]=useState('');
- useEffect(()=>{const dialog=checkInDialog.current;if(!dialog)return;if(checkInOpen&&!dialog.open)dialog.showModal();else if(!checkInOpen&&dialog.open)dialog.close()},[checkInOpen]);
+ const editor=useRef(null);
  const active=()=>mounted.current&&memory.context===context&&ownerIs(owner);
  function message(text){setFeedback(text);setError('')}
  function fail(text){setError(text);setFeedback('')}
- function cancel(){setEditing(null);setDraft('');setCheckIn(blankCheckIn());setCheckInOpen(false)}
- function addCheckIn(){
-  if(!checkInDirty||busy||!active())return;
-  const next=[draft.trim(),formatCheckIn(checkIn)].filter(Boolean).join('\n\n');
-  if(next.length>MAX_NOTE){setCheckInStatus('This feedback would exceed the journal entry limit. Shorten the draft or save it separately.');return;}
-  setDraft(next);setCategory('Relationship');setCheckIn(blankCheckIn());setCheckInOpen(false);message('Feedback added to your private draft. Edit and save when ready. Nothing has been shared.');setCheckInStatus('');requestAnimationFrame(()=>editor.current?.focus());
- }
- async function copyFeedback(){
-  if(!active()||!checkIn.share.trim())return;
-  try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(checkIn.share.trim());if(active())setCheckInStatus('Message copied. Nothing has been sent.');}
-  catch{if(active())setCheckInStatus('Could not copy. Select your message to copy it manually.');}
- }
+ function cancel(){setEditing(null);setDraft('')}
  async function save(event){
-  event.preventDefault();if(busy||!draft.trim()||checkInDirty)return;
+  event.preventDefault();if(busy||!draft.trim())return;
   setBusy(true);setError('');setFeedback('');
   try{
    const entry=makeEntry(draft,category,editing);
@@ -159,33 +132,17 @@ function DiaryUnlocked({context,entries}){
   try{await navigator.clipboard.writeText(copyEntryText(entry));if(active())message('Copied with its original timestamp. Nothing has been sent.')}
   catch{if(active())fail('Clipboard unavailable. Expand the entry and select the text to copy it manually.')}
  }
- function edit(entry){if(checkInDirty&&!window.confirm('Discard your unfinished check-in to edit this entry?'))return;setCheckIn(blankCheckIn());setCheckInOpen(false);setEditing(entry);setDraft(entry.text);setCategory(entry.category);editor.current?.focus()}
+ function edit(entry){setEditing(entry);setDraft(entry.text);setCategory(entry.category);editor.current?.focus()}
  const visible=filterEntries(entries,query,filter);
  return <div className="diary-unlocked">
-  <div className="diary-toolbar"><span className="diary-private"><Lock size={15} aria-hidden="true"/> Encrypted · unlocked</span><div><button type="button" onClick={refresh} disabled={busy}><RefreshCw size={15} aria-hidden="true"/> Refresh</button><button type="button" onClick={()=>{if((!draft.trim()&&!checkInDirty||window.confirm('Lock the journal and discard your unsaved draft?')))lockDiary()}}><Lock size={15} aria-hidden="true"/> Lock</button></div></div>
-  <div className="diary-feedback-launch-panel">
-   <button className="diary-check-in-launch" type="button" onClick={()=>{setCheckInStatus('');setCheckInOpen(true)}}>{checkInDirty?'Resume feedback for Cameron':'Feedback for Cameron'}</button>
-   {checkInDirty&&<small className="diary-check-in-resume">Unfinished feedback. Open it to add it to your journal draft or clear it.</small>}
-   <p>Understanding Each Other · Guided relationship feedback</p>
-  </div>
+  <div className="diary-toolbar"><span className="diary-private"><Lock size={15} aria-hidden="true"/> Encrypted · unlocked</span><div><button type="button" onClick={refresh} disabled={busy}><RefreshCw size={15} aria-hidden="true"/> Refresh</button><button type="button" onClick={()=>{if((!draft.trim()||window.confirm('Lock the journal and discard your unsaved draft?')))lockDiary()}}><Lock size={15} aria-hidden="true"/> Lock</button></div></div>
   <form className="diary-editor" onSubmit={save}>
    <div className="diary-editor-heading"><h3>{editing?'Edit entry':'A moment to yourself'}</h3><label>Topic <select value={category} onChange={e=>setCategory(e.target.value)} disabled={busy}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label></div>
    {editing&&<small>Original entry: {formatDiaryTime(editing)}</small>}
 
-   <dialog className="diary-feedback-dialog" ref={checkInDialog} aria-label="Feedback for Cameron" onCancel={e=>{e.preventDefault();setCheckInOpen(false)}} onClose={()=>setCheckInOpen(false)}>
-    <header className="diary-feedback-heading"><div><h2>Feedback for Cameron</h2><small>Private draft · not sent</small></div><button type="button" onClick={()=>setCheckInOpen(false)}>Close</button></header>
-    <div className="diary-feedback-body">
-     <p className="diary-feedback-source">Inspired by Understanding Each Other, “Start With The Actual Problem.” Name what happened, how it affected you, and one reasonable request.</p>
-     <div className="diary-check-in-fields">{CHECK_IN_FIELDS.map(([key,label,placeholder])=><label key={key}>{label}<textarea value={checkIn[key]} onChange={e=>{setCheckIn(old=>({...old,[key]:e.target.value}));setCheckInStatus('')}} rows={key==='share'?7:3} maxLength={key==='share'?3000:1400} placeholder={placeholder} disabled={busy}/></label>)}</div>
-     <div className="diary-check-in-actions"><button type="button" onClick={copyFeedback} disabled={busy||!checkIn.share.trim()}>Copy message</button><button type="button" disabled={busy||!checkInDirty} onClick={()=>{if(window.confirm('Clear your unfinished feedback?')){setCheckIn(blankCheckIn());setCheckInStatus('')}}}>Clear responses</button></div>
-     <p className="diary-feedback-source">Only your message is copied; the other responses remain private. Nothing is sent automatically.</p>
-     {checkInStatus&&<p role="status" className="diary-feedback">{checkInStatus}</p>}
-    </div>
-    <div className="diary-feedback-footer"><button className="diary-save" type="button" onClick={addCheckIn} disabled={busy||!checkInDirty}>Add feedback to private journal draft</button></div>
-   </dialog>
    <label htmlFor="diary-note" className="diary-visually-hidden">Your thoughts</label>
    <textarea id="diary-note" ref={editor} value={draft} onChange={e=>setDraft(e.target.value)} maxLength={MAX_NOTE} placeholder="What's on your mind?" rows={5} disabled={busy} required/>
-   <div className="diary-editor-actions"><small>{draft.length.toLocaleString()} / {MAX_NOTE.toLocaleString()}</small><div>{editing&&<button type="button" onClick={cancel} disabled={busy}>Cancel</button>}<button className="diary-save" type="submit" disabled={busy||!draft.trim()||checkInDirty}><Plus size={16} aria-hidden="true"/>{busy?'Saving…':editing?'Save changes':'Save entry'}</button></div></div>
+   <div className="diary-editor-actions"><small>{draft.length.toLocaleString()} / {MAX_NOTE.toLocaleString()}</small><div>{editing&&<button type="button" onClick={cancel} disabled={busy}>Cancel</button>}<button className="diary-save" type="submit" disabled={busy||!draft.trim()}><Plus size={16} aria-hidden="true"/>{busy?'Saving…':editing?'Save changes':'Save entry'}</button></div></div>
   </form>
   <div className="diary-timeline-heading"><h3>Past entries</h3><small>{entries.length} {entries.length===1?'entry':'entries'}</small></div>
   <div className="diary-filters"><label><Search size={16} aria-hidden="true"/><input type="search" aria-label="Search journal entries" placeholder="Find a thought…" value={query} onChange={e=>setQuery(e.target.value)}/></label><select aria-label="Filter journal topic" value={filter} onChange={e=>setFilter(e.target.value)}><option>All</option>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
@@ -204,15 +161,32 @@ function Diary(){
   {!owner?<div className="diary-gate"><LockKeyhole size={22} aria-hidden="true"/><h3>Your thoughts, just for you.</h3><p>Sign in to write, revisit, and copy private journal entries with their timestamps.</p><button type="button" onClick={()=>signIn(false,{returnToTab:true})}><GoogleMark/>Continue with Google</button></div>:session.context?.owner===owner?<DiaryUnlocked key={owner} context={session.context} entries={session.entries}/>:<DiaryGate key={owner} owner={owner}/>}
  </section>
 }
-export default function Wellbeing({saved,onSave}){
+
+function CheckInLaunch({openDesk}){
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ const [open,setOpen]=useState(false),[started,setStarted]=useState(false);
+ const dialog=useRef(null);
+ const owner=auth.state==='signed-in'?auth.user?.id:null;
+ useEffect(()=>{const el=dialog.current;if(!el)return;if(open&&owner&&!el.open)el.showModal();else if((!open||!owner)&&el.open)el.close()},[open,owner]);
+ useEffect(()=>{setOpen(false);setStarted(false)},[owner]);
+ return <div className="diary-feedback-launch-panel">
+  <button className="diary-check-in-launch" type="button" onClick={()=>{if(owner){setStarted(true);setOpen(true)}else signIn(false,{returnToTab:true})}}>Emotional Check-In · For Cameron</button>
+  <p>Same check-in as Understanding Each Other. Copy and share only when you choose.</p>
+  {owner&&<dialog className="diary-feedback-dialog" ref={dialog} aria-label="Emotional Check-In for Cameron" onCancel={e=>{e.preventDefault();setOpen(false)}} onClose={()=>setOpen(false)}>
+   <header className="diary-feedback-heading"><div><h2>Emotional Check-In</h2><small>For Cameron · Private until shared</small></div><button type="button" onClick={()=>setOpen(false)}>Close</button></header>
+   <div className="diary-feedback-body">{started&&<QuickCheckIn key={owner} openDesk={()=>{setOpen(false);openDesk?.()}}/>}</div>
+  </dialog>}
+ </div>
+}
+export default function Wellbeing({saved,onSave,openDesk}){
  const [tab,setTab]=useState('Diary');
  return <section className="wellbeing"><header className="wellbeing-heading"><h2>Wellbeing</h2><p>A quiet place for reflection and everyday care.</p></header>
   <nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
-  {tab==='Diary'?<Diary/>:<ADHD saved={saved} onSave={onSave}/>}
+  {tab==='Diary'?<><CheckInLaunch openDesk={openDesk}/><Diary/></>:<ADHD saved={saved} onSave={onSave}/>}
  </section>
 }
 export function DiaryDesk({openWellbeing}){
  const [open,setOpen]=useState(false);
- return <details className="diary-desk panel" onToggle={e=>setOpen(e.currentTarget.open)}><summary><BookOpen size={17} aria-hidden="true"/> Private Journal</summary>{open&&<><button className="diary-open-wellbeing" type="button" onClick={openWellbeing}>Open Wellbeing</button><Diary/></>}</details>
+ return <details className="diary-desk panel" onToggle={e=>setOpen(e.currentTarget.open)}><summary><BookOpen size={17} aria-hidden="true"/> Private Journal</summary>{open&&<><button className="diary-open-wellbeing" type="button" onClick={openWellbeing}>Open Wellbeing</button><CheckInLaunch/><Diary/></>}</details>
 }
 
