@@ -22,15 +22,6 @@
     ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
-        "author": "Jon Swartz",
-        "published": "2026-12-25T14:00:00+00:00",
-        "source": "Security Boulevard",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Best of 2026: AI Agents Present ‘Insider Threat’ as Rogue Behaviors Bypass Cyber Defenses: Study",
-        "url": "https://securityboulevard.com/2026/12/best-of-2026-ai-agents-present-insider-threat-as-rogue-behaviors-bypass-cyber-defenses-study/"
-      },
-      {
         "author": "",
         "published": "2026-12-24T00:32:02+00:00",
         "source": "CSO",
@@ -38,6 +29,15 @@
         "subtitle": "",
         "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
         "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
+      },
+      {
+        "author": "Latent.Space",
+        "published": "2026-12-15T21:51:03+00:00",
+        "source": "Latent Space",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+        "url": "https://latent.space/p/harbor/"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -138,12 +138,12 @@
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
       {
         "author": "",
-        "published": "2026-12-24T15:23:47+00:00",
+        "published": "2026-12-22T00:33:35+00:00",
         "source": "CSO",
         "subject": "AI and cyber defense",
         "subtitle": "",
-        "title": "Attackers ‘sacrificing stealth for speed’ by using noisy ARTEX in AI-powered attacks",
-        "url": "https://www.csoonline.com/article/4265172/attackers-sacrificing-stealth-for-speed-by-using-noisy-artex-in-ai-powered-attacks.html"
+        "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
+        "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
       },
       {
         "author": "Ron Pessner",
@@ -164,17 +164,6 @@
         "subtitle": "",
         "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
         "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
-      }
-    ],
-    "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling": [
-      {
-        "author": "ash ponders",
-        "published": "2026-12-23T14:41:02+00:00",
-        "source": "404 Media",
-        "subject": "Data centers",
-        "subtitle": "In photos and video: Arizona's Willcox Playa and migrating Sandhill cranes are at the center of a controversy surrounding the newest proposed SpaceX data center project.",
-        "title": "This Is Where Elon Musk Wants To Put the Next SpaceX Data Center",
-        "url": "https://www.404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3/"
       }
     ],
     "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html": [
@@ -265,6 +254,26 @@
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
       }
     ],
+    "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/": [
+      {
+        "author": "",
+        "published": "2026-12-24T15:23:47+00:00",
+        "source": "CSO",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "Attackers ‘sacrificing stealth for speed’ by using noisy ARTEX in AI-powered attacks",
+        "url": "https://www.csoonline.com/article/4265172/attackers-sacrificing-stealth-for-speed-by-using-noisy-artex-in-ai-powered-attacks.html"
+      },
+      {
+        "author": "Ron Pessner",
+        "published": "2026-12-22T02:00:00+00:00",
+        "source": "Microsoft Security Blog",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+      }
+    ],
     "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
       {
         "author": "Holly Yu Tung Chen",
@@ -290,23 +299,23 @@
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm": [
       {
         "author": "BankUnderground",
-        "published": "2026-11-26T09:00:00+00:00",
+        "published": "2026-12-18T09:00:00+00:00",
         "source": "Bank Underground",
         "subject": "Monetary policy transmission",
         "subtitle": "",
-        "title": "Beyond banks: what non-banks do (and don’t do) to monetary policy",
-        "url": "https://bankunderground.co.uk/2026/11/26/beyond-banks-what-non-banks-do-and-dont-do-to-monetary-policy/"
+        "title": "US monetary shocks and persistent losses",
+        "url": "https://bankunderground.co.uk/2026/12/18/us-monetary-shocks-and-persistent-losses/"
       }
     ],
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm": [
       {
         "author": "BankUnderground",
-        "published": "2026-11-26T09:00:00+00:00",
+        "published": "2026-12-18T09:00:00+00:00",
         "source": "Bank Underground",
         "subject": "Monetary policy transmission",
         "subtitle": "",
-        "title": "Beyond banks: what non-banks do (and don’t do) to monetary policy",
-        "url": "https://bankunderground.co.uk/2026/11/26/beyond-banks-what-non-banks-do-and-dont-do-to-monetary-policy/"
+        "title": "US monetary shocks and persistent losses",
+        "url": "https://bankunderground.co.uk/2026/12/18/us-monetary-shocks-and-persistent-losses/"
       }
     ],
     "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/": [

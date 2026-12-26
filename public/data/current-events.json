@@ -1,17 +1,7 @@
 {
   "status": "collected",
-  "updated": "2026-12-26T07:05:38.825862+00:00",
+  "updated": "2026-12-26T17:58:10.519635+00:00",
   "stories": [
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Houthis and Yemen government trade blame after strike kills 17",
-      "summary": "The Houthis say Saudi aircraft bombed a camp of civilians, but the government says a Houthi ballistic missile hit the area.",
-      "source": "BBC",
-      "published": "2026-12-22T17:11:51+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
-      "responses": []
-    },
     {
       "region": "United States",
       "kind": "disaster",
@@ -25,21 +15,23 @@
     {
       "region": "Europe",
       "kind": "diplomacy",
-      "title": "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor",
-      "summary": "At least 11 people were reported injured, and water supply cut to the entire eastern part of Ukraine's capital.",
+      "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
+      "summary": "His warning comes after one person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odesa.",
       "source": "BBC",
-      "published": "2026-12-26T04:59:12+00:00",
+      "published": "2026-12-26T13:05:14+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYX2oxVkZEUmxVMjZGc0E3SW5FOWtRVndGRWxqZ0JDSG1mWjZOYlNPVFRnUTJ1UldxV2huMlBfR0EtOHBBSnlrclc1SnFObnM3c3diYmJnbU1RN0E?oc=5",
-          "source": "BBC",
-          "published": "2026-12-25T13:03:48+00:00"
-        }
-      ]
+      "responses": []
+    },
+    {
+      "region": "Africa",
+      "kind": "disaster",
+      "title": "DR Congo floods kill at least 115 in Kinshasa",
+      "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
+      "source": "BBC",
+      "published": "2026-12-24T23:14:26+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "responses": []
     }
   ],
-  "attemptedAt": "2026-12-26T07:05:38.825862+00:00"
+  "attemptedAt": "2026-12-26T17:58:10.519635+00:00"
 }

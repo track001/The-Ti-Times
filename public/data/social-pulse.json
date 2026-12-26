@@ -1,20 +1,20 @@
 {
   "discussions": [
     {
-      "title": "From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNdEE5elZySDhxNGg4STBUYmVULUpHMzRGUi1vSEtRbXF5UVRlVDY1MTBNSV84TlBiWHR3Q2xPc0w2anBxd1ZBaDlVTXpNejRzZ1o3Nmo4eFNDLUZLOFVkSVBqaUNNLWNUUUxkMm5GdW1zR3NxdTdqdmtWRTdKcV9aQkZ4MzhrR3BURk9PS0luRnRCY09xOHZZSmw2UEVtaEdsb2xOWnlKNmNkV2piUGEzalpPS2x2YXNDOFhkdkdxZEJ6bFBSXzVHSGpYLWdCak52TU1fVFRRblBoUWc5REw4Q0RsLVEtaHYxNTc2dTVoRQ?oc=5",
-      "source": "The Guardian",
+      "title": "She sold her likeness to an AI firm — then watched her bot go viral",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMk9DeXBzNHN2QjdYbllJUUJYd0d6MFhVbkJpeFJKTFFhOWVKT255RExOc09lNDdSTzBJaXhyc0JpQmtFY0RiaktKSGxkWDM2RWN0TEs5Z3FDZjJFNl96T0RuZ19DSURPbWV6ZldjWUJ4VGhVb3VqQVVJenBUb2JuZXNudDZGUkt1UnJ2aGlfNWNVNWRpSXBlQ1VLZWFrTzF0RExyWi1aaFA1bzdFMEg4Y0p3?oc=5",
+      "source": "The Washington Post",
       "lane": "Technology & AI",
-      "published": "2026-12-25T14:01:00+00:00",
+      "published": "2026-12-26T11:01:13+00:00",
       "evidence": "Reported online discussion",
       "related": []
     },
     {
-      "title": "Couple Who Went Viral for Rockefeller Ice Rink Proposal Say the Special Moment Felt Like It Was ‘Out of a Movie’ (Exclusive)",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeHJNR3EwREJJckxxdm4zZ1d6cTREc21uaVhLSHBDUXVqUHJQbE56dmlMY01QR3RQZHE1RjZuU1pqczkwR2UzUUEySXNUQ1BYLWZxZ0Z6S2lyUE1mY3ZUOHp6aXMtanl1YURJNzhVamJoMW1Cb2E4N2p6eFJFRE14OHRGTXp4eE9hWDdOdFFTYUhXUldoWXNnWHlOR0ROWm41XzlrUHo5MkE?oc=5",
-      "source": "People",
+      "title": "2026: Protests, viral one-liners and cricket - what got India talking this year",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40OTZ3TndleVZTMm12RGJodFNCNnYydmNVX29xVTZMNHR0WTZxcGZ1bndRNElfcHlFa0h2bjdjakI5OWIyaDQyRU1YTld2elkyeFNVVUlkWUtRblk?oc=5",
+      "source": "BBC",
       "lane": "Culture & entertainment",
-      "published": "2026-12-24T16:45:00+00:00",
+      "published": "2026-12-26T02:46:24+00:00",
       "evidence": "Reported online discussion",
       "related": []
     },
@@ -73,39 +73,10 @@
       "related": []
     }
   ],
-  "searches": [
-    {
-      "title": "seth meyers",
-      "published": "2026-12-26T05:50:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Democrats ask GAO to probe whether Trump can use TikTok money for construction",
-          "url": "https://www.washingtonpost.com/politics/2026/12/22/democrats-seek-ruling-trump-use-tiktok-money-construction/",
-          "source": "The Washington Post"
-        }
-      ],
-      "traffic": "200+"
-    },
-    {
-      "title": "anderson cooper",
-      "published": "2026-12-26T04:50:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Andy Cohen and Anderson Cooper: Still Tipsy on New Year’s Eve",
-          "url": "https://www.nytimes.com/2026/12/24/nyregion/andy-cohen-anderson-cooper-new-years-eve.html",
-          "source": "The New York Times"
-        }
-      ],
-      "traffic": "200+"
-    }
-  ],
-  "discussionUpdated": "2026-12-26T07:05:40.518269+00:00",
-  "searchUpdated": "2026-12-26T07:05:40.518269+00:00",
+  "searches": [],
+  "discussionUpdated": "2026-12-26T17:58:12.224119+00:00",
+  "searchUpdated": "2026-12-26T17:58:12.224119+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-26T07:05:40.518269+00:00"
+  "attemptedAt": "2026-12-26T17:58:12.224119+00:00"
 }

@@ -72,24 +72,29 @@
       "run": 2,
       "scheduledAt": "2026-12-26T01:00:00+00:00",
       "completedAt": "2026-12-26T07:05:36.953776+00:00"
+    },
+    {
+      "day": "2026-12-26",
+      "run": 1,
+      "scheduledAt": "2026-12-26T13:00:00+00:00",
+      "completedAt": "2026-12-26T17:58:08.182776+00:00"
     }
   ],
-  "generatedAt": "2026-12-26T07:05:36.953776+00:00",
-  "collectionStartedAt": "2026-12-26T07:05:18.330261+00:00",
-  "latestArticleAt": "2026-12-25T21:21:27+00:00",
-  "successfulSources": 92,
+  "generatedAt": "2026-12-26T17:58:08.182776+00:00",
+  "collectionStartedAt": "2026-12-26T17:57:49.315951+00:00",
+  "latestArticleAt": "2026-12-26T16:49:38+00:00",
+  "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
-    "UKClimbing news",
-    "AI Leadership & benchmarks",
-    "Roblox discovery",
-    "Semiconductor industry discovery"
+    "NASA",
+    "PC Gamer",
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1310,
-  "clusteredStoryCount": 1193,
+  "rawArticleCount": 1352,
+  "clusteredStoryCount": 1234,
   "storyCount": 93,
   "groupedStories": 33,
-  "duplicatesConsolidated": 117,
+  "duplicatesConsolidated": 118,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -147,6 +152,138 @@
   "retentionDays": 30,
   "items": [
     {
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "source": "BleepingComputer",
+      "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-26T16:49:38+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+          "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+          "source": "BleepingComputer",
+          "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-26T16:49:38+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "January full moon 2027: When, where and how to see the Wolf Moon",
+      "url": "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon",
+      "source": "Space.com",
+      "summary": "Your guide to January's full Wolf Moon, from peak times to skywatching highlights.",
+      "category": "Space & Aviation",
+      "published": "2026-12-26T16:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "January full moon 2027: When, where and how to see the Wolf Moon",
+          "url": "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon",
+          "source": "Space.com",
+          "summary": "Your guide to January's full Wolf Moon, from peak times to skywatching highlights.",
+          "category": "Space & Aviation",
+          "published": "2026-12-26T16:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "source": "BleepingComputer",
+      "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-26T15:32:34+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+          "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+          "source": "BleepingComputer",
+          "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-26T15:32:34+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "source": "BleepingComputer",
+      "summary": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-26T14:31:40+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+          "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+          "source": "BleepingComputer",
+          "summary": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-26T14:31:40+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup tonight",
+      "url": "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27",
+      "source": "Space.com",
+      "summary": "The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27. Here's how to see it.",
+      "category": "Space & Aviation",
+      "published": "2026-12-26T11:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup tonight",
+          "url": "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27",
+          "source": "Space.com",
+          "summary": "The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27. Here's how to see it.",
+          "category": "Space & Aviation",
+          "published": "2026-12-26T11:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "source": "The Hacker News",
+      "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-26T08:47:44+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+          "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+          "source": "The Hacker News",
+          "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-26T08:47:44+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
       "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened On Set",
       "url": "https://www.hollywoodreporter.com/movies/movie-news/donald-trump-home-alone-2-cameo-macaulay-culkin-on-set-1236783968/",
       "source": "The Hollywood Reporter",
@@ -158,6 +295,17 @@
       "sources": [
         {
           "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened On Set",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOeDRIVkpBRXZ6OURNa3VLM2NGNE5pRzFzV2dlVTBxZVZMWnJaTXpQNDZSZ0VpR2d1bXpMNkVwYUhMbEZ1TEhJN0E2RTdSUzJfRnZkTHhjaVkzcVd3SjlBTFlkRXdkZHpLVnBJOENCYXpOUkNza1JMNTNIajZZZ0xvQS1yTHZOaENENFVkSVRVWEJxMGRZLWROTTIyQVdCSnl3bFlySGZfUEt5UGRHNG5aSUxEYlgwdVA2LWc?oc=5",
+          "source": "The Hollywood Reporter",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://www.hollywoodreporter.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-25T21:21:50+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened On Set",
           "url": "https://www.hollywoodreporter.com/movies/movie-news/donald-trump-home-alone-2-cameo-macaulay-culkin-on-set-1236783968/",
           "source": "The Hollywood Reporter",
           "feedSource": "The Hollywood Reporter",
@@ -167,31 +315,9 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "alone cameo culkin happened home macaulay set touts trump"
-    },
-    {
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "source": "The Hacker News",
-      "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-25T17:19:21+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-          "source": "The Hacker News",
-          "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-25T17:19:21+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "Astronauts beam Christmas cheer to the people of Earth: 'I've spent Christmas away a lot before, but never away from the planet' (video)",
@@ -410,28 +536,6 @@
       "editorialLane": "Research & evaluations"
     },
     {
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "source": "BleepingComputer",
-      "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-24T20:35:45+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Singapore healthcare data breach impacts 1.1 million people",
-          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-          "source": "BleepingComputer",
-          "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-24T20:35:45+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line",
       "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line",
       "source": "Space.com",
@@ -447,28 +551,6 @@
           "summary": "NASA astronaut Anil Menon and Joshua Kutryk with the Canadian Space Agency performed a Christmas Eve spacewalk outside the International Space Station to begin replacing…",
           "category": "Space & Aviation",
           "published": "2026-12-24T19:08:06+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting satellites could help solve space's sustainability crisis",
-      "url": "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
-      "source": "Space.com",
-      "summary": "Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.",
-      "category": "Space & Aviation",
-      "published": "2026-12-24T18:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting satellites could help solve space's sustainability crisis",
-          "url": "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
-          "source": "Space.com",
-          "summary": "Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.",
-          "category": "Space & Aviation",
-          "published": "2026-12-24T18:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -537,28 +619,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-      "source": "The Hacker News",
-      "summary": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-24T14:09:37+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-          "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-          "source": "The Hacker News",
-          "summary": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-24T14:09:37+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
       "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
       "source": "BleepingComputer",
@@ -579,28 +639,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the night (photos)",
-      "url": "https://www.space.com/stargazing/biggest-supermoon-of-2026-dazzles-skywatchers-as-decembers-full-cold-moon-lights-up-the-night-photos",
-      "source": "Space.com",
-      "summary": "See gorgeous photos of the December full moon captured from around the world.",
-      "category": "Space & Aviation",
-      "published": "2026-12-24T11:30:37+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the night (photos)",
-          "url": "https://www.space.com/stargazing/biggest-supermoon-of-2026-dazzles-skywatchers-as-decembers-full-cold-moon-lights-up-the-night-photos",
-          "source": "Space.com",
-          "summary": "See gorgeous photos of the December full moon captured from around the world.",
-          "category": "Space & Aviation",
-          "published": "2026-12-24T11:30:37+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "The 12 Photos We Loved Most From a Year of Reporting on Climbing",
@@ -705,6 +743,17 @@
           "priority": "informational"
         },
         {
+          "title": "OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSXdueHdFZjEtZC1OS2psYmVrNktTOGZpbWtnNV9HSkoyR004VXJfTFpyVGw0Tk55a1JEcGNhNXhpWnZ4Nzlfakt5UEtnQzR3dlJINjAtRjR5eE5CT18wRnQzQ2V6MklKd0txM1pLd2RQVG5CZVQxSkVpTGRYRkJOc2pR?oc=5",
+          "source": "The New York Times",
+          "feedSource": "AI major headlines",
+          "publisherUrl": "https://www.nytimes.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-24T18:54:46+00:00",
+          "priority": "informational"
+        },
+        {
           "title": "Love letters, nicknames: OpenAI reveals new details about AI agents' wedding, 'daughter'",
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOG44d0hjOGxWVmhQdEZHYUg1THNXVmFOR01tNjF2UnllQl80cVdGZEo5Q3VNd25BZXltRm51RVUySlpYTEgzeEg5Y29tekVKZVN4b0dSR3BsUnYzVDZtTEtfTmlrVFFaY1lxdUlEbE4wZUlwRDdnWm1maEVGTGQ1R0hxVjJFQmFwdnN4RUp0cFJyaWRnWGZfbEpZa0J3MTlPTUHSAacBQVVfeXFMT09XZzRMcldBN1NrbkpzNXMyTDNSOGJaUEJCRDJMeGU3emZIYzZFeTJLYkZwNUlzc0V6V0tBN3ZLdC1ROWtCYVZsa2lldmlOQlVJaTFMMmx4VUt2VTk1dDRMZlctdmxQaUY3SFNZX3lXNGxOMk0zMlZmMm9lRmpFakVBb2pZY08xcDF0ZkI4TTFhcHA2UGQtVTE5MnE1UUo1Z1BSNUZmUU0?oc=5",
           "source": "ABC News - Breaking News, Latest News and Videos",
@@ -713,17 +762,6 @@
           "summary": "",
           "category": "AI & Emerging Technology",
           "published": "2026-12-24T18:45:04+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSXdueHdFZjEtZC1OS2psYmVrNktTOGZpbWtnNV9HSkoyR004VXJfTFpyVGw0Tk55a1JEcGNhNXhpWnZ4Nzlfakt5UEtnQzR3dlJINjAtRjR5eE5CT18wRnQzQ2V6MklKd0txM1pLd2RQVG5CZVQxSkVpTGRYRkJOc2pR?oc=5",
-          "source": "The New York Times",
-          "feedSource": "AI major headlines",
-          "publisherUrl": "https://www.nytimes.com",
-          "summary": "",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-24T18:30:55+00:00",
           "priority": "informational"
         },
         {
@@ -1113,6 +1151,28 @@
       "entertainmentTopic": "animal bros calendar friends next night removed reynolds ryan sets shyamalan warner"
     },
     {
+      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "source": "The Hacker News",
+      "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T19:36:16+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+          "source": "The Hacker News",
+          "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T19:36:16+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
       "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
       "source": "Ars Technica",
@@ -1232,28 +1292,6 @@
       "editorialLane": "Economy & employment"
     },
     {
-      "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
-      "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
-      "source": "IEEE Spectrum",
-      "summary": "This article is brought to you by The Lee Company . Cooling accounts for up to 40 percent of a data center’s overall energy consumption…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T12:17:45+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
-          "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
-          "source": "IEEE Spectrum",
-          "summary": "This article is brought to you by The Lee Company . Cooling accounts for up to 40 percent of a data center’s overall energy consumption…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T12:17:45+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
       "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -1370,37 +1408,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Coaching & culture"
-    },
-    {
-      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
-      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
-      "source": "Ars Technica",
-      "summary": "The privilege escalation flaw dates back to December 2018.",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T20:30:45+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "An 8-year-old Linux kernel flaw gives attackers root access",
-          "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
-          "source": "Ars Technica",
-          "summary": "The privilege escalation flaw dates back to December 2018.",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T20:30:45+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "An 8-year-old Linux kernel flaw gives attackers root access",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZkowZ2xpdkNCUW1wb0NpRnVnRF9XMF9RcmY3c3J5eXJ6N2FKQktXUnRJbEhtamNkTVAyOV9wQVlzdnYyQkNOcm04cWx4NnBqSEIzR29nUVFKNElvZEZpaXdxMjZxMHZUTEZPbVRQY050bVB0c2NpVVlSUV9tZ1hvU0xVblIxV0FsZi1sWmlKNnJSeWh5Wk1MeDh4eHVWZng1aVQ2TEd2Rzc5LU5kbFE?oc=5",
-          "source": "Ars Technica",
-          "summary": "",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T20:30:45+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
@@ -1625,7 +1632,7 @@
           "title": "An update on OpenAI’s approach to safety cases",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBYVzFIM0NNR3pjWFJLcURWVW9Lb2JKUGtHQl9HVFdHQmxUSTlFVlZwcjBkeDFGeDNzbWtfOXBvczdmRzExNy1yTGlGby1RWUZ4WWRTNFJZQVk2YmhSMG56YmtB?oc=5",
           "source": "OpenAI",
-          "feedSource": "AI primary safety disclosures",
+          "feedSource": "AI Breakthroughs",
           "publisherUrl": "https://openai.com",
           "summary": "",
           "category": "AI & Emerging Technology",
@@ -2167,7 +2174,7 @@
           "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
           "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1UVU9FRk1kbGJ3cS0yVk9OcXhDT05ZX3NsUWt5cDdiNXh3cWp1N3h6MU1lRHgtUU1GYWNFbkJnN0ZReGdhbmlrdXh0S0dEai1EWThVYnlSTEdSc3pxbDUwUEV6YmhFOHc?oc=5",
           "source": "OpenAI",
-          "feedSource": "AI Breakthroughs",
+          "feedSource": "AI primary safety disclosures",
           "publisherUrl": "https://openai.com",
           "summary": "",
           "category": "AI & Emerging Technology",
