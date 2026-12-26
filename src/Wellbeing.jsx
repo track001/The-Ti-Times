@@ -163,11 +163,15 @@ function DiaryUnlocked({context,entries}){
  const visible=filterEntries(entries,query,filter);
  return <div className="diary-unlocked">
   <div className="diary-toolbar"><span className="diary-private"><Lock size={15} aria-hidden="true"/> Encrypted · unlocked</span><div><button type="button" onClick={refresh} disabled={busy}><RefreshCw size={15} aria-hidden="true"/> Refresh</button><button type="button" onClick={()=>{if((!draft.trim()&&!checkInDirty||window.confirm('Lock the journal and discard your unsaved draft?')))lockDiary()}}><Lock size={15} aria-hidden="true"/> Lock</button></div></div>
+  <div className="diary-feedback-launch-panel">
+   <button className="diary-check-in-launch" type="button" onClick={()=>{setCheckInStatus('');setCheckInOpen(true)}}>{checkInDirty?'Resume feedback for Cameron':'Feedback for Cameron'}</button>
+   {checkInDirty&&<small className="diary-check-in-resume">Unfinished feedback. Open it to add it to your journal draft or clear it.</small>}
+   <p>Understanding Each Other · Guided relationship feedback</p>
+  </div>
   <form className="diary-editor" onSubmit={save}>
    <div className="diary-editor-heading"><h3>{editing?'Edit entry':'A moment to yourself'}</h3><label>Topic <select value={category} onChange={e=>setCategory(e.target.value)} disabled={busy}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label></div>
    {editing&&<small>Original entry: {formatDiaryTime(editing)}</small>}
-   <button className="diary-check-in-launch" type="button" onClick={()=>{setCheckInStatus('');setCheckInOpen(true)}}>{checkInDirty?'Resume feedback for Cameron':'Feedback for Cameron'}</button>
-   {checkInDirty&&<small className="diary-check-in-resume">Unfinished feedback. Open it to add it to your journal draft or clear it.</small>}
+
    <dialog className="diary-feedback-dialog" ref={checkInDialog} aria-label="Feedback for Cameron" onCancel={e=>{e.preventDefault();setCheckInOpen(false)}} onClose={()=>setCheckInOpen(false)}>
     <header className="diary-feedback-heading"><div><h2>Feedback for Cameron</h2><small>Private draft · not sent</small></div><button type="button" onClick={()=>setCheckInOpen(false)}>Close</button></header>
     <div className="diary-feedback-body">
