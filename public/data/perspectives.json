@@ -104,17 +104,6 @@
         "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
       }
     ],
-    "https://openai.com/index/chatgpt-financial-services-updates": [
-      {
-        "author": "Alberto Romero",
-        "published": "2026-12-15T17:47:02+00:00",
-        "source": "The Algorithmic Bridge",
-        "subject": "ChatGPT",
-        "subtitle": "The diminishing returns of intelligence",
-        "title": "Why Making ChatGPT 1,000x Smarter Won’t Solve OpenAI’s Problems",
-        "url": "https://www.thealgorithmicbridge.com/p/why-making-chatgpt-1000x-smarter"
-      }
-    ],
     "https://openai.com/index/human-oversight-of-ai-research": [
       {
         "author": "",
@@ -138,12 +127,12 @@
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
       {
         "author": "",
-        "published": "2026-12-22T00:33:35+00:00",
+        "published": "2026-12-24T15:23:47+00:00",
         "source": "CSO",
         "subject": "AI and cyber defense",
         "subtitle": "",
-        "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
-        "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
+        "title": "Attackers ‘sacrificing stealth for speed’ by using noisy ARTEX in AI-powered attacks",
+        "url": "https://www.csoonline.com/article/4265172/attackers-sacrificing-stealth-for-speed-by-using-noisy-artex-in-ai-powered-attacks.html"
       },
       {
         "author": "Ron Pessner",
@@ -164,6 +153,26 @@
         "subtitle": "",
         "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
         "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
+      }
+    ],
+    "https://spectrum.ieee.org/analog-ai-chips": [
+      {
+        "author": "ash ponders",
+        "published": "2026-12-23T14:41:02+00:00",
+        "source": "404 Media",
+        "subject": "Data centers",
+        "subtitle": "In photos and video: Arizona's Willcox Playa and migrating Sandhill cranes are at the center of a controversy surrounding the newest proposed SpaceX data center project.",
+        "title": "This Is Where Elon Musk Wants To Put the Next SpaceX Data Center",
+        "url": "https://www.404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3/"
+      },
+      {
+        "author": "Latent.Space",
+        "published": "2026-12-17T02:22:56+00:00",
+        "source": "Latent Space",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+        "url": "https://latent.space/p/dyno/"
       }
     ],
     "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html": [
@@ -254,26 +263,6 @@
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
       }
     ],
-    "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/": [
-      {
-        "author": "",
-        "published": "2026-12-24T15:23:47+00:00",
-        "source": "CSO",
-        "subject": "AI and cyber defense",
-        "subtitle": "",
-        "title": "Attackers ‘sacrificing stealth for speed’ by using noisy ARTEX in AI-powered attacks",
-        "url": "https://www.csoonline.com/article/4265172/attackers-sacrificing-stealth-for-speed-by-using-noisy-artex-in-ai-powered-attacks.html"
-      },
-      {
-        "author": "Ron Pessner",
-        "published": "2026-12-22T02:00:00+00:00",
-        "source": "Microsoft Security Blog",
-        "subject": "AI and cyber defense",
-        "subtitle": "",
-        "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
-        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
-      }
-    ],
     "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
       {
         "author": "Holly Yu Tung Chen",
@@ -349,24 +338,15 @@
         "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
       }
     ],
-    "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line": [
+    "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today": [
       {
-        "author": "Marcia Smith",
-        "published": "2026-12-22T23:20:54+00:00",
-        "source": "SpacePolicyOnline",
+        "author": "Eric Berger",
+        "published": "2026-12-14T20:12:41+00:00",
+        "source": "Ars Technica Space",
         "subject": "International Space Station",
-        "subtitle": "",
-        "title": "Sudden ISS Cooling Loop Failure Prompts At Least Two EVAs This Week",
-        "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/"
-      },
-      {
-        "author": "Justin Davenport",
-        "published": "2026-12-22T05:26:53+00:00",
-        "source": "NASASpaceflight",
-        "subject": "International Space Station",
-        "subtitle": "",
-        "title": "International Space Station down to one coolant loop after failure",
-        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+        "subtitle": "Only Vast Space has secured transportation for its mission to the ISS.",
+        "title": "The looming shortage of astronaut transportation is no longer theoretical",
+        "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/"
       }
     ]
   }

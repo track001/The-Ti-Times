@@ -1,6 +1,6 @@
 {
-  "weekend": "2026-12-20",
-  "source": "https://www.boxofficemojo.com/weekend/2026W51/",
+  "weekend": "2026-12-27",
+  "source": "https://www.boxofficemojo.com/weekend/2026W52/",
   "items": [
     {
       "rank": 1,
@@ -9,28 +9,28 @@
     },
     {
       "rank": 2,
+      "title": "Jumanji: Open World",
+      "theaters": 3757
+    },
+    {
+      "rank": 3,
       "title": "Dune: Part Three",
       "theaters": 3602
     },
     {
-      "rank": 3,
-      "title": "The Hunger Games: Sunrise on the Reaping",
-      "theaters": 2857
-    },
-    {
       "rank": 4,
-      "title": "Zero A.D.: The Birth of Christ",
-      "theaters": 2824
+      "title": "Werwulf",
+      "theaters": 2658
     },
     {
       "rank": 5,
-      "title": "Focker In-Law",
-      "theaters": 2566
+      "title": "The Angry Birds Movie 3",
+      "theaters": 3065
     },
     {
       "rank": 6,
-      "title": "Hexed",
-      "theaters": 2300
+      "title": "Mr. Irrelevant",
+      "theaters": 2515
     }
   ]
 }

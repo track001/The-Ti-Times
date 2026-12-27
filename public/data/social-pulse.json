@@ -73,51 +73,23 @@
   ],
   "searches": [
     {
-      "title": "snl tonight host",
-      "published": "2026-12-27T06:40:00+00:00",
+      "title": "palace vs arsenal",
+      "published": "2026-12-27T18:10:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Is ‘SNL’ New Tonight, Dec. 26? What to Know About the Next Episode of Season 52",
-          "url": "https://people.com/is-snl-new-tonight-dec-26-what-to-know-about-the-next-episode-of-season-52-12413849",
-          "source": "People"
+          "title": "Crystal Palace v Arsenal: Premier League – live",
+          "url": "https://www.theguardian.com/football/live/2026/dec/27/crystal-palace-v-arsenal-premier-league-live",
+          "source": "The Guardian"
         }
       ],
-      "traffic": "200+"
-    },
-    {
-      "title": "california lottery",
-      "published": "2026-12-27T06:40:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Lotto ticket bought at gas station worth $25M after Wednesday's drawing",
-          "url": "https://www.mysanantonio.com/news/local/article/california-lottery-winning-ticket-22596951.php",
-          "source": "MySA"
-        }
-      ],
-      "traffic": "100+"
-    },
-    {
-      "title": "shah rukh khan",
-      "published": "2026-12-27T06:30:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Shah Rukh Khan Speaks Out as ‘King’ Loses Sequence Amid Protests, Legal Notices and Indian Politicians’ Attacks",
-          "url": "https://variety.com/2026/film/news/shah-rukh-khan-king-lose-sequence-shorter-runtime-1236984527/",
-          "source": "Variety"
-        }
-      ],
-      "traffic": "2000+"
+      "traffic": "5000+"
     }
   ],
-  "discussionUpdated": "2026-12-27T06:57:10.698187+00:00",
-  "searchUpdated": "2026-12-27T06:57:10.698187+00:00",
+  "discussionUpdated": "2026-12-27T18:25:18.969017+00:00",
+  "searchUpdated": "2026-12-27T18:25:18.969017+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-27T06:57:10.698187+00:00"
+  "attemptedAt": "2026-12-27T18:25:18.969017+00:00"
 }

@@ -3,12 +3,6 @@
   "scheduledRuns": [
     {
       "day": "2026-12-20",
-      "run": 1,
-      "scheduledAt": "2026-12-20T13:00:00+00:00",
-      "completedAt": "2026-12-20T17:39:39.665996+00:00"
-    },
-    {
-      "day": "2026-12-20",
       "run": 2,
       "scheduledAt": "2026-12-21T01:00:00+00:00",
       "completedAt": "2026-12-21T07:01:50.008085+00:00"
@@ -84,23 +78,29 @@
       "run": 2,
       "scheduledAt": "2026-12-27T01:00:00+00:00",
       "completedAt": "2026-12-27T06:57:07.130535+00:00"
+    },
+    {
+      "day": "2026-12-27",
+      "run": 1,
+      "scheduledAt": "2026-12-27T13:00:00+00:00",
+      "completedAt": "2026-12-27T18:25:14.577313+00:00"
     }
   ],
-  "generatedAt": "2026-12-27T06:57:07.130535+00:00",
-  "collectionStartedAt": "2026-12-27T06:56:50.540485+00:00",
-  "latestArticleAt": "2026-12-26T22:28:28+00:00",
+  "generatedAt": "2026-12-27T18:25:14.577313+00:00",
+  "collectionStartedAt": "2026-12-27T18:24:46.576313+00:00",
+  "latestArticleAt": "2026-12-27T16:40:59+00:00",
   "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
-    "Google DeepMind",
     "PC Gamer",
+    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1344,
-  "clusteredStoryCount": 1225,
+  "rawArticleCount": 1343,
+  "clusteredStoryCount": 1235,
   "storyCount": 93,
   "groupedStories": 34,
-  "duplicatesConsolidated": 119,
+  "duplicatesConsolidated": 108,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -158,6 +158,96 @@
   "retentionDays": 30,
   "items": [
     {
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "source": "BleepingComputer",
+      "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-27T16:40:59+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Vodafone data breach exposes banking details of some UK customers",
+          "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+          "source": "BleepingComputer",
+          "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-27T16:40:59+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "source": "BleepingComputer",
+      "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-27T15:37:46+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Rogers warns of data breach impacting internet and TV customers",
+          "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+          "source": "BleepingComputer",
+          "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-27T15:37:46+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source": "Google DeepMind",
+      "feedSource": "Google DeepMind",
+      "summary": "Preventing the use of Gemini for breaking widely used cryptographic schemes",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-27T14:50:31+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "source": "Google DeepMind",
+          "feedSource": "Google DeepMind",
+          "summary": "Preventing the use of Gemini for breaking widely used cryptographic schemes",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-27T14:50:31+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Industry & tools"
+    },
+    {
+      "title": "Watch 2 astronauts take a year-end spacewalk to repair vital ISS cooling system today",
+      "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
+      "source": "Space.com",
+      "summary": "Two astronauts will continue to work on restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
+      "category": "Space & Aviation",
+      "published": "2026-12-27T11:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Watch 2 astronauts take a year-end spacewalk to repair vital ISS cooling system today",
+          "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
+          "source": "Space.com",
+          "summary": "Two astronauts will continue to work on restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
+          "category": "Space & Aviation",
+          "published": "2026-12-27T11:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
       "title": "Jamie Dornan Had Dinner With Robert Pattinson Before ‘Fifty Shades of Grey’ Was Released and Asked Him: ‘Why Didn’t You Just Do It?’",
       "url": "https://variety.com/2026/film/news/jamie-dornan-robert-pattinson-fifty-shades-of-grey-1236984634/",
       "source": "Variety",
@@ -192,28 +282,6 @@
       "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "asked didn dinner dornan fifty grey had him jamie just pattinson released robert shades was"
-    },
-    {
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "source": "BleepingComputer",
-      "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-26T16:49:38+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-          "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-          "source": "BleepingComputer",
-          "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-26T16:49:38+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "January full moon 2027: When, where and how to see the Wolf Moon",
@@ -260,6 +328,28 @@
       "editorialLane": "Vulnerabilities"
     },
     {
+      "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+      "url": "https://spectrum.ieee.org/analog-ai-chips",
+      "source": "IEEE Spectrum",
+      "summary": "In 2027, chipmaker Mythic AI will launch Vanguard , a data-processing device designed for the hefty workloads of large language models. AI accelerators and related…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-26T15:00:02+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+          "url": "https://spectrum.ieee.org/analog-ai-chips",
+          "source": "IEEE Spectrum",
+          "summary": "In 2027, chipmaker Mythic AI will launch Vanguard , a data-processing device designed for the hefty workloads of large language models. AI accelerators and related…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-26T15:00:02+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
       "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
       "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
       "source": "BleepingComputer",
@@ -302,28 +392,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
-      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-      "source": "The Hacker News",
-      "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-26T08:47:44+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
-          "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-          "source": "The Hacker News",
-          "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-26T08:47:44+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened on Set",
@@ -382,28 +450,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "source": "BleepingComputer",
-      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-25T15:21:32+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-          "source": "BleepingComputer",
-          "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-25T15:21:32+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
@@ -576,28 +622,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line",
-      "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line",
-      "source": "Space.com",
-      "summary": "NASA astronaut Anil Menon and Joshua Kutryk with the Canadian Space Agency performed a Christmas Eve spacewalk outside the International Space Station to begin replacing…",
-      "category": "Space & Aviation",
-      "published": "2026-12-24T19:08:06+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line",
-          "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line",
-          "source": "Space.com",
-          "summary": "NASA astronaut Anil Menon and Joshua Kutryk with the Canadian Space Agency performed a Christmas Eve spacewalk outside the International Space Station to begin replacing…",
-          "category": "Space & Aviation",
-          "published": "2026-12-24T19:08:06+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
@@ -1425,30 +1449,6 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates",
-      "source": "OpenAI",
-      "feedSource": "OpenAI",
-      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-22T19:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-          "url": "https://openai.com/index/chatgpt-financial-services-updates",
-          "source": "OpenAI",
-          "feedSource": "OpenAI",
-          "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-22T19:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Industry & tools"
-    },
-    {
       "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
       "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
       "source": "Xbox Wire",
@@ -1769,9 +1769,18 @@
           "category": "DoD · Space & Cyber",
           "published": "2026-12-21T22:36:22+00:00",
           "priority": "informational"
+        },
+        {
+          "title": "Senate leaves Trump’s pick for national cyber director unconfirmed",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPN1NwWHJrY01WaHpSX2hjVWx6UG5tb0NzMXBSWEJZQVo4aF9ZNHNqYUJta3lNbk1wcHd0SXJmZ0N1VW9MS2dOb1BrSmtoaDlTTUZld3BOVGxmN2x4b1pVU0Q0X3pFeTRQLWlfRUIxaWlObUV4a0pNekpDd19XemJmdE9IRFFlRng0WWhEQ1VROC1BczNvN0ZfRHhZRXdXMllxaTZSeURXbGZhQWJQbV8xdThQMHZaQQ?oc=5",
+          "source": "Nextgov/FCW",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-20T18:35:08+00:00",
+          "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 3
     },
     {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
@@ -2021,20 +2030,20 @@
       "sources": [
         {
           "title": "New Utah V15 Has One of the Hardest Moves in the World",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPRHpTYS1MdFZGbDZaNHN3VGd2ZjZGdjZud2tyZ3dPelVGckZhejg0MHdrSFpYdFh6cGVQNWlQWjlYOGpYMWNCcV8zYnZIOGJGejNvSUljb1NfdGJ4cnUxZV9zVFBRWVJBUE5xUUw0S09vdlgzTnBfZUVMSHNXRFlZWHZfZGdnUmM?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-20T09:03:52+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "New Utah V15 Has One of the Hardest Moves in the World",
           "url": "https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/",
           "source": "Gripped outdoor climbing",
           "summary": "Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon The post New Utah V15 Has One of the Hardest…",
           "category": "Climbing",
           "published": "2026-12-19T20:14:10+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "New Utah V15 Has One of the Hardest Moves in the World",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPRHpTYS1MdFZGbDZaNHN3VGd2ZjZGdjZud2tyZ3dPelVGckZhejg0MHdrSFpYdFh6cGVQNWlQWjlYOGpYMWNCcV8zYnZIOGJGejNvSUljb1NfdGJ4cnUxZV9zVFBRWVJBUE5xUUw0S09vdlgzTnBfZUVMSHNXRFlZWHZfZGdnUmM?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-19T08:00:00+00:00",
           "priority": "informational"
         }
       ],
