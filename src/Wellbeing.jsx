@@ -3,7 +3,7 @@ import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {BookOpen,Brain,Lock,LockKeyhole,Plus,Search,Copy,PenLine,Trash2,RefreshCw} from 'lucide-react';
 import ADHD from './ADHD.jsx';
 import QuickCheckIn from './QuickCheckIn.jsx';
-import {subscribeAccount,getAccountSnapshot,signIn,loadDiaryRecords,createDiaryVaultRecord,saveDiaryRecord,deleteDiaryRecord} from './accountStorage.js';
+import {subscribeAccount,getAccountSnapshot,signIn,accountStorage,loadDiaryRecords,createDiaryVaultRecord,saveDiaryRecord,deleteDiaryRecord} from './accountStorage.js';
 import {VAULT_KEY,ENTRY_PREFIX,CATEGORIES,MAX_NOTE,createDiaryVault,unlockDiaryVault,makeEntry,encryptDiaryEntry,decryptDiaryEntry,formatDiaryTime,copyEntryText,filterEntries} from './diaryVault.js';
 import './diary.css';
 
@@ -178,15 +178,47 @@ function CheckInLaunch({openDesk}){
   </dialog>}
  </div>
 }
+
+const READING_KEY='ti-personal-reading-v1';
+function readReading(){try{const v=JSON.parse(accountStorage.getItem(READING_KEY)||'null');return v&&typeof v.url==='string'&&/^https:\/\//.test(v.url)&&Array.isArray(v.highlights)?v:null}catch{return null}}
+const readingLayout={display:'flex',flexWrap:'wrap',gap:8,alignItems:'center'};
+const readingText={width:'100%',boxSizing:'border-box',font:'inherit',padding:12,borderRadius:8,resize:'vertical'};
+function ReadingNotebook({initial,owner}){
+ const [record,setRecord]=useState(initial),[open,setOpen]=useState(false),[draft,setDraft]=useState(initial.text||''),[note,setNote]=useState(''),[quote,setQuote]=useState(''),[selected,setSelected]=useState(null),[busy,setBusy]=useState(false),[status,setStatus]=useState(''),[edit,setEdit]=useState(null);
+ const reader=useRef(null),writing=useRef(false);
+ useEffect(()=>{const capture=()=>{const s=window.getSelection();const el=reader.current;if(!s||s.isCollapsed||!el||!s.rangeCount)return;const r=s.getRangeAt(0);if(!el.contains(r.startContainer)||!el.contains(r.endContainer))return;const before=r.cloneRange();before.selectNodeContents(el);before.setEnd(r.startContainer,r.startOffset);const start=before.toString().length;const text=r.toString();if(text.trim())setSelected({start,end:start+text.length,text})};document.addEventListener('selectionchange',capture);return()=>document.removeEventListener('selectionchange',capture)},[]);
+ async function save(next){if(writing.current||!ownerIs(owner))return false;writing.current=true;setBusy(true);setStatus('Saving…');try{const ok=await accountStorage.setItem(READING_KEY,JSON.stringify(next));if(!ownerIs(owner))return false;if(ok){setRecord(next);setStatus('Saved privately to your account.');return true}setStatus('Unable to save. Your draft is still here; please retry.');return false}finally{writing.current=false;setBusy(false)}}
+ async function importText(){if(draft===record.text)return;if(record.highlights.some(h=>Number.isInteger(h.start))&&!window.confirm('Replace the reader text? Existing highlights will be kept as saved excerpts, but their positions will reset.'))return;const highlights=record.highlights.map(({start,end,...h})=>h);if(await save({...record,text:draft,highlights}))setSelected(null)}
+ async function addHighlight(){if(!selected||!selected.text.trim())return;const h={id:crypto.randomUUID(),...selected,note:'',createdAt:new Date().toISOString()};if(await save({...record,highlights:[...record.highlights,h]})){setSelected(null);window.getSelection()?.removeAllRanges()}}
+ async function addNote(e){e.preventDefault();if(!note.trim()&&!quote.trim())return;const h={id:edit||crypto.randomUUID(),text:quote.trim(),note:note.trim(),createdAt:new Date().toISOString()};const old=record.highlights.find(x=>x.id===edit);const next=old?record.highlights.map(x=>x.id===edit?{...old,note:h.note,...(!Number.isInteger(old.start)?{text:h.text}:{})}:x):[...record.highlights,h];if(await save({...record,highlights:next})){setNote('');setQuote('');setEdit(null)}}
+ const text=record.text||'',positions=[0,text.length];for(const h of record.highlights)if(Number.isInteger(h.start)&&Number.isInteger(h.end)&&h.start>=0&&h.end<=text.length&&h.end>h.start)positions.push(h.start,h.end);
+ const boundaries=[...new Set(positions)].sort((a,b)=>a-b);
+ return <article className="panel" style={{margin:'14px 0',padding:16,border:'1px solid #e6a9b888',borderRadius:14,minWidth:0}} aria-label="Personal reading notebook">
+  <small style={{opacity:.8}}>Personal reading · {record.source}</small><h3 style={{margin:'8px 0'}}>{record.title}</h3>
+  <p style={{margin:'5px 0 12px'}}><strong>{record.sharedBy}</strong> <span>· {record.sharedDate}</span></p>
+  <div style={readingLayout}><a href={record.url} target="_blank" rel="noreferrer">Read the full original article</a><button type="button" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?'Close notebook':'Highlights & notes'} ({record.highlights.length})</button></div>
+  {record.warning&&<p className="muted" style={{fontSize:13}}>{record.warning}</p>}
+  {open&&<div style={{marginTop:16,display:'grid',gap:14,minWidth:0}}>
+   <p className="muted">Read the interactive story on the publisher's site. Copy a passage into your private notebook, or paste text you have permission to use into the reader below. Your notes sync with your account.</p>
+   <details><summary>Paste text into your reader</summary><label style={{display:'block',marginTop:10}}>Article text<textarea style={readingText} rows={7} maxLength={60000} value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Paste text from your own copy here."/></label><button type="button" disabled={busy||draft===text} onClick={importText}>Save reader text</button></details>
+   {text&&<div><h4>Reading view</h4><p className="muted">Select words in the reader, then save a highlight.</p><div ref={reader} style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',lineHeight:1.8,maxHeight:'65vh',overflowY:'auto',padding:14,border:'1px solid #8885',borderRadius:9,userSelect:'text'}}>{boundaries.slice(0,-1).map((a,i)=>{const b=boundaries[i+1],marked=record.highlights.some(h=>Number.isInteger(h.start)&&h.start<=a&&h.end>=b);return marked?<mark key={a} style={{background:'#f6d980',color:'#292519'}}>{text.slice(a,b)}</mark>:<React.Fragment key={a}>{text.slice(a,b)}</React.Fragment>})}</div><button type="button" style={{marginTop:8}} disabled={busy||!selected} onClick={addHighlight}>Save selected highlight</button>{selected&&<p className="muted" style={{overflowWrap:'anywhere'}}>Selected: {selected.text.slice(0,100)}{selected.text.length>100?'…':''}</p>}</div>}
+   <form onSubmit={addNote} style={{display:'grid',gap:8}}><h4>{edit?'Edit annotation':'Add a highlight or note'}</h4><label>Passage (optional)<textarea style={readingText} rows={3} maxLength={6000} value={quote} disabled={busy||!!record.highlights.find(x=>x.id===edit&&Number.isInteger(x.start))} onChange={e=>setQuote(e.target.value)} placeholder="Paste a selected passage"/></label><label>My thoughts<textarea style={readingText} rows={4} maxLength={12000} value={note} disabled={busy} onChange={e=>setNote(e.target.value)} placeholder="What stood out to me?"/></label><div style={readingLayout}><button type="submit" disabled={busy||(!note.trim()&&!quote.trim())}>{edit?'Save changes':'Save annotation'}</button>{edit&&<button type="button" onClick={()=>{setEdit(null);setQuote('');setNote('')}}>Cancel</button>}</div></form>
+   <section aria-label="Saved highlights and notes"><h4>Saved highlights & notes</h4>{!record.highlights.length&&<p className="muted">Nothing saved yet.</p>}{record.highlights.map(h=><div key={h.id} style={{padding:12,border:'1px solid #8885',borderRadius:9,margin:'8px 0',overflowWrap:'anywhere'}}>{h.text&&<p style={{whiteSpace:'pre-wrap'}}><mark style={{background:'#f6d980',color:'#292519'}}>{h.text}</mark></p>}{h.note&&<p style={{whiteSpace:'pre-wrap'}}>{h.note}</p>}<div style={readingLayout}><button type="button" disabled={busy} onClick={()=>{setEdit(h.id);setQuote(h.text||'');setNote(h.note||'')}}>Edit note</button><button type="button" disabled={busy} onClick={async()=>{if(window.confirm('Delete this annotation?')&&await save({...record,highlights:record.highlights.filter(x=>x.id!==h.id)})&&edit===h.id){setEdit(null);setNote('');setQuote('')}}}>Delete</button></div></div>)}</section>
+  </div>}
+  <p role="status" style={{fontSize:13}}>{status}</p>
+ </article>
+}
+function PrivateReading(){const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);const owner=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null;const record=owner?readReading():null;return record?<ReadingNotebook key={owner} initial={record} owner={owner}/>:null}
+
 export default function Wellbeing({saved,onSave,openDesk}){
  const [tab,setTab]=useState('Diary');
  return <section className="wellbeing"><header className="wellbeing-heading"><h2>Wellbeing</h2><p>A quiet place for reflection and everyday care.</p></header>
-  <nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
+  <PrivateReading/><nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
   {tab==='Diary'?<><CheckInLaunch openDesk={openDesk}/><Diary/></>:<ADHD saved={saved} onSave={onSave}/>}
  </section>
 }
 export function DiaryDesk({openWellbeing}){
  const [open,setOpen]=useState(false);
- return <details className="diary-desk panel" onToggle={e=>setOpen(e.currentTarget.open)}><summary><BookOpen size={17} aria-hidden="true"/> Private Journal</summary>{open&&<><button className="diary-open-wellbeing" type="button" onClick={openWellbeing}>Open Wellbeing</button><CheckInLaunch/><Diary/></>}</details>
+ return <><PrivateReading/><details className="diary-desk panel" onToggle={e=>setOpen(e.currentTarget.open)}><summary><BookOpen size={17} aria-hidden="true"/> Private Journal</summary>{open&&<><button className="diary-open-wellbeing" type="button" onClick={openWellbeing}>Open Wellbeing</button><CheckInLaunch/><Diary/></>}</details></>
 }
 
