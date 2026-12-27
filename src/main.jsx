@@ -50,6 +50,7 @@ import EntertainmentDigest from './EntertainmentDigest.jsx';
 import {StorybookLamp,SheepProcession,Snowfall,initialSheepEnabled,persistSheepEnabled} from './WhimsicalMasthead.jsx';
 import ManualDeskLink from './ManualDeskLink.jsx';
 import BookmarkTitleEditor from './BookmarkTitleEditor.jsx';
+import PastAccounts,{PAST_ACCOUNTS_KEY} from './PastAccounts.jsx';
 import {sameDeskURL,findExistingLink,savedReadingTopic,renameDeskRecord,canRenameDeskRecord,canRefreshDeskTitle,upgradeDeskTitle} from './deskLinks.js';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
 import {DailyVerse,SavedVerses} from './DailyVerse.jsx';
@@ -1831,7 +1832,7 @@ function App() {
             saved={saved}
             onSave={toggleSaved}
             onRename={renameDeskLink}
-                      />},{id:"journal",title:"Journal",keywords:"diary wellbeing",content:<DiaryDesk openWellbeing={()=>navigate('Wellbeing')}/>},{id:"dining",title:"Shared restaurants",keywords:"restaurant dining wishlist",content:<SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/>},{id:"verses",title:"Saved Bible verses",keywords:"scripture church",content:<SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/>},{id:"art",title:"Curated art",keywords:"gallery wallpaper",content:<CuratedArt saved={curated} toggle={toggleArt} setWallpaper={chooseSavedArt} wallpaperKey={wallpaper.current.key} openGallery={()=>navigate('Art Gallery')}/>}]}><DeskSync/></DeskOrganizer>:<DeskSync/>)}
+                      />},...(!getAccountSnapshot().diningOnly&&accountStorage.getItem(PAST_ACCOUNTS_KEY)?[{id:"past-accounts",title:"Past Accounts",keywords:"archive history reddit wiki posts comments blogs old accounts",content:<PastAccounts/>}]:[]),{id:"journal",title:"Journal",keywords:"diary wellbeing",content:<DiaryDesk openWellbeing={()=>navigate('Wellbeing')}/>},{id:"dining",title:"Shared restaurants",keywords:"restaurant dining wishlist",content:<SavedDining wishlist={diningWishlist} openDining={()=>navigate('Restaurants of the Week')}/>},{id:"verses",title:"Saved Bible verses",keywords:"scripture church",content:<SavedVerses saved={savedVerses} toggle={toggleVerse} onNote={updateVerseNote} openFeed={()=>navigate('Feed')}/>},{id:"art",title:"Curated art",keywords:"gallery wallpaper",content:<CuratedArt saved={curated} toggle={toggleArt} setWallpaper={chooseSavedArt} wallpaperKey={wallpaper.current.key} openGallery={()=>navigate('Art Gallery')}/>}]}><DeskSync/></DeskOrganizer>:<DeskSync/>)}
 
       </div>
 
