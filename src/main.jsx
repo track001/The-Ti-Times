@@ -81,7 +81,6 @@ import EditionRunStatus from './EditionRunStatus.jsx';
 import {
   RenewalBanner,
   FeedFreshness,
-  StorySources,
   sameStory
 } from './upgrades.jsx';
 
@@ -642,7 +641,7 @@ function NewsCard({ item, saved, onSave, deskTopic, onRename }) {
         <span>{item.manual?'Saved '+dateLabel(item.savedAt):dateLabel(item.published)}</span>
       </div>
 
-      {item.manual?<><p>{item.summary&&displayProse(item.summary)}</p><External href={item.url}>{deskTopic==='Recipes'?'Open recipe':'Read original article'}</External></>:<><InsightPreview insight={insight}/><InsightContext insight={insight}/><InsightDetails item={item} insight={insight}><StorySources item={item}/></InsightDetails></>}
+      {item.manual?<><p>{item.summary&&displayProse(item.summary)}</p><External href={item.url}>{deskTopic==='Recipes'?'Open recipe':'Read original article'}</External></>:<><InsightPreview insight={insight}/><InsightContext insight={insight}/><InsightDetails item={item} insight={insight}/></>}
       {saved&&item.note&&<p><strong>Note:</strong> {item.note}</p>}
       {saved&&onRename&&<BookmarkTitleEditor item={item} onRename={title=>onRename(item.url,title)}/>}
     </article>
@@ -1608,7 +1607,7 @@ function App() {
         
         {/* CYBERSECURITY AND TECHNOLOGY */}
 
-        {tab === 'AI & Emerging Technology' && <><SectionTitle icon={Brain} title="AI & emerging technology" subtitle="Significant developments, independent reporting, safety incidents, and research."/>{majorAIStories(feed).length>0&&<section className="panel" style={{border:'1px solid #87adce88',padding:16,margin:'12px 0'}}><h2 style={{marginTop:0}}>Major AI developments</h2>{majorAIStories(feed).map(a=><article key={a.url} style={{margin:'12px 0'}}><a href={a.url} target="_blank" rel="noreferrer" style={{fontWeight:600}}>{displayTitle(a.title)}</a><div className="article-meta"><span>{a.source}</span><span>{dateLabel(a.published)}</span></div><ArticleInsight item={a} compact/><StorySources item={a}/></article>)}</section>}<AISnapshot articles={feed.filter(a=>a.category==='AI & Emerging Technology')}/></>}
+        {tab === 'AI & Emerging Technology' && <><SectionTitle icon={Brain} title="AI & emerging technology" subtitle="Significant developments, independent reporting, safety incidents, and research."/>{majorAIStories(feed).length>0&&<section className="panel" style={{border:'1px solid #87adce88',padding:16,margin:'12px 0'}}><h2 style={{marginTop:0}}>Major AI developments</h2>{majorAIStories(feed).map(a=><article key={a.url} style={{margin:'12px 0'}}><a href={a.url} target="_blank" rel="noreferrer" style={{fontWeight:600}}>{displayTitle(a.title)}</a><div className="article-meta"><span>{a.source}</span><span>{dateLabel(a.published)}</span></div><ArticleInsight item={a} compact/></article>)}</section>}<AISnapshot articles={feed.filter(a=>a.category==='AI & Emerging Technology')}/></>}
         {tab === 'Cyber & Tech' && (
           <>
             <SectionTitle

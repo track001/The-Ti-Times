@@ -1,6 +1,7 @@
 import StoryConnections from './StoryConnections.jsx';
 import PlainTerms from './PlainTerms.jsx';
 import React from 'react';
+import {StorySources,additionalStorySources} from './upgrades.jsx';
 import {readingPreview} from './readingPreview.js';
 import {displayProse} from './editorialTypography.js';
 import {articleInsight} from './articleInsight.js';
@@ -17,10 +18,10 @@ export function InsightDetails({item,insight,children,sourceLink=true}){
   const bullets=Array.isArray(item.bullets)?item.bullets:[];
   const more=insight.body&&insight.body!==insight.preview&&!bullets.length;
   const source=sourceLink&&item.url&&<a className="ti-insight-source" href={item.url} target="_blank" rel="noopener noreferrer">Read original source</a>;
-  const related=(item.sourceCount||item.sources?.length||0)>1;
-  if(!bullets.length&&!more&&!related)return source||null;
+  const related=additionalStorySources(item).length;
+  if(!bullets.length&&!more&&!related&&!children)return source||null;
   return <details className="ti-insight-details">
-    <summary>{bullets.length?'Research details':more?'More from the source':'Additional coverage'}</summary>
+    <summary>{bullets.length?'Research details':more?'More from the source':related?`Additional coverage (${related})`:'Source details'}</summary>
     <div className="ti-insight-content">
       
       {!!bullets.length&&<div><strong>Author abstract highlights</strong><ul>{bullets.map((b,i)=><li key={i}>{displayProse(b)}</li>)}</ul>{insight.category==='Research'&&<small>Preprints may not have completed peer review.</small>}</div>}
@@ -28,6 +29,7 @@ export function InsightDetails({item,insight,children,sourceLink=true}){
 
       {source}
       {children}
+      {!!related&&<StorySources item={item} embedded/>}
     </div>
   </details>;
 }
