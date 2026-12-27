@@ -78,23 +78,29 @@
       "run": 1,
       "scheduledAt": "2026-12-26T13:00:00+00:00",
       "completedAt": "2026-12-26T17:58:08.182776+00:00"
+    },
+    {
+      "day": "2026-12-26",
+      "run": 2,
+      "scheduledAt": "2026-12-27T01:00:00+00:00",
+      "completedAt": "2026-12-27T06:57:07.130535+00:00"
     }
   ],
-  "generatedAt": "2026-12-26T17:58:08.182776+00:00",
-  "collectionStartedAt": "2026-12-26T17:57:49.315951+00:00",
-  "latestArticleAt": "2026-12-26T16:49:38+00:00",
+  "generatedAt": "2026-12-27T06:57:07.130535+00:00",
+  "collectionStartedAt": "2026-12-27T06:56:50.540485+00:00",
+  "latestArticleAt": "2026-12-26T22:28:28+00:00",
   "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
-    "NASA",
+    "Google DeepMind",
     "PC Gamer",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1352,
-  "clusteredStoryCount": 1234,
+  "rawArticleCount": 1344,
+  "clusteredStoryCount": 1225,
   "storyCount": 93,
-  "groupedStories": 33,
-  "duplicatesConsolidated": 118,
+  "groupedStories": 34,
+  "duplicatesConsolidated": 119,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -151,6 +157,42 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Jamie Dornan Had Dinner With Robert Pattinson Before ‘Fifty Shades of Grey’ Was Released and Asked Him: ‘Why Didn’t You Just Do It?’",
+      "url": "https://variety.com/2026/film/news/jamie-dornan-robert-pattinson-fifty-shades-of-grey-1236984634/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "A certain generation of fans might best know Jamie Dornan for his role as Christian Grey in the “50 Shades” trilogy, but the actor is…",
+      "category": "Entertainment",
+      "published": "2026-12-26T22:28:28+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Jamie Dornan Had Dinner With Robert Pattinson Before ‘Fifty Shades of Grey’ Was Released and Asked Him: ‘Why Didn’t You Just Do It?’",
+          "url": "https://variety.com/2026/film/news/jamie-dornan-robert-pattinson-fifty-shades-of-grey-1236984634/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "A certain generation of fans might best know Jamie Dornan for his role as Christian Grey in the “50 Shades” trilogy, but the actor is…",
+          "category": "Entertainment",
+          "published": "2026-12-26T22:28:28+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Jamie Dornan Had Dinner With Robert Pattinson Before ‘Fifty Shades of Grey’ Was Released and Asked Him: ‘Why Didn’t You Just Do It?’",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMGlaQlRXNDgyWjZ1Y1JBaUpnb1FHUnpCY2JvakhqNjJyeVlZVldCLS00Tk1UOFV6ZVRBcEJNa3F5eXc2SF9qdGMteEthT3FROE5UWkpSU3ozNEZleW1JSFprRXlpbk13b1ZOamhGUmtweFd6MDg4R0dCV0xZS2dOc2FWVWpOOWVkN1I4dFd0SnU0ZGlVUVhVYkpOWVhQZw?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-26T22:28:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "asked didn dinner dornan fifty grey had him jamie just pattinson released robert shades was"
+    },
     {
       "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
       "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
@@ -284,7 +326,7 @@
       "editorialLane": "Threat intelligence"
     },
     {
-      "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened On Set",
+      "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened on Set",
       "url": "https://www.hollywoodreporter.com/movies/movie-news/donald-trump-home-alone-2-cameo-macaulay-culkin-on-set-1236783968/",
       "source": "The Hollywood Reporter",
       "feedSource": "The Hollywood Reporter",
@@ -294,7 +336,7 @@
       "priority": "informational",
       "sources": [
         {
-          "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened On Set",
+          "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened on Set",
           "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOeDRIVkpBRXZ6OURNa3VLM2NGNE5pRzFzV2dlVTBxZVZMWnJaTXpQNDZSZ0VpR2d1bXpMNkVwYUhMbEZ1TEhJN0E2RTdSUzJfRnZkTHhjaVkzcVd3SjlBTFlkRXdkZHpLVnBJOENCYXpOUkNza1JMNTNIajZZZ0xvQS1yTHZOaENENFVkSVRVWEJxMGRZLWROTTIyQVdCSnl3bFlySGZfUEt5UGRHNG5aSUxEYlgwdVA2LWc?oc=5",
           "source": "The Hollywood Reporter",
           "feedSource": "Film and culture interviews",
@@ -305,7 +347,7 @@
           "priority": "informational"
         },
         {
-          "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened On Set",
+          "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened on Set",
           "url": "https://www.hollywoodreporter.com/movies/movie-news/donald-trump-home-alone-2-cameo-macaulay-culkin-on-set-1236783968/",
           "source": "The Hollywood Reporter",
           "feedSource": "The Hollywood Reporter",
@@ -843,7 +885,7 @@
           "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdWJObGcxc0FpWTJqS0lvSEhPS0R6VzVZZEF5Rk4yRmxrVkJocFRZdUZ6dTk2Z19kSFdnWlJENWR6RlZrZ1k0RjVKWl9MdHA3WE5QS2cyN2dLWGtsNS1IRXhzeTZYbHNBbTdzYUctVlZrOG9vTmhWbXpWRXpWUnRvdGlkd21kWTJ3UHRoTVBieGdLcElRNnpxWnRKU0I3OEw5QWc?oc=5",
           "source": "Reuters",
-          "feedSource": "AI public policy and releases",
+          "feedSource": "AI major headlines",
           "publisherUrl": "https://www.reuters.com",
           "summary": "",
           "category": "AI & Emerging Technology",
@@ -1103,6 +1145,15 @@
       "sources": [
         {
           "title": "City of Omaha confirms ransomware attack as states declare cyber emergencies",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBfRVFrX0JMVk9FTkFRQkdaUzlsc2ZMS29CN2dWUXVyQmxUdGJ6dWUyakVxZjZ4NWg0WmJYTDNqMC1yYVBwMGVDVVM4Y29vNnlIWU94aGo2anpDa0RvUGxMRnVPS1d6LVRydGNETDd3?oc=5",
+          "source": "The Record from Recorded Future News",
+          "summary": "",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T20:12:02+00:00",
+          "priority": "developing"
+        },
+        {
+          "title": "City of Omaha confirms ransomware attack as states declare cyber emergencies",
           "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
           "source": "The Record",
           "summary": "The government of Omaha, Nebraska, confirmed it is being extorted by hackers who stole data related to the city’s nearly 500,000 residents amid a raft…",
@@ -1111,44 +1162,8 @@
           "priority": "developing"
         }
       ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "M. Night Shyamalan’s Next Movie Sets 2028 Release From Warner Bros. as Ryan Reynolds’ ‘Animal Friends’ Removed From Calendar",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/m-night-shyamalan-release-warner-bros-animal-friends-nasty-1236783254/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "Also landing release dates are the Jenna Ortega thriller 'Nasty' and the horror sequel 'The Revenge of La Llorona.'",
-      "category": "Entertainment",
-      "published": "2026-12-23T20:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "M. Night Shyamalan Film Sets Release; Reynolds' Animal Friends Removed",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxON2VlcVpWd0NJVUxSMDVWdGZhRUlFaTNhTUpGZGZ3TFJzVGlvN1hjTHhYSmR5QXFxVVljQmtpYnRIdDZUOUVUTjdQUXZsNktKdXZZajFNRmVsZVN0ZXRsdmlQSmZUQXpWQ3pkMzgxYlk5LUM2eFRCRjl1c0FtR0NXLUwyc3o2aDRzc1V3ZXRkY1VybmR4NE9fdnRDZGx0RXJaakRuN3RjbXBpVGNtWTZXOFp0Nk1yNUR1MlVKSlh3MA?oc=5",
-          "source": "The Hollywood Reporter",
-          "feedSource": "Major movies film discovery",
-          "publisherUrl": "https://www.hollywoodreporter.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-23T21:26:26+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "M. Night Shyamalan’s Next Movie Sets 2028 Release From Warner Bros. as Ryan Reynolds’ ‘Animal Friends’ Removed From Calendar",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/m-night-shyamalan-release-warner-bros-animal-friends-nasty-1236783254/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "Also landing release dates are the Jenna Ortega thriller 'Nasty' and the horror sequel 'The Revenge of La Llorona.'",
-          "category": "Entertainment",
-          "published": "2026-12-23T20:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
       "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "animal bros calendar friends next night removed reynolds ryan sets shyamalan warner"
+      "editorialLane": "Threat intelligence"
     },
     {
       "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
@@ -2172,23 +2187,23 @@
       "sources": [
         {
           "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1UVU9FRk1kbGJ3cS0yVk9OcXhDT05ZX3NsUWt5cDdiNXh3cWp1N3h6MU1lRHgtUU1GYWNFbkJnN0ZReGdhbmlrdXh0S0dEai1EWThVYnlSTEdSc3pxbDUwUEV6YmhFOHc?oc=5",
-          "source": "OpenAI",
-          "feedSource": "AI primary safety disclosures",
-          "publisherUrl": "https://openai.com",
-          "summary": "",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-18T20:09:31+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
           "url": "https://openai.com/index/human-oversight-of-ai-research",
           "source": "OpenAI",
           "feedSource": "OpenAI",
           "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
           "category": "AI & Emerging Technology",
           "published": "2026-12-18T11:30:00+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1UVU9FRk1kbGJ3cS0yVk9OcXhDT05ZX3NsUWt5cDdiNXh3cWp1N3h6MU1lRHgtUU1GYWNFbkJnN0ZReGdhbmlrdXh0S0dEai1EWThVYnlSTEdSc3pxbDUwUEV6YmhFOHc?oc=5",
+          "source": "OpenAI",
+          "feedSource": "AI primary safety disclosures",
+          "publisherUrl": "https://openai.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-18T08:00:00+00:00",
           "priority": "informational"
         }
       ],

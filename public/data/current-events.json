@@ -1,7 +1,25 @@
 {
   "status": "collected",
-  "updated": "2026-12-26T17:58:10.519635+00:00",
+  "updated": "2026-12-27T06:57:08.795396+00:00",
   "stories": [
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Hezbollah's top military commander killed in Israeli air strike",
+      "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+      "source": "BBC",
+      "published": "2026-12-27T06:48:17+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Hezbollah's top military commander targeted in air strike, Israel says",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1MaXJsR2JiV01mZUJBUkUzQVJsVVd0eFdVWmFtRmNHbVJSbERJNkY5YXN5cUVJRFZaZW5kQnY5b0hYWk1zUXpKVWFnbDFpSTFEd2hRYWVqUTJRZUk?oc=5",
+          "source": "BBC",
+          "published": "2026-12-27T00:38:41+00:00"
+        }
+      ]
+    },
     {
       "region": "United States",
       "kind": "disaster",
@@ -21,17 +39,7 @@
       "published": "2026-12-26T13:05:14+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
       "responses": []
-    },
-    {
-      "region": "Africa",
-      "kind": "disaster",
-      "title": "DR Congo floods kill at least 115 in Kinshasa",
-      "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
-      "source": "BBC",
-      "published": "2026-12-24T23:14:26+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-      "responses": []
     }
   ],
-  "attemptedAt": "2026-12-26T17:58:10.519635+00:00"
+  "attemptedAt": "2026-12-27T06:57:08.795396+00:00"
 }

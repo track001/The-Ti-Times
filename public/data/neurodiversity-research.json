@@ -1,7 +1,15 @@
 {
-  "checkedAt": "2026-12-26",
+  "checkedAt": "2026-12-27",
   "status": "verified",
   "items": [
+    {
+      "id": "43242409",
+      "title": "ADHD and Trait Emotional Intelligence in Adulthood: Latent Profiles and Transitions Across a 15-Year Period.",
+      "date": "2026-12-26",
+      "journal": "Journal of attention disorders",
+      "type": "Journal Article",
+      "topic": "Masking & everyday life"
+    },
     {
       "id": "43231085",
       "title": "Repetitive Behaviors, Inattention, and Living \"In One's Own World\": Distinguishing Autism Symptoms From a Proposed Daydreaming Condition.",
@@ -89,14 +97,6 @@
       "journal": "Research in health services & regions",
       "type": "research-article, Journal Article",
       "topic": "Women & autism/ADHD"
-    },
-    {
-      "id": "43229599",
-      "title": "Dimensions of Emotional Dysregulation in Adult Women With ADHD.",
-      "date": "2026-12-15",
-      "journal": "Actas espanolas de psiquiatria",
-      "type": "Journal Article",
-      "topic": "Masking & everyday life"
     }
   ]
 }

@@ -1,6 +1,15 @@
 {
   "discussions": [
     {
+      "title": "Sports Star Announces Split from Husband Through Holiday Social Media Post: ‘Merry Christmas, I’m Getting Divorced’",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY2RFbDg5S2Nlc0tOWEJrVGplLWJ2YjhTZTFSenM2cFFlbnZRUVcxMVpXQ3RuQ3k2NzhNUFFSVTJXNkRHNHA4dUZ4Vi1tQ0czM1p2V000Vi0wUVZpVThPUGFNTV9icWZXeGVQV3YyLUk1QVhrRXBBMkdLNjJqRmhDU3ZyX2pJVHdva1ZFbmY5ejVpeDI5RUdqTk1DcmhFR2lKVUxR?oc=5",
+      "source": "People",
+      "lane": "Everyday life",
+      "published": "2026-12-26T19:22:42+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
       "title": "She sold her likeness to an AI firm — then watched her bot go viral",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMk9DeXBzNHN2QjdYbllJUUJYd0d6MFhVbkJpeFJKTFFhOWVKT255RExOc09lNDdSTzBJaXhyc0JpQmtFY0RiaktKSGxkWDM2RWN0TEs5Z3FDZjJFNl96T0RuZ19DSURPbWV6ZldjWUJ4VGhVb3VqQVVJenBUb2JuZXNudDZGUkt1UnJ2aGlfNWNVNWRpSXBlQ1VLZWFrTzF0RExyWi1aaFA1bzdFMEg4Y0p3?oc=5",
       "source": "The Washington Post",
@@ -60,23 +69,55 @@
           "source": "People"
         }
       ]
-    },
-    {
-      "title": "The airport theory travel trend returns during the holiday rush",
-      "url": "https://www.mysanantonio.com/news/austin/article/austin-bergstrom-airport-22593182.php",
-      "source": "MySA",
-      "lane": "Everyday life",
-      "published": "2026-12-22T18:35:19+00:00",
-      "evidence": "Reported TikTok trend",
-      "summary": "A Texas airport warned travelers against social-media advice encouraging them to arrive too close to departure. Travelers should follow the airline and airport’s own arrival guidance instead.",
-      "topic": "airport theory TikTok",
-      "related": []
     }
   ],
-  "searches": [],
-  "discussionUpdated": "2026-12-26T17:58:12.224119+00:00",
-  "searchUpdated": "2026-12-26T17:58:12.224119+00:00",
+  "searches": [
+    {
+      "title": "snl tonight host",
+      "published": "2026-12-27T06:40:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Is ‘SNL’ New Tonight, Dec. 26? What to Know About the Next Episode of Season 52",
+          "url": "https://people.com/is-snl-new-tonight-dec-26-what-to-know-about-the-next-episode-of-season-52-12413849",
+          "source": "People"
+        }
+      ],
+      "traffic": "200+"
+    },
+    {
+      "title": "california lottery",
+      "published": "2026-12-27T06:40:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Lotto ticket bought at gas station worth $25M after Wednesday's drawing",
+          "url": "https://www.mysanantonio.com/news/local/article/california-lottery-winning-ticket-22596951.php",
+          "source": "MySA"
+        }
+      ],
+      "traffic": "100+"
+    },
+    {
+      "title": "shah rukh khan",
+      "published": "2026-12-27T06:30:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Shah Rukh Khan Speaks Out as ‘King’ Loses Sequence Amid Protests, Legal Notices and Indian Politicians’ Attacks",
+          "url": "https://variety.com/2026/film/news/shah-rukh-khan-king-lose-sequence-shorter-runtime-1236984527/",
+          "source": "Variety"
+        }
+      ],
+      "traffic": "2000+"
+    }
+  ],
+  "discussionUpdated": "2026-12-27T06:57:10.698187+00:00",
+  "searchUpdated": "2026-12-27T06:57:10.698187+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-26T17:58:12.224119+00:00"
+  "attemptedAt": "2026-12-27T06:57:10.698187+00:00"
 }
