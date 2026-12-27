@@ -87,8 +87,9 @@ class CollectionPreservationTests(unittest.TestCase):
         page.goto.side_effect = TimeoutError("fixture source unavailable")
         with patch.object(church_feed,"official_video_feed",return_value=[]), \
              patch.object(church_feed,"DATA") as data, \
-             patch("playwright.sync_api.sync_playwright") as pw:
+             patch.dict(sys.modules, {"playwright": MagicMock(), "playwright.sync_api": MagicMock()}):
             data.read_text.return_value = json.dumps(existing)
+            pw = sys.modules["playwright.sync_api"].sync_playwright
             browser = pw.return_value.__enter__.return_value.chromium.launch.return_value
             browser.new_context.return_value.new_page.return_value = page
             previous, discovered, videos, notices = church_feed.collect()
