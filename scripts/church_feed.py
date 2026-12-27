@@ -6,6 +6,7 @@ Use an isolated browser for the publicly rendered Church Center site, and Journe
 official episode player, YouTube channel feed, and playlist for recordings. Keep the last good records.
 """
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import json
 from pathlib import Path
 import re
@@ -255,11 +256,61 @@ def merge(existing, discovered, videos):
     return sorted(records.values(),key=lambda s:(s["date"],int(s["id"])),reverse=True)[:12]
 
 
+LOCATIONS = "https://journeycolorado.com/locations/"
+
+
+def parse_service_notices(body, today):
+    """Accept only explicitly dated online-only announcements with published times."""
+    notices = []
+    for match in re.finditer(r"\bNo In-Person Services\b\s*(?:Sunday,\s*)?("+DATE_PATTERN+r")", body, re.I):
+        try:
+            service_date = datetime.strptime(clean(match[1]), "%B %d, %Y").date().isoformat()
+        except ValueError:
+            continue
+        if service_date < today:
+            continue
+        block = body[match.end():match.end()+850]
+        stream = re.search(r"\bWatch online at\s+([^\n.!?]{1,160})", block, re.I)
+        if not stream:
+            continue
+        times = {}
+        for t in re.finditer(r"\b(1[0-2]|[1-9]):([0-5]\d)\s*([ap]m)\b", stream[1], re.I):
+            h, m, ap = int(t[1]), int(t[2]), t[3].upper()
+            minute = h % 12 * 60 + m + (720 if ap == "PM" else 0)
+            times[minute] = {"label":f"{h}:{m:02d} {ap}", "minute":minute}
+        if not times:
+            continue
+        notice = {"date":service_date,"mode":"online-only","times":[times[k] for k in sorted(times)],"source":LOCATIONS,"verifiedOn":today}
+        resume = re.search(r"\b(?:in-person services will resume|in-person services resume)\s+(?:Sunday,\s*)?("+DATE_PATTERN+r")", block, re.I)
+        if resume:
+            try:
+                day = datetime.strptime(clean(resume[1]), "%B %d, %Y").date().isoformat()
+                if day > service_date:
+                    notice["resume"] = day
+            except ValueError:
+                pass
+        notices.append(notice)
+    return notices
+
+
+def retain_service_notices(previous, observed, today):
+    by_date = {n["date"]:n for n in previous if n.get("date","") >= today and n.get("source")==LOCATIONS}
+    for notice in observed:
+        old = by_date.get(notice["date"],{})
+        # Avoid publishing a new feed every day if the confirmed schedule is unchanged.
+        same = {k:v for k,v in old.items() if k!="verifiedOn"} == {k:v for k,v in notice.items() if k!="verifiedOn"}
+        by_date[notice["date"]] = old if same else notice
+    return sorted(by_date.values(), key=lambda n:n["date"])
+
+
 def collect():
     from playwright.sync_api import sync_playwright
     videos=official_video_feed()
     discovered=[]
-    seed=json.loads(DATA.read_text(encoding="utf-8"))["sermons"]
+    observed_notices=[]
+    today=datetime.now(ZoneInfo('America/Denver')).date().isoformat()
+    previous=json.loads(DATA.read_text(encoding="utf-8"))
+    seed=previous['sermons']
     with sync_playwright() as playwright:
         import shutil
         chrome=shutil.which("google-chrome") or shutil.which("google-chrome-stable")
@@ -268,6 +319,13 @@ def collect():
         context.route("**/*",lambda route:route.abort() if route.request.resource_type in ("image","media","font") else route.continue_())
         page=context.new_page()
         page.set_default_timeout(15000)
+        # Notices are checked before sermons, including during the week.
+        try:
+            page.goto(LOCATIONS,wait_until="domcontentloaded",timeout=25000)
+            if urlsplit(page.url).hostname in ("journeycolorado.com","www.journeycolorado.com"):
+                observed_notices=parse_service_notices(page.locator("body").inner_text(),today)
+        except Exception as exc:
+            print("Journey service announcement unavailable:",type(exc).__name__)
         # Public archive includes current service notes before the recording is published.
         try:
             page.goto(ARCHIVE,wait_until="domcontentloaded",timeout=25000)
@@ -321,14 +379,15 @@ def collect():
         except Exception as exc:
             print("Official messages playlist unavailable:",type(exc).__name__)
         browser.close()
-    return seed,discovered,videos
+    return previous,discovered,videos,retain_service_notices(previous.get('serviceNotices',[]),observed_notices,today)
 
 
 def main():
-    old,discovered,videos=collect()
-    updated=merge(old,discovered,videos)
-    if updated != old:
-        DATA.write_text(json.dumps({"sermons":updated},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    previous,discovered,videos,notices=collect()
+    updated=merge(previous["sermons"],discovered,videos)
+    payload={**previous,"sermons":updated,"serviceNotices":notices}
+    if payload != previous:
+        DATA.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Public Journey notes: {len(discovered)} refreshed, {len(updated)} retained, {sum(bool(s.get('videoId')) for s in updated)} verified recordings.")
     if not discovered:
         print("::warning::No public Journey notes could be refreshed. Preserved the last successful result.")

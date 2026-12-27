@@ -34,15 +34,16 @@ export default function Church(){
  const {saved,refresh}=useSermonArchive();
  useEffect(()=>{const refresh=()=>setNow(new Date());const t=setInterval(refresh,30000);window.addEventListener('focus',refresh);return()=>{clearInterval(t);window.removeEventListener('focus',refresh)}},[]);
  useEffect(()=>{const controller=new AbortController();fetch(import.meta.env.BASE_URL+'data/church.json',{signal:controller.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(setData).catch(e=>{if(e.name!=='AbortError')setFailed(true)});return()=>controller.abort()},[]);
- const schedule=churchSchedule(now),sermons=latestSermons(data?.sermons,now),latest=sermons[0],current=latest&&isThisWeek(latest.date,now);
+ const schedule=churchSchedule(now,data?.serviceNotices),sermons=latestSermons(data?.sermons,now),latest=sermons[0],current=latest&&isThisWeek(latest.date,now);
  const all=[...sermons,...saved.filter(s=>!sermons.some(e=>e.id===s.id))].sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id));
  const chosen=all.find(s=>s.id===selected)||latest||all[0];
  function choose(id,watch=false){setSelected(id);if(watch)setPlayerIntent(p=>({id,count:p.count+1}));requestAnimationFrame(()=>document.getElementById("church-notes-editor")?.scrollIntoView({block:"start",behavior:"instant"}))}
  return <section className="church-page" aria-label="Church">
    <header className="church-header"><ChurchIcon size={25} aria-hidden="true"/><div><h2>Church</h2><p>Journey Church Colorado · Scripture, worship, and weekly messages</p></div><a href="https://journeycolorado.com/" className="church-brand" target="_blank" rel="noopener noreferrer" aria-label="Official Journey Church website"><JourneyLogo/></a></header>
+   {schedule.notice&&<aside className="church-service-notice" aria-label="Service schedule change"><h3><Radio size={20} aria-hidden="true"/> Online-only service · {sermonDate(schedule.notice.date)}</h3><p>No in-person services at Journey on this date{schedule.onlineOnly?' (today)':''}. Watch online at {schedule.notice.times.map(t=>t.label).join(', ')} Mountain time.</p>{/^\d{4}-\d{2}-\d{2}$/.test(schedule.notice.resume||'')&&<p>In-person services resume {sermonDate(schedule.notice.resume)}.</p>}<div className="church-actions"><ChurchLink href={SOURCES.live} icon={Play} primary>Watch online</ChurchLink><ChurchLink href={schedule.notice.source} icon={CalendarDays}>Official announcement</ChurchLink></div></aside>}
    <div className="church-grid">
      <article className="church-panel church-service"><h3><Radio size={19} aria-hidden="true"/> Church online</h3>
-       <p>{schedule.special?'Christmas Eve services':'Sunday services'} · Mountain time</p>
+       <p>{schedule.onlineOnly?'Online only today':schedule.special?'Christmas Eve services':'Sunday services'} · Mountain time</p>
        <div className="church-hours" aria-label="Scheduled service times">{schedule.times.map(t=><span key={t.minute} className={schedule.next?.minute===t.minute?'church-next':''}>{t.label}</span>)}</div>
        {schedule.next&&<p className="church-muted">Next scheduled start today: {schedule.next.label}.</p>}
        {(schedule.sunday||schedule.special)&&!schedule.next&&<p className="church-muted">All scheduled start times have passed. Check the live venue for availability.</p>}

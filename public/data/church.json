@@ -169,5 +169,28 @@
       "videoId": "3o7i9ou4rZg",
       "videoSource": "church-center"
     }
+  ],
+  "serviceNotices": [
+    {
+      "date": "2026-12-27",
+      "mode": "online-only",
+      "times": [
+        {
+          "label": "8:00 AM",
+          "minute": 480
+        },
+        {
+          "label": "9:30 AM",
+          "minute": 570
+        },
+        {
+          "label": "11:15 AM",
+          "minute": 675
+        }
+      ],
+      "resume": "2027-01-03",
+      "source": "https://journeycolorado.com/locations/",
+      "verifiedOn": "2026-12-26"
+    }
   ]
 }

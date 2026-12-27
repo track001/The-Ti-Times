@@ -60,3 +60,17 @@ class ChurchFeedTests(unittest.TestCase):
     def test_feed_only_accepts_official_channel(self):
         raw=f'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><entry><yt:channelId>{CHANNEL}</yt:channelId><yt:videoId>ABCDEFGHIJK</yt:videoId><title>Official</title></entry><entry><yt:channelId>other</yt:channelId><yt:videoId>12345678901</yt:videoId></entry></feed>'
         self.assertEqual(parse_atom(raw),[{"id":"ABCDEFGHIJK","title":"Official"}])
+
+class ServiceNoticeTests(unittest.TestCase):
+    def test_dated_service_notice(self):
+        from church_feed import parse_service_notices, retain_service_notices
+        body = "No In-Person Services\nSunday, December 27, 2026\nWatch online at 8:00 am, 9:30 am and 11:15 am.\nOur normal in-person services will resume Sunday, January 3, 2027."
+        notices=parse_service_notices(body,"2026-12-22")
+        self.assertEqual(len(notices),1)
+        self.assertEqual(notices[0]["date"],"2026-12-27")
+        self.assertEqual(notices[0]["resume"],"2027-01-03")
+        self.assertEqual([t["minute"] for t in notices[0]["times"]],[480,570,675])
+        self.assertEqual(retain_service_notices(notices,[],"2026-12-26"),notices)
+        self.assertEqual(retain_service_notices(notices,[],"2026-12-28"),[])
+        self.assertEqual(parse_service_notices(body,"2026-12-28"),[])
+        self.assertEqual(parse_service_notices("Watch online at 8:00 am", "2026-12-22"),[])

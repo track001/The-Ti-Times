@@ -39,3 +39,5 @@
 .bible-button-form .bible-check input{width:20px;min-width:20px;height:20px;margin:0;justify-self:start;accent-color:#e6c59d}
 .bible-button-form textarea{min-height:112px;resize:vertical}
 @media(min-width:800px){.bible-button-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.bible-button-form label:has(textarea){grid-column:1/-1}}
+
+.church-service-notice{min-width:0;padding:clamp(14px,3vw,22px);border:1px solid #edbf7b;border-radius:13px;background:#382b25ee;color:#f9e5c6;box-shadow:0 0 15px #e6b57816}.church-service-notice h3{display:flex;align-items:center;gap:9px;font-size:clamp(15px,3.8vw,19px);margin:0 0 8px;line-height:1.4}.church-service-notice h3 svg{flex-shrink:0}.church-service-notice p{font-size:14px;line-height:1.6;margin:6px 0}.church-service-notice .church-link{color:#f9e5c6!important}

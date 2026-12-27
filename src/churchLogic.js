@@ -17,10 +17,22 @@ export function mountainTime(now=new Date()){
 export function isChurchSunday(now=new Date()){return mountainTime(now).sunday}
 const normal=[{label:'8:00 AM',minute:480},{label:'9:30 AM',minute:570},{label:'11:15 AM',minute:675}];
 const christmas=[{label:'11:00 AM',minute:660},{label:'1:00 PM',minute:780},{label:'3:00 PM',minute:900},{label:'5:00 PM',minute:1020}];
-export function churchSchedule(now=new Date()){
+// Confirmed publisher notice retained as a fallback if the dynamic feed is unavailable.
+const confirmedNotice={"date":"2026-12-27","mode":"online-only","times":[{"label":"8:00 AM","minute":480},{"label":"9:30 AM","minute":570},{"label":"11:15 AM","minute":675}],"resume":"2027-01-03","source":"https://journeycolorado.com/locations/","verifiedOn":"2026-12-26"};
+export function nextServiceNotice(items,now=new Date()){
+ const today=mountainTime(now).date;
+ const notices=new Map([[confirmedNotice.date,confirmedNotice]]);
+ for(const item of Array.isArray(items)?items:[]){
+  if(item?.mode!=='online-only'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date)||item.source!==SOURCES.schedule||!Array.isArray(item.times)||!item.times.length||!item.times.every(t=>Number.isInteger(t.minute)&&t.minute>=0&&t.minute<1440&&typeof t.label==='string'))continue;
+  notices.set(item.date,item);
+ }
+ return [...notices.values()].filter(item=>item.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]||null;
+}
+export function churchSchedule(now=new Date(),notices=[]){
   const {sunday,date,minute}=mountainTime(now),special=date==='2026-12-24';
-  const times=special?christmas:normal;
-  return {sunday,special,times,source:special?SOURCES.christmas:SOURCES.schedule,next:sunday||special?times.find(t=>t.minute>=minute)||null:null,showChristmas:date>='2026-12-20'&&date<'2026-12-24'};
+  const notice=nextServiceNotice(notices,now);const onlineOnly=notice?.date===date;
+  const times=onlineOnly?notice.times:special?christmas:normal;
+  return {sunday,special,onlineOnly,notice,times,source:special?SOURCES.christmas:SOURCES.schedule,next:sunday||special?times.find(t=>t.minute>=minute)||null:null,showChristmas:date>='2026-12-20'&&date<'2026-12-24'};
 }
 export function sermonDate(date){return new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'))}
 export function latestSermons(items,now=new Date()){
