@@ -74,3 +74,25 @@ class ServiceNoticeTests(unittest.TestCase):
         self.assertEqual(retain_service_notices(notices,[],"2026-12-28"),[])
         self.assertEqual(parse_service_notices(body,"2026-12-28"),[])
         self.assertEqual(parse_service_notices("Watch online at 8:00 am", "2026-12-22"),[])
+
+class CollectionPreservationTests(unittest.TestCase):
+    def test_collector_keeps_whole_previous_document_when_sources_fail(self):
+        import json
+        from unittest.mock import MagicMock, patch
+        import church_feed
+        existing = {"sermons":[{"id":"809978","videoSource":"church-center","videoId":"ABCDEFGHIJK"}],
+                    "serviceNotices":[{"date":"2099-12-27","source":church_feed.LOCATIONS,"mode":"online-only"}],
+                    "schemaVersion":1}
+        page = MagicMock()
+        page.goto.side_effect = TimeoutError("fixture source unavailable")
+        with patch.object(church_feed,"official_video_feed",return_value=[]), \
+             patch.object(church_feed,"DATA") as data, \
+             patch("playwright.sync_api.sync_playwright") as pw:
+            data.read_text.return_value = json.dumps(existing)
+            browser = pw.return_value.__enter__.return_value.chromium.launch.return_value
+            browser.new_context.return_value.new_page.return_value = page
+            previous, discovered, videos, notices = church_feed.collect()
+        self.assertEqual(previous, existing)
+        self.assertEqual(discovered, [])
+        self.assertEqual(videos, [])
+        self.assertEqual(notices, existing["serviceNotices"])

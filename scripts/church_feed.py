@@ -351,8 +351,8 @@ def collect():
         known={item["id"]:item for item in seed}
         fresh={item["id"]:item for item in discovered}
         for episode_id in list(dict.fromkeys(ids[:7]+[s["id"] for s in seed[:2]])):
-            previous=known.get(episode_id,{})
-            if previous.get("videoSource")=="church-center" and previous.get("videoId"):
+            prior_episode=known.get(episode_id,{})
+            if prior_episode.get("videoSource")=="church-center" and prior_episode.get("videoId"):
                 continue
             if episode_id not in fresh and episode_id not in known:
                 continue
@@ -362,7 +362,7 @@ def collect():
                     if episode_id in fresh:
                         fresh[episode_id].update(player)
                     else:
-                        discovered.append({**previous,**player})
+                        discovered.append({**prior_episode,**player})
             except Exception as exc:
                 print("Episode player",episode_id,"not yet exposed:",type(exc).__name__)
         # The church embeds this playlist on its official messages page. Use the
