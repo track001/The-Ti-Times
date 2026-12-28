@@ -3,6 +3,7 @@ import {accountStorage,getAccountSnapshot,subscribeAccount} from './accountStora
 import {emptyProfile,profileFrom,resumeSkills,terms,overleafLink} from './careerPreferences.js'
 import {SlidersHorizontal,FileText} from 'lucide-react'
 import './careerPreferences.css'
+import {CompanyManager,PreferenceAutoOpen} from './CompanyPreferences.jsx'
 
 export const profileKey='ti-career-preferences-v1'
 export function useCareerOwner(){
@@ -21,7 +22,7 @@ const fields=[
 export function CareerPreferences({owner,profile,apply,paused,pause}){
  const [draft,set]=useState(profile),[status,message]=useState(''),[busy,wait]=useState(false)
  const [link,url]=useState(''),[source,paste]=useState(''),[importing,reading]=useState(false)
- const serial=useRef(0)
+ const serial=useRef(0),detailsRef=useRef(null)
  const validLink=overleafLink(link)
  const change=(key,value)=>{set(d=>({...d,[key]:value}));message('Unsaved changes')}
  function suggest(text){
@@ -52,10 +53,10 @@ export function CareerPreferences({owner,profile,apply,paused,pause}){
   message(Object.values(next).some(Boolean)?'Saved to your private desk. Career results updated.':'Preferences cleared. Default ranking restored.')
  }
  const active=Object.values(profile).some(Boolean)
- return <details className="career-personal">
+ return <details className="career-personal" ref={detailsRef}><PreferenceAutoOpen detailsRef={detailsRef}/>
   <summary><SlidersHorizontal size={16} aria-hidden="true"/> Job preferences <small>{paused?'Paused':active?'Personalized':'Private'}</small></summary>
   <p>Separate phrases with commas or new lines. Preferred roles and skills move matches up. Avoided skills lower priority. Hidden types stay available in Saved only.</p>
-  <fieldset disabled={busy||importing}>
+  <CompanyManager/><fieldset disabled={busy||importing}>
   <div className="career-inputs">{fields.map(([key,title,hint])=><label key={key}>{title}<textarea rows={2} maxLength={900} placeholder={hint} value={draft[key]} onChange={e=>change(key,e.target.value)}/></label>)}</div>
   <details className="career-import">
    <summary><FileText size={16} aria-hidden="true"/> Import latest résumé</summary>

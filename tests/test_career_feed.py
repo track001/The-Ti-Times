@@ -63,4 +63,22 @@ class CareerFeedTests(unittest.TestCase):
         self.assertFalse(live_enough(dict(checked='2026-12-01'),today))
         self.assertTrue(live_enough(dict(verified='2026-12-17',deadline='2026-12-19'),today))
 
+
+class DiscoveryHistoryTests(unittest.TestCase):
+    def test_new_labels_never_reset_on_refresh(self):
+        import datetime
+        from scripts.career_history import track_discoveries, identity
+        day=datetime.date(2026,12,28)
+        old_job=dict(company='Example',url='https://boards.greenhouse.io/example/jobs/123?gh_jid=123')
+        new_job=dict(company='Other',url='https://example.com/jobs/456')
+        alternate=dict(old_job,url='https://job-boards.greenhouse.io/example/jobs/123?utm_source=test')
+        self.assertEqual(identity(old_job),identity(alternate))
+        rows,history=track_discoveries([alternate,new_job],{'jobs':[old_job],'date':'2026-12-27'},day)
+        self.assertNotIn('newSince',rows[0]);self.assertEqual(rows[1]['newSince'],'2026-12-28')
+        rows2,history2=track_discoveries([alternate,new_job],{'jobs':rows,'discoveryHistory':history},day+datetime.timedelta(days=1))
+        self.assertEqual(rows2[1]['newSince'],'2026-12-28')
+        _,history3=track_discoveries([alternate],{'jobs':rows2,'discoveryHistory':history2},day+datetime.timedelta(days=2))
+        rows4,_=track_discoveries([new_job],{'jobs':[alternate],'discoveryHistory':history3},day+datetime.timedelta(days=10))
+        self.assertEqual(rows4[0]['newSince'],'2026-12-28')
+
 if __name__=='__main__': unittest.main()

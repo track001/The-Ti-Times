@@ -37,6 +37,11 @@ ALIGNED={'RMF','STIG','ACAS','SCAP','Security+','NIST','Cyber risk','Technical w
 SENIOR=r'\b(senior|sr\.?|principal|staff|lead|manager|director|chief|vice president|architect|executive|head of)\b'
 EARLY=r'\b(entry.level|junior|jr\.?|associate|early career|new grad|level [12]|engineer i|analyst i|specialist i|developer i)\b'
 YEAR=r'\b(\d{1,2})(?:\s*(?:[-–—]|to)\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)(?:\b|\')'
+if __package__:
+    from .career_history import track_discoveries, employer_rounds
+else:
+    from career_history import track_discoveries, employer_rounds
+
 BOARDS=[('andurilindustries','Anduril'),('rocketlab','Rocket Lab'),('trueanomalyinc','True Anomaly'),('ispace','ispace'),('bluestaq','Bluestaq'),('canonical','Canonical'),('elastic','Elastic'),('cloudflare','Cloudflare'),('grafanalabs','Grafana Labs'),('hashicorp','HashiCorp'),('datadog','Datadog'),('huntress','Huntress'),('tenableinc','Tenable'),('lts','LTS'),('fivetran','Fivetran'),('relativity','Relativity'),('carbonblack','Carbon Black'),('sentinelone','SentinelOne'),]
 WORKDAY=[('ngc','wd1','Northrop_Grumman_External_Site','Northrop Grumman'),('motorolasolutions','wd5','Careers','Motorola Solutions'),('leidos','wd5','External','Leidos'),('parsons','wd5','Search','Parsons'),('boeing','wd1','EXTERNAL_CAREERS','Boeing'),('blueorigin','wd5','BlueOrigin','Blue Origin'),('caci','wd1','External','CACI'),('gdit','wd5','External_Career_Site','GDIT'),('bentleysystems','wd5','External','Bentley Systems'),('rtx','wd5','RTX','RTX'),('l3harris','wd5','L3Harris','L3Harris')]
 LEVER=[('truezerotech','True Zero Technologies'),('reversinglabs','ReversingLabs'),('sophos','Sophos'),('vanta','Vanta'),('cgsfederal','Contact Government Services'),('TrilogyFederal','Trilogy Federal')]
@@ -501,7 +506,7 @@ def select(jobs):
     for state in [*REGIONS,'REMOTE']:
         for cat,_ in TRACKS:
             subset=sorted((j for j in unique.values() if (j['state']==state or state in j.get('states',[])) and j['track']==cat),key=job_order)
-            for j in subset[:12]:
+            for j in employer_rounds(subset)[:12]:
                 if j['url'] not in urls:result.append(j);urls.add(j['url'])
     return result
 def main():
@@ -530,7 +535,7 @@ def main():
     if not all(ok for ok,_ in results):
         for j in old.get('jobs',[]):
             if j['url'] not in closed and live_enough(j,today):jobs.setdefault(j['url'],j)
-    selected=select(jobs.values())
+    selected,history=track_discoveries(select(jobs.values()),old,today)
     dest.parent.mkdir(parents=True,exist_ok=True)
-    dest.write_text(json.dumps(dict(date=today.isoformat(),updated=now.isoformat(),checked=sum(ok for ok,_ in results),total=len(results),collectionNote='Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.',jobs=selected),indent=2)+'\n')
+    dest.write_text(json.dumps(dict(date=today.isoformat(),updated=now.isoformat(),checked=sum(ok for ok,_ in results),total=len(results),collectionNote='Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.',jobs=selected,discoveryHistory=history),indent=2)+'\n')
 if __name__=='__main__':main()

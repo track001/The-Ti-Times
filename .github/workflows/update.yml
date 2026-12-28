@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/career_feed.py'
+      - 'scripts/career_history.py'
       - 'tests/test_career_feed.py'
       - 'public/data/career-leads.json'
       - 'scripts/update_feed.py'
