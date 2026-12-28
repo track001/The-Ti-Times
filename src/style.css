@@ -1937,3 +1937,13 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
  .ti-desktop-scale select{width:100%;min-height:36px;color:inherit;background:#19151e;border:1px solid #d9899955;border-radius:7px;padding:6px}
  .ti-desktop-scale small{color:#b9aab8;font-size:11px;line-height:1.4}
 }
+
+/* Match the actual masthead and briefing markup. Do not change control geometry. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+ html[data-ti-desktop-scale] .app .hero:not(.hero-compact) h1{font-size:clamp(38px,calc(6vw * var(--reading-density,1)),calc(76px * var(--reading-density,1)))!important}
+ html[data-ti-desktop-scale] .app .hero.hero-compact h1{font-size:clamp(26px,calc(3.8vw * var(--reading-density,1)),calc(50px * var(--reading-density,1)))!important}
+ html[data-ti-desktop-scale] .app .hero-content .intro{font-size:max(12px,calc(14px * var(--reading-density,1)))!important}
+ html[data-ti-desktop-scale]:not([data-ti-desktop-scale="100"]) .app .page-content :is(.brief-top h2,.brief-panel h2,.feed-disclosure h2){font-size:calc(24px * var(--reading-density,1))!important}
+ html[data-ti-desktop-scale]:not([data-ti-desktop-scale="100"]) .app .page-content :is(.brief-top h3,.stream-brief h3,.brief-headline,.brief-title,.current-story-title,.ti-reading-card h3){font-size:max(14px,calc(18px * var(--reading-density,1)))!important}
+ html[data-ti-desktop-scale]:not([data-ti-desktop-scale="100"]) .app .page-content :is(.brief-top,.brief-panel,.stream-brief,.current-events-panel,.feed-disclosure,.ti-reading-card) p{font-size:max(13px,calc(15px * var(--reading-density,1)))!important}
+}
