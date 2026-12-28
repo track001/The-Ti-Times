@@ -76,7 +76,7 @@ export default function LearningHints({tab}){
   function clear(){clearTimeout(timer);timer=null;if(target){if(oldDescription===null)target.removeAttribute('aria-describedby');else target.setAttribute('aria-describedby',oldDescription)}target=null;oldDescription=null;setHint(null)}
   function find(ev){const path=ev.composedPath?.()||[];return path.find(n=>n instanceof Element&&n.matches(CONTROL))||ev.target?.closest?.(CONTROL)}
   function prepare(ev){if(ev.pointerType==='touch')return;const el=find(ev);if(!el||el.closest(EXCLUDE)||el.disabled)return;if(ev.type==='focusin'&&!el.matches(':focus-visible'))return;if(el===target)return;clear();const text=explainControl(el);if(!text)return;target=el;oldDescription=el.getAttribute('aria-describedby');timer=setTimeout(()=>{if(!el.isConnected)return clear();const r=el.getBoundingClientRect();const width=Math.min(300,window.innerWidth-24);const below=r.bottom+10;const above=below+110>window.innerHeight;setHint({text,left:Math.max(12,Math.min(r.left,window.innerWidth-width-12)),top:above?Math.max(8,r.top-9):below,above,width});el.setAttribute('aria-describedby',[oldDescription,'learning-control-hint'].filter(Boolean).join(' '))},ev.type==='focusin'?120:450)}
-  function leave(ev){const el=find(ev);if(el===target&&!el.contains(ev.relatedTarget))clear()}
+  function leave(ev){const el=find(ev);if(el&&el===target&&!(ev.relatedTarget instanceof Node&&el.contains(ev.relatedTarget)))clear()}
   function onKey(ev){if(ev.key==='Escape')clear()}
   document.addEventListener('pointerover',prepare,true);document.addEventListener('pointerout',leave,true);
   document.addEventListener('focusin',prepare,true);document.addEventListener('focusout',leave,true);
