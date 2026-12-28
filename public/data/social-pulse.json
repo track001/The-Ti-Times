@@ -1,6 +1,15 @@
 {
   "discussions": [
     {
+      "title": "Trump calls Taiwan part of China in social media post",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
+      "source": "Reuters",
+      "lane": "Technology & AI",
+      "published": "2026-12-28T14:38:41+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
       "title": "Alabama Barker Posts Holiday TikTok Haul 1 Year After Saying She Wouldn’t Due to Viral Lingerie Gifts from Dad Travis Barker",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUzloSGUyNnM1YmZxcWo0dXJib2JaWEZ3Mi1GUW1YWlBCMWp5UTJqUEFiTFpmNUw4LXhoMFNTZ3JieVc2VWlvUmJmTlQ0elVZNlcwYnAyUjRDOVBLV2ZtbGlvdFdSQlpMNDh0c015OTVkNlJYb2dyYnJHWWxsVXAyanFXaEVwcUZKZ2VxYg?oc=5",
       "source": "People",
@@ -28,15 +37,6 @@
       "related": []
     },
     {
-      "title": "She sold her likeness to an AI firm — then watched her bot go viral",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMk9DeXBzNHN2QjdYbllJUUJYd0d6MFhVbkJpeFJKTFFhOWVKT255RExOc09lNDdSTzBJaXhyc0JpQmtFY0RiaktKSGxkWDM2RWN0TEs5Z3FDZjJFNl96T0RuZ19DSURPbWV6ZldjWUJ4VGhVb3VqQVVJenBUb2JuZXNudDZGUkt1UnJ2aGlfNWNVNWRpSXBlQ1VLZWFrTzF0RExyWi1aaFA1bzdFMEg4Y0p3?oc=5",
-      "source": "The Washington Post",
-      "lane": "Technology & AI",
-      "published": "2026-12-26T11:01:13+00:00",
-      "evidence": "Reported online discussion",
-      "related": []
-    },
-    {
       "title": "2026: Protests, viral one-liners and cricket - what got India talking this year",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40OTZ3TndleVZTMm12RGJodFNCNnYydmNVX29xVTZMNHR0WTZxcGZ1bndRNElfcHlFa0h2bjdjakI5OWIyaDQyRU1YTld2elkyeFNVVUlkWUtRblk?oc=5",
       "source": "BBC",
@@ -54,31 +54,22 @@
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
+          "title": "¿Viajas al Caribe? Ataque a Cuba provoca cancelaciones y retrasos",
+          "url": "https://www.usatoday.com/story/travel/news/2026/12/28/eeuu-restringe-vuelos-sobre-cuba-aerolineas-destinos-afectados/93397816007/",
+          "source": "USA Today"
+        },
+        {
           "title": "Ataque de EEUU a Cuba provoca interrupciones de vuelos en el Caribe y más allá",
           "url": "https://apnews.com/article/cuba-eeuu-caribe-vuelos-faa-bahamas-miami-224e68fd2ae653002c36d0e9841b4f9b",
           "source": "Associated Press"
         }
       ],
-      "traffic": "200+"
-    },
-    {
-      "title": "major richard star act",
-      "published": "2026-12-28T17:00:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Trump signs a law upping compensation for medically retired veterans with combat-related injuries",
-          "url": "https://apnews.com/article/trump-veterans-benefits-bill-signing-fe0b235024027e428f60084801b48a60",
-          "source": "Associated Press"
-        }
-      ],
-      "traffic": "1000+"
+      "traffic": "500+"
     }
   ],
-  "discussionUpdated": "2026-12-28T18:11:38.577953+00:00",
-  "searchUpdated": "2026-12-28T18:11:38.577953+00:00",
+  "discussionUpdated": "2026-12-28T18:14:28.719239+00:00",
+  "searchUpdated": "2026-12-28T18:14:28.719239+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-28T18:11:38.577953+00:00"
+  "attemptedAt": "2026-12-28T18:14:28.719239+00:00"
 }

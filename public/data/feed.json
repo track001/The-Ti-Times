@@ -86,21 +86,18 @@
       "completedAt": "2026-12-28T07:54:25.841875+00:00"
     }
   ],
-  "generatedAt": "2026-12-28T18:11:33.671470+00:00",
-  "collectionStartedAt": "2026-12-28T18:11:08.285903+00:00",
+  "generatedAt": "2026-12-28T18:14:23.742531+00:00",
+  "collectionStartedAt": "2026-12-28T18:14:08.488733+00:00",
   "latestArticleAt": "2026-12-28T17:15:00+00:00",
-  "successfulSources": 90,
+  "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
     "Google DeepMind",
     "PC Gamer",
-    "UKClimbing news",
-    "AI major headlines",
-    "ClimbingNoise discovery",
-    "Gaming and cultural analysis"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1311,
-  "clusteredStoryCount": 1187,
+  "rawArticleCount": 1353,
+  "clusteredStoryCount": 1229,
   "storyCount": 93,
   "groupedStories": 35,
   "duplicatesConsolidated": 124,
