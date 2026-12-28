@@ -71,6 +71,7 @@ import {
 
 import './style.css';
 import Recommendations from './Recommendations.jsx';
+import LearningHints from './LearningHints.jsx';
 import {DesktopScale,initializeDesktopScale} from './DesktopScale.jsx';
 import './editorialHeaders.css';
 import ArticleInsight,{InsightPreview,InsightDetails,InsightContext} from './ArticleInsight.jsx';
@@ -1582,7 +1583,7 @@ function App() {
 
       <CompetitionReviewNotice open={()=>navigate('Climbing')}/>
 
-      </>}{tab==='My Desk'&&<><CompetitionReviewNotice open={()=>navigate('Climbing')}/></>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start"><Recommendations onSave={addDeskLink}/>
+      </>}{tab==='My Desk'&&<><CompetitionReviewNotice open={()=>navigate('Climbing')}/></>}{(tab==='My Desk')&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,margin:'12px 0 4px',flexWrap:'wrap'}}><span style={{fontSize:13,opacity:.8}}>{new Intl.DateTimeFormat('en-US',{dateStyle:'full'}).format(new Date())}</span><button onClick={()=>navigate('Feed')} style={{fontSize:13,padding:'7px 12px',borderRadius:20}}>Back to briefing</button></div>}<div className="page-content" id="reading-start"><Recommendations onSave={addDeskLink}/><LearningHints tab={tab}/>
         {tab === 'Weather' && <SheepProcession effects={activeAtmosphere}/>}
         <TabGuide tab={tab}/>
         

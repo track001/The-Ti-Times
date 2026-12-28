@@ -1,0 +1,9 @@
+/* Shared, restrained editorial affordances; leave existing functional layouts intact. */
+.learning-control-hint{position:fixed;z-index:2147483000;pointer-events:none;padding:10px 13px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:9px;background:#1b202b;color:#f0e9e2;box-shadow:0 6px 24px #0005;font-family:system-ui,sans-serif;font-size:13px;line-height:1.5;text-align:left;overflow-wrap:anywhere;box-sizing:border-box}
+.section-guide>summary{white-space:normal;line-height:1.5}
+.section-guide:not([open]){background:transparent!important;box-shadow:none!important;border-color:color-mix(in srgb,currentColor 14%,transparent)!important}
+.study-room :is(.study-fold,.study-activity,.study-guide-card),.learning-hub :is(.study-fold,.study-activity){min-width:0;overflow-wrap:anywhere}
+.study-room :is(.study-fold,.study-activity) > :is(p,ul),.learning-hub .study-fold>p{max-inline-size:78ch}
+.study-room :is(.learning-subnav,[aria-label="Learning subjects"]){gap:8px;flex-wrap:wrap}
+.study-room :is(.learning-subnav,[aria-label="Learning subjects"]) button{white-space:normal;text-align:center;min-height:40px}
+@media(max-width:719px){.study-room :is(.learning-subnav,[aria-label="Learning subjects"]) button{min-height:44px}.section-guide summary{min-height:32px;display:list-item;padding-block:5px}}
