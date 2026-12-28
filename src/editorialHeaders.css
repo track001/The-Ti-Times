@@ -135,3 +135,10 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6,.brief-headline,.brief-title,.current-story-title,.feed-compact-list a):not([data-case=original], [contenteditable=true]){text-transform:capitalize}
 .app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6,.brief-headline,.brief-title,.current-story-title,.feed-compact-list a)[data-case=original],
 .app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6) :is(code,kbd,pre,small,input,textarea,[data-case=original]){text-transform:none}
+
+/* Visible, accessible article disposition controls, separate from bookmarks. */
+.reading-actions{gap:6px 8px;margin:8px 0 5px;align-items:center}
+.reading-actions button,.reading-filter button{color:inherit;opacity:1;border-color:#b7adbd70;background:#ffffff07;font-weight:600;min-height:34px;padding:6px 10px}
+.reading-actions .reading-done{color:#b6e2c9;border-color:#97c9b26b}
+.reading-scope{display:block;font-size:11px;opacity:.8;margin-top:3px;font-weight:400}
+@media(max-width:719px){.reading-actions button,.reading-filter button{min-height:44px}.reading-actions{gap:7px}}

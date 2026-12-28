@@ -93,10 +93,11 @@ function BriefStory({entry,data,stories,lead=false}){
    <summary><span>{displayTitle(story.title)}</span><ChevronDown size={17} aria-hidden="true"/></summary>
    <div className="priority-brief-context">
     {story.summary&&<p>{displayProse(story.summary)}</p>}
-    <a href={story.url} target="_blank" rel="noopener noreferrer">Read original source</a><ReadingActions item={story}/>
+    <a href={story.url} target="_blank" rel="noopener noreferrer">Read original source</a>
     <ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/><LearningSections><StoryConnections item={story} extra={stories}/><PlainTerms text={story.title+' '+(story.summary||'')}/></LearningSections>
    </div>
   </details>
+  <ReadingActions item={story}/>
  </article>
 }
 
