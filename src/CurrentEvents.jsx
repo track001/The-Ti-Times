@@ -1,3 +1,4 @@
+import {LearningSections} from './LearningSections.jsx';
 import {useReadingProgress,ReadingFilter,ReadingActions} from './ReadingProgress.jsx';
 import {ChipStoryContext,isChipThread,elapsedLabel} from './StoryContext.jsx';
 import {priorityBriefing,extraPriorityLabel} from './briefPriority.js';
@@ -92,9 +93,8 @@ function BriefStory({entry,data,stories,lead=false}){
    <summary><span>{displayTitle(story.title)}</span><ChevronDown size={17} aria-hidden="true"/></summary>
    <div className="priority-brief-context">
     {story.summary&&<p>{displayProse(story.summary)}</p>}
-    {!isChipThread(story)&&story.editorial?.why&&<p><strong>Why it matters:</strong> {displayProse(story.editorial.why)}</p>}
     <a href={story.url} target="_blank" rel="noopener noreferrer">Read original source</a><ReadingActions item={story}/>
-    <ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/>
+    <ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/><LearningSections><StoryConnections item={story} extra={stories}/><PlainTerms text={story.title+' '+(story.summary||'')}/></LearningSections>
    </div>
   </details>
  </article>
@@ -135,7 +135,7 @@ function CurrentEvents({saved=[],onSave}) {
             <span className="muted">{story.region}</span>{onSave&&<button className={'icon-button '+(starred?'starred':'')} style={{marginLeft:'auto'}} aria-label={starred?'Remove saved article':'Save article'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button>}
           </div>
           <h3 className="current-story-title" style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
-          <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<ChipStoryContext story={story}/><StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/></div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
+          <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/></div><LearningSections><StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections><PlainTerms text={story.title+' '+(story.summary||'')}/></LearningSections><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
           </div><ReadingActions item={story}/>

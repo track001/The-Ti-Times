@@ -55,3 +55,16 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .reading-filter button:hover,.reading-actions button:hover,.reading-filter button:focus-visible,.reading-actions button:focus-visible{color:inherit;border-color:currentColor;background:#ffffff0a}
 .reading-state{color:#a2cfb7;font-size:12px}
 @media(max-width:719px){.reading-filter button,.reading-actions button{min-height:44px}.reading-filter{gap:4px 8px}}
+
+/* Reader-controlled article learning aids; source details and timelines remain available. */
+.learning-sections-preference{display:grid;gap:5px;padding:10px 0;border-block:1px solid #8883;min-width:0}
+.learning-sections-preference>label,.article-learning-toggle{display:flex!important;align-items:center;justify-content:flex-start;gap:9px;min-width:0;cursor:pointer;text-align:left;line-height:1.4}
+.learning-sections-preference>label{font-weight:600;font-size:inherit;min-height:32px}
+.learning-sections-preference>small{display:block;opacity:.82;line-height:1.5}
+.learning-sections-preference input[type=checkbox],.article-learning-toggle input[type=checkbox]{flex:0 0 16px;width:16px;height:16px;min-width:16px;margin:0;accent-color:var(--section-accent,#c8a6a0)}
+.article-learning-sections{margin:8px 0;min-width:0}
+.article-learning-toggle{min-height:30px;font-size:12px;font-weight:500;opacity:.86;margin:0 0 4px;padding:3px 0}
+.article-learning-toggle small{font-size:inherit;font-weight:400;opacity:.8}
+.article-learning-toggle:focus-within{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+.article-learning-sections>[hidden]{display:none!important}
+@media(max-width:700px){.article-learning-toggle{min-height:44px;font-size:13px}.learning-sections-preference>label{min-height:44px}.article-learning-sections{margin:5px 0}}
