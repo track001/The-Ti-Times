@@ -2,6 +2,16 @@
 export function currentEventContext(item) {
   if (!item?.region || !item.kind) return null;
   const editorial = item.editorial;
+  // Analysis of the public diplomatic issue, not a claim about weapons capability.
+  if (/\biran(?:ian)?\b/i.test(String(item.title||'')) && /\b(?:nuclear|iaea)\b/i.test(String(item.title||''))) {
+    const original = editorial && Array.isArray(editorial.sources) ? editorial.sources.filter(s=>typeof s.source==='string'&&typeof s.title==='string'&&typeof s.url==='string'&&s.url.startsWith('https://')) : [];
+    return {
+      why: typeof editorial?.why==='string'&&original.length ? editorial.why : 'The dispute is about independent verification as well as diplomatic intent. A decision to continue a nuclear program does not, by itself, establish whether international nonproliferation obligations have been met.',
+      question:'Why could nuclear negotiations remain stalled even if Iran says its nuclear program is peaceful?',
+      answer:'A promise about intent and a safeguards conclusion answer different questions. Peaceful nuclear research is not itself evidence of a weapons program. The IAEA independently evaluates whether a country is meeting its safeguards commitments; if it cannot verify declarations adequately, governments have less confidence in any new agreement. For negotiations, that creates a practical dilemma: easing pressure before verification may undermine trust, but refusing all dialogue may make restoring verification harder. A meaningful next development would be a publicly confirmed agreement on cooperation and an IAEA assessment of its implementation, rather than another statement of intent.',
+      sources:[...original,{source:'IAEA · background',title:'How safeguards support nuclear nonproliferation',url:'https://www.iaea.org/sites/default/files/18/09/sg-serving-nuclear-non-proliferation.pdf'}],
+    };
+  }
   if (editorial && [editorial.why, editorial.question, editorial.answer].every(v=>typeof v==='string' && v.trim()) && Array.isArray(editorial.sources) && editorial.sources.length && editorial.sources.every(s=>typeof s.source==='string' && typeof s.title==='string' && typeof s.url==='string' && s.url.startsWith('https://'))) return editorial;
   const title=String(item.title||'');
   const cuba=/\bcuba\b/i.test(title)&&/\b(?:strikes?|military action|military targets)\b/i.test(title)&&/\b(?:trump|u\.?s\.?)\b/i.test(title)&&String(item.published||'').startsWith('2026-12-28');

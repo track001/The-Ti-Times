@@ -86,3 +86,48 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary{height:32px;white-space:nowrap;gap:5px}
 .app .compact-masthead .ti-atmosphere>summary>svg{width:15px;height:15px;flex:none}
 @media(max-width:719px){.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary{height:44px}}
+
+/* One reading typography across this newspaper, based on the Current Events
+   briefing. Keep the masthead, navigation, status chips and controls intact. */
+.app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6),
+.app[data-topic] .page-content :is(.brief-headline,.brief-title,.current-story-title,.reading-brief h4 a,.ti-reading-card h3 a,.news-card h3 a,.edition-story h3 a,.feed-compact-list a){
+  font-family:'DM Sans',sans-serif!important;
+  color:#e4dfe5!important;
+  letter-spacing:normal!important;
+  text-transform:none;
+}
+.app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6) a{
+  font-family:inherit;color:inherit;
+}
+.app .page-content :is(.article-meta,.ti-reading-meta,.brief-meta,.story-meta,.source-meta){
+  font-family:'DM Sans',sans-serif!important;
+  letter-spacing:normal!important;
+}
+.app .page-content :is(.article-meta,.brief-meta,.story-meta,.source-meta){
+  font-size:12px;line-height:1.4;color:#c8bfca;
+}
+.app .page-content :is(.article-meta,.ti-reading-meta) :is(span,time,a){font-family:inherit;letter-spacing:normal}
+.app .page-content :is(.section-title,.adhd-page-heading,.ft-heading,.wb-header,.career-board>div:first-child,[aria-label="Current events"]>header) h2,
+.app .page-content :is(.art-museum,.dining-page)>h2{
+  font-size:1.15rem;font-weight:700!important;line-height:1.3;
+}
+.app .page-content :is(.brief-top,.brief-panel,.feed-disclosure) h2,
+.app[data-topic="Feed"] .daily-brief .brief-top h2{
+  font-size:1.02rem!important;font-weight:700!important;line-height:1.3;
+}
+.app .page-content :is(.brief-headline,.brief-title,.ti-reading-card h3,.ti-reading-card h3 a,.edition-story h3,.edition-story h3 a,.reading-brief h4,.reading-brief h4 a,.current-story-title,.ti-game-story h3,.feed-compact-list a),
+.app[data-topic="Feed"] .daily-brief .brief-headline{
+  font-size:14px!important;font-weight:650!important;line-height:1.35;
+}
+.app .page-content :is(.brief-line,.ti-reading-card,.edition-story,.reading-brief,.current-events-context) p{
+  font-family:'DM Sans',sans-serif;line-height:1.55;
+}
+/* Desktop density remains effective, with readable minimums. */
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+  html[data-ti-desktop-scale]:not([data-ti-desktop-scale="100"]) .app .page-content :is(.brief-top h2,.brief-panel h2,.feed-disclosure h2,.priority-brief-header h2){
+    font-size:max(15px,calc(1.02rem * var(--reading-density,1)))!important;
+  }
+  html[data-ti-desktop-scale]:not([data-ti-desktop-scale="100"]) .app .page-content :is(.brief-top h3,.stream-brief h3,.brief-headline,.brief-title,.current-story-title,.ti-reading-card h3,.edition-story h3,.reading-brief h4){
+    font-size:max(14px,calc(14px * var(--reading-density,1)))!important;
+  }
+}

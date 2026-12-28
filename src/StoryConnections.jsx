@@ -215,7 +215,10 @@ export function analyze(item,edition=[]){
  if(!question&&item.learningBrief?.kind==='study')question=clean(item.learningBrief.question);
  if(!why&&pair?.shared)why='These reports overlap on '+pair.shared+'. Compare the dates and the people involved before treating them as two accounts of the same event.';
  const limited=!why;
- return {pair,voice:voices[angle?.[4]],source:!!source&&!pair?.why&&!current?.sources?.length,limited,focus,detail,current,
+ // Show a learning exercise only when it has a specific, authored reasoning path.
+ // Broad category templates and headline-only fallbacks are not learning exercises.
+ const showReflection=Boolean(question&&answer&&(current?.sources?.length||(pair?.q&&pair?.answer)||guide));
+ return {showReflection,pair,voice:voices[angle?.[4]],source:!!source&&!pair?.why&&!current?.sources?.length,limited,focus,detail,current,
   why:why||'The supplied text gives no clear consequence beyond the headline. Open the original for the full account.',
   question:question||(detail?'What can you support from the excerpt about “'+focus+'”?':'What would you need from the original reporting on “'+focus+'”?'),
   answer:answer||(detail?'The source gives this detail: “'+detail+'” A broader conclusion about who benefits or what caused it needs additional reporting.':'Only the headline is available. Check the original for the event, its date, and the people directly affected before drawing a conclusion.')};
@@ -243,7 +246,7 @@ export default function StoryConnections({item,extra=empty,children}){
  const [rows,setRows]=React.useState(null);
  React.useEffect(()=>{let active=true;getEdition().then(data=>{if(active)setRows(data)});return()=>{active=false}},[]);
  const data=React.useMemo(()=>analyze(item,extra.length?[...extra,...(rows||[])]:rows||[]),[item,extra,rows]);
- const {pair,voice,source,why,question,answer,detail,limited,current}=data;
+ const {showReflection,pair,voice,source,why,question,answer,detail,limited,current}=data;
  const pairedDetail=pair&&evidence(pair.link.description||pair.link.summary);
  const posts=(reading[item.url]||empty).filter(post=>{
   const age=Date.now()-Date.parse(post.published);
@@ -264,7 +267,7 @@ export default function StoryConnections({item,extra=empty,children}){
  {voice&&<div style={{margin:'12px 0',padding:12,border:'1px solid currentColor',borderRadius:14}}><strong>Background · {voice[0]}</strong><p>{voice[3]}</p><a href={voice[2]} target="_blank" rel="noopener noreferrer">{voice[1]}</a></div>}
  {children}
  </details>
- <ThinkThrough title={item.title} id={item.url} question={question} context={why} answer={answer} evidence={current?null:pair?<p style={{fontSize:'0.92em'}}><b>Compare with </b><Link item={pair.link}/>{pairedDetail&&pairedDetail!==detail&&<span>{pairedDetail}</span>}</p>:detail&&<p style={{fontSize:'0.92em'}}><b>{from} · </b>{detail}</p>}/>
+ {showReflection&&<ThinkThrough title={item.title} id={item.url} question={question} context={why} answer={answer} editorial evidence={null}/>}
  </div>;
 }
 
