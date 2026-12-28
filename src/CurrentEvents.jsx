@@ -28,6 +28,34 @@ export default function NewsAndTrends({saved=[],onSave}) {
 }
 
 const MAX_STORIES = 8;
+const storyThreads = [
+  /\b(cuba|cuban|havana)\b/i,
+  /\b(taiwan|taipei|tsmc)\b/i,
+  /\b(nvidia|megaspeed|ai chips?|chip export|export controls?|semiconductor)\b/i,
+  /\b(iran|iranian|tehran|iaea)\b/i,
+  /\b(vodafone)\b/i
+];
+const threadWords = title => new Set(String(title||'').toLowerCase().match(/[a-z]{4,}/g)?.filter(w=>!['says','said','after','amid','with','from','about','latest','news','reports','report','announces','government','officials','strike','strikes','president','military','united','states'].includes(w))||[]);
+export function sameDevelopingStory(a,b){
+  const at=a.title||'',bt=b.title||'';
+  if(storyThreads.some(re=>re.test(at)&&re.test(bt)))return true;
+  const aw=threadWords(at),bw=threadWords(bt);
+  return a.region===b.region && [...aw].filter(w=>bw.has(w)).length>=3;
+}
+function StoryTimeline({story,history=[]}){
+  const prior=[...new Map(history.filter(x=>x.url!==story.url&&validLink(x.url)&&Number.isFinite(Date.parse(x.published))&&Date.now()-Date.parse(x.published)<=14*DAY&&sameDevelopingStory(story,x)).map(x=>[x.url,x])).values()].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).slice(0,4);
+  if(!prior.length)return null;
+  return <details style={{margin:'10px 0 4px',minWidth:0,overflowWrap:'anywhere'}}>
+    <summary style={{cursor:'pointer',minHeight:32,fontSize:13,fontWeight:600}}>Follow the story · {prior.length} related {prior.length===1?'report':'reports'}</summary>
+    <div style={{display:'grid',gap:10,padding:'4px 0 8px'}}>
+      {prior.map(x=><div key={x.url} style={{borderTop:'1px solid #8883',paddingTop:8,minWidth:0}}>
+        <small className="muted">{dateLabel(x.published)} · {x.source}</small>
+        <a href={x.url} target="_blank" rel="noopener noreferrer" style={{display:'block',fontSize:14,fontWeight:600,lineHeight:1.45}}>{displayTitle(x.title)}</a>
+        {x.summary&&<p className="muted" style={{margin:'4px 0 0',fontSize:13,lineHeight:1.5}}>{displayProse(x.summary)}</p>}
+      </div>)}
+    </div>
+  </details>;
+}
 function useCurrentEvents() {
   const [data,setData] = useState(null);
   const [failed,setFailed] = useState(false);
@@ -69,7 +97,7 @@ export function CurrentEventsBrief({onOpen}) {
     {!data ? <p role="status">{failed?'Current events temporarily unavailable.':'Loading current events…'}</p> : !stories.length ? <p role="status">No recent qualifying reports.</p> : <div style={{display:'grid',gap:0}}>
       {stories.map((story,index)=><article key={story.url} style={{minWidth:0,padding:'12px 0',borderTop:index?'1px solid #8883':'0'}}>
         <div className="muted" style={{fontSize:12,lineHeight:1.5,marginBottom:4,overflowWrap:'anywhere'}}>{story.region} · {story.source} · {dateLabel(story.published)}</div>
-        <a href={story.url} target="_blank" rel="noopener noreferrer" style={{fontWeight:600,fontSize:'1rem',lineHeight:1.5,display:'inline-block',overflowWrap:'anywhere'}}>{displayTitle(story.title)}</a>{story.summary && <p className="muted" style={{margin:"5px 0 0",fontSize:13,lineHeight:1.5,overflowWrap:"anywhere"}}>{displayProse(story.summary)}</p>}
+        <a href={story.url} target="_blank" rel="noopener noreferrer" style={{fontWeight:600,fontSize:'1rem',lineHeight:1.5,display:'inline-block',overflowWrap:'anywhere'}}>{displayTitle(story.title)}</a>{story.summary && <p className="muted" style={{margin:"5px 0 0",fontSize:13,lineHeight:1.5,overflowWrap:"anywhere"}}>{displayProse(story.summary)}</p>}<StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/>
       </article>)}
     </div>}
   </section>;
@@ -94,7 +122,7 @@ function CurrentEvents({saved=[],onSave}) {
             <span className="muted">{story.region}</span>{onSave&&<button className={'icon-button '+(starred?'starred':'')} style={{marginLeft:'auto'}} aria-label={starred?'Remove saved article':'Save article'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button>}
           </div>
           <h3 className="current-story-title" style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
-          <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections></div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
+          <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/></div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
           </div>

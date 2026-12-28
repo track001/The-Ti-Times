@@ -146,8 +146,9 @@ def select(rows):
         fresh = age <= dt.timedelta(hours=24)
         significant = focus(row) or (row["kind"] in ("security", "disaster", "diplomacy") and BREAKING.search(row["title"]))
         # Retain verified context for an active story, but newer developments win.
-        return (bool(significant and age <= dt.timedelta(hours=48)), fresh,
-                bool(row.get("editorial")), stamp(row), bool(row.get("summary")))
+        return (bool(significant and age <= dt.timedelta(hours=48)),
+                bool(row.get("editorial") and age <= dt.timedelta(hours=48)), fresh,
+                stamp(row), bool(row.get("summary")))
     ranked = sorted(rows, key=score, reverse=True)
     def duplicate(row, old):
         a, b = tokens(row["title"]), tokens(old["title"])
@@ -214,6 +215,26 @@ def responses(story, now, candidates):
         if not any(m['label']==old['label'] or m['url']==old['url'] for old in out):out.append(m)
     return out[:3]
 
+def story_history(rows, now):
+    """Keep previous verified reports for ongoing threads, not private user history."""
+    by_url = {}
+    for row in rows:
+        try:
+            when = dt.datetime.fromisoformat(row["published"].replace("Z", "+00:00"))
+            if not -dt.timedelta(hours=1) <= now-when <= dt.timedelta(days=14):
+                continue
+            if not row["url"].startswith("https://") or not row.get("title") or not row.get("source"):
+                continue
+            if EXCLUDE.search(row["title"]) or SENSITIVE.search(row["title"]):
+                continue
+            item = {k: row.get(k,"") for k in ("region","kind","title","summary","source","published","url")}
+            if item["url"] not in by_url or item["summary"] and not by_url[item["url"]]["summary"]:
+                by_url[item["url"]] = item
+        except (KeyError, TypeError, ValueError):
+            continue
+    return sorted(by_url.values(), key=lambda r:r["published"], reverse=True)[:120]
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     candidates = []
@@ -251,6 +272,7 @@ def main():
         result = {"status": "collected", "updated": now.isoformat(), "stories": stories}
     else:
         result = {"status": "retained", "updated": previous.get("updated"), "stories": previous.get("stories", [])[:MAX_STORIES]}
+    result["history"] = story_history(result["stories"] + previous.get("stories", []) + previous.get("history", []), now)
     result["attemptedAt"] = now.isoformat()
     DEST.parent.mkdir(parents=True, exist_ok=True)
     temp = DEST.with_suffix(".tmp")

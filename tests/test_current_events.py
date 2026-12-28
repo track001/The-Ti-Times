@@ -57,3 +57,14 @@ class CurrentEventsTest(unittest.TestCase):
         self.assertEqual(len(select(rows)),7)
         self.assertNotIn('https://example.test/routine',[x['url'] for x in select(rows)])
         self.assertEqual(classify('Vodafone confirms cyberattack','Europe')[0],'cyber')
+
+    def test_history_retains_recent_reports_across_editions(self):
+        from current_events import story_history
+        now=dt.datetime(2026,12,28,18,tzinfo=dt.timezone.utc)
+        def row(title, date):
+            return dict(title=title,source='Reuters',published=date,url='https://example.test/'+title,summary='Verified source excerpt')
+        latest=row('New nuclear report','2026-12-28T12:00:00+00:00')
+        earlier=row('Earlier nuclear report','2026-12-21T12:00:00+00:00')
+        expired=row('Old report','2026-11-01T12:00:00+00:00')
+        self.assertEqual(story_history([latest,earlier,expired,latest],now),[
+            dict(region='',kind='',**latest),dict(region='',kind='',**earlier)])
