@@ -86,21 +86,22 @@
       "completedAt": "2026-12-28T07:54:25.841875+00:00"
     }
   ],
-  "generatedAt": "2026-12-28T18:14:23.742531+00:00",
-  "collectionStartedAt": "2026-12-28T18:14:08.488733+00:00",
-  "latestArticleAt": "2026-12-28T17:15:00+00:00",
-  "successfulSources": 93,
+  "generatedAt": "2026-12-28T23:04:31.920949+00:00",
+  "collectionStartedAt": "2026-12-28T23:04:16.867071+00:00",
+  "latestArticleAt": "2026-12-28T22:51:08+00:00",
+  "successfulSources": 92,
   "totalSources": 96,
   "failedSources": [
     "Google DeepMind",
     "PC Gamer",
-    "UKClimbing news"
+    "UKClimbing news",
+    "AI Risks & alerts"
   ],
-  "rawArticleCount": 1353,
-  "clusteredStoryCount": 1229,
+  "rawArticleCount": 1331,
+  "clusteredStoryCount": 1212,
   "storyCount": 93,
-  "groupedStories": 35,
-  "duplicatesConsolidated": 124,
+  "groupedStories": 34,
+  "duplicatesConsolidated": 119,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -126,8 +127,8 @@
       "General": 10
     },
     "Space & Aviation": {
-      "Missions & launches": 6,
-      "Aviation & safety": 2,
+      "Missions & launches": 5,
+      "Aviation & safety": 3,
       "Space systems": 2
     },
     "Climbing": {
@@ -158,21 +159,21 @@
   "retentionDays": 30,
   "items": [
     {
-      "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
-      "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
-      "source": "The Record",
-      "summary": "The fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees.",
+      "title": "Japan suspends some online services after My Number Portal breach",
+      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "source": "BleepingComputer",
+      "summary": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people. [...]",
       "category": "Cyber & Tech",
-      "published": "2026-12-28T17:15:00+00:00",
+      "published": "2026-12-28T22:51:08+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
-          "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
-          "source": "The Record",
-          "summary": "The fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees.",
+          "title": "Japan suspends some online services after My Number Portal breach",
+          "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+          "source": "BleepingComputer",
+          "summary": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people. [...]",
           "category": "Cyber & Tech",
-          "published": "2026-12-28T17:15:00+00:00",
+          "published": "2026-12-28T22:51:08+00:00",
           "priority": "informational"
         }
       ],
@@ -180,26 +181,122 @@
       "editorialLane": "Threat intelligence"
     },
     {
-      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
-      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
-      "source": "The Hacker News",
-      "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the…",
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "source": "BleepingComputer",
+      "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
       "category": "Cyber & Tech",
-      "published": "2026-12-28T17:00:39+00:00",
+      "published": "2026-12-28T21:37:41+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
-          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
-          "source": "The Hacker News",
-          "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the…",
+          "title": "Blackboard confirms security breach behind global LMS outage",
+          "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+          "source": "BleepingComputer",
+          "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
           "category": "Cyber & Tech",
-          "published": "2026-12-28T17:00:39+00:00",
+          "published": "2026-12-28T21:37:41+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
       "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Agentic AI’s cybersecurity wake-up call for government",
+      "url": "https://federalnewsnetwork.com/commentary/2026/12/agentic-ais-cybersecurity-wake-up-call-for-government/",
+      "source": "Federal News Network",
+      "summary": "For federal leaders, the takeaway is clear: Treat autonomous AI systems as powerful mission tools, but also as powerful cyber actors.",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-28T21:29:22+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Agentic AI’s cybersecurity wake-up call for government",
+          "url": "https://federalnewsnetwork.com/commentary/2026/12/agentic-ais-cybersecurity-wake-up-call-for-government/",
+          "source": "Federal News Network",
+          "summary": "For federal leaders, the takeaway is clear: Treat autonomous AI systems as powerful mission tools, but also as powerful cyber actors.",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-28T21:29:22+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
+    },
+    {
+      "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+      "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+      "source": "NASA",
+      "summary": "NASA will head into 2027 with 40% of the world’s nations working with the agency through the Artemis Accords to advance transparent, peaceful, responsible, and…",
+      "category": "Space & Aviation",
+      "published": "2026-12-28T20:58:44+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+          "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+          "source": "NASA",
+          "summary": "NASA will head into 2027 with 40% of the world’s nations working with the agency through the Artemis Accords to advance transparent, peaceful, responsible, and…",
+          "category": "Space & Aviation",
+          "published": "2026-12-28T20:58:44+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-28T19:59:35+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+          "source": "BleepingComputer",
+          "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-28T19:59:35+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "15-Year-Old Bayes Wilder Climbs 5.15a in Utah",
+      "url": "https://gripped.com/news/15-year-old-bayes-wilder-climbs-5-15a-in-utah/",
+      "source": "Gripped outdoor climbing",
+      "summary": "The young American climber ticks his hardest sport climb yet The post 15-Year-Old Bayes Wilder Climbs 5.15a in Utah appeared first on Gripped Magazine .",
+      "category": "Climbing",
+      "published": "2026-12-28T19:07:08+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "15-Year-Old Bayes Wilder Climbs 5.15a in Utah",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4zWFpGWk1xcU1FblRBclRMVW91YkVfSUp0ZzAyWjY2bm1kcVlmSHJkNGM5em5OX3VaMEh0T3NLaXh4OEF4ZVJnSGRQUGJXM3NiWFZMemwwYll3bURGc3E3UzV3Y3dzY09GeEJwM2RiLWZra2NlNmFsRGxvSQ?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-28T20:23:38+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "15-Year-Old Bayes Wilder Climbs 5.15a in Utah",
+          "url": "https://gripped.com/news/15-year-old-bayes-wilder-climbs-5-15a-in-utah/",
+          "source": "Gripped outdoor climbing",
+          "summary": "The young American climber ticks his hardest sport climb yet The post 15-Year-Old Bayes Wilder Climbs 5.15a in Utah appeared first on Gripped Magazine .",
+          "category": "Climbing",
+          "published": "2026-12-28T19:07:08+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
     },
     {
       "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
@@ -324,28 +421,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
-      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-      "source": "The Hacker News",
-      "summary": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-28T03:49:24+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
-          "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-          "source": "The Hacker News",
-          "summary": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-28T03:49:24+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "David Krumholtz Says He Didn’t Plan to ‘Just Run Away’ and ‘Stop Acting’ After Announcing He’d Put His Career on Hold: ‘I Want Something New For My Life’",
@@ -491,6 +566,28 @@
       "editorialLane": "Industry & tools"
     },
     {
+      "title": "Our 6 favorite astrophotos of 2026, captured by you",
+      "url": "https://www.space.com/stargazing/astrophotography/our-6-favorite-astrophotos-of-2026-captured-by-you",
+      "source": "Space.com",
+      "summary": "From northern lights dancing above a Boeing Dreamliner to totality over Greenland, we celebrate some of the most spectacular images shared by our readers and…",
+      "category": "Space & Aviation",
+      "published": "2026-12-27T13:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Our 6 favorite astrophotos of 2026, captured by you",
+          "url": "https://www.space.com/stargazing/astrophotography/our-6-favorite-astrophotos-of-2026-captured-by-you",
+          "source": "Space.com",
+          "summary": "From northern lights dancing above a Boeing Dreamliner to totality over Greenland, we celebrate some of the most spectacular images shared by our readers and…",
+          "category": "Space & Aviation",
+          "published": "2026-12-27T13:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Aviation & safety"
+    },
+    {
       "title": "Astronauts remove and replace failed coolant pump module on ISS spacewalk",
       "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
       "source": "Space.com",
@@ -506,28 +603,6 @@
           "summary": "Two astronauts continued their work restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
           "category": "Space & Aviation",
           "published": "2026-12-27T11:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "January full moon 2027: When, where and how to see the Wolf Moon",
-      "url": "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon",
-      "source": "Space.com",
-      "summary": "Your guide to January's full Wolf Moon, from peak times to skywatching highlights.",
-      "category": "Space & Aviation",
-      "published": "2026-12-26T16:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "January full moon 2027: When, where and how to see the Wolf Moon",
-          "url": "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon",
-          "source": "Space.com",
-          "summary": "Your guide to January's full Wolf Moon, from peak times to skywatching highlights.",
-          "category": "Space & Aviation",
-          "published": "2026-12-26T16:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -572,28 +647,6 @@
           "summary": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and…",
           "category": "Cyber & Tech",
           "published": "2026-12-26T14:31:40+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "source": "BleepingComputer",
-      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-25T15:21:32+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-          "source": "BleepingComputer",
-          "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-25T15:21:32+00:00",
           "priority": "informational"
         }
       ],
@@ -1281,6 +1334,28 @@
       "editorialLane": "Threat intelligence"
     },
     {
+      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "source": "The Hacker News",
+      "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T19:36:16+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+          "source": "The Hacker News",
+          "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T19:36:16+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
       "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
       "source": "Ars Technica",
@@ -1301,28 +1376,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
-      "source": "NASA",
-      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones…",
-      "category": "Space & Aviation",
-      "published": "2026-12-23T17:00:09+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-          "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
-          "source": "NASA",
-          "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones…",
-          "category": "Space & Aviation",
-          "published": "2026-12-23T17:00:09+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "How Clint Eastwood Earned the Respect of Climbers on The Eiger in 1974",
@@ -1583,36 +1636,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "Space Force mulls data integration effort worth billions",
-      "url": "https://defensescoop.com/2026/12/22/space-force-mulls-data-integration-effort-worth-billions/",
-      "source": "DefenseScoop",
-      "summary": "The “autonomous tactical fabric” could shape into a multi-billion dollar program through the next five years, according to an RFI. The post Space Force mulls…",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-22T18:10:51+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Space Force mulls data integration effort worth billions",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZzd5S2JUYkFqSW1NYmlPTGtZZFd6UnF5R1JDM1ZBbHlPV3pUQXNSaUFCUGN3dlI5N1F3UlpZanZELTFxSWE4MWh4aGpxZlNSajdYTmJ3d2wyUkZDWmpXajd4eWRzU1NRdmlPTFFBRExuUjRFMFFNTU9yUk84ejNacVNKMHdSa3VkUGV5dmFWYWhGNVd6a2FQZA?oc=5",
-          "source": "DefenseScoop",
-          "summary": "",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-22T18:14:17+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Space Force mulls data integration effort worth billions",
-          "url": "https://defensescoop.com/2026/12/22/space-force-mulls-data-integration-effort-worth-billions/",
-          "source": "DefenseScoop",
-          "summary": "The “autonomous tactical fabric” could shape into a multi-billion dollar program through the next five years, according to an RFI. The post Space Force mulls…",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-22T18:10:51+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2
     },
     {
       "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
@@ -2337,37 +2360,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Space systems"
-    },
-    {
-      "title": "Will Bosi Says V19 or V20 Could be Possible",
-      "url": "https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/",
-      "source": "Gripped outdoor climbing",
-      "summary": "\"I think we still have the potential to push the hardest grade quite a bit maybe to V19 or even V20 in the years to…",
-      "category": "Climbing",
-      "published": "2026-12-17T15:36:03+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Will Bosi Says V19 or V20 Could be Possible",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1NbHl6NGkwTTRNZE9QTFdBZWJBSlVuUkJsSHcyd1RWMnJPMEd1bVVuU0lXeHlJREE5MEJLZnBCaGtBNTJEM0ZpOE5MVTVmUTE4dGRoWlEzaFA3WlZwLXNRNTNfWGxvTFBjUHJVSklrb3VSU2g2NDJFdw?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-17T20:48:23+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Will Bosi Says V19 or V20 Could be Possible",
-          "url": "https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/",
-          "source": "Gripped outdoor climbing",
-          "summary": "\"I think we still have the potential to push the hardest grade quite a bit maybe to V19 or even V20 in the years to…",
-          "category": "Climbing",
-          "published": "2026-12-17T15:36:03+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Elite ascents"
     },
     {
       "title": "Movement’s New CEO Answers Our Questions About Routesetting, Mentorship, and Unions",

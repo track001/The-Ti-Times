@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "updated": "2026-12-28T11:14:32.570695-07:00",
-  "checked": 58,
+  "updated": "2026-12-28T16:04:43.161727-07:00",
+  "checked": 61,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -476,86 +476,6 @@
       }
     },
     {
-      "title": " Information Systems Security Officer (ISSO)",
-      "company": "Accenture Federal Services",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "location": "Colorado Springs, CO",
-      "workplace": "",
-      "url": "https://boards.greenhouse.io/accenturefederalservices/jobs/4735765006?gh_jid=4735765006",
-      "track": "Cybersecurity / InfoSec",
-      "about": "&nbsp; At Accenture Federal Services, nothing matters more than helping the US federal government make the nation stronger and safer and life better for people. Our 13,000+ people are united in a shared purpose to pursue the limitless potential of technology and ingenuity for clients across defense, national security, public safety, civilian, and military health organizations.&nbsp; &nbsp; Join Accenture Federal Services, a technology company within global Accenture. Recognized as a Glassdoor Top 100 Best Place to Work, we offer a collaborative and caring community where you feel like you belong and are empowered to grow, learn and thrive thr",
-      "salary": "",
-      "clearance": [
-        "Active Secret",
-        "Security Clearance",
-        "security clearance"
-      ],
-      "experience": [],
-      "preferredExperience": [],
-      "requirements": [
-        "Join Accenture Federal Services, a technology company within global Accenture. Recognized as a Glassdoor Top 100 Best Place to Work, we offer a collaborative and caring community where you feel like you belong and are empowered to grow, learn and thrive through hands-on experienc",
-        "Experience supporting RMF implementation, Authority to Operate (ATO) activities, security control assessments, continuous monitoring, POA&M management, vulnerability management, audit readiness, and cybersecurity compliance initiatives.",
-        "Experience working with government stakeholders, system owners, and technical teams to maintain operational authorization requirements and resolve compliance findings.",
-        "Active Secret or higher clearance",
-        "Security Clearance Requirements:",
-        "Active Secret or higher security clearance required",
-        "As required by local law, Accenture Federal Services provides reasonable ranges of compensation for hired roles based on labor costs in the states of California, Colorado, Connecticut, Hawaii, Illinois, Maine, Maryland, Massachusetts, Minnesota, New Jersey, New York, Ohio, Vermon",
-        "As a company wholly dedicated to serving the US federal government, we bring together the best talent to help reinvent how federal agencies operate and deliver greater value for their mission and the American people. We have an unwavering commitment to creating a culture in which"
-      ],
-      "skills": [
-        "RMF",
-        "Security+",
-        "NIST",
-        "Cyber risk",
-        "Vulnerability management",
-        "POA&M",
-        "Incident response"
-      ],
-      "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-12-14",
-      "deadline": "",
-      "checked": "2026-12-28",
-      "requiredYears": null,
-      "score": 96,
-      "profileScore": 99,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Minimum years not extracted; review mandatory qualifications"
-      ],
-      "matchedSkills": [
-        "RMF",
-        "Security+",
-        "NIST",
-        "Cyber risk",
-        "Vulnerability management",
-        "POA&M"
-      ],
-      "professionalMatches": [
-        "RMF",
-        "Security+",
-        "NIST",
-        "Cyber risk",
-        "Vulnerability management",
-        "POA&M"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "Incident response"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": {
-        "occupation": "Information Security Analysts",
-        "range": "$75k\u201398k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
       "title": "Junior Cybersecurity Analyst (RMF / Vulnerability / Cloud)",
       "company": "Systems Security Engineering Group",
       "location": "Colorado Springs, CO",
@@ -663,6 +583,86 @@
       "pathway": "Direct experience",
       "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
       "payReference": null
+    },
+    {
+      "title": " Information Systems Security Officer (ISSO)",
+      "company": "Accenture Federal Services",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "location": "Colorado Springs, CO",
+      "workplace": "",
+      "url": "https://boards.greenhouse.io/accenturefederalservices/jobs/4735765006?gh_jid=4735765006",
+      "track": "Cybersecurity / InfoSec",
+      "about": "&nbsp; At Accenture Federal Services, nothing matters more than helping the US federal government make the nation stronger and safer and life better for people. Our 13,000+ people are united in a shared purpose to pursue the limitless potential of technology and ingenuity for clients across defense, national security, public safety, civilian, and military health organizations.&nbsp; &nbsp; Join Accenture Federal Services, a technology company within global Accenture. Recognized as a Glassdoor Top 100 Best Place to Work, we offer a collaborative and caring community where you feel like you belong and are empowered to grow, learn and thrive thr",
+      "salary": "",
+      "clearance": [
+        "Active Secret",
+        "Security Clearance",
+        "security clearance"
+      ],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Join Accenture Federal Services, a technology company within global Accenture. Recognized as a Glassdoor Top 100 Best Place to Work, we offer a collaborative and caring community where you feel like you belong and are empowered to grow, learn and thrive through hands-on experienc",
+        "Experience supporting RMF implementation, Authority to Operate (ATO) activities, security control assessments, continuous monitoring, POA&M management, vulnerability management, audit readiness, and cybersecurity compliance initiatives.",
+        "Experience working with government stakeholders, system owners, and technical teams to maintain operational authorization requirements and resolve compliance findings.",
+        "Active Secret or higher clearance",
+        "Security Clearance Requirements:",
+        "Active Secret or higher security clearance required",
+        "As required by local law, Accenture Federal Services provides reasonable ranges of compensation for hired roles based on labor costs in the states of California, Colorado, Connecticut, Hawaii, Illinois, Maine, Maryland, Massachusetts, Minnesota, New Jersey, New York, Ohio, Vermon",
+        "As a company wholly dedicated to serving the US federal government, we bring together the best talent to help reinvent how federal agencies operate and deliver greater value for their mission and the American people. We have an unwavering commitment to creating a culture in which"
+      ],
+      "skills": [
+        "RMF",
+        "Security+",
+        "NIST",
+        "Cyber risk",
+        "Vulnerability management",
+        "POA&M",
+        "Incident response"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-14",
+      "deadline": "",
+      "checked": "2026-12-28",
+      "requiredYears": null,
+      "score": 96,
+      "profileScore": 99,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications"
+      ],
+      "matchedSkills": [
+        "RMF",
+        "Security+",
+        "NIST",
+        "Cyber risk",
+        "Vulnerability management",
+        "POA&M"
+      ],
+      "professionalMatches": [
+        "RMF",
+        "Security+",
+        "NIST",
+        "Cyber risk",
+        "Vulnerability management",
+        "POA&M"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Incident response"
+      ],
+      "pathway": "Direct experience",
+      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
+      "payReference": {
+        "occupation": "Information Security Analysts",
+        "range": "$75k\u201398k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
     },
     {
       "title": "Information System Security Engineer ",
@@ -999,64 +999,6 @@
       "projectMatches": [],
       "growthSkills": [
         "MBSE",
-        "Cameo"
-      ],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
-    },
-    {
-      "title": "Systems Engineer",
-      "company": "I2X Technologies",
-      "location": "Colorado Springs, CO",
-      "url": "https://careers-i2xisys.icims.com/jobs/16349/systems-engineer/job?in_iframe=1",
-      "about": "Systems engineering lifecycle support for ground and space mission systems.",
-      "experience": [
-        "2 years of relevant experience"
-      ],
-      "requirements": [
-        "Systems requirements and lifecycle engineering",
-        "DOORS requirements management",
-        "MBSE and Cameo"
-      ],
-      "salary": "$75,000\u201395,000/yr",
-      "clearance": [
-        "TS with SCI eligibility"
-      ],
-      "source": "Employer careers \u00b7 individual posting",
-      "checked": "2026-12-17",
-      "skills": [
-        "Requirements traceability",
-        "MBSE",
-        "DOORS",
-        "Cameo"
-      ],
-      "workplace": "",
-      "posted": "",
-      "reviewNote": "Transition role; DOORS and Cameo are significant gaps to verify before applying.",
-      "track": "Systems / Test",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "requiredYears": 2,
-      "score": 81,
-      "profileScore": 81,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Requirements traceability"
-      ],
-      "professionalMatches": [
-        "Requirements traceability"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "MBSE",
-        "DOORS",
         "Cameo"
       ],
       "pathway": "Systems transition",
@@ -1408,6 +1350,64 @@
       "payReference": null
     },
     {
+      "title": "Systems Engineer",
+      "company": "I2X Technologies",
+      "location": "Colorado Springs, CO",
+      "url": "https://careers-i2xisys.icims.com/jobs/16349/systems-engineer/job?in_iframe=1",
+      "about": "Systems engineering lifecycle support for ground and space mission systems.",
+      "experience": [
+        "2 years of relevant experience"
+      ],
+      "requirements": [
+        "Systems requirements and lifecycle engineering",
+        "DOORS requirements management",
+        "MBSE and Cameo"
+      ],
+      "salary": "$75,000\u201395,000/yr",
+      "clearance": [
+        "TS with SCI eligibility"
+      ],
+      "source": "Employer careers \u00b7 individual posting",
+      "checked": "2026-12-17",
+      "skills": [
+        "Requirements traceability",
+        "MBSE",
+        "DOORS",
+        "Cameo"
+      ],
+      "workplace": "",
+      "posted": "",
+      "reviewNote": "Transition role; DOORS and Cameo are significant gaps to verify before applying.",
+      "track": "Systems / Test",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "requiredYears": 2,
+      "score": 81,
+      "profileScore": 81,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Requirements traceability"
+      ],
+      "professionalMatches": [
+        "Requirements traceability"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "MBSE",
+        "DOORS",
+        "Cameo"
+      ],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
       "title": "Software Engineer (Associate or Experienced)",
       "company": "Boeing",
       "state": "COS",
@@ -1724,6 +1724,77 @@
       "payReference": null
     },
     {
+      "title": "System Administrator II",
+      "company": "Trace3",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "location": "Colorado Springs, CO",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/trace3/jobs/8155504?gh_jid=8155504",
+      "track": "IT / Infrastructure",
+      "about": "Who is Trace3 ? Trace3 is a leading Transformative IT Authority, providing unique technology solutions and consulting services to our clients. Equipped with elite engineering and dynamic innovation, we empower IT executives and their organizations to achieve competitive advantage through a process of Integrate, Automate, Innovate. Our culture at Trace3 embodies the spirit of a startup with the advantage of a scalable business. Employees can grow their career and have fun while doing it! Trace3 is headquartered in Irvine, California. We employ more than 1,200 people all over the United States. Our major field office locations include Denver, I",
+      "salary": "$85,000 to $110,000",
+      "clearance": [
+        "Active Secret"
+      ],
+      "experience": [],
+      "preferredExperience": [
+        "EDUCATION: Bachelors with 5+ or Master with 3+ Years of Experience"
+      ],
+      "requirements": [
+        "REQUIRED SKILLS AND EXPERIENCE:",
+        "Must have an Active Secret Clearance",
+        "Experience in Systems Administration of complex applications on Windows and Unix/Linux platforms.",
+        "Experience with Linux and Windows system administration including installing and configuring systems from the OS level up.",
+        "Experience with VMWare installation and configuration and Systems Administration of EXSi hosts, deploying and configuring VMware vCenter, configure virtual storage using ISCSI and NFS storage.",
+        "Experience with Information Assurance policies and procedures and the ability to apply IA requirements to an existing system, experience with applying group policies from Active Directory.",
+        "Experience with scripting languages (developing, debugging, and maintaining",
+        "EDUCATION: Bachelors with 5+ or Master with 3+ Years of Experience",
+        "CLEARANCE REQUIRMENT: Secret",
+        "While performing the duties of this job, the employee is regularly required to:"
+      ],
+      "skills": [
+        "SQL",
+        "Linux",
+        "Windows",
+        "DoD",
+        "Configuration management"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-22",
+      "deadline": "",
+      "checked": "2026-12-28",
+      "requiredYears": null,
+      "score": 72,
+      "profileScore": 72,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Minimum years not extracted; review mandatory qualifications"
+      ],
+      "matchedSkills": [
+        "SQL",
+        "Linux",
+        "Windows",
+        "DoD",
+        "Configuration management"
+      ],
+      "professionalMatches": [
+        "SQL",
+        "Linux",
+        "Windows",
+        "DoD",
+        "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Adjacent pathway",
+      "applicationFocus": "Lead with Windows/Linux, troubleshooting, security configuration and scripting.",
+      "payReference": null
+    },
+    {
       "title": "Cloud Infrastructure Engineer ",
       "company": "Accenture Federal Services",
       "state": "COS",
@@ -1793,77 +1864,6 @@
         "Cloud",
         "CI/CD"
       ],
-      "pathway": "Adjacent pathway",
-      "applicationFocus": "Lead with Windows/Linux, troubleshooting, security configuration and scripting.",
-      "payReference": null
-    },
-    {
-      "title": "System Administrator II",
-      "company": "Trace3",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "location": "Colorado Springs, CO",
-      "workplace": "",
-      "url": "https://job-boards.greenhouse.io/trace3/jobs/8155504?gh_jid=8155504",
-      "track": "IT / Infrastructure",
-      "about": "Who is Trace3 ? Trace3 is a leading Transformative IT Authority, providing unique technology solutions and consulting services to our clients. Equipped with elite engineering and dynamic innovation, we empower IT executives and their organizations to achieve competitive advantage through a process of Integrate, Automate, Innovate. Our culture at Trace3 embodies the spirit of a startup with the advantage of a scalable business. Employees can grow their career and have fun while doing it! Trace3 is headquartered in Irvine, California. We employ more than 1,200 people all over the United States. Our major field office locations include Denver, I",
-      "salary": "$85,000 to $110,000",
-      "clearance": [
-        "Active Secret"
-      ],
-      "experience": [],
-      "preferredExperience": [
-        "EDUCATION: Bachelors with 5+ or Master with 3+ Years of Experience"
-      ],
-      "requirements": [
-        "REQUIRED SKILLS AND EXPERIENCE:",
-        "Must have an Active Secret Clearance",
-        "Experience in Systems Administration of complex applications on Windows and Unix/Linux platforms.",
-        "Experience with Linux and Windows system administration including installing and configuring systems from the OS level up.",
-        "Experience with VMWare installation and configuration and Systems Administration of EXSi hosts, deploying and configuring VMware vCenter, configure virtual storage using ISCSI and NFS storage.",
-        "Experience with Information Assurance policies and procedures and the ability to apply IA requirements to an existing system, experience with applying group policies from Active Directory.",
-        "Experience with scripting languages (developing, debugging, and maintaining",
-        "EDUCATION: Bachelors with 5+ or Master with 3+ Years of Experience",
-        "CLEARANCE REQUIRMENT: Secret",
-        "While performing the duties of this job, the employee is regularly required to:"
-      ],
-      "skills": [
-        "SQL",
-        "Linux",
-        "Windows",
-        "DoD",
-        "Configuration management"
-      ],
-      "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-12-22",
-      "deadline": "",
-      "checked": "2026-12-28",
-      "requiredYears": null,
-      "score": 72,
-      "profileScore": 72,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Minimum years not extracted; review mandatory qualifications"
-      ],
-      "matchedSkills": [
-        "SQL",
-        "Linux",
-        "Windows",
-        "DoD",
-        "Configuration management"
-      ],
-      "professionalMatches": [
-        "SQL",
-        "Linux",
-        "Windows",
-        "DoD",
-        "Configuration management"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
       "pathway": "Adjacent pathway",
       "applicationFocus": "Lead with Windows/Linux, troubleshooting, security configuration and scripting.",
       "payReference": null
@@ -2034,6 +2034,100 @@
       "payReference": null
     },
     {
+      "title": "Project Manager",
+      "company": "Eldorado Climbing",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Louisville, CO, US",
+      "workplace": "",
+      "url": "https://climbingbusinessjournal.com/job/project-manager/",
+      "track": "Climbing industry",
+      "about": "Company Description: Since 1994, Eldorado Climbing has been an industry leader in designing, manufacturing, and building custom, modular, and DIY climbing structures for climbing gyms, universities, rec centers, parks, schools, and homeowners across North America. Based in Louisville, CO, Eldorado has decades of experience and the widest range of climbing products available anywhere. The company provides world-class products and services and is committed to excellence, ensuring every climbing structure exceeds expectations in durability, functionality, and design. Position Overview: The Project Manager directs all phases of custom projects an",
+      "salary": "$65,000.00 - $75,000.00",
+      "clearance": [],
+      "experience": [
+        "Experience: 2+ years of construction management experience as a Foreman, Superintendent or Assistant Project Manager."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Company Description: Since 1994, Eldorado Climbing has been an industry leader in designing, manufacturing, and building custom, modular, and DIY climbing structures for climbing gyms, universities, rec centers, parks, schools, and homeowners across North America. Based in Louisv",
+        "Education: Bachelor\u2019s degree in Construction Management, Project Management, or a related field; or an equivalent combination of education and professional experience.",
+        "Experience: 2+ years of construction management experience as a Foreman, Superintendent or Assistant Project Manager. Hands-on experience in welding, carpentry, and shotcrete preferred."
+      ],
+      "skills": [
+        "SOPs"
+      ],
+      "source": "Climbing jobs \u00b7 Climbing Business Journal",
+      "posted": "2026-12-28",
+      "deadline": "2027-01-30",
+      "checked": "2026-12-28",
+      "requiredYears": 2,
+      "score": 60,
+      "profileScore": 60,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": [
+        "SOPs"
+      ],
+      "professionalMatches": [
+        "SOPs"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Industry watch",
+      "applicationFocus": "",
+      "payReference": null
+    },
+    {
+      "title": "Customer Service Manager",
+      "company": "Climbing Collective",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Longmont, CO, US",
+      "workplace": "",
+      "url": "https://climbingbusinessjournal.com/job/customer-service-manager/",
+      "track": "Climbing industry",
+      "about": "The Customer Service Manager will oversee all front desk operations, ensuring that every visitor receives outstanding customer service. This role involves managing front desk staff, handling member inquiries, and maintaining a positive and organized front desk environment. The ideal candidate will be personable, detail-oriented, and passionate about climbing and community engagement. Key Responsibilities: Operational Management: Assist in managing day-to-day operations of the climbing gym, ensuring a clean, safe, and welcoming environment for all members and guests. Setting up and managing the monthly front desk schedule Develop and/or implem",
+      "salary": "",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Promote gym programs, services classes, retail products, engagements and events to enhance member experience and involvement in the community.",
+        "Train front desk staff on operations and day to day tasks required to be exceptional at their role.",
+        "Qualifications:",
+        "Previous experience in a customer service or management role, preferably in a fitness or recreational environment.",
+        "How to Apply: Interested candidates should submit a resume and a cover letter detailing their relevant experience and enthusiasm for the climbing community to bryan@climbingcollective.co with the subject line \u201cFront Desk Manager Application.\u201d"
+      ],
+      "skills": [
+        "SOPs"
+      ],
+      "source": "Climbing jobs \u00b7 Climbing Business Journal",
+      "posted": "2026-12-08",
+      "deadline": "2027-02-06",
+      "checked": "2026-12-17",
+      "requiredYears": null,
+      "score": 55,
+      "profileScore": 55,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": [
+        "SOPs"
+      ],
+      "professionalMatches": [
+        "SOPs"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Industry watch",
+      "applicationFocus": "",
+      "payReference": null
+    },
+    {
       "title": "Team Coach",
       "company": "The Spot",
       "state": "DEN",
@@ -2122,100 +2216,6 @@
       "fitCautions": [],
       "matchedSkills": [],
       "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Industry watch",
-      "applicationFocus": "",
-      "payReference": null
-    },
-    {
-      "title": "Project Manager",
-      "company": "Eldorado Climbing",
-      "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "location": "Louisville, CO, US",
-      "workplace": "",
-      "url": "https://climbingbusinessjournal.com/job/project-manager/",
-      "track": "Climbing industry",
-      "about": "Company Description: Since 1994, Eldorado Climbing has been an industry leader in designing, manufacturing, and building custom, modular, and DIY climbing structures for climbing gyms, universities, rec centers, parks, schools, and homeowners across North America. Based in Louisville, CO, Eldorado has decades of experience and the widest range of climbing products available anywhere. The company provides world-class products and services and is committed to excellence, ensuring every climbing structure exceeds expectations in durability, functionality, and design. Position Overview: The Project Manager directs all phases of custom projects an",
-      "salary": "$65,000.00 - $75,000.00",
-      "clearance": [],
-      "experience": [
-        "Experience: 2+ years of construction management experience as a Foreman, Superintendent or Assistant Project Manager."
-      ],
-      "preferredExperience": [],
-      "requirements": [
-        "Company Description: Since 1994, Eldorado Climbing has been an industry leader in designing, manufacturing, and building custom, modular, and DIY climbing structures for climbing gyms, universities, rec centers, parks, schools, and homeowners across North America. Based in Louisv",
-        "Education: Bachelor\u2019s degree in Construction Management, Project Management, or a related field; or an equivalent combination of education and professional experience.",
-        "Experience: 2+ years of construction management experience as a Foreman, Superintendent or Assistant Project Manager. Hands-on experience in welding, carpentry, and shotcrete preferred."
-      ],
-      "skills": [
-        "SOPs"
-      ],
-      "source": "Climbing jobs \u00b7 Climbing Business Journal",
-      "posted": "2026-12-28",
-      "deadline": "2027-01-30",
-      "checked": "2026-12-28",
-      "requiredYears": 2,
-      "score": 60,
-      "profileScore": 60,
-      "fitBand": "watch",
-      "fitCautions": [],
-      "matchedSkills": [
-        "SOPs"
-      ],
-      "professionalMatches": [
-        "SOPs"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Industry watch",
-      "applicationFocus": "",
-      "payReference": null
-    },
-    {
-      "title": "Customer Service Manager",
-      "company": "Climbing Collective",
-      "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "location": "Longmont, CO, US",
-      "workplace": "",
-      "url": "https://climbingbusinessjournal.com/job/customer-service-manager/",
-      "track": "Climbing industry",
-      "about": "The Customer Service Manager will oversee all front desk operations, ensuring that every visitor receives outstanding customer service. This role involves managing front desk staff, handling member inquiries, and maintaining a positive and organized front desk environment. The ideal candidate will be personable, detail-oriented, and passionate about climbing and community engagement. Key Responsibilities: Operational Management: Assist in managing day-to-day operations of the climbing gym, ensuring a clean, safe, and welcoming environment for all members and guests. Setting up and managing the monthly front desk schedule Develop and/or implem",
-      "salary": "",
-      "clearance": [],
-      "experience": [],
-      "preferredExperience": [],
-      "requirements": [
-        "Promote gym programs, services classes, retail products, engagements and events to enhance member experience and involvement in the community.",
-        "Train front desk staff on operations and day to day tasks required to be exceptional at their role.",
-        "Qualifications:",
-        "Previous experience in a customer service or management role, preferably in a fitness or recreational environment.",
-        "How to Apply: Interested candidates should submit a resume and a cover letter detailing their relevant experience and enthusiasm for the climbing community to bryan@climbingcollective.co with the subject line \u201cFront Desk Manager Application.\u201d"
-      ],
-      "skills": [
-        "SOPs"
-      ],
-      "source": "Climbing jobs \u00b7 Climbing Business Journal",
-      "posted": "2026-12-08",
-      "deadline": "2027-02-06",
-      "checked": "2026-12-17",
-      "requiredYears": null,
-      "score": 55,
-      "profileScore": 55,
-      "fitBand": "watch",
-      "fitCautions": [],
-      "matchedSkills": [
-        "SOPs"
-      ],
-      "professionalMatches": [
-        "SOPs"
-      ],
       "projectMatches": [],
       "growthSkills": [],
       "pathway": "Industry watch",
@@ -2592,76 +2592,6 @@
       "payReference": null
     },
     {
-      "title": "Software Integration Engineer",
-      "company": "True Anomaly",
-      "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "location": "Denver, CO or Long Beach, CA",
-      "workplace": "",
-      "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5144935007",
-      "track": "Systems / Test",
-      "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors \u2014 enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It\u2019s the people. Our team is our competitive advanta",
-      "salary": "$90,000 - $225,000",
-      "clearance": [
-        "TS/SCI clearance"
-      ],
-      "experience": [
-        "1 to 7+ years of experience building complex software systems across embedded, backend, validation, and operational domains."
-      ],
-      "preferredExperience": [
-        "10+ years of experience in developing and/or producing flight software, GNC, simulation, or ground software for space applications."
-      ],
-      "requirements": [
-        "QUALIFICATIONS",
-        "Bachelor's degree in computer science, aerospace engineering, or related field.",
-        "1 to 7+ years of experience building complex software systems across embedded, backend, validation, and operational domains.",
-        "Significant experience across several of the following areas:",
-        "Experience with low-level device driver development and safety-critical systems.",
-        "Experience with embedded RTOS environments such as RTLinux, VxWorks, or RTEMS.",
-        "Experience developing simulation environments for spaceflight physics",
-        "Experience debugging complex multi-process, multi-threaded, or distributed systems under operational conditions.",
-        "Experience supporting spacecraft, robotics, defense, or other mission-critical operational systems.",
-        "Experience in designing, building, and evolving service architectures and internal infrastructure that serve multiple products."
-      ],
-      "skills": [
-        "Test & evaluation",
-        "Linux",
-        "TypeScript",
-        "C/C++"
-      ],
-      "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-12-10",
-      "deadline": "",
-      "checked": "2026-12-28",
-      "requiredYears": 1,
-      "score": 87,
-      "profileScore": 87,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Test & evaluation",
-        "Linux"
-      ],
-      "professionalMatches": [
-        "Test & evaluation",
-        "Linux"
-      ],
-      "projectMatches": [
-        "TypeScript"
-      ],
-      "growthSkills": [
-        "C/C++"
-      ],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
-    },
-    {
       "title": "2027 Early Career Systems Engineer",
       "company": "Anduril",
       "state": "DEN",
@@ -2776,6 +2706,76 @@
       "projectMatches": [],
       "growthSkills": [
         "Polygraph"
+      ],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "Software Integration Engineer",
+      "company": "True Anomaly",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO or Long Beach, CA",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5144935007",
+      "track": "Systems / Test",
+      "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors \u2014 enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It\u2019s the people. Our team is our competitive advanta",
+      "salary": "$90,000 - $225,000",
+      "clearance": [
+        "TS/SCI clearance"
+      ],
+      "experience": [
+        "1 to 7+ years of experience building complex software systems across embedded, backend, validation, and operational domains."
+      ],
+      "preferredExperience": [
+        "10+ years of experience in developing and/or producing flight software, GNC, simulation, or ground software for space applications."
+      ],
+      "requirements": [
+        "QUALIFICATIONS",
+        "Bachelor's degree in computer science, aerospace engineering, or related field.",
+        "1 to 7+ years of experience building complex software systems across embedded, backend, validation, and operational domains.",
+        "Significant experience across several of the following areas:",
+        "Experience with low-level device driver development and safety-critical systems.",
+        "Experience with embedded RTOS environments such as RTLinux, VxWorks, or RTEMS.",
+        "Experience developing simulation environments for spaceflight physics",
+        "Experience debugging complex multi-process, multi-threaded, or distributed systems under operational conditions.",
+        "Experience supporting spacecraft, robotics, defense, or other mission-critical operational systems.",
+        "Experience in designing, building, and evolving service architectures and internal infrastructure that serve multiple products."
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Linux",
+        "TypeScript",
+        "C/C++"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-10",
+      "deadline": "",
+      "checked": "2026-12-28",
+      "requiredYears": 1,
+      "score": 87,
+      "profileScore": 87,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Linux"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "Linux"
+      ],
+      "projectMatches": [
+        "TypeScript"
+      ],
+      "growthSkills": [
+        "C/C++"
       ],
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
@@ -3089,7 +3089,7 @@
       ],
       "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
       "workplace": "",
-      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335070007?gh_jid=5335070007",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335050007?gh_jid=5335050007",
       "track": "Software / Front-end",
       "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
       "salary": "",
@@ -3160,7 +3160,8 @@
         "range": "$82k\u2013105k/yr",
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
+      },
+      "newSince": "2026-12-28"
     },
     {
       "title": "Software Engineer I, Spacecraft Simulation (New Grad)",
@@ -3306,6 +3307,86 @@
       }
     },
     {
+      "title": "Junior Software Engineer ",
+      "company": "GRVTY",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Aurora, Colorado, United States; Sterling, Virginia, United States",
+      "workplace": "",
+      "url": "https://job-boards.greenhouse.io/grvty/jobs/4401839009",
+      "track": "Software / Front-end",
+      "about": "&nbsp; What Impact You'll Have We are seeking an enthusiastic Junior Software Engineer with 2+ years of experience to join our multi-team agile engineering program. In this role, you will work alongside senior engineers to develop, test, and maintain backend services, data workflows, and system interfaces supporting mission-critical capabilities. This is a hands-on technical role ideal for a software engineer with strong foundational skills who is eager to expand their knowledge of modern backend systems, containerized cloud environments, and DevSecOps best practices. What You'll be Owning Develop and maintain backend services, scripts, and e",
+      "salary": "$100,000 - $160,000",
+      "clearance": [
+        "security clearance",
+        "Secret clearance",
+        "polygraph"
+      ],
+      "experience": [
+        "We are seeking an enthusiastic Junior Software Engineer with 2+ years of experience to join our multi-team agile engineering program.",
+        "2+ years of professional software engineering experience developing backend applications or scripts."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "We are seeking an enthusiastic Junior Software Engineer with 2+ years of experience to join our multi-team agile engineering program. In this role, you will work alongside senior engineers to develop, test, and maintain backend services, data workflows, and system interfaces supp",
+        "Active or current Top-Secret (TS) security clearance.",
+        "Bachelor\u2019s degree in a STEM field (Computer Science, Computer Engineering, Software Engineering, or related discipline) or equivalent practical experience.",
+        "2+ years of professional software engineering experience developing backend applications or scripts.",
+        "Basic experience writing and building Dockerfiles and running containerized services locally; familiarity with the basics of Kubernetes .",
+        "Practical experience using Git (branching, merging, resolving basic merge conflicts, submitting pull requests) and running automated tests within CI/CD workflows.",
+        "Active or current Top-Secret clearance with SCI access and polygraph (TS/SCI with poly).",
+        "Privileged User eligibility (CompTIA Security+ certification, DoD 8570 IAT Level II, or equivalent).",
+        "Pay Range: At GRVTY, we understand that compensation is influenced by many factors\u2014such as geographic location, federal contract labor categories, wage rates, prior experience, skillsets, education, and certifications.",
+        "Pay Range: At GRVTY, we understand that compensation is influenced by many factors\u2014such as geographic location, federal contract labor categories, wage rates, prior experience, skillsets, education, and certifications."
+      ],
+      "skills": [
+        "Security+",
+        "Python",
+        "Git",
+        "DoD",
+        "Polygraph",
+        "Kubernetes",
+        "CI/CD"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-10-22",
+      "deadline": "",
+      "checked": "2026-12-28",
+      "requiredYears": 2,
+      "score": 86,
+      "profileScore": 86,
+      "fitBand": "stretch",
+      "fitCautions": [
+        "Verify polygraph requirement",
+        "Two years requested; confirm projects can count toward professional development experience",
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Security+",
+        "Python",
+        "Git",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "Security+",
+        "Python",
+        "Git",
+        "DoD"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Polygraph",
+        "Kubernetes",
+        "CI/CD"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null
+    },
+    {
       "title": "Software Engineer (II-III), Full Stack",
       "company": "True Anomaly",
       "state": "DEN",
@@ -3432,86 +3513,6 @@
       "projectMatches": [],
       "growthSkills": [
         "C/C++",
-        "CI/CD"
-      ],
-      "pathway": "Development transition",
-      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
-      "payReference": null
-    },
-    {
-      "title": "Junior Software Engineer ",
-      "company": "GRVTY",
-      "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "location": "Aurora, Colorado, United States; Sterling, Virginia, United States",
-      "workplace": "",
-      "url": "https://job-boards.greenhouse.io/grvty/jobs/4401839009",
-      "track": "Software / Front-end",
-      "about": "&nbsp; What Impact You'll Have We are seeking an enthusiastic Junior Software Engineer with 2+ years of experience to join our multi-team agile engineering program. In this role, you will work alongside senior engineers to develop, test, and maintain backend services, data workflows, and system interfaces supporting mission-critical capabilities. This is a hands-on technical role ideal for a software engineer with strong foundational skills who is eager to expand their knowledge of modern backend systems, containerized cloud environments, and DevSecOps best practices. What You'll be Owning Develop and maintain backend services, scripts, and e",
-      "salary": "$100,000 - $160,000",
-      "clearance": [
-        "security clearance",
-        "Secret clearance",
-        "polygraph"
-      ],
-      "experience": [
-        "We are seeking an enthusiastic Junior Software Engineer with 2+ years of experience to join our multi-team agile engineering program.",
-        "2+ years of professional software engineering experience developing backend applications or scripts."
-      ],
-      "preferredExperience": [],
-      "requirements": [
-        "We are seeking an enthusiastic Junior Software Engineer with 2+ years of experience to join our multi-team agile engineering program. In this role, you will work alongside senior engineers to develop, test, and maintain backend services, data workflows, and system interfaces supp",
-        "Active or current Top-Secret (TS) security clearance.",
-        "Bachelor\u2019s degree in a STEM field (Computer Science, Computer Engineering, Software Engineering, or related discipline) or equivalent practical experience.",
-        "2+ years of professional software engineering experience developing backend applications or scripts.",
-        "Basic experience writing and building Dockerfiles and running containerized services locally; familiarity with the basics of Kubernetes .",
-        "Practical experience using Git (branching, merging, resolving basic merge conflicts, submitting pull requests) and running automated tests within CI/CD workflows.",
-        "Active or current Top-Secret clearance with SCI access and polygraph (TS/SCI with poly).",
-        "Privileged User eligibility (CompTIA Security+ certification, DoD 8570 IAT Level II, or equivalent).",
-        "Pay Range: At GRVTY, we understand that compensation is influenced by many factors\u2014such as geographic location, federal contract labor categories, wage rates, prior experience, skillsets, education, and certifications.",
-        "Pay Range: At GRVTY, we understand that compensation is influenced by many factors\u2014such as geographic location, federal contract labor categories, wage rates, prior experience, skillsets, education, and certifications."
-      ],
-      "skills": [
-        "Security+",
-        "Python",
-        "Git",
-        "DoD",
-        "Polygraph",
-        "Kubernetes",
-        "CI/CD"
-      ],
-      "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-10-22",
-      "deadline": "",
-      "checked": "2026-12-28",
-      "requiredYears": 2,
-      "score": 86,
-      "profileScore": 86,
-      "fitBand": "stretch",
-      "fitCautions": [
-        "Verify polygraph requirement",
-        "Two years requested; confirm projects can count toward professional development experience",
-        "Confirm clearance, access and eligibility with the employer",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Security+",
-        "Python",
-        "Git",
-        "DoD"
-      ],
-      "professionalMatches": [
-        "Security+",
-        "Python",
-        "Git",
-        "DoD"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "Polygraph",
-        "Kubernetes",
         "CI/CD"
       ],
       "pathway": "Development transition",
@@ -3840,6 +3841,56 @@
       "payReference": null
     },
     {
+      "title": "Systems Engineer",
+      "company": "Leidos",
+      "state": "WA",
+      "location": "Keyport",
+      "url": "https://careers.leidos.com/jobs/18273219-systems-engineer",
+      "salary": "$87,100 to $157,450",
+      "about": "NUWC Keyport secure hardware and software integration.",
+      "clearance": [
+        "Active TS with SCI eligibility or TS/SCI"
+      ],
+      "experience": [
+        "Bachelor\u2019s + 4 years relevant experience",
+        "3 years hardware/software integration",
+        "2 years cloud deployment"
+      ],
+      "skills": [
+        "Security+",
+        "AWS"
+      ],
+      "score": 75,
+      "verified": "2026-12-17",
+      "requiredYears": 4,
+      "source": "Employer careers page",
+      "workplace": "On-site",
+      "track": "Systems / Test",
+      "fitBand": "stretch",
+      "fitCautions": [
+        "4+ years of relevant experience",
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Security+"
+      ],
+      "states": [
+        "WA"
+      ],
+      "profileScore": 75,
+      "professionalMatches": [
+        "Security+"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "AWS"
+      ],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
       "title": "Weapons Integration Engineer (6323)",
       "company": "Shield AI",
       "state": "WA",
@@ -3905,56 +3956,6 @@
       "projectMatches": [],
       "growthSkills": [
         "MBSE"
-      ],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
-    },
-    {
-      "title": "Systems Engineer",
-      "company": "Leidos",
-      "state": "WA",
-      "location": "Keyport",
-      "url": "https://careers.leidos.com/jobs/18273219-systems-engineer",
-      "salary": "$87,100 to $157,450",
-      "about": "NUWC Keyport secure hardware and software integration.",
-      "clearance": [
-        "Active TS with SCI eligibility or TS/SCI"
-      ],
-      "experience": [
-        "Bachelor\u2019s + 4 years relevant experience",
-        "3 years hardware/software integration",
-        "2 years cloud deployment"
-      ],
-      "skills": [
-        "Security+",
-        "AWS"
-      ],
-      "score": 75,
-      "verified": "2026-12-17",
-      "requiredYears": 4,
-      "source": "Employer careers page",
-      "workplace": "On-site",
-      "track": "Systems / Test",
-      "fitBand": "stretch",
-      "fitCautions": [
-        "4+ years of relevant experience",
-        "Confirm clearance, access and eligibility with the employer",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Security+"
-      ],
-      "states": [
-        "WA"
-      ],
-      "profileScore": 75,
-      "professionalMatches": [
-        "Security+"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "AWS"
       ],
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
@@ -4709,6 +4710,63 @@
       }
     },
     {
+      "title": "Entry-level Software Engineer",
+      "company": "Motorola Solutions",
+      "state": "IL",
+      "location": "Chicago metro / Schaumburg, IL",
+      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Entry-level-software-engineer_R70668",
+      "salary": "",
+      "about": "Entry-level telecommunications software engineering, integration and testing. Verify the listed work location and qualifications.",
+      "clearance": [],
+      "experience": [],
+      "skills": [
+        "C/C++",
+        "Linux",
+        "Test & evaluation"
+      ],
+      "score": 80,
+      "verified": "2026-12-17",
+      "leadType": "indexed",
+      "track": "Software / Front-end",
+      "source": "Employer careers \u00b7 Workday (indexed)",
+      "requiredYears": 0,
+      "companyAbout": "Public safety and critical communications technology.",
+      "requirements": [
+        "Early-career telecommunications software development and unit testing",
+        "C/C++ and embedded software; on-premise Linux/virtualization",
+        "Check full degree and eligibility requirements"
+      ],
+      "reviewNote": "Entry-level development pathway; embedded C/C++ rather than front-end.",
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Linux",
+        "Test & evaluation"
+      ],
+      "states": [
+        "IL"
+      ],
+      "profileScore": 80,
+      "professionalMatches": [
+        "Linux",
+        "Test & evaluation"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "C/C++"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": {
+        "occupation": "Software Developers",
+        "range": "$82k\u2013105k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
+    },
+    {
       "title": "Forward Deployed Software Engineer, New Grad - Commercial",
       "company": "Palantir",
       "state": "IL",
@@ -4757,63 +4815,6 @@
       "growthSkills": [
         "C/C++",
         "Java / C#"
-      ],
-      "pathway": "Development transition",
-      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
-      "payReference": {
-        "occupation": "Software Developers",
-        "range": "$82k\u2013105k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
-      "title": "Entry-level Software Engineer",
-      "company": "Motorola Solutions",
-      "state": "IL",
-      "location": "Chicago metro / Schaumburg, IL",
-      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Entry-level-software-engineer_R70668",
-      "salary": "",
-      "about": "Entry-level telecommunications software engineering, integration and testing. Verify the listed work location and qualifications.",
-      "clearance": [],
-      "experience": [],
-      "skills": [
-        "C/C++",
-        "Linux",
-        "Test & evaluation"
-      ],
-      "score": 80,
-      "verified": "2026-12-17",
-      "leadType": "indexed",
-      "track": "Software / Front-end",
-      "source": "Employer careers \u00b7 Workday (indexed)",
-      "requiredYears": 0,
-      "companyAbout": "Public safety and critical communications technology.",
-      "requirements": [
-        "Early-career telecommunications software development and unit testing",
-        "C/C++ and embedded software; on-premise Linux/virtualization",
-        "Check full degree and eligibility requirements"
-      ],
-      "reviewNote": "Entry-level development pathway; embedded C/C++ rather than front-end.",
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Linux",
-        "Test & evaluation"
-      ],
-      "states": [
-        "IL"
-      ],
-      "profileScore": 80,
-      "professionalMatches": [
-        "Linux",
-        "Test & evaluation"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "C/C++"
       ],
       "pathway": "Development transition",
       "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
@@ -5490,71 +5491,6 @@
       }
     },
     {
-      "title": "Cyber Project Associate",
-      "company": "Contact Government Services",
-      "state": "REMOTE",
-      "states": [
-        "REMOTE"
-      ],
-      "location": "Remote",
-      "workplace": "remote",
-      "url": "https://jobs.lever.co/cgsfederal/74c89386-a4d2-4a09-ae10-d2537a31e054",
-      "track": "Cybersecurity / InfoSec",
-      "about": "Project Associate, Cyber Breach Location: Remote Start date: Negotiable This role supports breach response operations involving compromised datasets, identification of impacted individuals, and preparation of notification deliverables. The position is remote and includes participation in an on-call rotation. The qualified candidate should have administrative experience with Relativity (other eDiscovery platforms are also helpful). We take a consultative approach in working with our clients and managing cases and an understanding of the Incident Response lifecycle is important for all members of the team. This position includes working with a ",
-      "salary": "",
-      "clearance": [],
-      "experience": [
-        "3+ years' experience handling data operations or reviews in legal technology, cyber, or eDiscovery"
-      ],
-      "preferredExperience": [],
-      "requirements": [
-        "The qualified candidate should have administrative experience with Relativity (other eDiscovery platforms are also helpful). We take a consultative approach in working with our clients and managing cases and an understanding of the Incident Response lifecycle is important for all",
-        "Experience and Qualifications",
-        "Undergraduate degree or equivalent practical experience in a relevant field",
-        "3+ years' experience handling data operations or reviews in legal technology, cyber, or eDiscovery",
-        "The following skills are preferred but not required",
-        "Relativity experience or similar review platforms",
-        "Experience with OCR, data validation, and dataset normalization",
-        "Relativity Certified Administrator certification"
-      ],
-      "skills": [
-        "SOPs",
-        "Windows",
-        "Incident response"
-      ],
-      "source": "Employer careers \u00b7 Lever",
-      "posted": "",
-      "deadline": "",
-      "checked": "2026-12-28",
-      "requiredYears": 3,
-      "score": 94,
-      "profileScore": 94,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm three-year minimum and which related experience counts"
-      ],
-      "matchedSkills": [
-        "SOPs",
-        "Windows"
-      ],
-      "professionalMatches": [
-        "SOPs",
-        "Windows"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "Incident response"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": {
-        "occupation": "Information Security Analysts",
-        "range": "$75k\u201398k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
       "title": "Vulnerability Security Engineer",
       "company": "Anduril",
       "state": "REMOTE",
@@ -5614,6 +5550,185 @@
       ],
       "projectMatches": [],
       "growthSkills": [],
+      "pathway": "Direct experience",
+      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
+      "payReference": {
+        "occupation": "Information Security Analysts",
+        "range": "$75k\u201398k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
+    },
+    {
+      "title": "Security Operations Analyst II",
+      "company": "AlphaSense",
+      "state": "REMOTE",
+      "states": [
+        "REMOTE"
+      ],
+      "location": "Remote - United States",
+      "workplace": "Remote",
+      "url": "https://job-boards.greenhouse.io/alphasense/jobs/8983429002",
+      "track": "Cybersecurity / InfoSec",
+      "about": "About AlphaSense:&nbsp; AlphaSense is the AI platform redefining market intelligence and workflow orchestration, trusted by thousands of leading organizations to drive faster, more confident decisions in business and finance. The platform combines domain-specific AI with a vast content universe of over 500 million premium business documents \u2014 including equity research, earnings calls, expert interviews, filings, news, and internal proprietary content. Purpose-built for speed, accuracy, and enterprise-grade security, AlphaSense helps teams extract critical insights, uncover market-moving trends, and automate complex workflows with high-quality",
+      "salary": "",
+      "clearance": [],
+      "experience": [
+        "2\u20134+ years of hands-on experience in a SOC, or security operations role with direct alert triage responsibility"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Required",
+        "2\u20134+ years of hands-on experience in a SOC, or security operations role with direct alert triage responsibility",
+        "Experience investigating identity-based alerts in an enterprise identity provider (e.g., Okta, Entra ID, or equivalent)",
+        "Experience with next-gen EDR platforms (e.g., CrowdStrike Falcon, SentinelOne, or equivalent) beyond basic alert review \u2014 RTR, process trees, custom detections",
+        "Hands-on SIEM experience with a cloud-native platform (e.g., Google SecOps/Chronicle, Microsoft Sentinel, or equivalent)",
+        "Experience working alongside or receiving escalations from a managed detection and response (MDR) partner",
+        "For base compensation, we set standard ranges for all roles based on function and level benchmarked against similar stage growth companies and internal comparables. In order to be compliant with local legislation, as well as to provide greater transparency to candidates, we share",
+        "In addition, it is the policy of AlphaSense to provide reasonable accommodation to qualified employees who have protected disabilities to the extent required by applicable laws, regulations, and ordinances where a particular employee works."
+      ],
+      "skills": [
+        "Security+",
+        "SIEM",
+        "Cloud",
+        "Incident response"
+      ],
+      "source": "Employer careers \u00b7 Greenhouse",
+      "posted": "2026-12-11",
+      "deadline": "",
+      "checked": "2026-12-28",
+      "requiredYears": 2,
+      "score": 81,
+      "profileScore": 81,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Verify hands-on alert triage and SOC tooling requirements"
+      ],
+      "matchedSkills": [
+        "Security+"
+      ],
+      "professionalMatches": [
+        "Security+"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "SIEM",
+        "Cloud",
+        "Incident response"
+      ],
+      "pathway": "Direct experience",
+      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
+      "payReference": {
+        "occupation": "Information Security Analysts",
+        "range": "$75k\u201398k/yr",
+        "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
+        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
+      }
+    },
+    {
+      "title": "Security Engineer, Infrastructure Security",
+      "company": "OpenAI",
+      "state": "REMOTE",
+      "states": [
+        "REMOTE"
+      ],
+      "location": "US - Remote",
+      "workplace": "Remote",
+      "url": "https://jobs.ashbyhq.com/openai/f51f750f-a737-4441-8f96-30133a2a8049",
+      "track": "Cybersecurity / InfoSec",
+      "about": "About the Team Security is at the foundation of OpenAI\u2019s mission to ensure that artificial general intelligence benefits all of humanity. The Security team protects OpenAI\u2019s technology, people, and products. We are technical in what we build but are operational in how we do our work, and are committed to supporting all products and research at OpenAI. Our Security team tenets include: prioritizing for impact, enabling researchers, preparing for future transformative technologies, and engaging a robust security culture. About the Role OpenAI is seeking a Security Engineer to join our Infrastructure Security (InfraSec) team. InfraSec protects t",
+      "salary": "$266K \u2013 $445K \u2022 Offers Equity",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Experience securing on-prem deployments and datacenters from construction to multi-tenant use."
+      ],
+      "skills": [
+        "Cloud",
+        "Kubernetes",
+        "CI/CD"
+      ],
+      "source": "Employer careers \u00b7 Ashby",
+      "posted": "2025-10-06",
+      "deadline": "",
+      "checked": "2026-12-28",
+      "requiredYears": null,
+      "score": 68,
+      "profileScore": 68,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Minimum years not extracted; review mandatory qualifications",
+        "Specialist cybersecurity skills may exceed current experience; verify hands-on requirements"
+      ],
+      "matchedSkills": [],
+      "professionalMatches": [],
+      "projectMatches": [],
+      "growthSkills": [
+        "Cloud",
+        "Kubernetes",
+        "CI/CD"
+      ],
+      "pathway": "Direct experience",
+      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
+      "payReference": null
+    },
+    {
+      "title": "Cyber Project Associate",
+      "company": "Contact Government Services",
+      "state": "REMOTE",
+      "states": [
+        "REMOTE"
+      ],
+      "location": "Remote",
+      "workplace": "remote",
+      "url": "https://jobs.lever.co/cgsfederal/74c89386-a4d2-4a09-ae10-d2537a31e054",
+      "track": "Cybersecurity / InfoSec",
+      "about": "Project Associate, Cyber Breach Location: Remote Start date: Negotiable This role supports breach response operations involving compromised datasets, identification of impacted individuals, and preparation of notification deliverables. The position is remote and includes participation in an on-call rotation. The qualified candidate should have administrative experience with Relativity (other eDiscovery platforms are also helpful). We take a consultative approach in working with our clients and managing cases and an understanding of the Incident Response lifecycle is important for all members of the team. This position includes working with a ",
+      "salary": "",
+      "clearance": [],
+      "experience": [
+        "3+ years' experience handling data operations or reviews in legal technology, cyber, or eDiscovery"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "The qualified candidate should have administrative experience with Relativity (other eDiscovery platforms are also helpful). We take a consultative approach in working with our clients and managing cases and an understanding of the Incident Response lifecycle is important for all",
+        "Experience and Qualifications",
+        "Undergraduate degree or equivalent practical experience in a relevant field",
+        "3+ years' experience handling data operations or reviews in legal technology, cyber, or eDiscovery",
+        "The following skills are preferred but not required",
+        "Relativity experience or similar review platforms",
+        "Experience with OCR, data validation, and dataset normalization",
+        "Relativity Certified Administrator certification"
+      ],
+      "skills": [
+        "SOPs",
+        "Windows",
+        "Incident response"
+      ],
+      "source": "Employer careers \u00b7 Lever",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-28",
+      "requiredYears": 3,
+      "score": 94,
+      "profileScore": 94,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm three-year minimum and which related experience counts"
+      ],
+      "matchedSkills": [
+        "SOPs",
+        "Windows"
+      ],
+      "professionalMatches": [
+        "SOPs",
+        "Windows"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Incident response"
+      ],
       "pathway": "Direct experience",
       "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
       "payReference": {
@@ -5686,72 +5801,6 @@
       ],
       "projectMatches": [],
       "growthSkills": [],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": {
-        "occupation": "Information Security Analysts",
-        "range": "$75k\u201398k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
-      "title": "Security Operations Analyst II",
-      "company": "AlphaSense",
-      "state": "REMOTE",
-      "states": [
-        "REMOTE"
-      ],
-      "location": "Remote - United States",
-      "workplace": "Remote",
-      "url": "https://job-boards.greenhouse.io/alphasense/jobs/8983429002",
-      "track": "Cybersecurity / InfoSec",
-      "about": "About AlphaSense:&nbsp; AlphaSense is the AI platform redefining market intelligence and workflow orchestration, trusted by thousands of leading organizations to drive faster, more confident decisions in business and finance. The platform combines domain-specific AI with a vast content universe of over 500 million premium business documents \u2014 including equity research, earnings calls, expert interviews, filings, news, and internal proprietary content. Purpose-built for speed, accuracy, and enterprise-grade security, AlphaSense helps teams extract critical insights, uncover market-moving trends, and automate complex workflows with high-quality",
-      "salary": "",
-      "clearance": [],
-      "experience": [
-        "2\u20134+ years of hands-on experience in a SOC, or security operations role with direct alert triage responsibility"
-      ],
-      "preferredExperience": [],
-      "requirements": [
-        "Required",
-        "2\u20134+ years of hands-on experience in a SOC, or security operations role with direct alert triage responsibility",
-        "Experience investigating identity-based alerts in an enterprise identity provider (e.g., Okta, Entra ID, or equivalent)",
-        "Experience with next-gen EDR platforms (e.g., CrowdStrike Falcon, SentinelOne, or equivalent) beyond basic alert review \u2014 RTR, process trees, custom detections",
-        "Hands-on SIEM experience with a cloud-native platform (e.g., Google SecOps/Chronicle, Microsoft Sentinel, or equivalent)",
-        "Experience working alongside or receiving escalations from a managed detection and response (MDR) partner",
-        "For base compensation, we set standard ranges for all roles based on function and level benchmarked against similar stage growth companies and internal comparables. In order to be compliant with local legislation, as well as to provide greater transparency to candidates, we share",
-        "In addition, it is the policy of AlphaSense to provide reasonable accommodation to qualified employees who have protected disabilities to the extent required by applicable laws, regulations, and ordinances where a particular employee works."
-      ],
-      "skills": [
-        "Security+",
-        "SIEM",
-        "Cloud",
-        "Incident response"
-      ],
-      "source": "Employer careers \u00b7 Greenhouse",
-      "posted": "2026-12-11",
-      "deadline": "",
-      "checked": "2026-12-28",
-      "requiredYears": 2,
-      "score": 81,
-      "profileScore": 81,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Verify hands-on alert triage and SOC tooling requirements"
-      ],
-      "matchedSkills": [
-        "Security+"
-      ],
-      "professionalMatches": [
-        "Security+"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "SIEM",
-        "Cloud",
-        "Incident response"
-      ],
       "pathway": "Direct experience",
       "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
       "payReference": {
@@ -5842,54 +5891,6 @@
         "url": "https://www.mynextmove.org/profile/wages/15-1212.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
       }
-    },
-    {
-      "title": "Security Engineer, Infrastructure Security",
-      "company": "OpenAI",
-      "state": "REMOTE",
-      "states": [
-        "REMOTE"
-      ],
-      "location": "US - Remote",
-      "workplace": "Remote",
-      "url": "https://jobs.ashbyhq.com/openai/f51f750f-a737-4441-8f96-30133a2a8049",
-      "track": "Cybersecurity / InfoSec",
-      "about": "About the Team Security is at the foundation of OpenAI\u2019s mission to ensure that artificial general intelligence benefits all of humanity. The Security team protects OpenAI\u2019s technology, people, and products. We are technical in what we build but are operational in how we do our work, and are committed to supporting all products and research at OpenAI. Our Security team tenets include: prioritizing for impact, enabling researchers, preparing for future transformative technologies, and engaging a robust security culture. About the Role OpenAI is seeking a Security Engineer to join our Infrastructure Security (InfraSec) team. InfraSec protects t",
-      "salary": "$266K \u2013 $445K \u2022 Offers Equity",
-      "clearance": [],
-      "experience": [],
-      "preferredExperience": [],
-      "requirements": [
-        "Experience securing on-prem deployments and datacenters from construction to multi-tenant use."
-      ],
-      "skills": [
-        "Cloud",
-        "Kubernetes",
-        "CI/CD"
-      ],
-      "source": "Employer careers \u00b7 Ashby",
-      "posted": "2025-10-06",
-      "deadline": "",
-      "checked": "2026-12-28",
-      "requiredYears": null,
-      "score": 68,
-      "profileScore": 68,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Minimum years not extracted; review mandatory qualifications",
-        "Specialist cybersecurity skills may exceed current experience; verify hands-on requirements"
-      ],
-      "matchedSkills": [],
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [
-        "Cloud",
-        "Kubernetes",
-        "CI/CD"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
     },
     {
       "title": "Distributed Systems Engineer",
@@ -6616,5 +6617,423 @@
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
       }
     }
-  ]
+  ],
+  "discoveryHistory": {
+    "cityrock|climbcityrock.com/about-us": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "saic|jobs.saic.com/jobs/18563338-configuration-analyst": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "nexone|nexone.applicantpro.com/jobs/4301674.html": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "saic|clearedcolorado.com/jobs/technical-writer-8": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "caci|caci.wd1.myworkdayjobs.com/External/job/Colorado-Springs-CO-US/Junior-Cyber-Security-Engineer_336420": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "contactgovernmentservices|jobs.lever.co/cgsfederal/c4594ce4-fe1c-44ab-b39f-768125af3b3c": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "accenturefederalservices|greenhouse:4735774006": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "accenturefederalservices|greenhouse:4735765006": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "systemssecurityengineeringgroup|www.indeed.com/viewjob?jk=6dc1414e51332f18": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "northropgrumman|clearedcolorado.com/jobs/cyber-incident-analyst-responder-regional-cnda-26-518-aht": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "accenturefederalservices|greenhouse:4688933006": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "boeing|jobs.boeing.com/job/colorado-springs/associate-systems-engineer/185/92218285584": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "i2xtechnologies|careers-i2xisys.icims.com/jobs/16350/test-engineer/job?in_iframe=1": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trace3|greenhouse:8304291": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "l3harris|jobs.l3harris.com/job/Colorado-Springs-Associate%2C-Systems-Engineering-%28Colorado-Springs%2C-CO%29-CO-80916/1380241100": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "i2xtechnologies|careers-i2xisys.icims.com/jobs/16349/systems-engineer/job?in_iframe=1": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "saic|clearedcolorado.com/jobs/systems-engineer-associate-4": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "leidos|leidos.wd5.myworkdayjobs.com/External/job/Colorado-Springs-CO/Voice-and-Hardware-Systems-Engineer---TS-SCI-with-Poly_R-00193132": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "gdit|gdit.wd5.myworkdayjobs.com/External_Career_Site/job/USA-MD-Annapolis-Junction/Infoblox-Systems-Engineer---TS-SCI-with-Polygraph_RQ234412-1": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "kbr|kbr.wd5.myworkdayjobs.com/KBR_Careers/job/Colorado-Springs-Colorado/Spacecraft-and-Ground-Systems-Integrations-Engineer_R2125738": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "parsons|parsons.wd5.myworkdayjobs.com/Search/job/US---CO-Colorado-Springs/Systems-Engineer_R189677": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "boeing|boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Colorado-Springs-CO/Software-Engineer--Associate-or-Experienced-_JR2026523054-1": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "parsons|parsons.wd5.myworkdayjobs.com/Search/job/US---CO-Colorado-Springs/Software-Engineer--Junior---TS-SCI_R189570": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "anduril|greenhouse:5162263007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "accenturefederalservices|greenhouse:4736930006": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "accenturefederalservices|greenhouse:4688930006": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trace3|greenhouse:8155504": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "g1climbingfitness|climbingbusinessjournal.com/job/route-setter-15": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "bergrippenindoorclimbingcrag|climbingbusinessjournal.com/job/route-setter-professional": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "movementgyms|climbingbusinessjournal.com/job/competition-team-coach-movement-englewood": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "thespot|climbingbusinessjournal.com/job/speed-team-coach": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "thespot|climbingbusinessjournal.com/job/team-coach-3": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "thespot|climbingbusinessjournal.com/job/youth-programs-supervisor": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "eldoradoclimbing|climbingbusinessjournal.com/job/project-manager": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "climbingcollective|climbingbusinessjournal.com/job/customer-service-manager": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "sierraspace|sierraspace.wd1.myworkdayjobs.com/Sierra_Space_External_Career_Site/job/Louisville-CO/Cybersecurity-Engineer-II--Clearance-Required-_R26179-2": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trueanomaly|greenhouse:5322304007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "deloitte|rolesweep.com/jobs/c337943eac7c54d63940acb31acbff82-cyber-pki-post-quantum-cryptography-analyst": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "nationaljewishhealth|www.indeed.com/viewjob?jk=46fd4e9fe68d20d2": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "datatheorem|www.indeed.com/viewjob?jk=5e8e502984509c3a": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trueanomaly|greenhouse:5036658007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trueanomaly|greenhouse:5144935007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "anduril|greenhouse:5262340007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "grvty|greenhouse:4540683009": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "grvty|greenhouse:4401868009": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "grvty|greenhouse:4401877009": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "northropgrumman|ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Colorado-Boulder/Algorithms-Software-Engineer---Level-2-or-3----AHT-_R10255362": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "rocketlab|greenhouse:8238774003": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "anduril|greenhouse:5335070007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trueanomaly|greenhouse:5221555007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "palantir|jobs.lever.co/palantir/c34b424e-caf2-455a-b104-ae1096ccca29": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trueanomaly|greenhouse:5271710007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trueanomaly|greenhouse:5252967007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "grvty|greenhouse:4401839009": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "seattleboulderingproject|recruiting.paylocity.com/Recruiting/Jobs/Details/4692858": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "boeing|jobs.boeing.com/en/job/tukwila/product-data-configuration-management-specialist-engineering/185/104487687200": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "deloitte|www.indeed.com/viewjob?jk=c3bbd27278065efa": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "openai|jobs.ashbyhq.com/openai/1e110226-448a-4c0b-b0e4-d0f5df579fbf": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "boeing|jobs.boeing.com/en/job/tukwila/p8-mission-systems-production-support-integration-and-test-engineer-associate-experienced-or-senior/185/104366587760": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "shieldai|jobs.ashbyhq.com/shield/18739cc7-0b88-462b-baf4-6f282aecccae": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "shieldai|jobs.ashbyhq.com/shield/a8dc283d-389c-47b8-845b-32aef162fbfb": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "leidos|careers.leidos.com/jobs/18273219-systems-engineer": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "shieldai|jobs.ashbyhq.com/shield/f4f24ca8-3345-4078-bdfb-f4da4dbd30cc": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "palantir|jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "northropgrumman|ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Florida-Orlando/Software-Engineer_R10262581-1": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "shieldai|jobs.ashbyhq.com/shield/fe8d16f9-53a0-49f9-9014-73f0c93253e4": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "palantir|jobs.lever.co/palantir/a2e9ab0f-4dd1-4744-92b9-edc7ae393c58": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Launch-Communications-IT-Support-Analyst-II_R73236": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "cccintelligentsolutions|notify.careers/postings/54f3421c-e6f9-479c-be37-62922885cf5e": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "contactgovernmentservices|jobs.lever.co/cgsfederal/f8784fe4-9112-46a3-8fa7-24cd7abb0528": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/Security-Operations-Center--SOC--Analyst-I--Night-Shift-_R69918": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "palantir|jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "palantir|jobs.lever.co/palantir/e500bcf3-19d8-4d3c-b340-4d76e4a55b40": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Entry-level-software-engineer_R70668": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/Unix---Linux-Systems-Administrator_R70943": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "contactgovernmentservices|jobs.lever.co/cgsfederal/a8a0c5c0-987f-4534-a158-cd2fc1b615cf": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "sessionclimbing|climbingbusinessjournal.com/job/head-routesetter-18": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "experientialsystemsinc|climbingbusinessjournal.com/job/traveling-challenge-course-climbing-wall-installer": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "teachingstrategies|teaching-strategies.pinpointhq.com/en/postings/13d9a498-c385-4b05-aa80-0d51b608d452": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:3798310": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trilogyfederal|jobs.lever.co/TrilogyFederal/c41bc865-e114-4a65-9ab4-9aa59c2b0a24": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "amentum|www.amentumcareers.com/jobs/cybersecurity-analyst-remote-united-states-eedeb109-defc-4d56-bad5-7719d91645ce": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "contactgovernmentservices|jobs.lever.co/cgsfederal/980a21b0-8d21-44c6-bc61-c6016e460c39": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "truezerotechnologies|jobs.lever.co/truezerotech/841ec498-68a0-42ac-95e6-abbd5e418b01": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:2925180": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "contactgovernmentservices|jobs.lever.co/cgsfederal/74c89386-a4d2-4a09-ae10-d2537a31e054": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "anduril|greenhouse:5298282007": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:4717512": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "alphasense|greenhouse:8983429002": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "truezerotechnologies|jobs.lever.co/truezerotech/11d5fb81-462f-4ff8-8281-5e300755270d": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "openai|jobs.ashbyhq.com/openai/f51f750f-a737-4441-8f96-30133a2a8049": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:4581200": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "caci|caci.wd1.myworkdayjobs.com/External/job/Remote-Any-State/Quality-Assurance-Representative-Port-Engineer_336521": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/IT-Business-System-Analyst--US-REMOTE-_R69685": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "cscgenerationonekingslane|jobs.lever.co/cscgeneration-2/61ba3ce6-b92b-45b4-932d-0c66e5e19185": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:2804965": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "trilogyfederal|jobs.lever.co/TrilogyFederal/47d2b901-b9f3-4fb8-989c-21ded1bb862d": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:5146620": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:6707669": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:8456286": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "canonical|greenhouse:6707824": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "tenable|greenhouse:5455233008": {
+      "lastSeen": "2026-12-28",
+      "newSince": ""
+    },
+    "anduril|greenhouse:5335050007": {
+      "newSince": "2026-12-28",
+      "lastSeen": "2026-12-28"
+    }
+  }
 }

@@ -48,28 +48,51 @@
   ],
   "searches": [
     {
-      "title": "aeropuerto internacional de miami",
-      "published": "2026-12-28T17:00:00+00:00",
+      "title": "what is the onion",
+      "published": "2026-12-28T22:40:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "¿Viajas al Caribe? Ataque a Cuba provoca cancelaciones y retrasos",
-          "url": "https://www.usatoday.com/story/travel/news/2026/12/28/eeuu-restringe-vuelos-sobre-cuba-aerolineas-destinos-afectados/93397816007/",
-          "source": "USA Today"
-        },
-        {
-          "title": "Ataque de EEUU a Cuba provoca interrupciones de vuelos en el Caribe y más allá",
-          "url": "https://apnews.com/article/cuba-eeuu-caribe-vuelos-faa-bahamas-miami-224e68fd2ae653002c36d0e9841b4f9b",
+          "title": "The fun part of Bowl Week: Duke's Mayo, Pop-Tarts, Snoop Dogg, The Onion and more steal the show",
+          "url": "https://apnews.com/article/bowl-week-pop-tarts-dukes-mayo-snoop-dogg-190951093db2d67e5934c4e478c7099e",
           "source": "Associated Press"
         }
       ],
-      "traffic": "500+"
+      "traffic": "200+"
+    },
+    {
+      "title": "iihf world juniors 2027",
+      "published": "2026-12-28T22:10:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Top 2027 NHL Draft prospect Max Calce out of World Juniors with broken wrist: Sources - The Athletic",
+          "url": "https://www.nytimes.com/athletic/7894684/2026/12/28/max-calce-world-juniors-germany-injury/",
+          "source": "The New York Times"
+        }
+      ],
+      "traffic": "200+"
+    },
+    {
+      "title": "michael c hall dexter update",
+      "published": "2026-12-28T22:00:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Dexter Actor Michael C. Hall Says Season 4 Finale Would've Been a Perfect Ending for the Series",
+          "url": "https://www.ign.com/articles/dexter-actor-michael-c-hall-says-season-4-finale-wouldve-been-a-perfect-ending-for-the-series",
+          "source": "IGN"
+        }
+      ],
+      "traffic": "200+"
     }
   ],
-  "discussionUpdated": "2026-12-28T18:14:28.719239+00:00",
-  "searchUpdated": "2026-12-28T18:14:28.719239+00:00",
+  "discussionUpdated": "2026-12-28T23:04:37.902304+00:00",
+  "searchUpdated": "2026-12-28T23:04:37.902304+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-28T18:14:28.719239+00:00"
+  "attemptedAt": "2026-12-28T23:04:37.902304+00:00"
 }

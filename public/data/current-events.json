@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-28T18:14:25.176986+00:00",
+  "updated": "2026-12-28T23:04:33.970201+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -237,17 +237,26 @@
       ]
     },
     {
-      "region": "United States",
-      "kind": "cyber",
-      "title": "Banks’ new No. 1 priority: Keeping hackers out, whatever it costs",
+      "region": "Asia & Pacific",
+      "kind": "policy",
+      "title": "What to know about how new US chip export curbs would impact China and the world",
       "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-28T17:06:51+00:00",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbzRBcXdKQUV5X0hOUG13dTlHVlhTQ0tob3ZUQWR5M0REazJTSU5WVnlRWURpZHJQaEItY3pvZEdSRlZkQmVoalZDM3VfOWo4eVZzQUJJQlMxQXhEelRNNk04eFFGNGNndFNsclBoaWpxUzRDODNxR1dXMU80Y1F3Q1F6eE9taWw5TncwUG5NRnZ0ZVVrTUV5WTdaay1JMWhkenR0cmc5QXBhVGNXbTlab0YwWTJQNkQ5Q2kyUDgtR3pHTktDTFhkQ0pQTHY?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-28T18:38:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcTQwa0FVWFBuR2tyZWNGYjlxSWNiaW8zTFJmbUprVkN3T3V0SFFZalhVNzBiMkt5c280U1BMdU1FZG1EUUNFLVNLYUR1ZWJVX21xc193MVBnTUN0UEhDZFE5WTRjT1FmUXEtVTlXekZWa3NYTU0tcjZsVzZhdWwwWTNiLWpKbVhfWUI3NmpoNHo4S0k?oc=5",
       "responses": []
     }
   ],
   "history": [
+    {
+      "region": "Asia & Pacific",
+      "kind": "policy",
+      "title": "What to know about how new US chip export curbs would impact China and the world",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-28T18:38:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcTQwa0FVWFBuR2tyZWNGYjlxSWNiaW8zTFJmbUprVkN3T3V0SFFZalhVNzBiMkt5c280U1BMdU1FZG1EUUNFLVNLYUR1ZWJVX21xc193MVBnTUN0UEhDZFE5WTRjT1FmUXEtVTlXekZWa3NYTU0tcjZsVzZhdWwwWTNiLWpKbVhfWUI3NmpoNHo4S0k?oc=5"
+    },
     {
       "region": "Europe",
       "kind": "security",
@@ -265,15 +274,6 @@
       "source": "Reuters",
       "published": "2026-12-28T17:06:51+00:00",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbzRBcXdKQUV5X0hOUG13dTlHVlhTQ0tob3ZUQWR5M0REazJTSU5WVnlRWURpZHJQaEItY3pvZEdSRlZkQmVoalZDM3VfOWo4eVZzQUJJQlMxQXhEelRNNk04eFFGNGNndFNsclBoaWpxUzRDODNxR1dXMU80Y1F3Q1F6eE9taWw5TncwUG5NRnZ0ZVVrTUV5WTdaay1JMWhkenR0cmc5QXBhVGNXbTlab0YwWTJQNkQ5Q2kyUDgtR3pHTktDTFhkQ0pQTHY?oc=5"
-    },
-    {
-      "region": "Americas",
-      "kind": "policy",
-      "title": "What to know about how new US chip export curbs would impact China and the world",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-28T15:59:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcTQwa0FVWFBuR2tyZWNGYjlxSWNiaW8zTFJmbUprVkN3T3V0SFFZalhVNzBiMkt5c280U1BMdU1FZG1EUUNFLVNLYUR1ZWJVX21xc193MVBnTUN0UEhDZFE5WTRjT1FmUXEtVTlXekZWa3NYTU0tcjZsVzZhdWwwWTNiLWpKbVhfWUI3NmpoNHo4S0k?oc=5"
     },
     {
       "region": "Americas",
@@ -357,5 +357,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-28T18:14:25.176986+00:00"
+  "attemptedAt": "2026-12-28T23:04:33.970201+00:00"
 }

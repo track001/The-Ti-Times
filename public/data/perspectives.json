@@ -43,12 +43,32 @@
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
         "author": "",
-        "published": "2026-12-28T14:49:27+00:00",
-        "source": "Security Boulevard",
+        "published": "2026-12-23T02:11:00+00:00",
+        "source": "CSO",
         "subject": "AI agents",
         "subtitle": "",
-        "title": "When to Turn On AI Agent Policy Enforcement | Kovrr",
-        "url": "https://securityboulevard.com/2026/12/when-to-turn-on-ai-agent-policy-enforcement-kovrr/"
+        "title": "Your AI coding agent’s next skill could be a malware delivery system",
+        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
+      },
+      {
+        "author": "Latent.Space",
+        "published": "2026-12-15T21:51:03+00:00",
+        "source": "Latent Space",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+        "url": "https://latent.space/p/harbor/"
+      }
+    ],
+    "https://federalnewsnetwork.com/commentary/2026/12/agentic-ais-cybersecurity-wake-up-call-for-government/": [
+      {
+        "author": "Caroline De Cock",
+        "published": "2026-12-28T21:10:31+00:00",
+        "source": "Techdirt",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "Who Let The Dogs Out? Why Every AI Agent Needs Someone To Answer For It",
+        "url": "https://www.techdirt.com/2026/12/28/who-let-the-dogs-out-why-every-ai-agent-needs-someone-to-answer-for-it/"
       },
       {
         "author": "",
@@ -100,17 +120,6 @@
         "subtitle": "",
         "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
         "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/"
-      }
-    ],
-    "https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/": [
-      {
-        "author": "Samantha Macilwaine",
-        "published": "2026-12-08T17:20:08+00:00",
-        "source": "Climbing News",
-        "subject": "Elite bouldering grades",
-        "subtitle": "",
-        "title": "Aidan Roberts Makes First Ascent of Yosemite’s Two New Hardest Boulders, Including a Proposed V18",
-        "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/"
       }
     ],
     "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": [
@@ -336,49 +345,7 @@
         "url": "https://bankunderground.co.uk/2026/12/18/us-monetary-shocks-and-persistent-losses/"
       }
     ],
-    "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/": [
-      {
-        "author": "Victoria Woodburn",
-        "published": "2026-12-17T13:55:00+00:00",
-        "source": "Payload",
-        "subject": "Mars exploration",
-        "subtitle": "",
-        "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
-        "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
-      }
-    ],
-    "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/": [
-      {
-        "author": "Austin Lyons",
-        "published": "2026-12-15T23:33:44+00:00",
-        "source": "Chipstrat",
-        "subject": "Nvidia",
-        "subtitle": "How much of Nvidia's run came from industry tailwinds, and why those tailwinds are fading",
-        "title": "Peak Nvidia?",
-        "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
-      }
-    ],
-    "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live": [
-      {
-        "author": "Justin Davenport",
-        "published": "2026-12-24T20:30:53+00:00",
-        "source": "NASASpaceflight",
-        "subject": "Lunar exploration",
-        "subtitle": "",
-        "title": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration",
-        "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/"
-      },
-      {
-        "author": "",
-        "published": "2026-12-18T15:00:00+00:00",
-        "source": "The Planetary Society",
-        "subject": "Lunar exploration",
-        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
-        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
-        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
-      }
-    ],
-    "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026": [
+    "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/": [
       {
         "author": "Chris Bergin",
         "published": "2026-12-28T04:44:00+00:00",
@@ -396,6 +363,57 @@
         "subtitle": "",
         "title": "NASA Selects Voyager Technologies To Deliver Technology Demonstrator For Their Moon Base",
         "url": "https://www.universetoday.com/articles/nasa-selects-voyager-technologies-to-deliver-technology-demonstrator-for-their-moon-base"
+      }
+    ],
+    "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/": [
+      {
+        "author": "Austin Lyons",
+        "published": "2026-12-15T23:33:44+00:00",
+        "source": "Chipstrat",
+        "subject": "Nvidia",
+        "subtitle": "How much of Nvidia's run came from industry tailwinds, and why those tailwinds are fading",
+        "title": "Peak Nvidia?",
+        "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
+      }
+    ],
+    "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live": [
+      {
+        "author": "Douglas Gorman",
+        "published": "2026-12-18T01:29:56+00:00",
+        "source": "Payload",
+        "subject": "Lunar exploration",
+        "subtitle": "",
+        "title": "NASA Shares Details of its Moon Base Buildout Plan",
+        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
+      },
+      {
+        "author": "Chris Bergin",
+        "published": "2026-12-28T04:44:00+00:00",
+        "source": "NASASpaceflight",
+        "subject": "Lunar exploration",
+        "subtitle": "",
+        "title": "SLS Short Stack primed for 39B testing ahead of Artemis III",
+        "url": "https://www.nasaspaceflight.com/2026/12/sls-short-stack-39b-testing-artemis-iii/"
+      }
+    ],
+    "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026": [
+      {
+        "author": "Justin Davenport",
+        "published": "2026-12-24T20:30:53+00:00",
+        "source": "NASASpaceflight",
+        "subject": "Lunar exploration",
+        "subtitle": "",
+        "title": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration",
+        "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/"
+      },
+      {
+        "author": "",
+        "published": "2026-12-18T15:00:00+00:00",
+        "source": "The Planetary Society",
+        "subject": "Lunar exploration",
+        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
+        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
+        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
       }
     ],
     "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today": [
