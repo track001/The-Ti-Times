@@ -93,7 +93,7 @@ function CurrentEvents({saved=[],onSave}) {
             <span className="muted">{story.region}</span>{onSave&&<button className={'icon-button '+(starred?'starred':'')} style={{marginLeft:'auto'}} aria-label={starred?'Remove saved article':'Save article'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button>}
           </div>
           <h3 className="current-story-title" style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
-          <div className="current-events-context" style={{padding:'10px 12px',background:tone.color+'10',border:'1px solid '+tone.color+'33',borderRadius:9,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections></div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
+          <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections></div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
           </div>
@@ -110,8 +110,8 @@ function Responses({story}){
  const official=linked.filter(x=>x!==social)
  const pick=social?[...official.slice(0,1),social]:official.slice(0,2)
  if(!pick.length)return null;
- return <ul>
- {pick.map(x=><li key={x.url}><b>{x.label}</b> · <a href={x.url} target="_blank" rel="noreferrer">{x.title}</a> ({x.source}{x===social?', not a poll':''})</li>)}
-
- </ul>
+ return <div aria-label="Related reporting" style={{marginTop:14,display:'grid',gap:8,minWidth:0}}>
+ <div style={{fontSize:12,fontWeight:700,opacity:.85}}>Related reporting</div>
+ {pick.map(x=><a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer" style={{display:'grid',gap:4,minWidth:0,border:'1px solid #8884',borderRadius:9,padding:'9px 10px',textDecoration:'none',overflowWrap:'anywhere',lineHeight:1.45}}><span className="muted" style={{fontSize:12}}>{x.label} · {x.source}{x===social?' · not a poll':''}</span><span style={{fontSize:14,fontWeight:500}}>{displayTitle(x.title)}</span></a>)}
+ </div>
 }
