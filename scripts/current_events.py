@@ -20,9 +20,9 @@ LANES = {
     "Africa": '(Sudan OR Congo OR Africa OR Somalia OR Ethiopia OR Sahel)',
     "Asia & Pacific": '(Asia OR Taiwan OR Philippines OR Japan OR Myanmar OR Afghanistan OR Pakistan OR Bangladesh OR Indonesia)',
     "United States": '"United States" OR "U.S." OR Congress OR "White House"',
-    "Americas": '(Americas OR Caribbean OR Haiti OR Venezuela OR Colombia OR Mexico OR Brazil OR Canada)',
+    "Americas": '(Americas OR Caribbean OR Cuba OR Cuban OR Havana OR Haiti OR Venezuela OR Colombia OR Mexico OR Brazil OR Canada)',
 }
-EVENTS = '(ceasefire OR "peace talks" OR "aid access" OR humanitarian OR famine OR hunger OR displacement OR earthquake OR flooding OR evacuation OR disaster OR "air strikes" OR "regional tensions" OR sanctions OR "security alert")'
+EVENTS = '(ceasefire OR "peace talks" OR "aid access" OR humanitarian OR famine OR hunger OR displacement OR earthquake OR flooding OR evacuation OR disaster OR strike OR strikes OR "military action" OR "military targets" OR "air strikes" OR "regional tensions" OR sanctions OR "security alert")'
 US_EVENTS = '(Congress OR Senate OR "House of Representatives" OR "Supreme Court" OR legislation OR budget OR "federal policy" OR "government funding" OR "trade policy" OR election OR tariffs OR "veto override")'
 EXCLUDE = re.compile(r"\b(opinion|editorial|podcast|explainer|quiz|live blog|rumou?r|world war (?:iii|3|three)|ww3|what if|could spark|could trigger|military base|air base|airbase|troop locations?|troop movements?|deployment|coordinates|weapon model|gunman|shooter|shooting|massacre|mass shooting|bombing attack|terror attack)\b", re.I)
 SENSITIVE = re.compile(r"\b(?:\d+|dozens?|hundreds?|thousands?)\s+(?:people\s+)?(?:killed|dead|injured|wounded|casualties|victims)\b|\b(?:killed|injured|wounded|slain)\s+(?:at least\s+)?\d+\b", re.I)
@@ -30,7 +30,7 @@ CLASSES = [
     ("diplomacy", re.compile(r"\b(ceasefires?|peace talks|truce|negotiations|peace agreement|de.escalation|diplomacy)\b", re.I), "A diplomatic development is being reported; agreements and announced pauses are not guarantees of lasting peace."),
     ("humanitarian", re.compile(r"\b(humanitarian|famine|hunger|aid access|refugees?|displacement|food crisis|aid crisis)\b", re.I), "A civilian or humanitarian concern is being reported. Open the source for the latest information on needs and relief efforts."),
     ("disaster", re.compile(r"\b(earthquake|floods?|flooding|evacuations?|cyclone|typhoon|wildfire|disaster)\b", re.I), "A significant emergency is being reported; local authorities and relief agencies are the appropriate sources for safety guidance."),
-    ("security", re.compile(r"\b(strikes?|conflict|clashes|military tensions|regional tensions|security alert|sanctions|interceptions?|shipping disruptions?)\b", re.I), "A regional security development is being reported. Its implications for any particular person are not established."),
+    ("security", re.compile(r"\b(strikes?|military (?:action|targets)|conflict|clashes|military tensions|regional tensions|security alert|sanctions|interceptions?|shipping disruptions?)\b", re.I), "A regional security development is being reported. Its implications for any particular person are not established."),
 ]
 
 def classify(title, region=None):
@@ -103,22 +103,35 @@ def collect_direct(region, url, now):
 def tokens(title):
     return set(re.findall(r"[a-z]{4,}", title.lower())) - {"says", "with", "from", "after", "over", "that", "this", "amid", "have", "about"}
 
+MAX_STORIES = 5
+BREAKING = re.compile(r"\b(strikes?|military (?:action|targets)|ceasefire|earthquake|evacuation|invasion)\b", re.I)
+
 def select(rows):
+    if not rows:
+        return []
     selected = []
+    def stamp(row):
+        return dt.datetime.fromisoformat(row["published"].replace("Z", "+00:00"))
+    latest = max(map(stamp, rows))
     def score(row):
-        return (bool(row.get("summary")), dt.datetime.fromisoformat(row["published"]), row["kind"] != "diplomacy")
-    middle = sorted((r for r in rows if r["region"] == "Middle East & Gulf"), key=score, reverse=True)
-    domestic = sorted((r for r in rows if r['region'] == 'United States'), key=score, reverse=True)
-    others = sorted((r for r in rows if r['region'] not in ('Middle East & Gulf', 'United States')), key=score, reverse=True)
-    # Reserve space for one US development and two distinct international regions when available.
-    for row in middle[:1] + domestic[:1] + others + middle[1:] + domestic[1:]:
-        if any(row["region"] == old["region"] or row["url"] == old["url"] or
-               len(tokens(row["title"]) & tokens(old["title"])) / max(1, len(tokens(row["title"]) | tokens(old["title"]))) >= .5
-               for old in selected):
+        # A new report must not lose to a multi-day-old item just because it
+        # has a longer publisher description.
+        fresh = latest - stamp(row) <= dt.timedelta(hours=24)
+        urgent = row["kind"] in ("security", "disaster", "diplomacy") and bool(BREAKING.search(row["title"]))
+        return (fresh and urgent, fresh, stamp(row), bool(row.get("summary")))
+    ranked = sorted(rows, key=score, reverse=True)
+    def duplicate(row, old):
+        a, b = tokens(row["title"]), tokens(old["title"])
+        return (row["url"] == old["url"] or
+                len(a & b) / max(1, len(a | b)) >= .5)
+    # First give new developments priority, then preserve geographic variety.
+    for row in ranked:
+        if any(row["region"] == old["region"] or duplicate(row, old) for old in selected):
             continue
         selected.append(row)
-        if len(selected) == 3:
+        if len(selected) == MAX_STORIES:
             break
+    # Do not pad a small edition with duplicate stories.
     return selected
 
 VOICE = re.compile(r"\b(?:foreign ministry|minister|lawmakers?|senators?|secretary|spokes(?:person|man|woman)|officials?|president|governor|congress|administration|white house|government|military|ministry|diplomat|envoy|commission|embassy|beijing|washington|kremlin|UN|NATO)\b",re.I)
@@ -198,7 +211,7 @@ def main():
                 row["responses"]=replies
         result = {"status": "collected", "updated": now.isoformat(), "stories": stories}
     else:
-        result = {"status": "retained", "updated": previous.get("updated"), "stories": previous.get("stories", [])[:3]}
+        result = {"status": "retained", "updated": previous.get("updated"), "stories": previous.get("stories", [])[:MAX_STORIES]}
     result["attemptedAt"] = now.isoformat()
     DEST.parent.mkdir(parents=True, exist_ok=True)
     temp = DEST.with_suffix(".tmp")

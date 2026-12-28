@@ -2,7 +2,7 @@ import pathlib
 import sys
 import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts'))
-from current_events import select, classify, parse_feed
+from current_events import select, classify, parse_feed, LANES, EVENTS
 import datetime as dt
 
 class CurrentEventsTest(unittest.TestCase):
@@ -11,17 +11,29 @@ class CurrentEventsTest(unittest.TestCase):
             return dict(region=region, title=title, published=stamp, kind='policy', url='https://example.test/'+region+title)
         rows = [story('Europe', 'European negotiations begin', '2026-12-17T10:00:00+00:00'), story('Africa', 'Aid efforts expanded', '2026-12-17T11:00:00+00:00'), story('United States', 'Congress votes on federal funding', '2026-12-16T10:00:00+00:00'), story('Middle East & Gulf', 'Regional diplomacy advances', '2026-12-16T09:00:00+00:00')]
         selected = select(rows)
-        self.assertEqual(len(selected), 3)
-        self.assertEqual({r['region'] for r in selected}, {'United States', 'Middle East & Gulf', 'Africa'})
+        self.assertEqual(len(selected), 4)
+        self.assertEqual({r['region'] for r in selected}, {'United States', 'Middle East & Gulf', 'Africa', 'Europe'})
     def test_us_vote_is_not_security_alert(self):
         self.assertEqual(classify('Congress votes on federal funding', 'United States')[0], 'policy')
         self.assertIsNone(classify('Celebrity news', 'United States'))
 
-    def test_direct_publisher_details_preferred_over_headline_only(self):
+    def test_newer_report_wins_even_without_description(self):
         now=dt.datetime(2026,12,18,tzinfo=dt.timezone.utc)
         raw=b"""<rss><channel><item><title>Congress votes on federal funding</title><link>https://www.bbc.com/news/a</link><pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate><description>The measure extends government operations into January while negotiations continue on spending deadlines.</description></item><item><title>Congress meets on federal policy</title><link>https://www.bbc.com/news/b</link><pubDate>Thu, 17 Dec 2026 21:00:00 GMT</pubDate><description>Congress meets on federal policy BBC</description></item></channel></rss>"""
         rows=parse_feed(raw,'United States',now,direct_source='BBC')
         self.assertEqual(len(rows),2)
         self.assertIn('extends government operations',rows[0]['summary'])
         self.assertEqual(rows[1]['summary'],'')
-        self.assertEqual(select(rows)[0]['url'],rows[0]['url'])
+        self.assertEqual(select(rows)[0]['url'],rows[1]['url'])
+
+    def test_urgent_cuba_story_displaces_older_regional_story(self):
+        self.assertIn('Cuba', LANES['Americas'])
+        self.assertIn('strike', EVENTS)
+        self.assertEqual(classify('Trump announces US military strikes on Cuba', 'Americas')[0], 'security')
+        rows = [
+            dict(region='Americas', title='Aid access in Haiti', published='2026-12-25T12:00:00+00:00', kind='humanitarian', url='https://example.test/old', summary='Detailed report'),
+            dict(region='Americas', title='Trump announces US military strikes on Cuba', published='2026-12-28T07:17:35+00:00', kind='security', url='https://example.test/cuba', summary=''),
+            dict(region='Europe', title='Ceasefire talks resume', published='2026-12-27T10:00:00+00:00', kind='diplomacy', url='https://example.test/europe', summary='Detailed report')
+        ]
+        self.assertEqual(select(rows)[0]['url'], 'https://example.test/cuba')
+        self.assertNotIn('https://example.test/old', [r['url'] for r in select(rows)])

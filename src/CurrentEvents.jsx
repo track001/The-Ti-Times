@@ -26,28 +26,64 @@ export default function NewsAndTrends({saved=[],onSave}) {
   return <section className="news-trends-shell" aria-label="News & Trends"><nav className="news-trends-tabs" aria-label="News and trends sections"><button type="button" aria-pressed={view==='current'} onClick={()=>V('current')}>Current Events</button><button type="button" aria-pressed={view==='social'} onClick={()=>V('social')}>Social Pulse</button></nav>{view==='current'?<CurrentEvents saved={saved} onSave={onSave}/>:<SocialPulse saved={saved} onSave={onSave}/>}</section>;
 }
 
-function CurrentEvents({saved=[],onSave}) {
+const MAX_STORIES = 5;
+function useCurrentEvents() {
   const [data,setData] = useState(null);
   const [failed,setFailed] = useState(false);
   useEffect(() => {
     let alive = true;
-    fetch(import.meta.env.BASE_URL + 'data/current-events.json', {cache:'no-cache'})
-      .then(response => {if(!response.ok) throw new Error('Feed unavailable'); return response.json();})
-      .then(value => {if(!Array.isArray(value.stories)) throw new Error('Invalid feed'); if(alive) setData(value);})
-      .catch(() => {if(alive) setFailed(true);});
-    return () => {alive = false;};
+    let pending = false;
+    const load = async () => {
+      if (pending) return;
+      pending = true;
+      try {
+        const response = await fetch(import.meta.env.BASE_URL + 'data/current-events.json', {cache:'no-store'});
+        if(!response.ok) throw new Error('Feed unavailable');
+        const value = await response.json();
+        if(!Array.isArray(value.stories)) throw new Error('Invalid feed');
+        if(alive) { setData(value); setFailed(false); }
+      } catch { if(alive) setFailed(true); }
+      finally { pending = false; }
+    };
+    load();
+    const timer = window.setInterval(load, 10 * 60 * 1000);
+    window.addEventListener('focus',load);
+    return () => {alive = false; window.clearInterval(timer); window.removeEventListener('focus',load);};
   }, []);
   const now = Date.now();
-  const stories = (data?.stories || []).filter(story => validLink(story.url) && Number.isFinite(Date.parse(story.published)) && now - Date.parse(story.published) <= 7 * DAY && Date.parse(story.published) <= now + DAY).slice(0,3);
-  const fresh = data?.updated && now - Date.parse(data.updated) < 2 * DAY && data.status !== 'retained';
+  const stories = (data?.stories || []).filter(story => validLink(story.url) && Number.isFinite(Date.parse(story.published)) && now - Date.parse(story.published) <= 4 * DAY && Date.parse(story.published) <= now + DAY).slice(0,MAX_STORIES);
+  const fresh = !failed && data?.updated && now - Date.parse(data.updated) < 2 * DAY && data.status !== 'retained';
+  return {data,failed,stories,fresh};
+}
+
+export function CurrentEventsBrief({onOpen}) {
+  const {data,failed,stories,fresh} = useCurrentEvents();
+  return <section className="panel" aria-label="Current events briefing" style={{margin:'0 0 18px',padding:'clamp(14px, 2vw, 24px)',minWidth:0}}>
+    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
+      <h2 style={{margin:0}}>Current Events</h2>
+      <button type="button" onClick={onOpen} style={{minHeight:44}}>All current events</button>
+    </div>
+    {data?.updated && <p className="muted" style={{fontSize:12,margin:'6px 0 8px'}}>Last collected: {dateLabel(data.updated)}</p>}
+    {data && !fresh && <p role="status" className="muted">Latest refresh delayed; showing recent reports.</p>}
+    {!data ? <p role="status">{failed?'Current events temporarily unavailable.':'Loading current events…'}</p> : !stories.length ? <p role="status">No recent qualifying reports.</p> : <div style={{display:'grid',gap:0}}>
+      {stories.map((story,index)=><article key={story.url} style={{minWidth:0,padding:'12px 0',borderTop:index?'1px solid #8883':'0'}}>
+        <div className="muted" style={{fontSize:12,lineHeight:1.5,marginBottom:4,overflowWrap:'anywhere'}}>{story.region} · {story.source} · {dateLabel(story.published)}</div>
+        <a href={story.url} target="_blank" rel="noopener noreferrer" style={{fontWeight:600,fontSize:'1rem',lineHeight:1.5,display:'inline-block',overflowWrap:'anywhere'}}>{displayTitle(story.title)}</a>
+      </article>)}
+    </div>}
+  </section>;
+}
+
+function CurrentEvents({saved=[],onSave}) {
+  const {data,failed,stories,fresh} = useCurrentEvents();
   return <section aria-label="Current events" style={{maxWidth:1000,margin:'16px auto 28px'}}>
     <header style={{marginBottom:16}}>
       <h2 style={{margin:'0 0 6px'}}>Current Events</h2>
-      <p style={{margin:'0 0 8px',opacity:.85}}>A concise look at United States policy, Middle East developments, and international affairs. Up to three distinct stories, with context rather than speculation.</p>
+      <p style={{margin:'0 0 8px',opacity:.85}}>A concise look at United States policy, Middle East developments, and international affairs. Up to five distinct stories, with context rather than speculation.</p>
       <p className="muted" style={{fontSize:12,margin:0}}>Morning and evening editions · {data?.updated ? 'Last collected: ' + dateLabel(data.updated) : 'Awaiting feed'}</p>
     </header>
     {data && !fresh && <p className="panel" role="status" style={{padding:12,fontSize:13}}>The latest refresh is unavailable or delayed. Recent reports are shown with their original dates.</p>}
-    {failed ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. Check original sources for the latest reporting.</p> : <div style={{display:'grid',gap:12}}>
+    {failed && !data ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. Check original sources for the latest reporting.</p> : <div style={{display:'grid',gap:12}}>
       {stories.map(story => {
         const tone = tones[story.kind] || tones.watch;
         const item={...story,category:"Current Events",priority:"informational"};const starred=saved.some(a=>sameDeskURL(a.url,story.url));

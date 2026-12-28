@@ -3,6 +3,23 @@
   "updated": "2026-12-28T07:54:28.090297+00:00",
   "stories": [
     {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Trump announces U.S. military strikes on Cuba",
+      "summary": "President Trump announced U.S. military strikes on Cuba, marking a significant escalation in relations between the two countries. Independent confirmation of the administration’s claims remains limited.",
+      "source": "Reuters",
+      "published": "2026-12-28T07:17:35+00:00",
+      "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/",
+      "responses": [
+        {
+          "label": "Additional reporting",
+          "title": "AP reports on the U.S. strikes in Cuba",
+          "source": "Associated Press via ABC News",
+          "url": "https://abcnews.com/US/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204916"
+        }
+      ]
+    },
+    {
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Funeral held for Hezbollah commander killed in Israeli strike",
