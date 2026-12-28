@@ -1,6 +1,7 @@
 import {displayTitle,displayProse} from './editorialTypography.js';
 
 import React, { useState, useEffect } from 'react';
+import { getAccountSnapshot, subscribeAccount, pairRows } from './accountStorage.js';
 import {
   Shield, Clock, Download, Upload, ExternalLink
 } from 'lucide-react';
@@ -44,19 +45,30 @@ function localDay() {
   );
 }
 
-export function RenewalBanner({ config }) {
-  const certification = config?.certification || {};
-  const expiry = certification.expires || '2027-05-29';
-  const issued = certification.issued || '2024-05-29';
-
+export function RenewalBanner() {
+  const account = React.useSyncExternalStore(subscribeAccount, getAccountSnapshot);
+  const owner = account.state === 'signed-in' && !account.diningOnly ? account.user?.id : null;
+  const [record, setRecord] = useState(null);
   const [today, setToday] = useState(localDay);
-
   useEffect(() => {
-    const timer = setInterval(
-      () => setToday(localDay()), 60000
-    );
+    let active = true;
+    setRecord(null);
+    if (owner) {
+      pairRows('newspaper_certification_tracker', '?select=title,issued_on,expires_on,renewal_method&limit=1')
+        .then(rows => { if (active && rows?.length === 1) setRecord({ owner, data: rows[0] }); })
+        .catch(() => { if (active) setRecord(null); });
+    }
+    return () => { active = false; };
+  }, [owner]);
+  useEffect(() => {
+    if (!owner) return;
+    const timer = setInterval(() => setToday(localDay()), 60000);
     return () => clearInterval(timer);
-  }, []);
+  }, [owner]);
+  if (!owner || record?.owner !== owner) return null;
+  const { title, issued_on: issued, expires_on: expiry, renewal_method: method } = record.data;
+  if (!title || !method || !/^\d{4}-\d{2}-\d{2}$/.test(issued) || !/^\d{4}-\d{2}-\d{2}$/.test(expiry) || expiry <= issued) return null;
+  const due = new Intl.DateTimeFormat('en-US', {dateStyle:'long',timeZone:'UTC'}).format(new Date(expiry+'T00:00:00Z'));
 
   const end = Date.parse(expiry + 'T00:00:00Z');
   const start = Date.parse(issued + 'T00:00:00Z');
@@ -87,10 +99,10 @@ export function RenewalBanner({ config }) {
           CERTIFICATION TRACKER
         </div>
 
-        <strong>CompTIA Security+ renewal</strong>
+        <strong>{title}</strong>
 
         <p>
-          Due May 29, 2027 · CertMaster CE
+          Due {due} · {method}
         </p>
 
         <div className="progress-track">

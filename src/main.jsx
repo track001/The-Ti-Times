@@ -1582,7 +1582,7 @@ function App() {
         <details className="edition-source-details"><summary>Sources & edition freshness</summary><FeedFreshness updated={updated} feed={feed}/><div className="edition-category-counts" aria-label="Stories by topic">{['Cyber & Tech','Climbing','DoD · Space & Cyber','AI & Emerging Technology','Space & Aviation','Finance','Entertainment'].map(category=><div key={category}><span>{category}</span><strong>{feed.filter(a=>a.category===category).length}</strong></div>)}</div><small className="muted">Counts reflect distinct news stories, not the number of source articles or separate learning and research resources.</small></details>
       </details>}
       
-      {tab === 'Feed' && <RenewalBanner config={config} />}
+      {tab === 'Feed' && <RenewalBanner />}
 
       {/* NAVIGATION */}
 

@@ -94,7 +94,6 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
   font-family:'DM Sans',sans-serif!important;
   color:#e4dfe5!important;
   letter-spacing:normal!important;
-  text-transform:none;
 }
 .app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6) a{
   font-family:inherit;color:inherit;
@@ -131,3 +130,8 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
     font-size:max(14px,calc(14px * var(--reading-density,1)))!important;
   }
 }
+
+/* Preserve newspaper title case independently of font and reading density. */
+.app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6,.brief-headline,.brief-title,.current-story-title,.feed-compact-list a):not([data-case=original], [contenteditable=true]){text-transform:capitalize}
+.app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6,.brief-headline,.brief-title,.current-story-title,.feed-compact-list a)[data-case=original],
+.app[data-topic] .page-content :is(h1,h2,h3,h4,h5,h6) :is(code,kbd,pre,small,input,textarea,[data-case=original]){text-transform:none}
