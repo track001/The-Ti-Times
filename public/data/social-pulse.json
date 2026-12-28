@@ -44,69 +44,41 @@
       "published": "2026-12-26T02:46:24+00:00",
       "evidence": "Reported online discussion",
       "related": []
-    },
-    {
-      "title": "Scottish dad goes viral for New York subway La Bamba performance",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBPMGRLX2V5QWRGV20tSy12Q0JkakdjM29OTXh1aWxCX2plNzJxVDNvZVptTmF5UnR2ZlY2MEZSMmM4SUlYNlhYSzZxQTVYaDVrOTRtbWFXWkxkaTA?oc=5",
-      "source": "BBC",
-      "lane": "Culture & entertainment",
-      "published": "2026-12-24T11:32:55+00:00",
-      "evidence": "Reported online discussion",
-      "related": []
     }
   ],
   "searches": [
     {
-      "title": "washington post",
-      "published": "2026-12-28T10:00:00+00:00",
+      "title": "aeropuerto internacional de miami",
+      "published": "2026-12-28T17:00:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "How Ukraine Is Fighting Russia Around the World",
-          "url": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-russia-war-world.html",
-          "source": "The New York Times"
-        },
-        {
-          "title": "Ukraine unnerves backers by aiding al-Qaeda-linked rebels to target Russians",
-          "url": "https://www.washingtonpost.com/world/2026/12/21/bolder-ukraine-targets-russians-far-front-lines/",
-          "source": "The Washington Post"
-        }
-      ],
-      "traffic": "100+"
-    },
-    {
-      "title": "brad pitt movies cliff booth",
-      "published": "2026-12-28T09:00:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Elizabeth Debicki on Slapping Brad Pitt in ‘The Further Mis-Adventures of Cliff Booth,’ the NSFW Moment She Improvised and Bonding With David Fincher Over ’70s Cinema Heroines",
-          "url": "https://variety.com/2026/film/features/elizabeth-debicki-brad-pitt-slap-cliff-booth-romance-ending-1236984605/",
-          "source": "Variety"
+          "title": "Ataque de EEUU a Cuba provoca interrupciones de vuelos en el Caribe y más allá",
+          "url": "https://apnews.com/article/cuba-eeuu-caribe-vuelos-faa-bahamas-miami-224e68fd2ae653002c36d0e9841b4f9b",
+          "source": "Associated Press"
         }
       ],
       "traffic": "200+"
     },
     {
-      "title": "the guardian",
-      "published": "2026-12-28T08:20:00+00:00",
+      "title": "major richard star act",
+      "published": "2026-12-28T17:00:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Can we just not? A manifesto on defeating the AI apocalypse with laziness",
-          "url": "https://www.theguardian.com/technology/ng-interactive/2026/dec/27/artificial-intelligence-can-we-just-not",
-          "source": "The Guardian"
+          "title": "Trump signs a law upping compensation for medically retired veterans with combat-related injuries",
+          "url": "https://apnews.com/article/trump-veterans-benefits-bill-signing-fe0b235024027e428f60084801b48a60",
+          "source": "Associated Press"
         }
       ],
-      "traffic": "200+"
+      "traffic": "1000+"
     }
   ],
-  "discussionUpdated": "2026-12-28T10:25:22.227683+00:00",
-  "searchUpdated": "2026-12-28T10:25:22.227683+00:00",
+  "discussionUpdated": "2026-12-28T18:07:52.407559+00:00",
+  "searchUpdated": "2026-12-28T18:07:52.407559+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-28T10:25:22.227683+00:00"
+  "attemptedAt": "2026-12-28T18:07:52.407559+00:00"
 }

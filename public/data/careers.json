@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "updated": "2026-12-28T03:25:31.952284-07:00",
-  "checked": 73,
+  "updated": "2026-12-28T11:07:56.916972-07:00",
+  "checked": 68,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -2129,6 +2129,53 @@
       "payReference": null
     },
     {
+      "title": "Project Manager",
+      "company": "Eldorado Climbing",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Louisville, CO, US",
+      "workplace": "",
+      "url": "https://climbingbusinessjournal.com/job/project-manager/",
+      "track": "Climbing industry",
+      "about": "Company Description: Since 1994, Eldorado Climbing has been an industry leader in designing, manufacturing, and building custom, modular, and DIY climbing structures for climbing gyms, universities, rec centers, parks, schools, and homeowners across North America. Based in Louisville, CO, Eldorado has decades of experience and the widest range of climbing products available anywhere. The company provides world-class products and services and is committed to excellence, ensuring every climbing structure exceeds expectations in durability, functionality, and design. Position Overview: The Project Manager directs all phases of custom projects an",
+      "salary": "$65,000.00 - $75,000.00",
+      "clearance": [],
+      "experience": [
+        "Experience: 2+ years of construction management experience as a Foreman, Superintendent or Assistant Project Manager."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Company Description: Since 1994, Eldorado Climbing has been an industry leader in designing, manufacturing, and building custom, modular, and DIY climbing structures for climbing gyms, universities, rec centers, parks, schools, and homeowners across North America. Based in Louisv",
+        "Education: Bachelor\u2019s degree in Construction Management, Project Management, or a related field; or an equivalent combination of education and professional experience.",
+        "Experience: 2+ years of construction management experience as a Foreman, Superintendent or Assistant Project Manager. Hands-on experience in welding, carpentry, and shotcrete preferred."
+      ],
+      "skills": [
+        "SOPs"
+      ],
+      "source": "Climbing jobs \u00b7 Climbing Business Journal",
+      "posted": "2026-12-28",
+      "deadline": "2027-01-30",
+      "checked": "2026-12-28",
+      "requiredYears": 2,
+      "score": 60,
+      "profileScore": 60,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": [
+        "SOPs"
+      ],
+      "professionalMatches": [
+        "SOPs"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Industry watch",
+      "applicationFocus": "",
+      "payReference": null
+    },
+    {
       "title": "Customer Service Manager",
       "company": "Climbing Collective",
       "state": "DEN",
@@ -3042,7 +3089,7 @@
       ],
       "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
       "workplace": "",
-      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335070007?gh_jid=5335070007",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335050007?gh_jid=5335050007",
       "track": "Software / Front-end",
       "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
       "salary": "",
@@ -5887,6 +5934,60 @@
       "professionalMatches": [
         "Python",
         "Linux"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null
+    },
+    {
+      "title": "Quality Assurance Representative/Port Engineer",
+      "company": "CACI",
+      "state": "REMOTE",
+      "states": [
+        "REMOTE"
+      ],
+      "location": "Remote (Any State)",
+      "workplace": "Remote",
+      "url": "https://caci.wd1.myworkdayjobs.com/en-US/External/job/Remote-Any-State/Quality-Assurance-Representative-Port-Engineer_336521",
+      "track": "Systems / Test",
+      "about": "Job Title: Quality Assurance Representative/Port Engineer Job Category: Engineering Time Type: Part time Minimum Clearance Required to Start: Secret Employee Type: Part-Time On-Call Percentage of Travel Required: Up to 100% Type of Travel: Local * * * Provide on-site ship availability program management (PM) and technical support to Military Sealift Command (MSC) vessels. MSC\u2019s vessels are scheduled to enter shipyard availabilities for various maintenance, installations, and modifications. Contractor shall work with the Availability Management Team (AMT) to accomplish the specific tasks for assigned work items. Contractor shall assist in obse",
+      "salary": "$63,300-$129,700",
+      "clearance": [],
+      "experience": [],
+      "preferredExperience": [],
+      "requirements": [
+        "Minimum Clearance Required to Start: Secret",
+        "Percentage of Travel Required: Up to 100%",
+        "Qualifications:",
+        "Required:",
+        "Ability to obtain a Secret level clearance",
+        "Seagoing experience",
+        "Naval architecture experience",
+        "Structural engineering experience",
+        "USCG licensed officer and/or related military or career experience",
+        "Experience in metal work, rust identification, and pipping systems"
+      ],
+      "skills": [
+        "Test & evaluation"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-28",
+      "requiredYears": null,
+      "score": 75,
+      "profileScore": 75,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Minimum years not extracted; review mandatory qualifications"
+      ],
+      "matchedSkills": [
+        "Test & evaluation"
+      ],
+      "professionalMatches": [
+        "Test & evaluation"
       ],
       "projectMatches": [],
       "growthSkills": [],

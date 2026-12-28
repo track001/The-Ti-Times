@@ -11,6 +11,26 @@
         "url": "https://latent.space/p/dyno/"
       },
       {
+        "author": "",
+        "published": "2026-12-09T00:00:00+00:00",
+        "source": "Jane Street Tech Blog",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "We're building a new ML compilers team at Jane Street, and we're hiring!",
+        "url": "https://blog.janestreet.com/ml-compilers-at-js/"
+      }
+    ],
+    "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d": [
+      {
+        "author": "Latent.Space",
+        "published": "2026-12-17T02:22:56+00:00",
+        "source": "Latent Space",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+        "url": "https://latent.space/p/dyno/"
+      },
+      {
         "author": "Sven Sauleau",
         "published": "2026-12-11T14:00:00+00:00",
         "source": "Cloudflare Blog",
@@ -23,21 +43,21 @@
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
         "author": "",
+        "published": "2026-12-28T14:49:27+00:00",
+        "source": "Security Boulevard",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "When to Turn On AI Agent Policy Enforcement | Kovrr",
+        "url": "https://securityboulevard.com/2026/12/when-to-turn-on-ai-agent-policy-enforcement-kovrr/"
+      },
+      {
+        "author": "",
         "published": "2026-12-24T00:32:02+00:00",
         "source": "CSO",
         "subject": "AI agents",
         "subtitle": "",
         "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
         "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
-      },
-      {
-        "author": "Latent.Space",
-        "published": "2026-12-15T21:51:03+00:00",
-        "source": "Latent Space",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-        "url": "https://latent.space/p/harbor/"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -116,12 +136,12 @@
       },
       {
         "author": "",
-        "published": "2026-12-27T20:46:11+00:00",
-        "source": "Security Boulevard",
+        "published": "2026-12-18T13:00:00+00:00",
+        "source": "Infosecurity Magazine Opinion",
         "subject": "AI oversight",
-        "subtitle": "",
-        "title": "Inside the Updated AI Governance Suite Dashboard | Kovrr",
-        "url": "https://securityboulevard.com/2026/12/inside-the-updated-ai-governance-suite-dashboard-kovrr-2/"
+        "subtitle": "Passing a regulatory audit confirms legal baseline compliance, but long-term enterprise resilience depends on active data governance",
+        "title": "AI Governance: Why Regulatory Compliance isn’t Enough to Protect Your Enterprise",
+        "url": "https://www.infosecurity-magazine.com/opinions/ai-governance-compliance-isnt/"
       }
     ],
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
@@ -186,15 +206,24 @@
         "url": "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-exploited-iphone-flaw-in-latest-security-update"
       }
     ],
-    "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html": [
+    "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html": [
       {
-        "author": "Alexander Culafi",
-        "published": "2026-12-18T18:38:26+00:00",
-        "source": "Dark Reading",
-        "subject": "Barracuda",
-        "subtitle": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
-        "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
-        "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack"
+        "author": "Jacob Hoffman-Andrews",
+        "published": "2026-12-16T20:20:49+00:00",
+        "source": "EFF Deeplinks",
+        "subject": "OpenAI",
+        "subtitle": "",
+        "title": "Cryptography Research Ban from OpenAI and Anthropic Doesn’t Make Us Safer",
+        "url": "https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer"
+      },
+      {
+        "author": "Dwarkesh Patel",
+        "published": "2026-12-02T19:23:03+00:00",
+        "source": "Dwarkesh Podcast",
+        "subject": "OpenAI",
+        "subtitle": "",
+        "title": "Anthropic & OpenAI should release their secret internal models",
+        "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
       }
     ],
     "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html": [
@@ -318,24 +347,55 @@
         "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
       }
     ],
-    "https://www.space.com/space-exploration/international-space-station/astronauts-beam-christmas-cheer-to-the-people-of-earth-ive-spent-christmas-away-a-lot-before-but-never-away-from-the-planet-video": [
+    "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/": [
       {
-        "author": "Marcia Smith",
-        "published": "2026-12-22T23:20:54+00:00",
-        "source": "SpacePolicyOnline",
-        "subject": "International Space Station",
-        "subtitle": "",
-        "title": "Sudden ISS Cooling Loop Failure Prompts At Least Two EVAs This Week",
-        "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/"
-      },
+        "author": "Austin Lyons",
+        "published": "2026-12-15T23:33:44+00:00",
+        "source": "Chipstrat",
+        "subject": "Nvidia",
+        "subtitle": "How much of Nvidia's run came from industry tailwinds, and why those tailwinds are fading",
+        "title": "Peak Nvidia?",
+        "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
+      }
+    ],
+    "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live": [
       {
         "author": "Justin Davenport",
-        "published": "2026-12-22T05:26:53+00:00",
+        "published": "2026-12-24T20:30:53+00:00",
         "source": "NASASpaceflight",
-        "subject": "International Space Station",
+        "subject": "Lunar exploration",
         "subtitle": "",
-        "title": "International Space Station down to one coolant loop after failure",
-        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+        "title": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration",
+        "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/"
+      },
+      {
+        "author": "",
+        "published": "2026-12-18T15:00:00+00:00",
+        "source": "The Planetary Society",
+        "subject": "Lunar exploration",
+        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
+        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
+        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
+      }
+    ],
+    "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026": [
+      {
+        "author": "Chris Bergin",
+        "published": "2026-12-28T04:44:00+00:00",
+        "source": "NASASpaceflight",
+        "subject": "Lunar exploration",
+        "subtitle": "",
+        "title": "SLS Short Stack primed for 39B testing ahead of Artemis III",
+        "url": "https://www.nasaspaceflight.com/2026/12/sls-short-stack-39b-testing-artemis-iii/"
+      },
+      {
+        "author": "Matthew Williams",
+        "published": "2026-12-22T20:09:32+00:00",
+        "source": "Universe Today",
+        "subject": "Lunar exploration",
+        "subtitle": "",
+        "title": "NASA Selects Voyager Technologies To Deliver Technology Demonstrator For Their Moon Base",
+        "url": "https://www.universetoday.com/articles/nasa-selects-voyager-technologies-to-deliver-technology-demonstrator-for-their-moon-base"
       }
     ],
     "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today": [

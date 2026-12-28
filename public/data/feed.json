@@ -86,21 +86,31 @@
       "completedAt": "2026-12-28T07:54:25.841875+00:00"
     }
   ],
-  "generatedAt": "2026-12-28T10:25:17.054508+00:00",
-  "collectionStartedAt": "2026-12-28T10:25:00.095963+00:00",
-  "latestArticleAt": "2026-12-28T03:49:24+00:00",
-  "successfulSources": 93,
+  "generatedAt": "2026-12-28T18:07:45.856157+00:00",
+  "collectionStartedAt": "2026-12-28T18:07:14.401132+00:00",
+  "latestArticleAt": "2026-12-28T17:15:00+00:00",
+  "successfulSources": 83,
   "totalSources": 96,
   "failedSources": [
     "Google DeepMind",
     "PC Gamer",
-    "UKClimbing news"
+    "PlayStation Blog",
+    "Official defense cybersecurity",
+    "Peterson and local Space Force",
+    "Public defense acquisitions",
+    "FAA news discovery",
+    "UKClimbing news",
+    "Competition setting",
+    "AI agent incidents and oversight",
+    "Computer engineering research",
+    "Front Range climbing discovery",
+    "Gaming official announcements"
   ],
-  "rawArticleCount": 1344,
-  "clusteredStoryCount": 1222,
+  "rawArticleCount": 1233,
+  "clusteredStoryCount": 1121,
   "storyCount": 93,
-  "groupedStories": 34,
-  "duplicatesConsolidated": 122,
+  "groupedStories": 35,
+  "duplicatesConsolidated": 112,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -157,6 +167,174 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
+      "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+      "source": "The Record",
+      "summary": "The fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees.",
+      "category": "Cyber & Tech",
+      "published": "2026-12-28T17:15:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
+          "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+          "source": "The Record",
+          "summary": "The fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees.",
+          "category": "Cyber & Tech",
+          "published": "2026-12-28T17:15:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "source": "The Hacker News",
+      "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-28T17:00:39+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+          "source": "The Hacker News",
+          "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-28T17:00:39+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+      "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "source": "The Hacker News",
+      "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-28T15:47:05+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+          "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+          "source": "The Hacker News",
+          "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-28T15:47:05+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
+    {
+      "title": "Kit Harington Calls Out James Bond Casting Search as ‘Shockingly White’ but Says Robert Pattinson Is the ‘Right Fit’: ‘There Were a Lot of White Actors on That List’",
+      "url": "https://variety.com/2026/film/news/kit-harington-james-bond-search-white-robert-pattinson-1236985132/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Kit Harington was not in the running to become the next James Bond, the “Game of Thrones” actor confirmed in a new interview with The…",
+      "category": "Entertainment",
+      "published": "2026-12-28T15:32:42+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Kit Harington Calls Out James Bond Casting Search as ‘Shockingly White’ but Says Robert Pattinson Is the ‘Right Fit’: ‘There Were a Lot of White Actors on That List’",
+          "url": "https://variety.com/2026/film/news/kit-harington-james-bond-search-white-robert-pattinson-1236985132/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Kit Harington was not in the running to become the next James Bond, the “Game of Thrones” actor confirmed in a new interview with The…",
+          "category": "Entertainment",
+          "published": "2026-12-28T15:32:42+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Kit Harington Calls Out James Bond Casting Search as ‘Shockingly White’ but Says Robert Pattinson Is the ‘Right Fit’: ‘There Were a Lot of White Actors on That List’",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQi11aTZxeTBDQktRWnZHUnVZWW5MTGRWLVl0NUtuSHFhZDA4cWlabXpNa190Y3F4RkZKMGZ1OHpuTklaWElhcWJtLXpTZUhnbFNhWUk3VjVDMFF5dUF4ZEtBZFNLbmFha2Q1d2VVTmYxd1ctclZIMkJsbUdoR1VGbUw4QkZlZERDTHVOUE1YdkJrSFNhTkxibFZKMFE3WXlhSW9J?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-28T15:32:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "actors bond but calls casting fit harington james kit list lot out pattinson right robert says search shockingly there were white"
+    },
+    {
+      "title": "'Short stack' of giant SLS rocket rolls out | Space photo of the day for Dec. 28, 2026",
+      "url": "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026",
+      "source": "Space.com",
+      "summary": "NASA's Artemis III Space Launch System \"short stack\" is rolled out to Kennedy Space Center's Launch Pad 39B for a tanking test on Dec. 28,…",
+      "category": "Space & Aviation",
+      "published": "2026-12-28T14:22:49+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "'Short stack' of giant SLS rocket rolls out | Space photo of the day for Dec. 28, 2026",
+          "url": "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026",
+          "source": "Space.com",
+          "summary": "NASA's Artemis III Space Launch System \"short stack\" is rolled out to Kennedy Space Center's Launch Pad 39B for a tanking test on Dec. 28,…",
+          "category": "Space & Aviation",
+          "published": "2026-12-28T14:22:49+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "2026: The year of the James Webb Space Telescope's Little Red Dots",
+      "url": "https://www.space.com/astronomy/james-webb-space-telescope/2026-the-year-of-the-james-webb-space-telescopes-little-red-dots",
+      "source": "Space.com",
+      "summary": "Research and news surrounding the James Webb Space Telescope's Little Red Dots came in thick and fast over the last 12 months.",
+      "category": "Space & Aviation",
+      "published": "2026-12-28T11:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "2026: The year of the James Webb Space Telescope's Little Red Dots",
+          "url": "https://www.space.com/astronomy/james-webb-space-telescope/2026-the-year-of-the-james-webb-space-telescopes-little-red-dots",
+          "source": "Space.com",
+          "summary": "Research and news surrounding the James Webb Space Telescope's Little Red Dots came in thick and fast over the last 12 months.",
+          "category": "Space & Aviation",
+          "published": "2026-12-28T11:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "NASA is rolling out 'short stack' Artemis III SLS rocket to launch pad today. Watch it live",
+      "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live",
+      "source": "Space.com",
+      "summary": "The trek from an assembly building is expected to begin at 6 a.m. ET and take up to 12 hours to complete.",
+      "category": "Space & Aviation",
+      "published": "2026-12-28T11:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "NASA is rolling out 'short stack' Artemis III SLS rocket to launch pad today. Watch it live",
+          "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live",
+          "source": "Space.com",
+          "summary": "The trek from an assembly building is expected to begin at 6 a.m. ET and take up to 12 hours to complete.",
+          "category": "Space & Aviation",
+          "published": "2026-12-28T11:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
     {
       "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
       "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
@@ -299,75 +477,6 @@
       "entertainmentTopic": "becomes box cross disney global office studio"
     },
     {
-      "title": "Emma Watson Earns Master’s Degree From Oxford as ‘Harry Potter’ TV Series Premieres: This Experience ‘Was a Dream for Me’",
-      "url": "https://variety.com/2026/film/news/emma-watson-masters-degree-oxford-harry-potter-premieres-1236984775/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Emma Watson is adding another degree to her resume. The “Harry Potter” actress shared that she’d earned her Master’s in Creative Writing from Oxford University…",
-      "category": "Entertainment",
-      "published": "2026-12-27T18:40:07+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Emma Watson Earns Master’s Degree From Oxford as ‘Harry Potter’ TV Series Premieres: This Experience ‘Was a Dream for Me’",
-          "url": "https://variety.com/2026/film/news/emma-watson-masters-degree-oxford-harry-potter-premieres-1236984775/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Emma Watson is adding another degree to her resume. The “Harry Potter” actress shared that she’d earned her Master’s in Creative Writing from Oxford University…",
-          "category": "Entertainment",
-          "published": "2026-12-27T18:40:07+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "harry-potter"
-    },
-    {
-      "title": "Vodafone data breach exposes banking details of some UK customers",
-      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-      "source": "BleepingComputer",
-      "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-27T16:40:59+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Vodafone data breach exposes banking details of some UK customers",
-          "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-          "source": "BleepingComputer",
-          "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-27T16:40:59+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Rogers warns of data breach impacting internet and TV customers",
-      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-      "source": "BleepingComputer",
-      "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-27T15:37:46+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Rogers warns of data breach impacting internet and TV customers",
-          "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-          "source": "BleepingComputer",
-          "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-27T15:37:46+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "Dedicated cryptanalysis safeguards for Gemini",
       "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
       "source": "Google DeepMind",
@@ -480,50 +589,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup tonight",
-      "url": "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27",
-      "source": "Space.com",
-      "summary": "The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27. Here's how to see it.",
-      "category": "Space & Aviation",
-      "published": "2026-12-26T11:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup tonight",
-          "url": "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27",
-          "source": "Space.com",
-          "summary": "The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27. Here's how to see it.",
-          "category": "Space & Aviation",
-          "published": "2026-12-26T11:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Astronauts beam Christmas cheer to the people of Earth: 'I've spent Christmas away a lot before, but never away from the planet' (video)",
-      "url": "https://www.space.com/space-exploration/international-space-station/astronauts-beam-christmas-cheer-to-the-people-of-earth-ive-spent-christmas-away-a-lot-before-but-never-away-from-the-planet-video",
-      "source": "Space.com",
-      "summary": "Astronauts on the International Space Station may not be home for Christmas, but they are spreading the cheer high above Earth.",
-      "category": "Space & Aviation",
-      "published": "2026-12-25T15:53:27+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Astronauts beam Christmas cheer to the people of Earth: 'I've spent Christmas away a lot before, but never away from the planet' (video)",
-          "url": "https://www.space.com/space-exploration/international-space-station/astronauts-beam-christmas-cheer-to-the-people-of-earth-ive-spent-christmas-away-a-lot-before-but-never-away-from-the-planet-video",
-          "source": "Space.com",
-          "summary": "Astronauts on the International Space Station may not be home for Christmas, but they are spreading the cheer high above Earth.",
-          "category": "Space & Aviation",
-          "published": "2026-12-25T15:53:27+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
       "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
       "source": "BleepingComputer",
@@ -600,28 +665,6 @@
       "sourceCount": 1,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "best controller gamer gamesir hardware lite nova"
-    },
-    {
-      "title": "5 years of the James Webb Space Telescope! See 5 cosmic gifts NASA's flagship space telescope has given astronomers",
-      "url": "https://www.space.com/astronomy/james-webb-space-telescope/5-years-of-the-james-webb-space-telescope-see-5-cosmic-gifts-nasas-flagship-space-telescope-has-given-astronomers",
-      "source": "Space.com",
-      "summary": "The James Webb Space Telescope launched five years ago on Christmas Day 2021; since then, it has given scientists some incredible gifts, some of which…",
-      "category": "Space & Aviation",
-      "published": "2026-12-25T13:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "5 years of the James Webb Space Telescope! See 5 cosmic gifts NASA's flagship space telescope has given astronomers",
-          "url": "https://www.space.com/astronomy/james-webb-space-telescope/5-years-of-the-james-webb-space-telescope-see-5-cosmic-gifts-nasas-flagship-space-telescope-has-given-astronomers",
-          "source": "Space.com",
-          "summary": "The James Webb Space Telescope launched five years ago on Christmas Day 2021; since then, it has given scientists some incredible gifts, some of which…",
-          "category": "Space & Aviation",
-          "published": "2026-12-25T13:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
     },
     {
       "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
@@ -1248,22 +1291,22 @@
       "editorialLane": "Threat intelligence"
     },
     {
-      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-      "source": "The Hacker News",
-      "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
+      "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+      "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+      "source": "Ars Technica",
+      "summary": "Feared China crackdown on rare earths could slow chip production globally.",
       "category": "Cyber & Tech",
-      "published": "2026-12-23T19:36:16+00:00",
-      "priority": "developing",
+      "published": "2026-12-23T17:22:03+00:00",
+      "priority": "informational",
       "sources": [
         {
-          "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-          "source": "The Hacker News",
-          "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
+          "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+          "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+          "source": "Ars Technica",
+          "summary": "Feared China crackdown on rare earths could slow chip production globally.",
           "category": "Cyber & Tech",
-          "published": "2026-12-23T19:36:16+00:00",
-          "priority": "developing"
+          "published": "2026-12-23T17:22:03+00:00",
+          "priority": "informational"
         }
       ],
       "sourceCount": 1,
@@ -2251,28 +2294,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Vulnerabilities"
-    },
-    {
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "source": "The Hacker News",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T08:56:08+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-          "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-          "source": "The Hacker News",
-          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T08:56:08+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
     },
     {
       "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
