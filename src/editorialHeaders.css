@@ -68,3 +68,21 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .article-learning-toggle:focus-within{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
 .article-learning-sections>[hidden]{display:none!important}
 @media(max-width:700px){.article-learning-toggle{min-height:44px;font-size:13px}.learning-sections-preference>label{min-height:44px}.article-learning-sections{margin:5px 0}}
+
+/* Frosted reading panels: retain wallpaper and accent gradients, but not behind legible text. */
+.app[data-topic="Feed"] .daily-brief>.brief-panel{
+  background-color:rgba(38,33,42,.90)!important;
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.app[data-topic="Feed"] .daily-brief>.brief-panel :is(.article-meta,.muted){color:#c8bfca}
+.app[data-topic="Feed"] .feed-disclosure[open]{
+  background:rgba(38,33,42,.90)!important;padding:12px 15px!important;border:1px solid #d7aabb38;border-radius:10px;
+}
+@media(max-width:719px){.app[data-topic="Feed"] .daily-brief>.brief-panel{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Match the compact, balanced Appearance / Customize Tabs arrangement. */
+.app .compact-masthead .ti-masthead-options{align-items:stretch;gap:6px}
+.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary{height:32px;white-space:nowrap;gap:5px}
+.app .compact-masthead .ti-atmosphere>summary>svg{width:15px;height:15px;flex:none}
+@media(max-width:719px){.app .compact-masthead :is(.ti-atmosphere,.ti-nav-preference-menu)>summary{height:44px}}
