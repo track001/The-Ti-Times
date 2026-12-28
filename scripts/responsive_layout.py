@@ -1702,6 +1702,20 @@ def main():
                         try:
                             navigate(page, route)
                             check_width(page, f"{width}px {route}")
+                            # New readers start with learning aids hidden; an article override must stay local.
+                            learning = page.locator(".article-learning-toggle:visible input[type=checkbox]")
+                            if learning.count():
+                                first_learning = learning.first
+                                expect(first_learning).not_to_be_checked()
+                                first_learning.check()
+                                expect(first_learning).to_be_checked()
+                                group = page.locator(".article-learning-sections:has(.article-learning-toggle input:checked)").first
+                                expect(group.locator(":scope > div")).to_be_visible()
+                                if learning.count() > 1:
+                                    expect(learning.nth(1)).not_to_be_checked()
+                                first_learning.uncheck()
+                                expect(first_learning).not_to_be_checked()
+                                check_width(page, f"{width}px article learning preference")
                             if TI and route == "Current Events":
                                 pulse_nav=page.get_by_role("navigation",name="News and trends sections")
                                 pulse_nav.get_by_role("button",name="Social Pulse",exact=True).click()

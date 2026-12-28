@@ -1,8 +1,8 @@
 import React from 'react';
 import {accountStorage,getAccountSnapshot} from './accountStorage.js';
 const KEY='ti-learning-sections-v1',GUEST_KEY='ti-learning-sections-v1:guest';
-const Context=React.createContext({show:true,setDefault:()=>{},busy:false,error:''});
-function initial(owner){try{return (owner?accountStorage.getItem(KEY):localStorage.getItem(GUEST_KEY))!=='off'}catch{return true}}
+const Context=React.createContext({show:false,setDefault:()=>{},busy:false,error:''});
+function initial(owner){try{return (owner?accountStorage.getItem(KEY):localStorage.getItem(GUEST_KEY))==='on'}catch{return false}}
 export function LearningSectionsProvider({children}){
  const auth=getAccountSnapshot(),owner=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null;
  const [show,setShow]=React.useState(()=>initial(owner)),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
