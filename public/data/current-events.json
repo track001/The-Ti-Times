@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-27T18:25:17.100688+00:00",
+  "updated": "2026-12-28T07:54:28.090297+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -13,10 +13,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Israel says it targets Hezbollah official in the first strike near the Lebanese capital in months",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRTB5bnEwSXBpRGFBSy1fVkFqZ2Z1QnB3N0NSNnFHVGJITlBiTlk3T0w2OFdyY2lQWEdkdVhyQ1kzb1pSNC1ZNGdZTXpJX3dLQnFMN2diZmFTVUFGZXRUX1pMQ1V0M2NfLTJLS3MwaDZRWjZhdXNaQzVnSy1XY3IySk1Rb29XX3RrRG1V?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-27T05:47:00+00:00"
+          "title": "Israeli military says it will strike Hezbollah in Bekaa after killing group's commander",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTVZPdlpqOEhIWTVOcWEtaGw1SmxFSlBjeEtHZFctNUdETGdiVkJMaF9HTWlnMnBPeGNyNWhkWXhBeTVjNFJkdmZXY1hOQ0kxZEdidEJlaGZmWTV2NHlyRjBqWEY5RTAxT3ViNkdyWXA3TEw1M1kyZWprM0pGRnBhTlU3S09RbWpDalVBZW8zR0FKY0sxUC1waU5pOUlPNHg2OV95RUoxNHpUSEFWbHc?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-26T19:37:00+00:00"
         }
       ]
     },
@@ -32,14 +32,14 @@
     },
     {
       "region": "Europe",
-      "kind": "diplomacy",
-      "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
-      "summary": "His warning comes after one person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odesa.",
+      "kind": "security",
+      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+      "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
       "source": "BBC",
-      "published": "2026-12-26T13:05:14+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-27T23:05:52+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-27T18:25:17.100688+00:00"
+  "attemptedAt": "2026-12-28T07:54:28.090297+00:00"
 }

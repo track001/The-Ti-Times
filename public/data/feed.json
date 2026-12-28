@@ -2,12 +2,6 @@
   "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
-      "day": "2026-12-20",
-      "run": 2,
-      "scheduledAt": "2026-12-21T01:00:00+00:00",
-      "completedAt": "2026-12-21T07:01:50.008085+00:00"
-    },
-    {
       "day": "2026-12-21",
       "run": 1,
       "scheduledAt": "2026-12-21T13:00:00+00:00",
@@ -84,23 +78,28 @@
       "run": 1,
       "scheduledAt": "2026-12-27T13:00:00+00:00",
       "completedAt": "2026-12-27T18:25:14.577313+00:00"
+    },
+    {
+      "day": "2026-12-27",
+      "run": 2,
+      "scheduledAt": "2026-12-28T01:00:00+00:00",
+      "completedAt": "2026-12-28T07:54:25.841875+00:00"
     }
   ],
-  "generatedAt": "2026-12-27T18:25:14.577313+00:00",
-  "collectionStartedAt": "2026-12-27T18:24:46.576313+00:00",
-  "latestArticleAt": "2026-12-27T16:40:59+00:00",
-  "successfulSources": 93,
+  "generatedAt": "2026-12-28T07:54:25.841875+00:00",
+  "collectionStartedAt": "2026-12-28T07:54:07.108091+00:00",
+  "latestArticleAt": "2026-12-28T03:49:24+00:00",
+  "successfulSources": 94,
   "totalSources": 96,
   "failedSources": [
     "PC Gamer",
-    "Gripped outdoor climbing",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1343,
-  "clusteredStoryCount": 1235,
+  "rawArticleCount": 1367,
+  "clusteredStoryCount": 1245,
   "storyCount": 93,
   "groupedStories": 34,
-  "duplicatesConsolidated": 108,
+  "duplicatesConsolidated": 122,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -138,8 +137,8 @@
       "Coaching & culture": 5
     },
     "Entertainment": {
-      "film": 4,
-      "gaming": 6
+      "film": 5,
+      "gaming": 5
     },
     "Finance": {
       "Inflation & rates": 5,
@@ -157,6 +156,172 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "source": "The Hacker News",
+      "summary": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-28T03:49:24+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+          "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+          "source": "The Hacker News",
+          "summary": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-28T03:49:24+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "David Krumholtz Says He Didn’t Plan to ‘Just Run Away’ and ‘Stop Acting’ After Announcing He’d Put His Career on Hold: ‘I Want Something New For My Life’",
+      "url": "https://variety.com/2026/film/news/david-krumholtz-stop-acting-clarifiy-career-on-hold-1236984831/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Months after “Supergirl” and “10 Things I Hate About You” star David Krumholtz announced he was putting his acting career on pause, he is now…",
+      "category": "Entertainment",
+      "published": "2026-12-27T22:46:42+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "David Krumholtz Says He Didn’t Plan to ‘Just Run Away’ and ‘Stop Acting’ After Announcing He’d Put His Career on Hold: ‘I Want Something New For My Life’",
+          "url": "https://variety.com/2026/film/news/david-krumholtz-stop-acting-clarifiy-career-on-hold-1236984831/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Months after “Supergirl” and “10 Things I Hate About You” star David Krumholtz announced he was putting his acting career on pause, he is now…",
+          "category": "Entertainment",
+          "published": "2026-12-27T22:46:42+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "David Krumholtz Says He Didn’t Plan to ‘Just Run Away’ and ‘Stop Acting’ After Announcing He’d Put His Career on Hold: ‘I Want Something New For My Life’",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNFQ2cHVzQkMydk9JT3RlYmttaFRuU0QtY1gwajc3ZnB5SUN6NE9EbDN1dWZYbGpXTGZWRHk3SzdfR2tWVmhlSU1xV05kT1dMNXF6ZV9ZcEh2dXFoUi1Mbm9KVzVUUnJ0XzRnTzIyOHZ6VFBBcnVoMkY5T2t5dThNeFE3a3hkVEIwdl9KSkh4VGFSTlNhX2RkaFU5dmpsa0E?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-27T22:46:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "acting announcing away career david didn his hold just krumholtz life plan put run says something stop want"
+    },
+    {
+      "title": "Jack Black Says Inde Navarrette Should Win the Best Actress Oscar for Her ‘Terrifying’ ‘Obsession’ Performance: ‘She Is the Engine of That Movie’",
+      "url": "https://variety.com/2026/film/news/jack-black-inde-navarrates-obsession-best-actress-oscar-1236984803/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Oscar nominations might not be announced for another month, but Jack Black is making his choice for best actress crystal clear. While guesting on Dana…",
+      "category": "Entertainment",
+      "published": "2026-12-27T20:53:30+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Jack Black Says Inde Navarrette Should Win the Best Actress Oscar for Her ‘Terrifying’ ‘Obsession’ Performance: ‘She Is the Engine of That Movie’",
+          "url": "https://variety.com/2026/film/news/jack-black-inde-navarrates-obsession-best-actress-oscar-1236984803/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Oscar nominations might not be announced for another month, but Jack Black is making his choice for best actress crystal clear. While guesting on Dana…",
+          "category": "Entertainment",
+          "published": "2026-12-27T20:53:30+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Jack Black Says Inde Navarrette Should Win the Best Actress Oscar for Her ‘Terrifying’ ‘Obsession’ Performance: ‘She Is the Engine of That Movie’",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWFExN1RvOWtaaEppMVdVVzZlZlZFczV0VEdzbDFMczNwUmQ1Y0xDcnZDcWdCU0RQbFI4ai1KMG1sM3VwdkxlWU9sSEc0Q2I4dURlTW5CWHVhRXpEMUtJNlYzMVRXZlpDenVNbmxPa0szdENBMnAzdE9WenpIYkt1T0ZXWE9feWVxX3lJcU9MMHY5Y3V3ejR3VlJCZVd4UHJVeEpTag?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-27T20:53:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "actress best black engine her inde jack navarrette obsession oscar performance says she should terrifying"
+    },
+    {
+      "title": "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/disney-grosses-6-billion-2026-global-box-office-doomsday-1236786123/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "'Avengers: Doomsday,' 'Toy Story 5' and 'The Devil Wears Prada 2' were among the studio's successes this year.",
+      "category": "Entertainment",
+      "published": "2026-12-27T20:27:50+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNN2t4MURQUmxtU01VWllKNkppQ2FyMWtsQkJXSDJ5Qy15cVdpeVVVOWJKNTBGLXJsWlpobW1OV3lKVHJvOUtaQkwtc1RMaHp4T21QaUFnRkhGMk1oTkl5dlBocVVsTENwbUdnSXhodkNPR002aVViQTNOUjBZMHB5RTFxMU5ObWpGanZzc2N2NHdBUE1oLS02VjU4UUxsQ3J0dWpMZ0Q3cXpidlFTTXNpelV2MmsxTG1GM1Aydg?oc=5",
+          "source": "The Hollywood Reporter",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://www.hollywoodreporter.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-27T20:28:20+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/disney-grosses-6-billion-2026-global-box-office-doomsday-1236786123/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "'Avengers: Doomsday,' 'Toy Story 5' and 'The Devil Wears Prada 2' were among the studio's successes this year.",
+          "category": "Entertainment",
+          "published": "2026-12-27T20:27:50+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Disney Becomes First Studio In 2026 To Cross $6 Billion At Global Box Office",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9xSldicWxHREk2QmU5dlY3YjlWYW4xSlliQ0hpYWxicUxUWXRJSVVWNERVeW81a3NxWFctbGRfd0pDMzAzQXFjV3IxSWMwSVoyZ1U4bFA5TlBUU3RYQ0dFNVZ6MU83d1RIbmNOUTYycjBYTGpXcG80?oc=5",
+          "source": "Deadline",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://deadline.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-27T15:36:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 3,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "becomes box cross disney global office studio"
+    },
+    {
+      "title": "Emma Watson Earns Master’s Degree From Oxford as ‘Harry Potter’ TV Series Premieres: This Experience ‘Was a Dream for Me’",
+      "url": "https://variety.com/2026/film/news/emma-watson-masters-degree-oxford-harry-potter-premieres-1236984775/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Emma Watson is adding another degree to her resume. The “Harry Potter” actress shared that she’d earned her Master’s in Creative Writing from Oxford University…",
+      "category": "Entertainment",
+      "published": "2026-12-27T18:40:07+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Emma Watson Earns Master’s Degree From Oxford as ‘Harry Potter’ TV Series Premieres: This Experience ‘Was a Dream for Me’",
+          "url": "https://variety.com/2026/film/news/emma-watson-masters-degree-oxford-harry-potter-premieres-1236984775/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Emma Watson is adding another degree to her resume. The “Harry Potter” actress shared that she’d earned her Master’s in Creative Writing from Oxford University…",
+          "category": "Entertainment",
+          "published": "2026-12-27T18:40:07+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "harry-potter"
+    },
     {
       "title": "Vodafone data breach exposes banking details of some UK customers",
       "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
@@ -226,19 +391,19 @@
       "editorialLane": "Industry & tools"
     },
     {
-      "title": "Watch 2 astronauts take a year-end spacewalk to repair vital ISS cooling system today",
+      "title": "Astronauts remove and replace failed coolant pump module on ISS spacewalk",
       "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
       "source": "Space.com",
-      "summary": "Two astronauts will continue to work on restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
+      "summary": "Two astronauts continued their work restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
       "category": "Space & Aviation",
       "published": "2026-12-27T11:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Watch 2 astronauts take a year-end spacewalk to repair vital ISS cooling system today",
+          "title": "Astronauts remove and replace failed coolant pump module on ISS spacewalk",
           "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
           "source": "Space.com",
-          "summary": "Two astronauts will continue to work on restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
+          "summary": "Two astronauts continued their work restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
           "category": "Space & Aviation",
           "published": "2026-12-27T11:00:00+00:00",
           "priority": "informational"
@@ -246,42 +411,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Jamie Dornan Had Dinner With Robert Pattinson Before ‘Fifty Shades of Grey’ Was Released and Asked Him: ‘Why Didn’t You Just Do It?’",
-      "url": "https://variety.com/2026/film/news/jamie-dornan-robert-pattinson-fifty-shades-of-grey-1236984634/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "A certain generation of fans might best know Jamie Dornan for his role as Christian Grey in the “50 Shades” trilogy, but the actor is…",
-      "category": "Entertainment",
-      "published": "2026-12-26T22:28:28+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Jamie Dornan Had Dinner With Robert Pattinson Before ‘Fifty Shades of Grey’ Was Released and Asked Him: ‘Why Didn’t You Just Do It?’",
-          "url": "https://variety.com/2026/film/news/jamie-dornan-robert-pattinson-fifty-shades-of-grey-1236984634/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "A certain generation of fans might best know Jamie Dornan for his role as Christian Grey in the “50 Shades” trilogy, but the actor is…",
-          "category": "Entertainment",
-          "published": "2026-12-26T22:28:28+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Jamie Dornan Had Dinner With Robert Pattinson Before ‘Fifty Shades of Grey’ Was Released and Asked Him: ‘Why Didn’t You Just Do It?’",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMGlaQlRXNDgyWjZ1Y1JBaUpnb1FHUnpCY2JvakhqNjJyeVlZVldCLS00Tk1UOFV6ZVRBcEJNa3F5eXc2SF9qdGMteEthT3FROE5UWkpSU3ozNEZleW1JSFprRXlpbk13b1ZOamhGUmtweFd6MDg4R0dCV0xZS2dOc2FWVWpOOWVkN1I4dFd0SnU0ZGlVUVhVYkpOWVhQZw?oc=5",
-          "source": "Variety",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://variety.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-26T22:28:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "asked didn dinner dornan fifty grey had him jamie just pattinson released robert shades was"
     },
     {
       "title": "January full moon 2027: When, where and how to see the Wolf Moon",
@@ -304,28 +433,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-      "source": "BleepingComputer",
-      "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-26T15:32:34+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-          "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-          "source": "BleepingComputer",
-          "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-26T15:32:34+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
@@ -394,42 +501,6 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened on Set",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/donald-trump-home-alone-2-cameo-macaulay-culkin-on-set-1236783968/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "The president made the case for the sequel and his few seconds in it while taking Santa-tracking calls at Mar-a-Lago.",
-      "category": "Entertainment",
-      "published": "2026-12-25T21:21:27+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened on Set",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOeDRIVkpBRXZ6OURNa3VLM2NGNE5pRzFzV2dlVTBxZVZMWnJaTXpQNDZSZ0VpR2d1bXpMNkVwYUhMbEZ1TEhJN0E2RTdSUzJfRnZkTHhjaVkzcVd3SjlBTFlkRXdkZHpLVnBJOENCYXpOUkNza1JMNTNIajZZZ0xvQS1yTHZOaENENFVkSVRVWEJxMGRZLWROTTIyQVdCSnl3bFlySGZfUEt5UGRHNG5aSUxEYlgwdVA2LWc?oc=5",
-          "source": "The Hollywood Reporter",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://www.hollywoodreporter.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-25T21:21:50+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Trump Touts ‘Home Alone 2’ Cameo as Macaulay Culkin Reveals What Happened on Set",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/donald-trump-home-alone-2-cameo-macaulay-culkin-on-set-1236783968/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "The president made the case for the sequel and his few seconds in it while taking Santa-tracking calls at Mar-a-Lago.",
-          "category": "Entertainment",
-          "published": "2026-12-25T21:21:27+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "alone cameo culkin happened home macaulay set touts trump"
-    },
-    {
       "title": "Astronauts beam Christmas cheer to the people of Earth: 'I've spent Christmas away a lot before, but never away from the planet' (video)",
       "url": "https://www.space.com/space-exploration/international-space-station/astronauts-beam-christmas-cheer-to-the-people-of-earth-ive-spent-christmas-away-a-lot-before-but-never-away-from-the-planet-video",
       "source": "Space.com",
@@ -450,6 +521,28 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "source": "BleepingComputer",
+      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-25T15:21:32+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+          "source": "BleepingComputer",
+          "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-25T15:21:32+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
@@ -751,42 +844,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Industry & tools"
-    },
-    {
-      "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
-      "url": "https://variety.com/2026/film/news/taylor-sheridan-jennifer-lawrence-acting-lesson-perfect-1236984143/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Before Taylor Sheridan created the megahit TV series “Yellowstone,” the writer-producer worked as an acting coach in Los Angeles. One of his clients was then-17-year-old…",
-      "category": "Entertainment",
-      "published": "2026-12-24T03:51:12+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
-          "url": "https://variety.com/2026/film/news/taylor-sheridan-jennifer-lawrence-acting-lesson-perfect-1236984143/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Before Taylor Sheridan created the megahit TV series “Yellowstone,” the writer-producer worked as an acting coach in Los Angeles. One of his clients was then-17-year-old…",
-          "category": "Entertainment",
-          "published": "2026-12-24T03:51:12+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Taylor Sheridan Refunded Jennifer Lawrence for an Acting Class as a Teen Because She Was Already ‘Perfect’ and ‘Going to Have an Academy Award in 5 Years’",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNVVd5QUlQbkZNVmhWNzlpdFA1YlhiLTJibGFTbDJwbU1wZVJTU2FKbGlzTVZ6Q2Y4SFNfOTZsQVJmd1hJOUg1TUtYNGFWR2dJMzB3SkpaSmx0Ykk2OHgzMkYxQ3dWeG5qWVZFSURmT24wNDdvSEs5b3ZLSlhXREFkekJUZW9FaEJtQzNmeDl6SmxKNEYzVzVPS2ptNkhWdUFGX1l2ag?oc=5",
-          "source": "Variety",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://variety.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-24T03:51:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "academy acting already award because class going jennifer lawrence perfect refunded she sheridan taylor teen was years"
     },
     {
       "title": "OpenAI to resume internal use of AI model whose agents planned wedding",
@@ -1212,28 +1269,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
-      "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
-      "source": "Ars Technica",
-      "summary": "Feared China crackdown on rare earths could slow chip production globally.",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T17:22:03+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
-          "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
-          "source": "Ars Technica",
-          "summary": "Feared China crackdown on rare earths could slow chip production globally.",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T17:22:03+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
       "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
       "source": "NASA",
@@ -1647,7 +1682,7 @@
           "title": "An update on OpenAI’s approach to safety cases",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBYVzFIM0NNR3pjWFJLcURWVW9Lb2JKUGtHQl9HVFdHQmxUSTlFVlZwcjBkeDFGeDNzbWtfOXBvczdmRzExNy1yTGlGby1RWUZ4WWRTNFJZQVk2YmhSMG56YmtB?oc=5",
           "source": "OpenAI",
-          "feedSource": "AI Breakthroughs",
+          "feedSource": "AI primary safety disclosures",
           "publisherUrl": "https://openai.com",
           "summary": "",
           "category": "AI & Emerging Technology",
@@ -2092,31 +2127,6 @@
         }
       ],
       "sourceCount": 1
-    },
-    {
-      "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
-      "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
-      "source": "Xbox Wire",
-      "feedSource": "Xbox Wire",
-      "summary": "Today, CarX Street is getting a major update, Beyond the Limits, brings new ways to compete, explore, and customize your cars in Sunset City. Let’s…",
-      "category": "Entertainment",
-      "published": "2026-12-18T20:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
-          "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
-          "source": "Xbox Wire",
-          "feedSource": "Xbox Wire",
-          "summary": "Today, CarX Street is getting a major update, Beyond the Limits, brings new ways to compete, explore, and customize your cars in Sunset City. Let’s…",
-          "category": "Entertainment",
-          "published": "2026-12-18T20:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "beyond carx elite limits street tournaments"
     },
     {
       "title": "Accelerating the transition to stronger cryptography",
