@@ -48,6 +48,20 @@
   ],
   "searches": [
     {
+      "title": "miami airport",
+      "published": "2026-12-28T23:00:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "FAA bars U.S. commercial flights from Cuban airspace after attack, flights rerouted",
+          "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+          "source": "CNBC"
+        }
+      ],
+      "traffic": "5000+"
+    },
+    {
       "title": "what is the onion",
       "published": "2026-12-28T22:40:00+00:00",
       "source": "Google Trends (US)",
@@ -60,39 +74,11 @@
         }
       ],
       "traffic": "200+"
-    },
-    {
-      "title": "iihf world juniors 2027",
-      "published": "2026-12-28T22:10:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Top 2027 NHL Draft prospect Max Calce out of World Juniors with broken wrist: Sources - The Athletic",
-          "url": "https://www.nytimes.com/athletic/7894684/2026/12/28/max-calce-world-juniors-germany-injury/",
-          "source": "The New York Times"
-        }
-      ],
-      "traffic": "200+"
-    },
-    {
-      "title": "michael c hall dexter update",
-      "published": "2026-12-28T22:00:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Dexter Actor Michael C. Hall Says Season 4 Finale Would've Been a Perfect Ending for the Series",
-          "url": "https://www.ign.com/articles/dexter-actor-michael-c-hall-says-season-4-finale-wouldve-been-a-perfect-ending-for-the-series",
-          "source": "IGN"
-        }
-      ],
-      "traffic": "200+"
     }
   ],
-  "discussionUpdated": "2026-12-28T23:04:37.902304+00:00",
-  "searchUpdated": "2026-12-28T23:04:37.902304+00:00",
+  "discussionUpdated": "2026-12-28T23:17:09.160666+00:00",
+  "searchUpdated": "2026-12-28T23:17:09.160666+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-28T23:04:37.902304+00:00"
+  "attemptedAt": "2026-12-28T23:17:09.160666+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "updated": "2026-12-28T16:04:43.161727-07:00",
-  "checked": 61,
+  "updated": "2026-12-28T16:17:12.663386-07:00",
+  "checked": 63,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -1467,7 +1467,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "2027-01-11",
-      "checked": "2026-12-24",
+      "checked": "2026-12-28",
       "requiredYears": 1,
       "score": 95,
       "profileScore": 95,

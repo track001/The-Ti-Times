@@ -1,12 +1,6 @@
 {
-  "collectionTrigger": "push",
+  "collectionTrigger": "schedule",
   "scheduledRuns": [
-    {
-      "day": "2026-12-21",
-      "run": 1,
-      "scheduledAt": "2026-12-21T13:00:00+00:00",
-      "completedAt": "2026-12-21T21:35:00.895134+00:00"
-    },
     {
       "day": "2026-12-21",
       "run": 2,
@@ -84,21 +78,26 @@
       "run": 2,
       "scheduledAt": "2026-12-28T01:00:00+00:00",
       "completedAt": "2026-12-28T07:54:25.841875+00:00"
+    },
+    {
+      "day": "2026-12-28",
+      "run": 1,
+      "scheduledAt": "2026-12-28T13:00:00+00:00",
+      "completedAt": "2026-12-28T23:17:03.509667+00:00"
     }
   ],
-  "generatedAt": "2026-12-28T23:04:31.920949+00:00",
-  "collectionStartedAt": "2026-12-28T23:04:16.867071+00:00",
+  "generatedAt": "2026-12-28T23:17:03.509667+00:00",
+  "collectionStartedAt": "2026-12-28T23:16:50.412920+00:00",
   "latestArticleAt": "2026-12-28T22:51:08+00:00",
-  "successfulSources": 92,
+  "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
     "Google DeepMind",
     "PC Gamer",
-    "UKClimbing news",
-    "AI Risks & alerts"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1331,
-  "clusteredStoryCount": 1212,
+  "rawArticleCount": 1352,
+  "clusteredStoryCount": 1233,
   "storyCount": 93,
   "groupedStories": 34,
   "duplicatesConsolidated": 119,
