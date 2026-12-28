@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "schedule",
+  "collectionTrigger": "push",
   "scheduledRuns": [
     {
       "day": "2026-12-21",
@@ -86,17 +86,18 @@
       "completedAt": "2026-12-28T07:54:25.841875+00:00"
     }
   ],
-  "generatedAt": "2026-12-28T07:54:25.841875+00:00",
-  "collectionStartedAt": "2026-12-28T07:54:07.108091+00:00",
+  "generatedAt": "2026-12-28T10:25:17.054508+00:00",
+  "collectionStartedAt": "2026-12-28T10:25:00.095963+00:00",
   "latestArticleAt": "2026-12-28T03:49:24+00:00",
-  "successfulSources": 94,
+  "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
+    "Google DeepMind",
     "PC Gamer",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1367,
-  "clusteredStoryCount": 1245,
+  "rawArticleCount": 1344,
+  "clusteredStoryCount": 1222,
   "storyCount": 93,
   "groupedStories": 34,
   "duplicatesConsolidated": 122,
@@ -1109,7 +1110,7 @@
           "publisherUrl": "https://www.cnbc.com",
           "summary": "",
           "category": "AI & Emerging Technology",
-          "published": "2026-12-21T01:20:00+00:00",
+          "published": "2026-12-20T08:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -2283,21 +2284,21 @@
       "priority": "informational",
       "sources": [
         {
-          "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5zRmFFLWtHMVBxcHdlVXhINTBmLTRsT19lcDZKdGtFMHZiOFNZVmNYQWRLNWpCeDJ1WF9BYVlUaUczNE84WjVTX0wzY3RzUjZJd3NBb2NkM0NobllTbG95VG5NU3ppcUVwNGxDWHV6SU1OX2RDNkFlYw?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-18T09:03:52+00:00",
-          "priority": "informational"
-        },
-        {
           "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
           "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
           "source": "Gripped outdoor climbing",
           "summary": "\"Learning to place my gear while climbing in this crack roof was a pretty good adventure!\" – Le Nevé The post Mélissa Le Nevé Climbs…",
           "category": "Climbing",
           "published": "2026-12-18T01:19:26+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5zRmFFLWtHMVBxcHdlVXhINTBmLTRsT19lcDZKdGtFMHZiOFNZVmNYQWRLNWpCeDJ1WF9BYVlUaUczNE84WjVTX0wzY3RzUjZJd3NBb2NkM0NobllTbG95VG5NU3ppcUVwNGxDWHV6SU1OX2RDNkFlYw?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-17T08:00:00+00:00",
           "priority": "informational"
         }
       ],

@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-28T07:54:28.090297+00:00",
+  "updated": "2026-12-28T10:25:19.456363+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -12,12 +12,30 @@
       "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/",
       "responses": [
         {
-          "label": "Additional reporting",
-          "title": "AP reports on the U.S. strikes in Cuba",
-          "source": "Associated Press via ABC News",
-          "url": "https://abcnews.com/US/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204916"
+          "label": "Reported position",
+          "title": "World reacts to US military strikes on Cuba announced by Trump",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRmVYNVFNdGxFY1oxZkZ6R2w0MlFkaFRjUjBWblVVbDdER2o4eWZtZmpNcmRNY0Z1cE5uTEYyTzRnX18ydTlNaEU2eXVERWc5bTdldnhNRFhRNktsSnJWalJIdHNaZHY1VmZhMHZPY3BySXBSbndwQUxSTnpKTFhQNV9CTHI1aERqZXVKNlM5a1RUa1c0Q2JKNW1uaWZySW1NV0tyNjNZQlJkSWY2Znc?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T09:16:38+00:00"
+        },
+        {
+          "label": "U.S. response",
+          "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aTXN1RjRXX19CS1M2amhlNF9jLXRtNzhnOGFZRHpZNlBsZ1J5X2VEV290Q0hOV282RnZTb1h1cWxhYTBrSWo2RG53V292ZENkcDVNMGo4b1RYYVk?oc=5",
+          "source": "BBC",
+          "published": "2026-12-27T08:33:11+00:00"
         }
       ]
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+      "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
+      "source": "BBC",
+      "published": "2026-12-27T23:05:52+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+      "responses": []
     },
     {
       "region": "Middle East & Gulf",
@@ -46,17 +64,7 @@
       "published": "2026-12-25T01:21:15+00:00",
       "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
       "responses": []
-    },
-    {
-      "region": "Europe",
-      "kind": "security",
-      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-      "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
-      "source": "BBC",
-      "published": "2026-12-27T23:05:52+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
-      "responses": []
     }
   ],
-  "attemptedAt": "2026-12-28T07:54:28.090297+00:00"
+  "attemptedAt": "2026-12-28T10:25:19.456363+00:00"
 }

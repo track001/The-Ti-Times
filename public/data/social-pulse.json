@@ -57,42 +57,56 @@
   ],
   "searches": [
     {
-      "title": "al jazeera",
-      "published": "2026-12-28T07:40:00+00:00",
+      "title": "washington post",
+      "published": "2026-12-28T10:00:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Pakistan Shuts Down Al Jazeera’s Islamabad Bureau",
-          "url": "https://www.nytimes.com/2026/12/26/world/asia/pakistan-al-jazeera-islamabad-bureau-closed.html",
+          "title": "How Ukraine Is Fighting Russia Around the World",
+          "url": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-russia-war-world.html",
           "source": "The New York Times"
         },
         {
-          "title": "Pakistan shuts down Al Jazeera operations over Barrick mine attack coverage",
-          "url": "https://www.reuters.com/business/media-telecom/pakistan-shuts-down-al-jazeera-operations-over-barrick-mine-attack-coverage-2026-12-26/",
-          "source": "Reuters"
+          "title": "Ukraine unnerves backers by aiding al-Qaeda-linked rebels to target Russians",
+          "url": "https://www.washingtonpost.com/world/2026/12/21/bolder-ukraine-targets-russians-far-front-lines/",
+          "source": "The Washington Post"
         }
       ],
       "traffic": "100+"
     },
     {
-      "title": "bbc",
-      "published": "2026-12-28T07:20:00+00:00",
+      "title": "brad pitt movies cliff booth",
+      "published": "2026-12-28T09:00:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "'Mothers at risk' overnight and 'Guards cut at military bases'",
-          "url": "https://www.bbc.com/news/articles/ck877d4jv8rxo",
-          "source": "BBC"
+          "title": "Elizabeth Debicki on Slapping Brad Pitt in ‘The Further Mis-Adventures of Cliff Booth,’ the NSFW Moment She Improvised and Bonding With David Fincher Over ’70s Cinema Heroines",
+          "url": "https://variety.com/2026/film/features/elizabeth-debicki-brad-pitt-slap-cliff-booth-romance-ending-1236984605/",
+          "source": "Variety"
         }
       ],
-      "traffic": "1000+"
+      "traffic": "200+"
+    },
+    {
+      "title": "the guardian",
+      "published": "2026-12-28T08:20:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Can we just not? A manifesto on defeating the AI apocalypse with laziness",
+          "url": "https://www.theguardian.com/technology/ng-interactive/2026/dec/27/artificial-intelligence-can-we-just-not",
+          "source": "The Guardian"
+        }
+      ],
+      "traffic": "200+"
     }
   ],
-  "discussionUpdated": "2026-12-28T07:54:30.003808+00:00",
-  "searchUpdated": "2026-12-28T07:54:30.003808+00:00",
+  "discussionUpdated": "2026-12-28T10:25:22.227683+00:00",
+  "searchUpdated": "2026-12-28T10:25:22.227683+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-28T07:54:30.003808+00:00"
+  "attemptedAt": "2026-12-28T10:25:22.227683+00:00"
 }
