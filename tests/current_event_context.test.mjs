@@ -19,3 +19,9 @@ test('generic current event questions are scoped by story type, not applied to o
  assert.match(currentEventContext({kind:'humanitarian',region:'Europe',title:'Relief efforts intensify'}).answer,/delivery/);
  assert.equal(currentEventContext({kind:'security',title:'Unrelated'}),null);
 });
+
+test('dated verified editorial context takes precedence over generic headline analysis',()=>{
+ const item={title:'Congress passes AI chips bill',region:'United States',kind:'policy',editorial:{why:'A 331–0 vote.',question:'What changed?',answer:'Check the effective date.',sources:[{source:'AP',title:'Vote',url:'https://apnews.com/article/test'}]}};
+ assert.equal(currentEventContext(item).why,'A 331–0 vote.');
+ assert.match(currentEventContext({...item,editorial:undefined}).why,/compliance costs/);
+});

@@ -17,6 +17,7 @@ const tones = {
   diplomacy: {color:'#8ec4a8', label:'Diplomatic development · Monitor'},
   disaster: {color:'#e6ad76', label:'Elevated concern · Emergency'},
   policy: {color:'#a9c9ee', label:'Public policy · Informational'},
+  cyber: {color:'#a9c9ee', label:'Cybersecurity · Monitor'},
   watch: {color:'#a9c9ee', label:'Developing · Monitor'}
 };
 const validLink = value => { try {return new URL(value).protocol === 'https:';} catch {return false;} };
@@ -26,7 +27,7 @@ export default function NewsAndTrends({saved=[],onSave}) {
   return <section className="news-trends-shell" aria-label="News & Trends"><nav className="news-trends-tabs" aria-label="News and trends sections"><button type="button" aria-pressed={view==='current'} onClick={()=>V('current')}>Current Events</button><button type="button" aria-pressed={view==='social'} onClick={()=>V('social')}>Social Pulse</button></nav>{view==='current'?<CurrentEvents saved={saved} onSave={onSave}/>:<SocialPulse saved={saved} onSave={onSave}/>}</section>;
 }
 
-const MAX_STORIES = 5;
+const MAX_STORIES = 8;
 function useCurrentEvents() {
   const [data,setData] = useState(null);
   const [failed,setFailed] = useState(false);
@@ -63,12 +64,12 @@ export function CurrentEventsBrief({onOpen}) {
       <h2 style={{margin:0}}>Current Events</h2>
       <button type="button" onClick={onOpen} style={{minHeight:44}}>All current events</button>
     </div>
-    {data?.updated && <p className="muted" style={{fontSize:12,margin:'6px 0 8px'}}>Last collected: {dateLabel(data.updated)}</p>}
+    {data?.updated && <p className="muted" style={{fontSize:12,margin:'6px 0 8px'}}>Last updated: {dateLabel(data.updated)}</p>}
     {data && !fresh && <p role="status" className="muted">Latest refresh delayed; showing recent reports.</p>}
     {!data ? <p role="status">{failed?'Current events temporarily unavailable.':'Loading current events…'}</p> : !stories.length ? <p role="status">No recent qualifying reports.</p> : <div style={{display:'grid',gap:0}}>
       {stories.map((story,index)=><article key={story.url} style={{minWidth:0,padding:'12px 0',borderTop:index?'1px solid #8883':'0'}}>
         <div className="muted" style={{fontSize:12,lineHeight:1.5,marginBottom:4,overflowWrap:'anywhere'}}>{story.region} · {story.source} · {dateLabel(story.published)}</div>
-        <a href={story.url} target="_blank" rel="noopener noreferrer" style={{fontWeight:600,fontSize:'1rem',lineHeight:1.5,display:'inline-block',overflowWrap:'anywhere'}}>{displayTitle(story.title)}</a>
+        <a href={story.url} target="_blank" rel="noopener noreferrer" style={{fontWeight:600,fontSize:'1rem',lineHeight:1.5,display:'inline-block',overflowWrap:'anywhere'}}>{displayTitle(story.title)}</a>{story.summary && <p className="muted" style={{margin:"5px 0 0",fontSize:13,lineHeight:1.5,overflowWrap:"anywhere"}}>{displayProse(story.summary)}</p>}
       </article>)}
     </div>}
   </section>;
@@ -79,8 +80,8 @@ function CurrentEvents({saved=[],onSave}) {
   return <section aria-label="Current events" style={{maxWidth:1000,margin:'16px auto 28px'}}>
     <header style={{marginBottom:16}}>
       <h2 style={{margin:'0 0 6px'}}>Current Events</h2>
-      <p style={{margin:'0 0 8px',opacity:.85}}>A concise look at United States policy, Middle East developments, and international affairs. Up to five distinct stories, with context rather than speculation.</p>
-      <p className="muted" style={{fontSize:12,margin:0}}>Morning and evening editions · {data?.updated ? 'Last collected: ' + dateLabel(data.updated) : 'Awaiting feed'}</p>
+      <p style={{margin:'0 0 8px',opacity:.85}}>Major developments in international security, government policy, technology, and critical infrastructure. Ranked by significance and recency, not speculation.</p>
+      <p className="muted" style={{fontSize:12,margin:0}}>Morning and evening editions · {data?.updated ? 'Last updated: ' + dateLabel(data.updated) : 'Awaiting feed'}</p>
     </header>
     {data && !fresh && <p className="panel" role="status" style={{padding:12,fontSize:13}}>The latest refresh is unavailable or delayed. Recent reports are shown with their original dates.</p>}
     {failed && !data ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. Check original sources for the latest reporting.</p> : <div style={{display:'grid',gap:12}}>

@@ -1,68 +1,194 @@
 {
-  "status": "collected",
-  "updated": "2026-12-28T10:25:19.456363+00:00",
+  "status": "editorial",
+  "updated": "2026-12-28T14:40:00+00:00",
   "stories": [
     {
       "region": "Americas",
       "kind": "security",
       "title": "Trump announces U.S. military strikes on Cuba",
-      "summary": "President Trump announced U.S. military strikes on Cuba, marking a significant escalation in relations between the two countries. Independent confirmation of the administration’s claims remains limited.",
+      "summary": "Trump announced military action against Cuba, citing a claimed threat to the United States. Havana disputes the justification; lawmakers have raised questions about congressional authorization.",
       "source": "Reuters",
       "published": "2026-12-28T07:17:35+00:00",
       "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "World reacts to US military strikes on Cuba announced by Trump",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRmVYNVFNdGxFY1oxZkZ6R2w0MlFkaFRjUjBWblVVbDdER2o4eWZtZmpNcmRNY0Z1cE5uTEYyTzRnX18ydTlNaEU2eXVERWc5bTdldnhNRFhRNktsSnJWalJIdHNaZHY1VmZhMHZPY3BySXBSbndwQUxSTnpKTFhQNV9CTHI1aERqZXVKNlM5a1RUa1c0Q2JKNW1uaWZySW1NV0tyNjNZQlJkSWY2Znc?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T09:16:38+00:00"
-        },
-        {
-          "label": "U.S. response",
-          "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aTXN1RjRXX19CS1M2amhlNF9jLXRtNzhnOGFZRHpZNlBsZ1J5X2VEV290Q0hOV282RnZTb1h1cWxhYTBrSWo2RG53V292ZENkcDVNMGo4b1RYYVk?oc=5",
-          "source": "BBC",
-          "published": "2026-12-27T08:33:11+00:00"
-        }
-      ]
+      "editorial": {
+        "why": "This moves U.S.–Cuba relations beyond sanctions and diplomatic pressure into direct confrontation. It raises questions about presidential war powers, civilian welfare, and regional stability. AP reports that Cuba disputes Washington’s rationale.",
+        "question": "What evidence and oversight should accompany a decision to use military force?",
+        "answer": "Distinguish the stated threat from independent evidence, examine the legal basis and congressional scrutiny, and follow diplomatic efforts and civilian impacts. The event alone does not establish a wider war.",
+        "sources": [
+          {
+            "source": "Associated Press",
+            "title": "Reporting on the diplomatic rupture and U.S. strikes",
+            "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+          }
+        ]
+      },
+      "responses": []
     },
     {
-      "region": "Europe",
-      "kind": "security",
-      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-      "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
-      "source": "BBC",
-      "published": "2026-12-27T23:05:52+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+      "region": "Americas",
+      "kind": "diplomacy",
+      "title": "Cuba severs diplomatic ties with U.S. and expels American diplomats",
+      "summary": "Cuba announced the end of its remaining diplomatic relations with the United States and ordered U.S. diplomats to leave following the strikes.",
+      "source": "The Wall Street Journal",
+      "published": "2026-12-28T14:39:45+00:00",
+      "url": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9",
+      "editorial": {
+        "why": "Diplomatic expulsion reduces direct channels for negotiation, consular assistance and crisis management. Cuba also requested emergency meetings at the UN, creating another possible avenue for dialogue.",
+        "question": "Does a diplomatic rupture necessarily mean further military escalation?",
+        "answer": "No. It is a serious deterioration, but countries can use third-party intermediaries and multilateral institutions. Watch for actual policy changes, emergency consular arrangements and diplomatic engagement.",
+        "sources": [
+          {
+            "source": "Associated Press",
+            "title": "Reporting on the diplomatic rupture and U.S. strikes",
+            "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+          },
+          {
+            "source": "Reuters",
+            "title": "Cuba requests emergency UN meetings",
+            "url": "https://www.investing.com/news/world-news/cuba-calls-for-emergency-meeting-of-un-security-council-after-us-strikes-5104876"
+          }
+        ]
+      },
+      "responses": []
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "diplomacy",
+      "title": "Trump describes Taiwan as part of China; Taipei rejects the claim",
+      "summary": "While opposing the AI-chip restrictions, Trump referred to Taiwan as Chinese territory. Taiwan’s foreign ministry rejected the characterization.",
+      "source": "Reuters",
+      "published": "2026-12-28T04:14:08+00:00",
+      "url": "https://www.reuters.com/world/china/trump-calls-taiwan-part-china-social-media-post-2026-12-28/",
+      "editorial": {
+        "why": "The U.S. one-China policy acknowledges Beijing’s position without adopting its sovereignty claim over Taiwan. Taiwan is self-governed; Washington maintains unofficial ties. The remark creates uncertainty about an established diplomatic position, especially given Taiwan’s importance to semiconductor production through TSMC. A social-media statement is not itself a formal policy change.",
+        "question": "How is the U.S. one-China policy different from Beijing’s one-China principle?",
+        "answer": "Washington recognizes the PRC government and takes no official position on Taiwan’s sovereignty; Beijing asserts sovereignty over Taiwan. Look for formal policy statements or official actions before concluding that the U.S. changed its policy.",
+        "sources": [
+          {
+            "source": "Reuters",
+            "title": "Taiwan responds to Trump’s characterization of the island",
+            "url": "https://www.reuters.com/world/china/trump-calls-taiwan-part-china-social-media-post-2026-12-28/"
+          },
+          {
+            "source": "Associated Press",
+            "title": "Trump says he will let the export-control bill become law",
+            "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
+          }
+        ]
+      },
+      "responses": []
+    },
+    {
+      "region": "United States",
+      "kind": "policy",
+      "title": "Congress passes AI chip export controls 331–0; Trump will not sign or veto",
+      "summary": "The Senate approved the Export Controls Modernization Act on Dec. 20 by unanimous consent; the House voted 331–0 on Dec. 21. AP reports the measure is set to become law Jan. 1 without Trump’s signature.",
+      "source": "Associated Press",
+      "published": "2026-12-27T21:54:10+00:00",
+      "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d",
+      "editorial": {
+        "why": "The legislation restricts access to leading U.S. AI semiconductors, tightens verification and penalties, and requires closer coordination with allies. Nvidia is directly affected. Lawmakers acted after scrutiny over diversion of its AI chips to China, including questions for CEO Jensen Huang about Singapore-based Megaspeed. Supporters seek to protect national security and the U.S. technology lead; critics worry about lost sales, compliance costs, retaliation and incentives for Chinese chip development.",
+        "question": "Why did lawmakers of both parties support restrictions that the president opposed?",
+        "answer": "Congress emphasized diversion risk and national security; Trump argued the measure could damage relations with China. The vote does not prove a company or individual committed a crime. Track the effective date, implementing rules, enforcement and effects on trade.",
+        "sources": [
+          {
+            "source": "Associated Press",
+            "title": "House approves export-control legislation, 331–0",
+            "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
+          },
+          {
+            "source": "Associated Press",
+            "title": "Trump says he will let the export-control bill become law",
+            "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
+          },
+          {
+            "source": "Associated Press",
+            "title": "Senate questions Nvidia CEO Jensen Huang",
+            "url": "https://apnews.com/article/12fa076ae441296b2a8f456869eb0a30"
+          },
+          {
+            "source": "Reuters",
+            "title": "Singapore charges Megaspeed over alleged diversion",
+            "url": "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/"
+          }
+        ]
+      },
+      "responses": []
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "policy",
+      "title": "Singapore charges Megaspeed in Nvidia chip diversion investigation",
+      "summary": "Singapore prosecutors filed charges against cloud-computing company Megaspeed over alleged unlawful transfers involving more than $160 million in servers containing Nvidia chips.",
+      "source": "Reuters",
+      "published": "2026-12-28T02:12:57+00:00",
+      "url": "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/",
+      "editorial": {
+        "why": "The investigation illustrates how advanced computing hardware can move through international supply chains despite export restrictions. Jensen Huang faced congressional questions about Nvidia’s relationship with Megaspeed; charges against Megaspeed are allegations, not findings of guilt, and do not establish that Huang or Nvidia broke the law.",
+        "question": "What is the difference between an export-control violation allegation and an established finding?",
+        "answer": "Prosecutors must prove the allegations through the legal process. For supply-chain security, look for verified end-user checks, regulatory findings, and court outcomes rather than assuming responsibility from a business relationship.",
+        "sources": [
+          {
+            "source": "Reuters",
+            "title": "Singapore charges Megaspeed over alleged diversion",
+            "url": "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/"
+          },
+          {
+            "source": "Associated Press",
+            "title": "Senate questions Nvidia CEO Jensen Huang",
+            "url": "https://apnews.com/article/12fa076ae441296b2a8f456869eb0a30"
+          }
+        ]
+      },
       "responses": []
     },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-      "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
-      "source": "BBC",
-      "published": "2026-12-27T17:51:10+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Israeli military says it will strike Hezbollah in Bekaa after killing group's commander",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTVZPdlpqOEhIWTVOcWEtaGw1SmxFSlBjeEtHZFctNUdETGdiVkJMaF9HTWlnMnBPeGNyNWhkWXhBeTVjNFJkdmZXY1hOQ0kxZEdidEJlaGZmWTV2NHlyRjBqWEY5RTAxT3ViNkdyWXA3TEw1M1kyZWprM0pGRnBhTlU3S09RbWpDalVBZW8zR0FKY0sxUC1waU5pOUlPNHg2OV95RUoxNHpUSEFWbHc?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-26T19:37:00+00:00"
-        }
-      ]
+      "title": "Iran says its nuclear activities will continue despite international pressure",
+      "summary": "Iran’s atomic energy chief said nuclear work would continue and denied negotiations over transferring enriched uranium abroad. The IAEA’s verification of remaining material is incomplete.",
+      "source": "Reuters",
+      "published": "2026-12-27T14:09:35+00:00",
+      "url": "https://www.reuters.com/world/middle-east/iran-says-it-will-continue-nuclear-activities-stronger-than-before-2026-12-27/",
+      "editorial": {
+        "why": "The uncertainty over nuclear materials and inspections complicates nonproliferation diplomacy and efforts to avoid renewed conflict. Iran denies seeking nuclear weapons. Reuters separately reports an Iranian official described a U.S. proposal for direct talks; Tehran has not agreed to it.",
+        "question": "What is the difference between declared nuclear activity and verified progress toward a weapon?",
+        "answer": "A government statement is not independent verification. Examine IAEA safeguards, inspection access, diplomatic commitments, and credible evidence; the announcement does not establish that Iran has a nuclear weapon.",
+        "sources": [
+          {
+            "source": "Reuters",
+            "title": "Iranian nuclear agency chief says work will continue",
+            "url": "https://www.reuters.com/world/middle-east/iran-says-it-will-continue-nuclear-activities-stronger-than-before-2026-12-27/"
+          },
+          {
+            "source": "Reuters",
+            "title": "Iranian official reports U.S. overture for direct talks",
+            "url": "https://www.reuters.com/world/middle-east/us-asked-iran-direct-talks-says-senior-iranian-official-2026-12-27/"
+          }
+        ]
+      },
+      "responses": []
     },
     {
-      "region": "United States",
-      "kind": "disaster",
-      "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
-      "summary": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
-      "source": "BBC",
-      "published": "2026-12-25T01:21:15+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "UK telecom operator Vodafone confirms cyberattack and customer data exposure",
+      "summary": "Vodafone confirmed unauthorized access to limited systems and some customer information. It took affected systems offline and notified impacted customers; communications services were not disrupted, according to the company.",
+      "source": "Reuters",
+      "published": "2026-12-27T15:38:39+00:00",
+      "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/",
+      "editorial": {
+        "why": "Telecommunications companies hold sensitive customer data and provide critical connectivity. The incident highlights the importance of segmentation, detection, incident response, and protection of customer records. No perpetrator or state sponsorship was established in the cited report.",
+        "question": "How should a telecom breach be assessed before attributing it to a state or claiming a service outage?",
+        "answer": "Separate confirmed access, the types of data exposed, operational impact, containment, and independent attribution. Follow company and regulator updates for confirmed scope and customer protections.",
+        "sources": [
+          {
+            "source": "Reuters",
+            "title": "Vodafone confirms unauthorized access and customer notifications",
+            "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/"
+          }
+        ]
+      },
       "responses": []
     }
   ],

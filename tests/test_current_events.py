@@ -19,7 +19,7 @@ class CurrentEventsTest(unittest.TestCase):
 
     def test_newer_report_wins_even_without_description(self):
         now=dt.datetime(2026,12,18,tzinfo=dt.timezone.utc)
-        raw=b"""<rss><channel><item><title>Congress votes on federal funding</title><link>https://www.bbc.com/news/a</link><pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate><description>The measure extends government operations into January while negotiations continue on spending deadlines.</description></item><item><title>Congress meets on federal policy</title><link>https://www.bbc.com/news/b</link><pubDate>Thu, 17 Dec 2026 21:00:00 GMT</pubDate><description>Congress meets on federal policy BBC</description></item></channel></rss>"""
+        raw=b"""<rss><channel><item><title>Congress votes on federal funding</title><link>https://www.bbc.com/news/a</link><pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate><description>The measure extends government operations into January while negotiations continue on spending deadlines.</description></item><item><title>Congress votes on federal policy</title><link>https://www.bbc.com/news/b</link><pubDate>Thu, 17 Dec 2026 21:00:00 GMT</pubDate><description>Congress votes on federal policy BBC</description></item></channel></rss>"""
         rows=parse_feed(raw,'United States',now,direct_source='BBC')
         self.assertEqual(len(rows),2)
         self.assertIn('extends government operations',rows[0]['summary'])
@@ -37,3 +37,23 @@ class CurrentEventsTest(unittest.TestCase):
         ]
         self.assertEqual(select(rows)[0]['url'], 'https://example.test/cuba')
         self.assertNotIn('https://example.test/old', [r['url'] for r in select(rows)])
+
+    def test_priority_topics_all_visible_and_not_capped_by_region(self):
+        # A fresh fixture is used instead of depending on tomorrow's live feed.
+        titles=[
+            ('Americas','Trump announces US military strikes on Cuba'),
+            ('Americas','Cuba severs diplomatic relations with US'),
+            ('Asia & Pacific','Trump calls Taiwan part of China'),
+            ('Asia & Pacific','Singapore charges Megaspeed over Nvidia chips'),
+            ('United States','Congress passes AI chip export controls'),
+            ('Middle East & Gulf','Iran continues nuclear activities'),
+            ('Europe','Vodafone confirms cyberattack')
+        ]
+        rows=[dict(region=region,title=title,kind=classify(title,region)[0],
+                   published='2026-12-28T09:00:00+00:00',url='https://example.test/'+str(i))
+              for i,(region,title) in enumerate(titles)]
+        rows.append(dict(region='United States',title='Congress meets on federal funding',
+                         kind='policy',published='2026-12-28T10:00:00+00:00',url='https://example.test/routine'))
+        self.assertEqual(len(select(rows)),7)
+        self.assertNotIn('https://example.test/routine',[x['url'] for x in select(rows)])
+        self.assertEqual(classify('Vodafone confirms cyberattack','Europe')[0],'cyber')

@@ -12,18 +12,18 @@ import xml.etree.ElementTree as ET
 
 DEST = pathlib.Path(__file__).resolve().parent.parent / "public/data/current-events.json"
 SOURCES = {"apnews.com": "Associated Press", "reuters.com": "Reuters",
-           "bbc.com": "BBC", "bbc.co.uk": "BBC", "news.un.org": "UN News"}
+           "bbc.com": "BBC", "bbc.co.uk": "BBC", "news.un.org": "UN News", "wsj.com": "The Wall Street Journal"}
 SITES = " OR ".join("site:" + domain for domain in SOURCES)
 LANES = {
     "Middle East & Gulf": '(Iran OR Jordan OR "Middle East" OR Gulf OR Yemen OR Lebanon OR Iraq OR Syria OR Gaza OR Israel OR Hormuz)',
-    "Europe": '(Ukraine OR Russia OR Europe OR NATO)',
+    "Europe": '(Ukraine OR Russia OR Europe OR NATO OR Britain OR "United Kingdom" OR UK)',
     "Africa": '(Sudan OR Congo OR Africa OR Somalia OR Ethiopia OR Sahel)',
     "Asia & Pacific": '(Asia OR Taiwan OR Philippines OR Japan OR Myanmar OR Afghanistan OR Pakistan OR Bangladesh OR Indonesia)',
     "United States": '"United States" OR "U.S." OR Congress OR "White House"',
     "Americas": '(Americas OR Caribbean OR Cuba OR Cuban OR Havana OR Haiti OR Venezuela OR Colombia OR Mexico OR Brazil OR Canada)',
 }
-EVENTS = '(ceasefire OR "peace talks" OR "aid access" OR humanitarian OR famine OR hunger OR displacement OR earthquake OR flooding OR evacuation OR disaster OR strike OR strikes OR "military action" OR "military targets" OR "air strikes" OR "regional tensions" OR sanctions OR "security alert")'
-US_EVENTS = '(Congress OR Senate OR "House of Representatives" OR "Supreme Court" OR legislation OR budget OR "federal policy" OR "government funding" OR "trade policy" OR election OR tariffs OR "veto override")'
+EVENTS = '(ceasefire OR "peace talks" OR "aid access" OR humanitarian OR famine OR hunger OR displacement OR earthquake OR flooding OR evacuation OR disaster OR strike OR strikes OR "military action" OR "military targets" OR "air strikes" OR "regional tensions" OR sanctions OR "security alert" OR nuclear OR sovereignty OR cyberattack OR "data breach" OR diplomats OR "diplomatic ties" OR "export controls")'
+US_EVENTS = '(Congress OR Senate OR "House of Representatives" OR "Supreme Court" OR legislation OR budget OR "federal policy" OR "government funding" OR "trade policy" OR election OR tariffs OR "veto override" OR "AI chips" OR semiconductors OR "export controls")'
 EXCLUDE = re.compile(r"\b(opinion|editorial|podcast|explainer|quiz|live blog|rumou?r|world war (?:iii|3|three)|ww3|what if|could spark|could trigger|military base|air base|airbase|troop locations?|troop movements?|deployment|coordinates|weapon model|gunman|shooter|shooting|massacre|mass shooting|bombing attack|terror attack)\b", re.I)
 SENSITIVE = re.compile(r"\b(?:\d+|dozens?|hundreds?|thousands?)\s+(?:people\s+)?(?:killed|dead|injured|wounded|casualties|victims)\b|\b(?:killed|injured|wounded|slain)\s+(?:at least\s+)?\d+\b", re.I)
 CLASSES = [
@@ -33,7 +33,33 @@ CLASSES = [
     ("security", re.compile(r"\b(strikes?|military (?:action|targets)|conflict|clashes|military tensions|regional tensions|security alert|sanctions|interceptions?|shipping disruptions?)\b", re.I), "A regional security development is being reported. Its implications for any particular person are not established."),
 ]
 
+# Search by consequential developments, independently of the geographic lanes.
+FOCUS_LANES = {
+    "Asia & Pacific": '(Taiwan OR China OR Singapore OR Japan OR Philippines) (sovereignty OR "one China" OR "export controls" OR "chip smuggling" OR "military tensions")',
+    "United States": '(Congress OR Senate OR House OR president) ("AI chips" OR semiconductor OR "export controls" OR "national security" OR legislation)',
+    "Middle East & Gulf": '(Iran OR IAEA OR Israel OR Gulf) (nuclear OR uranium OR sanctions OR negotiations)',
+    "Americas": '(Cuba OR Caribbean OR Venezuela OR Americas) (strike OR diplomats OR embassy OR "diplomatic ties" OR sanctions)',
+    "Europe": '(Britain OR "United Kingdom" OR Europe OR NATO OR telecom OR Vodafone) (cyberattack OR "data breach" OR hackers OR diplomatic OR sanctions)',
+}
+TOPICS = [
+    ("diplomatic rupture", r"\b(diplomat\w*|diplomatic ties|diplomatic relations|embassy|embassies)\b.*\b(expel\w*|withdraw\w*|cut\w*|sever\w*|break\w*|recall\w*)\b|\b(expel\w*|withdraw\w*|cut\w*|sever\w*|break\w*|recall\w*)\b.*\b(diplomat\w*|embassy|embassies)\b", "diplomacy"),
+    ("sovereignty", r"\b(taiwan|territorial sovereignty|one china|territorial dispute)\b.*\b(china|sovereignty|policy|claims?|territory)\b|\bchina\b.*\btaiwan\b", "diplomacy"),
+    ("chip enforcement", r"\b(chip|chips|semiconductor|nvidia|megaspeed)\b.*\b(charg\w*|smuggl\w*|prosecut\w*|investigat\w*)\b|\b(charg\w*|smuggl\w*|prosecut\w*)\b.*\b(chip|chips|nvidia|megaspeed)\b", "policy"),
+    ("technology policy", r"\b(ai chips?|chip exports?|export controls?|semiconductors?|chip bill)\b", "policy"),
+    ("nuclear policy", r"\b(nuclear (?:program\w*|activit\w*|work|talks|deal|inspect\w*)|uranium|iaea)\b", "security"),
+    ("cybersecurity", r"\b(cyberattacks?|cyber attacks?|data breaches?|hackers?|ransomware|cyber incident)\b", "cyber"),
+    ("major policy decision", r"\b(congress|senate|house|parliament)\b.*\b(passes|approves|votes|rejects|adopts|blocks)\b", "policy"),
+    ("sanctions", r"\b(sanctions|trade embargo|export ban)\b", "policy"),
+    ("military escalation", r"\b(military strikes?|air strikes?|airstrikes?|military action|invasion|armed conflict|missile strikes?)\b", "security"),
+]
+def topic(title):
+    return next(((name, kind) for name, pattern, kind in TOPICS if re.search(pattern, title, re.I)), (None, None))
+
 def classify(title, region=None):
+    focus, kind = topic(title)
+    if focus:
+        return kind, ""
+
     if region == 'United States' and re.search(r'\b(congress|senate|house|supreme court|legislation|budget|funding|federal|tariffs?|election|veto|lawmakers|administration)\b', title, re.I):
         return 'policy', 'A United States policy or government development is being reported. The source distinguishes proposals, votes, and enacted changes.'
     for kind, pattern, summary in CLASSES:
@@ -78,8 +104,8 @@ def parse_feed(raw, region, now, direct_source=None):
                      "source": source, "published": date.isoformat(), "url": link})
     return rows
 
-def collect_lane(region, query, now):
-    q = f"({query}) {US_EVENTS if region == 'United States' else EVENTS} ({SITES}) when:4d"
+def collect_lane(region, query, now, focus=False):
+    q = f"({query}) {'' if focus else US_EVENTS if region == 'United States' else EVENTS} ({SITES}) when:4d"
     u = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
     req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; DailyBriefing/1.0)"})
     with urllib.request.urlopen(req, timeout=20) as response:
@@ -103,7 +129,7 @@ def collect_direct(region, url, now):
 def tokens(title):
     return set(re.findall(r"[a-z]{4,}", title.lower())) - {"says", "with", "from", "after", "over", "that", "this", "amid", "have", "about"}
 
-MAX_STORIES = 5
+MAX_STORIES = 8
 BREAKING = re.compile(r"\b(strikes?|military (?:action|targets)|ceasefire|earthquake|evacuation|invasion)\b", re.I)
 
 def select(rows):
@@ -113,25 +139,37 @@ def select(rows):
     def stamp(row):
         return dt.datetime.fromisoformat(row["published"].replace("Z", "+00:00"))
     latest = max(map(stamp, rows))
+    def focus(row):
+        return topic(row["title"])[0]
     def score(row):
-        # A new report must not lose to a multi-day-old item just because it
-        # has a longer publisher description.
-        fresh = latest - stamp(row) <= dt.timedelta(hours=24)
-        urgent = row["kind"] in ("security", "disaster", "diplomacy") and bool(BREAKING.search(row["title"]))
-        return (fresh and urgent, fresh, stamp(row), bool(row.get("summary")))
+        age = latest - stamp(row)
+        fresh = age <= dt.timedelta(hours=24)
+        significant = focus(row) or (row["kind"] in ("security", "disaster", "diplomacy") and BREAKING.search(row["title"]))
+        # Retain verified context for an active story, but newer developments win.
+        return (bool(significant and age <= dt.timedelta(hours=48)), fresh,
+                bool(row.get("editorial")), stamp(row), bool(row.get("summary")))
     ranked = sorted(rows, key=score, reverse=True)
     def duplicate(row, old):
         a, b = tokens(row["title"]), tokens(old["title"])
-        return (row["url"] == old["url"] or
-                len(a & b) / max(1, len(a | b)) >= .5)
-    # First give new developments priority, then preserve geographic variety.
+        if row["url"] == old["url"]:
+            return True
+        if focus(row) and focus(old) and focus(row) != focus(old):
+            return False
+        return len(a & b) / max(1, len(a | b)) >= .5
     for row in ranked:
-        if any(row["region"] == old["region"] or duplicate(row, old) for old in selected):
+        # Allow multiple distinct high-impact developments in the same region,
+        # but do not let ordinary local headlines fill the global briefing.
+        regional = [old for old in selected if row["region"] == old["region"]]
+        if any(duplicate(row, old) for old in selected):
+            continue
+        if regional and (not focus(row) or len(regional) >= 3):
+            continue
+        if focus(row) and any(focus(row) == focus(old) and old["region"] == row["region"]
+                              and len(set(anchors(row["title"])) & set(anchors(old["title"]))) >= 2 for old in regional):
             continue
         selected.append(row)
         if len(selected) == MAX_STORIES:
             break
-    # Do not pad a small edition with duplicate stories.
     return selected
 
 VOICE = re.compile(r"\b(?:foreign ministry|minister|lawmakers?|senators?|secretary|spokes(?:person|man|woman)|officials?|president|governor|congress|administration|white house|government|military|ministry|diplomat|envoy|commission|embassy|beijing|washington|kremlin|UN|NATO)\b",re.I)
@@ -183,8 +221,9 @@ def main():
         previous = json.loads(DEST.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         previous = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=len(LANES)) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         jobs = {pool.submit(collect_lane, region, query, now): region for region, query in LANES.items()}
+        jobs.update({pool.submit(collect_lane, region, query, now, True): region for region, query in FOCUS_LANES.items()})
         jobs.update({pool.submit(collect_direct, region, url, now): region for region, url in DIRECT_FEEDS.items()})
         for job in concurrent.futures.as_completed(jobs):
             try:
@@ -199,7 +238,7 @@ def main():
                 if dt.timedelta(hours=-1) <= now - dt.datetime.fromisoformat(row["published"].replace("Z", "+00:00")) <= dt.timedelta(days=4):
                     # Strip the old editorial placeholder, which was never a source summary.
                     previous_class = classify(row.get("title", ""), row.get("region"))
-                    if previous_class and row.get("summary") == previous_class[1]:
+                    if previous_class and previous_class[1] and row.get("summary") == previous_class[1]:
                         row = dict(row, summary="")
                     recent.append(row)
             except (KeyError, ValueError, TypeError):
@@ -208,7 +247,7 @@ def main():
         stories = select(candidates + recent)
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as workers:
             for row, replies in zip(stories,workers.map(lambda row:responses(row,now,candidates),stories)):
-                row["responses"]=replies
+                row["responses"]=list({x["url"]: x for x in (row.get("responses", []) + replies)}.values())[:3]
         result = {"status": "collected", "updated": now.isoformat(), "stories": stories}
     else:
         result = {"status": "retained", "updated": previous.get("updated"), "stories": previous.get("stories", [])[:MAX_STORIES]}
