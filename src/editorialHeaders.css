@@ -28,3 +28,30 @@ details.article-why,details.article-question{padding:9px 12px;margin:7px 0;borde
 details.article-why>summary,details.article-question>summary{cursor:pointer;font-weight:750;line-height:1.5}
 details.article-why>summary{color:#a5e5c5}details.article-why.article-inferred>summary{color:#f5b18e}details.article-question>summary{color:#f1d283}
 details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.55}
+
+/* A centered, quiet editorial feed; do not change topic pages or interactive labs. */
+.app[data-topic="Feed"] .page-content{width:100%;max-width:940px;margin-inline:auto;padding-top:14px;min-width:0}
+.app[data-topic="Feed"] > :is(.edition-summary,.renewal-banner){width:100%;max-width:940px;margin-inline:auto}
+.app[data-topic="Feed"] .daily-brief{gap:9px}
+.app[data-topic="Feed"] .daily-brief>.brief-panel,.app[data-topic="Feed"] .priority-brief{padding:16px 18px!important;border-radius:10px;border-color:#d7aabb3f;box-sizing:border-box;min-width:0}
+.app[data-topic="Feed"] .daily-brief .brief-top{margin-bottom:6px;gap:8px;align-items:baseline}
+.app[data-topic="Feed"] .daily-brief .brief-top h2{font-family:Georgia,serif;font-weight:600;line-height:1.2}
+.app[data-topic="Feed"] .daily-brief .brief-line{padding:10px 0;gap:8px;min-width:0}
+.app[data-topic="Feed"] .daily-brief .brief-headline{font-size:max(15px,calc(18px * var(--reading-density,1)))!important;line-height:1.4;text-decoration:none}
+.app[data-topic="Feed"] .daily-brief .feed-compact-list a{text-decoration:none;font-weight:600}
+.app[data-topic="Feed"] .daily-brief .feed-compact-list small{display:block;margin-top:3px;font-weight:400}
+.app[data-topic="Feed"] .daily-brief .feed-compact-more,.app[data-topic="Feed"] .feed-disclosure{margin:8px 0!important;padding:0!important;background:transparent!important;border:0;border-top:1px solid #d7aabb38;border-radius:0;box-shadow:none}
+.app[data-topic="Feed"] :is(.feed-compact-more,.feed-disclosure)>summary{box-sizing:border-box;padding:9px 3px;min-height:36px;line-height:1.45}
+.app[data-topic="Feed"] :is(.feed-compact-more,.feed-disclosure)[open]>:not(summary){margin-block:8px}
+.app[data-topic="Feed"] .daily-brief :is(details.article-why,details.article-question,details.compact-disclosure){margin:4px 0!important;padding:0!important;background:transparent;border:0;border-top:1px solid #d7aabb38;border-radius:0}
+.app[data-topic="Feed"] .daily-brief :is(details.article-why,details.article-question,details.compact-disclosure)>summary{min-height:36px;padding:8px 2px;box-sizing:border-box}
+@media(max-width:719px){.app[data-topic="Feed"] .daily-brief>.brief-panel,.app[data-topic="Feed"] .priority-brief{padding:12px!important}.app[data-topic="Feed"] :is(.feed-compact-more,.feed-disclosure,.article-why,.article-question,.compact-disclosure)>summary{min-height:44px}}
+
+/* Reading status is account-scoped and independent of the bookmark. */
+.reading-filter,.reading-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0;font-size:12px;color:var(--muted,#bdb1b7)}
+.reading-filter{justify-content:space-between;margin:10px 0;padding:5px 0;border-bottom:1px solid #aaa3}
+.reading-actions{margin-top:9px}
+.reading-filter button,.reading-actions button{font:inherit;color:inherit;padding:5px 9px;min-height:32px;background:transparent;border:1px solid #aaa4;border-radius:6px;white-space:normal}
+.reading-filter button:hover,.reading-actions button:hover,.reading-filter button:focus-visible,.reading-actions button:focus-visible{color:inherit;border-color:currentColor;background:#ffffff0a}
+.reading-state{color:#a2cfb7;font-size:12px}
+@media(max-width:719px){.reading-filter button,.reading-actions button{min-height:44px}.reading-filter{gap:4px 8px}}
