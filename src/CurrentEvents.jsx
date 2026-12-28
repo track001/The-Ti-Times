@@ -1,3 +1,6 @@
+import {priorityBriefing,extraPriorityLabel} from './briefPriority.js';
+import {ChevronDown} from 'lucide-react';
+import './priorityBrief.css';
 import SocialPulse from './SocialPulse.jsx';
 import PlainTerms from './PlainTerms.jsx';
 import StoryConnections from './StoryConnections.jsx';
@@ -85,23 +88,35 @@ function useCurrentEvents() {
   return {data,failed,stories,fresh};
 }
 
-export function CurrentEventsBrief({onOpen}) {
-  const {data,failed,stories,fresh} = useCurrentEvents();
-  return <section className="panel" aria-label="Current events briefing" style={{margin:'0 0 18px',padding:'clamp(14px, 2vw, 24px)',minWidth:0}}>
-    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
-      <h2 style={{margin:0}}>Current Events</h2>
-      <button type="button" onClick={onOpen} style={{minHeight:44}}>All current events</button>
-    </div>
-    {data?.updated && <p className="muted" style={{fontSize:12,margin:'6px 0 8px'}}>Last updated: {dateLabel(data.updated)}</p>}
-    {data && !fresh && <p role="status" className="muted">Latest refresh delayed; showing recent reports.</p>}
-    {!data ? <p role="status">{failed?'Current events temporarily unavailable.':'Loading current events…'}</p> : !stories.length ? <p role="status">No recent qualifying reports.</p> : <div style={{display:'grid',gap:0}}>
-      {stories.map((story,index)=><article key={story.url} style={{minWidth:0,padding:'12px 0',borderTop:index?'1px solid #8883':'0'}}>
-        <div className="muted" style={{fontSize:12,lineHeight:1.5,marginBottom:4,overflowWrap:'anywhere'}}>{story.region} · {story.source} · {dateLabel(story.published)}</div>
-        <a href={story.url} target="_blank" rel="noopener noreferrer" style={{fontWeight:600,fontSize:'1rem',lineHeight:1.5,display:'inline-block',overflowWrap:'anywhere'}}>{displayTitle(story.title)}</a>{story.summary && <p className="muted" style={{margin:"5px 0 0",fontSize:13,lineHeight:1.5,overflowWrap:"anywhere"}}>{displayProse(story.summary)}</p>}<StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/>
-      </article>)}
-    </div>}
-  </section>;
+function BriefStory({entry,data,stories,lead=false}){
+ const {story,priority}=entry;
+ return <article className={'priority-brief-story'+(lead?' priority-brief-lead':'')}>
+  <div className="priority-brief-meta"><strong className={priority===3?'priority-brief-urgent':''}>{priority===3?'Urgent':'Priority'}</strong><span>{story.source} · {dateLabel(story.published)}</span></div>
+  <details className="priority-brief-detail">
+   <summary><span>{displayTitle(story.title)}</span><ChevronDown size={17} aria-hidden="true"/></summary>
+   <div className="priority-brief-context">
+    {story.summary&&<p>{displayProse(story.summary)}</p>}
+    {story.editorial?.why&&<p><strong>Why it matters:</strong> {displayProse(story.editorial.why)}</p>}
+    <a href={story.url} target="_blank" rel="noopener noreferrer">Read original source</a>
+    <StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/>
+   </div>
+  </details>
+ </article>
 }
+
+export function CurrentEventsBrief({onOpen}) {
+ const {data,stories,fresh}=useCurrentEvents();
+ const entries=priorityBriefing(stories);
+ if(!entries.length)return null;
+ const [lead,...remaining]=entries;
+ return <section className="panel priority-brief" aria-label="Current events briefing">
+  <header className="priority-brief-header"><h2>Current Events</h2><button type="button" onClick={onOpen}>All current events</button></header>
+  {!fresh&&<small role="status" className="muted">Refresh delayed · recent reports</small>}
+  <BriefStory entry={lead} data={data} stories={stories} lead/>
+  {remaining.length>0&&<details className="priority-brief-more"><summary><span>{extraPriorityLabel(remaining)}</span><ChevronDown size={17} aria-hidden="true"/></summary><div className="priority-brief-list">{remaining.map(entry=><BriefStory key={entry.story.url} entry={entry} data={data} stories={stories}/>)}</div></details>}
+ </section>
+}
+
 
 function CurrentEvents({saved=[],onSave}) {
   const {data,failed,stories,fresh} = useCurrentEvents();
