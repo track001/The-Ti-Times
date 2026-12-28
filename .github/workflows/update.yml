@@ -43,6 +43,7 @@ on:
 
   schedule:
     - cron: '0 1,13 * * *'
+    - cron: '17 */2 * * *' # current events only
 
 permissions:
   contents: write
@@ -69,6 +70,7 @@ jobs:
           python-version: '3.12'
 
       - name: Validate Python scripts
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         run: |
           python -m py_compile scripts/update_feed.py scripts/adhd_community.py
           python -m py_compile scripts/story_tools.py scripts/entertainment_tools.py scripts/gaming_updates.py
@@ -76,26 +78,35 @@ jobs:
           python -m unittest discover -s tests
 
       - name: Collect news and research
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         run: python scripts/update_feed.py
 
       - name: Collect tracked game updates
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         run: python scripts/gaming_updates.py
       - name: Refresh weekend film chart
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         run: python scripts/film_chart.py
 
       - name: Collect current events
-        run: python scripts/current_events.py
+        run: |
+          python -m unittest discover -s tests -p "test_current_events.py"
+          python scripts/current_events.py
 
       - name: Collect public conversation and search trends
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         run: python scripts/social_pulse.py
 
       - name: Collect ADHD community discussions
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         run: python scripts/adhd_community.py
 
       - name: Collect neurodiversity research
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         run: python scripts/neurodiversity_research.py
 
       - name: Collect daily career opportunities
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
@@ -104,11 +115,13 @@ jobs:
         run: python scripts/career_feed.py
 
       - name: Collect climbing channel uploads
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         env:
           YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
         run: python scripts/climbing_video_feed.py
 
       - name: Match recent commentary to this edition
+        if: github.event_name != 'schedule' || github.event.schedule != '17 */2 * * *'
         run: |
           python -m unittest discover -s tests -p "test_perspectives.py"
           python scripts/perspectives.py
