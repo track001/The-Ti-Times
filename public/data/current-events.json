@@ -1,29 +1,7 @@
 {
-  "status": "editorial",
-  "updated": "2026-12-28T18:10:53.548263+00:00",
+  "status": "collected",
+  "updated": "2026-12-28T18:11:34.976835+00:00",
   "stories": [
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Trump announces U.S. military strikes on Cuba",
-      "summary": "Trump announced military action against Cuba, citing a claimed threat to the United States. Havana disputes the justification; lawmakers have raised questions about congressional authorization.",
-      "source": "Reuters",
-      "published": "2026-12-28T07:17:35+00:00",
-      "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/",
-      "editorial": {
-        "why": "This moves U.S.–Cuba relations beyond sanctions and diplomatic pressure into direct confrontation. It raises questions about presidential war powers, civilian welfare, and regional stability. AP reports that Cuba disputes Washington’s rationale.",
-        "question": "What evidence and oversight should accompany a decision to use military force?",
-        "answer": "Distinguish the stated threat from independent evidence, examine the legal basis and congressional scrutiny, and follow diplomatic efforts and civilian impacts. The event alone does not establish a wider war.",
-        "sources": [
-          {
-            "source": "Associated Press",
-            "title": "Reporting on the diplomatic rupture and U.S. strikes",
-            "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
-          }
-        ]
-      },
-      "responses": []
-    },
     {
       "region": "Americas",
       "kind": "diplomacy",
@@ -52,6 +30,43 @@
       "responses": []
     },
     {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Trump announces U.S. military strikes on Cuba",
+      "summary": "Trump announced military action against Cuba, citing a claimed threat to the United States. Havana disputes the justification; lawmakers have raised questions about congressional authorization.",
+      "source": "Reuters",
+      "published": "2026-12-28T07:17:35+00:00",
+      "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/",
+      "editorial": {
+        "why": "This moves U.S.–Cuba relations beyond sanctions and diplomatic pressure into direct confrontation. It raises questions about presidential war powers, civilian welfare, and regional stability. AP reports that Cuba disputes Washington’s rationale.",
+        "question": "What evidence and oversight should accompany a decision to use military force?",
+        "answer": "Distinguish the stated threat from independent evidence, examine the legal basis and congressional scrutiny, and follow diplomatic efforts and civilian impacts. The event alone does not establish a wider war.",
+        "sources": [
+          {
+            "source": "Associated Press",
+            "title": "Reporting on the diplomatic rupture and U.S. strikes",
+            "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T09:14:31+00:00"
+        },
+        {
+          "label": "U.S. response",
+          "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aTXN1RjRXX19CS1M2amhlNF9jLXRtNzhnOGFZRHpZNlBsZ1J5X2VEV290Q0hOV282RnZTb1h1cWxhYTBrSWo2RG53V292ZENkcDVNMGo4b1RYYVk?oc=5",
+          "source": "BBC",
+          "published": "2026-12-27T08:33:11+00:00"
+        }
+      ]
+    },
+    {
       "region": "Asia & Pacific",
       "kind": "diplomacy",
       "title": "Trump describes Taiwan as part of China; Taipei rejects the claim",
@@ -73,6 +88,48 @@
             "source": "Associated Press",
             "title": "Trump says he will let the export-control bill become law",
             "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "label": "Online discussion",
+          "title": "Trump calls Taiwan part of China in social media post",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T14:38:41+00:00"
+        },
+        {
+          "label": "Reported position",
+          "title": "What has Trump said on bill passed by Congress to restrict China's access to AI chips?",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOb3BBVmdUQUFIX3NvSWJWbk5PeDhEd2R0Vm5YVHBsNVBhWGZfdjV0UEhqMVJzcW5xZkkxd1ktZ1lDLVlQXzRzOTZqUTFqVng4S3dPUTF5ZENiUXllbGQzOXYxYlIwcXQzYm4xVDJjNEZEUE5Sb0NuVGhHM0kzNy1kaG1kb3Q0VVdKTUxEdUZ3cTl2a2JVelRaOFhVNnNtZkNvSDBaVkhuY0lPMHViY05ZcmJnTktjNlZzeU5tWlpLWWYwaWRMYXJV?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-25T05:04:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "policy",
+      "title": "Singapore charges Megaspeed in Nvidia chip diversion investigation",
+      "summary": "Singapore prosecutors filed charges against cloud-computing company Megaspeed over alleged unlawful transfers involving more than $160 million in servers containing Nvidia chips.",
+      "source": "Reuters",
+      "published": "2026-12-28T02:12:57+00:00",
+      "url": "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/",
+      "editorial": {
+        "why": "The investigation illustrates how advanced computing hardware can move through international supply chains despite export restrictions. Jensen Huang faced congressional questions about Nvidia’s relationship with Megaspeed; charges against Megaspeed are allegations, not findings of guilt, and do not establish that Huang or Nvidia broke the law.",
+        "question": "What is the difference between an export-control violation allegation and an established finding?",
+        "answer": "Prosecutors must prove the allegations through the legal process. For supply-chain security, look for verified end-user checks, regulatory findings, and court outcomes rather than assuming responsibility from a business relationship.",
+        "sources": [
+          {
+            "source": "Reuters",
+            "title": "Singapore charges Megaspeed over alleged diversion",
+            "url": "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/"
+          },
+          {
+            "source": "Associated Press",
+            "title": "Senate questions Nvidia CEO Jensen Huang",
+            "url": "https://apnews.com/article/12fa076ae441296b2a8f456869eb0a30"
           }
         ]
       },
@@ -116,27 +173,22 @@
       "responses": []
     },
     {
-      "region": "Asia & Pacific",
-      "kind": "policy",
-      "title": "Singapore charges Megaspeed in Nvidia chip diversion investigation",
-      "summary": "Singapore prosecutors filed charges against cloud-computing company Megaspeed over alleged unlawful transfers involving more than $160 million in servers containing Nvidia chips.",
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "UK telecom operator Vodafone confirms cyberattack and customer data exposure",
+      "summary": "Vodafone confirmed unauthorized access to limited systems and some customer information. It took affected systems offline and notified impacted customers; communications services were not disrupted, according to the company.",
       "source": "Reuters",
-      "published": "2026-12-28T02:12:57+00:00",
-      "url": "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/",
+      "published": "2026-12-27T15:38:39+00:00",
+      "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/",
       "editorial": {
-        "why": "The investigation illustrates how advanced computing hardware can move through international supply chains despite export restrictions. Jensen Huang faced congressional questions about Nvidia’s relationship with Megaspeed; charges against Megaspeed are allegations, not findings of guilt, and do not establish that Huang or Nvidia broke the law.",
-        "question": "What is the difference between an export-control violation allegation and an established finding?",
-        "answer": "Prosecutors must prove the allegations through the legal process. For supply-chain security, look for verified end-user checks, regulatory findings, and court outcomes rather than assuming responsibility from a business relationship.",
+        "why": "Telecommunications companies hold sensitive customer data and provide critical connectivity. The incident highlights the importance of segmentation, detection, incident response, and protection of customer records. No perpetrator or state sponsorship was established in the cited report.",
+        "question": "How should a telecom breach be assessed before attributing it to a state or claiming a service outage?",
+        "answer": "Separate confirmed access, the types of data exposed, operational impact, containment, and independent attribution. Follow company and regulator updates for confirmed scope and customer protections.",
         "sources": [
           {
             "source": "Reuters",
-            "title": "Singapore charges Megaspeed over alleged diversion",
-            "url": "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/"
-          },
-          {
-            "source": "Associated Press",
-            "title": "Senate questions Nvidia CEO Jensen Huang",
-            "url": "https://apnews.com/article/12fa076ae441296b2a8f456869eb0a30"
+            "title": "Vodafone confirms unauthorized access and customer notifications",
+            "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/"
           }
         ]
       },
@@ -167,32 +219,34 @@
           }
         ]
       },
-      "responses": []
+      "responses": [
+        {
+          "label": "U.S. response",
+          "title": "US asked Iran for direct talks, says senior Iranian official",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWThzMHpGdDNFNk5uaENJbVgwem5GNGNqRlJXa3JmaGdpOUd1S0ZDM2daN2tLMmRaVEI2a0JMeHVzai16azBfLTRTQUo0Rmh6d0Q0YkxpU212dlJ4RmhMbnA5LWZzTXFjTU8xUEZ0TDFTTmZuU2FfcUZzYUxlTGJLaGItYTAyS3IyRzZkNW9WbVJuVkZHdVlsRWUxdW9GWlhEekNPMHpXUFp3TmNjakE?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T02:42:00+00:00"
+        },
+        {
+          "label": "Reported position",
+          "title": "South Korean president says nuclear submarine plan is advancing, but US fuel deal unresolved",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSWJWWmZ1YVl2b3p0VHh4U3ZxS1RIR0tmaGlVblh6V05UQnJtSko0RklCb3FTYWowejZidldoSV9BaHh5eU9USmFETUZNSjdmN0VUMEoyektTMzlTaW45eUVfWlpiTTV6TjZlRzZoUVFuZy1wbjY4NmZma3ZlXzJONWt5ZHlRZTUwVmNOWTZwbkpkUjdxSTU0TVRSbG1iUQ?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-26T10:15:00+00:00"
+        }
+      ]
     },
     {
       "region": "Europe",
       "kind": "cyber",
-      "title": "UK telecom operator Vodafone confirms cyberattack and customer data exposure",
-      "summary": "Vodafone confirmed unauthorized access to limited systems and some customer information. It took affected systems offline and notified impacted customers; communications services were not disrupted, according to the company.",
+      "title": "Banks’ new No. 1 priority: Keeping hackers out, whatever it costs",
+      "summary": "",
       "source": "Reuters",
-      "published": "2026-12-27T15:38:39+00:00",
-      "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/",
-      "editorial": {
-        "why": "Telecommunications companies hold sensitive customer data and provide critical connectivity. The incident highlights the importance of segmentation, detection, incident response, and protection of customer records. No perpetrator or state sponsorship was established in the cited report.",
-        "question": "How should a telecom breach be assessed before attributing it to a state or claiming a service outage?",
-        "answer": "Separate confirmed access, the types of data exposed, operational impact, containment, and independent attribution. Follow company and regulator updates for confirmed scope and customer protections.",
-        "sources": [
-          {
-            "source": "Reuters",
-            "title": "Vodafone confirms unauthorized access and customer notifications",
-            "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/"
-          }
-        ]
-      },
+      "published": "2026-12-28T17:06:51+00:00",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbzRBcXdKQUV5X0hOUG13dTlHVlhTQ0tob3ZUQWR5M0REazJTSU5WVnlRWURpZHJQaEItY3pvZEdSRlZkQmVoalZDM3VfOWo4eVZzQUJJQlMxQXhEelRNNk04eFFGNGNndFNsclBoaWpxUzRDODNxR1dXMU80Y1F3Q1F6eE9taWw5TncwUG5NRnZ0ZVVrTUV5WTdaay1JMWhkenR0cmc5QXBhVGNXbTlab0YwWTJQNkQ5Q2kyUDgtR3pHTktDTFhkQ0pQTHY?oc=5",
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-28T18:07:48.340019+00:00",
   "history": [
     {
       "region": "Europe",
@@ -302,5 +356,6 @@
       "published": "2026-12-21T21:35:04+00:00",
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
-  ]
+  ],
+  "attemptedAt": "2026-12-28T18:11:34.976835+00:00"
 }
