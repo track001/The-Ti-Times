@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-29T20:41:11.463042+00:00",
+  "updated": "2026-12-29T23:37:19.693316+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -33,7 +33,7 @@
           "title": "China condemns US strike on Cuba but hails steady ties with Washington",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
           "source": "Reuters",
-          "published": "2026-12-29T15:02:53+00:00"
+          "published": "2026-12-29T20:31:34+00:00"
         }
       ]
     },
@@ -151,49 +151,22 @@
       "responses": []
     },
     {
-      "region": "United States",
-      "kind": "policy",
-      "title": "Congress passes AI chip export controls 331–0; Trump will not sign or veto",
-      "summary": "The Senate approved the Export Controls Modernization Act on Dec. 20 by unanimous consent; the House voted 331–0 on Dec. 21. AP reports the measure is set to become law Jan. 1 without Trump’s signature.",
+      "region": "Americas",
+      "kind": "security",
+      "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+      "summary": "",
       "source": "Associated Press",
-      "published": "2026-12-27T21:54:10+00:00",
-      "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d",
-      "editorial": {
-        "why": "The legislation restricts access to leading U.S. AI semiconductors, tightens verification and penalties, and requires closer coordination with allies. Nvidia is directly affected. Lawmakers acted after scrutiny over diversion of its AI chips to China, including questions for CEO Jensen Huang about Singapore-based Megaspeed. Supporters seek to protect national security and the U.S. technology lead; critics worry about lost sales, compliance costs, retaliation and incentives for Chinese chip development.",
-        "question": "Why did lawmakers of both parties support restrictions that the president opposed?",
-        "answer": "Congress emphasized diversion risk and national security; Trump argued the measure could damage relations with China. The vote does not prove a company or individual committed a crime. Track the effective date, implementing rules, enforcement and effects on trade.",
-        "sources": [
-          {
-            "source": "Associated Press",
-            "title": "House approves export-control legislation, 331–0",
-            "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
-          },
-          {
-            "source": "Associated Press",
-            "title": "Trump says he will let the export-control bill become law",
-            "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
-          },
-          {
-            "source": "Associated Press",
-            "title": "Senate questions Nvidia CEO Jensen Huang",
-            "url": "https://apnews.com/article/12fa076ae441296b2a8f456869eb0a30"
-          },
-          {
-            "source": "Reuters",
-            "title": "Singapore charges Megaspeed over alleged diversion",
-            "url": "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/"
-          }
-        ]
-      },
+      "published": "2026-12-29T23:10:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5",
       "responses": []
     },
     {
-      "region": "Americas",
+      "region": "Europe",
       "kind": "policy",
       "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-29T19:06:50+00:00",
+      "published": "2026-12-29T22:27:12+00:00",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM0syYWZpV2VyNFJiQ0p6bWRDbzhrQ0tsb2ZxbGJMZXdRWmEzQ0lDTFVqenJoXzhqZnVZck1oaERUVFByLXdCeEJMOUMzTU15dVdORUtoSUlkcDhWT0dzaDAyaEJQbGZyd2poT3NIM2kzeEM1SGpSTTJiaHRLZFlSUTdJc3hoOWVSWDNyY2hlX3YtY243cTV5ckdmcXl5Y1BRdzB3d3k4VGk4UG9TNDZILTNvNkd6MG13LURUYWNGWTlxVjFhSFMtUkR1dw?oc=5",
       "responses": [
         {
@@ -206,38 +179,30 @@
       ]
     },
     {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "'Stop being a bully': Americans protest overnight against Cuba strikes",
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Cyber attacks are a question of 'when, not if', expert warns",
       "summary": "",
       "source": "BBC",
-      "published": "2026-12-29T19:03:56+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9WcWVDeE10bkI0U1E2OTNVc2YxSS1ZdHludFhFVF9TMTJMTjlnV1FHZVRlZndEb2Uxd3hHRlBOWndXMDlrc0Y5M2I3ODNER3JNZUFLTnp0R1M?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZjNTWkpsNU5yZnBubFl5SnRUMHhYTGpTSzczTmtpMzlKclg2SVFvME9uY1pPZFlJZVFtd0tQZDVaWkhXTWoxUDFxeE1TTTJRb2l1TUIxRUtjbjc5VFR6cmYxWkpMRFRrVVdIa0FzdDNhSXFEaGp1aTZfYzVaYmZsaWdOY0tFZzlWZnpxUG5wbDVJZzllZWczTlhTc3pic21nWWVVNUJmUHowNWpmS0dYYVVkWEUwdWdJdUNEMnQyS182NkV5R1E?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T11:46:14+00:00"
-        }
-      ]
+      "published": "2026-12-29T21:39:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Y1NyUk1ub2ltd2R6Q01IVFZpdzNabjVsNjlCQmdmR3NyRVI3ZWNIYVlxZGIyT3hHSVo3cHZSc213ZVRIcENmTXRHLVNZZXVRcFFjSFdTdWx2TkE?oc=5",
+      "responses": []
     },
     {
-      "region": "Europe",
+      "region": "United States",
       "kind": "security",
-      "title": "Strikes 'significantly reduced' Russian military use of Crimea, Ukraine's drone forces chief says",
+      "title": "Trump faces mounting questions over Cuba strikes as US considers next moves",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-29T18:59:06+00:00",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUVUzakRmSmtOY3I5T0lSU2NBd2VQMm5lY3FwSWJTQ09mdFdUX3hmSkpDZWk4QUtDMEZuMTFhUkktMGhkaS1ramxWdGIzT2VadjlSQTlGQzVHWlpSSUZTYnc5Wmt5ZV83TWN4Rm5wMFVUbG1yRWZ4RENLWHZiVDlMV2NwY2h4bEI4SGN0dWVId2trLTRrSXBkV2VicHF2LTg1cW4xejBPVmFSRHptb1U0ZWJjSF9BbTQ?oc=5",
+      "published": "2026-12-29T21:25:42+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5",
       "responses": [
         {
           "label": "Reported position",
-          "title": "At least five people killed in Russian strikes on Ukraine's Zaporizhzhia, governor says",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMWhUb2ZmcnFxb2VyVFhlaU5JYk1EaGxtQ29IRGJicmltcUlHcm11SVhJQktrX2FqTUk3aENiZ2xSZm5UU3ZsdnA2b05sa0tBMTFyaHlPT0w1Tk0zX01VeWxJV3drSFRUZVlpY2h5VWoxdXJjM3hCMG44cXRXZ0EtWUlzd1JIY1BTeUl4eV9YVzRIUXljOGZYXzdsVmxVUDc2X3Y4anYzSWRuTXh4UnhmZHJUam5nUjV0Um9rdUFaZU12UlE?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T18:33:24+00:00"
+          "title": "Trump Calls Cuba Strike “Phase One” as Officials Question the Drone Rationale",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRDBPYWFIbUpseHNZdWhrbHZkUktISjJ1TVdtVktORzdWTExOOElITk16djlhWWcyWU1aZnJGZ0lpaGNYdlhjcUo2TGdJa3ZwNGNtREpKd1hRMEdCXy1HX1BNeUlEdmpDVHRBTlVYWG5yR1hjZEdwRTMzQ0VLVEFlZ3Mtcl9Kcl9tUW1PMnF6QlF5U1ptNVVudWN2Sm14RkVSNlo1bkhvZVBpbHNiMWJZ?oc=5",
+          "source": "The Wall Street Journal",
+          "published": "2026-12-28T23:14:00+00:00"
         }
       ]
     }
@@ -245,12 +210,39 @@
   "history": [
     {
       "region": "Americas",
+      "kind": "security",
+      "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-29T23:10:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5"
+    },
+    {
+      "region": "Europe",
       "kind": "policy",
       "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-29T19:06:50+00:00",
+      "published": "2026-12-29T22:27:12+00:00",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM0syYWZpV2VyNFJiQ0p6bWRDbzhrQ0tsb2ZxbGJMZXdRWmEzQ0lDTFVqenJoXzhqZnVZck1oaERUVFByLXdCeEJMOUMzTU15dVdORUtoSUlkcDhWT0dzaDAyaEJQbGZyd2poT3NIM2kzeEM1SGpSTTJiaHRLZFlSUTdJc3hoOWVSWDNyY2hlX3YtY243cTV5ckdmcXl5Y1BRdzB3d3k4VGk4UG9TNDZILTNvNkd6MG13LURUYWNGWTlxVjFhSFMtUkR1dw?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Cyber attacks are a question of 'when, not if', expert warns",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-29T21:39:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Y1NyUk1ub2ltd2R6Q01IVFZpdzNabjVsNjlCQmdmR3NyRVI3ZWNIYVlxZGIyT3hHSVo3cHZSc213ZVRIcENmTXRHLVNZZXVRcFFjSFdTdWx2TkE?oc=5"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Trump faces mounting questions over Cuba strikes as US considers next moves",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-29T21:25:42+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5"
     },
     {
       "region": "Middle East & Gulf",
@@ -424,5 +416,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-29T20:41:11.463042+00:00"
+  "attemptedAt": "2026-12-29T23:37:19.693316+00:00"
 }
