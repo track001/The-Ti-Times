@@ -375,6 +375,12 @@ export async function getSharedGrocery(){const rows=await request('/rest/v1/news
 export async function saveSharedGrocery(version,payload){if(!Number.isSafeInteger(version)||version<0)throw Error('Refresh before publishing.');const rows=await request('/rest/v1/newspaper_shared_grocery?id=eq.1&version=eq.'+version+'&select=version,payload','PATCH',{version:version+1,payload});if(!Array.isArray(rows)||rows.length!==1)throw Error('The shared copy changed. Refresh and review before publishing again.');return rows[0]}
 
 export const getSharedRecipes=()=>request('/rest/v1/newspaper_shared_recipes?select=id,title,cuisine,source,ingredients,steps,added_at&order=added_at.desc&limit=200');
+
+export async function getSharedRecipePDF(id){
+ if(typeof id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))return null;
+ const rows=await request('/rest/v1/newspaper_shared_recipes?id=eq.'+encodeURIComponent(id)+'&select=printer_pdf&limit=1');
+ return Array.isArray(rows)?rows[0]?.printer_pdf||null:null;
+}
 export const addSharedRecipe=recipe=>request('/rest/v1/newspaper_shared_recipes','POST',recipe);
 export const canReadAuditLog=()=>request('/rest/v1/rpc/newspaper_can_read_audit_log','POST',{});
 async function auditPages(name){let all=[];for(let offset=0;;offset+=500){const rows=await request('/rest/v1/rpc/'+name+'?limit=500&offset='+offset,'POST',{});if(!Array.isArray(rows))throw Error('Audit records unavailable');all.push(...rows);if(rows.length<500)return all;}}

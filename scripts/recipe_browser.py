@@ -10,11 +10,15 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
     claims=base64.urlsafe_b64encode(json.dumps({"exp":int(time.time())+3600}).encode()).decode()
     session={"access_token":"fixture."+claims+".fixture","user":user}
     recipes=[
-       {"id":"test-rice","title":"Fixture sukiyaki rice","cuisine":"Japanese","source":"https://example.test/rice","ingredients":["150 g rice","100 g beef","Soy sauce"],"steps":["About 50 min · Serves 1","Rinse and cook the rice."],"added_at":"2026-12-22T19:00:00Z"},
-       {"id":"test-toast","title":"Fixture grilled cheese","cuisine":"American","source":"","ingredients":["Sourdough","Cheddar"],"steps":["About 30 min · Serves 2","Toast until golden."],"added_at":"2026-12-21T19:00:00Z"}
+       {"id":"00000000-0000-4000-8000-000000000011","title":"Fixture sukiyaki rice","cuisine":"Japanese","source":"https://example.test/rice","ingredients":["150 g rice","100 g beef","Soy sauce"],"steps":["About 50 min · Serves 1","Rinse and cook the rice."],"added_at":"2026-12-22T19:00:00Z"},
+       {"id":"00000000-0000-4000-8000-000000000012","title":"Fixture grilled cheese","cuisine":"American","source":"","ingredients":["Sourdough","Cheddar"],"steps":["About 30 min · Serves 2","Toast until golden."],"added_at":"2026-12-21T19:00:00Z"}
     ]
     for signed_in in (False,True):
         ctx=browser.new_context(viewport={"width":width,"height":900},reduced_motion="reduce",device_scale_factor=1)
+        pdf_fixture=ctx.new_page()
+        pdf_fixture.set_content("<p>Private fixture recipe PDF</p>")
+        pdf_data=base64.b64encode(pdf_fixture.pdf()).decode()
+        pdf_fixture.close()
         grocery={"version":5,"payload":{"version":1,"items":["2 tbsp soy sauce"],"completed":[],"notes":"keep"}}
         meals=[]
         writes=[]
@@ -44,7 +48,8 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                 route.fulfill(json=[grocery] if signed_in else [],headers=headers)
             elif "/rest/v1/newspaper_shared_recipes" in req.url:
                 requests.append(req.url)
-                route.fulfill(json=recipes if signed_in else [],headers=headers)
+                result=[{"printer_pdf":pdf_data}] if "select=printer_pdf" in req.url and signed_in else recipes if signed_in else []
+                route.fulfill(json=result,headers=headers)
             elif "/rest/v1/newspaper_desk" in req.url and req.method=="POST":
                 posts.extend(req.post_data_json)
                 route.fulfill(status=201,body="",headers=headers)
@@ -94,6 +99,20 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                 second=leaves.filter(has_text="Fixture grilled cheese")
                 first.locator("summary").first.click()
                 expect(first).to_have_attribute("open","")
+                first.get_by_role("button",name="Open Printer Friendly").click()
+                print_view=first.get_by_role("article",name="Fixture sukiyaki rice printer-friendly view")
+                expect(print_view).to_be_visible()
+                expect(print_view).to_contain_text("150 g rice")
+                expect(print_view).to_contain_text("Rinse and cook the rice.")
+                pdf_link=first.get_by_role("link",name="Open PDF in New Tab")
+                expect(pdf_link).to_be_visible()
+                expect(pdf_link).to_have_attribute("target","_blank")
+                assert pdf_link.get_attribute("href").startswith("blob:")
+                assert pdf_link.evaluate("async el => (await (await fetch(el.href)).text()).startsWith('%PDF-')")
+                expect(first.locator("iframe")).to_have_count(0)
+                check_width(page,f"{width}px private recipe print view")
+                first.get_by_role("button",name="Close Printer Friendly").click()
+                expect(print_view).to_have_count(0)
                 first.get_by_label("150 g rice",exact=True).check()
                 expect(first.get_by_text("2 left",exact=True)).to_be_visible()
                 add=first.get_by_role("button",name="Add missing to shared groceries")
@@ -106,6 +125,10 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                 assert len(writes)==1
                 second.locator("summary").first.click()
                 expect(second).to_have_attribute("open","")
+                second.get_by_role("button",name="Open Printer Friendly").click()
+                expect(second.get_by_role("article",name="Fixture grilled cheese printer-friendly view")).to_contain_text("Toast until golden.")
+                expect(second.get_by_role("link",name="Open PDF in New Tab")).to_be_visible()
+                check_width(page,f"{width}px recipe without publisher source")
                 expect(first).not_to_have_attribute("open","")
                 first.locator("summary").first.click()
                 expect(first.get_by_label("150 g rice",exact=True)).to_be_checked()
