@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-29T09:34:35.162159+00:00",
+  "updated": "2026-12-29T17:59:49.076448+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -33,7 +33,7 @@
           "title": "China condemns US strike on Cuba but hails steady ties with Washington",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
           "source": "Reuters",
-          "published": "2026-12-29T07:21:04+00:00"
+          "published": "2026-12-29T15:02:53+00:00"
         }
       ]
     },
@@ -112,7 +112,7 @@
           "title": "Trump calls Taiwan part of China in social media post",
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T04:14:00+00:00"
+          "published": "2026-12-28T14:38:41+00:00"
         },
         {
           "label": "Reported position",
@@ -190,87 +190,62 @@
     {
       "region": "Europe",
       "kind": "cyber",
-      "title": "UK telecom operator Vodafone confirms cyberattack and customer data exposure",
-      "summary": "Vodafone confirmed unauthorized access to limited systems and some customer information. It took affected systems offline and notified impacted customers; communications services were not disrupted, according to the company.",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach",
+      "summary": "",
       "source": "Reuters",
-      "published": "2026-12-27T15:38:39+00:00",
-      "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/",
-      "editorial": {
-        "why": "Telecommunications companies hold sensitive customer data and provide critical connectivity. The incident highlights the importance of segmentation, detection, incident response, and protection of customer records. No perpetrator or state sponsorship was established in the cited report.",
-        "question": "How should a telecom breach be assessed before attributing it to a state or claiming a service outage?",
-        "answer": "Separate confirmed access, the types of data exposed, operational impact, containment, and independent attribution. Follow company and regulator updates for confirmed scope and customer protections.",
-        "sources": [
-          {
-            "source": "Reuters",
-            "title": "Vodafone confirms unauthorized access and customer notifications",
-            "url": "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/"
-          }
-        ]
-      },
+      "published": "2026-12-29T17:09:15+00:00",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-29T15:53:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQ1FDRmQ1X3ljeS1GOE5faTVfNHNyTmpMSkRreHB0Z1pUcURGSnBEdjdpaE9QT3BxeHJJWUJpZHVWd2JQUl9IRDRkTmJlV25RT1R0OERzN1FRaWNQS3g2aWlOZ0tRUC1xamt5R01uc3ZVOFRaSmNyd2h2RjZYd1hJVVFmNDdhdUNnSDFMRTFNSW1IWXprZnN3cw?oc=5",
       "responses": []
     },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Iran says its nuclear activities will continue despite international pressure",
-      "summary": "Iran’s atomic energy chief said nuclear work would continue and denied negotiations over transferring enriched uranium abroad. The IAEA’s verification of remaining material is incomplete.",
-      "source": "Reuters",
-      "published": "2026-12-27T14:09:35+00:00",
-      "url": "https://www.reuters.com/world/middle-east/iran-says-it-will-continue-nuclear-activities-stronger-than-before-2026-12-27/",
-      "editorial": {
-        "why": "The uncertainty over nuclear materials and inspections complicates nonproliferation diplomacy and efforts to avoid renewed conflict. Iran denies seeking nuclear weapons. Reuters separately reports an Iranian official described a U.S. proposal for direct talks; Tehran has not agreed to it.",
-        "question": "What is the difference between declared nuclear activity and verified progress toward a weapon?",
-        "answer": "A government statement is not independent verification. Examine IAEA safeguards, inspection access, diplomatic commitments, and credible evidence; the announcement does not establish that Iran has a nuclear weapon.",
-        "sources": [
-          {
-            "source": "Reuters",
-            "title": "Iranian nuclear agency chief says work will continue",
-            "url": "https://www.reuters.com/world/middle-east/iran-says-it-will-continue-nuclear-activities-stronger-than-before-2026-12-27/"
-          },
-          {
-            "source": "Reuters",
-            "title": "Iranian official reports U.S. overture for direct talks",
-            "url": "https://www.reuters.com/world/middle-east/us-asked-iran-direct-talks-says-senior-iranian-official-2026-12-27/"
-          }
-        ]
-      },
-      "responses": [
-        {
-          "label": "U.S. response",
-          "title": "US asked Iran for direct talks, says senior Iranian official",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWThzMHpGdDNFNk5uaENJbVgwem5GNGNqRlJXa3JmaGdpOUd1S0ZDM2daN2tLMmRaVEI2a0JMeHVzai16azBfLTRTQUo0Rmh6d0Q0YkxpU212dlJ4RmhMbnA5LWZzTXFjTU8xUEZ0TDFTTmZuU2FfcUZzYUxlTGJLaGItYTAyS3IyRzZkNW9WbVJuVkZHdVlsRWUxdW9GWlhEekNPMHpXUFp3TmNjakE?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-27T20:25:00+00:00"
-        },
-        {
-          "label": "Reported position",
-          "title": "South Korean president says nuclear submarine plan is advancing, but US fuel deal unresolved",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSWJWWmZ1YVl2b3p0VHh4U3ZxS1RIR0tmaGlVblh6V05UQnJtSko0RklCb3FTYWowejZidldoSV9BaHh5eU9USmFETUZNSjdmN0VUMEoyektTMzlTaW45eUVfWlpiTTV6TjZlRzZoUVFuZy1wbjY4NmZma3ZlXzJONWt5ZHlRZTUwVmNOWTZwbkpkUjdxSTU0TVRSbG1iUQ?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-26T10:15:00+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Europe",
-      "kind": "diplomacy",
-      "title": "Trump's remarks raise concerns in Taiwan over US policy shift",
+      "title": "Seafarers Suffer Deadliest Month Since March as Iran Steps Up Strikes",
       "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-29T07:46:24+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUxEVF90S245NHNYeU15YXNiR1pNMXJRcWZGbVR0aDJ5OFRFQ2dLeFBYVWt4QXBrUEYxOEJsYW1DRF9VYVB1dXo4aDZxRlJiUnhWVWx2bGxiYXZiM3VKTWFVRFk4alZhQnFKMDNVem1pVDhIeFdTZlM5cVotWktCRXhnTVlabmUxdkQ1VDFYMGxWSDNMLWltOTZwRWFncWMweDlnZllpSk8?oc=5",
-      "responses": [
-        {
-          "label": "Online discussion",
-          "title": "Trump calls Taiwan part of China in social media post",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T04:14:00+00:00"
-        }
-      ]
+      "source": "The Wall Street Journal",
+      "published": "2026-12-29T15:21:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZTdOQk1QQkV0YUZQbFRBYVVwcHhJNDVMNlFackNmR3hPbGhJc25DdTNSVlByZHJUalVMdGgzMElaVmJKd2NVaElRckp3WGhZV0NESWxhUmkyMTRXSURUTzZ6MVY2QTZlMzJmTEdGSndyQi00ZnItTUVmYUk2bUlaSVYyMFBOcmQtekMtNFNoNXZjR1pNVHlYcExkR3JxY2R4VlZad2ZwdGwzSzRiYTZ6cUhfQ0lJcTQ?oc=5",
+      "responses": []
     }
   ],
   "history": [
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-29T17:09:15+00:00",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-29T15:53:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQ1FDRmQ1X3ljeS1GOE5faTVfNHNyTmpMSkRreHB0Z1pUcURGSnBEdjdpaE9QT3BxeHJJWUJpZHVWd2JQUl9IRDRkTmJlV25RT1R0OERzN1FRaWNQS3g2aWlOZ0tRUC1xamt5R01uc3ZVOFRaSmNyd2h2RjZYd1hJVVFmNDdhdUNnSDFMRTFNSW1IWXprZnN3cw?oc=5"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Seafarers Suffer Deadliest Month Since March as Iran Steps Up Strikes",
+      "summary": "",
+      "source": "The Wall Street Journal",
+      "published": "2026-12-29T15:21:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZTdOQk1QQkV0YUZQbFRBYVVwcHhJNDVMNlFackNmR3hPbGhJc25DdTNSVlByZHJUalVMdGgzMElaVmJKd2NVaElRckp3WGhZV0NESWxhUmkyMTRXSURUTzZ6MVY2QTZlMzJmTEdGSndyQi00ZnItTUVmYUk2bUlaSVYyMFBOcmQtekMtNFNoNXZjR1pNVHlYcExkR3JxY2R4VlZad2ZwdGwzSzRiYTZ6cUhfQ0lJcTQ?oc=5"
+    },
     {
       "region": "Europe",
       "kind": "diplomacy",
@@ -398,5 +373,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-29T09:34:35.162159+00:00"
+  "attemptedAt": "2026-12-29T17:59:49.076448+00:00"
 }
