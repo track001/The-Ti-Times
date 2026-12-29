@@ -48,61 +48,37 @@
   ],
   "searches": [
     {
-      "title": "mark ruffalo",
-      "published": "2026-12-29T07:40:00+00:00",
+      "title": "barry cutler",
+      "published": "2026-12-29T20:00:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Novelist William Kennedy, who made Albany his muse, dies at 98",
-          "url": "https://www.npr.org/2026/12/23/511471769/william-kennedy-dead",
-          "source": "NPR"
-        },
-        {
-          "title": "William Kennedy, Novelist Best Known for ‘Ironweed,’ Dies at 98",
-          "url": "https://www.nytimes.com/2026/12/22/books/william-kennedy-dead.html",
-          "source": "The New York Times"
+          "title": "Barry Cutler, the Parrot Man on ‘Days of Our Lives,’ Dies at 79",
+          "url": "https://www.hollywoodreporter.com/tv/tv-news/barry-cutler-dead-days-of-our-lives-parrot-man-1236786702/",
+          "source": "The Hollywood Reporter"
         }
       ],
-      "traffic": "100+"
+      "traffic": "5000+"
     },
     {
-      "title": "tom felton",
-      "published": "2026-12-29T07:20:00+00:00",
+      "title": "championship",
+      "published": "2026-12-29T20:00:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Draco Malfoy gets a stylish makeover in HBO's 'Harry Potter' series",
-          "url": "https://www.usatoday.com/story/entertainment/style/2026/12/28/lox-pratt-style-hbo-harry-potter-draco-malfoy/93395996007/",
-          "source": "USA Today"
-        }
-      ],
-      "traffic": "100+"
-    },
-    {
-      "title": "la weather",
-      "published": "2026-12-29T07:10:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "California Storms Bring Heavy Rain, Snow and Winds This Week",
-          "url": "https://www.nytimes.com/2026/12/28/weather/california-atmospheric-river-rain-snow-storm-tahoe.html",
-          "source": "The New York Times"
-        },
-        {
-          "title": "Strong atmospheric rivers to pummel California with ‘relentless’ stormy weather",
-          "url": "https://www.theguardian.com/us-news/2026/dec/28/atmospheric-rivers-california-weather-storms",
+          "title": "PDC World Darts last 16: Beau Greaves v Rob Cross, Luke Littler v Cor Dekker – live",
+          "url": "https://www.theguardian.com/sport/live/2026/dec/29/pdc-world-darts-last-16-beau-greaves-v-rob-cross-luke-littler-v-cor-dekker-live",
           "source": "The Guardian"
         }
       ],
       "traffic": "500+"
     }
   ],
-  "discussionUpdated": "2026-12-29T07:59:01.338497+00:00",
-  "searchUpdated": "2026-12-29T07:59:01.338497+00:00",
+  "discussionUpdated": "2026-12-29T20:41:15.958950+00:00",
+  "searchUpdated": "2026-12-29T20:41:15.958950+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-29T07:59:01.338497+00:00"
+  "attemptedAt": "2026-12-29T20:41:15.958950+00:00"
 }

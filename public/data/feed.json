@@ -3,12 +3,6 @@
   "scheduledRuns": [
     {
       "day": "2026-12-22",
-      "run": 1,
-      "scheduledAt": "2026-12-22T13:00:00+00:00",
-      "completedAt": "2026-12-22T19:51:37.962501+00:00"
-    },
-    {
-      "day": "2026-12-22",
       "run": 2,
       "scheduledAt": "2026-12-23T01:00:00+00:00",
       "completedAt": "2026-12-23T06:58:38.889710+00:00"
@@ -84,23 +78,30 @@
       "run": 2,
       "scheduledAt": "2026-12-29T01:00:00+00:00",
       "completedAt": "2026-12-29T07:58:54.919982+00:00"
+    },
+    {
+      "day": "2026-12-29",
+      "run": 1,
+      "scheduledAt": "2026-12-29T13:00:00+00:00",
+      "completedAt": "2026-12-29T20:41:09.317914+00:00"
     }
   ],
-  "generatedAt": "2026-12-29T07:58:54.919982+00:00",
-  "collectionStartedAt": "2026-12-29T07:58:42.640526+00:00",
-  "latestArticleAt": "2026-12-29T04:18:04+00:00",
-  "successfulSources": 93,
+  "generatedAt": "2026-12-29T20:41:09.317914+00:00",
+  "collectionStartedAt": "2026-12-29T20:40:51.589445+00:00",
+  "latestArticleAt": "2026-12-29T20:36:45+00:00",
+  "successfulSources": 92,
   "totalSources": 96,
   "failedSources": [
-    "Google DeepMind",
     "PC Gamer",
-    "UKClimbing news"
+    "UKClimbing news",
+    "Battle of Brawn discovery",
+    "GTA VI discovery"
   ],
-  "rawArticleCount": 1349,
-  "clusteredStoryCount": 1225,
+  "rawArticleCount": 1363,
+  "clusteredStoryCount": 1237,
   "storyCount": 93,
-  "groupedStories": 34,
-  "duplicatesConsolidated": 124,
+  "groupedStories": 36,
+  "duplicatesConsolidated": 126,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -158,21 +159,171 @@
   "retentionDays": 30,
   "items": [
     {
-      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-      "source": "The Hacker News",
-      "summary": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation…",
+      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed…",
       "category": "Cyber & Tech",
-      "published": "2026-12-29T04:18:04+00:00",
+      "published": "2026-12-29T20:36:45+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+          "source": "BleepingComputer",
+          "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-29T20:36:45+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Francesca Eastwood Reveals Last Photo She Took of Dad Clint Eastwood: “He Doesn’t Just Belong to Me, He Belongs to the Whole World”",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/clint-eastwood-last-photo-daughter-francesca-eastwood-1236786713/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "\"In the end there was still a twinkle in his eye,\" the 33-year-old actress wrote in a lengthy Instagram post remembering her father.",
+      "category": "Entertainment",
+      "published": "2026-12-29T19:53:07+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-          "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+          "title": "Francesca Eastwood Reveals Last Photo She Took of Dad Clint Eastwood: “He Doesn’t Just Belong to Me, He Belongs to the Whole World”",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/clint-eastwood-last-photo-daughter-francesca-eastwood-1236786713/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "\"In the end there was still a twinkle in his eye,\" the 33-year-old actress wrote in a lengthy Instagram post remembering her father.",
+          "category": "Entertainment",
+          "published": "2026-12-29T19:53:07+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "belong belongs clint dad doesn eastwood francesca just last photo she took whole world"
+    },
+    {
+      "title": "Introducing the Lunar New Year Special Edition Controller",
+      "url": "https://news.xbox.com/en-us/2026/12/29/xbox-lunar-new-year-special-edition-controller/",
+      "source": "Xbox Wire",
+      "feedSource": "Xbox Wire",
+      "summary": "The Breaker Series started with three. Now it’s time to meet the fourth and final member of the lineup: the XBOX Wireless Controller – Lunar…",
+      "category": "Entertainment",
+      "published": "2026-12-29T17:05:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Introducing the Lunar New Year Special Edition Controller",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaEZfbk5fb3NPU0l4X3U3NG5uUjdaQUtJTy1WQ1d2MW9mMG5sZ3RfRm9HOUFoRkNId0Q0aVh6RlAzUlZ0Mjc2V1Q0LWlmUlFVU1U5UHBhZktZNk5scWlmcllnaTlVR0kzSGpOdDdJSlFTbTc1Nm8yZi1OTFYwbnBGcGYwQUVHdzA4WHQwMlUyNNIBlAFBVV95cUxQc0dDSEhhaVRzMzJmb0YzVE9reEFRT014NU9vaHdNRGxGbnB2NnY2SDg1QS0tcGFiWWZTd1ZRUU9RQXAwOVA0SVJNQl9KcWdJUTJtS2FralI2dTdKbE00X0lTenBiNEplMlZiX0ViSjJvZDVHYmFfaml1ckpJcl9wd1VHU0RVeGpIM1ZlWThSQ2w4Wnl4?oc=5",
+          "source": "XBOX Wire",
+          "feedSource": "Gaming official announcements",
+          "publisherUrl": "https://news.xbox.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-29T17:07:35+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Introducing the Lunar New Year Special Edition Controller",
+          "url": "https://news.xbox.com/en-us/2026/12/29/xbox-lunar-new-year-special-edition-controller/",
+          "source": "Xbox Wire",
+          "feedSource": "Xbox Wire",
+          "summary": "The Breaker Series started with three. Now it’s time to meet the fourth and final member of the lineup: the XBOX Wireless Controller – Lunar…",
+          "category": "Entertainment",
+          "published": "2026-12-29T17:05:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "controller edition introducing lunar special year"
+    },
+    {
+      "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+      "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+      "source": "BleepingComputer",
+      "summary": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-29T15:00:16+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
           "source": "The Hacker News",
-          "summary": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation…",
+          "summary": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini…",
           "category": "Cyber & Tech",
-          "published": "2026-12-29T04:18:04+00:00",
+          "published": "2026-12-29T16:11:48+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "source": "BleepingComputer",
+          "summary": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-29T15:00:16+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "‘Spider-Man: Brand New Day’ Extended Cut Starts Streaming on Netflix After Record-Breaking Theatrical Release",
+      "url": "https://variety.com/2026/film/news/spider-man-brand-new-day-disney-plus-streaming-date-1236839598/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "“Spider-Man: Brand New Day” has officially made its streaming debut on Netflix as of Dec. 29 after its record-breaking theatrical release over the summer, which…",
+      "category": "Entertainment",
+      "published": "2026-12-29T14:16:32+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "‘Spider-Man: Brand New Day’ Extended Cut Starts Streaming on Netflix After Record-Breaking Theatrical Release",
+          "url": "https://variety.com/2026/film/news/spider-man-brand-new-day-disney-plus-streaming-date-1236839598/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "“Spider-Man: Brand New Day” has officially made its streaming debut on Netflix as of Dec. 29 after its record-breaking theatrical release over the summer, which…",
+          "category": "Entertainment",
+          "published": "2026-12-29T14:16:32+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "‘Spider-Man: Brand New Day’ Extended Cut Starts Streaming on Netflix After Record-Breaking Theatrical Release",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWkV4UHh3akotZDFxZUhFcF80UGFPenlpMXB3YzljYVozTHBwVTlrRUxTdVo4R3pfdGlqYno5VlBXekdERjVCWHhmVl9scTY5M2c1eUZULWxrRkRuc3lsNzJ4Mm04MTk3eVZpNFdKd2MzR1pJZF9SSlpULU84ZkJpVkd5Ti1lNXAzQVpJQ1NUZ005ZmhnOW1lR0xaRG80c1k?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-29T14:16:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "spider-man"
+    },
+    {
+      "title": "Citrix says breach exposed customers’ device management credentials",
+      "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
+      "source": "The Record",
+      "summary": "Citrix said an attacker broke into one of its cloud services on Christmas Eve and stole customer data, potentially exposing the passwords and keys organizations…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-29T13:30:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Citrix says breach exposed customers’ device management credentials",
+          "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
+          "source": "The Record",
+          "summary": "Citrix said an attacker broke into one of its cloud services on Christmas Eve and stole customer data, potentially exposing the passwords and keys organizations…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-29T13:30:00+00:00",
           "priority": "informational"
         }
       ],
@@ -180,26 +331,195 @@
       "editorialLane": "Threat intelligence"
     },
     {
-      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
-      "source": "The Hacker News",
-      "summary": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-29T04:07:44+00:00",
+      "title": "What has SpaceX become? How Elon Musk's company changed in a transformative 2026",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026",
+      "source": "Space.com",
+      "summary": "In 2026, SpaceX caught both stages of its Starship megarocket, went public and made more money from AI than from rockets and satellites.",
+      "category": "Space & Aviation",
+      "published": "2026-12-29T13:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-          "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
-          "source": "The Hacker News",
-          "summary": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-29T04:07:44+00:00",
+          "title": "What has SpaceX become? How Elon Musk's company changed in a transformative 2026",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026",
+          "source": "Space.com",
+          "summary": "In 2026, SpaceX caught both stages of its Starship megarocket, went public and made more money from AI than from rockets and satellites.",
+          "category": "Space & Aviation",
+          "published": "2026-12-29T13:00:00+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "source": "The Hacker News",
+      "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-29T12:46:39+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+          "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+          "source": "The Hacker News",
+          "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-29T12:46:39+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+      "source": "The Hacker News",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-29T12:03:05+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+          "source": "The Hacker News",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-29T12:03:05+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
+    {
+      "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
+      "url": "https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
+      "source": "Space.com",
+      "summary": "Two astronauts performed the third in a series of three spacewalks and replaced a failed coolant pump module outside of the International Space Station on…",
+      "category": "Space & Aviation",
+      "published": "2026-12-29T11:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
+          "url": "https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
+          "source": "Space.com",
+          "summary": "Two astronauts performed the third in a series of three spacewalks and replaced a failed coolant pump module outside of the International Space Station on…",
+          "category": "Space & Aviation",
+          "published": "2026-12-29T11:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Utah Climber Alexis Kelner Fought for the State’s First Wilderness Area",
+      "url": "https://www.climbing.com/community/alexis-kelner/",
+      "source": "Rock and Ice",
+      "summary": "A Climber We Lost: Alexis Kelner passed away on September 23, 2026. The post Utah Climber Alexis Kelner Fought for the State’s First Wilderness Area…",
+      "category": "Climbing",
+      "published": "2026-12-29T10:18:25+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The Utah Climber Behind the State’s First Wilderness Area",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBUTFZkTkVsSV9tMy1EOTNrZ0lueGNUVndLd2hfajVfY3llNHptMFRjUWZWdGdpR3JvZEN4cFFVeFE1WDFyb0ZJRE0wWURzSnNzZnZEbFR5ajVxT3hTdkE?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-29T10:23:49+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Utah Climber Alexis Kelner Fought for the State’s First Wilderness Area",
+          "url": "https://www.climbing.com/community/alexis-kelner/",
+          "source": "Rock and Ice",
+          "summary": "A Climber We Lost: Alexis Kelner passed away on September 23, 2026. The post Utah Climber Alexis Kelner Fought for the State’s First Wilderness Area…",
+          "category": "Climbing",
+          "published": "2026-12-29T10:18:25+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework",
+      "url": "https://arxiv.org/abs/2612.41563",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.41563v1 Announce Type: new Abstract: Background: Systematic literature screening is labor-intensive. Although large language models (LLMs) show potential for automating screening, ensemble strategies across multiple…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-29T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework",
+          "url": "https://arxiv.org/abs/2612.41563",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.41563v1 Announce Type: new Abstract: Background: Systematic literature screening is labor-intensive. Although large language models (LLMs) show potential for automating screening, ensemble strategies across multiple…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-29T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner's Guide to On-Device Inference Without a GPU",
+      "url": "https://arxiv.org/abs/2612.41603",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.41603v1 Announce Type: new Abstract: Mobile and embedded CPUs are now fast enough to run voice activity detection, speech recognition, speaker verification, and small language…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-29T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner's Guide to On-Device Inference Without a GPU",
+          "url": "https://arxiv.org/abs/2612.41603",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.41603v1 Announce Type: new Abstract: Mobile and embedded CPUs are now fast enough to run voice activity detection, speech recognition, speaker verification, and small language…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-29T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Curriculum Learning for Combinatorial Optimizations over Graphs Using K-spin Ising Model",
+      "url": "https://arxiv.org/abs/2612.41617",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.41617v1 Announce Type: new Abstract: Combinatorial optimization problems on graphs are frequently NP-hard, with the prevalence of numerous local optima posing a significant challenge to…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-29T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Curriculum Learning for Combinatorial Optimizations over Graphs Using K-spin Ising Model",
+          "url": "https://arxiv.org/abs/2612.41617",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.41617v1 Announce Type: new Abstract: Combinatorial optimization problems on graphs are frequently NP-hard, with the prevalence of numerous local optima posing a significant challenge to…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-29T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
     },
     {
       "title": "Agentic AI’s cybersecurity wake-up call for government",
@@ -270,7 +590,7 @@
       "title": "15-Year-Old Bayes Wilder Climbs 5.15a in Utah",
       "url": "https://gripped.com/news/15-year-old-bayes-wilder-climbs-5-15a-in-utah/",
       "source": "Gripped outdoor climbing",
-      "summary": "The young American climber ticks his hardest sport climb yet The post 15-Year-Old Bayes Wilder Climbs 5.15a in Utah appeared first on Gripped Magazine .",
+      "summary": "The American climber ticks his hardest sport climb yet The post 15-Year-Old Bayes Wilder Climbs 5.15a in Utah appeared first on Gripped Magazine .",
       "category": "Climbing",
       "published": "2026-12-28T19:07:08+00:00",
       "priority": "informational",
@@ -281,14 +601,14 @@
           "source": "Gripped Climbing Magazine",
           "summary": "",
           "category": "Climbing",
-          "published": "2026-12-28T20:23:38+00:00",
+          "published": "2026-12-29T03:03:16+00:00",
           "priority": "informational"
         },
         {
           "title": "15-Year-Old Bayes Wilder Climbs 5.15a in Utah",
           "url": "https://gripped.com/news/15-year-old-bayes-wilder-climbs-5-15a-in-utah/",
           "source": "Gripped outdoor climbing",
-          "summary": "The young American climber ticks his hardest sport climb yet The post 15-Year-Old Bayes Wilder Climbs 5.15a in Utah appeared first on Gripped Magazine .",
+          "summary": "The American climber ticks his hardest sport climb yet The post 15-Year-Old Bayes Wilder Climbs 5.15a in Utah appeared first on Gripped Magazine .",
           "category": "Climbing",
           "published": "2026-12-28T19:07:08+00:00",
           "priority": "informational"
@@ -400,28 +720,6 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "NASA's Artemis III SLS 'short stack' rocket arrives at launch pad for fueling test",
-      "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live",
-      "source": "Space.com",
-      "summary": "NASA rolled out its Artemis III Space Launch System (SLS) rocket to the launch pad on Monday, Dec. 28, 2026 ahead of a fueling test.",
-      "category": "Space & Aviation",
-      "published": "2026-12-28T11:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "NASA's Artemis III SLS 'short stack' rocket arrives at launch pad for fueling test",
-          "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live",
-          "source": "Space.com",
-          "summary": "NASA rolled out its Artemis III Space Launch System (SLS) rocket to the launch pad on Monday, Dec. 28, 2026 ahead of a fueling test.",
-          "category": "Space & Aviation",
-          "published": "2026-12-28T11:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "David Krumholtz Says He Didn’t Plan to ‘Just Run Away’ and ‘Stop Acting’ After Announcing He’d Put His Career on Hold: ‘I Want Something New For My Life’",
       "url": "https://variety.com/2026/film/news/david-krumholtz-stop-acting-clarifiy-career-on-hold-1236984831/",
       "source": "Variety",
@@ -456,89 +754,6 @@
       "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "acting announcing away career david didn his hold just krumholtz life plan put run says something stop want"
-    },
-    {
-      "title": "Jack Black Says Inde Navarrette Should Win the Best Actress Oscar for Her ‘Terrifying’ ‘Obsession’ Performance: ‘She Is the Engine of That Movie’",
-      "url": "https://variety.com/2026/film/news/jack-black-inde-navarrates-obsession-best-actress-oscar-1236984803/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Oscar nominations might not be announced for another month, but Jack Black is making his choice for best actress crystal clear. While guesting on Dana…",
-      "category": "Entertainment",
-      "published": "2026-12-27T20:53:30+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Jack Black Says Inde Navarrette Should Win the Best Actress Oscar for Her ‘Terrifying’ ‘Obsession’ Performance: ‘She Is the Engine of That Movie’",
-          "url": "https://variety.com/2026/film/news/jack-black-inde-navarrates-obsession-best-actress-oscar-1236984803/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Oscar nominations might not be announced for another month, but Jack Black is making his choice for best actress crystal clear. While guesting on Dana…",
-          "category": "Entertainment",
-          "published": "2026-12-27T20:53:30+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Jack Black Says Inde Navarrette Should Win the Best Actress Oscar for Her ‘Terrifying’ ‘Obsession’ Performance: ‘She Is the Engine of That Movie’",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWFExN1RvOWtaaEppMVdVVzZlZlZFczV0VEdzbDFMczNwUmQ1Y0xDcnZDcWdCU0RQbFI4ai1KMG1sM3VwdkxlWU9sSEc0Q2I4dURlTW5CWHVhRXpEMUtJNlYzMVRXZlpDenVNbmxPa0szdENBMnAzdE9WenpIYkt1T0ZXWE9feWVxX3lJcU9MMHY5Y3V3ejR3VlJCZVd4UHJVeEpTag?oc=5",
-          "source": "Variety",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://variety.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-27T20:53:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "actress best black engine her inde jack navarrette obsession oscar performance says she should terrifying"
-    },
-    {
-      "title": "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/disney-grosses-6-billion-2026-global-box-office-doomsday-1236786123/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "'Avengers: Doomsday,' 'Toy Story 5' and 'The Devil Wears Prada 2' were among the studio's successes this year.",
-      "category": "Entertainment",
-      "published": "2026-12-27T20:27:50+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNN2t4MURQUmxtU01VWllKNkppQ2FyMWtsQkJXSDJ5Qy15cVdpeVVVOWJKNTBGLXJsWlpobW1OV3lKVHJvOUtaQkwtc1RMaHp4T21QaUFnRkhGMk1oTkl5dlBocVVsTENwbUdnSXhodkNPR002aVViQTNOUjBZMHB5RTFxMU5ObWpGanZzc2N2NHdBUE1oLS02VjU4UUxsQ3J0dWpMZ0Q3cXpidlFTTXNpelV2MmsxTG1GM1Aydg?oc=5",
-          "source": "The Hollywood Reporter",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://www.hollywoodreporter.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-27T20:28:20+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/disney-grosses-6-billion-2026-global-box-office-doomsday-1236786123/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "'Avengers: Doomsday,' 'Toy Story 5' and 'The Devil Wears Prada 2' were among the studio's successes this year.",
-          "category": "Entertainment",
-          "published": "2026-12-27T20:27:50+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Disney Becomes First Studio In 2026 To Cross $6 Billion At Global Box Office",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9xSldicWxHREk2QmU5dlY3YjlWYW4xSlliQ0hpYWxicUxUWXRJSVVWNERVeW81a3NxWFctbGRfd0pDMzAzQXFjV3IxSWMwSVoyZ1U4bFA5TlBUU3RYQ0dFNVZ6MU83d1RIbmNOUTYycjBYTGpXcG80?oc=5",
-          "source": "Deadline",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://deadline.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-27T15:36:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 3,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "becomes box cross disney global office studio"
     },
     {
       "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -587,28 +802,6 @@
       "editorialLane": "Aviation & safety"
     },
     {
-      "title": "Astronauts remove and replace failed coolant pump module on ISS spacewalk",
-      "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
-      "source": "Space.com",
-      "summary": "Two astronauts continued their work restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
-      "category": "Space & Aviation",
-      "published": "2026-12-27T11:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Astronauts remove and replace failed coolant pump module on ISS spacewalk",
-          "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
-          "source": "Space.com",
-          "summary": "Two astronauts continued their work restoring the International Space Station's cooling system during a spacewalk on Sunday, Dec. 27, 2026.",
-          "category": "Space & Aviation",
-          "published": "2026-12-27T11:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
       "url": "https://spectrum.ieee.org/analog-ai-chips",
       "source": "IEEE Spectrum",
@@ -653,28 +846,6 @@
       "editorialLane": "Computing & systems"
     },
     {
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "source": "BleepingComputer",
-      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-25T15:21:32+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-          "source": "BleepingComputer",
-          "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-25T15:21:32+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
       "url": "https://gripped.com/climbing-podcast/solo-climber-on-everest-and-a-new-5-15c-climbing-news-on-christmas-day/",
       "source": "Gripped outdoor climbing",
@@ -706,31 +877,6 @@
       "editorialLane": "Elite ascents"
     },
     {
-      "title": "PC Gamer Hardware Awards: The best PC controller of 2026 is... the GameSir Nova Lite 2",
-      "url": "https://www.pcgamer.com/hardware/controllers/pc-gamer-hardware-awards-the-best-pc-controller-of-2026-is-the-gamesir-nova-lite-2/",
-      "source": "PC Gamer",
-      "feedSource": "PC Gamer",
-      "summary": "",
-      "category": "Entertainment",
-      "published": "2026-12-25T14:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "PC Gamer Hardware Awards: The best PC controller of 2026 is... the GameSir Nova Lite 2",
-          "url": "https://www.pcgamer.com/hardware/controllers/pc-gamer-hardware-awards-the-best-pc-controller-of-2026-is-the-gamesir-nova-lite-2/",
-          "source": "PC Gamer",
-          "feedSource": "PC Gamer",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-25T14:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "best controller gamer gamesir hardware lite nova"
-    },
-    {
       "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
       "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
       "source": "The Hacker News",
@@ -751,78 +897,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
-      "url": "https://arxiv.org/abs/2612.39780",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.39780v1 Announce Type: new Abstract: Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models,…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-25T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
-          "url": "https://arxiv.org/abs/2612.39780",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.39780v1 Announce Type: new Abstract: Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models,…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-25T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Design and Analysis of Nano Medical Foundation Models",
-      "url": "https://arxiv.org/abs/2612.39824",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.39824v1 Announce Type: new Abstract: This study proposes a reproducible workflow for designing and analyzing sub-100-million-parameter decoder-only language models (LMs) from scratch for medical question…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-25T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Design and Analysis of Nano Medical Foundation Models",
-          "url": "https://arxiv.org/abs/2612.39824",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.39824v1 Announce Type: new Abstract: This study proposes a reproducible workflow for designing and analyzing sub-100-million-parameter decoder-only language models (LMs) from scratch for medical question…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-25T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition)",
-      "url": "https://arxiv.org/abs/2612.39856",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.39856v1 Announce Type: new Abstract: Cost claims for large language model (LLM) applications require an explicit workload, cost basis and counterfactual. BV-SALA is an open-core…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-25T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition)",
-          "url": "https://arxiv.org/abs/2612.39856",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.39856v1 Announce Type: new Abstract: Cost claims for large language model (LLM) applications require an explicit workload, cost basis and counterfactual. BV-SALA is an open-core…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-25T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
     },
     {
       "title": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
@@ -1548,28 +1622,6 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "Touchstone Climbing Co-Founder Mark Melvin Retires; Jeffery Bowling Named CEO",
-      "url": "https://climbingbusinessjournal.com/touchstone-climbing-co-founder-mark-melvin-retires-jeffery-bowling-named-ceo/",
-      "source": "Climbing Business Journal",
-      "summary": "Touchstone stays independent and climber-owned as a Public Benefit Corporation BERKELEY, CA — December 18, 2026 — Touchstone Climbing co-founder and CEO Mark Melvin will…",
-      "category": "Climbing",
-      "published": "2026-12-22T20:50:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Touchstone Climbing Co-Founder Mark Melvin Retires; Jeffery Bowling Named CEO",
-          "url": "https://climbingbusinessjournal.com/touchstone-climbing-co-founder-mark-melvin-retires-jeffery-bowling-named-ceo/",
-          "source": "Climbing Business Journal",
-          "summary": "Touchstone stays independent and climber-owned as a Public Benefit Corporation BERKELEY, CA — December 18, 2026 — Touchstone Climbing co-founder and CEO Mark Melvin will…",
-          "category": "Climbing",
-          "published": "2026-12-22T20:50:20+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Coaching & culture"
-    },
-    {
       "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
       "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
       "source": "Xbox Wire",
@@ -2014,7 +2066,7 @@
           "publisherUrl": "https://blog.playstation.com",
           "summary": "",
           "category": "Entertainment",
-          "published": "2026-12-21T15:00:28+00:00",
+          "published": "2026-12-21T08:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -2062,7 +2114,7 @@
           "publisherUrl": "https://openai.com",
           "summary": "",
           "category": "AI & Emerging Technology",
-          "published": "2026-12-21T20:37:25+00:00",
+          "published": "2026-12-21T08:00:00+00:00",
           "priority": "informational"
         },
         {
@@ -2198,28 +2250,6 @@
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
           "source": "Microsoft Security",
           "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
-    },
-    {
-      "title": "MDASH helps teams strengthen cryptography in source code",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
-      "source": "Microsoft Security",
-      "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "MDASH helps teams strengthen cryptography in source code",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
-          "source": "Microsoft Security",
-          "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post…",
           "category": "Cyber & Tech",
           "published": "2026-12-18T17:00:00+00:00",
           "priority": "informational"
@@ -2768,28 +2798,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
-    },
-    {
-      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
-      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
-      "source": "Krebs on Security",
-      "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-09T00:42:14+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
-          "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
-          "source": "Krebs on Security",
-          "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-09T00:42:14+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "GDP by County and Personal Income by County, 2025",

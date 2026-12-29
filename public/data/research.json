@@ -1,64 +1,63 @@
 {
-  "generatedAt": "2026-12-29T07:58:56.299763+00:00",
+  "generatedAt": "2026-12-29T20:41:09.762022+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "CayleyTopo: Deadline-Aware Topology Design for LEO Satellite Networks",
-      "url": "http://arxiv.org/abs/2612.44460v1",
+      "title": "Robust Covert Communications in UAV Swarm-Assisted Heterogeneous IoT Networks",
+      "url": "http://arxiv.org/abs/2612.45292v1",
       "source": "arXiv preprint",
-      "published": "2026-12-28T08:23:06+00:00",
+      "published": "2026-12-28T18:14:53+00:00",
       "authors": [
-        "Jingkai Luo",
-        "Maojun Zhang",
-        "Taotao Wang",
-        "Yulin Shao"
+        "Xiaohao Xia",
+        "Haitham H. Esmat",
+        "Beatriz Lorenzo",
+        "Dennis Goeckel",
+        "Fikadu Dagefu"
       ],
       "bullets": [
-        "Problem / context: The rapid expansion of low Earth orbit (LEO) constellations and plans for orbital data centers are opening the prospect of distributed computing at constellation scale.",
-        "Method: We present CayleyTopo, a deadline-aware topology design method for gather operations, in which data from all participants must reach a common destination.",
-        "Author-reported result: Simulations show on-time completion gains of 38.7 and 64.7 percentage points over Motif and a delay-optimized circulant baseline, respectively, for gathers with dispersed participants on a polar shell."
+        "Problem / context: Heterogeneous Internet of Things (IoT) networks assisted by unmanned aerial vehicles (UAVs) operate across diverse protocols (e.g., WiFi, LoRa, and Zigbee) to collect and offload data from distributed sensors.",
+        "Method: This paper develops a robust covert communication framework for UAV-swarm-assisted heterogeneous IoT networks.",
+        "Author-reported result: Simulation results demonstrate substantial gains over baselines, including up to a 20-fold reduction in system penalty, reduced AoRCI, and improved covert probability and robust connectivity under failures and collaborative multi-warden..."
       ],
-      "summary": "The rapid expansion of low Earth orbit (LEO) constellations and plans for orbital data centers are opening the prospect of distributed computing at constellation scale. Realizing this vision requires inter-satellite connections that support coordinated tasks within application deadlines. Topology design must therefore account for collective completion...",
+      "summary": "Heterogeneous Internet of Things (IoT) networks assisted by unmanned aerial vehicles (UAVs) operate across diverse protocols (e.g., WiFi, LoRa, and Zigbee) to collect and offload data from distributed sensors. Ensuring timely and covert communication and coordination in such environments is challenging due to stochastic traffic, UAV mobility, intermittent...",
       "summaryType": "Extractive abstract highlights",
-      "score": 7
+      "score": 5
     },
     {
-      "title": "Internet of Artifacts: An Artifact-Centric Paradigm for Networked Autonomous AI Systems",
-      "url": "http://arxiv.org/abs/2612.44684v1",
+      "title": "A Theory of Collective Communications",
+      "url": "http://arxiv.org/abs/2612.45381v1",
       "source": "arXiv preprint",
-      "published": "2026-12-28T11:33:28+00:00",
+      "published": "2026-12-28T18:58:18+00:00",
       "authors": [
-        "Raoul Raftopoulos",
-        "Giacomo Morabito"
+        "Ryan Yang"
       ],
       "bullets": [
-        "Problem / context: Current infrastructures for autonomous AI systems organize collaboration around agents.",
-        "Method: This mismatch may limit the realization of objectives across independent administrative domains, hinder the discovery and reuse of existing results, and introduce unnecessary dependencies between objectives and their executors.",
-        "Author-reported result: The experimental results illustrate some of the potentials of the IoA."
+        "Problem / context: Collectives are core primitives for constructing distributed systems such as distributed machine learning systems.",
+        "Method: In the design framework, we introduce merge-copy graphs on collective design to reach bandwidth optimality, and show that using only graph-theoretic spanning trees has systematic gaps.",
+        "Author-reported result: For example, we reduce the complexity of bandwidth-optimal AllGather generation algorithms from the state-of-the-art $O(N^8)$ to $O(Nm^{1+o(1)})$, where $N$ and $m$ are the number of nodes and edges in the network; for $N$ = 256 GPUs, we..."
       ],
-      "summary": "Current infrastructures for autonomous AI systems organize collaboration around agents. Accordingly, significant research efforts are being devoted to enabling agent interconnection, coordination, and cooperation within emerging frameworks referred to as the Internet of AI Agents. Users, however, are ultimately interested in the artifacts they seek to...",
+      "summary": "Collectives are core primitives for constructing distributed systems such as distributed machine learning systems. The importance of collectives has motivated a large number of studies, resulting in advances in both effective scheduling algorithms such as ring-based algorithms and high-performance implementation frameworks such as NCCL. In particular, the...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     },
     {
-      "title": "PrivRepair: Defending LLM Agents against Privacy Leakage in Multi-Skill Workflows via Task-Aware Bidirectional Tracing and Repair",
-      "url": "http://arxiv.org/abs/2612.44616v1",
+      "title": "Securing TEE-I/O Device Firmware through Lifecycle Conformance Checking",
+      "url": "http://arxiv.org/abs/2612.45368v1",
       "source": "arXiv preprint",
-      "published": "2026-12-28T10:34:10+00:00",
+      "published": "2026-12-28T18:54:32+00:00",
       "authors": [
-        "Peng Ying",
-        "Zhongnian Li",
-        "Xinzheng Xu",
-        "Zhixiao Wang"
+        "Abishek Thirunavukkarasu",
+        "Quinn Burke",
+        "Aruna Jayasena"
       ],
       "bullets": [
-        "Problem / context: When LLM agents combine specialized skills, intermediate outputs may contain both the findings needed for subsequent decisions and sensitive records.",
-        "Method: We introduce PrivRepair, a runtime privacy defense for multi-skill workflows based on task-aware bidirectional tracing and repair.",
-        "Author-reported result: This ambiguity can lead to privacy leakage even when the agent delivers the correct results to the intended recipient."
+        "Problem / context: TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle.",
+        "Method: Building on this, we develop a formal model of the TDISP lifecycle and a tool that drives request sequences through both the model and unmodified firmware.",
+        "Author-reported result: Applying it to three public open-source implementations, we show that splitting state and decisions can lead a device to accept requests the lifecycle forbids, so that a VM admits a device on false evidence (a false accept)."
       ],
-      "summary": "When LLM agents combine specialized skills, intermediate outputs may contain both the findings needed for subsequent decisions and sensitive records. Cross-skill authorization ambiguity arises when users authorize each step of a workflow without specifying which parts of these outputs the agent may share with a given recipient. This ambiguity can lead to...",
+      "summary": "TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle. The TDISP specification defines this lifecycle but not where in the firmware its state and decisions should reside. In this paper, we show how this ambiguity can, and in...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     }

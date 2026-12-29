@@ -1,43 +1,14 @@
 {
   "byUrl": {
-    "http://arxiv.org/abs/2612.44460v1": [
+    "http://arxiv.org/abs/2612.45368v1": [
       {
-        "author": "Victoria Woodburn",
-        "published": "2026-12-21T13:30:00+00:00",
-        "source": "Payload",
-        "subject": "Orbital data centers",
-        "subtitle": "Orbital data centers (ODCs) spent 2026 in an \"it's complicated\" relationship with just about everyone. The post 2026 Wrapped: Orbital Data Centers appeared first on Payload .",
-        "title": "2026 Wrapped: Orbital Data Centers",
-        "url": "https://payloadspace.com/2026-wrapped-orbital-data-centers/"
-      },
-      {
-        "author": "Hannah Petrovic",
-        "published": "2026-12-09T18:14:51+00:00",
-        "source": "Exponential View",
-        "subject": "Orbital data centers",
-        "subtitle": "What will it take for orbit to be cheap enough to matter, and who wins?",
-        "title": "What would it take for orbital data centers to compete with Earth?",
-        "url": "https://www.exponentialview.co/p/orbital-data-centers-deep-dive"
-      }
-    ],
-    "http://arxiv.org/abs/2612.44684v1": [
-      {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
-        "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
-      },
-      {
-        "author": "Ryan Liles",
-        "published": "2026-12-01T11:00:00+00:00",
-        "source": "Cisco Talos Blog",
-        "subject": "AI agents",
+        "author": "Latent.Space",
+        "published": "2026-12-17T02:22:56+00:00",
+        "source": "Latent Space",
+        "subject": "AI hardware",
         "subtitle": "",
-        "title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
-        "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/"
+        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+        "url": "https://latent.space/p/dyno/"
       }
     ],
     "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d": [
@@ -51,24 +22,44 @@
         "url": "https://latent.space/p/dyno/"
       },
       {
+        "author": "",
+        "published": "2026-12-09T00:00:00+00:00",
+        "source": "Jane Street Tech Blog",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "We're building a new ML compilers team at Jane Street, and we're hiring!",
+        "url": "https://blog.janestreet.com/ml-compilers-at-js/"
+      }
+    ],
+    "https://arxiv.org/abs/2612.41603": [
+      {
         "author": "Sven Sauleau",
         "published": "2026-12-11T14:00:00+00:00",
         "source": "Cloudflare Blog",
-        "subject": "AI hardware",
+        "subject": "AI inference",
         "subtitle": "",
         "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
         "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+      },
+      {
+        "author": "Latent.Space",
+        "published": "2026-12-17T02:22:56+00:00",
+        "source": "Latent Space",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+        "url": "https://latent.space/p/dyno/"
       }
     ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
         "author": "",
-        "published": "2026-12-23T02:11:00+00:00",
+        "published": "2026-12-24T00:32:02+00:00",
         "source": "CSO",
         "subject": "AI agents",
         "subtitle": "",
-        "title": "Your AI coding agent’s next skill could be a malware delivery system",
-        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
+        "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
+        "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
       },
       {
         "author": "Latent.Space",
@@ -82,6 +73,15 @@
     ],
     "https://federalnewsnetwork.com/commentary/2026/12/agentic-ais-cybersecurity-wake-up-call-for-government/": [
       {
+        "author": "Anna Dovbysh",
+        "published": "2026-12-29T16:05:46+00:00",
+        "source": "Security Boulevard",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "What the AWS Credential Daemon Means for AI Agent Secrets",
+        "url": "https://securityboulevard.com/2026/12/what-the-aws-credential-daemon-means-for-ai-agent-secrets/"
+      },
+      {
         "author": "Caroline De Cock",
         "published": "2026-12-28T21:10:31+00:00",
         "source": "Techdirt",
@@ -89,15 +89,6 @@
         "subtitle": "",
         "title": "Who Let The Dogs Out? Why Every AI Agent Needs Someone To Answer For It",
         "url": "https://www.techdirt.com/2026/12/28/who-let-the-dogs-out-why-every-ai-agent-needs-someone-to-answer-for-it/"
-      },
-      {
-        "author": "",
-        "published": "2026-12-24T00:32:02+00:00",
-        "source": "CSO",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
-        "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -142,17 +133,6 @@
         "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/"
       }
     ],
-    "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": [
-      {
-        "author": "Cisco Talos",
-        "published": "2026-12-08T21:47:53+00:00",
-        "source": "Cisco Talos Blog",
-        "subject": "Patch management",
-        "subtitle": "",
-        "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
-        "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
-      }
-    ],
     "https://openai.com/index/human-oversight-of-ai-research": [
       {
         "author": "",
@@ -191,17 +171,6 @@
         "subtitle": "",
         "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
         "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
-      }
-    ],
-    "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/": [
-      {
-        "author": "Victoria Woodburn",
-        "published": "2026-12-17T13:55:00+00:00",
-        "source": "Payload",
-        "subject": "Mars exploration",
-        "subtitle": "",
-        "title": "Lore Space Raises $10M Pre-Seed for 2028 Mars Mission",
-        "url": "https://payloadspace.com/lore-space-raises-10m-pre-seed-for-2028-mars-mission/"
       }
     ],
     "https://spectrum.ieee.org/analog-ai-chips": [
@@ -268,22 +237,13 @@
     ],
     "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS": [
       {
-        "author": "Jai Vijayan",
-        "published": "2026-12-10T16:33:02+00:00",
+        "author": "Nate Nelson",
+        "published": "2026-12-11T21:13:30+00:00",
         "source": "Dark Reading",
         "subject": "Ransomware",
-        "subtitle": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.",
-        "title": "Emperador Ransomware Attack Spills From One Company to Another",
-        "url": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another"
-      },
-      {
-        "author": "Shikha Dhingra",
-        "published": "2026-12-29T06:24:13+00:00",
-        "source": "Security Boulevard",
-        "subject": "Ransomware",
-        "subtitle": "",
-        "title": "Who Got Hacked in 2026? The Year’s Biggest Cyberattacks",
-        "url": "https://securityboulevard.com/2026/12/who-got-hacked-in-2026-the-years-biggest-cyberattacks/"
+        "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
+        "title": "International Police Take Down Chaos Ransomware, Arrest 4",
+        "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
       }
     ],
     "https://therecord.media/omaha-cyberattack-ransomware-nebraska": [
@@ -295,15 +255,6 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
-      },
-      {
-        "author": "Shikha Dhingra",
-        "published": "2026-12-29T06:24:13+00:00",
-        "source": "Security Boulevard",
-        "subject": "Ransomware",
-        "subtitle": "",
-        "title": "Who Got Hacked in 2026? The Year’s Biggest Cyberattacks",
-        "url": "https://securityboulevard.com/2026/12/who-got-hacked-in-2026-the-years-biggest-cyberattacks/"
       }
     ],
     "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/": [
@@ -337,15 +288,6 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
-      },
-      {
-        "author": "Shikha Dhingra",
-        "published": "2026-12-29T06:24:13+00:00",
-        "source": "Security Boulevard",
-        "subject": "Ransomware",
-        "subtitle": "",
-        "title": "Who Got Hacked in 2026? The Year’s Biggest Cyberattacks",
-        "url": "https://securityboulevard.com/2026/12/who-got-hacked-in-2026-the-years-biggest-cyberattacks/"
       }
     ],
     "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
@@ -403,13 +345,13 @@
         "url": "https://www.nasaspaceflight.com/2026/12/sls-short-stack-39b-testing-artemis-iii/"
       },
       {
-        "author": "Matthew Williams",
-        "published": "2026-12-22T20:09:32+00:00",
-        "source": "Universe Today",
+        "author": "",
+        "published": "2026-12-18T15:00:00+00:00",
+        "source": "The Planetary Society",
         "subject": "Lunar exploration",
-        "subtitle": "",
-        "title": "NASA Selects Voyager Technologies To Deliver Technology Demonstrator For Their Moon Base",
-        "url": "https://www.universetoday.com/articles/nasa-selects-voyager-technologies-to-deliver-technology-demonstrator-for-their-moon-base"
+        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
+        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
+        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
       }
     ],
     "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/": [
@@ -423,26 +365,6 @@
         "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
       }
     ],
-    "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live": [
-      {
-        "author": "Douglas Gorman",
-        "published": "2026-12-18T01:29:56+00:00",
-        "source": "Payload",
-        "subject": "Lunar exploration",
-        "subtitle": "",
-        "title": "NASA Shares Details of its Moon Base Buildout Plan",
-        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
-      },
-      {
-        "author": "Chris Bergin",
-        "published": "2026-12-28T04:44:00+00:00",
-        "source": "NASASpaceflight",
-        "subject": "Lunar exploration",
-        "subtitle": "",
-        "title": "SLS Short Stack primed for 39B testing ahead of Artemis III",
-        "url": "https://www.nasaspaceflight.com/2026/12/sls-short-stack-39b-testing-artemis-iii/"
-      }
-    ],
     "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026": [
       {
         "author": "Justin Davenport",
@@ -454,16 +376,16 @@
         "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/"
       },
       {
-        "author": "",
-        "published": "2026-12-18T15:00:00+00:00",
-        "source": "The Planetary Society",
+        "author": "Douglas Gorman",
+        "published": "2026-12-18T01:29:56+00:00",
+        "source": "Payload",
         "subject": "Lunar exploration",
-        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
-        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
-        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
+        "subtitle": "",
+        "title": "NASA Shares Details of its Moon Base Buildout Plan",
+        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
       }
     ],
-    "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today": [
+    "https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today": [
       {
         "author": "Marcia Smith",
         "published": "2026-12-22T23:20:54+00:00",
@@ -481,6 +403,26 @@
         "subtitle": "",
         "title": "International Space Station down to one coolant loop after failure",
         "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+      }
+    ],
+    "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026": [
+      {
+        "author": "Alan Boyle",
+        "published": "2026-12-22T21:30:00+00:00",
+        "source": "Universe Today",
+        "subject": "SpaceX",
+        "subtitle": "",
+        "title": "SpaceX Completes Starship Double Catch for the First Time, Ushering In Full Rocket Reusability",
+        "url": "https://www.universetoday.com/articles/spacex-completes-starship-double-catch-for-the-first-time-ushering-in-full-rocket-reusability"
+      },
+      {
+        "author": "Douglas Gorman",
+        "published": "2026-12-22T19:58:01+00:00",
+        "source": "Payload",
+        "subject": "SpaceX",
+        "subtitle": "",
+        "title": "SpaceX Starship’s First Double Catch Marks Start of Full Reusability",
+        "url": "https://payloadspace.com/spacex-starships-first-double-catch-marks-start-of-full-reusability/"
       }
     ]
   }
