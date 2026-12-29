@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-28T23:17:05.480492+00:00",
+  "updated": "2026-12-29T01:54:23.192277+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -225,7 +225,7 @@
           "title": "US asked Iran for direct talks, says senior Iranian official",
           "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWThzMHpGdDNFNk5uaENJbVgwem5GNGNqRlJXa3JmaGdpOUd1S0ZDM2daN2tLMmRaVEI2a0JMeHVzai16azBfLTRTQUo0Rmh6d0Q0YkxpU212dlJ4RmhMbnA5LWZzTXFjTU8xUEZ0TDFTTmZuU2FfcUZzYUxlTGJLaGItYTAyS3IyRzZkNW9WbVJuVkZHdVlsRWUxdW9GWlhEekNPMHpXUFp3TmNjakE?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T02:42:00+00:00"
+          "published": "2026-12-27T20:25:00+00:00"
         },
         {
           "label": "Reported position",
@@ -357,5 +357,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-28T23:17:05.480492+00:00"
+  "attemptedAt": "2026-12-29T01:54:23.192277+00:00"
 }
