@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28",
+  "checkedAt": "2026-12-29",
   "status": "verified",
   "items": [
     {
@@ -43,6 +43,14 @@
       "topic": "Masking & everyday life"
     },
     {
+      "id": "43248465",
+      "title": "Maternal Folate Supplementation During Pregnancy: Reported Reasons for Non-Use and Autism-Related Safety Concerns in a Web-Based Survey in Türkiye.",
+      "date": "2026-12-21",
+      "journal": "Patient preference and adherence",
+      "type": "Journal Article",
+      "topic": "Women & autism/ADHD"
+    },
+    {
       "id": "43216941",
       "title": "Therapeutic Directions and Priorities for an Autism Mental Health Group: A Qualitative Study of Multidisciplinary Mental Health Professionals.",
       "date": "2026-12-19",
@@ -59,20 +67,20 @@
       "topic": "Women & autism/ADHD"
     },
     {
-      "id": "43210255",
-      "title": "Clinical characteristics and prenatal factors associated with autism spectrum disorder severity in the United Arab Emirates: a retrospective cohort study.",
-      "date": "2026-12-18",
-      "journal": "Child neuropsychology : a journal on normal and abnormal development in childhood and adolescence",
-      "type": "Journal Article",
-      "topic": "Women & autism/ADHD"
-    },
-    {
       "id": "43223011",
       "title": "Latent profile analysis of psychosis symptoms and ADHD and autistic traits in first-episode psychosis.",
       "date": "2026-12-18",
       "journal": "Psychiatry research",
       "type": "Journal Article",
       "topic": "ADHD & autism"
+    },
+    {
+      "id": "43210255",
+      "title": "Clinical characteristics and prenatal factors associated with autism spectrum disorder severity in the United Arab Emirates: a retrospective cohort study.",
+      "date": "2026-12-18",
+      "journal": "Child neuropsychology : a journal on normal and abnormal development in childhood and adolescence",
+      "type": "Journal Article",
+      "topic": "Women & autism/ADHD"
     },
     {
       "id": "43209664",
@@ -89,14 +97,6 @@
       "journal": "Journal of autism and developmental disorders",
       "type": "Journal Article",
       "topic": "Masking & everyday life"
-    },
-    {
-      "id": "43197150",
-      "title": "Inform - Discuss - Act: a 15 year retrospective on the German Versorgungsatlas (Health Care Atlas).",
-      "date": "2026-12-16",
-      "journal": "Research in health services & regions",
-      "type": "research-article, Journal Article",
-      "topic": "Women & autism/ADHD"
     }
   ]
 }

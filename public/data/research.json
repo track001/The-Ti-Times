@@ -1,77 +1,64 @@
 {
-  "generatedAt": "2026-12-28T23:17:04.077940+00:00",
+  "generatedAt": "2026-12-29T07:58:56.299763+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
-      "url": "http://arxiv.org/abs/2612.41334v1",
+      "title": "CayleyTopo: Deadline-Aware Topology Design for LEO Satellite Networks",
+      "url": "http://arxiv.org/abs/2612.44460v1",
       "source": "arXiv preprint",
-      "published": "2026-12-24T17:56:57+00:00",
+      "published": "2026-12-28T08:23:06+00:00",
       "authors": [
-        "Xinyuan Xie",
-        "Zheng Yu",
-        "Ruijie Zhang",
-        "Yibo Feng",
-        "Peizheng Yuan",
-        "Yexing Zhang",
-        "Xinfei Deng",
-        "Shuncai Wang",
-        "Liang Zhang",
-        "Tian Ding",
-        "Xiang Li",
-        "Bingyi Jing",
-        "Benyou Wang"
+        "Jingkai Luo",
+        "Maojun Zhang",
+        "Taotao Wang",
+        "Yulin Shao"
       ],
       "bullets": [
-        "Problem / context: Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates.",
-        "Method: We introduce NumericBridge, an open-source framework for diagnosing and mitigating numerical discrepancies across inference, supervised fine-tuning, and reinforcement learning.",
-        "Author-reported result: Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline."
+        "Problem / context: The rapid expansion of low Earth orbit (LEO) constellations and plans for orbital data centers are opening the prospect of distributed computing at constellation scale.",
+        "Method: We present CayleyTopo, a deadline-aware topology design method for gather operations, in which data from all participants must reach a common destination.",
+        "Author-reported result: Simulations show on-time completion gains of 38.7 and 64.7 percentage points over Motif and a delay-optimized circulant baseline, respectively, for gathers with dispersed participants on a polar shell."
       ],
-      "summary": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU...",
+      "summary": "The rapid expansion of low Earth orbit (LEO) constellations and plans for orbital data centers are opening the prospect of distributed computing at constellation scale. Realizing this vision requires inter-satellite connections that support coordinated tasks within application deadlines. Topology design must therefore account for collective completion...",
+      "summaryType": "Extractive abstract highlights",
+      "score": 7
+    },
+    {
+      "title": "Internet of Artifacts: An Artifact-Centric Paradigm for Networked Autonomous AI Systems",
+      "url": "http://arxiv.org/abs/2612.44684v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-28T11:33:28+00:00",
+      "authors": [
+        "Raoul Raftopoulos",
+        "Giacomo Morabito"
+      ],
+      "bullets": [
+        "Problem / context: Current infrastructures for autonomous AI systems organize collaboration around agents.",
+        "Method: This mismatch may limit the realization of objectives across independent administrative domains, hinder the discovery and reuse of existing results, and introduce unnecessary dependencies between objectives and their executors.",
+        "Author-reported result: The experimental results illustrate some of the potentials of the IoA."
+      ],
+      "summary": "Current infrastructures for autonomous AI systems organize collaboration around agents. Accordingly, significant research efforts are being devoted to enabling agent interconnection, coordination, and cooperation within emerging frameworks referred to as the Internet of AI Agents. Users, however, are ultimately interested in the artifacts they seek to...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     },
     {
-      "title": "Utility-Guided Knowledge Sharing for Efficient and Privacy-Preserving Edge-Cloud Collaboration",
-      "url": "http://arxiv.org/abs/2612.41260v1",
+      "title": "PrivRepair: Defending LLM Agents against Privacy Leakage in Multi-Skill Workflows via Task-Aware Bidirectional Tracing and Repair",
+      "url": "http://arxiv.org/abs/2612.44616v1",
       "source": "arXiv preprint",
-      "published": "2026-12-24T17:04:47+00:00",
+      "published": "2026-12-28T10:34:10+00:00",
       "authors": [
-        "Kaixuan Sun",
-        "Kangkang Sun",
-        "Xiuzhen Chen",
-        "Jianhua Li",
-        "Feng Sang"
+        "Peng Ying",
+        "Zhongnian Li",
+        "Xinzheng Xu",
+        "Zhixiao Wang"
       ],
       "bullets": [
-        "Problem / context: In edge-cloud systems, sharing private edge knowledge with cloud large language models (LLMs) requires balancing utility, privacy, and communication.",
-        "Method: We propose DUPLEX, a differentially private framework for edge-to-cloud knowledge sharing.",
-        "Author-reported result: These results show that DUPLEX effectively balances utility, privacy, and communication."
+        "Problem / context: When LLM agents combine specialized skills, intermediate outputs may contain both the findings needed for subsequent decisions and sensitive records.",
+        "Method: We introduce PrivRepair, a runtime privacy defense for multi-skill workflows based on task-aware bidirectional tracing and repair.",
+        "Author-reported result: This ambiguity can lead to privacy leakage even when the agent delivers the correct results to the intended recipient."
       ],
-      "summary": "In edge-cloud systems, sharing private edge knowledge with cloud large language models (LLMs) requires balancing utility, privacy, and communication. We propose DUPLEX, a differentially private framework for edge-to-cloud knowledge sharing. Each client distills knowledge from its local small language model (SLM) into a lightweight proxy using a dynamic...",
-      "summaryType": "Extractive abstract highlights",
-      "score": 3
-    },
-    {
-      "title": "REFINE: RAG-based LLM Framework for Network Configuration",
-      "url": "http://arxiv.org/abs/2612.41101v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-24T15:11:43+00:00",
-      "authors": [
-        "Geovanny Palomino Roldan",
-        "Vishnu Komanduri",
-        "Yao Sun",
-        "Ziqian Dong",
-        "Roberto Rojas-cessa"
-      ],
-      "bullets": [
-        "Problem / context: Large Language Models (LLMs) trained primarily on general-purpose knowledge have demonstrated limited effectiveness in generating error-free responses for specialized application domains.",
-        "Method: In this work, we address this challenge by proposing a framework that applies Retrieval-Augmented Generation (RAG) to a Meta-Llama-3.1-8B base model fine-tuned on a network configuration dataset.",
-        "Author-reported result: We further demonstrate that generation accuracy varies across tasks and benefits from targeted prompt partitioning in complex scenarios."
-      ],
-      "summary": "Large Language Models (LLMs) trained primarily on general-purpose knowledge have demonstrated limited effectiveness in generating error-free responses for specialized application domains. Their broad training objectives prioritize general knowledge across diverse topics, leaving domain-specific tasks such as network configuration insufficiently represented....",
+      "summary": "When LLM agents combine specialized skills, intermediate outputs may contain both the findings needed for subsequent decisions and sensitive records. Cross-skill authorization ambiguity arises when users authorize each step of a workflow without specifying which parts of these outputs the agent may share with a given recipient. This ambiguity can lead to...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     }

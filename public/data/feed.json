@@ -2,12 +2,6 @@
   "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
-      "day": "2026-12-21",
-      "run": 2,
-      "scheduledAt": "2026-12-22T01:00:00+00:00",
-      "completedAt": "2026-12-22T07:26:45.096799+00:00"
-    },
-    {
       "day": "2026-12-22",
       "run": 1,
       "scheduledAt": "2026-12-22T13:00:00+00:00",
@@ -84,11 +78,17 @@
       "run": 1,
       "scheduledAt": "2026-12-28T13:00:00+00:00",
       "completedAt": "2026-12-28T23:17:03.509667+00:00"
+    },
+    {
+      "day": "2026-12-28",
+      "run": 2,
+      "scheduledAt": "2026-12-29T01:00:00+00:00",
+      "completedAt": "2026-12-29T07:58:54.919982+00:00"
     }
   ],
-  "generatedAt": "2026-12-28T23:17:03.509667+00:00",
-  "collectionStartedAt": "2026-12-28T23:16:50.412920+00:00",
-  "latestArticleAt": "2026-12-28T22:51:08+00:00",
+  "generatedAt": "2026-12-29T07:58:54.919982+00:00",
+  "collectionStartedAt": "2026-12-29T07:58:42.640526+00:00",
+  "latestArticleAt": "2026-12-29T04:18:04+00:00",
   "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
@@ -96,11 +96,11 @@
     "PC Gamer",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1352,
-  "clusteredStoryCount": 1233,
+  "rawArticleCount": 1349,
+  "clusteredStoryCount": 1225,
   "storyCount": 93,
   "groupedStories": 34,
-  "duplicatesConsolidated": 119,
+  "duplicatesConsolidated": 124,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -158,21 +158,21 @@
   "retentionDays": 30,
   "items": [
     {
-      "title": "Japan suspends some online services after My Number Portal breach",
-      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
-      "source": "BleepingComputer",
-      "summary": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people. [...]",
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "source": "The Hacker News",
+      "summary": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation…",
       "category": "Cyber & Tech",
-      "published": "2026-12-28T22:51:08+00:00",
+      "published": "2026-12-29T04:18:04+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Japan suspends some online services after My Number Portal breach",
-          "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
-          "source": "BleepingComputer",
-          "summary": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people. [...]",
+          "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+          "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+          "source": "The Hacker News",
+          "summary": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation…",
           "category": "Cyber & Tech",
-          "published": "2026-12-28T22:51:08+00:00",
+          "published": "2026-12-29T04:18:04+00:00",
           "priority": "informational"
         }
       ],
@@ -180,21 +180,21 @@
       "editorialLane": "Threat intelligence"
     },
     {
-      "title": "Blackboard confirms security breach behind global LMS outage",
-      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-      "source": "BleepingComputer",
-      "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "source": "The Hacker News",
+      "summary": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in…",
       "category": "Cyber & Tech",
-      "published": "2026-12-28T21:37:41+00:00",
+      "published": "2026-12-29T04:07:44+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Blackboard confirms security breach behind global LMS outage",
-          "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-          "source": "BleepingComputer",
-          "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
+          "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+          "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+          "source": "The Hacker News",
+          "summary": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in…",
           "category": "Cyber & Tech",
-          "published": "2026-12-28T21:37:41+00:00",
+          "published": "2026-12-29T04:07:44+00:00",
           "priority": "informational"
         }
       ],
@@ -400,19 +400,19 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "NASA is rolling out 'short stack' Artemis III SLS rocket to launch pad today. Watch it live",
+      "title": "NASA's Artemis III SLS 'short stack' rocket arrives at launch pad for fueling test",
       "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live",
       "source": "Space.com",
-      "summary": "The trek from an assembly building is expected to begin at 6 a.m. ET and take up to 12 hours to complete.",
+      "summary": "NASA rolled out its Artemis III Space Launch System (SLS) rocket to the launch pad on Monday, Dec. 28, 2026 ahead of a fueling test.",
       "category": "Space & Aviation",
       "published": "2026-12-28T11:00:00+00:00",
       "priority": "developing",
       "sources": [
         {
-          "title": "NASA is rolling out 'short stack' Artemis III SLS rocket to launch pad today. Watch it live",
+          "title": "NASA's Artemis III SLS 'short stack' rocket arrives at launch pad for fueling test",
           "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live",
           "source": "Space.com",
-          "summary": "The trek from an assembly building is expected to begin at 6 a.m. ET and take up to 12 hours to complete.",
+          "summary": "NASA rolled out its Artemis III Space Launch System (SLS) rocket to the launch pad on Monday, Dec. 28, 2026 ahead of a fueling test.",
           "category": "Space & Aviation",
           "published": "2026-12-28T11:00:00+00:00",
           "priority": "developing"
@@ -646,6 +646,28 @@
           "summary": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and…",
           "category": "Cyber & Tech",
           "published": "2026-12-26T14:31:40+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "source": "BleepingComputer",
+      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-25T15:21:32+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+          "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+          "source": "BleepingComputer",
+          "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-25T15:21:32+00:00",
           "priority": "informational"
         }
       ],
@@ -1331,28 +1353,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-      "source": "The Hacker News",
-      "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T19:36:16+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-          "source": "The Hacker News",
-          "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T19:36:16+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
@@ -2090,20 +2090,20 @@
       "sources": [
         {
           "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9aMXltX0dvZ1NZMmVDNmJXaFNHcXBqVjBLSUV0MHlwalBld1lpNktXNmpjUXZmRjE0WXBFc0ZoaUNNNlVpS3ZScU5BVEJxQzE4Yk5abUd3bzZmeTBGTF93eC00a3lhdjM3LW9kNkVMQldXYTR3RUExU3JB?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-20T21:20:56+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
           "url": "https://gripped.com/news/joe-kinder-46-climbs-death-of-villains-5-15a/",
           "source": "Gripped outdoor climbing",
           "summary": "Joe Kinder has repeated Death of Villains, a route he originally bolted and for which Kai Lightner made the first ascent The post Joe Kinder,…",
           "category": "Climbing",
           "published": "2026-12-20T21:16:20+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9aMXltX0dvZ1NZMmVDNmJXaFNHcXBqVjBLSUV0MHlwalBld1lpNktXNmpjUXZmRjE0WXBFc0ZoaUNNNlVpS3ZScU5BVEJxQzE4Yk5abUd3bzZmeTBGTF93eC00a3lhdjM3LW9kNkVMQldXYTR3RUExU3JB?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-20T08:00:00+00:00",
           "priority": "informational"
         }
       ],

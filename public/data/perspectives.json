@@ -1,23 +1,43 @@
 {
   "byUrl": {
-    "http://arxiv.org/abs/2612.41334v1": [
+    "http://arxiv.org/abs/2612.44460v1": [
       {
-        "author": "Latent.Space",
-        "published": "2026-12-17T02:22:56+00:00",
-        "source": "Latent Space",
-        "subject": "AI hardware",
-        "subtitle": "",
-        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
-        "url": "https://latent.space/p/dyno/"
+        "author": "Victoria Woodburn",
+        "published": "2026-12-21T13:30:00+00:00",
+        "source": "Payload",
+        "subject": "Orbital data centers",
+        "subtitle": "Orbital data centers (ODCs) spent 2026 in an \"it's complicated\" relationship with just about everyone. The post 2026 Wrapped: Orbital Data Centers appeared first on Payload .",
+        "title": "2026 Wrapped: Orbital Data Centers",
+        "url": "https://payloadspace.com/2026-wrapped-orbital-data-centers/"
       },
       {
-        "author": "",
-        "published": "2026-12-09T00:00:00+00:00",
-        "source": "Jane Street Tech Blog",
-        "subject": "AI hardware",
+        "author": "Hannah Petrovic",
+        "published": "2026-12-09T18:14:51+00:00",
+        "source": "Exponential View",
+        "subject": "Orbital data centers",
+        "subtitle": "What will it take for orbit to be cheap enough to matter, and who wins?",
+        "title": "What would it take for orbital data centers to compete with Earth?",
+        "url": "https://www.exponentialview.co/p/orbital-data-centers-deep-dive"
+      }
+    ],
+    "http://arxiv.org/abs/2612.44684v1": [
+      {
+        "author": "App Economy Insights",
+        "published": "2026-12-15T13:02:36+00:00",
+        "source": "App Economy Insights",
+        "subject": "AI agents",
+        "subtitle": "How AI is rewriting the economics of enterprise software",
+        "title": "Who Pays for AI Agents?",
+        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
+      },
+      {
+        "author": "Ryan Liles",
+        "published": "2026-12-01T11:00:00+00:00",
+        "source": "Cisco Talos Blog",
+        "subject": "AI agents",
         "subtitle": "",
-        "title": "We're building a new ML compilers team at Jane Street, and we're hiring!",
-        "url": "https://blog.janestreet.com/ml-compilers-at-js/"
+        "title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
+        "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/"
       }
     ],
     "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d": [
@@ -255,6 +275,15 @@
         "subtitle": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack.",
         "title": "Emperador Ransomware Attack Spills From One Company to Another",
         "url": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another"
+      },
+      {
+        "author": "Shikha Dhingra",
+        "published": "2026-12-29T06:24:13+00:00",
+        "source": "Security Boulevard",
+        "subject": "Ransomware",
+        "subtitle": "",
+        "title": "Who Got Hacked in 2026? The Year’s Biggest Cyberattacks",
+        "url": "https://securityboulevard.com/2026/12/who-got-hacked-in-2026-the-years-biggest-cyberattacks/"
       }
     ],
     "https://therecord.media/omaha-cyberattack-ransomware-nebraska": [
@@ -266,6 +295,15 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
+      },
+      {
+        "author": "Shikha Dhingra",
+        "published": "2026-12-29T06:24:13+00:00",
+        "source": "Security Boulevard",
+        "subject": "Ransomware",
+        "subtitle": "",
+        "title": "Who Got Hacked in 2026? The Year’s Biggest Cyberattacks",
+        "url": "https://securityboulevard.com/2026/12/who-got-hacked-in-2026-the-years-biggest-cyberattacks/"
       }
     ],
     "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/": [
@@ -299,6 +337,15 @@
         "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
         "title": "International Police Take Down Chaos Ransomware, Arrest 4",
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
+      },
+      {
+        "author": "Shikha Dhingra",
+        "published": "2026-12-29T06:24:13+00:00",
+        "source": "Security Boulevard",
+        "subject": "Ransomware",
+        "subtitle": "",
+        "title": "Who Got Hacked in 2026? The Year’s Biggest Cyberattacks",
+        "url": "https://securityboulevard.com/2026/12/who-got-hacked-in-2026-the-years-biggest-cyberattacks/"
       }
     ],
     "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
