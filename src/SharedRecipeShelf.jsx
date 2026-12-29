@@ -2,12 +2,27 @@ import {shoppingLines,groceryKey,publishShopping} from './recipeGrocery.js'
 import {MealPlan} from './MealPlan.jsx'
 import {addedLabel,filterRecipes} from './recipeFilters.js'
 import './recipeFilters.css'
+import {recipeSourceMode} from './recipeSourceMode.js'
 import React,{useEffect,useState,useSyncExternalStore} from 'react'
-import {ChevronDown,Clock,ShoppingBasket} from 'lucide-react'
+import {ChevronDown,Clock,ShoppingBasket,ExternalLink} from 'lucide-react'
 import {getSharedGrocery,saveSharedGrocery,getSharedRecipes,addSharedRecipe,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
 
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}}
 const lines=arr=>Array.isArray(arr)?arr.map(v=>typeof v==='string'?v:JSON.stringify(v)):[]
+function RecipePrintLink({r,expanded}){
+ const source=safe(r.source),mode=recipeSourceMode(source)
+ const [preview,setPreview]=useState(false)
+ useEffect(()=>{if(!expanded)setPreview(false)},[expanded])
+ if(mode!=='embed'&&mode!=='tab')return null
+ return <div className="recipe-print">
+  {mode==='embed'?<button type="button" className="recipe-print-action" aria-expanded={preview} onClick={()=>setPreview(v=>!v)}>{preview?'Close Printer Friendly':'Open Printer Friendly'}</button>:<a className="recipe-print-action" href={source} target="_blank" rel="noopener noreferrer">Open Printer Friendly <ExternalLink size={15} aria-hidden="true"/></a>}
+  {mode==='embed'&&preview&&expanded&&<div className="recipe-print-preview">
+   <div className="recipe-print-toolbar"><span>Publisher’s print view</span><a className="recipe-print-action" href={source} target="_blank" rel="noopener noreferrer">Open in New Tab <ExternalLink size={15} aria-hidden="true"/></a></div>
+   <iframe title={r.title+' printer-friendly recipe'} src={source} sandbox="" referrerPolicy="no-referrer" />
+   <small>If the preview is unavailable, open it in a new tab.</small>
+  </div>}
+ </div>
+}
 function QuickRecipe({r,expanded,onToggle}){
  const steps=lines(r.steps)
  const time=/^About \d+ min\b/.test(steps[0])?steps.shift().split(' · '):/^Serves \d+$/.test(steps[0])?['Time not saved',steps.shift()]:[]
@@ -41,6 +56,7 @@ function QuickRecipe({r,expanded,onToggle}){
    <div className="recipe-leaf-meta"><span><Clock size={16} aria-hidden="true"/>{time[0]||'Time not saved'}</span>{time[1]&&<span>{time[1]}</span>}<span><ShoppingBasket size={16} aria-hidden="true"/>{ingredients.length} ingredients</span><ChevronDown className="recipe-chevron" size={20} aria-hidden="true"/></div>
   </summary>
   <div className="recipe-leaf-body">
+   <RecipePrintLink r={r} expanded={expanded}/>
    {time[2]&&<p className="recipe-prep-time">{time[2]}</p>}
    <div className="recipe-spread">
     <section className="recipe-ingredients"><div className="recipe-section-heading"><h5>Ingredients</h5><span>{ingredients.length-checked.length} left</span></div>
@@ -53,7 +69,7 @@ function QuickRecipe({r,expanded,onToggle}){
     </section>
     <section className="recipe-method"><h5>Method</h5>{steps.length?<ol>{steps.map((v,i)=><li key={i}><span>{v}</span></li>)}</ol>:<p>Cooking instructions haven’t been saved. Use the original recipe if available.</p>}{note&&<small>{note}</small>}</section>
    </div>
-   <div className="recipe-leaf-footer">{safe(r.source)&&<a href={safe(r.source)} target="_blank" rel="noopener noreferrer">Open original recipe</a>}<MealPlan place={r}/></div>
+   <div className="recipe-leaf-footer">{recipeSourceMode(r.source)==='original'&&<a href={safe(r.source)} target="_blank" rel="noopener noreferrer">Open Original Recipe <ExternalLink size={15} aria-hidden="true"/></a>}<MealPlan place={r}/></div>
   </div>
  </details>
 }
