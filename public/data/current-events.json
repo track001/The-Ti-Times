@@ -1,9 +1,65 @@
 {
   "status": "collected",
-  "updated": "2026-12-30T20:08:29.701967+00:00",
+  "updated": "2026-12-30T22:05:20.023817+00:00",
   "stories": [
     {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+      "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+      "source": "BBC",
+      "published": "2026-12-30T21:03:27+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "U.S. response",
+          "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRnhzWF9PNVRHTnlQeDhIYTU2Q2JKMHVuZDk5WlJmODdJeDBvYWFYeEg4QjF6UjdnamhQNDZXSUlodFk1NFl0WnlTWU1nOThqRTNDYXlhMkVVOEZkSTh4UTJReTZDZEtEUS11QlZNcEJtUHB4ckthOXVZTXhVT3Zzc2xYWDVRYTRRTUZYa0tKN3NXTzRtX3FnU3hJMFpxSUFaY2xDS3lYS1NyNUpqbWNlZE5kNEdLYmhp?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-30T17:11:43+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Cuba detains and harasses dissenters after US strike, rights groups say, fueling fear of a crackdown",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T20:05:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPckk0MFZMODNDNlZwREZFMm5TSVhVVE5RNnR6UG9fRTE4VTJXN3ZUTDc2VlRRU3pGUHVrLWRFMWw3Qlp4Q0QzcXZQQTNPRHRkRkRkZkNZMWtnaEVBeEZOa1k0QXBIUS1EbUMySmYxYm9JT2ZiZW5QWTQyakFVTXQyNDdrZ0N5eDlOX2dtSzIyak5XQXlOa0k0RFhiZlEwUmNlUmExeUwxa3N5d1RLcjFxcmNFNURPS1VVYzQ5dQ?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-29T03:58:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Watch: On the ground in Cuba after US strikes",
+      "summary": "The BBC's Will Grant has landed on the island just days after the US attacked a warehouse in the Port of Havana, claiming it was…",
+      "source": "BBC",
+      "published": "2026-12-30T19:59:03+00:00",
+      "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Airstrikes reported across Yemen and Saudi Arabia, and other Mideast news",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T19:36:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Asia & Pacific",
       "kind": "cyber",
       "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
       "summary": "",
@@ -13,42 +69,12 @@
       "responses": []
     },
     {
-      "region": "Europe",
-      "kind": "security",
-      "title": "Cargo, charter flights return to Havana after US military strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-30T18:53:50+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV3RLNGd2cmJVYjVVSTVqemxDWjVNSV94Y1lLY296Q1E0OGxWelZVTFdWN3JFdkwwTkhCb3owOFFVR3Q3UkFFTG9pSU1EZlNNWUdHRHVJbjBYajNfTFJjcnc4RFdHUW02SkdUeUVSRVZPbVhIR1d3VlFHNHBiQlJwVTRYU0pKZHVvUEVCUWU1MmoxcFpKcjdkdHV1T1djNTg5UURMMm5LQURNMzZoVUZ5dTRTaXk0N0ZubnJQVkFNazlKRnAxT3ExeU0xWmlSUmtLZEswTURR?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Americas",
-      "kind": "diplomacy",
-      "title": "Ukrainians hope for respite ahead of new year ceasefire",
-      "summary": "",
-      "source": "BBC",
-      "published": "2026-12-30T18:34:25+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YSjByUmM1MHNBc2xmb2hyZmRHTHpkSTl2ck5jRzlVOEZ3NnhHYXJMS1VYTjFpai01SkJlSVVVQWpHNThDNFZhZGNSYkNGLUs2Zkp3cDY2QWVKdkU?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Europe",
-      "kind": "cyber",
-      "title": "Malta's biggest bank partially resumes services after suspected cyber attack",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-30T18:01:43+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZmc5LS1HejRWeUxTbkF5VXdtMnNUVHJCOFRKbXJseFM3N01JQmVzN2kxTGFKd0lHQUh6U19GcTBsc2F4YmFRWFVMUE9rZHhaUDRNc0lHaHNlUXZMcm11Tmplb1ZhMGxkVE9odDM5NUR4bEFpMERhQ1hHdXM2M0tQaWplc01Xa1hOQ0cwMFVyX1M5TGcyeERMSUdDOWRkNWE1YnNVY1dwS1dLZEZCTURiU2tqNk5ZVGRxRGFldV9kZHdyZ3M?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Asia & Pacific",
+      "region": "Middle East & Gulf",
       "kind": "diplomacy",
       "title": "Russia and Ukraine swap more prisoners despite mutual attacks and before brief ceasefire begins",
       "summary": "",
       "source": "Associated Press",
-      "published": "2026-12-30T17:55:00+00:00",
+      "published": "2026-12-30T18:54:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX0NJaGNYblVVR1RYZ21GVFQyemd6ZlVWYUtDcDlJNmoxUmtyVHJEZ09DMzI1amNmQVJORHZNQW9ySERtX28waUE3VERqeVVTZkloaGhjYWhyQlA5X2VBbFZtVG14a3lfTFJ2eW1BRVFpU05McnhLNDRISDV0aFBZSkdtM1VtdlZ1MmhfMG9VVmdvN185Y2NOem1uYk1vMWltQkNrVzNqdEVPNGVsS0E?oc=5",
       "responses": [
         {
@@ -63,59 +89,78 @@
     {
       "region": "Europe",
       "kind": "security",
-      "title": "Catch up on the AP’s coverage of the US airstrikes on Cuba",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-30T16:28:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbV9SdkxaZlBfeG5yZEdpRUgxVjNtMTBfa3BMZ0JsSDdLd2V3V2hYbzl3SkZpUUg4dkwtM1hYVmpmX0gwQUV4UFdkUkEwY2h4Y2hCSFNNRUV3V0tXOEIyd2lBSVVLZXRORC1BWGZsYkxOcXRSTmNKc2FfV0xUMVREVUlJRm1taE00RFBlNQ?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Cuba is ‘full prepared’ to defend itself, president vows following US airstrikes",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSzRTZWMxNEZncmREX3NqdzhPZkhINVZBRlZTYjhqSkQycTNCelp6bHI1Mk5FNVJvOVNjbnN6aTFselJ3ZGhPSEROWHhyXzJiOGZTamY2czJJWmpzNXpmY0FuUlQtVE90dHRzZFgwekM3cnZxYlhWbGpmNzBRdVUyR1EwYWhraTJjMWdMWU9YSUF3UEV0ZEhQMHJRYjBrUTdMdHJNS1UtNmYyLU9YRlRkSi1IZFJXWVA3NEFXWUdZU2ZsU09mWWRrYW0tenFpb0Q5?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-29T14:25:00+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "cyber",
-      "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
+      "title": "Cargo, charter flights return to Havana after US military strikes",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-30T15:13:50+00:00",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNzMklHNWJyVVlWSDlTbFdhYXpCSUdsOEd2M0dzRzdWQ2Y5WkFLWGNYc3o2VENDQzdKVUI3R3BjYWtYeldFVk14c01OdU9UTWdHV05MRnVvSDV3WW1vLXM2ZTJ1bUk3d0xuUWExZGtLRFRWZE5OSjlLTi1FUkVicUx1ZXBVWkJUaWVLbHZac0w2bkxBR05ZdmkwUVZpNkUxcW5XTkpOVXJTdzRkd1o5M18zVzIxQQ?oc=5",
+      "published": "2026-12-30T18:53:50+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV3RLNGd2cmJVYjVVSTVqemxDWjVNSV94Y1lLY296Q1E0OGxWelZVTFdWN3JFdkwwTkhCb3owOFFVR3Q3UkFFTG9pSU1EZlNNWUdHRHVJbjBYajNfTFJjcnc4RFdHUW02SkdUeUVSRVZPbVhIR1d3VlFHNHBiQlJwVTRYU0pKZHVvUEVCUWU1MmoxcFpKcjdkdHV1T1djNTg5UURMMm5LQURNMzZoVUZ5dTRTaXk0N0ZubnJQVkFNazlKRnAxT3ExeU0xWmlSUmtLZEswTURR?oc=5",
       "responses": []
     },
     {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Airlines suspend flights to Cuba following US military strikes",
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-30T14:57:57+00:00",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaXBnV0p0UkFRUEJSeURsZm0yYlFQeXRJbHdkWmVPWnYxbWw3dU0zOXZyUEhwZXg4aTA1Q2NrWjdwcW5iRERKRGlubjVzNkhVTkdXajRRQ1ZQYnlSQTFFQ21Kazk3T0ZZYkZmUC1nd2dndDdGVWc0bVVBNjJpOFJqQnVsQm1XYUljMXhuYkkxNzFPajdzSjdvd3NLRGRHUEZ4U0ZfcEE1STNRWTV0M2tv?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "UN experts condemn US military strikes on Cuba",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPanluZFhKcFF1WU5QRXQtNWJWV2lKeXVsRlhLcTZFQXVfUm1lUEhmdkZpZ2NERmFfalMzYTgwWEExTndKWW1mY2RIQ2tTRXVUR2E2cHlyXy1xOFBUWTRwS0czeEZyaElOZVhHWVRpc005algySHV4VkFNdmkwenNRWFcyX1dfTVhaTWhKUDBTYTd4dXVvVkR4YnhB?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-30T12:03:14+00:00"
-        }
-      ]
+      "published": "2026-12-30T18:35:23+00:00",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWRHd0hjWlFKMHJtMVVlVl9QSUZtd29iX3BDSFZDYk9DWWt3TXNFZ1JKODA2NmdhQ0hxb21ITWhWYlktcW1LdjM5T19PQ2V5SmI5aGJ0Y2FOUlV5c2pOOW8yYVRxV0lEc2hDakJ2QnA0VVpuV1FyMjMzTU1welAtdXJGTWNwTWNuWGZwc2RSbEY1MmY0MkY1cnBJcDhfd3UtWHlZUUhYRkU0Znd0S3NjcVhmMjF6Vm8?oc=5",
+      "responses": []
     }
   ],
   "history": [
     {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+      "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+      "source": "BBC",
+      "published": "2026-12-30T21:03:27+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Cuba detains and harasses dissenters after US strike, rights groups say, fueling fear of a crackdown",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T20:05:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPckk0MFZMODNDNlZwREZFMm5TSVhVVE5RNnR6UG9fRTE4VTJXN3ZUTDc2VlRRU3pGUHVrLWRFMWw3Qlp4Q0QzcXZQQTNPRHRkRkRkZkNZMWtnaEVBeEZOa1k0QXBIUS1EbUMySmYxYm9JT2ZiZW5QWTQyakFVTXQyNDdrZ0N5eDlOX2dtSzIyak5XQXlOa0k0RFhiZlEwUmNlUmExeUwxa3N5d1RLcjFxcmNFNURPS1VVYzQ5dQ?oc=5"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Watch: On the ground in Cuba after US strikes",
+      "summary": "The BBC's Will Grant has landed on the island just days after the US attacked a warehouse in the Port of Havana, claiming it was…",
+      "source": "BBC",
+      "published": "2026-12-30T19:59:03+00:00",
+      "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Airstrikes reported across Yemen and Saudi Arabia, and other Mideast news",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T19:36:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
+    },
+    {
+      "region": "Asia & Pacific",
       "kind": "cyber",
       "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
       "summary": "",
       "source": "Associated Press",
       "published": "2026-12-30T19:17:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcmV5d2pJV2gxNTBtYUs0cmwxUGhKUndwemdzMy1ob1ZDQ0hMTUhaUzNrNzNUdVh6aWNBZHBxYXEzTUM4elk3QnNoTVYzRWpvWHJNYmw5OGZFMUtuY0VPdE1oTENsenl5LTdsNUpYSmlVWlM2SE1UMkNwdkdNVnExSTdSNnhGYVU?oc=5"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine swap more prisoners despite mutual attacks and before brief ceasefire begins",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T18:54:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX0NJaGNYblVVR1RYZ21GVFQyemd6ZlVWYUtDcDlJNmoxUmtyVHJEZ09DMzI1amNmQVJORHZNQW9ySERtX28waUE3VERqeVVTZkloaGhjYWhyQlA5X2VBbFZtVG14a3lfTFJ2eW1BRVFpU05McnhLNDRISDV0aFBZSkdtM1VtdlZ1MmhfMG9VVmdvN185Y2NOem1uYk1vMWltQkNrVzNqdEVPNGVsS0E?oc=5"
     },
     {
       "region": "Europe",
@@ -125,6 +170,15 @@
       "source": "Reuters",
       "published": "2026-12-30T18:53:50+00:00",
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV3RLNGd2cmJVYjVVSTVqemxDWjVNSV94Y1lLY296Q1E0OGxWelZVTFdWN3JFdkwwTkhCb3owOFFVR3Q3UkFFTG9pSU1EZlNNWUdHRHVJbjBYajNfTFJjcnc4RFdHUW02SkdUeUVSRVZPbVhIR1d3VlFHNHBiQlJwVTRYU0pKZHVvUEVCUWU1MmoxcFpKcjdkdHV1T1djNTg5UURMMm5LQURNMzZoVUZ5dTRTaXk0N0ZubnJQVkFNazlKRnAxT3ExeU0xWmlSUmtLZEswTURR?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T18:35:23+00:00",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWRHd0hjWlFKMHJtMVVlVl9QSUZtd29iX3BDSFZDYk9DWWt3TXNFZ1JKODA2NmdhQ0hxb21ITWhWYlktcW1LdjM5T19PQ2V5SmI5aGJ0Y2FOUlV5c2pOOW8yYVRxV0lEc2hDakJ2QnA0VVpuV1FyMjMzTU1welAtdXJGTWNwTWNuWGZwc2RSbEY1MmY0MkY1cnBJcDhfd3UtWHlZUUhYRkU0Znd0S3NjcVhmMjF6Vm8?oc=5"
     },
     {
       "region": "Americas",
@@ -143,15 +197,6 @@
       "source": "Reuters",
       "published": "2026-12-30T18:01:43+00:00",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZmc5LS1HejRWeUxTbkF5VXdtMnNUVHJCOFRKbXJseFM3N01JQmVzN2kxTGFKd0lHQUh6U19GcTBsc2F4YmFRWFVMUE9rZHhaUDRNc0lHaHNlUXZMcm11Tmplb1ZhMGxkVE9odDM5NUR4bEFpMERhQ1hHdXM2M0tQaWplc01Xa1hOQ0cwMFVyX1M5TGcyeERMSUdDOWRkNWE1YnNVY1dwS1dLZEZCTURiU2tqNk5ZVGRxRGFldV9kZHdyZ3M?oc=5"
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "diplomacy",
-      "title": "Russia and Ukraine swap more prisoners despite mutual attacks and before brief ceasefire begins",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-30T17:55:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX0NJaGNYblVVR1RYZ21GVFQyemd6ZlVWYUtDcDlJNmoxUmtyVHJEZ09DMzI1amNmQVJORHZNQW9ySERtX28waUE3VERqeVVTZkloaGhjYWhyQlA5X2VBbFZtVG14a3lfTFJ2eW1BRVFpU05McnhLNDRISDV0aFBZSkdtM1VtdlZ1MmhfMG9VVmdvN185Y2NOem1uYk1vMWltQkNrVzNqdEVPNGVsS0E?oc=5"
     },
     {
       "region": "Europe",
@@ -460,5 +505,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-30T20:08:29.701967+00:00"
+  "attemptedAt": "2026-12-30T22:05:20.023817+00:00"
 }
