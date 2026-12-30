@@ -1,160 +1,185 @@
 {
   "status": "collected",
-  "updated": "2026-12-30T07:45:48.016332+00:00",
+  "updated": "2026-12-30T16:05:24.644837+00:00",
   "stories": [
-    {
-      "region": "Americas",
-      "kind": "diplomacy",
-      "title": "Cuba severs diplomatic ties with U.S. and expels American diplomats",
-      "summary": "Cuba announced the end of its remaining diplomatic relations with the United States and ordered U.S. diplomats to leave following the strikes.",
-      "source": "The Wall Street Journal",
-      "published": "2026-12-28T14:39:45+00:00",
-      "url": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9",
-      "editorial": {
-        "why": "Diplomatic expulsion reduces direct channels for negotiation, consular assistance and crisis management. Cuba also requested emergency meetings at the UN, creating another possible avenue for dialogue.",
-        "question": "Does a diplomatic rupture necessarily mean further military escalation?",
-        "answer": "No. It is a serious deterioration, but countries can use third-party intermediaries and multilateral institutions. Watch for actual policy changes, emergency consular arrangements and diplomatic engagement.",
-        "sources": [
-          {
-            "source": "Associated Press",
-            "title": "Reporting on the diplomatic rupture and U.S. strikes",
-            "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
-          },
-          {
-            "source": "Reuters",
-            "title": "Cuba requests emergency UN meetings",
-            "url": "https://www.investing.com/news/world-news/cuba-calls-for-emergency-meeting-of-un-security-council-after-us-strikes-5104876"
-          }
-        ]
-      },
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T20:31:34+00:00"
-        }
-      ]
-    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-      "summary": "Trump says Marco Rubio is having \"extremely good talks\" with Cuban figures, but warns Washington's patience is not unlimited.",
-      "source": "BBC",
-      "published": "2026-12-30T07:34:28+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T09:14:31+00:00"
-        },
-        {
-          "label": "U.S. response",
-          "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aTXN1RjRXX19CS1M2amhlNF9jLXRtNzhnOGFZRHpZNlBsZ1J5X2VEV290Q0hOV282RnZTb1h1cWxhYTBrSWo2RG53V292ZENkcDVNMGo4b1RYYVk?oc=5",
-          "source": "BBC",
-          "published": "2026-12-27T08:33:11+00:00"
-        }
-      ]
+      "title": "Russian drivers face the price of Ukraine drone strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T15:57:18+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQm03S2VzT3VvTVRPN3lYN0lfNTgzVnhDVFhMMEZuY1FWRmJPakplMWE4ejdUNkdaYU9yZ0Z6VHBZZEU2eFZxQWp0Qng3UlJDakcxWm1lZ2lxX2NLQUVYZGFUZUJRZWxjb1VFZ0dxQ3FlM3ltVVdXRTgwUDZwd0p5VFFEZVdDWkNVR2VGMnROZzJqNWMwbFZ1UXhzMm1nZnV2X1E?oc=5",
+      "responses": []
     },
     {
       "region": "Europe",
       "kind": "cyber",
-      "title": "Cyber attacks are a question of 'when, not if', expert warns",
+      "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
       "summary": "",
-      "source": "BBC",
-      "published": "2026-12-30T06:18:55+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Y1NyUk1ub2ltd2R6Q01IVFZpdzNabjVsNjlCQmdmR3NyRVI3ZWNIYVlxZGIyT3hHSVo3cHZSc213ZVRIcENmTXRHLVNZZXVRcFFjSFdTdWx2TkE?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-30T15:13:50+00:00",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNzMklHNWJyVVlWSDlTbFdhYXpCSUdsOEd2M0dzRzdWQ2Y5WkFLWGNYc3o2VENDQzdKVUI3R3BjYWtYeldFVk14c01OdU9UTWdHV05MRnVvSDV3WW1vLXM2ZTJ1bUk3d0xuUWExZGtLRFRWZE5OSjlLTi1FUkVicUx1ZXBVWkJUaWVLbHZac0w2bkxBR05ZdmkwUVZpNkUxcW5XTkpOVXJTdzRkd1o5M18zVzIxQQ?oc=5",
       "responses": []
     },
     {
       "region": "Asia & Pacific",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine swap more prisoners despite mutual attacks and before brief ceasefire begins",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T14:54:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX0NJaGNYblVVR1RYZ21GVFQyemd6ZlVWYUtDcDlJNmoxUmtyVHJEZ09DMzI1amNmQVJORHZNQW9ySERtX28waUE3VERqeVVTZkloaGhjYWhyQlA5X2VBbFZtVG14a3lfTFJ2eW1BRVFpU05McnhLNDRISDV0aFBZSkdtM1VtdlZ1MmhfMG9VVmdvN185Y2NOem1uYk1vMWltQkNrVzNqdEVPNGVsS0E?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Europe",
       "kind": "security",
-      "title": "North Korea's Kim calls US Cuba strike 'barbaric' despite 'good feelings' for Trump",
+      "title": "Pope Leo calls for 'sincere and constructive' US-Cuba talks after airstrikes",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-30T05:25:21+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWnptMDFja1FrNzBCRVdka2RWMi1MdV9udU03bUctcWw5amFSTEE3NXp1SUJ4RG9yXzRPRXhmSE1iWGF0REN1Nl9XQ2l5TEJPZEpwV2hfOThRdnI2bnNTWElNTmxidW5ZWWVTNTNGRkVHTE1aX3JlS0I5eWdlVEZXTm9FaUp0ODZrTGhWVTEzZGVvT3RfekljMVNibER5dzVWalppSkdYN3MxdkdyeEpJQ2N3eTRBX1VaS1dwa2NjenZDQmlMXzBFdnVLMA?oc=5",
+      "published": "2026-12-30T12:44:07+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQLUVCWFNfVlV5bDJOX1lyQ3ZpU2dTX0J3ZFZ0Z2I5cVc0SFFROHdfYUxuNWp2RFB5RFJ3R1I0VkJ2UmU2aWZrV1liRWhBNnlpb2JnNEhNcTlhNlJzRHpKQjZ1bGI4VC1lVFYwc2RCdHZ2MkhCQTZ2VzU3bFh1UU9qR2drVW1GWFVZZW5lNVRQeGw0Z0FmU3NpQjhXcTQ1RFNLcUVHYnJSS1l5V0dKQ0JYMHQ0NVpPZ05C?oc=5",
       "responses": [
         {
           "label": "Reported position",
-          "title": "Trump Calls Cuba Strike “Phase One” as Officials Question the Drone Rationale",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRDBPYWFIbUpseHNZdWhrbHZkUktISjJ1TVdtVktORzdWTExOOElITk16djlhWWcyWU1aZnJGZ0lpaGNYdlhjcUo2TGdJa3ZwNGNtREpKd1hRMEdCXy1HX1BNeUlEdmpDVHRBTlVYWG5yR1hjZEdwRTMzQ0VLVEFlZ3Mtcl9Kcl9tUW1PMnF6QlF5U1ptNVVudWN2Sm14RkVSNlo1bkhvZVBpbHNiMWJZ?oc=5",
-          "source": "The Wall Street Journal",
-          "published": "2026-12-28T23:14:00+00:00"
-        },
-        {
-          "label": "Online discussion",
-          "title": "Trump calls Taiwan part of China in social media post",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
+          "title": "Cuba calls for emergency meeting of UN Security Council after US strikes",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T08:51:02+00:00"
-        }
-      ]
-    },
-    {
-      "region": "United States",
-      "kind": "diplomacy",
-      "title": "China blames Taiwan for betraying its own interests over US chip bill",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-30T04:48:32+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR200ZXh0TmVaWmZxbW9nbE5FcXN1bEJyUUhIS2tETW5rY05jYk1WZkNjNjV1aXNyRGhZUmY3Vl9XbHc2T3N2T0Y3TTNENXUtMUNKU1BiZmt3X1hXUzVsbWVfbUN5d2dmeEdqemtib1RlSjF0Y0o0dE92emZVYUp4MEdCQjY5aWk4UGttUi1lTkl3eldrblN4V2VPcldOZE1rMHFNaXJWXzltcklXUzNSekM2TQ?oc=5",
-      "responses": [
-        {
-          "label": "Online discussion",
-          "title": "Trump calls Taiwan part of China in social media post",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T08:51:02+00:00"
+          "published": "2026-12-28T17:05:47+00:00"
         }
       ]
     },
     {
       "region": "Americas",
       "kind": "security",
-      "title": "US and Cuban diplomats spar at United Nations over airstrikes",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-30T04:03:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Europe",
-      "kind": "policy",
-      "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
+      "title": "UN experts condemn US military strikes on Cuba",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-29T23:30:25+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM0syYWZpV2VyNFJiQ0p6bWRDbzhrQ0tsb2ZxbGJMZXdRWmEzQ0lDTFVqenJoXzhqZnVZck1oaERUVFByLXdCeEJMOUMzTU15dVdORUtoSUlkcDhWT0dzaDAyaEJQbGZyd2poT3NIM2kzeEM1SGpSTTJiaHRLZFlSUTdJc3hoOWVSWDNyY2hlX3YtY243cTV5ckdmcXl5Y1BRdzB3d3k4VGk4UG9TNDZILTNvNkd6MG13LURUYWNGWTlxVjFhSFMtUkR1dw?oc=5",
+      "published": "2026-12-30T12:03:14+00:00",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPanluZFhKcFF1WU5QRXQtNWJWV2lKeXVsRlhLcTZFQXVfUm1lUEhmdkZpZ2NERmFfalMzYTgwWEExTndKWW1mY2RIQ2tTRXVUR2E2cHlyXy1xOFBUWTRwS0czeEZyaElOZVhHWVRpc005algySHV4VkFNdmkwenNRWFcyX1dfTVhaTWhKUDBTYTd4dXVvVkR4YnhB?oc=5",
       "responses": [
         {
           "label": "Reported position",
-          "title": "UN chief Guterres condemns US strikes on Cuba, calls for de-escalation",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaDJ0UjRMeFFVZWRBWlBPRmF1XzNoZ3VWcEd1OF9iZExxeTlqeHB3MGwzZDNibmRBeGt3ZC1TTzNsVk9ucWVRenQwZTNXUTRUekl4VDNieGZ3d0hTZldPMmNJSS0tems2cmtuYWhKejFtWGZzdVlrV21hY1RCX1FRNzlfUEpEVUhnOW9OaFVicnBmT0RGOFF4d2NvdXhON3BEUjJWbm1kT1pHRWdfNGJSX0dFbw?oc=5",
+          "title": "Cuba's Diaz-Canel rejects US justification for strike, says military ready to respond",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSXVUNXNncHN3TVFaSUo2MWFzM0ZfT0RqbDVjaWRVVDUzTURGQ3o4R0dtV3B1RktOV01UQWxzLWx4MVQ2eERoT24yUnRCdktQaDhXX3B2ZnFscXFlRWNRck5oQVhNS3dRX3o5bElMcTk0VE9qSVNzZDFBSDAzbzlQUElyOHdzaE95MUlnRjRFQ05SeDhMTUNLUzZYMmlONGJTU01IcWhMUGpNWGZaaG44YUFmN0tCbzdvWlZ0aTdhaGNpVmFZekE?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T15:46:05+00:00"
+          "published": "2026-12-28T11:44:03+00:00"
         }
       ]
     },
     {
       "region": "Europe",
       "kind": "cyber",
-      "title": "Google says hacker stole code of two Gemini AI models in data breach",
+      "title": "France facing wave of cyberattacks of \"unprecedented\" intensity, PM Lecornu says",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-29T22:13:28+00:00",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
+      "published": "2026-12-30T11:52:21+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb0h6WnBGN21VcUttZGc3QzdWSUVnSlZZR3VaTThBUEt5Y284U2hidzNoblh2cGE1YzdXY09JaHljOGxGLTc5U0tmX3VFUG5FUVJZUG00aVd5dkFRZ2NYR0JfN3BNOUd3VUJENGhEeWpuWnIzcHBHWFpDSHFWTHVidXM4MlhXYVF1X3ZpVVp5cDlscTA3WHVYc09rWlA4STVXNnJaVEx2bzdmRHNTQ3VsZ2hhMGNZd2dXdU5Id2xXRU1vZw?oc=5",
       "responses": []
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "What reasons are US leaders giving for Cuba strikes?",
+      "summary": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
+      "source": "BBC",
+      "published": "2026-12-30T11:43:44+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Catch up on the AP’s coverage of the US airstrikes on Cuba",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T10:33:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbV9SdkxaZlBfeG5yZEdpRUgxVjNtMTBfa3BMZ0JsSDdLd2V3V2hYbzl3SkZpUUg4dkwtM1hYVmpmX0gwQUV4UFdkUkEwY2h4Y2hCSFNNRUV3V0tXOEIyd2lBSVVLZXRORC1BWGZsYkxOcXRSTmNKc2FfV0xUMVREVUlJRm1taE00RFBlNQ?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Cuba is ‘full prepared’ to defend itself, president vows following US airstrikes",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSzRTZWMxNEZncmREX3NqdzhPZkhINVZBRlZTYjhqSkQycTNCelp6bHI1Mk5FNVJvOVNjbnN6aTFselJ3ZGhPSEROWHhyXzJiOGZTamY2czJJWmpzNXpmY0FuUlQtVE90dHRzZFgwekM3cnZxYlhWbGpmNzBRdVUyR1EwYWhraTJjMWdMWU9YSUF3UEV0ZEhQMHJRYjBrUTdMdHJNS1UtNmYyLU9YRlRkSi1IZFJXWVA3NEFXWUdZU2ZsU09mWWRrYW0tenFpb0Q5?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-29T14:25:00+00:00"
+        }
+      ]
     }
   ],
   "history": [
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Russian drivers face the price of Ukraine drone strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T15:57:18+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQm03S2VzT3VvTVRPN3lYN0lfNTgzVnhDVFhMMEZuY1FWRmJPakplMWE4ejdUNkdaYU9yZ0Z6VHBZZEU2eFZxQWp0Qng3UlJDakcxWm1lZ2lxX2NLQUVYZGFUZUJRZWxjb1VFZ0dxQ3FlM3ltVVdXRTgwUDZwd0p5VFFEZVdDWkNVR2VGMnROZzJqNWMwbFZ1UXhzMm1nZnV2X1E?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T15:13:50+00:00",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNzMklHNWJyVVlWSDlTbFdhYXpCSUdsOEd2M0dzRzdWQ2Y5WkFLWGNYc3o2VENDQzdKVUI3R3BjYWtYeldFVk14c01OdU9UTWdHV05MRnVvSDV3WW1vLXM2ZTJ1bUk3d0xuUWExZGtLRFRWZE5OSjlLTi1FUkVicUx1ZXBVWkJUaWVLbHZac0w2bkxBR05ZdmkwUVZpNkUxcW5XTkpOVXJTdzRkd1o5M18zVzIxQQ?oc=5"
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine swap more prisoners despite mutual attacks and before brief ceasefire begins",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T14:54:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX0NJaGNYblVVR1RYZ21GVFQyemd6ZlVWYUtDcDlJNmoxUmtyVHJEZ09DMzI1amNmQVJORHZNQW9ySERtX28waUE3VERqeVVTZkloaGhjYWhyQlA5X2VBbFZtVG14a3lfTFJ2eW1BRVFpU05McnhLNDRISDV0aFBZSkdtM1VtdlZ1MmhfMG9VVmdvN185Y2NOem1uYk1vMWltQkNrVzNqdEVPNGVsS0E?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "Pope Leo calls for 'sincere and constructive' US-Cuba talks after airstrikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T12:44:07+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQLUVCWFNfVlV5bDJOX1lyQ3ZpU2dTX0J3ZFZ0Z2I5cVc0SFFROHdfYUxuNWp2RFB5RFJ3R1I0VkJ2UmU2aWZrV1liRWhBNnlpb2JnNEhNcTlhNlJzRHpKQjZ1bGI4VC1lVFYwc2RCdHZ2MkhCQTZ2VzU3bFh1UU9qR2drVW1GWFVZZW5lNVRQeGw0Z0FmU3NpQjhXcTQ1RFNLcUVHYnJSS1l5V0dKQ0JYMHQ0NVpPZ05C?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "UN experts condemn US military strikes on Cuba",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T12:03:14+00:00",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPanluZFhKcFF1WU5QRXQtNWJWV2lKeXVsRlhLcTZFQXVfUm1lUEhmdkZpZ2NERmFfalMzYTgwWEExTndKWW1mY2RIQ2tTRXVUR2E2cHlyXy1xOFBUWTRwS0czeEZyaElOZVhHWVRpc005algySHV4VkFNdmkwenNRWFcyX1dfTVhaTWhKUDBTYTd4dXVvVkR4YnhB?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "France facing wave of cyberattacks of \"unprecedented\" intensity, PM Lecornu says",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T11:52:21+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb0h6WnBGN21VcUttZGc3QzdWSUVnSlZZR3VaTThBUEt5Y284U2hidzNoblh2cGE1YzdXY09JaHljOGxGLTc5U0tmX3VFUG5FUVJZUG00aVd5dkFRZ2NYR0JfN3BNOUd3VUJENGhEeWpuWnIzcHBHWFpDSHFWTHVidXM4MlhXYVF1X3ZpVVp5cDlscTA3WHVYc09rWlA4STVXNnJaVEx2bzdmRHNTQ3VsZ2hhMGNZd2dXdU5Id2xXRU1vZw?oc=5"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "What reasons are US leaders giving for Cuba strikes?",
+      "summary": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
+      "source": "BBC",
+      "published": "2026-12-30T11:43:44+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Catch up on the AP’s coverage of the US airstrikes on Cuba",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-30T10:33:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbV9SdkxaZlBfeG5yZEdpRUgxVjNtMTBfa3BMZ0JsSDdLd2V3V2hYbzl3SkZpUUg4dkwtM1hYVmpmX0gwQUV4UFdkUkEwY2h4Y2hCSFNNRUV3V0tXOEIyd2lBSVVLZXRORC1BWGZsYkxOcXRSTmNKc2FfV0xUMVREVUlJRm1taE00RFBlNQ?oc=5"
+    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
@@ -390,5 +415,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-30T07:45:48.016332+00:00"
+  "attemptedAt": "2026-12-30T16:05:24.644837+00:00"
 }
