@@ -1,6 +1,5 @@
 # The Ti Times
 
-**Your world, before the world gets loud.**
 
 [Read the Newspaper](https://track001.github.io/The-Ti-Times/) · [GitHub Actions](https://github.com/track001/The-Ti-Times/actions) · [The Solafliy Times](https://track001.github.io/The-Solafliy-Times/)
 
