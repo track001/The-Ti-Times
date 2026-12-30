@@ -22,25 +22,16 @@
         "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
       },
       {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
+        "author": "Elizabeth Montalbano",
+        "published": "2026-12-14T15:33:19+00:00",
+        "source": "Dark Reading",
         "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
+        "subtitle": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
+        "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
+        "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
       }
     ],
     "https://federalnewsnetwork.com/commentary/2026/12/agentic-ais-cybersecurity-wake-up-call-for-government/": [
-      {
-        "author": "Caroline De Cock",
-        "published": "2026-12-28T21:10:31+00:00",
-        "source": "Techdirt",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Who Let The Dogs Out? Why Every AI Agent Needs Someone To Answer For It",
-        "url": "https://www.techdirt.com/2026/12/28/who-let-the-dogs-out-why-every-ai-agent-needs-someone-to-answer-for-it/"
-      },
       {
         "author": "",
         "published": "2026-12-24T00:32:02+00:00",
@@ -49,6 +40,15 @@
         "subtitle": "",
         "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
         "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
+      },
+      {
+        "author": "App Economy Insights",
+        "published": "2026-12-15T13:02:36+00:00",
+        "source": "App Economy Insights",
+        "subject": "AI agents",
+        "subtitle": "How AI is rewriting the economics of enterprise software",
+        "title": "Who Pays for AI Agents?",
+        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -82,15 +82,24 @@
         "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/"
       }
     ],
-    "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/": [
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNzMklHNWJyVVlWSDlTbFdhYXpCSUdsOEd2M0dzRzdWQ2Y5WkFLWGNYc3o2VENDQzdKVUI3R3BjYWtYeldFVk14c01OdU9UTWdHV05MRnVvSDV3WW1vLXM2ZTJ1bUk3d0xuUWExZGtLRFRWZE5OSjlLTi1FUkVicUx1ZXBVWkJUaWVLbHZac0w2bkxBR05ZdmkwUVZpNkUxcW5XTkpOVXJTdzRkd1o5M18zVzIxQQ?oc=5": [
       {
-        "author": "Anthony Walsh",
-        "published": "2026-12-15T01:20:35+00:00",
-        "source": "Climbing News",
-        "subject": "Trad climbing",
+        "author": "",
+        "published": "2026-12-24T15:23:47+00:00",
+        "source": "CSO",
+        "subject": "AI and cyber defense",
         "subtitle": "",
-        "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",
-        "url": "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/"
+        "title": "Attackers ‘sacrificing stealth for speed’ by using noisy ARTEX in AI-powered attacks",
+        "url": "https://www.csoonline.com/article/4265172/attackers-sacrificing-stealth-for-speed-by-using-noisy-artex-in-ai-powered-attacks.html"
+      },
+      {
+        "author": "Ron Pessner",
+        "published": "2026-12-22T02:00:00+00:00",
+        "source": "Microsoft Security Blog",
+        "subject": "AI and cyber defense",
+        "subtitle": "",
+        "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
       }
     ],
     "https://openai.com/index/human-oversight-of-ai-research": [
@@ -250,6 +259,17 @@
         "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
       }
     ],
+    "https://www.bls.gov/bls/": [
+      {
+        "author": "",
+        "published": "2026-12-11T18:00:00+00:00",
+        "source": "Federal Reserve research",
+        "subject": "Consumer prices",
+        "subtitle": "",
+        "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
+        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html"
+      }
+    ],
     "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
       {
         "author": "Holly Yu Tung Chen",
@@ -294,7 +314,7 @@
         "url": "https://bankunderground.co.uk/2026/12/18/us-monetary-shocks-and-persistent-losses/"
       }
     ],
-    "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/": [
+    "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/": [
       {
         "author": "Chris Bergin",
         "published": "2026-12-28T04:44:00+00:00",
@@ -314,7 +334,7 @@
         "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
       }
     ],
-    "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026": [
+    "https://www.space.com/space-exploration/launches-spacecraft/best-spaceflight-photos-of-2026-12-unforgettable-moments-from-artemis-ii-to-mars-and-beyond": [
       {
         "author": "Justin Davenport",
         "published": "2026-12-24T20:30:53+00:00",
@@ -325,33 +345,13 @@
         "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/"
       },
       {
-        "author": "Douglas Gorman",
-        "published": "2026-12-18T01:29:56+00:00",
-        "source": "Payload",
+        "author": "",
+        "published": "2026-12-18T15:00:00+00:00",
+        "source": "The Planetary Society",
         "subject": "Lunar exploration",
-        "subtitle": "",
-        "title": "NASA Shares Details of its Moon Base Buildout Plan",
-        "url": "https://payloadspace.com/nasa-shares-details-of-its-moon-base-buildout-plan/"
-      }
-    ],
-    "https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today": [
-      {
-        "author": "Marcia Smith",
-        "published": "2026-12-29T23:04:41+00:00",
-        "source": "SpacePolicyOnline",
-        "subject": "International Space Station",
-        "subtitle": "",
-        "title": "ISS Cooling Loop B Back in Operation",
-        "url": "https://spacepolicyonline.com/news/iss-cooling-loop-b-back-in-operation/"
-      },
-      {
-        "author": "Justin Davenport",
-        "published": "2026-12-22T05:26:53+00:00",
-        "source": "NASASpaceflight",
-        "subject": "International Space Station",
-        "subtitle": "",
-        "title": "International Space Station down to one coolant loop after failure",
-        "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/"
+        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
+        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
+        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
       }
     ],
     "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026": [

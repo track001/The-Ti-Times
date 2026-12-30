@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "updated": "2026-12-30T00:46:00.711609-07:00",
-  "checked": 65,
+  "updated": "2026-12-30T13:08:37.297346-07:00",
+  "checked": 80,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -2926,7 +2926,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-28",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 83,
       "profileScore": 83,
@@ -3751,6 +3751,68 @@
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
       "payReference": null
+    },
+    {
+      "title": "Test Engineer - Avionics, Instruments & GNC II",
+      "company": "Blue Origin",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Greater Seattle Area",
+      "workplace": "",
+      "url": "https://blueorigin.wd5.myworkdayjobs.com/en-US/BlueOrigin/job/Greater-Seattle-Area/Test-Engineer---Avionics--Instruments---GNC-II_R77304",
+      "track": "Systems / Test",
+      "about": "Application close date: Applications will be accepted on an ongoing basis until the requisition is closed. At Blue Origin, we envision millions of people living and working in space for the benefit of Earth. We\u2019re working to develop reusable, safe, and low-cost space vehicles and systems within a culture of safety, collaboration, and inclusion. Join our team of problem solvers as we add new chapters to the history of spaceflight! This role supports the development and operations of New Glenn, a single-configuration, heavy-lift orbital launch vehicle capable of routinely carrying people and payloads to low-Earth orbit, geostationary transfer o",
+      "salary": "$107,136.00 - $149,990.40",
+      "clearance": [],
+      "experience": [
+        "3+ years of hands-on experience operating and maintaining test chambers and automated test and measurement equipment"
+      ],
+      "preferredExperience": [
+        "5+ years of integrated test and operations experience (aircraft, launch vehicles, spacecraft, racing teams)"
+      ],
+      "requirements": [
+        "As part of a small, passionate and accomplished team of experts, you will be responsible for executing test campaigns in support of manufacturing and qualifying flight avionics hardware. You will coordinate test system requirements with Avionics subsystem owners, integration and ",
+        "Qualifications:",
+        "Minimum of a B.S. in electrical, computer engineering or related field",
+        "3+ years of hands-on experience operating and maintaining test chambers and automated test and measurement equipment",
+        "5+ years of integrated test and operations experience (aircraft, launch vehicles, spacecraft, racing teams)",
+        "Experience managing complex projects combining hardware, firmware, and software",
+        "Experience leading the development and testing of real-time embedded systems with a focus on modular and extensible architectures",
+        "Experience developing hardware to IPC J-STD-0001xS, IPC/WHMA-A-620x-S, and/or NASA-STD-8739.n standards",
+        "Experience with safety-critical systems development (automotive, aerospace, medical, etc.)",
+        "Don\u2019t meet all desired requirements? Studies have shown that some people are less likely to apply to jobs unless they meet every single desired qualification. At Blue Origin, we are dedicated to building an authentic workplace, so if you\u2019re excited about this role but your past e"
+      ],
+      "skills": [
+        "Test & evaluation",
+        "Configuration management"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2026-12-30",
+      "requiredYears": 3,
+      "score": 87,
+      "profileScore": 87,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm three-year minimum and which related experience counts"
+      ],
+      "matchedSkills": [
+        "Test & evaluation",
+        "Configuration management"
+      ],
+      "professionalMatches": [
+        "Test & evaluation",
+        "Configuration management"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null,
+      "newSince": "2026-12-30"
     },
     {
       "title": "Power System \u2013 High-Voltage Test Engineer II \u2013 Electric Powertrain & Battery Systems  (R4728)",
@@ -6995,6 +7057,10 @@
     },
     "anduril|greenhouse:5335050007": {
       "newSince": "2026-12-28",
+      "lastSeen": "2026-12-30"
+    },
+    "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Test-Engineer---Avionics--Instruments---GNC-II_R77304": {
+      "newSince": "2026-12-30",
       "lastSeen": "2026-12-30"
     }
   }
