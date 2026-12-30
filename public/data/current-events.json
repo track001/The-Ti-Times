@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-30T06:24:15.743566+00:00",
+  "updated": "2026-12-30T07:45:48.016332+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -38,25 +38,13 @@
       ]
     },
     {
-      "region": "Americas",
+      "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Trump announces U.S. military strikes on Cuba",
-      "summary": "Trump announced military action against Cuba, citing a claimed threat to the United States. Havana disputes the justification; lawmakers have raised questions about congressional authorization.",
-      "source": "Reuters",
-      "published": "2026-12-28T07:17:35+00:00",
-      "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/",
-      "editorial": {
-        "why": "This moves U.S.–Cuba relations beyond sanctions and diplomatic pressure into direct confrontation. It raises questions about presidential war powers, civilian welfare, and regional stability. AP reports that Cuba disputes Washington’s rationale.",
-        "question": "What evidence and oversight should accompany a decision to use military force?",
-        "answer": "Distinguish the stated threat from independent evidence, examine the legal basis and congressional scrutiny, and follow diplomatic efforts and civilian impacts. The event alone does not establish a wider war.",
-        "sources": [
-          {
-            "source": "Associated Press",
-            "title": "Reporting on the diplomatic rupture and U.S. strikes",
-            "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
-          }
-        ]
-      },
+      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+      "summary": "Trump says Marco Rubio is having \"extremely good talks\" with Cuban figures, but warns Washington's patience is not unlimited.",
+      "source": "BBC",
+      "published": "2026-12-30T07:34:28+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
           "label": "Reported position",
@@ -71,18 +59,21 @@
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aTXN1RjRXX19CS1M2amhlNF9jLXRtNzhnOGFZRHpZNlBsZ1J5X2VEV290Q0hOV282RnZTb1h1cWxhYTBrSWo2RG53V292ZENkcDVNMGo4b1RYYVk?oc=5",
           "source": "BBC",
           "published": "2026-12-27T08:33:11+00:00"
-        },
-        {
-          "label": "U.S. response",
-          "title": "US military attack on Cuba violates international law says UN chief",
-          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1xb0NrVVFVQnBVei1ZU1hNVFd0UFRBVk81VkNoMWdLVEEzR1JHYkUzN09ndlpiTFo0b2NNYXNFYXRvOUFGU0p4ak5mSnpOVlJ3RVZDbXlfUQ?oc=5",
-          "source": "UN News",
-          "published": "2026-12-28T15:50:43+00:00"
         }
       ]
     },
     {
-      "region": "United States",
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Cyber attacks are a question of 'when, not if', expert warns",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-30T06:18:55+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Y1NyUk1ub2ltd2R6Q01IVFZpdzNabjVsNjlCQmdmR3NyRVI3ZWNIYVlxZGIyT3hHSVo3cHZSc213ZVRIcENmTXRHLVNZZXVRcFFjSFdTdWx2TkE?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Asia & Pacific",
       "kind": "security",
       "title": "North Korea's Kim calls US Cuba strike 'barbaric' despite 'good feelings' for Trump",
       "summary": "",
@@ -161,6 +152,17 @@
       "published": "2026-12-29T22:13:28+00:00",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
       "responses": []
+    }
+  ],
+  "history": [
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+      "summary": "Trump says Marco Rubio is having \"extremely good talks\" with Cuban figures, but warns Washington's patience is not unlimited.",
+      "source": "BBC",
+      "published": "2026-12-30T07:34:28+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "Europe",
@@ -168,14 +170,11 @@
       "title": "Cyber attacks are a question of 'when, not if', expert warns",
       "summary": "",
       "source": "BBC",
-      "published": "2026-12-29T21:39:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Y1NyUk1ub2ltd2R6Q01IVFZpdzNabjVsNjlCQmdmR3NyRVI3ZWNIYVlxZGIyT3hHSVo3cHZSc213ZVRIcENmTXRHLVNZZXVRcFFjSFdTdWx2TkE?oc=5",
-      "responses": []
-    }
-  ],
-  "history": [
+      "published": "2026-12-30T06:18:55+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Y1NyUk1ub2ltd2R6Q01IVFZpdzNabjVsNjlCQmdmR3NyRVI3ZWNIYVlxZGIyT3hHSVo3cHZSc213ZVRIcENmTXRHLVNZZXVRcFFjSFdTdWx2TkE?oc=5"
+    },
     {
-      "region": "United States",
+      "region": "Asia & Pacific",
       "kind": "security",
       "title": "North Korea's Kim calls US Cuba strike 'barbaric' despite 'good feelings' for Trump",
       "summary": "",
@@ -218,15 +217,6 @@
       "source": "Reuters",
       "published": "2026-12-29T22:13:28+00:00",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5"
-    },
-    {
-      "region": "Europe",
-      "kind": "cyber",
-      "title": "Cyber attacks are a question of 'when, not if', expert warns",
-      "summary": "",
-      "source": "BBC",
-      "published": "2026-12-29T21:39:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Y1NyUk1ub2ltd2R6Q01IVFZpdzNabjVsNjlCQmdmR3NyRVI3ZWNIYVlxZGIyT3hHSVo3cHZSc213ZVRIcENmTXRHLVNZZXVRcFFjSFdTdWx2TkE?oc=5"
     },
     {
       "region": "United States",
@@ -400,5 +390,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-30T06:24:15.743566+00:00"
+  "attemptedAt": "2026-12-30T07:45:48.016332+00:00"
 }

@@ -1,63 +1,62 @@
 {
-  "generatedAt": "2026-12-29T20:41:09.762022+00:00",
+  "generatedAt": "2026-12-30T07:45:46.326872+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Robust Covert Communications in UAV Swarm-Assisted Heterogeneous IoT Networks",
-      "url": "http://arxiv.org/abs/2612.45292v1",
+      "title": "Tropical Cyclone Recurving Detection Using Deep Learning",
+      "url": "http://arxiv.org/abs/2612.46806v1",
       "source": "arXiv preprint",
-      "published": "2026-12-28T18:14:53+00:00",
+      "published": "2026-12-29T15:33:44+00:00",
       "authors": [
-        "Xiaohao Xia",
-        "Haitham H. Esmat",
-        "Beatriz Lorenzo",
-        "Dennis Goeckel",
-        "Fikadu Dagefu"
+        "Niladri B. Puhan",
+        "Hemant Kumar",
+        "P. S. Raghava Reddy",
+        "Sandeep Pattnaik",
+        "Smarth Bansal"
       ],
       "bullets": [
-        "Problem / context: Heterogeneous Internet of Things (IoT) networks assisted by unmanned aerial vehicles (UAVs) operate across diverse protocols (e.g., WiFi, LoRa, and Zigbee) to collect and offload data from distributed sensors.",
-        "Method: This paper develops a robust covert communication framework for UAV-swarm-assisted heterogeneous IoT networks.",
-        "Author-reported result: Simulation results demonstrate substantial gains over baselines, including up to a 20-fold reduction in system penalty, reduced AoRCI, and improved covert probability and robust connectivity under failures and collaborative multi-warden..."
+        "Problem / context: A shared ImageNet-pretrained ResNet50 backbone extracts features from image pairs separated by three hours.",
+        "Method: This study investigates a deep learning-based temporal anomaly detection framework for identifying tropical cyclone recurving events from cyclone-centred infrared satellite imagery.",
+        "Author-reported result: These results indicate the potential of satellite-based temporal anomaly analysis using deep learning for retrospective recurving localization."
       ],
-      "summary": "Heterogeneous Internet of Things (IoT) networks assisted by unmanned aerial vehicles (UAVs) operate across diverse protocols (e.g., WiFi, LoRa, and Zigbee) to collect and offload data from distributed sensors. Ensuring timely and covert communication and coordination in such environments is challenging due to stochastic traffic, UAV mobility, intermittent...",
+      "summary": "This study investigates a deep learning-based temporal anomaly detection framework for identifying tropical cyclone recurving events from cyclone-centred infrared satellite imagery. A shared ImageNet-pretrained ResNet50 backbone extracts features from image pairs separated by three hours. The extracted features are concatenated, projected into a...",
       "summaryType": "Extractive abstract highlights",
-      "score": 5
+      "score": 4
     },
     {
-      "title": "A Theory of Collective Communications",
-      "url": "http://arxiv.org/abs/2612.45381v1",
+      "title": "When Is Branching Structure Learnable? Detection and Assignment Thresholds from Sparse Longitudinal Data",
+      "url": "http://arxiv.org/abs/2612.47037v1",
       "source": "arXiv preprint",
-      "published": "2026-12-28T18:58:18+00:00",
+      "published": "2026-12-29T17:48:57+00:00",
       "authors": [
-        "Ryan Yang"
+        "Tawsik Jawad",
+        "Vikram Ravindra"
       ],
       "bullets": [
-        "Problem / context: Collectives are core primitives for constructing distributed systems such as distributed machine learning systems.",
-        "Method: In the design framework, we introduce merge-copy graphs on collective design to reach bandwidth optimality, and show that using only graph-theoretic spanning trees has systematic gaps.",
-        "Author-reported result: For example, we reduce the complexity of bandwidth-optimal AllGather generation algorithms from the state-of-the-art $O(N^8)$ to $O(Nm^{1+o(1)})$, where $N$ and $m$ are the number of nodes and edges in the network; for $N$ = 256 GPUs, we..."
+        "Problem / context: Many sequential processes share an early course and then split into distinct branches.",
+        "Method: We prove matching bounds for detection, an impossibility result and a spectral algorithm for assignment, and show that the impossibility results hold when progression time must be learned.",
+        "Author-reported result: We show that a matched-filter summary loses no information, so that the timing of observations matters only through a single per-unit exposure $R$, and the problem is governed by the signal-to-noise ratio $β^2=δ^2R/σ^2$, where $δ$ is the..."
       ],
-      "summary": "Collectives are core primitives for constructing distributed systems such as distributed machine learning systems. The importance of collectives has motivated a large number of studies, resulting in advances in both effective scheduling algorithms such as ring-based algorithms and high-performance implementation frameworks such as NCCL. In particular, the...",
+      "summary": "Many sequential processes share an early course and then split into distinct branches. Algorithms that learn such branching structure are widely used, but it is not known how much data they need, or when a learned split could have been told apart from a single unbranched course. We answer this in the setting where each observation's position along the...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     },
     {
-      "title": "Securing TEE-I/O Device Firmware through Lifecycle Conformance Checking",
-      "url": "http://arxiv.org/abs/2612.45368v1",
+      "title": "Neural Network Programming Across Architectures and Modalities",
+      "url": "http://arxiv.org/abs/2612.46933v1",
       "source": "arXiv preprint",
-      "published": "2026-12-28T18:54:32+00:00",
+      "published": "2026-12-29T16:51:08+00:00",
       "authors": [
-        "Abishek Thirunavukkarasu",
-        "Quinn Burke",
-        "Aruna Jayasena"
+        "Mohan Liu"
       ],
       "bullets": [
-        "Problem / context: TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle.",
-        "Method: Building on this, we develop a formal model of the TDISP lifecycle and a tool that drives request sequences through both the model and unmodified firmware.",
-        "Author-reported result: Applying it to three public open-source implementations, we show that splitting state and decisions can lead a device to accept requests the lifecycle forbids, so that a VM admits a device on false evidence (a false accept)."
+        "Problem / context: A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming.",
+        "Method: We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and...",
+        "Author-reported result: We also obtained promising results in audio, financial time series, and other domains."
       ],
-      "summary": "TEE-I/O admits PCIe devices, such as GPUs, into the trust boundary of a confidential virtual machine, and admission rests on device firmware correctly enforcing the TDISP lifecycle. The TDISP specification defines this lifecycle but not where in the firmware its state and decisions should reside. In this paper, we show how this ambiguity can, and in...",
+      "summary": "A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming. A general mechanism for people to understand, extract, and invoke these functions directly has long been lacking. We propose a method for programming neural networks that uses techniques including unsupervised concept...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     }

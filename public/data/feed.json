@@ -2,12 +2,6 @@
   "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
-      "day": "2026-12-22",
-      "run": 2,
-      "scheduledAt": "2026-12-23T01:00:00+00:00",
-      "completedAt": "2026-12-23T06:58:38.889710+00:00"
-    },
-    {
       "day": "2026-12-23",
       "run": 1,
       "scheduledAt": "2026-12-23T13:00:00+00:00",
@@ -84,24 +78,29 @@
       "run": 1,
       "scheduledAt": "2026-12-29T13:00:00+00:00",
       "completedAt": "2026-12-29T20:41:09.317914+00:00"
+    },
+    {
+      "day": "2026-12-29",
+      "run": 2,
+      "scheduledAt": "2026-12-30T01:00:00+00:00",
+      "completedAt": "2026-12-30T07:45:45.891693+00:00"
     }
   ],
-  "generatedAt": "2026-12-29T20:41:09.317914+00:00",
-  "collectionStartedAt": "2026-12-29T20:40:51.589445+00:00",
-  "latestArticleAt": "2026-12-29T20:36:45+00:00",
-  "successfulSources": 92,
+  "generatedAt": "2026-12-30T07:45:45.891693+00:00",
+  "collectionStartedAt": "2026-12-30T07:45:31.107942+00:00",
+  "latestArticleAt": "2026-12-30T05:18:45+00:00",
+  "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
+    "Google DeepMind",
     "PC Gamer",
-    "UKClimbing news",
-    "Battle of Brawn discovery",
-    "GTA VI discovery"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1363,
-  "clusteredStoryCount": 1237,
+  "rawArticleCount": 1372,
+  "clusteredStoryCount": 1249,
   "storyCount": 93,
   "groupedStories": 36,
-  "duplicatesConsolidated": 126,
+  "duplicatesConsolidated": 123,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -158,6 +157,122 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "source": "The Hacker News",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-30T05:18:45+00:00",
+      "priority": "critical",
+      "sources": [
+        {
+          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+          "source": "The Hacker News",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-30T05:18:45+00:00",
+          "priority": "critical"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
+      "url": "https://arxiv.org/abs/2612.45484",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.45484v1 Announce Type: new Abstract: With the rapid increase in sub-agents (tools, or skills), routing at scale becomes a critical bottleneck in building effective multi-agent…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-30T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
+          "url": "https://arxiv.org/abs/2612.45484",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.45484v1 Announce Type: new Abstract: With the rapid increase in sub-agents (tools, or skills), routing at scale becomes a critical bottleneck in building effective multi-agent…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-30T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+      "url": "https://arxiv.org/abs/2612.45506",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.45506v1 Announce Type: new Abstract: Reliable LLM judges are potential building blocks for the audit and update-release layers of evolving enterprise agents. We study whether…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-30T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+          "url": "https://arxiv.org/abs/2612.45506",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.45506v1 Announce Type: new Abstract: Reliable LLM judges are potential building blocks for the audit and update-release layers of evolving enterprise agents. We study whether…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-30T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation",
+      "url": "https://arxiv.org/abs/2612.45560",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.45560v1 Announce Type: new Abstract: Large language models (LLMs) have shown success in data analysis, but causal inference remains difficult to automate, because a correct…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-30T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation",
+          "url": "https://arxiv.org/abs/2612.45560",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.45560v1 Announce Type: new Abstract: Large language models (LLMs) have shown success in data analysis, but causal inference remains difficult to automate, because a correct…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-30T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "NASA Awards Program Analysis, Support Services Contract",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+      "source": "NASA",
+      "summary": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with…",
+      "category": "Space & Aviation",
+      "published": "2026-12-29T21:05:59+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA Awards Program Analysis, Support Services Contract",
+          "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+          "source": "NASA",
+          "summary": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with…",
+          "category": "Space & Aviation",
+          "published": "2026-12-29T21:05:59+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
     {
       "title": "PaperCut patches seven flaws exploited in zero-day attacks",
       "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
@@ -450,78 +565,6 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework",
-      "url": "https://arxiv.org/abs/2612.41563",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.41563v1 Announce Type: new Abstract: Background: Systematic literature screening is labor-intensive. Although large language models (LLMs) show potential for automating screening, ensemble strategies across multiple…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-29T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework",
-          "url": "https://arxiv.org/abs/2612.41563",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.41563v1 Announce Type: new Abstract: Background: Systematic literature screening is labor-intensive. Although large language models (LLMs) show potential for automating screening, ensemble strategies across multiple…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-29T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner's Guide to On-Device Inference Without a GPU",
-      "url": "https://arxiv.org/abs/2612.41603",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.41603v1 Announce Type: new Abstract: Mobile and embedded CPUs are now fast enough to run voice activity detection, speech recognition, speaker verification, and small language…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-29T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner's Guide to On-Device Inference Without a GPU",
-          "url": "https://arxiv.org/abs/2612.41603",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.41603v1 Announce Type: new Abstract: Mobile and embedded CPUs are now fast enough to run voice activity detection, speech recognition, speaker verification, and small language…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-29T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Curriculum Learning for Combinatorial Optimizations over Graphs Using K-spin Ising Model",
-      "url": "https://arxiv.org/abs/2612.41617",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.41617v1 Announce Type: new Abstract: Combinatorial optimization problems on graphs are frequently NP-hard, with the prevalence of numerous local optima posing a significant challenge to…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-29T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Curriculum Learning for Combinatorial Optimizations over Graphs Using K-spin Ising Model",
-          "url": "https://arxiv.org/abs/2612.41617",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.41617v1 Announce Type: new Abstract: Combinatorial optimization problems on graphs are frequently NP-hard, with the prevalence of numerous local optima posing a significant challenge to…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-29T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
       "title": "Agentic AI’s cybersecurity wake-up call for government",
       "url": "https://federalnewsnetwork.com/commentary/2026/12/agentic-ais-cybersecurity-wake-up-call-for-government/",
       "source": "Federal News Network",
@@ -692,28 +735,6 @@
           "category": "Space & Aviation",
           "published": "2026-12-28T14:22:49+00:00",
           "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "2026: The year of the James Webb Space Telescope's Little Red Dots",
-      "url": "https://www.space.com/astronomy/james-webb-space-telescope/2026-the-year-of-the-james-webb-space-telescopes-little-red-dots",
-      "source": "Space.com",
-      "summary": "Research and news surrounding the James Webb Space Telescope's Little Red Dots came in thick and fast over the last 12 months.",
-      "category": "Space & Aviation",
-      "published": "2026-12-28T11:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "2026: The year of the James Webb Space Telescope's Little Red Dots",
-          "url": "https://www.space.com/astronomy/james-webb-space-telescope/2026-the-year-of-the-james-webb-space-telescopes-little-red-dots",
-          "source": "Space.com",
-          "summary": "Research and news surrounding the James Webb Space Telescope's Little Red Dots came in thick and fast over the last 12 months.",
-          "category": "Space & Aviation",
-          "published": "2026-12-28T11:00:00+00:00",
-          "priority": "informational"
         }
       ],
       "sourceCount": 1,
@@ -2281,6 +2302,31 @@
       "editorialLane": "Aviation & safety"
     },
     {
+      "title": "Fate/Extra Record demo launches on PS5 today",
+      "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
+      "source": "PlayStation Blog",
+      "feedSource": "PlayStation Blog",
+      "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive…",
+      "category": "Entertainment",
+      "published": "2026-12-18T15:01:06+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Fate/Extra Record demo launches on PS5 today",
+          "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
+          "source": "PlayStation Blog",
+          "feedSource": "PlayStation Blog",
+          "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive…",
+          "category": "Entertainment",
+          "published": "2026-12-18T15:01:06+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "demo extra fate ps5 today"
+    },
+    {
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
       "source": "OpenAI",
@@ -2435,28 +2481,6 @@
       "editorialLane": "Threat intelligence"
     },
     {
-      "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
-      "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
-      "source": "The Hacker News",
-      "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-17T07:14:15+00:00",
-      "priority": "critical",
-      "sources": [
-        {
-          "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
-          "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
-          "source": "The Hacker News",
-          "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-17T07:14:15+00:00",
-          "priority": "critical"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
-    },
-    {
       "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
       "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
       "source": "Epic Games / Fortnite",
@@ -2588,31 +2612,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Inside Roblox Reality’s First Player Preview",
-      "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
-      "source": "Roblox",
-      "feedSource": "Gaming developer news",
-      "summary": "Roblox announced a limited U.S. player preview of its experimental technology for photorealistic visuals in live multiplayer experiences.",
-      "category": "Entertainment",
-      "published": "2026-12-16",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Inside Roblox Reality’s First Player Preview",
-          "url": "https://about.roblox.com/newsroom/2026/12/inside-roblox-realitys-first-player-preview",
-          "source": "Roblox",
-          "feedSource": "Gaming developer news",
-          "summary": "Roblox announced a limited U.S. player preview of its experimental technology for photorealistic visuals in live multiplayer experiences.",
-          "category": "Entertainment",
-          "published": "2026-12-16",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "roblox"
     },
     {
       "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",

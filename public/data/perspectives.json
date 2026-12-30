@@ -1,37 +1,6 @@
 {
   "byUrl": {
-    "http://arxiv.org/abs/2612.45368v1": [
-      {
-        "author": "Latent.Space",
-        "published": "2026-12-17T02:22:56+00:00",
-        "source": "Latent Space",
-        "subject": "AI hardware",
-        "subtitle": "",
-        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
-        "url": "https://latent.space/p/dyno/"
-      }
-    ],
-    "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d": [
-      {
-        "author": "Latent.Space",
-        "published": "2026-12-17T02:22:56+00:00",
-        "source": "Latent Space",
-        "subject": "AI hardware",
-        "subtitle": "",
-        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
-        "url": "https://latent.space/p/dyno/"
-      },
-      {
-        "author": "",
-        "published": "2026-12-09T00:00:00+00:00",
-        "source": "Jane Street Tech Blog",
-        "subject": "AI hardware",
-        "subtitle": "",
-        "title": "We're building a new ML compilers team at Jane Street, and we're hiring!",
-        "url": "https://blog.janestreet.com/ml-compilers-at-js/"
-      }
-    ],
-    "https://arxiv.org/abs/2612.41603": [
+    "https://arxiv.org/abs/2612.45560": [
       {
         "author": "Sven Sauleau",
         "published": "2026-12-11T14:00:00+00:00",
@@ -40,47 +9,29 @@
         "subtitle": "",
         "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
         "url": "https://blog.cloudflare.com/open-sourcing-infire/"
-      },
-      {
-        "author": "Latent.Space",
-        "published": "2026-12-17T02:22:56+00:00",
-        "source": "Latent Space",
-        "subject": "AI hardware",
-        "subtitle": "",
-        "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
-        "url": "https://latent.space/p/dyno/"
       }
     ],
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
         "author": "",
-        "published": "2026-12-24T00:32:02+00:00",
+        "published": "2026-12-23T02:11:00+00:00",
         "source": "CSO",
         "subject": "AI agents",
         "subtitle": "",
-        "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
-        "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
+        "title": "Your AI coding agent’s next skill could be a malware delivery system",
+        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
       },
       {
-        "author": "Latent.Space",
-        "published": "2026-12-15T21:51:03+00:00",
-        "source": "Latent Space",
+        "author": "App Economy Insights",
+        "published": "2026-12-15T13:02:36+00:00",
+        "source": "App Economy Insights",
         "subject": "AI agents",
-        "subtitle": "",
-        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-        "url": "https://latent.space/p/harbor/"
+        "subtitle": "How AI is rewriting the economics of enterprise software",
+        "title": "Who Pays for AI Agents?",
+        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
       }
     ],
     "https://federalnewsnetwork.com/commentary/2026/12/agentic-ais-cybersecurity-wake-up-call-for-government/": [
-      {
-        "author": "Anna Dovbysh",
-        "published": "2026-12-29T16:05:46+00:00",
-        "source": "Security Boulevard",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "What the AWS Credential Daemon Means for AI Agent Secrets",
-        "url": "https://securityboulevard.com/2026/12/what-the-aws-credential-daemon-means-for-ai-agent-secrets/"
-      },
       {
         "author": "Caroline De Cock",
         "published": "2026-12-28T21:10:31+00:00",
@@ -89,6 +40,15 @@
         "subtitle": "",
         "title": "Who Let The Dogs Out? Why Every AI Agent Needs Someone To Answer For It",
         "url": "https://www.techdirt.com/2026/12/28/who-let-the-dogs-out-why-every-ai-agent-needs-someone-to-answer-for-it/"
+      },
+      {
+        "author": "",
+        "published": "2026-12-24T00:32:02+00:00",
+        "source": "CSO",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
+        "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
@@ -144,13 +104,13 @@
         "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
       },
       {
-        "author": "",
-        "published": "2026-12-18T13:00:00+00:00",
-        "source": "Infosecurity Magazine Opinion",
+        "author": "Kristina Beek",
+        "published": "2026-12-30T02:00:00+00:00",
+        "source": "Dark Reading",
         "subject": "AI oversight",
-        "subtitle": "Passing a regulatory audit confirms legal baseline compliance, but long-term enterprise resilience depends on active data governance",
-        "title": "AI Governance: Why Regulatory Compliance isn’t Enough to Protect Your Enterprise",
-        "url": "https://www.infosecurity-magazine.com/opinions/ai-governance-compliance-isnt/"
+        "subtitle": "",
+        "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
+        "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
       }
     ],
     "https://openai.com/index/introducing-gpt-6-2-cyber": [
@@ -354,17 +314,6 @@
         "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
       }
     ],
-    "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/": [
-      {
-        "author": "Austin Lyons",
-        "published": "2026-12-15T23:33:44+00:00",
-        "source": "Chipstrat",
-        "subject": "Nvidia",
-        "subtitle": "How much of Nvidia's run came from industry tailwinds, and why those tailwinds are fading",
-        "title": "Peak Nvidia?",
-        "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
-      }
-    ],
     "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026": [
       {
         "author": "Justin Davenport",
@@ -388,12 +337,12 @@
     "https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today": [
       {
         "author": "Marcia Smith",
-        "published": "2026-12-22T23:20:54+00:00",
+        "published": "2026-12-29T23:04:41+00:00",
         "source": "SpacePolicyOnline",
         "subject": "International Space Station",
         "subtitle": "",
-        "title": "Sudden ISS Cooling Loop Failure Prompts At Least Two EVAs This Week",
-        "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/"
+        "title": "ISS Cooling Loop B Back in Operation",
+        "url": "https://spacepolicyonline.com/news/iss-cooling-loop-b-back-in-operation/"
       },
       {
         "author": "Justin Davenport",
@@ -407,15 +356,6 @@
     ],
     "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026": [
       {
-        "author": "Alan Boyle",
-        "published": "2026-12-22T21:30:00+00:00",
-        "source": "Universe Today",
-        "subject": "SpaceX",
-        "subtitle": "",
-        "title": "SpaceX Completes Starship Double Catch for the First Time, Ushering In Full Rocket Reusability",
-        "url": "https://www.universetoday.com/articles/spacex-completes-starship-double-catch-for-the-first-time-ushering-in-full-rocket-reusability"
-      },
-      {
         "author": "Douglas Gorman",
         "published": "2026-12-22T19:58:01+00:00",
         "source": "Payload",
@@ -423,6 +363,15 @@
         "subtitle": "",
         "title": "SpaceX Starship’s First Double Catch Marks Start of Full Reusability",
         "url": "https://payloadspace.com/spacex-starships-first-double-catch-marks-start-of-full-reusability/"
+      },
+      {
+        "author": "Stephen Clark",
+        "published": "2026-12-22T03:49:39+00:00",
+        "source": "Ars Technica Space",
+        "subject": "SpaceX",
+        "subtitle": "\"This vehicle, it’s operational, and it’s time to really start to scale.\"",
+        "title": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
+        "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/"
       }
     ]
   }

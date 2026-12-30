@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-29",
-  "updated": "2026-12-29T13:41:19.940507-07:00",
-  "checked": 64,
+  "date": "2026-12-30",
+  "updated": "2026-12-30T00:46:00.711609-07:00",
+  "checked": 65,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -26,7 +26,7 @@
       "source": "Employer careers \u00b7 CityROCK",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 75,
       "profileScore": 75,
@@ -339,7 +339,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 96,
       "profileScore": 105,
@@ -430,7 +430,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-15",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 96,
       "profileScore": 105,
@@ -626,7 +626,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-14",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 96,
       "profileScore": 99,
@@ -713,7 +713,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-14",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 4,
       "score": 96,
       "profileScore": 105,
@@ -911,7 +911,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 93,
       "profileScore": 93,
@@ -976,7 +976,7 @@
       "source": "Employer careers \u00b7 public job posting",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 88,
       "profileScore": 88,
@@ -1616,7 +1616,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 71,
       "profileScore": 71,
@@ -1765,7 +1765,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 72,
       "profileScore": 72,
@@ -1835,7 +1835,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-14",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 75,
       "profileScore": 75,
@@ -1866,44 +1866,6 @@
       ],
       "pathway": "Adjacent pathway",
       "applicationFocus": "Lead with Windows/Linux, troubleshooting, security configuration and scripting.",
-      "payReference": null
-    },
-    {
-      "title": "Route Setter",
-      "company": "G1 Climbing + Fitness",
-      "state": "DEN",
-      "location": "Broomfield, CO",
-      "url": "https://climbingbusinessjournal.com/job/route-setter-15/",
-      "about": "Commercial setting in both rope and bouldering areas, with forerunning and competition event support.",
-      "track": "Climbing industry",
-      "source": "Climbing Business Journal \u00b7 individual posting",
-      "checked": "2026-12-17",
-      "salary": "$24.50/hour",
-      "workplace": "On-site",
-      "experience": [
-        "1+ year commercial setting"
-      ],
-      "deadline": "2026-12-29",
-      "requirements": [
-        "Commercial setting experience",
-        "Forerun around V5 and 5.12",
-        "Roped and bouldering setting"
-      ],
-      "requiredYears": 1,
-      "score": 88,
-      "fitBand": "watch",
-      "fitCautions": [],
-      "matchedSkills": [],
-      "states": [
-        "DEN"
-      ],
-      "skills": [],
-      "profileScore": 88,
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Industry watch",
-      "applicationFocus": "",
       "payReference": null
     },
     {
@@ -2062,7 +2024,7 @@
       "source": "Climbing jobs \u00b7 Climbing Business Journal",
       "posted": "2026-12-28",
       "deadline": "2027-01-30",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 60,
       "profileScore": 60,
@@ -2162,7 +2124,7 @@
       "source": "Climbing jobs \u00b7 Climbing Business Journal",
       "posted": "2026-12-21",
       "deadline": "2027-01-12",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 80,
       "profileScore": 80,
@@ -2343,7 +2305,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 90,
       "profileScore": 90,
@@ -2624,7 +2586,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 82,
       "profileScore": 82,
@@ -2685,7 +2647,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-08",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 91,
       "profileScore": 91,
@@ -2754,7 +2716,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 1,
       "score": 87,
       "profileScore": 87,
@@ -2820,7 +2782,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-10-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 85,
       "profileScore": 85,
@@ -2891,7 +2853,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-10-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 75,
       "profileScore": 75,
@@ -3042,7 +3004,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-29",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 82,
       "profileScore": 82,
@@ -3125,7 +3087,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 82,
       "profileScore": 82,
@@ -3201,7 +3163,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 80,
       "profileScore": 80,
@@ -3272,7 +3234,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 80,
       "profileScore": 80,
@@ -3353,7 +3315,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-10-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 86,
       "profileScore": 86,
@@ -3424,7 +3386,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 70,
       "profileScore": 70,
@@ -3490,7 +3452,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 1,
       "score": 66,
       "profileScore": 66,
@@ -3702,7 +3664,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2025-02-27",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 80,
       "profileScore": 80,
@@ -3820,7 +3782,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2026-10-20",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 84,
       "profileScore": 84,
@@ -3933,7 +3895,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2026-10-29",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 81,
       "profileScore": 81,
@@ -3999,7 +3961,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2026-08-25",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 83,
       "profileScore": 83,
@@ -4065,7 +4027,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 80,
       "profileScore": 80,
@@ -4236,7 +4198,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2026-10-28",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 73,
       "profileScore": 73,
@@ -4299,7 +4261,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 70,
       "profileScore": 70,
@@ -4488,7 +4450,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 96,
       "profileScore": 105,
@@ -4678,7 +4640,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 1,
       "score": 76,
       "profileScore": 76,
@@ -4793,7 +4755,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 77,
       "profileScore": 77,
@@ -4927,7 +4889,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 3,
       "score": 69,
       "profileScore": 69,
@@ -4985,7 +4947,7 @@
       "source": "Climbing jobs \u00b7 Climbing Business Journal",
       "posted": "2026-11-20",
       "deadline": "2026-12-31",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 83,
       "profileScore": 83,
@@ -5022,7 +4984,7 @@
       "source": "Climbing jobs \u00b7 Climbing Business Journal",
       "posted": "2026-12-09",
       "deadline": "2027-01-05",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 60,
       "profileScore": 60,
@@ -5124,7 +5086,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 91,
       "profileScore": 91,
@@ -5190,7 +5152,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 91,
       "profileScore": 91,
@@ -5327,7 +5289,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 1,
       "score": 90,
       "profileScore": 90,
@@ -5384,7 +5346,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 96,
       "profileScore": 105,
@@ -5456,7 +5418,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 96,
       "profileScore": 96,
@@ -5529,7 +5491,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 3,
       "score": 90,
       "profileScore": 90,
@@ -5596,7 +5558,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-11",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 81,
       "profileScore": 81,
@@ -5652,7 +5614,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2025-10-06",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 68,
       "profileScore": 68,
@@ -5709,7 +5671,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 3,
       "score": 94,
       "profileScore": 94,
@@ -5776,7 +5738,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 83,
       "profileScore": 83,
@@ -5854,7 +5816,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 3,
       "score": 80,
       "profileScore": 80,
@@ -5920,7 +5882,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 78,
       "profileScore": 78,
@@ -6156,7 +6118,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-15",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 92,
       "profileScore": 92,
@@ -6232,7 +6194,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 79,
       "profileScore": 79,
@@ -6311,7 +6273,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 79,
       "profileScore": 79,
@@ -6382,7 +6344,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 77,
       "profileScore": 77,
@@ -6448,7 +6410,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-18",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": null,
       "score": 70,
       "profileScore": 70,
@@ -6519,7 +6481,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 66,
       "profileScore": 66,
@@ -6588,7 +6550,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-21",
       "deadline": "",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "requiredYears": 1,
       "score": 75,
       "profileScore": 75,
@@ -6620,111 +6582,111 @@
   ],
   "discoveryHistory": {
     "cityrock|climbcityrock.com/about-us": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "saic|jobs.saic.com/jobs/18563338-configuration-analyst": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "nexone|nexone.applicantpro.com/jobs/4301674.html": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "saic|clearedcolorado.com/jobs/technical-writer-8": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "caci|caci.wd1.myworkdayjobs.com/External/job/Colorado-Springs-CO-US/Junior-Cyber-Security-Engineer_336420": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/c4594ce4-fe1c-44ab-b39f-768125af3b3c": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4735774006": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4735765006": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "systemssecurityengineeringgroup|www.indeed.com/viewjob?jk=6dc1414e51332f18": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "northropgrumman|clearedcolorado.com/jobs/cyber-incident-analyst-responder-regional-cnda-26-518-aht": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4688933006": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "boeing|jobs.boeing.com/job/colorado-springs/associate-systems-engineer/185/92218285584": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "i2xtechnologies|careers-i2xisys.icims.com/jobs/16350/test-engineer/job?in_iframe=1": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trace3|greenhouse:8304291": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "l3harris|jobs.l3harris.com/job/Colorado-Springs-Associate%2C-Systems-Engineering-%28Colorado-Springs%2C-CO%29-CO-80916/1380241100": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "i2xtechnologies|careers-i2xisys.icims.com/jobs/16349/systems-engineer/job?in_iframe=1": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "saic|clearedcolorado.com/jobs/systems-engineer-associate-4": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "leidos|leidos.wd5.myworkdayjobs.com/External/job/Colorado-Springs-CO/Voice-and-Hardware-Systems-Engineer---TS-SCI-with-Poly_R-00193132": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "gdit|gdit.wd5.myworkdayjobs.com/External_Career_Site/job/USA-MD-Annapolis-Junction/Infoblox-Systems-Engineer---TS-SCI-with-Polygraph_RQ234412-1": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "kbr|kbr.wd5.myworkdayjobs.com/KBR_Careers/job/Colorado-Springs-Colorado/Spacecraft-and-Ground-Systems-Integrations-Engineer_R2125738": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "parsons|parsons.wd5.myworkdayjobs.com/Search/job/US---CO-Colorado-Springs/Systems-Engineer_R189677": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "boeing|boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Colorado-Springs-CO/Software-Engineer--Associate-or-Experienced-_JR2026523054-1": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "parsons|parsons.wd5.myworkdayjobs.com/Search/job/US---CO-Colorado-Springs/Software-Engineer--Junior---TS-SCI_R189570": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "anduril|greenhouse:5162263007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4736930006": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4688930006": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trace3|greenhouse:8155504": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "g1climbingfitness|climbingbusinessjournal.com/job/route-setter-15": {
@@ -6732,83 +6694,83 @@
       "newSince": ""
     },
     "bergrippenindoorclimbingcrag|climbingbusinessjournal.com/job/route-setter-professional": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "movementgyms|climbingbusinessjournal.com/job/competition-team-coach-movement-englewood": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "thespot|climbingbusinessjournal.com/job/speed-team-coach": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "thespot|climbingbusinessjournal.com/job/team-coach-3": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "thespot|climbingbusinessjournal.com/job/youth-programs-supervisor": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "eldoradoclimbing|climbingbusinessjournal.com/job/project-manager": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "climbingcollective|climbingbusinessjournal.com/job/customer-service-manager": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "sierraspace|sierraspace.wd1.myworkdayjobs.com/Sierra_Space_External_Career_Site/job/Louisville-CO/Cybersecurity-Engineer-II--Clearance-Required-_R26179-2": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5322304007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "deloitte|rolesweep.com/jobs/c337943eac7c54d63940acb31acbff82-cyber-pki-post-quantum-cryptography-analyst": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "nationaljewishhealth|www.indeed.com/viewjob?jk=46fd4e9fe68d20d2": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "datatheorem|www.indeed.com/viewjob?jk=5e8e502984509c3a": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5036658007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5144935007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "anduril|greenhouse:5262340007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "grvty|greenhouse:4540683009": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "grvty|greenhouse:4401868009": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "grvty|greenhouse:4401877009": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "northropgrumman|ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Colorado-Boulder/Algorithms-Software-Engineer---Level-2-or-3----AHT-_R10255362": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "rocketlab|greenhouse:8238774003": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "anduril|greenhouse:5335070007": {
@@ -6816,224 +6778,224 @@
       "newSince": ""
     },
     "trueanomaly|greenhouse:5221555007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/c34b424e-caf2-455a-b104-ae1096ccca29": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5271710007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5252967007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "grvty|greenhouse:4401839009": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "seattleboulderingproject|recruiting.paylocity.com/Recruiting/Jobs/Details/4692858": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "boeing|jobs.boeing.com/en/job/tukwila/product-data-configuration-management-specialist-engineering/185/104487687200": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "deloitte|www.indeed.com/viewjob?jk=c3bbd27278065efa": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "openai|jobs.ashbyhq.com/openai/1e110226-448a-4c0b-b0e4-d0f5df579fbf": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "boeing|jobs.boeing.com/en/job/tukwila/p8-mission-systems-production-support-integration-and-test-engineer-associate-experienced-or-senior/185/104366587760": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "shieldai|jobs.ashbyhq.com/shield/18739cc7-0b88-462b-baf4-6f282aecccae": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "shieldai|jobs.ashbyhq.com/shield/a8dc283d-389c-47b8-845b-32aef162fbfb": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "leidos|careers.leidos.com/jobs/18273219-systems-engineer": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "shieldai|jobs.ashbyhq.com/shield/f4f24ca8-3345-4078-bdfb-f4da4dbd30cc": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "northropgrumman|ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Florida-Orlando/Software-Engineer_R10262581-1": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "shieldai|jobs.ashbyhq.com/shield/fe8d16f9-53a0-49f9-9014-73f0c93253e4": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/a2e9ab0f-4dd1-4744-92b9-edc7ae393c58": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Launch-Communications-IT-Support-Analyst-II_R73236": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "cccintelligentsolutions|notify.careers/postings/54f3421c-e6f9-479c-be37-62922885cf5e": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/f8784fe4-9112-46a3-8fa7-24cd7abb0528": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/Security-Operations-Center--SOC--Analyst-I--Night-Shift-_R69918": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/e500bcf3-19d8-4d3c-b340-4d76e4a55b40": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Entry-level-software-engineer_R70668": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/Unix---Linux-Systems-Administrator_R70943": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/a8a0c5c0-987f-4534-a158-cd2fc1b615cf": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "sessionclimbing|climbingbusinessjournal.com/job/head-routesetter-18": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "experientialsystemsinc|climbingbusinessjournal.com/job/traveling-challenge-course-climbing-wall-installer": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "teachingstrategies|teaching-strategies.pinpointhq.com/en/postings/13d9a498-c385-4b05-aa80-0d51b608d452": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:3798310": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trilogyfederal|jobs.lever.co/TrilogyFederal/c41bc865-e114-4a65-9ab4-9aa59c2b0a24": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "amentum|www.amentumcareers.com/jobs/cybersecurity-analyst-remote-united-states-eedeb109-defc-4d56-bad5-7719d91645ce": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/980a21b0-8d21-44c6-bc61-c6016e460c39": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "truezerotechnologies|jobs.lever.co/truezerotech/841ec498-68a0-42ac-95e6-abbd5e418b01": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:2925180": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/74c89386-a4d2-4a09-ae10-d2537a31e054": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "anduril|greenhouse:5298282007": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:4717512": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "alphasense|greenhouse:8983429002": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "truezerotechnologies|jobs.lever.co/truezerotech/11d5fb81-462f-4ff8-8281-5e300755270d": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "openai|jobs.ashbyhq.com/openai/f51f750f-a737-4441-8f96-30133a2a8049": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:4581200": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "caci|caci.wd1.myworkdayjobs.com/External/job/Remote-Any-State/Quality-Assurance-Representative-Port-Engineer_336521": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/IT-Business-System-Analyst--US-REMOTE-_R69685": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "cscgenerationonekingslane|jobs.lever.co/cscgeneration-2/61ba3ce6-b92b-45b4-932d-0c66e5e19185": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:2804965": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "trilogyfederal|jobs.lever.co/TrilogyFederal/47d2b901-b9f3-4fb8-989c-21ded1bb862d": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:5146620": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:6707669": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:8456286": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "canonical|greenhouse:6707824": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "tenable|greenhouse:5455233008": {
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "newSince": ""
     },
     "anduril|greenhouse:5335050007": {
       "newSince": "2026-12-28",
-      "lastSeen": "2026-12-29"
+      "lastSeen": "2026-12-30"
     }
   }
 }
