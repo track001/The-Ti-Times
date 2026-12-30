@@ -6,9 +6,9 @@
 
 ## Why I Built This
 
-I started The Ti Times as a personal newsfeed for the things I look up throughout the day. I wanted somewhere to follow cybersecurity, computer science, climbing, and the world around me without having to depend on social media to find out what happened. I also wanted to keep the things I learn, the tools I use, and the articles I want to come back to in one place.
+I made The Ti Times because I have a fairly eclectic set of bookmarks, and there are so many things I like to look up in a day. I wanted to have my news, climbing plans, study material, and little everyday tools all in one place. I also wanted to be able to keep up with what's happening in the world without finding out about everything through social media first.
 
-A lot of my work as an engineer and coach involves taking something complicated and making it easier for the next person to understand. I wanted the newspaper to reflect that, too. You can read a quick briefing, look into a story a little further, or sit down with an exercise and work through it yourself.
+One of my favorite parts of engineering and coaching is getting to explain something I've learned to someone else. I tried to bring a bit of that into the newspaper. You can skim the news with your coffee or spend a good portion of the evening learning something new. There are plenty of little things to discover along the way.
 
 ## What's in My Newspaper?
 
@@ -16,7 +16,7 @@ A lot of my work as an engineer and coach involves taking something complicated 
 | --- | --- |
 | Cyber & Tech, AI, and DoD Space & Cyber | Follow public advisories, major developments, research, and defense-related reporting. |
 | Space & Aviation, Weather, and Flight Tracker | Follow FAA notices, forecasts, world clocks, and flight information. Private trip records and documents require their own access. |
-| Climbing | Follow competition calendars and results, outdoor ascents, local gyms, and industry news. |
+| Climbing | Follow competitions, outdoor ascents, local gyms, industry news, and crag forecasts to plan my next session. |
 | Learning and Systems Engineering | Practice networking, cybersecurity, computer science, quantum computing, finance, and systems thinking through small exercises, simulations, and study resources. |
 | Career | Explore work in cyber, technical writing, software, systems/test engineering, and climbing, with regional and specialty filters. |
 | Church | Revisit sermons, the daily NIV verse, Christian history, and study notes. |
@@ -25,7 +25,27 @@ A lot of my work as an engineer and coach involves taking something complicated 
 | Daily Games, Piano, and Whiteboard | Take a puzzle break, practice music, or work something out by hand. |
 | Restaurants and Streaming | Find a place to eat, plan a meal, revisit shared recipes, and find something to watch. |
 
-The atmosphere controls include artwork and weather effects; the companion meadow lives in Weather rather than on the Feed. The private workspace also has owner-restricted certification reminders and study resources. Those personal sections are not part of the public feed.
+## Some of My Favorite Little Details
+
+### The Maltese Puppy Meadow
+
+I made a little animated meadow in **Weather** with a white Maltese puppy, an apricot puppy, and Howie. The scene follows the selected city's weather and time of day, so it looks different depending on when you visit. The puppies can play with their squishy duck, watch the fish and ducks, skate on the frozen pond, build a snowman, share their favorite snacks, or take a nap together. You can even give Howie a treat. It's a small part of the newspaper that I really enjoy coming back to, especially when it's snowing outside.
+
+You can hide the meadow whenever you want to focus on the forecasts. I've also included favorite artwork as wallpapers, twinkling stars, shooting stars, and snowfall in the newspaper's appearance settings.
+
+### A Little More Than a Newspaper
+
+I like using these projects to make personalized experiences, too. In the [companion newspaper I made for Cameron](https://github.com/track001/The-Solafliy-Times), I built an illustrated newspaper tour and a separate Christmas 2026 slideshow, with animated puppies and little scenes to unwrap. The tour is replayable, and the personal slideshow is reserved for the accounts it was made for.
+
+Here in The Ti Times, the Technical Overview also has step-by-step visual walkthroughs. I wanted someone who is curious about software to be able to follow what happens when they save a story or sign in, even if they've never worked with a database before.
+
+### Finding a Good Day to Climb Outside
+
+This is one of my favorite practical additions. Open **Weather, then Climbing** to compare crags in Colorado, Texas, New Mexico, Washington, California, and Utah rather than guessing from the nearest city's forecast. I included rock types, typical climbing seasons, temperature, humidity, dew point spread, wind gusts, recent precipitation, and promising daylight windows over the next 72 hours. There are also guidebook and access links, plus a private map list for saved climbing spots.
+
+I wanted it to help answer the question, "Where should we go climbing this weekend?" Granite and sandstone don't dry the same way, so the forecasts account for recent wetting and flag areas where access needs to be checked. These are planning suggestions, not a determination that the rock is safe or an area is open. Always check conditions and closures before heading out.
+
+The private workspace also has account-restricted certification reminders and study resources, separate from the public feed.
 
 ## Reading the Newspaper
 
@@ -37,7 +57,7 @@ The atmosphere controls include artwork and weather effects; the companion meado
 
 ## My Desk
 
-I wanted the newspaper to be useful beyond the morning read. My Desk is a place to return to the things you saved, keep track of applications and learning, and open everyday tools.
+I tend to find things I want to come back to throughout the day. My Desk is where I keep them, whether it's an interesting article, a job to look into later, or something I want to practice.
 
 - Save stories, job opportunities, and study material, organize sections, and search saved items.
 - Connect Google Calendar or Tasks if you want them in the same workspace. Sign-in alone does not grant access to either service.
@@ -47,7 +67,7 @@ I wanted the newspaper to be useful beyond the morning read. My Desk is a place 
 
 ### Recipes Together
 
-Look through saved recipes by ingredient, date added, or time. Select the ingredients you need and send them to the shared grocery list. The list checks for matching entries to avoid adding the same ingredient twice.
+I love having our recipes somewhere I can find them again without scrolling through a dozen open tabs. Look through them by ingredient, date added, or time, then send the ingredients you need straight to the shared grocery list. Matching entries are checked so we don't end up with the same thing twice.
 
 Choose **Open Printer Friendly** to read the saved recipe in a simple, in-newspaper view. When a private PDF archive is available, **Open PDF in New Tab** opens that copy through the browser's PDF viewer. The archive is requested from Supabase only for an authorized account and is not a public repository asset. Publisher print links remain available where recognized; a publisher's framing restrictions are respected. Missing PDF copies do not prevent you from reading the saved recipe.
 
