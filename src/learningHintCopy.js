@@ -27,11 +27,11 @@ const common = [
  [/^quantitative finance labs & career pathways$/, 'Explore how engineering skills connect to trading technology, including hardware, latency, and quantitative modeling.'],
  [/^edition sources & update history$|^sources & edition freshness$/, 'Inspect when the edition was collected and which sources contributed, so older reporting is not mistaken for a new development.'],
 
- [/^why it matters\b/, 'See who is affected and what could change. Follow the source links to distinguish what was reported from the broader context.'],
+ [/^why it matters\b/, 'See who is affected and what could change. Follow the source links to distinguish reported facts from broader context.'],
  [/^think it through\b/, 'Try answering a question about the story before reading the explanation. What evidence would change your mind?'],
  [/^reveal (?:a )?possible answer$|^see one answer$/, 'Compare your reasoning with an example. If you reached a different answer, look at why rather than simply marking yourself wrong.'],
  [/^plain.language terms\b/, 'Look up an unfamiliar term without leaving the article.'],
- [/^learning sections(?:\b| ·)/, 'Show context, a practice question, and useful terms for this article only. Other articles stay as they were.'],
+ [/^learning sections(?:\b| ·)/, 'Show context, a practice question, and useful terms for this article only. Your default for other articles stays the same.'],
  [/^show learning sections by default$/, 'Choose whether optional learning aids start visible on every article. You can still reveal them on one article independently.'],
  [/^follow the story\b|^how we got here\b|^story timeline\b/, 'Read earlier developments in publication order to understand what changed, what is disputed, and why this update matters now.'],
  [/^additional coverage\b|^\d+ articles covering this story/, 'Compare reporting on the same event. Different sources may provide new facts or perspectives; repeated reports are not necessarily independent confirmation.'],
