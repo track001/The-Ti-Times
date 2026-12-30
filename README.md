@@ -2,73 +2,153 @@
 
 **Your world, before the world gets loud.**
 
+[Read the Newspaper](https://track001.github.io/The-Ti-Times/) · [GitHub Actions](https://github.com/track001/The-Ti-Times/actions) · [The Solafliy Times](https://track001.github.io/The-Solafliy-Times/)
+
 ## Why I Built This
 
-I started this newspaper because I wanted one place to keep up with the things I care about, save what I want to revisit, and learn something new every day. I also wanted the tools I use regularly to be easy to find without opening a dozen different tabs.
+I started The Ti Times as a personal newsfeed for the things I look up throughout the day. I wanted somewhere to follow cybersecurity, computer science, climbing, and the world around me without having to depend on social media to find out what happened. I also wanted to keep the things I learn, the tools I use, and the articles I want to come back to in one place.
 
-## Architecture and Features
+A lot of my work as an engineer and coach involves taking something complicated and making it easier for the next person to understand. I wanted the newspaper to reflect that, too. You can read a quick briefing, look into a story a little further, or sit down with an exercise and work through it yourself.
 
-- Ti Times: cyber and DoD space/cyber awareness, AI and space/aviation, climbing, entertainment, finance, daily systems engineering and Security+ learning, art history, NIV daily verse, ADHD resources, recipes, recharge check-ins, and career rankings by location or specialty (including remote).
-- Appearance: Monet artwork, shooting stars, snowfall, lamppost, and grazing sheep.
-- Signed-in collections: saved articles, job URLs, artwork, verse notes, Substack, recipes, learning progress, drawings, and private desk records.
+## What's in My Newspaper?
 
-Both newspapers offer Current Events with at most three distinct reports, a US policy slot when available, and calm Why it matters context. Flight Tracker supports selected trips and flights, route visualization, official status information, international travel checklists, and a copyable flight summary. The whiteboard has adjustable drawing tools and a private dated gallery. A collapsible shared grocery panel links to Google Keep and shows a dated, read-only snapshot.
-
-| Component | Implementation |
+| Section | What I Use It For |
 | --- | --- |
-| Interface | React, Vite, CSS, Lucide icons |
-| Public content | Python collection, RSS, public APIs, JSON |
-| Automation | GitHub Actions, twice daily at 01:00 and 13:00 UTC |
-| Hosting | GitHub Pages over HTTPS |
-| Identity | Supabase Auth and Google OAuth |
-| Session | Tab-scoped session storage, automatic Supabase renewal |
-| Account data | PostgreSQL, PostgREST, row-level ownership policies |
-| Personal workspace | Optional Calendar read, Tasks, and read-only travel Docs access |
-| Flight services | Authenticated Supabase Edge Functions, public flight/airport sources |
-| Whiteboard | Canvas and owner-scoped gallery records |
+| Cyber & Tech, AI, and DoD Space & Cyber | Follow public advisories, major developments, research, and defense-related reporting. |
+| Space & Aviation, Weather, and Flight Tracker | Follow FAA notices, forecasts, world clocks, and flight information. Private trip records and documents require their own access. |
+| Climbing | Follow competition calendars and results, outdoor ascents, local gyms, and industry news. |
+| Learning and Systems Engineering | Practice networking, cybersecurity, computer science, quantum computing, finance, and systems thinking through small exercises, simulations, and study resources. |
+| Career | Explore work in cyber, technical writing, software, systems/test engineering, and climbing, with regional and specialty filters. |
+| Church | Revisit sermons, the daily NIV verse, Christian history, and study notes. |
+| Wellbeing | Find resources on attention and everyday routines, and use the private journal and check-in tools when signed in. |
+| Art Gallery and Entertainment | Discover artwork, films, games, and comics; save favorite art and use supported artwork as wallpaper. |
+| Daily Games, Piano, and Whiteboard | Take a puzzle break, practice music, or work something out by hand. |
+| Restaurants and Streaming | Find a place to eat, plan a meal, revisit shared recipes, and find something to watch. |
 
-## Account privacy
+The atmosphere controls include artwork and weather effects; the companion meadow lives in Weather rather than on the Feed. The private workspace also has owner-restricted certification reminders and study resources. Those personal sections are not part of the public feed.
 
-See the [privacy notice](public/privacy.html) and [security notes](SECURITY.md). Password Bank opens Bitwarden in a separate tab. It does not sync vault contents. Recipes Together, meal plans, and shared groceries are visible to the authorized pair. Pantry checks are temporary.
+## Reading the Newspaper
 
-Anyone can read the public newspaper without signing in. Google confirms who you are, but connecting Calendar or Tasks is a separate choice. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. The approved-account gate and row ownership policies restrict private desk access. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
+- **Feed:** Start with the daily briefing rather than scrolling through every subject. A compact Current Events panel brings recent, consequential developments to the front when they qualify. Expand the other priority stories, or visit the complete section for more coverage.
+- **Follow a story:** Look at publication dates, earlier developments, and related sources to understand how a story changed over time. Original links stay with the reporting. Older background is not presented as a new event.
+- **Learning as you read:** Why It Matters, Think It Through, and Plain-Language Terms are off by default. Open them for a single article or change the default. The idea is to offer more depth when you want it, without making every headline into an assignment.
+- **Reading history:** Mark a story as read or not interested to clear it from the regular feed. Show read and dismissed items to revisit or restore them. Signed-in choices are saved to the account, while guest choices stay in the browser. Saving a story is a separate action.
+- **Appearance:** Choose which tabs you want close at hand, and adjust desktop reading density to 80%, 85%, 90%, or 100%. The default is 85%. Density stays in the browser, with mobile layouts and interactive controls retaining their normal sizing. Appearance choices are separate from account data.
 
-## Build and maintenance
+## My Desk
 
-Run `npm install`, `npm run build`, and the repository's Node and Python tests. See GitHub Actions for collection and deployment status. Public data is dated and may be retained when upstream sources are unavailable. The Technical Overview explains how the system works and where its privacy boundaries are. It is not a live status page. Real Google sign-in and third-party permissions still need their own account tests.
+I wanted the newspaper to be useful beyond the morning read. My Desk is a place to return to the things you saved, keep track of applications and learning, and open everyday tools.
 
-### Career sources and priority lists
+- Save stories, job opportunities, and study material, organize sections, and search saved items.
+- Connect Google Calendar or Tasks if you want them in the same workspace. Sign-in alone does not grant access to either service.
+- Keep personal notes and permitted shared collections separate. Shared recipes, meal planning, groceries, and competition watch items use explicit household permissions.
+- In the private recommendations inbox, approved partners can send an article or job link with a note. The recipient can save it to My Desk or archive it without cluttering the regular briefing.
+- Open the whiteboard, piano practice tools, and daily puzzle shelf. Publisher-hosted games open at their original sites, and the newspaper tracks completion rather than hosting copies of those games.
 
-Career displays up to ten individual postings independently for each geography (Colorado Springs, Denver Metro, Seattle/Bellevue, Chicago Metro, remote US), or for each specialty using **By specialty**. The collector maintains separate specialty pools per geography, ranks practical fit before stretch roles, and retains posting deadlines and original sources. Technical documentation and cyber assurance are direct-experience pathways; systems/test and junior front-end development are distinct transition pathways. Portfolio skills are not counted as professional software development tenure. Missing pay is shown only with an explicitly labeled occupational wage reference when one applies. The briefing selects local roles at distinct employers when possible. It does not pad ranked lists with job-search URLs.
+### Recipes Together
 
-The collection includes public employer ATS boards (Greenhouse, Lever, Ashby, Workday), direct employer job pages, public Climbing Business Journal and gym job boards, and Remotive's public API with attribution. The Climbing news feed also searches CBJ, Access Fund, local gym sites, Climbing.com, 8a.nu, and regional gym news. LinkedIn, Indeed, Glassdoor, Handshake, ClearanceJobs and ZipRecruiter have separate targeted search links; restricted or authenticated sites are not automatically scraped.
+Look through saved recipes by ingredient, date added, or time. Select the ingredients you need and send them to the shared grocery list. The list checks for matching entries to avoid adding the same ingredient twice.
 
-Optional GitHub Actions repository secrets enable broader documented APIs: `ADZUNA_APP_ID` + `ADZUNA_APP_KEY`, and `USAJOBS_EMAIL` + `USAJOBS_API_KEY`. Leave them unset if no account/API key is available. No secrets or resume data are published. Listings and pay must be confirmed with the employer; expired or ineligible roles do not become recommendations merely to fill a slot.
+Choose **Open Printer Friendly** to read the saved recipe in a simple, in-newspaper view. When a private PDF archive is available, **Open PDF in New Tab** opens that copy through the browser's PDF viewer. The archive is requested from Supabase only for an authorized account and is not a public repository asset. Publisher print links remain available where recognized; a publisher's framing restrictions are respected. Missing PDF copies do not prevent you from reading the saved recipe.
 
+### Career and Job Watch
 
-### My Desk Toolbelt
+I would rather find a few jobs worth applying to than a list of twenty variations of the same role. Career separates locations, specialties, and relevant experience, with links back to the original employer. Save roles to track your applications, adjust the search preferences, or limit recommendations from a company you are not interested in. Job Preferences lets you undo that choice at any time.
 
-The signed-in Toolbelt contains 17 quick workspaces plus the Craft suite: PDF annotation, drawn signatures, form filling, page management and merging; basic Word/DOCX editing; file conversions; local English OCR and searchable PDF generation; image conversion, resizing and color removal; document text comparison; PDF sharing and QR generation; word discovery; authorized open-access article discovery; Markdown; LaTeX math; JSON; password generation; unit conversion; job watch; recipe extraction; and public television.
+The collector tries to vary employers across ranked results. A red **NEW** label appears for the first seven days after a vacancy is newly discovered by the newspaper. A 30-day discovery history helps distinguish a new listing from a routine refresh. NEW is not a guarantee that an employer posted the vacancy that day. Verify the posting, deadline, qualifications, and pay before applying.
 
-- Files stay in browser memory unless the user explicitly uploads a PDF for a share link. The private PDF bucket has a 5 MB per-file limit, up to ten files per approved account, and owner-only list, upload, sign, and delete permissions. Links expire in one hour, one day, or seven days. Expiration does not delete the file; delete it to invalidate links.
-- The public recipe import Edge Function is authenticated, rate-limited by the shared metadata quota, limited to trusted recipe publishers, and rejects redirects outside the allowlist. Unsupported sources can be imported from pasted structured data or recipe text. No general-purpose proxy.
-- Datamuse, Europe PMC, and Greenhouse use public read-only endpoints. Job Watch checks listings while open and supports optional background notifications. Television uses selected public broadcaster CDN streams from the [IPTV-org collection](https://github.com/iptv-org/iptv), not unauthorized mirrors or geo-restriction bypasses.
-- PDF edits overlay existing page content; PDF/DOCX conversion reflows text rather than guaranteeing Word layout fidelity. OCR is English, and color-key background removal works best for solid backgrounds. File processing needs modern browser canvas, WebAssembly, and file APIs.
-- Dependencies are version-pinned and bundled, including the OCR worker, core, and English model. Browser tests exercise actual file downloads, local OCR, and isolated provider fixtures. Deployment checks scan source and assets and audit dependencies.
+Job Watch is optional. You can choose multiple title phrases, locations, excluded terms, and a notification interval independently of the browsing search. Background checks run on a 15-minute schedule through Supabase, subject to provider availability. The first check establishes a quiet baseline instead of sending a flood of old vacancies. Notifications can be tested or disabled per device. On iPhone and iPad, add the newspaper to the Home Screen and open it as a web app before subscribing.
 
-### Background Job Watch notifications
-Job Watch offers optional, device-specific Web Push alerts every 15 minutes via the shared Supabase Cron and Edge Function. On iPhone/iPad, add the newspaper to the Home Screen and open it as a web app before subscribing. Each user chooses filters, enables notifications, and can send a test or disable the current device. The first check of each source establishes a silent baseline. Job alerts contain match counts rather than search preferences. A service worker handles notification delivery only and does not cache private pages. The shared backend is installed once, with server-only subscription storage and VAPID/cron secrets in Vault. Do not commit or regenerate those secrets during normal deploys. Free-tier availability and push-provider delivery are not guaranteed.
+### Notes on Career and Climbing
 
-Job Watch alert preferences are now independent from the browsing search. A device can choose multiple job title phrases, multiple geographic targets (including defined metro areas), excluded title phrases, and a digest interval. The scheduler applies the same pure matching module used by the local preview, preserves pending digests across source outages, and silently resets matching baselines when role or location rules change. This uses the additive shared jobwatch-alert-preferences.sql migration, with the existing free scheduler and notification service.
+Career prioritizes practical opportunities by region or specialty, generally displaying up to ten individual postings per group. The location groups include Colorado Springs, Denver Metro, Seattle/Bellevue, Chicago Metro, and remote US. Technical writing and cyber assurance are experience-aligned pathways; software and systems/test positions are distinct transition paths. Portfolio experience is not presented as professional employment tenure. The original employer is the authority for posting status, qualifications, and compensation. Sources include public climbing industry listings and Remotive's public API as well as employer ATS feeds. Climbing coverage includes sources such as Climbing Business Journal and Access Fund.
 
-### Craft suite in Toolbelt
+### Toolbelt
 
-Verified newspaper accounts can open ten official open-source Craft WebAssembly releases from the Craft suite category: PhotoCraft, VectorCraft, FilmCraft, PdfCraft, WordCraft, DeckCraft, GridCraft, FigCraft, SoundCraft, and CADCraft. The original quick PDF, Word, and image editors remain available. Each release is pinned by version, byte length, and SHA-256 in `src/toolbelt/craftReleases.json`; the deployment installer preserves upstream license and attribution files. PhotoCraft 0.24.6 needs an unchanged bundled snippet copied into the split loader's expected directory. The apps load only when opened.
+I kept the quick tools for the little tasks that interrupt studying or working: editing PDFs, filling forms, comparing documents, converting files, OCR, cropping photos, creating transparent PNGs, generating QR codes, writing Markdown or LaTeX, formatting JSON, generating passwords, and converting units. There are also source lookup tools, recipe import, Job Watch, and public television links.
 
-The editor is framed with scripts and downloads permitted but no same-origin permission. Its entry point starts only after a handshake from the signed-in Toolbelt. The frame cannot read the newspaper session, account storage, or private desk; no Google token or identity is passed to it. GitHub Pages is public static hosting, so these free program binaries are not server-side access-controlled. Files live on the device; export before closing. Editor preferences, persistent autosave, some clipboard and audio functions, and some file formats may be limited by browser and sandbox support. Phone users can expand the editor or choose the existing touch-friendly quick editors. Neither Craft nor the newspaper is an Adobe product. See [upstream documentation](https://craft.wiki/).
+The Craft suite provides larger open-source editors for photo, vector, film, PDF, document, presentation, spreadsheet, design, sound, and CAD work. The quick editors remain available, particularly on smaller screens. Local file editors do not upload documents by default. An explicit share, external editor, or connected service has its own access rules. PDF conversions and OCR have limitations, so review exported files before relying on them.
 
-For local repeat builds, set `CRAFT_CACHE_DIR` to a folder containing the exact pinned ZIPs. Cached bytes are verified again before installation.
+## How It Works
 
-### Public development notes
+When I build a tool, I like to understand what happens between clicking a button and seeing the result. Open Technical Overview to follow an ordinary action through the system, from saving an article to publishing an edition.
 
-The Help bar displays reader-facing announcements from `src/developmentNotes.js`. Add a short, dated entry for major changes only; routine fixes and private feedback stay in Admin/Dev. Keep the two newspapers’ shared announcements consistent. The initial feature-freeze announcement is the only entry. The notes are public, require no sign-in, and never query the private feedback table.
+| Part of the System | What It Does |
+| --- | --- |
+| React, Vite, CSS, and Lucide | Build the interface and package it into files the browser can load. |
+| Python, RSS, public APIs, and JSON | Collect, organize, rank, and deduplicate public content while keeping original source links and dates. |
+| GitHub Actions | Schedule collection, run checks, build the application, and publish updates. |
+| GitHub Pages | Serve the public newspaper and its dated edition files over HTTPS. |
+| Supabase Auth and Google OAuth | Verify identity using authorization-code exchange with PKCE. |
+| PostgreSQL and PostgREST | Store private account records; the data API and row-level security check who can read or change them. |
+| Supabase Edge Functions and Cron | Handle authorized lookups, recipe retrieval, private sharing services, and background Job Watch. |
+| Canvas, WebAssembly, and browser APIs | Run local drawing, file processing, and interactive exercises. |
+| Google Calendar, Tasks, and Docs | Provide optional connections with their own consent and access rules. |
+| Public weather and aviation services | Supply forecasts, airport notices, and flight information when available. |
+
+### The Edition Schedule
+
+Full collection is scheduled at **01:00 and 13:00 UTC**, or 6 AM and 6 PM Mountain Standard Time (7 AM and 7 PM during daylight saving time). Current Events also has an independent collection scheduled every two hours at minute 17 UTC. Collection and publishing are separate steps; the GitHub runner queue, source availability, and release checks can affect when the next edition appears.
+
+The front-page priority filter looks for dated, consequential developments from the last 48 hours, rather than elevating every opinion piece or trending headline. The complete Current Events section is separate. This is a scheduled newspaper, not an emergency notification service or live newswire. When a source cannot be refreshed, the last dated records may be retained, and unavailable data should be marked as such rather than invented.
+
+## Account Access and Privacy
+
+Anyone can browse the public reading sections. Personal features require an approved sign-in; some have narrower household or owner permissions. Google confirms who signed in, but that is only the first step. Supabase and database policies separately check which records the account can access. Browser tokens are kept in tab session storage, with renewal and a 12-hour application session limit. Optional Google permissions can expire independently.
+
+- Private account records, authorized recipe archives, and personal travel documents do not belong in public Git or published Pages assets.
+- Row-level security (RLS) means the database checks access to individual rows, even if someone tries to make a request outside the normal interface. Household membership is checked separately for shared features.
+- Encrypted vault records use browser-side AES-GCM with passphrase-derived keys. That protects stored ciphertext, not an unlocked screen or a compromised device. Password Bank opens Bitwarden without reading or syncing its vault.
+- Help accepts feedback from signed-in readers. Replies are private to the relevant account, and public Development Notes cover significant updates. Admin/Dev and sign-in audit records are restricted; anonymous public-section visit totals are separate from the audit log.
+- Browser permissions, external providers, and infrastructure logging have their own boundaries. GitHub Pages projects share an origin, and browser-accessible sessions are not the same as an HTTP-only server-managed session design.
+
+For the fuller account and release policies, see [Security & Privacy](public/privacy.html) and [Security Documentation](SECURITY.md). A passing automated check is useful evidence, but it is not a security certification or a guarantee that every possible attack has been covered.
+
+## Development and Maintenance
+
+The current application banner is **v1.1.1 · Feature Freeze**. I am prioritizing reliability, usability, and security while scheduled editions continue. This README describes the current repository implementation as of December 30, 2026; check [Actions](https://github.com/track001/The-Ti-Times/actions) for the actual deployment result.
+
+The project uses Node.js 22 in its deployment workflow and Python 3 for collection and build helpers.
+
+```bash
+npm ci
+npm run dev
+node --test tests/*.test.mjs
+python3 -m unittest discover -s tests
+npm run build
+```
+
+The build includes Python postbuild helpers and verified Craft release installation. Use the workflow's Python setup and locked npm dependencies for a repeatable build; optional external services need their own credentials.
+
+Release checks include Node and Python tests, dependency auditing, public-bound source scanning, production asset checks, and responsive Chromium tests. GitHub CodeQL checks JavaScript and Python separately. Responsive tests use fictional accounts and viewports; I still need real authorized-account tests, third-party service checks, and native mobile testing to establish that those paths work. Do not consume someone else's first-login experience to test it.
+
+### Implementation Notes for Maintenance
+
+<details>
+<summary>Career Sources and Optional Credentials</summary>
+
+The collector reads public employer ATS feeds, including Greenhouse, Lever, Ashby, and Workday, as well as supported direct employer listings. LinkedIn, Indeed, Glassdoor, Handshake, ClearanceJobs, and ZipRecruiter have separate targeted search links rather than automated scraping of restricted pages. Optional documented integrations use repository secrets `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `USAJOBS_EMAIL`, and `USAJOBS_API_KEY`. Leave them unset if the relevant provider access is unavailable. Do not publish credentials or résumé data.
+
+Job Watch keeps subscription storage and VAPID/cron secrets on the server. The matching rules applied in local previews and the background scheduler are shared. A changed preference establishes a new matching baseline, and outages do not silently turn existing matches into new alerts. The service worker handles notifications and does not cache private pages. Free-tier availability and notification delivery are not guaranteed.
+
+</details>
+
+<details>
+<summary>Browser Tools, Files, and External Services</summary>
+
+Local PDF and Word conversions reflow or overlay existing content; they do not guarantee perfect layout reproduction. OCR uses an English model. Color-based background removal works best on solid backgrounds. PDF sharing is an explicit upload to an owner-scoped private bucket with a 5 MB file limit, up to ten files per approved account, and expiring links (one hour, one day, or seven days). Expiration does not delete the file. Delete the file to invalidate links.
+
+The authenticated recipe import Edge Function has request limits and an allowlist of trusted publishers. It rejects redirects outside that list and is not a general-purpose proxy. Unsupported recipes can be entered manually. Private saved recipe archives are separate from temporary PDF sharing.
+
+Datamuse, Europe PMC, and Greenhouse use public read-only endpoints. Selected IPTV streams use the [IPTV-org collection](https://github.com/iptv-org/iptv) and broadcaster sources, not unauthorized mirrors. Provider restrictions are respected. Overleaf receives the current TeX when explicitly opened, and handles compilation itself.
+
+The ten Craft releases are PhotoCraft, VectorCraft, FilmCraft, PdfCraft, WordCraft, DeckCraft, GridCraft, FigCraft, SoundCraft, and CADCraft. Versions, byte lengths, and SHA-256 hashes are pinned in `src/toolbelt/craftReleases.json`, and the installer preserves licenses and attribution. Editors load only when opened. Their frames permit scripts and downloads without same-origin permission or access to the newspaper session. Public Craft program files are not private data. Export before closing; browser support may limit autosave, clipboard, audio, or file formats. For repeat builds, `CRAFT_CACHE_DIR` can point to the exact pinned ZIPs, which are verified again. See the [Craft documentation](https://craft.wiki/).
+
+</details>
+
+<details>
+<summary>Release Notes and Editorial Standards</summary>
+
+Reader-facing notices live in `src/developmentNotes.js`. Major changes receive a dated note; routine fixes and private feedback stay in their appropriate channels. Follow [AGENTS.md](AGENTS.md) for editorial voice, source attribution, accessibility, and design rules. Source titles, personal entries, and technical identifiers are preserved. Explain what a tool or story means in practical terms, without inventing evidence or unnecessary formal language.
+
+</details>
