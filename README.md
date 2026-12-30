@@ -2,7 +2,11 @@
 
 **Your world, before the world gets loud.**
 
-## Architecture and features
+## Why I Built This
+
+I started this newspaper because I wanted one place to keep up with the things I care about, save what I want to revisit, and learn something new every day. I also wanted the tools I use regularly to be easy to find without opening a dozen different tabs.
+
+## Architecture and Features
 
 - Ti Times: cyber and DoD space/cyber awareness, AI and space/aviation, climbing, entertainment, finance, daily systems engineering and Security+ learning, art history, NIV daily verse, ADHD resources, recipes, recharge check-ins, and career rankings by location or specialty (including remote).
 - Appearance: Monet artwork, shooting stars, snowfall, lamppost, and grazing sheep.
@@ -27,11 +31,11 @@ Both newspapers offer Current Events with at most three distinct reports, a US p
 
 See the [privacy notice](public/privacy.html) and [security notes](SECURITY.md). Password Bank opens Bitwarden in a separate tab. It does not sync vault contents. Recipes Together, meal plans, and shared groceries are visible to the authorized pair. Pantry checks are temporary.
 
-The public newspaper is readable without sign-in. Google establishes account identity; Calendar and Tasks require a separate optional authorization. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. The approved-account gate and row ownership policies restrict private desk access. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
+Anyone can read the public newspaper without signing in. Google confirms who you are, but connecting Calendar or Tasks is a separate choice. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. The approved-account gate and row ownership policies restrict private desk access. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
 
 ## Build and maintenance
 
-Run `npm install`, `npm run build`, and the repository's Node and Python tests. See GitHub Actions for collection and deployment status. Public data is dated and may be retained when upstream sources are unavailable. The Technical Overview in the newspaper illustrates the current system and trust boundaries, not live service health. A live authorized account test is still required to verify OAuth consent and third-party API access.
+Run `npm install`, `npm run build`, and the repository's Node and Python tests. See GitHub Actions for collection and deployment status. Public data is dated and may be retained when upstream sources are unavailable. The Technical Overview explains how the system works and where its privacy boundaries are. It is not a live status page. Real Google sign-in and third-party permissions still need their own account tests.
 
 ### Career sources and priority lists
 

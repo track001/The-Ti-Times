@@ -4,10 +4,10 @@ import './TechStack.css'
 
 const paths=[
  ['Save a story','What happens when you tap the star?',[
-  [PanelsTopLeft,'React','You tap the star','React updates the story card and sends the bookmark to the account storage code.','A component is a reusable part of the page. The star can change without reloading the whole edition.'],
+  [PanelsTopLeft,'React','You tap the star','React updates the story card and sends the bookmark to the account storage code.','A component is a reusable piece of the page. React can update the star without reloading the rest of the newspaper.'],
   [KeyRound,'Google OAuth','Who is saving it?','When you sign in, Google verifies your identity. Supabase Auth exchanges a short-lived code for a session. The newspaper uses that session on later saves.','OAuth handles delegated access. OpenID Connect adds identity. PKCE ties the returned code to the browser that started sign-in. Calendar access is a separate choice.'],
-  [Cloud,'Supabase','Send the save request','The browser sends the bookmark and a session token to the Supabase data API. PostgREST translates the request into a database operation.','Supabase brings authentication, an API, and a hosted PostgreSQL database together. An API is the interface the newspaper calls to read or change data.'],
-  [ShieldCheck,'Row security','May this account write here?','PostgreSQL checks the account against the rules for the requested row. A personal bookmark belongs to its owner. Shared features have their own rules.','Row-level security (RLS) applies inside the database. Hiding a button alone would leave the underlying data unprotected.'],
+  [Cloud,'Supabase','Send the save request','Your browser sends the bookmark to Supabase with proof of your session. PostgREST turns that request into an operation the database understands.','Supabase handles sign-in, provides the API, and hosts PostgreSQL. Think of the API as the agreed way for the newspaper to ask for or change a record.'],
+  [ShieldCheck,'Row security','May this account write here?','PostgreSQL checks the account against the rules for the requested row. A personal bookmark belongs to its owner. Shared features have their own rules.','Row-level security (RLS) is enforced by the database itself. Imagine hiding a Save button from someone: that does not stop the person from trying to send a request directly. RLS checks the request either way.'],
   [Database,'PostgreSQL','Find it on another device','PostgreSQL stores the bookmark with your account and newspaper. When you sign in again, My Desk loads your saved items.','Postgres is short for PostgreSQL. A table groups related records. SQL is the language used to query and update them.']
  ]],
  ['Song practice','How can I learn a phrase?',[
@@ -21,9 +21,9 @@ const paths=[
   [Cloud,'Development Notes','See new announcements','Ti can publish an update to either newspaper or both. Help checks for updates while the page is visible.','A read receipt is saved for each account and announcement.'],
  ]],
  ['Publish an edition','How does a headline get to your screen?',[
-  [Workflow,'GitHub Actions','Start the workflow','A schedule starts collection. Code changes can also start a build. GitHub runs the steps on a temporary machine called a runner.','The workflow file lists the jobs and their dependencies. A failed required check stops the release before publication.'],
+  [Workflow,'GitHub Actions','Start the workflow','The morning and evening schedules start the news collector. A code change can also start a build. GitHub uses a temporary computer, called a runner, to carry out those steps.','The workflow file lists the jobs and their dependencies. If a required check fails, the update should not reach the public site.'],
   [LockKeyhole,'GitHub Secrets','Supply private configuration','A workflow can supply a saved credential to the step that needs it. The repository contains a reference to the secret.','Anything bundled into the newspaper can be read by visitors. Private credentials belong on the runner or server and must stay out of browser code, logs, and published files.'],
-  [Newspaper,'Python','Prepare the edition','Collection scripts read sources, put articles into a common format, and remove duplicates. The result is structured data the page can read.','JSON stores fields like title, source, and link. Separating content from layout lets the same React card display each new story.'],
+  [Newspaper,'Python','Prepare the edition','The Python scripts collect stories, put them into the same format, and remove duplicates. That gives the page a consistent set of news records to display.','JSON stores fields like title, source, and link. Separating content from layout lets the same React card display each new story.'],
   [Package,'Vite','Build and check','Vite bundles React components, JavaScript, and styles into files a browser can load. Automated checks exercise the built newspaper before publication.','Playwright drives a browser through actions like opening a tab at phone width. This catches problems that a successful build alone can miss.'],
   [Globe,'GitHub Pages','Serve the newspaper','Pages delivers the public site and edition files over HTTPS. React runs in your browser and uses Supabase for account features.','Static hosting means the web server delivers prepared files. Private records stay behind the account API.']
  ]],
@@ -43,8 +43,8 @@ const paths=[
  ]],
  ['Release verification','What happens before an update becomes public?',[
   [GitBranch,'Git','Review the change','A commit records the source change. The build is based on that exact revision.','The daily news collector can update public content separately from application code.'],
-  [Workflow,'GitHub Actions','Run security and browser checks','The workflow runs dependency auditing, source scanning, code analysis and browser regression checks.','A passing CI run is not a proof of complete security or a native iPhone test.'],
-  [Globe,'GitHub Pages','Verify the published result','The production files are published after build gates. Live checks verify public routes separately.','Account permissions, third-party APIs and backup restoration need separate verification.']
+  [Workflow,'GitHub Actions','Run security and browser checks','The workflow runs dependency auditing, source scanning, code analysis and browser regression checks.','A passing CI run is useful, but it does not prove that every security issue is gone or replace testing on an actual iPhone.'],
+  [Globe,'GitHub Pages','Verify the published result','Once the required build checks pass, GitHub publishes the files. I still need to open the live pages to check the result.','Real account permissions, third-party APIs, and backup recovery each need separate tests.']
  ]]
 ]
 export default function TechStack({account,tint,children}){

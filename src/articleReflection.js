@@ -1,8 +1,8 @@
 export function sampleAnswer(question,context,title=''){
  const q=String(question||''),t=String(title||''), c=String(context||'');
  const rules=[
- [/proposed.*reform|cmmc|assessment.*requirement/i,'Check the official rule and the applicable contract clause. Separate binding requirements from proposals; map the confirmed controls to evidence and keep unresolved changes on a watch list.'],
- [/telemetry.*alert|alert.*escalation/i,'Identify the affected mission asset, then correlate endpoint, identity, and network logs around the alert. Escalate when corroborated evidence shows a meaningful impact, rather than simply because the alert arrived quickly.'],
+ [/proposed.*reform|cmmc|assessment.*requirement/i,'Start with the actual rule and contract clause. Is the change already required, or is it still a proposal? For each confirmed requirement, work out what evidence would show that the control is in place.'],
+ [/telemetry.*alert|alert.*escalation/i,'Start with the asset involved. Compare endpoint, identity, and network logs from the same period. A quick alert is useful, but I want to know what the other evidence says about its impact before escalating it.'],
  [/public readiness indicator|mission dependency/i,'Identify the specific capability named in the headline, map what it needs to operate, and look for an official commissioning, acceptance, or operational test milestone. An announcement alone does not prove readiness.'],
  [/false alarms|lead time/i,'Evaluate the method against unseen labeled recordings. Count missed events and false alarms per hour, and measure how much warning time each successful detection provides.'],
  [/filter preserves|reconstruction|useful features/i,'Compare the original and filtered signals on known examples. Measure the noise removed and check that important peaks, timing, and amplitudes remain intact.'],
@@ -17,7 +17,7 @@ export function sampleAnswer(question,context,title=''){
  [/recognition|part of the solve|time separately/i,'Separate recognition time from execution time using repeated trials of the same algorithm. A slower but consistent sequence can reveal where practice helps most.'],
  [/evidence.*scope|log source|network indicator/i,'Compare endpoint process events, authentication logs, and network connections against the same timeframe. Corroboration across sources helps distinguish a real incident from noise.'],
  [/regression test|adopting this change/i,'Reproduce a known working use case before and after the change, then test a failure case and compatibility with dependent systems.'],
- [/independent evaluation|generaliz|baseline|ablation/i,'Use a representative holdout, compare against a simple established method, and report errors and uncertainty as well as average performance.'],
+ [/independent evaluation|generaliz|baseline|ablation/i,'Try it on data that was not used to develop the method. Compare it with a simple established approach, and look at errors and uncertainty as well as the average.'],
  [/official notice|airspace|airport/i,'Find the issuing authority’s notice, check its effective dates, geographic scope, and applicability to the specific flight or aircraft.'],
  [/what official|acquisition|period of performance/i,'Start with the official award or solicitation and separate obligated funding, deliverables, test/acceptance criteria, and the period of performance.'],
  [/mission.*milestone|interface|readiness/i,'Map the mission function to its dependencies and identify a public verification milestone, such as completed commissioning, an operational test, or accepted interface evidence.'],
@@ -25,5 +25,5 @@ export function sampleAnswer(question,context,title=''){
  [/alternate move|alternative move/i,'List a forcing move, a defensive move, and a positional move; calculate the opponent’s best response before comparing the resulting positions.'],
  [/source.*confirm|what has been corroborated|what is known/i,'Separate what the original source explicitly reports from what you infer. Look for a second independent source or official record before treating the inference as a conclusion.'],
  ];
- return rules.find(([r])=>r.test(q))?.[1]|| (c?c+' A practical way to apply this is to identify one concrete claim in '+(t?'“'+t+'”':'the article')+', then check what evidence or example supports it.':'Start with one claim in the source, identify an example or measurable result, and distinguish that evidence from an interpretation.');
+ return rules.find(([r])=>r.test(q))?.[1]|| (c?c+' Pick one claim in '+(t?'“'+t+'”':'the article')+', and ask what evidence would support it.':'Pick a claim in the report. What did the source actually measure or observe, and what is someone’s interpretation of that result?');
 }

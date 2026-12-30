@@ -2,11 +2,11 @@ import React, {useEffect, useRef, useState} from 'react';
 import './engineeringFlow.css';
 
 const stages = [
-  ['INPUT', 'Acquire sources'],
-  ['CONDITION', 'Normalize records'],
-  ['PROCESS', 'Filter and rank'],
+  ['INPUT', 'Collect sources'],
+  ['CONDITION', 'Use a common format'],
+  ['PROCESS', 'Filter and rank stories'],
   ['OUTPUT', 'Publish edition'],
-  ['VERIFY', 'Check integrity'],
+  ['VERIFY', 'Check the result'],
 ];
 const lastPhase = stages.length * 2;
 

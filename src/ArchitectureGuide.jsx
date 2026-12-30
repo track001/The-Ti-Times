@@ -2,11 +2,11 @@ import React,{useState,useEffect} from 'react'
 import {Monitor,Database,Lock,BookOpen,Globe,Search,Play,Pause,ChevronRight,ChevronLeft,RotateCcw,Layers,ChevronDown} from 'lucide-react'
 import './ArchitectureGuide.css'
 
-const lessons=Object.fromEntries(`Release verification|How do we check a newspaper before publishing?|The release builds the static application and executes automated security and browser checks.|Browser tests exercise public routes and fictional account flows at phone, tablet and desktop widths.|After publishing, live checks confirm the public pages; account permissions and provider availability need separate tests.
-Partner sharing|Who can see a grocery edit?|You tick an item off your shared list.|The session identifies the person making the change.|The database checks membership in the household that owns this row.|The updated item belongs to that shared list. A private note stays on your desk.
+const lessons=Object.fromEntries(`Release verification|How do we check a newspaper before publishing?|The release builds the files your browser will load, then runs security and browser checks.|Browser tests open public pages and try fictional account flows at phone, tablet, and desktop sizes.|After publishing, I can check the actual public pages. Real account permissions and external services need their own tests.
+Partner sharing|Who can see a grocery edit?|You tick an item off your shared list.|Your session tells the database which account is making the change.|The database checks membership in the household that owns this row.|The updated item belongs to that shared list. A private note stays on your desk.
 Anonymous analytics|What does a visit count reveal?|You open a public topic.|Your privacy choice determines whether counting can run.|The counter sends the approved topic and visit flags without your account token.|The database adds to the day’s totals.|The owner can read the totals. They don’t identify which article you personally read.
 Edition|How does a headline reach the front page?|A publisher makes a headline and link available.|A Python script gathers stories and filters repeated links.|GitHub Actions runs the collection and release steps on a schedule or a change.|Vite prepares the React app and its assets for browsers.|GitHub Pages serves the published files.|Your browser turns those files into the edition you can read.
-Google sign-in|How does the paper know which desk to open?|You choose Google sign-in.|Google confirms your identity through Supabase Auth.|The app receives a session, a temporary way to prove who signed in.|Database rules check which saved records that account can read.
+Google sign-in|How does the paper know which desk to open?|You choose Google sign-in.|Google confirms your identity through Supabase Auth.|The app receives a session. Think of it as temporary proof of who signed in.|Database rules check which saved records that account can read.
 Account save|Where does a bookmark go?|You choose Save on a story.|The app attaches proof of your signed-in session to the request.|The database checks ownership and stores the link under your account and newspaper.
 Password Bank|Where do your passwords live?|You open the shortcut on My Desk.|The shortcut takes you to Bitwarden. It does not ask for a master password.|You unlock your vault in Bitwarden. The newspaper does not receive its contents.
 Vaults|What travels to storage when you lock a note?|You write a private entry in the browser.|Your browser turns the entry into unreadable ciphertext using your vault key.|The account stores the encrypted copy. Keep your passphrase safe so you can reopen it.
@@ -48,7 +48,7 @@ const groups=[
  ['Tools & discovery',['Whiteboard gallery','Garage','Reader discovery','Arcade','Release verification']]
 ]
 export default function ArchitectureGuide({nodes:baseNodes,flows:baseFlows,accent}){
- const nodes=[...baseNodes,['Release build','Static build and security gates','Pinned workflows build the release and run dependency, source and code analysis checks.'],['Browser validation','Viewport and account fixtures','Automated tests exercise mobile, tablet and desktop layouts and simulated signed-in workflows.'],['Published release','Live checks and limits','Live public routes and external service responses are checked independently. Fictional account tests are not real OAuth sign-ins.'],['Recent integrations','December 24 feature inventory',"News & Trends separates reported events, opinions and social discussion. Flight Tracker organizes trips by person and leg; private travel search is distinct from public flight status. Pets provides structured health information for authorized readers. Gallery separates exhibitions from funnies and watched shorts. Weather scenes, the falling-blocks game and toolbelt operate in the browser; private saves require account access."]];
+ const nodes=[...baseNodes,['Release build','Static build and security gates','GitHub builds the release using pinned workflow versions and checks dependencies, source files, and code.'],['Browser validation','Viewport and account fixtures','Automated browser tests check phone, tablet, and desktop layouts, along with simulated sign-in flows.'],['Published release','Live checks and limits','Checking the published pages is a separate step. A fictional account test cannot verify a real Google sign-in or external service.'],['Recent integrations','December 24 feature inventory',"News & Trends separates reported events, opinions and social discussion. Flight Tracker organizes trips by person and leg; private travel search is distinct from public flight status. Pets provides structured health information for authorized readers. Gallery separates exhibitions from funnies and watched shorts. Weather scenes, the falling-blocks game and toolbelt operate in the browser; private saves require account access."]];
  const flows=[...baseFlows,['Release verification',[baseNodes.length,baseNodes.length+1,baseNodes.length+2]]];
  const [mode,setMode]=useState(0),[step,setStep]=useState(0),[playing,play]=useState(false)
  const [query,search]=useState(''),[selected,select]=useState(null)
@@ -63,7 +63,7 @@ export default function ArchitectureGuide({nodes:baseNodes,flows:baseFlows,accen
   return ()=>clearTimeout(id)
  },[playing,step,path.length])
  return <div className="ag" style={{'--ink':accent}}>
-  <div className="ag-intro"><p>Follow one action through the newspaper. These examples run without sending requests.</p><a href={import.meta.env.BASE_URL+'privacy.html#access'}>Security &amp; Privacy</a></div>
+  <div className="ag-intro"><p>Pick something you do in the newspaper and follow it one step at a time. These are practice examples, so they won’t send requests or change your account.</p><a href={import.meta.env.BASE_URL+'privacy.html#access'}>Security &amp; Privacy</a></div>
   <div className="ag-stage">
    <div className="ag-head">
     <label className="ag-pick"><Layers size={17}/> <select aria-label="Choose a trace" value={topic} onChange={e=>{setMode(flows.findIndex(f=>f[0]===e.target.value));play(false);setStep(0)}}>
@@ -88,7 +88,7 @@ export default function ArchitectureGuide({nodes:baseNodes,flows:baseFlows,accen
    </div>
   </div>
   <div className="ag-head ag-library"><h3>Subsystem inventory</h3><label><Search size={16}/><input type="search" aria-label="Search subsystems" placeholder="Find a tool or term" value={query} onChange={e=>{search(e.target.value);select(null)}}/></label></div>
-  <p className="ag-hint">Choose a component to see what it does and how it works.</p>
+  <p className="ag-hint">Open any part of the system to see what it does and why it is there.</p>
   {!hits.length&&<p>No matches. Try “session”, “calendar”, or “desk”.</p>}
   {sections.map((label,i)=>{
    const rows=hits.filter(n=>layer(n[0])===i)
