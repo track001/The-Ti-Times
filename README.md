@@ -38,6 +38,10 @@ The screenshots and short animation clips here are from the public newspaper, wi
 
 I made a little animated meadow in **Weather** with a white Maltese puppy, an apricot puppy, and Howie. The scene follows the selected city's weather and time of day, so it looks different depending on when you visit. The puppies can play with their squishy duck, watch the fish and ducks, skate on the frozen pond, build a snowman, share their favorite snacks, or take a nap together. You can even give Howie a treat. It's a small part of the newspaper that I really enjoy coming back to, especially when it's snowing outside.
 
+![The puppies sharing a snack in the winter meadow](docs/readme/puppy-snack.gif)
+
+*One of their little snack breaks.*
+
 You can hide the meadow whenever you want to focus on the forecasts. I've also included favorite artwork as wallpapers, twinkling stars, shooting stars, and snowfall in the newspaper's appearance settings.
 
 ### A Little More Than a Newspaper
@@ -45,6 +49,14 @@ You can hide the meadow whenever you want to focus on the forecasts. I've also i
 I like using these projects to make personalized experiences, too. In the [companion newspaper I made for Cameron](https://github.com/track001/The-Solafliy-Times), I built an illustrated newspaper tour and a separate Christmas 2026 slideshow, with animated puppies and little scenes to unwrap. The tour is replayable, and the personal slideshow is reserved for the accounts it was made for.
 
 Here in The Ti Times, the Technical Overview also has step-by-step visual walkthroughs. I wanted someone who is curious about software to be able to follow what happens when they save a story or sign in, even if they've never worked with a database before.
+
+![An interactive architecture walkthrough](docs/readme/architecture.jpg)
+
+### A Little Time to Learn
+
+![The daily learning dashboard and cybersecurity lab](docs/readme/learning.jpg)
+
+I like having a place to practice alongside what I read. The learning tab has short exercises, cybersecurity labs, and study resources for the topics I'm working through.
 
 ### Finding a Good Day to Climb Outside
 
