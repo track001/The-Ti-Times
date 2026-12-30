@@ -3,6 +3,10 @@
 
 [Read the Newspaper](https://track001.github.io/The-Ti-Times/) · [GitHub Actions](https://github.com/track001/The-Ti-Times/actions) · [The Solafliy Times](https://track001.github.io/The-Solafliy-Times/)
 
+![The Ti Times, public desktop edition](docs/readme/newspaper.jpg)
+
+*The newspaper before signing in.*
+
 ## Why I Built This
 
 I made The Ti Times because I have a fairly eclectic set of bookmarks, and there are so many things I like to look up in a day. I wanted to have my news, climbing plans, study material, and little everyday tools all in one place. I also wanted to be able to keep up with what's happening in the world without finding out about everything through social media first.
@@ -26,7 +30,11 @@ One of my favorite parts of engineering and coaching is getting to explain somet
 
 ## Some of My Favorite Little Details
 
+The screenshots and short animation clips here are from the public newspaper, without signing in.
+
 ### The Maltese Puppy Meadow
+
+![The animated puppy meadow on a winter evening](docs/readme/puppies.gif)
 
 I made a little animated meadow in **Weather** with a white Maltese puppy, an apricot puppy, and Howie. The scene follows the selected city's weather and time of day, so it looks different depending on when you visit. The puppies can play with their squishy duck, watch the fish and ducks, skate on the frozen pond, build a snowman, share their favorite snacks, or take a nap together. You can even give Howie a treat. It's a small part of the newspaper that I really enjoy coming back to, especially when it's snowing outside.
 
