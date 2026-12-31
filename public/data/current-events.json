@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-30T22:05:20.023817+00:00",
+  "updated": "2026-12-31T02:42:20.589660+00:00",
   "stories": [
     {
       "region": "Europe",
@@ -10,15 +10,7 @@
       "source": "BBC",
       "published": "2026-12-30T21:03:27+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "U.S. response",
-          "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRnhzWF9PNVRHTnlQeDhIYTU2Q2JKMHVuZDk5WlJmODdJeDBvYWFYeEg4QjF6UjdnamhQNDZXSUlodFk1NFl0WnlTWU1nOThqRTNDYXlhMkVVOEZkSTh4UTJReTZDZEtEUS11QlZNcEJtUHB4ckthOXVZTXhVT3Zzc2xYWDVRYTRRTUZYa0tKN3NXTzRtX3FnU3hJMFpxSUFaY2xDS3lYS1NyNUpqbWNlZE5kNEdLYmhp?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-30T17:11:43+00:00"
-        }
-      ]
+      "responses": []
     },
     {
       "region": "Americas",
@@ -505,5 +497,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-30T22:05:20.023817+00:00"
+  "attemptedAt": "2026-12-31T02:42:20.589660+00:00"
 }
