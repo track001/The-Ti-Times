@@ -19,7 +19,7 @@ class LocalNewsTests(unittest.TestCase):
             return dict(title=title,source="Local",rank=3,url="https://example.com/"+str(n),published=(NOW-dt.timedelta(days=age)).isoformat())
         self.assertEqual(select([],NOW),[])
         a=row("SUV crashes into Wheat Ridge Hobby Lobby",1)
-        b=row("Driver crashes through Hobby Lobby in Colorado",2)
+        b=row("3 injured after vehicle crashes into Wheat Ridge store",2)
         stale=row("Colorado major power outage",3,4)
         self.assertEqual(len(select([a,b,stale],NOW)),1)
         self.assertEqual(len(select([row("unique event "+str(i),i) for i in range(8)],NOW)),3)

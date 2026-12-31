@@ -75,7 +75,7 @@ def words(title):
 def same(a,b):
     if a["url"]==b["url"]: return True
     # Don't show a second card for the reviewed crash.
-    if all(re.search(r"\bhobby lobby\b",r["title"],re.I) for r in (a,b)) and all(re.search(r"\b(?:crash|crashes|crashed|driver)\b",r["title"],re.I) for r in (a,b)): return True
+    if all(re.search(r"\b(?:hobby lobby|wheat ridge.*store|store.*wheat ridge)\b",r["title"],re.I) for r in (a,b)) and all(re.search(r"\b(?:crash|crashes|crashed|driver)\b",r["title"],re.I) for r in (a,b)): return True
     x,y=words(a["title"]),words(b["title"])
     return len(x&y)>=3 and len(x&y)/max(1,min(len(x),len(y)))>=.65
 

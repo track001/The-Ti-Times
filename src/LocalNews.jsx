@@ -5,7 +5,7 @@ import reviewed from './localNewsReviewed.json';
 
 const DAY=86400000;
 const safe=value=>{try{return new URL(value).protocol==='https:'}catch{return false}};
-const isCrash=r=>/hobby lobby/i.test(r.title)&&/crash|driver/i.test(r.title);
+const isCrash=r=>/(hobby lobby|wheat ridge.*store|store.*wheat ridge)/i.test(r.title)&&/crash|driver/i.test(r.title);
 const words=r=>new Set((r.title.toLowerCase().match(/[a-z0-9]{4,}/g)||[]).filter(w=>!['colorado','denver','after','from','with','says','news','people','report','reports'].includes(w)));
 const same=(a,b)=>{
  if(a.url===b.url||(isCrash(a)&&isCrash(b)))return true;
