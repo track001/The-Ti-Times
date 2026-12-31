@@ -1,0 +1,36 @@
+name: Newspaper health
+on:
+  schedule:
+    - cron: '43 */6 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check live edition and scheduled collection
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --workflow update.yml --event schedule --limit 8 --json conclusion,createdAt > "$RUNNER_TEMP/runs.json"
+          python scripts/edition_health.py "$RUNNER_TEMP/runs.json"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: github.event_name == 'pull_request'
+        with:
+          node-version: 22
+      - name: Build disposable staging copy
+        if: github.event_name == 'pull_request'
+        run: npm ci && npm run build
+      - name: Check mobile and desktop on a slow connection
+        run: |
+          python -m pip install playwright==1.62.0
+          python scripts/reading_smoke.py
