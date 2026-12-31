@@ -1,12 +1,6 @@
 {
-  "collectionTrigger": "push",
+  "collectionTrigger": "schedule",
   "scheduledRuns": [
-    {
-      "day": "2026-12-24",
-      "run": 1,
-      "scheduledAt": "2026-12-24T13:00:00+00:00",
-      "completedAt": "2026-12-24T19:27:48.000610+00:00"
-    },
     {
       "day": "2026-12-24",
       "run": 2,
@@ -84,21 +78,28 @@
       "run": 2,
       "scheduledAt": "2026-12-31T01:00:00+00:00",
       "completedAt": "2026-12-31T07:48:15.068322+00:00"
+    },
+    {
+      "day": "2026-12-31",
+      "run": 1,
+      "scheduledAt": "2026-12-31T13:00:00+00:00",
+      "completedAt": "2026-12-31T20:28:49.149898+00:00"
     }
   ],
-  "generatedAt": "2026-12-31T08:02:37.995574+00:00",
-  "collectionStartedAt": "2026-12-31T08:02:24.127849+00:00",
-  "latestArticleAt": "2026-12-31T05:00:00+00:00",
-  "successfulSources": 95,
+  "generatedAt": "2026-12-31T20:28:49.149898+00:00",
+  "collectionStartedAt": "2026-12-31T20:28:32.709591+00:00",
+  "latestArticleAt": "2026-12-31T20:00:00+00:00",
+  "successfulSources": 94,
   "totalSources": 96,
   "failedSources": [
+    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1411,
-  "clusteredStoryCount": 1288,
+  "rawArticleCount": 1409,
+  "clusteredStoryCount": 1277,
   "storyCount": 93,
-  "groupedStories": 32,
-  "duplicatesConsolidated": 123,
+  "groupedStories": 31,
+  "duplicatesConsolidated": 132,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -155,6 +156,254 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "Palm Springs Film Awards: Emily Blunt to Present ‘The Odyssey’ Ensemble Performance Award to Elliot Page, Jon Bernthal and More (EXCLUSIVE)",
+      "url": "https://variety.com/2026/film/news/the-odyssey-ensemble-performance-award-palm-springs-1236987060/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Jon Bernthal, Lupita Nyong’o, Elliot Page and Himesh Patel will attend the Palm Springs International Film Awards on Jan. 7 to receive the Ensemble Performance…",
+      "category": "Entertainment",
+      "published": "2026-12-31T20:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Palm Springs Film Awards: Emily Blunt to Present ‘The Odyssey’ Ensemble Performance Award to Elliot Page, Jon Bernthal and More (EXCLUSIVE)",
+          "url": "https://variety.com/2026/film/news/the-odyssey-ensemble-performance-award-palm-springs-1236987060/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Jon Bernthal, Lupita Nyong’o, Elliot Page and Himesh Patel will attend the Palm Springs International Film Awards on Jan. 7 to receive the Ensemble Performance…",
+          "category": "Entertainment",
+          "published": "2026-12-31T20:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "award bernthal blunt elliot emily ensemble exclusive jon odyssey page palm performance present springs"
+    },
+    {
+      "title": "Engineer Turns Basic Computer Science Into a Family Board Game",
+      "url": "https://spectrum.ieee.org/computer-science-board-game",
+      "source": "IEEE Spectrum",
+      "summary": "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T19:00:02+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Engineer Turns Basic Computer Science Into a Family Board Game",
+          "url": "https://spectrum.ieee.org/computer-science-board-game",
+          "source": "IEEE Spectrum",
+          "summary": "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T19:00:02+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "source": "BleepingComputer",
+      "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T16:14:11+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+          "source": "BleepingComputer",
+          "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T16:14:11+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "NASA's OSIRIS-APEX probe used Earth as a stand-in to practice hunting for habitable planets",
+      "url": "https://www.space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets",
+      "source": "Space.com",
+      "summary": "NASA's OSIRIS-APEX studied Earth as if it were a distant exoplanet, using sunlight glinting off the oceans to help scientists search for habitable worlds.",
+      "category": "Space & Aviation",
+      "published": "2026-12-31T16:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA's OSIRIS-APEX probe used Earth as a stand-in to practice hunting for habitable planets",
+          "url": "https://www.space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets",
+          "source": "Space.com",
+          "summary": "NASA's OSIRIS-APEX studied Earth as if it were a distant exoplanet, using sunlight glinting off the oceans to help scientists search for habitable worlds.",
+          "category": "Space & Aviation",
+          "published": "2026-12-31T16:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Party at the Artemis launch pad | Space photo of the day for Dec. 31, 2026",
+      "url": "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
+      "source": "Space.com",
+      "summary": "NASA's employees and their families came out to celebrate the Artemis team’s accomplishments in 2026 on Tuesday, Dec. 29 at the Kennedy Space Center Launch…",
+      "category": "Space & Aviation",
+      "published": "2026-12-31T15:52:16+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Party at the Artemis launch pad | Space photo of the day for Dec. 31, 2026",
+          "url": "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
+          "source": "Space.com",
+          "summary": "NASA's employees and their families came out to celebrate the Artemis team’s accomplishments in 2026 on Tuesday, Dec. 29 at the Kennedy Space Center Launch…",
+          "category": "Space & Aviation",
+          "published": "2026-12-31T15:52:16+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "source": "BleepingComputer",
+      "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T15:49:47+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+          "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+          "source": "BleepingComputer",
+          "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T15:49:47+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Artemis III SLS Short Stack Rolls Out",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+      "source": "NASA",
+      "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out…",
+      "category": "Space & Aviation",
+      "published": "2026-12-31T15:38:20+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Artemis III SLS Short Stack Rolls Out",
+          "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+          "source": "NASA",
+          "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out…",
+          "category": "Space & Aviation",
+          "published": "2026-12-31T15:38:20+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "source": "The Hacker News",
+      "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform.…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T15:17:26+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+          "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+          "source": "The Hacker News",
+          "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform.…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T15:17:26+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "PC Gamer Hardware Awards 2026: All the best hardware from what's been a tough year for PC gamers",
+      "url": "https://www.pcgamer.com/hardware/pc-gamer-hardware-awards-2026-all-the-best-hardware-from-whats-been-a-tough-year-for-pc-gamers/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "There's no sugar-coating it, 2026 has been a tough one for PC gaming hardware and most especially PC gamers. But there have been some outstanding…",
+      "category": "Entertainment",
+      "published": "2026-12-31T12:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "PC Gamer Hardware Awards 2026: All the best hardware from what's been a tough year for PC gamers",
+          "url": "https://www.pcgamer.com/hardware/pc-gamer-hardware-awards-2026-all-the-best-hardware-from-whats-been-a-tough-year-for-pc-gamers/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "There's no sugar-coating it, 2026 has been a tough one for PC gaming hardware and most especially PC gamers. But there have been some outstanding…",
+          "category": "Entertainment",
+          "published": "2026-12-31T12:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "all been best gamer gamers hardware tough year"
+    },
+    {
+      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "source": "The Hacker News",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T08:48:35+00:00",
+      "priority": "critical",
+      "sources": [
+        {
+          "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+          "source": "The Hacker News",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T08:48:35+00:00",
+          "priority": "critical"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Vulnerabilities"
+    },
+    {
+      "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+      "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+      "source": "The Hacker News",
+      "summary": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer.…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T08:34:19+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+          "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+          "source": "The Hacker News",
+          "summary": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer.…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T08:34:19+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
     {
       "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
       "url": "https://arxiv.org/abs/2612.47202",
@@ -250,50 +499,6 @@
       "editorialLane": "Security engineering"
     },
     {
-      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
-      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
-      "source": "The Hacker News",
-      "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-31T01:18:44+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
-          "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
-          "source": "The Hacker News",
-          "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-31T01:18:44+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
-      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
-      "source": "The Hacker News",
-      "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa,…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-31T01:14:13+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
-          "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
-          "source": "The Hacker News",
-          "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa,…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-31T01:14:13+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
-    },
-    {
       "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
       "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
       "source": "BleepingComputer",
@@ -353,42 +558,6 @@
       "culturalCommentary": true
     },
     {
-      "title": "Pedro Pascal Claps Back at Haters Mocking His Recent Box Office Flop",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/pedro-pascal-behemoth-box-office-criticism-1236787514/",
-      "source": "The Hollywood Reporter",
-      "feedSource": "The Hollywood Reporter",
-      "summary": "The 'Avengers: Doomsday' actor encourages haters to do \"something interesting or useful with your life.\"",
-      "category": "Entertainment",
-      "published": "2026-12-30T20:37:20+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Pedro Pascal Claps Back at Haters Mocking His Recent Box Office Flop",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUzM5U193RkNvUWhhX2FGdjJVQW1ab3hORnBiV3lvSzZ2S0RhT1Frel8xMW1KTzgwVkJRVURma2UwMWNGZWN2cHYyNFAtZDdhMUpTZGx4TmYxem41dnNJQlMxbU9UbjFIM3hsVXZmLUtWX2pCZWM2SHliV2Zqc1BfVGxacHJtUlMza21LZjRkX2ZyNm9aajNsVE9qVGRIeGdUeks4REpEaFh4dw?oc=5",
-          "source": "The Hollywood Reporter",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://www.hollywoodreporter.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-30T20:37:33+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Pedro Pascal Claps Back at Haters Mocking His Recent Box Office Flop",
-          "url": "https://www.hollywoodreporter.com/movies/movie-news/pedro-pascal-behemoth-box-office-criticism-1236787514/",
-          "source": "The Hollywood Reporter",
-          "feedSource": "The Hollywood Reporter",
-          "summary": "The 'Avengers: Doomsday' actor encourages haters to do \"something interesting or useful with your life.\"",
-          "category": "Entertainment",
-          "published": "2026-12-30T20:37:20+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "back box claps flop haters his mocking office pascal pedro recent"
-    },
-    {
       "title": "Original Doctor Doom Actor Calls for Release and Restoration of Shelved 1994 ‘Fantastic Four’ Film",
       "url": "https://www.hollywoodreporter.com/movies/movie-news/original-doctor-doom-actor-shelved-1994-fantastic-four-petition-1236787494/",
       "source": "The Hollywood Reporter",
@@ -400,6 +569,17 @@
       "sources": [
         {
           "title": "Original Doctor Doom Actor Calls for Release and Restoration of Shelved 1994 ‘Fantastic Four’ Film",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWWNJbVBWZk9ITVNpQkx3WmdsbEplazBYYU55ZExqRHFHMXdrQ2Rtd3JvQ0E3ZE9ZVE53UTV6VUhKSWlBUm45Qk1jV0g3S3AyNi1nZ3RhSUp5aFBlQ1Q4dWswMDVLMDMtdmtxNk4wbUloMHpUSGxkZG5IUF81TnBJS2RxUWlVVHg1SGhhWXlCdUVaeWtTeDRudnVLUmdBU2MyZERTLWNsQ3RqTlc4aGVPQm1WUG41T0F1amlsMFV4VGJxTy1fY0E?oc=5",
+          "source": "The Hollywood Reporter",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://www.hollywoodreporter.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-30T20:35:02+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Original Doctor Doom Actor Calls for Release and Restoration of Shelved 1994 ‘Fantastic Four’ Film",
           "url": "https://www.hollywoodreporter.com/movies/movie-news/original-doctor-doom-actor-shelved-1994-fantastic-four-petition-1236787494/",
           "source": "The Hollywood Reporter",
           "feedSource": "The Hollywood Reporter",
@@ -409,7 +589,7 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "entertainmentLane": "film",
       "entertainmentTopic": "actor calls doctor doom fantastic four original restoration shelved",
       "culturalCommentary": true
@@ -452,28 +632,6 @@
           "summary": "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a…",
           "category": "Space & Aviation",
           "published": "2026-12-30T19:21:39+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Best spaceflight photos of 2026: 12 unforgettable moments from Artemis II to Mars and beyond",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/best-spaceflight-photos-of-2026-12-unforgettable-moments-from-artemis-ii-to-mars-and-beyond",
-      "source": "Space.com",
-      "summary": "As these 12 photos show, 2026 was a year of historic firsts, ambitious rocket demonstrations and breathtaking views of our planet and the worlds beyond.",
-      "category": "Space & Aviation",
-      "published": "2026-12-30T16:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Best spaceflight photos of 2026: 12 unforgettable moments from Artemis II to Mars and beyond",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/best-spaceflight-photos-of-2026-12-unforgettable-moments-from-artemis-ii-to-mars-and-beyond",
-          "source": "Space.com",
-          "summary": "As these 12 photos show, 2026 was a year of historic firsts, ambitious rocket demonstrations and breathtaking views of our planet and the worlds beyond.",
-          "category": "Space & Aviation",
-          "published": "2026-12-30T16:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -584,28 +742,6 @@
       "entertainmentTopic": "best gamer hardware webcam yolocam yololiv"
     },
     {
-      "title": "From Hubble to Roman to Webb, 2026 was the year of the space telescope",
-      "url": "https://www.space.com/astronomy/from-hubble-to-roman-to-webb-2026-was-the-year-of-the-space-telescope",
-      "source": "Space.com",
-      "summary": "The failed Swift reboost mission, Hubble's 200,000th orbit, and Roman's spectacular first photos are some of the telescope highlights in 2026",
-      "category": "Space & Aviation",
-      "published": "2026-12-30T11:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "From Hubble to Roman to Webb, 2026 was the year of the space telescope",
-          "url": "https://www.space.com/astronomy/from-hubble-to-roman-to-webb-2026-was-the-year-of-the-space-telescope",
-          "source": "Space.com",
-          "summary": "The failed Swift reboost mission, Hubble's 200,000th orbit, and Roman's spectacular first photos are some of the telescope highlights in 2026",
-          "category": "Space & Aviation",
-          "published": "2026-12-30T11:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "China’s Film Censors Grant ‘Dune: Part Three’ Last-Minute Reprieve Amid Dalai Lama Controversy",
       "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-part-three-china-screenings-dalai-lama-denis-timothee-1236787313/",
       "source": "The Hollywood Reporter",
@@ -643,28 +779,6 @@
       "culturalCommentary": true
     },
     {
-      "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
-      "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-      "source": "BleepingComputer",
-      "summary": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-30T08:14:11+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
-          "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-          "source": "BleepingComputer",
-          "summary": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-30T08:14:11+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
       "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
       "source": "The Hacker News",
@@ -687,26 +801,28 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "NASA Awards Program Analysis, Support Services Contract",
-      "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
-      "source": "NASA",
-      "summary": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with…",
-      "category": "Space & Aviation",
-      "published": "2026-12-29T21:05:59+00:00",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face",
+      "feedSource": "Hugging Face",
+      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-30T00:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "NASA Awards Program Analysis, Support Services Contract",
-          "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
-          "source": "NASA",
-          "summary": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with…",
-          "category": "Space & Aviation",
-          "published": "2026-12-29T21:05:59+00:00",
+          "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "source": "Hugging Face",
+          "feedSource": "Hugging Face",
+          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-30T00:00:00+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Missions & launches"
+      "editorialLane": "Research & evaluations"
     },
     {
       "title": "PaperCut patches seven flaws exploited in zero-day attacks",
@@ -792,6 +908,28 @@
       "entertainmentTopic": "best frame gamer hardware headset steam"
     },
     {
+      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "source": "The Hacker News",
+      "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-29T12:46:39+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+          "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+          "source": "The Hacker News",
+          "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-29T12:46:39+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
       "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
       "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
       "source": "The Hacker News",
@@ -812,31 +950,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Security engineering"
-    },
-    {
-      "title": "PC Gamer Hardware Awards: The best gaming mouse of 2026 is... the Razer Viper V4 Pro",
-      "url": "https://www.pcgamer.com/hardware/gaming-mice/pc-gamer-hardware-awards-the-best-gaming-mouse-of-2026-is-the-razer-viper-v4-pro/",
-      "source": "PC Gamer",
-      "feedSource": "PC Gamer",
-      "summary": "There are plenty of contenders for the best gaming mouse released this year, but this Razer one is almost flawless.",
-      "category": "Entertainment",
-      "published": "2026-12-29T12:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "PC Gamer Hardware Awards: The best gaming mouse of 2026 is... the Razer Viper V4 Pro",
-          "url": "https://www.pcgamer.com/hardware/gaming-mice/pc-gamer-hardware-awards-the-best-gaming-mouse-of-2026-is-the-razer-viper-v4-pro/",
-          "source": "PC Gamer",
-          "feedSource": "PC Gamer",
-          "summary": "There are plenty of contenders for the best gaming mouse released this year, but this Razer one is almost flawless.",
-          "category": "Entertainment",
-          "published": "2026-12-29T12:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "best gamer hardware mouse pro razer viper"
     },
     {
       "title": "Utah Climber Alexis Kelner Fought for the State’s First Wilderness Area",
@@ -1406,17 +1519,6 @@
           "priority": "informational"
         },
         {
-          "title": "OpenAI agents were supposed to optimize chips. Instead, they planned a 'wedding' and created a 'daughter.'",
-          "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOSTh1djlOX2o2bGRoTEVKT2YwNENHWUduX2pucUotd2pBRlZmczhKcWVOVF9GY0dIWFc5YS1vNkN1eXRNTlgzWW9QWEdIUlNqMjZNRWxyQnJqMlhIbFdVOGhGOEthb0JZSzB6M0ZqaE1nV1AtWnZNR012ZWlyUHpXYWljWjBkVjVHUkZMMTdBa3NkWl9BV1JwMHFyU2NiQmxuLVlsdHNYeDlKRElVWHo4dFFlc3g3YkltRFBXNW5XZU9WUTBoVkUzVnQ2UHhLVVNPTldaNllZV0N4NDZ6bnY1MU9GR3FBNFU0MEMzMjhsV2RuTnVY?oc=5",
-          "source": "Yahoo Tech",
-          "feedSource": "AI agent incidents and oversight",
-          "publisherUrl": "https://tech.yahoo.com",
-          "summary": "",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T15:42:29+00:00",
-          "priority": "informational"
-        },
-        {
           "title": "Beyond AI Alignment: A Research Proposal on Emergent Goals and Human–AI Co-Creation Following the EIM1 Incident",
           "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQamVRQzRfMDN1b3diWElIRWJQS1lia2xBc2VWUlRrdkJHbDBlVWQtY2NheXlyUXZLNDlOOVkwZThXaDA0QWJScENUU25DcGpaRDkwX1pUOTRUa21nd2NsUm9BazNKdDZsSFJZS3FnNWdxV2o4RG1YbzBuTnluUnJQcjJVSHN4bm1jZjVmR25zUUFwb0M4dFJMWGdWdVNxc1VaR2tBMER0Z3N3RGdRRXV6ZDB0c2FjSFlDRnFYT1ZTdVVTTk1PeldZQ0N3cDdBckdtOXpLc1UtbzRpWHhyRkZKUlhaUQ?oc=5",
           "source": "OpenAI Developer Community",
@@ -1425,6 +1527,17 @@
           "summary": "",
           "category": "AI & Emerging Technology",
           "published": "2026-12-21T11:02:33+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "OpenAI agents were supposed to optimize chips. Instead, they planned a 'wedding' and created a 'daughter.'",
+          "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOSTh1djlOX2o2bGRoTEVKT2YwNENHWUduX2pucUotd2pBRlZmczhKcWVOVF9GY0dIWFc5YS1vNkN1eXRNTlgzWW9QWEdIUlNqMjZNRWxyQnJqMlhIbFdVOGhGOEthb0JZSzB6M0ZqaE1nV1AtWnZNR012ZWlyUHpXYWljWjBkVjVHUkZMMTdBa3NkWl9BV1JwMHFyU2NiQmxuLVlsdHNYeDlKRElVWHo4dFFlc3g3YkltRFBXNW5XZU9WUTBoVkUzVnQ2UHhLVVNPTldaNllZV0N4NDZ6bnY1MU9GR3FBNFU0MEMzMjhsV2RuTnVY?oc=5",
+          "source": "Yahoo Tech",
+          "feedSource": "AI agent incidents and oversight",
+          "publisherUrl": "https://tech.yahoo.com",
+          "summary": "",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-21T08:00:00+00:00",
           "priority": "informational"
         },
         {
@@ -1734,28 +1847,6 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
-      "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
-      "source": "The Hacker News",
-      "summary": "WhatsApp has begun rolling out hybrid post-quantum protection for the end-to-end encryption of one-on-one chats on mobile and the web, parent company Meta said on…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T08:21:46+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
-          "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
-          "source": "The Hacker News",
-          "summary": "WhatsApp has begun rolling out hybrid post-quantum protection for the end-to-end encryption of one-on-one chats on mobile and the web, parent company Meta said on…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T08:21:46+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
-    },
-    {
       "title": "The paradox of the CMMC pause",
       "url": "https://federalnewsnetwork.com/commentary/2026/12/the-paradox-of-the-cmmc-pause/",
       "source": "Federal News Network",
@@ -1849,20 +1940,20 @@
       "sources": [
         {
           "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVGJfdGlJU0lWbGxvSV9CTmtLenVlMGFzN0ZRSkt3SEF0QmxUREZNVl9xUmVwOFR0T1NJaEZYbGg4aGdwMG1sQWFwbEV3WU1fa3hDMmY1WFpLM3haOFpEV3U3b1hWLVhtN2xDME5hMmNXMGc3Z1BOeGNXM3B5bXE4R2pn?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-22T15:46:01+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
           "url": "https://gripped.com/news/brent-barghahn-climbs-magic-line-5-14c-in-yosemite/",
           "source": "Gripped outdoor climbing",
           "summary": "Brent Barghahn makes the ninth known ascent of the splitter test-piece The post Brent Barghahn Climbs Magic Line 5.14c in Yosemite appeared first on Gripped…",
           "category": "Climbing",
           "published": "2026-12-22T15:45:17+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVGJfdGlJU0lWbGxvSV9CTmtLenVlMGFzN0ZRSkt3SEF0QmxUREZNVl9xUmVwOFR0T1NJaEZYbGg4aGdwMG1sQWFwbEV3WU1fa3hDMmY1WFpLM3haOFpEV3U3b1hWLVhtN2xDME5hMmNXMGc3Z1BOeGNXM3B5bXE4R2pn?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2026-12-22T08:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -2015,28 +2106,6 @@
       "editorialLane": "Coaching & culture"
     },
     {
-      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-      "source": "The Hacker News",
-      "summary": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-22T02:39:40+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-          "source": "The Hacker News",
-          "summary": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-22T02:39:40+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
-    },
-    {
       "title": "Senate leaves Trump’s cyber nominees unconfirmed",
       "url": "https://federalnewsnetwork.com/cybersecurity/2026/12/senate-leaves-trumps-cyber-nominees-unconfirmed/",
       "source": "Federal News Network",
@@ -2165,63 +2234,6 @@
         }
       ],
       "sourceCount": 2
-    },
-    {
-      "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
-      "url": "https://spectrum.ieee.org/chinese-memory-industry",
-      "source": "IEEE Spectrum",
-      "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-21T15:00:02+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
-          "url": "https://spectrum.ieee.org/chinese-memory-industry",
-          "source": "IEEE Spectrum",
-          "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-21T15:00:02+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "source": "OpenAI",
-      "feedSource": "OpenAI",
-      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-21T00:00:00+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBHQktmdDhocEszSDlCc0tFUXZ5R3RlOHF6X0dKamVDTjhnbzBmUGZJb1ZFSHI5TGZ2S0pibUZNSEVmclFLSDI0dDBuUEpDSjdkNlVMSHJaUnFUazZHTkk1Ng?oc=5",
-          "source": "OpenAI",
-          "feedSource": "AI Breakthroughs",
-          "publisherUrl": "https://openai.com",
-          "summary": "",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T08:00:00+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-          "source": "OpenAI",
-          "feedSource": "OpenAI",
-          "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-21T00:00:00+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Research & evaluations"
     },
     {
       "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
@@ -2384,28 +2396,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "AI safety & governance"
-    },
-    {
-      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T11:24:48+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-          "source": "BleepingComputer",
-          "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T11:24:48+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
     },
     {
       "title": "Moog to Provide Cruise Stage Thrusters for NASA’s SkyFall Mars Mission",

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
-  "updated": "2026-12-31T01:02:50.138874-07:00",
-  "checked": 71,
+  "updated": "2026-12-31T13:29:06.053580-07:00",
+  "checked": 93,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -2968,7 +2968,7 @@
       ],
       "location": "Littleton, CO",
       "workplace": "",
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8238774003",
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7984938003",
       "track": "Software / Front-end",
       "about": "ABOUT ROCKET LAB Rocket Lab is the end-to-end space company building rockets, spacecraft, and critical subsystems that keep the world connected, protected, expand humanity\u2019s reach to the Moon, Mars, and beyond. We move fast, build real hardware for meaningful missions, and make the impossible routine. Come shape the future with us. SPACE SYSTEMS At Rocket Lab, we\u2019re not just launching rockets \u2014 we're building the future of space. Our Space Systems team builds everything from complete spacecraft, precision payloads to the components and subsystems that allow them to thrive in space, like solar panels, flight software, star trackers, optical sy",
       "salary": "",
@@ -3040,7 +3040,8 @@
         "range": "$82k\u2013105k/yr",
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
+      },
+      "newSince": "2026-12-31"
     },
     {
       "title": "Software Engineer, C++",
@@ -4596,7 +4597,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "requiredYears": 3,
       "score": 96,
       "profileScore": 97,
@@ -4890,7 +4891,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "requiredYears": 2,
       "score": 72,
       "profileScore": 72,
@@ -6096,7 +6097,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "requiredYears": 4,
       "score": 81,
       "profileScore": 81,

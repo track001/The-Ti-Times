@@ -1,6 +1,15 @@
 {
   "discussions": [
     {
+      "title": "Police issue warning as viral ‘mog battles’ descend on Britain’s high streets",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUUJzQ1U5RUxmRWdjemFHRGtqZ3RBc1NtLUpHbk9mZFFMQ0dzOXUzM202U2t2RFQxRmpVS3lrNUNaUVU3YzV6QjAzXzJPWHV5WWZtZDBnZVJRdUVEcjl1WWFpV3hENzlveUs4Y3VfWG9EWldCMDN2OEYyb08zYS1xYmlZUmNBVHR2RFlWdjhRTXJ1NUhOejdlekRfNXNfdzVFU1BLeWQ5amNwQkxOTEhYXzQ2VzlIcld6SzhaQ0drUQ?oc=5",
+      "source": "The Guardian",
+      "lane": "Public conversation",
+      "published": "2026-12-31T08:00:00+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
       "title": "Judge rejects Google, Meta and TikTok bid to block California youth social media law",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNb1J2bUc5ZTA5QllZd1E3cTdjTk5sYjJiRnFuNVJJRm1rVVRZdzd3aFg1RE9xMFpseVlUWXJBaVdzak9XU2FZNkZJbzFhSWRTOHJEdTA4MXJIcUlxYW40OVRPcWp1TjVzTENKMU91WjhXSmtFQlhidThndjkydDdpZWRzSG5keTFUR1I3QlZ3SDYzNkNmaldZeEllMk4xUQ?oc=5",
       "source": "The Guardian",
@@ -41,78 +50,55 @@
       "published": "2026-12-29T21:05:48+00:00",
       "evidence": "Reported online discussion",
       "related": []
-    },
-    {
-      "title": "Alabama Barker Posts Holiday TikTok Haul 1 Year After Saying She Wouldn’t Due to Viral Lingerie Gifts from Dad Travis Barker",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUzloSGUyNnM1YmZxcWo0dXJib2JaWEZ3Mi1GUW1YWlBCMWp5UTJqUEFiTFpmNUw4LXhoMFNTZ3JieVc2VWlvUmJmTlQ0elVZNlcwYnAyUjRDOVBLV2ZtbGlvdFdSQlpMNDh0c015OTVkNlJYb2dyYnJHWWxsVXAyanFXaEVwcUZKZ2VxYg?oc=5",
-      "source": "People",
-      "lane": "Everyday life",
-      "published": "2026-12-27T18:08:40+00:00",
-      "evidence": "Reported online discussion",
-      "related": []
     }
   ],
   "searches": [
     {
-      "title": "lake tahoe snow storm",
-      "published": "2026-12-31T07:30:00+00:00",
+      "title": "nuggets vs timberwolves",
+      "published": "2026-12-31T20:00:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "‘Extreme’ Avalanche Threat in California Prompts Resort Closures Around Lake Tahoe",
-          "url": "https://www.nytimes.com/2026/12/30/weather/sierra-avalanche-tahoe-ski-storm.html",
+          "title": "Rudy Gobert, Jaden McDaniels and the Wolves continue magical hold over the Nuggets - The Athletic",
+          "url": "https://www.nytimes.com/athletic/7895751/2026/12/29/rudy-gobert-jaden-mcdaniels-timberwolves-win-nuggets/",
           "source": "The New York Times"
         }
       ],
-      "traffic": "200+"
+      "traffic": "5000+"
     },
     {
-      "title": "bar",
-      "published": "2026-12-31T07:30:00+00:00",
+      "title": "sza",
+      "published": "2026-12-31T19:40:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "What Happened When a Gay Bar Aired the New ‘Harry Potter’ Series",
-          "url": "https://www.nytimes.com/2026/12/30/nyregion/harry-potter-phoenix-bar-nyc-lgbtq.html",
-          "source": "The New York Times"
-        }
-      ],
-      "traffic": "200+"
-    },
-    {
-      "title": "alix earle",
-      "published": "2026-12-31T07:30:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Alix Earle Teases ‘Fully’ Dissolving Her Lip Filler After First Session Left Her Feeling ‘So Good’",
-          "url": "https://people.com/alix-earle-reveals-why-she-dissolved-her-lip-filler-12424149",
+          "title": "SZA and Travis Scott Drag Race in New ‘Low’ Music Video: ‘End of the Year, End of an Era’",
+          "url": "https://people.com/sza-travis-scott-drag-race-low-music-video-12431061",
           "source": "People"
         }
       ],
-      "traffic": "100+"
+      "traffic": "200+"
     },
     {
-      "title": "hotel",
-      "published": "2026-12-31T07:20:00+00:00",
+      "title": "stock market futures",
+      "published": "2026-12-31T19:30:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "‘The last bonanza’: Trump strikes renew dreams of riches in post-Castro Cuba",
-          "url": "https://www.nbcnews.com/business/business-news/trump-cuba-attack-renews-dreams-post-castro-riches-rcna616816",
-          "source": "NBC News"
+          "title": "Jump in Oil Prices Serves as Reminder of Iran War’s Economic Toll",
+          "url": "https://www.nytimes.com/2026/12/31/business/oil-prices-iran-war.html",
+          "source": "The New York Times"
         }
       ],
-      "traffic": "2000+"
+      "traffic": "1000+"
     }
   ],
-  "discussionUpdated": "2026-12-31T08:02:46.195115+00:00",
-  "searchUpdated": "2026-12-31T08:02:46.195115+00:00",
+  "discussionUpdated": "2026-12-31T20:28:56.980190+00:00",
+  "searchUpdated": "2026-12-31T20:28:56.980190+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-31T08:02:46.195115+00:00"
+  "attemptedAt": "2026-12-31T20:28:56.980190+00:00"
 }

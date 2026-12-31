@@ -3,6 +3,14 @@
   "status": "verified",
   "items": [
     {
+      "id": "43258399",
+      "title": "Clinical features associated with adult ADHD and co-occurring substance use or substance use disorder: a systematic review and meta-analysis.",
+      "date": "2026-12-30",
+      "journal": "European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology",
+      "type": "IM, Journal Article",
+      "topic": "Women & autism/ADHD"
+    },
+    {
       "id": "43242409",
       "title": "ADHD and Trait Emotional Intelligence in Adulthood: Latent Profiles and Transitions Across a 15-Year Period.",
       "date": "2026-12-26",
@@ -88,14 +96,6 @@
       "date": "2026-12-18",
       "journal": "Child neuropsychology : a journal on normal and abnormal development in childhood and adolescence",
       "type": "Journal Article",
-      "topic": "Women & autism/ADHD"
-    },
-    {
-      "id": "43209664",
-      "title": "Motor impairments and clinical characteristics in Brazilian individuals with autism spectrum disorder: a cross-sectional study.",
-      "date": "2026-12-18",
-      "journal": "Revista paulista de pediatria : orgao oficial da Sociedade de Pediatria de Sao Paulo",
-      "type": "research-article, Journal Article",
       "topic": "Women & autism/ADHD"
     }
   ]
