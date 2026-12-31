@@ -142,3 +142,17 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .reading-actions .reading-done{color:#b6e2c9;border-color:#97c9b26b}
 .reading-scope{display:block;font-size:11px;opacity:.8;margin-top:3px;font-weight:400}
 @media(max-width:719px){.reading-actions button,.reading-filter button{min-height:44px}.reading-actions{gap:7px}}
+
+/* Feed stories read like the compact current-events and local-news disclosures. */
+.app[data-topic="Feed"] .daily-brief .feed-story-content{min-width:0}
+.app[data-topic="Feed"] .daily-brief .feed-story-detail{margin:0;padding:0;border:0;background:transparent;min-width:0}
+.app[data-topic="Feed"] .daily-brief .feed-story-detail>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:7px 0;min-height:36px;text-align:left;overflow-wrap:anywhere}
+.app[data-topic="Feed"] .daily-brief .feed-story-detail>summary::-webkit-details-marker{display:none}
+.app[data-topic="Feed"] .daily-brief .feed-story-detail>summary::after{content:none}
+.app[data-topic="Feed"] .daily-brief .feed-story-detail>summary svg{flex:none;transition:transform 150ms ease}
+.app[data-topic="Feed"] .daily-brief .feed-story-detail[open]>summary svg{transform:rotate(180deg)}
+.app[data-topic="Feed"] .daily-brief .feed-story-synopsis{padding:3px 0 8px;min-width:0}
+.reading-actions button.reading-done{color:#c5f2d7;border-color:#77ba98;background:#24483d;opacity:1}
+.reading-actions button.reading-done:is(:hover,:focus-visible){color:#e1ffee;border-color:#a9e5c5;background:#315b49}
+@media(max-width:719px){.app[data-topic="Feed"] .daily-brief .feed-story-detail>summary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.app[data-topic="Feed"] .daily-brief .feed-story-detail>summary svg{transition:none}}
