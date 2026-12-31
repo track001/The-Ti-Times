@@ -32,7 +32,7 @@ function Repayment({uid}){
  return <section className="rp-shell">
  <button className="rp-toggle" type="button" aria-expanded={open} onClick={()=>{setOpen(v=>!v);if(!open)refresh().catch(()=>{})}}>Repayment Agreement <span>{open?'−':'+'}</span></button>
  {open&&<div className="rp-body"><h3>Clarity, not punishment</h3><p>I care about us, and I want money to be something we can talk about honestly, without resentment or uncertainty. This is a way to put mutually acknowledged expenses and a realistic plan in writing, rather than relying on promises or making either person guess what is expected.</p>
- {owner&&<p>{data.context}</p>}
+ {owner&&<><p>{data.context}</p><p className="rp-note">After we talk in person, and only if we both agree on the facts and payment terms, use Offer for Review to make the draft available on the other newspaper. No agreement is shared automatically.</p></>}
  <p>We can review the facts, correct anything we disagree on, and choose dates together. A financial obligation is separate from our relationship. Either person may decline an agreement; neither is required to stay together or live together.</p>
  <p className="rp-note">Only specifically listed and agreed amounts are included. Gifts and waived expenses are excluded. This is a draft reimbursement agreement, not legal advice, a notarization, or a guarantee of collection. Review the terms and seek independent Colorado legal advice before signing.</p>
  <div className="rp-actions">{owner&&<button type="button" disabled={busy} onClick={()=>{setSelected('');setDraft(newDraft(data.suggested_expense));setMessage('')}}>Prepare Private Draft</button>}<button type="button" disabled={busy} onClick={()=>refresh().catch(()=>setMessage('Refresh failed.'))}>Refresh</button></div>
