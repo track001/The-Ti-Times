@@ -4,6 +4,61 @@ import './privateDialogue.css';
 const empty=()=>({scores:{},answers:{},acts:'',owned:'',repair:'',checkIn:'',commitment:'',startDate:''});
 const weeks=['Baseline','Week 1','Week 2','Week 3','Week 4 / Day 30'];
 const display=v=>v===undefined||v===''?'Not rated':v;
+
+const dollars=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n/100);
+function paymentSchedule(config,entry={}){
+ const total=Math.max(0,Math.round(Number(config.amount)*100)||0);
+ const upfront=Math.min(total,Math.max(0,Math.round(Number(entry.upfront)*100)||0));
+ const weeks=Math.min(12,Math.max(1,Math.trunc(Number(entry.installments)||config.exampleWeeks||4)));
+ const remaining=total-upfront,each=Math.floor(remaining/weeks),extra=remaining%weeks;
+ const first=entry.firstPayment?new Date(entry.firstPayment+"T12:00:00Z"):null;
+ const rows=remaining?Array.from({length:weeks},(_,i)=>{
+   const d=first&&Number.isFinite(first.getTime())?new Date(first.getTime()+i*7*86400000):null;
+   return {amount:each+(i<extra?1:0),date:d?d.toISOString().slice(0,10):""};
+ }):[];
+ return {total,upfront,remaining,rows,weeks};
+}
+function FinanceSchedule({config,entry}){
+ const s=paymentSchedule(config,entry);
+ return <div className="pd-finance-schedule"><p><strong>{config.label}: {dollars(s.total)}</strong> · due {config.due}</p><p>Proposed up-front: {dollars(s.upfront)}{s.upfront>0&&(" · "+(entry?.upfrontDate||"date not chosen"))} · Remaining: {dollars(s.remaining)}</p>{s.rows.length>0&&<div style={{overflowX:"auto"}}><table style={{width:"100%",textAlign:"left"}}><thead><tr><th>Payment</th><th>Proposed date</th><th>Amount</th></tr></thead><tbody>{s.rows.map((r,i)=><tr key={i}><td>Week {i+1}</td><td>{r.date||"Choose first date"}</td><td>{dollars(r.amount)}</td></tr>)}</tbody></table></div>}<p>Proposal only, not a confirmed agreement. Next month's rent and essentials are separate.</p></div>
+}
+const financeBaseline=[
+ ["incomeGoal","Monthly income needed to cover my share of essentials ($)","number"],
+ ["weeklyTarget","Job applications or contract inquiries I commit to per week","number"],
+ ["avenues","Employment or contract alternatives I will pursue","text"],
+ ["incomeFallback","What I will do if my income plan or installment fails","text"],
+ ["nextMonth","How I will cover next month's rent separately","text"],
+ ["rentShare","My proposed responsibility for rent, food, Wi-Fi, utilities and other expenses","text"],
+ ["chores","Household tasks I will own without reminders","text"],
+ ["timeTogether","Free or low-cost time together that I will initiate","text"],
+];
+const financeWeekly=[
+ ["paid","Actual installment paid this week ($; leave blank if not applicable)","number"],
+ ["paidDate","Payment date","date"],
+ ["applications","Completed job applications or contract inquiries (count)","number"],
+ ["workProgress","Employment / contract progress and next step","text"],
+ ["nextPayment","Next payment amount and date or revised proposal","text"],
+ ["chores","Household tasks I completed independently","text"],
+ ["timeTogether","Quality time I independently initiated","text"],
+];
+function FinanceFields({config,entry={},onChange,baseline,busy}){
+ const change=(key,value)=>onChange({...entry,[key]:value});
+ const fields=baseline?financeBaseline:financeWeekly;
+ return <fieldset disabled={busy}><legend>{baseline?"Financial & household proposal":"Financial & household progress"}</legend>
+ {baseline&&<><p>Each person can enter their own proposal before discussing it. Choose realistic amounts, dates, and actions rather than promising income you do not have.</p><div className="pd-ratings">
+ <label>Available up-front payment ($)<input type="number" min="0" max={config.amount} step="0.01" value={entry.upfront??""} onChange={e=>change("upfront",e.target.value)}/></label>
+ <label>Up-front payment date<input type="date" value={entry.upfrontDate||""} onChange={e=>change("upfrontDate",e.target.value)}/></label>
+ <label>Number of weekly installments<select value={entry.installments||String(config.exampleWeeks||4)} onChange={e=>change("installments",e.target.value)}>{Array.from({length:12},(_,i)=><option key={i} value={i+1}>{i+1} {i===0?"week":"weeks"}</option>)}</select></label>
+ <label>First installment date<input type="date" value={entry.firstPayment||""} onChange={e=>change("firstPayment",e.target.value)}/></label>
+ </div><FinanceSchedule config={config} entry={entry}/></>}
+ <div className="pd-ratings">{fields.map(([k,label,type])=><label key={k}>{label}{type==="text"?<textarea rows={2} maxLength={1200} value={entry[k]||""} onChange={e=>change(k,e.target.value)}/>:<input type={type} min={type==="number"?"0":undefined} step={type==="number"?(k==="paid"||k==="incomeGoal"?"0.01":"1"):undefined} placeholder={k==="weeklyTarget"?"Proposed: "+config.applicationTarget:undefined} value={entry[k]??""} onChange={e=>change(k,e.target.value)}/>}</label>)}</div>
+ </fieldset>
+}
+function FinanceSummary({config,entry,baseline}){
+ if(!entry)return null;
+ return <div><h4>{baseline?"Financial & household proposal":"Financial & household progress"}</h4>{baseline&&<FinanceSchedule config={config} entry={entry}/>}<ul>{(baseline?financeBaseline:financeWeekly).map(([k,label])=>entry[k]!==undefined&&entry[k]!==""?<li key={k}><strong>{label}:</strong> {entry[k]}</li>:null)}</ul></div>
+}
+
 export default function PrivateDialogue(){
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
  const owner=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null;
@@ -57,10 +112,10 @@ export default function PrivateDialogue(){
  <h3>{week}: my independent reflection</h3>{week==="Baseline"&&<label className="pd-answer">Agreed start date<input type="date" disabled={busy} value={draft.startDate||""} onChange={e=>change("startDate",e.target.value)}/></label>}<p>1 = consistently unmet, 3 = inconsistent, 5 = consistently met. Leave unrated if not applicable. These describe your experience, not a grade of your partner.</p>
  <fieldset disabled={busy}><legend>My experience</legend><div className="pd-ratings">{p.metrics.map((m,i)=><label key={i}><span>{m}</span><select value={draft.scores?.[i]??''} onChange={e=>change('scores',{...draft.scores,[i]:e.target.value})}><option value="">Not rated</option>{[1,2,3,4,5].map(n=><option key={n} value={String(n)}>{n} / 5</option>)}</select></label>)}</div></fieldset>
  <fieldset disabled={busy}><legend>Observable effort</legend><div className="pd-ratings">{[['acts','Supportive acts I initiated (count)'],['owned','Responsibilities I owned without reminders'],['repair','Conflict repair and reconnection'],['checkIn','Weekly check-in / date'],['commitment','My commitment and date (including finances if relevant)']].map(([k,label])=><label key={k}><span>{label}</span><input type={k==='acts'?'number':'text'} min={k==='acts'?0:undefined} maxLength={500} value={draft[k]||''} onChange={e=>change(k,e.target.value)}/></label>)}</div></fieldset>
- <fieldset disabled={busy}><legend>Reflect before discussing</legend>{p.questions.map((q,i)=><label className="pd-answer" key={i}>{q}<textarea maxLength={2000} rows={3} value={draft.answers?.[i]||''} onChange={e=>change('answers',{...draft.answers,[i]:e.target.value})}/></label>)}</fieldset>
+ {p.finance&&<FinanceFields config={p.finance} entry={draft.finance||{}} onChange={v=>change("finance",v)} baseline={week==="Baseline"} busy={busy}/>}<fieldset disabled={busy}><legend>Reflect before discussing</legend>{p.questions.map((q,i)=><label className="pd-answer" key={i}>{q}<textarea maxLength={2000} rows={3} value={draft.answers?.[i]||''} onChange={e=>change('answers',{...draft.answers,[i]:e.target.value})}/></label>)}</fieldset>
  <div className="pd-controls"><button disabled={busy} onClick={()=>save(false)}>Save private draft</button>{data.shared&&<button disabled={busy} onClick={()=>save(true)}>Share this week</button>}{ownPublished[week]&&<button disabled={busy} onClick={retract}>Unshare this week</button>}<button disabled={busy||dirty} onClick={()=>refresh(true)}>Refresh</button></div>
  {dirty&&<p role="status">Unsaved changes</p>}<p role="status">{notice}</p>
- <h3>Weekly comparison</h3><p>Only intentionally shared reflections appear here. Your private draft stays private.</p><div className="pd-comparison">{weeks.map(w=><details key={w} open={w===week?true:undefined}><summary>{w} · {ownPublished[w]?'My shared copy':'Not shared by me'} · {other[w]?'Partner shared':'Partner not shared'}</summary><div className="pd-compare-grid">{[['Me',ownPublished[w]],['Partner',other[w]]].map(([label,record])=><div key={label}><h4>{label}</h4>{record?<><ul>{p.metrics.map((m,i)=><li key={i}>{m}: <strong>{display(record.scores?.[i])}</strong></li>)}</ul>{record.startDate&&<p>Agreed start: {record.startDate}</p>}<p>Supportive acts: {display(record.acts)}</p><p>Responsibilities: {record.owned||'Not entered'}</p><p>Repair: {record.repair||'Not entered'}</p><p>Check-in: {record.checkIn||'Not entered'}</p><p>Commitment: {record.commitment||'Not entered'}</p>{p.questions.map((q,i)=><div key={i}><strong>{q}</strong><p>{record.answers?.[i]||'Not answered'}</p></div>)}</>:<p>No shared reflection yet.</p>}</div>)}</div></details>)}</div>
+ <h3>Weekly comparison</h3><p>Only intentionally shared reflections appear here. Your private draft stays private.</p><div className="pd-comparison">{weeks.map(w=><details key={w} open={w===week?true:undefined}><summary>{w} · {ownPublished[w]?'My shared copy':'Not shared by me'} · {other[w]?'Partner shared':'Partner not shared'}</summary><div className="pd-compare-grid">{[['Me',ownPublished[w]],['Partner',other[w]]].map(([label,record])=><div key={label}><h4>{label}</h4>{record?<><ul>{p.metrics.map((m,i)=><li key={i}>{m}: <strong>{display(record.scores?.[i])}</strong></li>)}</ul>{record.startDate&&<p>Agreed start: {record.startDate}</p>}<p>Supportive acts: {display(record.acts)}</p><p>Responsibilities: {record.owned||'Not entered'}</p><p>Repair: {record.repair||'Not entered'}</p><p>Check-in: {record.checkIn||'Not entered'}</p><p>Commitment: {record.commitment||'Not entered'}</p>{p.finance&&<FinanceSummary config={p.finance} entry={record.finance} baseline={w==="Baseline"}/>}{p.questions.map((q,i)=><div key={i}><strong>{q}</strong><p>{record.answers?.[i]||'Not answered'}</p></div>)}</>:<p>No shared reflection yet.</p>}</div>)}</div></details>)}</div>
  </div><details className="pd-sources"><summary>References and context</summary><p>{p.note}</p><ul>{p.sources.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details>
  {own&&<div className="pd-reminder"><h3>After our in-person conversation</h3><p>Reminder: review the presentation together first. Share only if you choose to, so both newspapers can become a common reference. You can revoke access at any time; previously read or copied information cannot be recalled.</p><button disabled={busy} onClick={shareWorkspace}>{data.shared?'Revoke shared access':'Share with partner’s newspaper'}</button><p role="status">{notice}</p></div>}
  </>}
