@@ -60,7 +60,7 @@ export async function signIn(connect=false,{returnToTab=false,travelDocs=false,t
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Open the newspaper directly in Safari or Chrome and retry.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_shared_recipes?')||path.startsWith('/rest/v1/newspaper_stream_watch?')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings')||path.startsWith('/rest/v1/newspaper_desk?')&&path.includes('item_key=eq.ti-address-history-vault'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_private_dialogue')||path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_shared_recipes?')||path.startsWith('/rest/v1/newspaper_stream_watch?')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings')||path.startsWith('/rest/v1/newspaper_desk?')&&path.includes('item_key=eq.ti-address-history-vault'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -503,3 +503,20 @@ export function updateRecommendation(id,status){
  return request('/rest/v1/newspaper_recommendations?id=eq.'+encodeURIComponent(id),'PATCH',{status});
 }
 
+
+ // Fixed-scope private conversation API; server-side RLS is the authority.
+export async function dialogueRequest(op,value){
+ const owner=getAccountSnapshot().user?.id;if(!owner||!accountReady())throw Error('Sign in first');
+ const id='relationship-review',plan='/rest/v1/paper_private_dialogue?id=eq.'+id,base='/rest/v1/paper_private_dialogue_',drafts=base+'responses?dialogue_id=eq.'+id+'&author_id=eq.'+encodeURIComponent(owner),shared=base+'published?dialogue_id=eq.'+id;
+ if(op==='plan')return request(plan+'&select=id,owner_id,shared,payload');
+ if(op==='drafts')return request(drafts+'&select=payload');
+ if(op==='published')return request(shared+'&select=author_id,payload');
+ let path,body;
+ if(op==='saveDraft'){path=drafts;body={payload:value}}
+ else if(op==='savePublished'){path=shared+'&author_id=eq.'+encodeURIComponent(owner);body={payload:value}}
+ else if(op==='sharePlan'){path=plan+'&owner_id=eq.'+encodeURIComponent(owner);body={shared:value===true}}
+ else throw Error('Unsupported operation');
+ const rows=await request(path,'PATCH',body);
+ if(!Array.isArray(rows)||rows.length!==1)throw Error('Change not confirmed');
+ return true;
+}
