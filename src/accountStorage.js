@@ -520,3 +520,5 @@ export async function dialogueRequest(op,value){
  if(!Array.isArray(rows)||rows.length!==1)throw Error('Change not confirmed');
  return true;
 }
+
+export const repaymentRequest=(op,args={})=>request('/rest/v1/rpc/paper_repayment_action','POST',{op,args});
