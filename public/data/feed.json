@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "schedule",
+  "collectionTrigger": "push",
   "scheduledRuns": [
     {
       "day": "2026-12-24",
@@ -86,21 +86,19 @@
       "completedAt": "2026-12-31T07:48:15.068322+00:00"
     }
   ],
-  "generatedAt": "2026-12-31T07:48:15.068322+00:00",
-  "collectionStartedAt": "2026-12-31T07:47:55.993532+00:00",
+  "generatedAt": "2026-12-31T08:02:37.995574+00:00",
+  "collectionStartedAt": "2026-12-31T08:02:24.127849+00:00",
   "latestArticleAt": "2026-12-31T05:00:00+00:00",
-  "successfulSources": 93,
+  "successfulSources": 95,
   "totalSources": 96,
   "failedSources": [
-    "Chicago gym news",
-    "UKClimbing news",
-    "Colorado climbing discovery"
+    "UKClimbing news"
   ],
-  "rawArticleCount": 1414,
-  "clusteredStoryCount": 1292,
+  "rawArticleCount": 1411,
+  "clusteredStoryCount": 1288,
   "storyCount": 93,
   "groupedStories": 32,
-  "duplicatesConsolidated": 122,
+  "duplicatesConsolidated": 123,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,

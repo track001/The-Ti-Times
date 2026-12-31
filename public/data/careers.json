@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
-  "updated": "2026-12-31T00:48:28.997132-07:00",
-  "checked": 68,
+  "updated": "2026-12-31T01:02:50.138874-07:00",
+  "checked": 71,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -2968,7 +2968,7 @@
       ],
       "location": "Littleton, CO",
       "workplace": "",
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7984938003",
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8238774003",
       "track": "Software / Front-end",
       "about": "ABOUT ROCKET LAB Rocket Lab is the end-to-end space company building rockets, spacecraft, and critical subsystems that keep the world connected, protected, expand humanity\u2019s reach to the Moon, Mars, and beyond. We move fast, build real hardware for meaningful missions, and make the impossible routine. Come shape the future with us. SPACE SYSTEMS At Rocket Lab, we\u2019re not just launching rockets \u2014 we're building the future of space. Our Space Systems team builds everything from complete spacecraft, precision payloads to the components and subsystems that allow them to thrive in space, like solar panels, flight software, star trackers, optical sy",
       "salary": "",
@@ -3040,8 +3040,7 @@
         "range": "$82k\u2013105k/yr",
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      },
-      "newSince": "2026-12-31"
+      }
     },
     {
       "title": "Software Engineer, C++",
@@ -6876,7 +6875,7 @@
       "newSince": ""
     },
     "rocketlab|greenhouse:8238774003": {
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "newSince": ""
     },
     "anduril|greenhouse:5335070007": {

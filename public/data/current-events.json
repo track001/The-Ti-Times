@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T07:48:17.781691+00:00",
+  "updated": "2026-12-31T08:02:39.844953+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -39,7 +39,7 @@
       "responses": []
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Americas",
       "kind": "security",
       "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "region": "Europe",
+      "region": "United States",
       "kind": "diplomacy",
       "title": "Trump's Taiwan comments become backdrop to annual speech by China's Xi",
       "summary": "",
@@ -82,6 +82,16 @@
       ]
     },
     {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T04:35:12+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+      "responses": []
+    },
+    {
       "region": "Asia & Pacific",
       "kind": "security",
       "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
@@ -91,33 +101,23 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
       "responses": [
         {
-          "label": "Online discussion",
-          "title": "Trump calls Taiwan part of China in social media post",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T08:51:02+00:00"
-        },
-        {
           "label": "Reported position",
           "title": "Trump says US struck military targets in Cuba, destroyed weapons",
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
           "source": "Reuters",
           "published": "2026-12-28T09:14:31+00:00"
+        },
+        {
+          "label": "Online discussion",
+          "title": "Trump calls Taiwan part of China in social media post",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T08:51:02+00:00"
         }
       ]
     },
     {
-      "region": "United States",
-      "kind": "disaster",
-      "title": "Earthquake of magnitude 6.1 strikes south of Indonesia's Java, GFZ says",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T03:12:48+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVWdZUGZZRTdLejVmUHpNYW5Rd01vUDV4dGFCZXFraEhFQ1lFT3RzZXRHUy1ERmlpME1xV3A3X2JMRGhmb0UxTDNicjNNTlhOaTJxWnU0RzhVZTZCTjV6dkgxaVRfSE5YQ09mUWJVSnZpbUcyLUhINktmaUd6Tm5taWZPVEpsb3RrZWJWaDhqT2pHNWQ1ZUE1YXNhLUwxcWp3bWVUTk91bFFzcV9lWDZVOVJEd2thaGdIQTJR?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
       "kind": "cyber",
       "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
       "summary": "",
@@ -148,7 +148,7 @@
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Americas",
       "kind": "security",
       "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
@@ -166,7 +166,7 @@
       "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "region": "Europe",
+      "region": "United States",
       "kind": "diplomacy",
       "title": "Trump's Taiwan comments become backdrop to annual speech by China's Xi",
       "summary": "",
@@ -202,7 +202,7 @@
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVWdZUGZZRTdLejVmUHpNYW5Rd01vUDV4dGFCZXFraEhFQ1lFT3RzZXRHUy1ERmlpME1xV3A3X2JMRGhmb0UxTDNicjNNTlhOaTJxWnU0RzhVZTZCTjV6dkgxaVRfSE5YQ09mUWJVSnZpbUcyLUhINktmaUd6Tm5taWZPVEpsb3RrZWJWaDhqT2pHNWQ1ZUE1YXNhLUwxcWp3bWVUTk91bFFzcV9lWDZVOVJEd2thaGdIQTJR?oc=5"
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
       "kind": "cyber",
       "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
       "summary": "",
@@ -637,6 +637,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T07:48:17.781691+00:00",
-  "attemptedAt": "2026-12-31T07:48:17.781691+00:00"
+  "localCheckedAt": "2026-12-31T08:02:39.844953+00:00",
+  "attemptedAt": "2026-12-31T08:02:39.844953+00:00"
 }
