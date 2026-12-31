@@ -31,6 +31,8 @@ import DirectionIcon from './DirectionIcon.jsx';
 import {updateApplication,applicationDetails} from './jobApplicationLogic.js';
 import ListeningNow from './ListeningNow.jsx';
 import DiningPicks,{SavedDining} from './DiningPicks.jsx';
+import TisCafe from './TisCafe.jsx';
+import {Coffee as CafeIcon} from 'lucide-react';
 import {useSharedDining} from './useSharedDining.js';
 import SecurityOverview from './SecurityOverview.jsx';
 import EngineeringFlow from './EngineeringFlow.jsx';
@@ -142,6 +144,7 @@ const TABS = [
   { name: 'Wellbeing', icon: Brain },
   { name: 'Finance', icon: TrendingUp },
   { name: 'Restaurants of the Week', icon: Utensils },
+  { name: 'Ti’s Café', icon: CafeIcon },
   { name: 'Entertainment', icon: Gamepad2 },
   { name: 'Streaming', icon: Tv },
   { name: 'Whiteboard', icon: Pencil },
@@ -1605,7 +1608,8 @@ function App() {
         {tab === 'Address book' && audit.allowed && <AddressHistory/>}
         {tab === 'Church' && <ChurchLearning/>}
         {tab === 'Current Events' && <CurrentEvents saved={saved} onSave={toggleSaved}/>}
-        {tab === 'Restaurants of the Week' && <DiningPicks wishlist={diningWishlist}/>}
+        {tab === 'Restaurants of the Week' && <><button type="button" onClick={()=>navigate('Ti’s Café')}><CafeIcon size={17}/> Ti’s Café</button><DiningPicks wishlist={diningWishlist}/></>}
+        {tab === 'Ti’s Café' && <TisCafe/>}
         {tab==='Pets'&&getAccountSnapshot().state==='signed-in'&&accountStorage.getItem('ti-pet-howie')&&<Pets key={getAccountSnapshot().user.id} owner={getAccountSnapshot().user.id}/>}
         {tab === 'Flight Tracker' && <React.Suspense fallback={<p role="status">Loading section…</p>}><FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/></React.Suspense>}
         {tab === 'Wellbeing' && <Wellbeing saved={saved} onSave={toggleSaved} openDesk={()=>navigate('My Desk')}/>}
