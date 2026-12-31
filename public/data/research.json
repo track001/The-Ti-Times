@@ -1,64 +1,66 @@
 {
-  "generatedAt": "2026-12-30T20:08:28.075425+00:00",
+  "generatedAt": "2026-12-31T07:48:15.507734+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "Tropical Cyclone Recurving Detection Using Deep Learning",
-      "url": "http://arxiv.org/abs/2612.46806v1",
+      "title": "AIGENT: AI Governance Enforcement via Non-Invasive Classification of Machine Learning Workloads",
+      "url": "http://arxiv.org/abs/2612.48724v1",
       "source": "arXiv preprint",
-      "published": "2026-12-29T15:33:44+00:00",
+      "published": "2026-12-30T16:02:44+00:00",
       "authors": [
-        "Niladri B. Puhan",
-        "Hemant Kumar",
-        "P. S. Raghava Reddy",
-        "Sandeep Pattnaik",
-        "Smarth Bansal"
+        "Ziji Chen",
+        "Ondrej Bajgar",
+        "Timothy Fist",
+        "Maike Osborne",
+        "Noa Zilberman"
       ],
       "bullets": [
-        "Problem / context: A shared ImageNet-pretrained ResNet50 backbone extracts features from image pairs separated by three hours.",
-        "Method: This study investigates a deep learning-based temporal anomaly detection framework for identifying tropical cyclone recurving events from cyclone-centred infrared satellite imagery.",
-        "Author-reported result: These results indicate the potential of satellite-based temporal anomaly analysis using deep learning for retrospective recurving localization."
+        "Problem / context: Recent artificial intelligence regulations increasingly set legal obligations on governance-relevant properties of machine learning workloads.",
+        "Method: To address this challenge, we propose AIGENT, a non-invasive, operator-side framework that infers workload phase, type, task, model, and combined model-task categories using only host-level telemetry collected outside the virtualisation...",
+        "Author-reported result: These results demonstrate the feasibility of privacy-preserving, real-time inference of governance-relevant machine learning workload properties, providing a practical foundation for AI governance and workload-aware infrastructure..."
       ],
-      "summary": "This study investigates a deep learning-based temporal anomaly detection framework for identifying tropical cyclone recurving events from cyclone-centred infrared satellite imagery. A shared ImageNet-pretrained ResNet50 backbone extracts features from image pairs separated by three hours. The extracted features are concatenated, projected into a...",
-      "summaryType": "Extractive abstract highlights",
-      "score": 4
-    },
-    {
-      "title": "When Is Branching Structure Learnable? Detection and Assignment Thresholds from Sparse Longitudinal Data",
-      "url": "http://arxiv.org/abs/2612.47037v1",
-      "source": "arXiv preprint",
-      "published": "2026-12-29T17:48:57+00:00",
-      "authors": [
-        "Tawsik Jawad",
-        "Vikram Ravindra"
-      ],
-      "bullets": [
-        "Problem / context: Many sequential processes share an early course and then split into distinct branches.",
-        "Method: We prove matching bounds for detection, an impossibility result and a spectral algorithm for assignment, and show that the impossibility results hold when progression time must be learned.",
-        "Author-reported result: We show that a matched-filter summary loses no information, so that the timing of observations matters only through a single per-unit exposure $R$, and the problem is governed by the signal-to-noise ratio $β^2=δ^2R/σ^2$, where $δ$ is the..."
-      ],
-      "summary": "Many sequential processes share an early course and then split into distinct branches. Algorithms that learn such branching structure are widely used, but it is not known how much data they need, or when a learned split could have been told apart from a single unbranched course. We answer this in the setting where each observation's position along the...",
+      "summary": "Recent artificial intelligence regulations increasingly set legal obligations on governance-relevant properties of machine learning workloads. Determining these properties is particularly challenging in cloud and high-performance computing infrastructures, where virtual machines and containers conceal workload semantics from the host. To address this...",
       "summaryType": "Extractive abstract highlights",
       "score": 3
     },
     {
-      "title": "Neural Network Programming Across Architectures and Modalities",
-      "url": "http://arxiv.org/abs/2612.46933v1",
+      "title": "Simplicity: A Filtered LFSR Stream Cipher for Hybrid Homomorphic Encryption",
+      "url": "http://arxiv.org/abs/2612.49159v1",
       "source": "arXiv preprint",
-      "published": "2026-12-29T16:51:08+00:00",
+      "published": "2026-12-30T18:59:56+00:00",
       "authors": [
-        "Mohan Liu"
+        "Antonio Guimarães",
+        "Chunlei Li",
+        "Pierrick Méaux"
       ],
       "bullets": [
-        "Problem / context: A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming.",
-        "Method: We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and...",
-        "Author-reported result: We also obtained promising results in audio, financial time series, and other domains."
+        "Problem / context: Hybrid Homomorphic Encryption (HHE) combines fully homomorphic encryption with a symmetric primitive to reduce client-side overhead in privacy-preserving computation.",
+        "Method: We introduce Simplicity, a new stream cipher designed specifically for HHE.",
+        "Author-reported result: These results suggest that filtered LFSRs, when carefully dimensioned and analyzed, remain a competitive and principled foundation for HHE-oriented symmetric design."
       ],
-      "summary": "A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming. A general mechanism for people to understand, extract, and invoke these functions directly has long been lacking. We propose a method for programming neural networks that uses techniques including unsupervised concept...",
+      "summary": "Hybrid Homomorphic Encryption (HHE) combines fully homomorphic encryption with a symmetric primitive to reduce client-side overhead in privacy-preserving computation. The homomorphic evaluation of the symmetric primitive is a fundamental cost that directly impacts transciphering latency and throughput. While recent works have revisited standard ciphers such...",
       "summaryType": "Extractive abstract highlights",
-      "score": 3
+      "score": 2
+    },
+    {
+      "title": "Threat Protection Configuration for AI-Assisted Programming",
+      "url": "http://arxiv.org/abs/2612.49152v1",
+      "source": "arXiv preprint",
+      "published": "2026-12-30T18:58:26+00:00",
+      "authors": [
+        "Chao Zhang",
+        "Abe Davis"
+      ],
+      "bullets": [
+        "Problem / context: AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves.",
+        "Method: Through a three-stage design process involving a survey, co-design sessions, and expert interviews, we developed Threat Protection Configurations (TPCs), a framework in which stakeholders define threat models and connect them with...",
+        "Author-reported result: The results suggest that stakeholders can use TPCs to express context-dependent protections, while also revealing deployment challenges around circumvention and privacy."
+      ],
+      "summary": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. A programmer prompting an AI may reasonably want to finish the task at hand with little effort, even when longer-term goals, such as learning and software...",
+      "summaryType": "Extractive abstract highlights",
+      "score": 1
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T05:43:40.261838+00:00",
+  "generatedAt": "2026-12-31T07:48:15.602615+00:00",
   "items": [
     {
       "game": "GTA VI",
@@ -90,14 +90,6 @@
       "official": false
     },
     {
-      "game": "BioShock",
-      "title": "BioShock returns, with a ground-up remake, a Legacy Collection, and a brand new entry",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYXRTOVdKZWw5ZmZXT3ZENlVJRzRCcy1kUEhud3UwNlpRRUtqNERaU0xOQ1ZZUFptSWxZeFdBbkd3UmpiYTBnZG4yQmNDZlF6QktoakdWajlvcXd4Ujc0dTg4ZnB2YjVzM252MmZHeUUxMXJNS1ZSdGtHS1NlWTZkRmhUZ0VDaEh5UFNMMlAwX3BzM21NZGx3YVlDbTVsSVpMb1M2VzluMjdoMXBsTHdGQ3RGaFnSAbQBQVVfeXFMTWF0UzlXSmVsOWZmV092RDZVSUc0QnMtZFBIbnd1MDZaUUVLajREWlNMTkNWWVBabUlsWXhXQW5Hd1JqYmEwZ2RuMkJjQ2ZRekJLaGpHVmo5b3F3eFI3NHU4OGZwdmI1czNudjJmR3lFMTFyTUtWUnRrR0tTZVk2ZEZoVGdFQ2hIeVBTTDJQMF9wczNtTWRsd2FZQ201bElaTG9TNlc5bjI3aDFwbEx3RkN0RmhZ?oc=5",
-      "published": "2026-12-18",
-      "source": "Gaming Age",
-      "official": false
-    },
-    {
       "game": "Fortnite",
       "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
       "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
@@ -163,6 +155,14 @@
       "source": "Epic Games",
       "official": true,
       "summary": "A Marvel-themed Reload island arrives December 17 with rival factions and new locations."
+    },
+    {
+      "game": "BioShock",
+      "title": "BioShock returns, with a ground-up remake, a Legacy Collection, and a brand new entry",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYXRTOVdKZWw5ZmZXT3ZENlVJRzRCcy1kUEhud3UwNlpRRUtqNERaU0xOQ1ZZUFptSWxZeFdBbkd3UmpiYTBnZG4yQmNDZlF6QktoakdWajlvcXd4Ujc0dTg4ZnB2YjVzM252MmZHeUUxMXJNS1ZSdGtHS1NlWTZkRmhUZ0VDaEh5UFNMMlAwX3BzM21NZGx3YVlDbTVsSVpMb1M2VzluMjdoMXBsTHdGQ3RGaFnSAbQBQVVfeXFMTWF0UzlXSmVsOWZmV092RDZVSUc0QnMtZFBIbnd1MDZaUUVLajREWlNMTkNWWVBabUlsWXhXQW5Hd1JqYmEwZ2RuMkJjQ2ZRekJLaGpHVmo5b3F3eFI3NHU4OGZwdmI1czNudjJmR3lFMTFyTUtWUnRrR0tTZVk2ZEZoVGdFQ2hIeVBTTDJQMF9wczNtTWRsd2FZQ201bElaTG9TNlc5bjI3aDFwbEx3RkN0RmhZ?oc=5",
+      "published": "2026-12-14",
+      "source": "Gaming Age",
+      "official": false
     },
     {
       "game": "BioShock",

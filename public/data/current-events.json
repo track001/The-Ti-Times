@@ -1,19 +1,72 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T05:43:42.014958+00:00",
+  "updated": "2026-12-31T07:48:17.781691+00:00",
   "stories": [
     {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T04:35:12+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "New year ceasefire between Russia and Ukraine appears to be holding",
+      "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+      "source": "BBC",
+      "published": "2026-12-31T06:49:42+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
       "responses": []
     },
     {
-      "region": "Americas",
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Trump's Cuba strikes open new chapter with no clear endgame",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T06:41:49+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPT2YwT0RGRW5zc3l0QjF5c1JSazhYQlN0WTFpUXBoMzlId09lUnM0cndNaUZMay04YXJtZkdLa2JrZko0NjVtaHJGWUxockxjd25YcFZmd1phUkREU0tvZU9mYlNFVzM5eXBiM0JFU0J0UHBrOXRTelVKOEpFVElBTEdTNWo3NVpjMmZWY0d5X0pZaVV4WTlpMklRZHB4UkZTRTRMUU9B?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-31T04:35:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "kind": "security",
+      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+      "source": "BBC",
+      "published": "2026-12-31T06:32:41+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Trump's Taiwan comments become backdrop to annual speech by China's Xi",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T05:42:44+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5",
+      "responses": [
+        {
+          "label": "Online discussion",
+          "title": "Trump calls Taiwan part of China in social media post",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T08:51:02+00:00"
+        },
+        {
+          "label": "U.S. response",
+          "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-30T10:16:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Asia & Pacific",
       "kind": "security",
       "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
       "summary": "",
@@ -48,7 +101,7 @@
       "responses": []
     },
     {
-      "region": "Europe",
+      "region": "Middle East & Gulf",
       "kind": "cyber",
       "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
       "summary": "",
@@ -66,39 +119,45 @@
       "published": "2026-12-30T23:57:08+00:00",
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV3RLNGd2cmJVYjVVSTVqemxDWjVNSV94Y1lLY296Q1E0OGxWelZVTFdWN3JFdkwwTkhCb3owOFFVR3Q3UkFFTG9pSU1EZlNNWUdHRHVJbjBYajNfTFJjcnc4RFdHUW02SkdUeUVSRVZPbVhIR1d3VlFHNHBiQlJwVTRYU0pKZHVvUEVCUWU1MmoxcFpKcjdkdHV1T1djNTg5UURMMm5LQURNMzZoVUZ5dTRTaXk0N0ZubnJQVkFNazlKRnAxT3ExeU0xWmlSUmtLZEswTURR?oc=5",
       "responses": []
-    },
+    }
+  ],
+  "history": [
     {
       "region": "Europe",
-      "kind": "cyber",
-      "title": "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-30T22:08:45+00:00",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWRHd0hjWlFKMHJtMVVlVl9QSUZtd29iX3BDSFZDYk9DWWt3TXNFZ1JKODA2NmdhQ0hxb21ITWhWYlktcW1LdjM5T19PQ2V5SmI5aGJ0Y2FOUlV5c2pOOW8yYVRxV0lEc2hDakJ2QnA0VVpuV1FyMjMzTU1welAtdXJGTWNwTWNuWGZwc2RSbEY1MmY0MkY1cnBJcDhfd3UtWHlZUUhYRkU0Znd0S3NjcVhmMjF6Vm8?oc=5",
-      "responses": []
+      "kind": "diplomacy",
+      "title": "New year ceasefire between Russia and Ukraine appears to be holding",
+      "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+      "source": "BBC",
+      "published": "2026-12-31T06:49:42+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Airstrikes reported across Yemen and Saudi Arabia, and other Mideast news",
+      "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-30T22:00:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
-      "responses": []
+      "source": "Reuters",
+      "published": "2026-12-31T06:41:49+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPT2YwT0RGRW5zc3l0QjF5c1JSazhYQlN0WTFpUXBoMzlId09lUnM0cndNaUZMay04YXJtZkdLa2JrZko0NjVtaHJGWUxockxjd25YcFZmd1phUkREU0tvZU9mYlNFVzM5eXBiM0JFU0J0UHBrOXRTelVKOEpFVElBTEdTNWo3NVpjMmZWY0d5X0pZaVV4WTlpMklRZHB4UkZTRTRMUU9B?oc=5"
     },
     {
-      "region": "Asia & Pacific",
-      "kind": "cyber",
-      "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
+      "region": "Africa",
+      "kind": "security",
+      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+      "source": "BBC",
+      "published": "2026-12-31T06:32:41+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Trump's Taiwan comments become backdrop to annual speech by China's Xi",
       "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-30T19:17:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcmV5d2pJV2gxNTBtYUs0cmwxUGhKUndwemdzMy1ob1ZDQ0hMTUhaUzNrNzNUdVh6aWNBZHBxYXEzTUM4elk3QnNoTVYzRWpvWHJNYmw5OGZFMUtuY0VPdE1oTENsenl5LTdsNUpYSmlVWlM2SE1UMkNwdkdNVnExSTdSNnhGYVU?oc=5",
-      "responses": []
-    }
-  ],
-  "history": [
+      "source": "Reuters",
+      "published": "2026-12-31T05:42:44+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5"
+    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
@@ -109,7 +168,7 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "Asia & Pacific",
       "kind": "security",
       "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
       "summary": "",
@@ -127,7 +186,7 @@
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVWdZUGZZRTdLejVmUHpNYW5Rd01vUDV4dGFCZXFraEhFQ1lFT3RzZXRHUy1ERmlpME1xV3A3X2JMRGhmb0UxTDNicjNNTlhOaTJxWnU0RzhVZTZCTjV6dkgxaVRfSE5YQ09mUWJVSnZpbUcyLUhINktmaUd6Tm5taWZPVEpsb3RrZWJWaDhqT2pHNWQ1ZUE1YXNhLUwxcWp3bWVUTk91bFFzcV9lWDZVOVJEd2thaGdIQTJR?oc=5"
     },
     {
-      "region": "Europe",
+      "region": "Middle East & Gulf",
       "kind": "cyber",
       "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
       "summary": "",
@@ -161,15 +220,6 @@
       "source": "Associated Press",
       "published": "2026-12-30T22:00:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
-    },
-    {
-      "region": "Europe",
-      "kind": "diplomacy",
-      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
-      "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
-      "source": "BBC",
-      "published": "2026-12-30T21:03:27+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "Americas",
@@ -544,6 +594,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T05:43:42.014958+00:00",
-  "attemptedAt": "2026-12-31T05:43:42.014958+00:00"
+  "localCheckedAt": "2026-12-31T07:48:17.781691+00:00",
+  "attemptedAt": "2026-12-31T07:48:17.781691+00:00"
 }

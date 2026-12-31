@@ -54,37 +54,65 @@
   ],
   "searches": [
     {
-      "title": "is today new year's eve",
-      "published": "2026-12-31T05:30:00+00:00",
+      "title": "lake tahoe snow storm",
+      "published": "2026-12-31T07:30:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "How to stop New Year’s Eve from being the worst | Dave Schilling",
-          "url": "https://www.theguardian.com/commentisfree/2026/dec/27/new-years-eve-expectations",
-          "source": "The Guardian"
+          "title": "‘Extreme’ Avalanche Threat in California Prompts Resort Closures Around Lake Tahoe",
+          "url": "https://www.nytimes.com/2026/12/30/weather/sierra-avalanche-tahoe-ski-storm.html",
+          "source": "The New York Times"
         }
       ],
       "traffic": "200+"
     },
     {
-      "title": "daredevil",
-      "published": "2026-12-31T05:30:00+00:00",
+      "title": "bar",
+      "published": "2026-12-31T07:30:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Marvel Officially Confirms Where ‘Daredevil: Born Again’ Season 3 Fits Into the MCU Timeline",
-          "url": "https://www.polygon.com/daredevil-born-again-season-3-mcu-timeline-avengers-doomsday/",
-          "source": "Polygon"
+          "title": "What Happened When a Gay Bar Aired the New ‘Harry Potter’ Series",
+          "url": "https://www.nytimes.com/2026/12/30/nyregion/harry-potter-phoenix-bar-nyc-lgbtq.html",
+          "source": "The New York Times"
         }
       ],
       "traffic": "200+"
+    },
+    {
+      "title": "alix earle",
+      "published": "2026-12-31T07:30:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Alix Earle Teases ‘Fully’ Dissolving Her Lip Filler After First Session Left Her Feeling ‘So Good’",
+          "url": "https://people.com/alix-earle-reveals-why-she-dissolved-her-lip-filler-12424149",
+          "source": "People"
+        }
+      ],
+      "traffic": "100+"
+    },
+    {
+      "title": "hotel",
+      "published": "2026-12-31T07:20:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "‘The last bonanza’: Trump strikes renew dreams of riches in post-Castro Cuba",
+          "url": "https://www.nbcnews.com/business/business-news/trump-cuba-attack-renews-dreams-post-castro-riches-rcna616816",
+          "source": "NBC News"
+        }
+      ],
+      "traffic": "2000+"
     }
   ],
-  "discussionUpdated": "2026-12-31T05:43:46.363997+00:00",
-  "searchUpdated": "2026-12-31T05:43:46.363997+00:00",
+  "discussionUpdated": "2026-12-31T07:48:23.743797+00:00",
+  "searchUpdated": "2026-12-31T07:48:23.743797+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-31T05:43:46.363997+00:00"
+  "attemptedAt": "2026-12-31T07:48:23.743797+00:00"
 }

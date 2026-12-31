@@ -1,12 +1,6 @@
 {
-  "collectionTrigger": "push",
+  "collectionTrigger": "schedule",
   "scheduledRuns": [
-    {
-      "day": "2026-12-23",
-      "run": 2,
-      "scheduledAt": "2026-12-24T01:00:00+00:00",
-      "completedAt": "2026-12-24T07:13:09.392772+00:00"
-    },
     {
       "day": "2026-12-24",
       "run": 1,
@@ -84,22 +78,29 @@
       "run": 1,
       "scheduledAt": "2026-12-30T13:00:00+00:00",
       "completedAt": "2026-12-30T20:08:27.623397+00:00"
+    },
+    {
+      "day": "2026-12-30",
+      "run": 2,
+      "scheduledAt": "2026-12-31T01:00:00+00:00",
+      "completedAt": "2026-12-31T07:48:15.068322+00:00"
     }
   ],
-  "generatedAt": "2026-12-31T05:43:39.925043+00:00",
-  "collectionStartedAt": "2026-12-31T05:43:25.706304+00:00",
+  "generatedAt": "2026-12-31T07:48:15.068322+00:00",
+  "collectionStartedAt": "2026-12-31T07:47:55.993532+00:00",
   "latestArticleAt": "2026-12-31T05:00:00+00:00",
-  "successfulSources": 94,
+  "successfulSources": 93,
   "totalSources": 96,
   "failedSources": [
-    "Google DeepMind",
-    "UKClimbing news"
+    "Chicago gym news",
+    "UKClimbing news",
+    "Colorado climbing discovery"
   ],
-  "rawArticleCount": 1419,
-  "clusteredStoryCount": 1293,
+  "rawArticleCount": 1414,
+  "clusteredStoryCount": 1292,
   "storyCount": 93,
   "groupedStories": 32,
-  "duplicatesConsolidated": 126,
+  "duplicatesConsolidated": 122,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
