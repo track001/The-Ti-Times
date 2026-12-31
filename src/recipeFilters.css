@@ -57,3 +57,21 @@
 .recipe-print-columns li{color:#242923;margin:0;line-height:1.55}
 .recipe-print-columns .recipe-print-note{margin-bottom:8px}
 @media(max-width:700px){.recipe-print-columns{grid-template-columns:minmax(0,1fr);gap:20px}.recipe-print-paper{padding:16px}.recipe-print-toolbar{gap:8px}.recipe-print-toolbar .recipe-print-action{max-width:100%}}
+
+
+/* Shared recipe collections */
+.recipe-collections{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.recipe-collections button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;min-height:44px;box-sizing:border-box;white-space:normal;text-align:center;color:var(--recipe-ink);background:#252128;border:1px solid #d9b98945;border-radius:9px;font-size:.9rem}
+.recipe-collections button[aria-pressed=true]{background:#5c4735;color:#ffebc8;border-color:var(--recipe-gold)}
+.recipe-collections button span{font-size:.8em;color:inherit;opacity:.8;font-variant-numeric:tabular-nums}
+.recipe-collection-note{font-size:.88rem;color:#c9b8a3;margin:0 0 12px}
+.recipe-entry{position:relative;min-width:0}
+.recipe-entry .recipe-leaf-summary{padding-right:clamp(58px,6vw,72px)}
+.recipe-entry>.recipe-star{position:absolute;top:10px;right:10px;z-index:1;display:grid;place-items:center;width:44px;height:44px;min-height:44px;box-sizing:border-box;padding:0;border:1px solid #d9b98945;border-radius:10px;background:#211d23;color:#e7c89b;cursor:pointer}
+.recipe-entry>.recipe-star[aria-pressed=true]{background:#55412e;color:#f6d38c;border-color:#e7c89b99}
+.recipe-entry>.recipe-star:hover,.recipe-collections button:hover{border-color:var(--recipe-gold)}
+.recipe-collection button:focus-visible{outline:2px solid var(--recipe-gold);outline-offset:2px}
+.recipe-status-label{display:inline-block;color:#e7c89b;font-size:.83rem}
+.recipe-status-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.recipe-status-actions button{min-height:44px;white-space:normal;font-size:.88rem}
+@media(max-width:440px){.recipe-collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.recipe-collections button{width:100%;padding-inline:6px}.recipe-leaf-meta span{white-space:normal}.recipe-entry .recipe-leaf-summary{padding-right:60px}}

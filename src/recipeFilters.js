@@ -18,11 +18,19 @@ export function recipeMinutes(recipe){
 const normalize=s=>String(s??'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase()
 const tokens=s=>normalize(s).split(/[\s,;]+/).filter(Boolean)
 const matches=(value,q)=>tokens(q).every(term=>normalize(value).includes(term))
-export function filterRecipes(rows,{ingredients='',query='',maxTime='',from='',to='',sort='newest'}={}){
+export function recipeStatus(recipe){
+ const status=recipe?.recipe_status
+ return ['classic','made','to_try','unclassified'].includes(status)?status:'unclassified'
+}
+export function recipeInTab(recipe,collection){
+ const status=recipeStatus(recipe)
+ return collection==='all'||(collection==='classics'&&status==='classic')||(collection==='made'&&(status==='made'||status==='classic'))||(collection==='to_try'&&status==='to_try')
+}
+export function filterRecipes(rows,{ingredients='',query='',maxTime='',from='',to='',sort='newest',collection='all'}={}){
  return rows.filter(r=>{
   const list=Array.isArray(r.ingredients)?r.ingredients.map(v=>typeof v==='string'?v:JSON.stringify(v)).join(' '):''
   const minutes=recipeMinutes(r),day=addedDay(r.added_at)
-  return matches(list,ingredients)&&matches([r.title,r.cuisine].join(' '),query)&&
+  return recipeInTab(r,collection)&&matches(list,ingredients)&&matches([r.title,r.cuisine].join(' '),query)&&
    (!maxTime||(maxTime==='unknown'?minutes===null:minutes!==null&&minutes<=Number(maxTime)))&&
    (!from||(day&&day>=from))&&(!to||(day&&day<=to))
  }).sort((a,b)=>{
@@ -34,3 +42,4 @@ export function filterRecipes(rows,{ingredients='',query='',maxTime='',from='',t
   return latest||0
  })
 }
+

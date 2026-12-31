@@ -60,7 +60,7 @@ export async function signIn(connect=false,{returnToTab=false,travelDocs=false,t
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Open the newspaper directly in Safari or Chrome and retry.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_stream_watch?')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings')||path.startsWith('/rest/v1/newspaper_desk?')&&path.includes('item_key=eq.ti-address-history-vault'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_shared_recipes?')||path.startsWith('/rest/v1/newspaper_stream_watch?')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings')||path.startsWith('/rest/v1/newspaper_desk?')&&path.includes('item_key=eq.ti-address-history-vault'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_omakase_ratings?')?{Prefer:'resolution=merge-duplicates,return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')?{Prefer:path==='/rest/v1/newspaper_desk?select=item_key'?'return=minimal':'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -374,12 +374,19 @@ export async function updateSharedCompetition(id,row,version){
 export async function getSharedGrocery(){const rows=await request('/rest/v1/newspaper_shared_grocery?id=eq.1&select=version,payload');if(!Array.isArray(rows)||rows.length!==1)throw Error('Shared grocery access unavailable.');return rows[0]}
 export async function saveSharedGrocery(version,payload){if(!Number.isSafeInteger(version)||version<0)throw Error('Refresh before publishing.');const rows=await request('/rest/v1/newspaper_shared_grocery?id=eq.1&version=eq.'+version+'&select=version,payload','PATCH',{version:version+1,payload});if(!Array.isArray(rows)||rows.length!==1)throw Error('The shared copy changed. Refresh and review before publishing again.');return rows[0]}
 
-export const getSharedRecipes=()=>request('/rest/v1/newspaper_shared_recipes?select=id,title,cuisine,source,ingredients,steps,added_at&order=added_at.desc&limit=200');
+export const getSharedRecipes=()=>request('/rest/v1/newspaper_shared_recipes?select=id,title,cuisine,source,ingredients,steps,added_at,recipe_status&order=added_at.desc&limit=200');
 
 export async function getSharedRecipePDF(id){
  if(typeof id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))return null;
  const rows=await request('/rest/v1/newspaper_shared_recipes?id=eq.'+encodeURIComponent(id)+'&select=printer_pdf&limit=1');
  return Array.isArray(rows)?rows[0]?.printer_pdf||null:null;
+}
+export async function setSharedRecipeStatus(id,previous,status){
+ const valid=['unclassified','to_try','made','classic'];
+ if(typeof id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)||!valid.includes(previous)||!valid.includes(status))throw Error('Invalid recipe status');
+ const rows=await request('/rest/v1/newspaper_shared_recipes?id=eq.'+encodeURIComponent(id)+'&recipe_status=eq.'+encodeURIComponent(previous)+'&select=id,recipe_status','PATCH',{recipe_status:status});
+ if(!Array.isArray(rows)||rows.length!==1||rows[0].id!==id||rows[0].recipe_status!==status)throw Error('Recipe changed. Refresh and try again.');
+ return rows[0];
 }
 export const addSharedRecipe=recipe=>request('/rest/v1/newspaper_shared_recipes','POST',recipe);
 export const canReadAuditLog=()=>request('/rest/v1/rpc/newspaper_can_read_audit_log','POST',{});
@@ -495,3 +502,4 @@ export function updateRecommendation(id,status){
  if(!/^[0-9a-f-]{36}$/i.test(id)||!['inbox','saved','archived'].includes(status))throw Error('Invalid recommendation');
  return request('/rest/v1/newspaper_recommendations?id=eq.'+encodeURIComponent(id),'PATCH',{status});
 }
+

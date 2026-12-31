@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {filterRecipes,addedDay,recipeMinutes} from '../src/recipeFilters.js'
+import {filterRecipes,addedDay,recipeMinutes,recipeStatus,recipeInTab} from '../src/recipeFilters.js'
 const r=[
  {id:'a',title:'Rigatoni',cuisine:'Italian',ingredients:['Tomatoes','Feta','Olive oil'],steps:['About 45 min · Serves 4'],added_at:'2026-12-21T20:00:00Z'},
  {id:'b',title:'Grilled cheese',cuisine:'American',ingredients:['Tomato sauce','Tillamook cheese','Olive oil'],steps:['About 30 min · Serves 2'],added_at:'2026-12-22T08:00:00Z'},
@@ -29,4 +29,19 @@ test('inclusive Mountain date range and combined filters',()=>{
  assert.deepEqual(ids({ingredients:'tomato',maxTime:'45',from:'2026-12-22'}),['b'])
  assert.deepEqual(ids({sort:'oldest'}),['a','b','c','d'])
  assert.deepEqual(ids({}),['c','b','a','d'])
+})
+
+
+test('recipe collections distinguish classics, tried, new, and unknown',()=>{
+ const rows=r.map((recipe,i)=>({...recipe,recipe_status:['classic','made','to_try','unclassified'][i]}))
+ const collect=collection=>filterRecipes(rows,{collection}).map(x=>x.id)
+ assert.deepEqual(collect('classics'),['a'])
+ assert.deepEqual(collect('made'),['b','a'])
+ assert.deepEqual(collect('to_try'),['c'])
+ assert.deepEqual(collect('all'),['c','b','a','d'])
+ assert.deepEqual(filterRecipes(rows,{collection:'to_try',ingredients:'beef'}).map(x=>x.id),['c'])
+ assert.deepEqual(filterRecipes(rows,{collection:'classics',query:'grilled'}),[])
+ assert.equal(recipeStatus({}), 'unclassified')
+ assert.equal(recipeInTab({recipe_status:'made'},'classics'),false)
+ assert.equal(recipeInTab({recipe_status:'classic'},'made'),true)
 })
