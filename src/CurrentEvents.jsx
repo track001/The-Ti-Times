@@ -1,3 +1,4 @@
+import LocalNews from './LocalNews.jsx';
 import {LearningSections} from './LearningSections.jsx';
 import {useReadingProgress,ReadingFilter,ReadingActions} from './ReadingProgress.jsx';
 import {ChipStoryContext,isChipThread,elapsedLabel} from './StoryContext.jsx';
@@ -105,14 +106,14 @@ export function CurrentEventsBrief({onOpen}) {
  const {data,stories,fresh}=useCurrentEvents();
  const reading=useReadingProgress();
  const entries=priorityBriefing(stories.filter(reading.visible));
- if(!entries.length)return null;
+ if(!entries.length)return <LocalNews data={data}/>;
  const [lead,...remaining]=entries;
- return <section className="panel priority-brief" aria-label="Current events briefing">
+ return <><section className="panel priority-brief" aria-label="Current events briefing">
   <header className="priority-brief-header"><h2>Current Events</h2><button type="button" onClick={onOpen}>All current events</button></header>
   {!fresh&&<small role="status" className="muted">Refresh delayed · recent reports</small>}
   <BriefStory entry={lead} data={data} stories={stories} lead/>
   {remaining.length>0&&<details className="priority-brief-more"><summary><span>{extraPriorityLabel(remaining)}</span><ChevronDown size={17} aria-hidden="true"/></summary><div className="priority-brief-list">{remaining.map(entry=><BriefStory key={entry.story.url} entry={entry} data={data} stories={stories}/>)}</div></details>}
- </section>
+ </section><LocalNews data={data}/></>
 }
 
 
@@ -125,6 +126,7 @@ function CurrentEvents({saved=[],onSave}) {
       <p style={{margin:'0 0 8px',opacity:.85}}>Major developments in international security, government policy, technology, and critical infrastructure. Ranked by significance and recency, not speculation.</p>
       <p className="muted" style={{fontSize:12,margin:0}}>Current events checked every two hours, plus morning and evening editions · {data?.updated ? 'Last updated: ' + dateLabel(data.updated) : 'Awaiting feed'}</p>
     <ReadingFilter/></header>
+    <LocalNews data={data} full/>
     {data && !fresh && <p className="panel" role="status" style={{padding:12,fontSize:13}}>The latest refresh is unavailable or delayed. Recent reports are shown with their original dates.</p>}
     {failed && !data ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !visibleStories.length ? <p className="panel" role="status">{stories.length?"No new unread reports in this edition.":"No recent qualifying reports are available. Check original sources for the latest reporting."}</p> : <div style={{display:'grid',gap:12}}>
       {visibleStories.map(story => {
@@ -158,3 +160,4 @@ function Responses({story}){
  {pick.map(x=><a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer" style={{display:'grid',gap:4,minWidth:0,border:'1px solid #8884',borderRadius:9,padding:'9px 10px',textDecoration:'none',overflowWrap:'anywhere',lineHeight:1.45}}><span className="muted" style={{fontSize:12}}>{x.label} · {x.source}{x===social?' · not a poll':''}</span><span style={{fontSize:14,fontWeight:500}}>{displayTitle(x.title)}</span></a>)}
  </div>
 }
+

@@ -1,5 +1,9 @@
 """Collect a small, dated, non-speculative world news briefing."""
 import concurrent.futures
+if __package__:
+    from .local_news import collect as collect_local_news
+else:
+    from local_news import collect as collect_local_news
 import datetime as dt
 import email.utils
 import html
@@ -273,6 +277,13 @@ def main():
     else:
         result = {"status": "retained", "updated": previous.get("updated"), "stories": previous.get("stories", [])[:MAX_STORIES]}
     result["history"] = story_history(result["stories"] + previous.get("stories", []) + previous.get("history", []), now)
+    try:
+        result["localStories"], result["localStatus"] = collect_local_news(now, previous.get("localStories", []))
+        result["localCheckedAt"] = now.isoformat()
+    except Exception as exc:
+        print("Local news unavailable:", type(exc).__name__)
+        result["localStories"] = previous.get("localStories", [])
+        result["localStatus"] = "retained"
     result["attemptedAt"] = now.isoformat()
     DEST.parent.mkdir(parents=True, exist_ok=True)
     temp = DEST.with_suffix(".tmp")
@@ -282,4 +293,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
