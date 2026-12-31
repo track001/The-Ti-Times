@@ -59,6 +59,71 @@ function FinanceSummary({config,entry,baseline}){
  return <div><h4>{baseline?"Financial & household proposal":"Financial & household progress"}</h4>{baseline&&<FinanceSchedule config={config} entry={entry}/>}<ul>{(baseline?financeBaseline:financeWeekly).map(([k,label])=>entry[k]!==undefined&&entry[k]!==""?<li key={k}><strong>{label}:</strong> {entry[k]}</li>:null)}</ul></div>
 }
 
+
+const reminderZone="America/Denver";
+function datePlus(date,days){
+ const v=new Date(date+"T12:00:00Z");
+ if(!Number.isFinite(v.getTime()))return "";
+ v.setUTCDate(v.getUTCDate()+days);return v.toISOString().slice(0,10);
+}
+function denverInstant(date,time){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^\d{2}:\d{2}$/.test(time))return null;
+ const target=Date.parse(date+"T"+time+":00Z");if(!Number.isFinite(target))return null;
+ const fmt=new Intl.DateTimeFormat("en-US",{timeZone:reminderZone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+ let ms=target;const parts=t=>Object.fromEntries(fmt.formatToParts(new Date(t)).filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));
+ for(let i=0;i<4;i++){const p=parts(ms);const local=Date.parse(p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute+":00Z");if(local===target)return new Date(ms);ms+=target-local;}
+ return null;
+}
+function reminderEvents(value={},startDate=""){
+ const first=value.firstDate||(startDate?datePlus(startDate,7):"");
+ if(!first)return [];
+ const result=[];
+ for(let i=0;i<4;i++){
+   const date=datePlus(first,i*7),summaryDate=datePlus(date,-1);
+   for(const [title,d,t,duration] of [["Weekly reflection",summaryDate,value.reflectionTime||"19:00",10],["Weekly check-in",date,value.checkInTime||"19:00",20]]){
+    const start=denverInstant(d,t);if(!start)return [];
+    result.push({title,week:i+1,start,end:new Date(start.getTime()+duration*60000),date:d,time:t,duration});
+   }
+ }
+ return result;
+}
+const calStamp=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+function calendarHref(event){
+ return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:event.title,dates:calStamp(event.start)+"/"+calStamp(event.end),ctz:reminderZone}).toString();
+}
+function reminderIcs(events,minutes){
+ const stamp=calStamp(new Date()),n=[10,30,60,1440].includes(Number(minutes))?Number(minutes):30;
+ const rows=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Private Newspaper//Calendar Reminders//EN","CALSCALE:GREGORIAN"];
+ for(const e of events){rows.push("BEGIN:VEVENT","UID:"+e.title.replaceAll(" ","-").toLowerCase()+"-"+calStamp(e.start)+"@private-newspaper.local","DTSTAMP:"+stamp,"DTSTART:"+calStamp(e.start),"DTEND:"+calStamp(e.end),"SUMMARY:"+e.title,"CLASS:PRIVATE","BEGIN:VALARM","TRIGGER:-PT"+n+"M","ACTION:DISPLAY","DESCRIPTION:"+e.title,"END:VALARM","END:VEVENT")}
+ rows.push("END:VCALENDAR");return rows.join("\r\n")+"\r\n";
+}
+function ReminderSchedule({value={},startDate="",onChange,busy}){
+ const events=reminderEvents(value,startDate),change=(k,v)=>onChange({...value,[k]:v});
+ function download(){
+  if(!events.length)return;
+  const url=URL.createObjectURL(new Blob([reminderIcs(events,value.notice||30)],{type:"text/calendar;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="weekly-check-ins.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ return <fieldset disabled={busy}><legend>Optional reminders · four weeks</legend><p>Choose a shared time, then each person can add reminders to their own calendar. The reflection is scheduled the day before the 20-minute check-in. Dates and times use Mountain Time.</p>
+ <div className="pd-ratings">
+ <label>First 20-minute check-in<input type="date" value={value.firstDate||(startDate?datePlus(startDate,7):"")} onChange={e=>change("firstDate",e.target.value)}/></label>
+ <label>Weekly check-in time<input type="time" value={value.checkInTime||"19:00"} onChange={e=>change("checkInTime",e.target.value)}/></label>
+ <label>Reflection reminder time (day before)<input type="time" value={value.reflectionTime||"19:00"} onChange={e=>change("reflectionTime",e.target.value)}/></label>
+ <label>Calendar file notification<select value={value.notice||"30"} onChange={e=>change("notice",e.target.value)}><option value="10">10 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label>
+ </div>
+ {events.length?<>
+ <div className="pd-controls" style={{marginTop:12}}><button type="button" onClick={download}>Download all 8 calendar reminders (.ics)</button></div>
+ <p>Import the file into your calendar, or open each Google Calendar draft below. Save the events yourself and review the notifications and calendar privacy settings. Calendar entries use neutral titles, not personal notes. Avoid importing twice.</p>
+ <div className="pd-comparison">{[1,2,3,4].map(n=><details key={n}><summary>Week {n} · {events.find(e=>e.week===n&&e.duration===20)?.date}</summary>{events.filter(e=>e.week===n).map(e=><p key={e.title}><strong>{e.title}</strong> · {e.date} at {e.time} · {e.duration} min<br/><a target="_blank" rel="noreferrer" href={calendarHref(e)}>Add to Google Calendar</a></p>)}</details>)}</div>
+ </>:<p>Choose the first check-in date to generate the calendar reminders.</p>}
+ <p>Save your baseline draft to retain your reminder preferences. Publishing the baseline shares the proposed time, not calendar access or an automatic invitation.</p></fieldset>
+}
+function ReminderSummary({value,startDate}){
+ if(!value)return null;
+ const events=reminderEvents(value,startDate);
+ return events.length?<p><strong>Proposed weekly reminder times:</strong> first check-in {events[1].date} at {events[1].time} MT; reflection the preceding day at {events[0].time} MT.</p>:null;
+}
+
 export default function PrivateDialogue(){
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
  const owner=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null;
@@ -109,13 +174,13 @@ export default function PrivateDialogue(){
  {all?p.slides.map(renderSlide):renderSlide(p.slides[index],index)}
  {!all&&<div className="pd-controls"><button disabled={!index} onClick={()=>move(index-1)}>Previous</button><button disabled={index===p.slides.length-1} onClick={()=>move(index+1)}>Next slide</button></div>}
  <div className="pd-form"><h3>Our proposed 30-day agreement</h3><p>Choose a start date and confirm together. A missed target is a prompt for discussion, not a punishment.</p><ul>{p.targets.map(t=><li key={t}>{t}</li>)}</ul><div className="pd-weeknav">{weeks.map(w=><button key={w} aria-pressed={w===week} onClick={()=>toWeek(w)} disabled={busy}>{w}</button>)}</div>
- <h3>{week}: my independent reflection</h3>{week==="Baseline"&&<label className="pd-answer">Agreed start date<input type="date" disabled={busy} value={draft.startDate||""} onChange={e=>change("startDate",e.target.value)}/></label>}<p>1 = consistently unmet, 3 = inconsistent, 5 = consistently met. Leave unrated if not applicable. These describe your experience, not a grade of your partner.</p>
+ <h3>{week}: my independent reflection</h3>{week==="Baseline"&&<label className="pd-answer">Agreed start date<input type="date" disabled={busy} value={draft.startDate||""} onChange={e=>change("startDate",e.target.value)}/></label>}{week==="Baseline"&&<ReminderSchedule value={draft.reminders||{}} startDate={draft.startDate||""} onChange={v=>change("reminders",v)} busy={busy}/>}<p>1 = consistently unmet, 3 = inconsistent, 5 = consistently met. Leave unrated if not applicable. These describe your experience, not a grade of your partner.</p>
  <fieldset disabled={busy}><legend>My experience</legend><div className="pd-ratings">{p.metrics.map((m,i)=><label key={i}><span>{m}</span><select value={draft.scores?.[i]??''} onChange={e=>change('scores',{...draft.scores,[i]:e.target.value})}><option value="">Not rated</option>{[1,2,3,4,5].map(n=><option key={n} value={String(n)}>{n} / 5</option>)}</select></label>)}</div></fieldset>
  <fieldset disabled={busy}><legend>Observable effort</legend><div className="pd-ratings">{[['acts','Supportive acts I initiated (count)'],['owned','Responsibilities I owned without reminders'],['repair','Conflict repair and reconnection'],['checkIn','Weekly check-in / date'],['commitment','My commitment and date (including finances if relevant)']].map(([k,label])=><label key={k}><span>{label}</span><input type={k==='acts'?'number':'text'} min={k==='acts'?0:undefined} maxLength={500} value={draft[k]||''} onChange={e=>change(k,e.target.value)}/></label>)}</div></fieldset>
  {p.finance&&<FinanceFields config={p.finance} entry={draft.finance||{}} onChange={v=>change("finance",v)} baseline={week==="Baseline"} busy={busy}/>}<fieldset disabled={busy}><legend>Reflect before discussing</legend>{p.questions.map((q,i)=><label className="pd-answer" key={i}>{q}<textarea maxLength={2000} rows={3} value={draft.answers?.[i]||''} onChange={e=>change('answers',{...draft.answers,[i]:e.target.value})}/></label>)}</fieldset>
  <div className="pd-controls"><button disabled={busy} onClick={()=>save(false)}>Save private draft</button>{data.shared&&<button disabled={busy} onClick={()=>save(true)}>Share this week</button>}{ownPublished[week]&&<button disabled={busy} onClick={retract}>Unshare this week</button>}<button disabled={busy||dirty} onClick={()=>refresh(true)}>Refresh</button></div>
  {dirty&&<p role="status">Unsaved changes</p>}<p role="status">{notice}</p>
- <h3>Weekly comparison</h3><p>Only intentionally shared reflections appear here. Your private draft stays private.</p><div className="pd-comparison">{weeks.map(w=><details key={w} open={w===week?true:undefined}><summary>{w} · {ownPublished[w]?'My shared copy':'Not shared by me'} · {other[w]?'Partner shared':'Partner not shared'}</summary><div className="pd-compare-grid">{[['Me',ownPublished[w]],['Partner',other[w]]].map(([label,record])=><div key={label}><h4>{label}</h4>{record?<><ul>{p.metrics.map((m,i)=><li key={i}>{m}: <strong>{display(record.scores?.[i])}</strong></li>)}</ul>{record.startDate&&<p>Agreed start: {record.startDate}</p>}<p>Supportive acts: {display(record.acts)}</p><p>Responsibilities: {record.owned||'Not entered'}</p><p>Repair: {record.repair||'Not entered'}</p><p>Check-in: {record.checkIn||'Not entered'}</p><p>Commitment: {record.commitment||'Not entered'}</p>{p.finance&&<FinanceSummary config={p.finance} entry={record.finance} baseline={w==="Baseline"}/>}{p.questions.map((q,i)=><div key={i}><strong>{q}</strong><p>{record.answers?.[i]||'Not answered'}</p></div>)}</>:<p>No shared reflection yet.</p>}</div>)}</div></details>)}</div>
+ <h3>Weekly comparison</h3><p>Only intentionally shared reflections appear here. Your private draft stays private.</p><div className="pd-comparison">{weeks.map(w=><details key={w} open={w===week?true:undefined}><summary>{w} · {ownPublished[w]?'My shared copy':'Not shared by me'} · {other[w]?'Partner shared':'Partner not shared'}</summary><div className="pd-compare-grid">{[['Me',ownPublished[w]],['Partner',other[w]]].map(([label,record])=><div key={label}><h4>{label}</h4>{record?<><ul>{p.metrics.map((m,i)=><li key={i}>{m}: <strong>{display(record.scores?.[i])}</strong></li>)}</ul>{record.startDate&&<p>Agreed start: {record.startDate}</p>}{w==="Baseline"&&<ReminderSummary value={record.reminders} startDate={record.startDate}/>}<p>Supportive acts: {display(record.acts)}</p><p>Responsibilities: {record.owned||'Not entered'}</p><p>Repair: {record.repair||'Not entered'}</p><p>Check-in: {record.checkIn||'Not entered'}</p><p>Commitment: {record.commitment||'Not entered'}</p>{p.finance&&<FinanceSummary config={p.finance} entry={record.finance} baseline={w==="Baseline"}/>}{p.questions.map((q,i)=><div key={i}><strong>{q}</strong><p>{record.answers?.[i]||'Not answered'}</p></div>)}</>:<p>No shared reflection yet.</p>}</div>)}</div></details>)}</div>
  </div><details className="pd-sources"><summary>References and context</summary><p>{p.note}</p><ul>{p.sources.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details>
  {own&&<div className="pd-reminder"><h3>After our in-person conversation</h3><p>Reminder: review the presentation together first. Share only if you choose to, so both newspapers can become a common reference. You can revoke access at any time; previously read or copied information cannot be recalled.</p><button disabled={busy} onClick={shareWorkspace}>{data.shared?'Revoke shared access':'Share with partner’s newspaper'}</button><p role="status">{notice}</p></div>}
  </>}
