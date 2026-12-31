@@ -1,3 +1,4 @@
+import PrivateDialogue from './PrivateDialogue.jsx';
 import GoogleMark from './GoogleMark.jsx';
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {BookOpen,Brain,Lock,LockKeyhole,Plus,Search,Copy,PenLine,Trash2,RefreshCw} from 'lucide-react';
@@ -229,7 +230,7 @@ function PrivateReading(){const auth=useSyncExternalStore(subscribeAccount,getAc
 export default function Wellbeing({saved,onSave,openDesk}){
  const [tab,setTab]=useState('Diary');
  return <section className="wellbeing"><header className="wellbeing-heading"><h2>Wellbeing</h2><p>A quiet place for reflection and everyday care.</p></header>
-  <PrivateReading/><nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
+  <PrivateDialogue/><PrivateReading/><nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
   {tab==='Diary'?<><CheckInLaunch openDesk={openDesk}/><Diary/></>:<ADHD saved={saved} onSave={onSave}/>}
  </section>
 }
