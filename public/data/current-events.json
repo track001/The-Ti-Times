@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T08:02:39.844953+00:00",
+  "updated": "2026-12-31T12:19:38.423949+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -29,32 +29,80 @@
       }
     },
     {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Oil prices up 6% after report that US is weighing new Iran strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T11:37:34+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+      "responses": []
+    },
+    {
       "region": "Europe",
       "kind": "diplomacy",
-      "title": "New year ceasefire between Russia and Ukraine appears to be holding",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
       "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
       "source": "BBC",
-      "published": "2026-12-31T06:49:42+00:00",
+      "published": "2026-12-31T11:25:36+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "U.S. response",
+          "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRnhzWF9PNVRHTnlQeDhIYTU2Q2JKMHVuZDk5WlJmODdJeDBvYWFYeEg4QjF6UjdnamhQNDZXSUlodFk1NFl0WnlTWU1nOThqRTNDYXlhMkVVOEZkSTh4UTJReTZDZEtEUS11QlZNcEJtUHB4ckthOXVZTXhVT3Zzc2xYWDVRYTRRTUZYa0tKN3NXTzRtX3FnU3hJMFpxSUFaY2xDS3lYS1NyNUpqbWNlZE5kNEdLYmhp?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-30T17:11:43+00:00"
+        }
+      ]
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T10:56:02+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNT3k3di14TkdvNXlzVF9WSThTMVA4eE81V0lGLVhqNkVLVGRCajFkaEdYRkhJb1QxZ1RJNEFROE5JZExTZ2VWVGFDSVlXbE1nU2tsZEd5VWd3Z05rRzlQZ1RpMGtjWVJEUDh6NnNiLWtQQVdRajlRQi1ucml2TW8wYm1tTDFrc241UmNueEloNjVBVjZHejlvZHlDYnIydzM1T3Zn?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-31T10:38:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "kind": "policy",
+      "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T10:46:36+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQ3pzcnhVYWh0QWFrMkd1eURKUk9qdFNiSVBCekpCN3FrRURQZWVuZXZadHJYbFpZWllBamNYWTl1eFFCWk5vWWkweDBjMXkwSjJPeGRnZzBYTENleDJkNXFkLURjVGNKTW5BLVZMTUh4cy0xRjRvMlBaLUtkbEFGcEx5eWtRZUlSMDNTdGJkVWpLTDZ0VmhNTkxsY0FlYnJVdm1JNk9JYThIUlFraEpHLVo3bUVfV01SbkpuNVZRNjNzUzNwUDJWQ0l6dDE5anJtRnJ0aA?oc=5",
       "responses": []
     },
     {
       "region": "Americas",
       "kind": "security",
-      "title": "Trump's Cuba strikes open new chapter with no clear endgame",
+      "title": "Al Jazeera cameraman Al-Tayeb Hassan killed in drone strike on hotel in Sudan",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-31T10:21:51+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE02MlBNZjNodExWT1pyRXN3bzI3dXJlMlNvME5USVdHTDRqNTNSUHZDcjB5U2pJYWZ5WVBSRzU1VkhJQm5ObEpNOW9hSWZlWUp5NjZNVEpobzJhT0k?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Italy's Brunello Cucinelli says data stolen in cyberattack, receives payment demand",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-31T06:41:49+00:00",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPT2YwT0RGRW5zc3l0QjF5c1JSazhYQlN0WTFpUXBoMzlId09lUnM0cndNaUZMay04YXJtZkdLa2JrZko0NjVtaHJGWUxockxjd25YcFZmd1phUkREU0tvZU9mYlNFVzM5eXBiM0JFU0J0UHBrOXRTelVKOEpFVElBTEdTNWo3NVpjMmZWY0d5X0pZaVV4WTlpMklRZHB4UkZTRTRMUU9B?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-31T04:35:00+00:00"
-        }
-      ]
+      "published": "2026-12-31T09:19:34+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVTNOUThscVJTUW8tVzVuOXFORmlYUVBqTldWX01YVHVJYmpVWGYwcFdmN3VaVXRrWXpFZEQtbFdtNzZSeTE0Zm5DM2k5VXNyczZkd3VmdmE1LXdtcEQxYUxGYTZWVWIzRFpaSUhSa0d6VktSU01CYmhYR0Vuc29reHhnd3JhT0ZQOGpqRzZzcldxMHlkbUMxbFoyUHBMM200Unl6NVJualpReExsZDRzdEMyNG9ubkhBMmJuWg?oc=5",
+      "responses": []
     },
     {
       "region": "United States",
@@ -80,72 +128,62 @@
           "published": "2026-12-30T10:16:00+00:00"
         }
       ]
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T04:35:12+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "security",
-      "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-31T04:35:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T09:14:31+00:00"
-        },
-        {
-          "label": "Online discussion",
-          "title": "Trump calls Taiwan part of China in social media post",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T08:51:02+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Europe",
-      "kind": "cyber",
-      "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T00:47:46+00:00",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRmh0RTVPN2N6VF95Rm55SlJkX09fd2dDZllrV3RUZlVheDJQSVB5QlZHMzkteFBrNkxBd21jX0M3RXZzNlBJT0tNV2lwTEFJQ0pNRGtqZWZHMEtHSUlTdVl1UXFkVDRrUGFSUjB2a0YwVGhJcHFxT0F6WDNYRzBibndkRWlLa0tJRWJGZmMwRlIxOXRmUmhKaHpGZmJZM2MxRVlTRFV6VWVsd25IYzI4NmRVbi0wM3FMb3FDMnU4NzBjeG5u?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Some cargo, charter flights return to Havana after US military strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-30T23:57:08+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV3RLNGd2cmJVYjVVSTVqemxDWjVNSV94Y1lLY296Q1E0OGxWelZVTFdWN3JFdkwwTkhCb3owOFFVR3Q3UkFFTG9pSU1EZlNNWUdHRHVJbjBYajNfTFJjcnc4RFdHUW02SkdUeUVSRVZPbVhIR1d3VlFHNHBiQlJwVTRYU0pKZHVvUEVCUWU1MmoxcFpKcjdkdHV1T1djNTg5UURMMm5LQURNMzZoVUZ5dTRTaXk0N0ZubnJQVkFNazlKRnAxT3ExeU0xWmlSUmtLZEswTURR?oc=5",
-      "responses": []
     }
   ],
   "history": [
     {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Oil prices up 6% after report that US is weighing new Iran strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T11:37:34+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
+    },
+    {
       "region": "Europe",
       "kind": "diplomacy",
-      "title": "New year ceasefire between Russia and Ukraine appears to be holding",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
       "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
       "source": "BBC",
-      "published": "2026-12-31T06:49:42+00:00",
+      "published": "2026-12-31T11:25:36+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T10:56:02+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "policy",
+      "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T10:46:36+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQ3pzcnhVYWh0QWFrMkd1eURKUk9qdFNiSVBCekpCN3FrRURQZWVuZXZadHJYbFpZWllBamNYWTl1eFFCWk5vWWkweDBjMXkwSjJPeGRnZzBYTENleDJkNXFkLURjVGNKTW5BLVZMTUh4cy0xRjRvMlBaLUtkbEFGcEx5eWtRZUlSMDNTdGJkVWpLTDZ0VmhNTkxsY0FlYnJVdm1JNk9JYThIUlFraEpHLVo3bUVfV01SbkpuNVZRNjNzUzNwUDJWQ0l6dDE5anJtRnJ0aA?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Al Jazeera cameraman Al-Tayeb Hassan killed in drone strike on hotel in Sudan",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-31T10:21:51+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE02MlBNZjNodExWT1pyRXN3bzI3dXJlMlNvME5USVdHTDRqNTNSUHZDcjB5U2pJYWZ5WVBSRzU1VkhJQm5ObEpNOW9hSWZlWUp5NjZNVEpobzJhT0k?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Italy's Brunello Cucinelli says data stolen in cyberattack, receives payment demand",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T09:19:34+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVTNOUThscVJTUW8tVzVuOXFORmlYUVBqTldWX01YVHVJYmpVWGYwcFdmN3VaVXRrWXpFZEQtbFdtNzZSeTE0Zm5DM2k5VXNyczZkd3VmdmE1LXdtcEQxYUxGYTZWVWIzRFpaSUhSa0d6VktSU01CYmhYR0Vuc29reHhnd3JhT0ZQOGpqRzZzcldxMHlkbUMxbFoyUHBMM200Unl6NVJualpReExsZDRzdEMyNG9ubkhBMmJuWg?oc=5"
     },
     {
       "region": "Americas",
@@ -173,15 +211,6 @@
       "source": "Reuters",
       "published": "2026-12-31T05:42:44+00:00",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5"
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T04:35:12+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
     },
     {
       "region": "Asia & Pacific",
@@ -637,6 +666,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T08:02:39.844953+00:00",
-  "attemptedAt": "2026-12-31T08:02:39.844953+00:00"
+  "localCheckedAt": "2026-12-31T12:19:38.423949+00:00",
+  "attemptedAt": "2026-12-31T12:19:38.423949+00:00"
 }
