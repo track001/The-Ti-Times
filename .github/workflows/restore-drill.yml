@@ -1,0 +1,25 @@
+name: Shared database recovery drill
+on:
+  push:
+    paths:
+      - 'ops/backup/**'
+      - '.github/workflows/restore-drill.yml'
+  schedule:
+    - cron: '25 8 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore fictional records without production access
+        working-directory: ops/backup
+        run: |
+          export PATH="$(pg_config --bindir):$PATH"
+          python -m unittest test_backup
+          python restore_fixture.py
