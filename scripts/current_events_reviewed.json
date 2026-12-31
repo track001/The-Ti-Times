@@ -1,0 +1,50 @@
+{
+  "stories": [
+    {
+      "region": "Africa",
+      "kind": "humanitarian",
+      "title": "Mozambique confirms attacks on religious communities",
+      "summary": "Mozambique’s government confirmed recent attacks against religious communities in the northern provinces of Niassa and Cabo Delgado. Church leaders and a Catholic aid group reported a deadly church attack, but authorities have not confirmed the reported death toll. Some people remain unaccounted for.",
+      "source": "CBS News / AFP",
+      "published": "2026-12-30T13:09:00+00:00",
+      "url": "https://www.cbsnews.com/news/mozambique-confirms-attacks-reported-beheadings-christians/",
+      "editorial": {
+        "why": "The violence is part of a longstanding insurgency in northern Mozambique. For local families, the immediate concerns are safety, access to aid, and the whereabouts of missing loved ones. Official confirmation of the attacks is not confirmation of every claim about them.",
+        "question": "What do we know from authorities, and what still needs independent confirmation?",
+        "answer": "The government confirmed violence against religious communities. Church leaders and aid organizations have reported deaths and missing people, but the government has not confirmed the toll. Watch for updates from local authorities, aid organizations, and independent reporting.",
+        "sources": [
+          {
+            "source": "Reuters",
+            "title": "Reporting on the church attack and the wider insurgency",
+            "url": "https://www.reuters.com/world/africa/gunmen-kill-least-34-people-mozambique-church-attack-catholic-charity-says-2026-12-29/"
+          },
+          {
+            "source": "CBS News",
+            "title": "Earlier reporting from church leaders and the Catholic charity",
+            "url": "https://www.cbsnews.com/news/men-beheaded-kidnapped-catholic-church-mozambique/"
+          }
+        ]
+      }
+    }
+  ],
+  "history": [
+    {
+      "region": "Africa",
+      "kind": "humanitarian",
+      "title": "Catholic charity reports deadly church attack in Mozambique",
+      "summary": "Reuters reported the charity’s account and police confirmation of the attack; police did not provide a death toll. The insurgency has displaced many people in northern Mozambique.",
+      "source": "Reuters",
+      "published": "2026-12-29T10:30:33+00:00",
+      "url": "https://www.reuters.com/world/africa/gunmen-kill-least-34-people-mozambique-church-attack-catholic-charity-says-2026-12-29/"
+    },
+    {
+      "region": "Africa",
+      "kind": "humanitarian",
+      "title": "Church leaders and aid group report violence in northern Mozambique",
+      "summary": "CBS reported the church leaders’ account and concern for people still missing.",
+      "source": "CBS News",
+      "published": "2026-12-29T16:34:00+00:00",
+      "url": "https://www.cbsnews.com/news/men-beheaded-kidnapped-catholic-church-mozambique/"
+    }
+  ]
+}

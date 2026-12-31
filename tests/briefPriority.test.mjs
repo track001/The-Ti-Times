@@ -25,3 +25,10 @@ test('urgency takes priority, duplicates suppressed, accurate count and quiet fe
  assert.equal(extraPriorityLabel([results[0]]),'1 more urgent story');
  assert.deepEqual(priorityBriefing([d],now),[]);
 });
+
+test('confirmed violence against religious communities is urgent but expires',()=>{
+ const a=story('Mozambique confirms attacks on religious communities','humanitarian',3,8);
+ assert.equal(frontPagePriority(a,now),3);
+ assert.equal(frontPagePriority({...a,published:new Date(now-49*3600000).toISOString()},now),0);
+ assert.equal(frontPagePriority(story('Commentary: faith and religious communities','humanitarian'),now),0);
+});

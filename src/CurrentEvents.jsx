@@ -39,7 +39,8 @@ const storyThreads = [
   /\b(cuba|cuban|havana)\b/i,
   /\b(taiwan|taipei|tsmc)\b/i,
   /\b(iran|iranian|tehran|iaea)\b/i,
-  /\b(vodafone)\b/i
+  /\b(vodafone)\b/i,
+  /(?=.*\bmozambique\b)(?=.*\b(?:church|religious communities|violence)\b)/i
 ];
 const threadWords = title => new Set(String(title||'').toLowerCase().match(/[a-z]{4,}/g)?.filter(w=>!['says','said','after','amid','with','from','about','latest','news','reports','report','announces','government','officials','strike','strikes','president','military','united','states'].includes(w))||[]);
 export function sameDevelopingStory(a,b){

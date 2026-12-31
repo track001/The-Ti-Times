@@ -16,17 +16,17 @@ import xml.etree.ElementTree as ET
 
 DEST = pathlib.Path(__file__).resolve().parent.parent / "public/data/current-events.json"
 SOURCES = {"apnews.com": "Associated Press", "reuters.com": "Reuters",
-           "bbc.com": "BBC", "bbc.co.uk": "BBC", "news.un.org": "UN News", "wsj.com": "The Wall Street Journal"}
+           "bbc.com": "BBC", "bbc.co.uk": "BBC", "news.un.org": "UN News", "wsj.com": "The Wall Street Journal", "cbsnews.com": "CBS News"}
 SITES = " OR ".join("site:" + domain for domain in SOURCES)
 LANES = {
     "Middle East & Gulf": '(Iran OR Jordan OR "Middle East" OR Gulf OR Yemen OR Lebanon OR Iraq OR Syria OR Gaza OR Israel OR Hormuz)',
     "Europe": '(Ukraine OR Russia OR Europe OR NATO OR Britain OR "United Kingdom" OR UK)',
-    "Africa": '(Sudan OR Congo OR Africa OR Somalia OR Ethiopia OR Sahel)',
+    "Africa": '(Sudan OR Congo OR Africa OR Somalia OR Ethiopia OR Sahel OR Mozambique)',
     "Asia & Pacific": '(Asia OR Taiwan OR Philippines OR Japan OR Myanmar OR Afghanistan OR Pakistan OR Bangladesh OR Indonesia)',
     "United States": '"United States" OR "U.S." OR Congress OR "White House"',
     "Americas": '(Americas OR Caribbean OR Cuba OR Cuban OR Havana OR Haiti OR Venezuela OR Colombia OR Mexico OR Brazil OR Canada)',
 }
-EVENTS = '(ceasefire OR "peace talks" OR "aid access" OR humanitarian OR famine OR hunger OR displacement OR earthquake OR flooding OR evacuation OR disaster OR strike OR strikes OR "military action" OR "military targets" OR "air strikes" OR "regional tensions" OR sanctions OR "security alert" OR nuclear OR sovereignty OR cyberattack OR "data breach" OR diplomats OR "diplomatic ties" OR "export controls")'
+EVENTS = '(ceasefire OR "peace talks" OR "aid access" OR "religious communities" OR "places of worship" OR "civilian protection" OR humanitarian OR famine OR hunger OR displacement OR earthquake OR flooding OR evacuation OR disaster OR strike OR strikes OR "military action" OR "military targets" OR "air strikes" OR "regional tensions" OR sanctions OR "security alert" OR nuclear OR sovereignty OR cyberattack OR "data breach" OR diplomats OR "diplomatic ties" OR "export controls")'
 US_EVENTS = '(Congress OR Senate OR "House of Representatives" OR "Supreme Court" OR legislation OR budget OR "federal policy" OR "government funding" OR "trade policy" OR election OR tariffs OR "veto override" OR "AI chips" OR semiconductors OR "export controls")'
 EXCLUDE = re.compile(r"\b(opinion|editorial|podcast|explainer|quiz|live blog|rumou?r|world war (?:iii|3|three)|ww3|what if|could spark|could trigger|military base|air base|airbase|troop locations?|troop movements?|deployment|coordinates|weapon model|gunman|shooter|shooting|massacre|mass shooting|bombing attack|terror attack)\b", re.I)
 SENSITIVE = re.compile(r"\b(?:\d+|dozens?|hundreds?|thousands?)\s+(?:people\s+)?(?:killed|dead|injured|wounded|casualties|victims)\b|\b(?:killed|injured|wounded|slain)\s+(?:at least\s+)?\d+\b", re.I)
@@ -39,6 +39,7 @@ CLASSES = [
 
 # Search by consequential developments, independently of the geographic lanes.
 FOCUS_LANES = {
+    "Africa": '(Africa OR Mozambique OR Sudan OR Nigeria OR Congo OR Somalia OR Ethiopia) ("religious communities" OR "places of worship" OR "civilian protection" OR "humanitarian emergency")',
     "Asia & Pacific": '(Taiwan OR China OR Singapore OR Japan OR Philippines) (sovereignty OR "one China" OR "export controls" OR "chip smuggling" OR "military tensions")',
     "United States": '(Congress OR Senate OR House OR president) ("AI chips" OR semiconductor OR "export controls" OR "national security" OR legislation)',
     "Middle East & Gulf": '(Iran OR IAEA OR Israel OR Gulf) (nuclear OR uranium OR sanctions OR negotiations)',
@@ -46,6 +47,7 @@ FOCUS_LANES = {
     "Europe": '(Britain OR "United Kingdom" OR Europe OR NATO OR telecom OR Vodafone) (cyberattack OR "data breach" OR hackers OR diplomatic OR sanctions)',
 }
 TOPICS = [
+    ("civilian protection", r"\b(?:confirms?|confirmed)\b.*\b(?:attacks?|violence)\b.*\b(?:religious communities|places of worship|civilians)\b|\b(?:attacks?|violence)\b.*\b(?:religious communities|places of worship|civilians)\b.*\bconfirmed\b", "humanitarian"),
     ("diplomatic rupture", r"\b(diplomat\w*|diplomatic ties|diplomatic relations|embassy|embassies)\b.*\b(expel\w*|withdraw\w*|cut\w*|sever\w*|break\w*|recall\w*)\b|\b(expel\w*|withdraw\w*|cut\w*|sever\w*|break\w*|recall\w*)\b.*\b(diplomat\w*|embassy|embassies)\b", "diplomacy"),
     ("sovereignty", r"\b(taiwan|territorial sovereignty|one china|territorial dispute)\b.*\b(china|sovereignty|policy|claims?|territory)\b|\bchina\b.*\btaiwan\b", "diplomacy"),
     ("chip enforcement", r"\b(chip|chips|semiconductor|nvidia|megaspeed)\b.*\b(charg\w*|smuggl\w*|prosecut\w*|investigat\w*)\b|\b(charg\w*|smuggl\w*|prosecut\w*)\b.*\b(chip|chips|nvidia|megaspeed)\b", "policy"),
@@ -98,11 +100,14 @@ def parse_feed(raw, region, now, direct_source=None):
         if not dt.timedelta(hours=-1) <= now - date <= dt.timedelta(days=4):
             continue
         kind, _ = classification
+        civilian_protection = topic(title)[0] == "civilian protection"
+        if civilian_protection and re.search(r"\b(?:behead\w*|kidnap\w*|abduct\w*|gunmen|hostages?|slaughter\w*|kill\w*|injur\w*)\b", title, re.I):
+            continue
         description = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description", ""))).split())
         novel = tokens(description) - tokens(title) - tokens(source)
         if len(description.split()) < 8 or len(novel) < 5 or EXCLUDE.search(description) or SENSITIVE.search(description) or re.search(r"subscribe|cookie policy|read more|all rights reserved", description, re.I):
             description = ""
-        words = description.split()
+        words = [] if civilian_protection else description.split()
         summary = " ".join(words[:25]) + ("…" if len(words) > 25 else "")
         rows.append({"region": region, "kind": kind, "title": title, "summary": summary,
                      "source": source, "published": date.isoformat(), "url": link})
@@ -239,6 +244,26 @@ def story_history(rows, now):
     return sorted(by_url.values(), key=lambda r:r["published"], reverse=True)[:120]
 
 
+# Source-checked additions expire on the same schedule as collected stories.
+def reviewed_reports(now):
+    path = pathlib.Path(__file__).with_name("current_events_reviewed.json")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"stories": [], "history": []}
+    def recent(rows, days):
+        out = []
+        for row in rows:
+            try:
+                published = dt.datetime.fromisoformat(row["published"])
+                if -dt.timedelta(hours=1) <= now - published <= dt.timedelta(days=days) and publisher(row["url"]) and row.get("title") and row.get("summary"):
+                    out.append(row)
+            except (KeyError, TypeError, ValueError):
+                continue
+        return out
+    return {"stories": recent(data.get("stories", []), 4), "history": recent(data.get("history", []), 14)}
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     candidates = []
@@ -276,7 +301,10 @@ def main():
         result = {"status": "collected", "updated": now.isoformat(), "stories": stories}
     else:
         result = {"status": "retained", "updated": previous.get("updated"), "stories": previous.get("stories", [])[:MAX_STORIES]}
-    result["history"] = story_history(result["stories"] + previous.get("stories", []) + previous.get("history", []), now)
+    review = reviewed_reports(now)
+    if review["stories"]:
+        result["stories"] = select(review["stories"] + result["stories"])
+    result["history"] = story_history(result["stories"] + previous.get("stories", []) + previous.get("history", []) + review["history"], now)
     try:
         result["localStories"], result["localStatus"] = collect_local_news(now, previous.get("localStories", []))
         result["localCheckedAt"] = now.isoformat()

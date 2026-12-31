@@ -58,6 +58,15 @@ class CurrentEventsTest(unittest.TestCase):
         self.assertNotIn('https://example.test/routine',[x['url'] for x in select(rows)])
         self.assertEqual(classify('Vodafone confirms cyberattack','Europe')[0],'cyber')
 
+    def test_civilian_protection_review_is_dated_and_classified(self):
+        from current_events import reviewed_reports, FOCUS_LANES
+        self.assertIn('Mozambique', FOCUS_LANES['Africa'])
+        self.assertEqual(classify('Mozambique confirms attacks on religious communities', 'Africa')[0], 'humanitarian')
+        review = reviewed_reports(dt.datetime(2026, 12, 31, tzinfo=dt.timezone.utc))
+        self.assertEqual(len(review['stories']), 1)
+        self.assertEqual(len(review['history']), 2)
+        self.assertEqual(reviewed_reports(dt.datetime(2027, 1, 5, tzinfo=dt.timezone.utc))['stories'], [])
+
     def test_history_retains_recent_reports_across_editions(self):
         from current_events import story_history
         now=dt.datetime(2026,12,28,18,tzinfo=dt.timezone.utc)

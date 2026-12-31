@@ -3,6 +3,32 @@
   "updated": "2026-12-31T07:48:17.781691+00:00",
   "stories": [
     {
+      "region": "Africa",
+      "kind": "humanitarian",
+      "title": "Mozambique confirms attacks on religious communities",
+      "summary": "Mozambique’s government confirmed recent attacks against religious communities in the northern provinces of Niassa and Cabo Delgado. Church leaders and a Catholic aid group reported a deadly church attack, but authorities have not confirmed the reported death toll. Some people remain unaccounted for.",
+      "source": "CBS News / AFP",
+      "published": "2026-12-30T13:09:00+00:00",
+      "url": "https://www.cbsnews.com/news/mozambique-confirms-attacks-reported-beheadings-christians/",
+      "editorial": {
+        "why": "The violence is part of a longstanding insurgency in northern Mozambique. For local families, the immediate concerns are safety, access to aid, and the whereabouts of missing loved ones. Official confirmation of the attacks is not confirmation of every claim about them.",
+        "question": "What do we know from authorities, and what still needs independent confirmation?",
+        "answer": "The government confirmed violence against religious communities. Church leaders and aid organizations have reported deaths and missing people, but the government has not confirmed the toll. Watch for updates from local authorities, aid organizations, and independent reporting.",
+        "sources": [
+          {
+            "source": "Reuters",
+            "title": "Reporting on the church attack and the wider insurgency",
+            "url": "https://www.reuters.com/world/africa/gunmen-kill-least-34-people-mozambique-church-attack-catholic-charity-says-2026-12-29/"
+          },
+          {
+            "source": "CBS News",
+            "title": "Earlier reporting from church leaders and the Catholic charity",
+            "url": "https://www.cbsnews.com/news/men-beheaded-kidnapped-catholic-church-mozambique/"
+          }
+        ]
+      }
+    },
+    {
       "region": "Europe",
       "kind": "diplomacy",
       "title": "New year ceasefire between Russia and Ukraine appears to be holding",
@@ -29,16 +55,6 @@
           "published": "2026-12-31T04:35:00+00:00"
         }
       ]
-    },
-    {
-      "region": "Africa",
-      "kind": "security",
-      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
-      "source": "BBC",
-      "published": "2026-12-31T06:32:41+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
-      "responses": []
     },
     {
       "region": "Europe",
@@ -312,6 +328,15 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaXBnV0p0UkFRUEJSeURsZm0yYlFQeXRJbHdkWmVPWnYxbWw3dU0zOXZyUEhwZXg4aTA1Q2NrWjdwcW5iRERKRGlubjVzNkhVTkdXajRRQ1ZQYnlSQTFFQ21Kazk3T0ZZYkZmUC1nd2dndDdGVWc0bVVBNjJpOFJqQnVsQm1XYUljMXhuYkkxNzFPajdzSjdvd3NLRGRHUEZ4U0ZfcEE1STNRWTV0M2tv?oc=5"
     },
     {
+      "region": "Africa",
+      "kind": "humanitarian",
+      "title": "Mozambique confirms attacks on religious communities",
+      "summary": "Mozambique’s government confirmed recent attacks against religious communities in the northern provinces of Niassa and Cabo Delgado. Church leaders and a Catholic aid group reported a deadly church attack, but authorities have not confirmed the reported death toll. Some people remain unaccounted for.",
+      "source": "CBS News / AFP",
+      "published": "2026-12-30T13:09:00+00:00",
+      "url": "https://www.cbsnews.com/news/mozambique-confirms-attacks-reported-beheadings-christians/"
+    },
+    {
       "region": "Europe",
       "kind": "security",
       "title": "Pope Leo calls for 'sincere and constructive' US-Cuba talks after airstrikes",
@@ -438,6 +463,15 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUVUzakRmSmtOY3I5T0lSU2NBd2VQMm5lY3FwSWJTQ09mdFdUX3hmSkpDZWk4QUtDMEZuMTFhUkktMGhkaS1ramxWdGIzT2VadjlSQTlGQzVHWlpSSUZTYnc5Wmt5ZV83TWN4Rm5wMFVUbG1yRWZ4RENLWHZiVDlMV2NwY2h4bEI4SGN0dWVId2trLTRrSXBkV2VicHF2LTg1cW4xejBPVmFSRHptb1U0ZWJjSF9BbTQ?oc=5"
     },
     {
+      "region": "Africa",
+      "kind": "humanitarian",
+      "title": "Church leaders and aid group report violence in northern Mozambique",
+      "summary": "CBS reported the church leaders’ account and concern for people still missing.",
+      "source": "CBS News",
+      "published": "2026-12-29T16:34:00+00:00",
+      "url": "https://www.cbsnews.com/news/men-beheaded-kidnapped-catholic-church-mozambique/"
+    },
+    {
       "region": "Americas",
       "kind": "security",
       "title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
@@ -454,6 +488,15 @@
       "source": "The Wall Street Journal",
       "published": "2026-12-29T15:21:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZTdOQk1QQkV0YUZQbFRBYVVwcHhJNDVMNlFackNmR3hPbGhJc25DdTNSVlByZHJUalVMdGgzMElaVmJKd2NVaElRckp3WGhZV0NESWxhUmkyMTRXSURUTzZ6MVY2QTZlMzJmTEdGSndyQi00ZnItTUVmYUk2bUlaSVYyMFBOcmQtekMtNFNoNXZjR1pNVHlYcExkR3JxY2R4VlZad2ZwdGwzSzRiYTZ6cUhfQ0lJcTQ?oc=5"
+    },
+    {
+      "region": "Africa",
+      "kind": "humanitarian",
+      "title": "Catholic charity reports deadly church attack in Mozambique",
+      "summary": "Reuters reported the charity’s account and police confirmation of the attack; police did not provide a death toll. The insurgency has displaced many people in northern Mozambique.",
+      "source": "Reuters",
+      "published": "2026-12-29T10:30:33+00:00",
+      "url": "https://www.reuters.com/world/africa/gunmen-kill-least-34-people-mozambique-church-attack-catholic-charity-says-2026-12-29/"
     },
     {
       "region": "Europe",
