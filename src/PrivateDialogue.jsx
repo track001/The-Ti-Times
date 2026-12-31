@@ -1,0 +1,68 @@
+import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {subscribeAccount,getAccountSnapshot,dialogueRequest} from './accountStorage.js';
+import './privateDialogue.css';
+const empty=()=>({scores:{},answers:{},acts:'',owned:'',repair:'',checkIn:'',commitment:''});
+const weeks=['Baseline','Week 1','Week 2','Week 3','Week 4 / Day 30'];
+const display=v=>v===undefined||v===''?'Not rated':v;
+export default function PrivateDialogue(){
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ const owner=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null;
+ const [data,setData]=useState(null),[mine,setMine]=useState({}),[published,setPublished]=useState([]),[open,setOpen]=useState(false),[index,setIndex]=useState(0),[week,setWeek]=useState('Baseline'),[draft,setDraft]=useState(empty),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[all,setAll]=useState(false);
+ const generation=useRef(0),slideRef=useRef(null),guard=useRef(false);
+ async function refresh(showNotice=false){
+  const g=++generation.current;
+  try{
+   const plan=(await dialogueRequest('plan'))?.[0]||null;
+   if(g!==generation.current||getAccountSnapshot().user?.id!==owner)return;
+   if(!plan){setData(null);setOpen(false);setMine({});setPublished([]);return}
+   const [responses,shared]=await Promise.all([dialogueRequest('drafts'),dialogueRequest('published')]);
+   if(g!==generation.current||getAccountSnapshot().user?.id!==owner)return;
+   setData(plan);setMine(responses?.[0]?.payload||{});setPublished(shared||[]);
+   if(showNotice)setNotice('Refreshed from your account.');
+  }catch{if(g===generation.current){if(showNotice)setNotice('Unable to refresh. Please retry.');else setData(null)}}
+ }
+ useEffect(()=>{setData(null);setMine({});setPublished([]);setDraft(empty());setOpen(false);setDirty(false);setNotice('');if(owner)refresh();return()=>{generation.current++}},[owner]);
+ useEffect(()=>{if(!open||dirty)return;setDraft(mine[week]||empty())},[mine,week,open,dirty]);
+ useEffect(()=>{if(!owner)return;const update=()=>{if(!dirty&&!guard.current)refresh()};window.addEventListener('focus',update);return()=>window.removeEventListener('focus',update)},[owner,dirty]);
+ const p=data?.payload,own=data?.owner_id===owner,other=published.find(x=>x.author_id!==owner)?.payload||{},ownPublished=published.find(x=>x.author_id===owner)?.payload||{};
+ if(!owner||!p?.slides?.length||!data)return null;
+ function change(key,value){setDirty(true);setDraft(d=>({...d,[key]:value}))}
+ function toWeek(w){if(w===week)return;if(dirty&&!window.confirm('Discard unsaved edits for this week?'))return;setDirty(false);setWeek(w);setDraft(mine[w]||empty());setNotice('')}
+ async function run(op,success){
+  if(guard.current)return;guard.current=true;setBusy(true);setNotice('');
+  try{await op();if(getAccountSnapshot().user?.id===owner){await refresh();setNotice(success);return true}}
+  catch{if(getAccountSnapshot().user?.id===owner)setNotice('Could not confirm the change. Retry before leaving.')}
+  finally{guard.current=false;setBusy(false)}
+  return false
+ }
+ async function save(share){
+  if(share&&!data.shared){setNotice('Share the workspace first, then choose which reflection to share.');return}
+  if(share&&!confirm('Share this week’s reflection and ratings with the other participant? Your other drafts stay private.'))return;
+  const next={...mine,[week]:draft};
+  if(await run(async()=>{await dialogueRequest('saveDraft',next);if(share)await dialogueRequest('savePublished',{...ownPublished,[week]:draft});},share?'Saved and shared this week.':'Saved privately.'))setDirty(false);
+ }
+ async function retract(){if(!confirm('Remove the shared copy of this week? Your private draft is retained.'))return;const next={...ownPublished};delete next[week];await run(()=>dialogueRequest('savePublished',next),'Shared copy removed.')}
+ async function shareWorkspace(){const next=!data.shared;if(!confirm(next?'After your in-person conversation, enable access for the other approved account? The presentation will appear in their newspaper. Private drafts will remain private.':'Revoke the other account’s access to this workspace and shared responses?'))return;await run(()=>dialogueRequest('sharePlan',next),next?'Workspace shared.':'Workspace private again.')}
+ function move(n){setIndex(Math.max(0,Math.min(p.slides.length-1,n)));requestAnimationFrame(()=>slideRef.current?.focus({preventScroll:true}))}
+ function renderSlide(s,i){return <article key={i} className="pd-slide" ref={i===index?slideRef:null} tabIndex={-1}><div className="pd-slide-kicker">Conversation · {i+1} of {p.slides.length}</div><h3>{s.title}</h3><p className="pd-subtitle">{s.subtitle}</p><ul>{s.points.map((t,n)=><li key={n}>{t}</li>)}</ul><div className="pd-question"><strong>Discuss together</strong><p>{s.ask}</p></div>{s.source&&<a className="pd-source" href={s.source} target="_blank" rel="noreferrer">Read the supporting resource</a>}</article>}
+ return <section className="pd-shell" aria-label="Private relationship conversation">
+ <div className="pd-head"><div><div className="pd-kicker">Private conversation</div><h2>{p.title}</h2><p>{data.shared?'Shared between the two approved accounts.':'Only your signed-in account can open this.'}</p></div><button type="button" onClick={()=>{if(open&&dirty&&!confirm('Discard unsaved edits?'))return;if(open){setDirty(false);setDraft(mine[week]||empty())}setOpen(v=>!v)}}>{open?'Close':'Open conversation'}</button></div>
+ {open&&<><div className="pd-speech"><h3>What I want to say</h3><p>{p.speech}</p></div>
+ <div className="pd-controls"><button onClick={()=>setAll(v=>!v)}>{all?'Slide mode':'Scroll all slides'}</button><span>{index+1} / {p.slides.length}</span></div>
+ <div className="pd-progress" aria-label="Slide progress"><div style={{width:((index+1)/p.slides.length*100)+'%'}}/></div>
+ {!all&&<div className="pd-nav" aria-label="Choose slide">{p.slides.map((s,i)=><button key={i} aria-label={s.title} title={s.title} aria-current={i===index?'step':undefined} onClick={()=>move(i)}>{i+1}</button>)}</div>}
+ {all?p.slides.map(renderSlide):renderSlide(p.slides[index],index)}
+ {!all&&<div className="pd-controls"><button disabled={!index} onClick={()=>move(index-1)}>Previous</button><button disabled={index===p.slides.length-1} onClick={()=>move(index+1)}>Next slide</button></div>}
+ <div className="pd-form"><h3>Our proposed 30-day agreement</h3><p>Choose a start date and confirm together. A missed target is a prompt for discussion, not a punishment.</p><ul>{p.targets.map(t=><li key={t}>{t}</li>)}</ul><div className="pd-weeknav">{weeks.map(w=><button key={w} aria-pressed={w===week} onClick={()=>toWeek(w)} disabled={busy}>{w}</button>)}</div>
+ <h3>{week}: my independent reflection</h3><p>1 = consistently unmet, 3 = inconsistent, 5 = consistently met. Leave unrated if not applicable. These describe your experience, not a grade of your partner.</p>
+ <fieldset disabled={busy}><legend>My experience</legend><div className="pd-ratings">{p.metrics.map((m,i)=><label key={i}><span>{m}</span><select value={draft.scores?.[i]??''} onChange={e=>change('scores',{...draft.scores,[i]:e.target.value})}><option value="">Not rated</option>{[1,2,3,4,5].map(n=><option key={n} value={String(n)}>{n} / 5</option>)}</select></label>)}</div></fieldset>
+ <fieldset disabled={busy}><legend>Observable effort</legend><div className="pd-ratings">{[['acts','Supportive acts I initiated (count)'],['owned','Responsibilities I owned without reminders'],['repair','Conflict repair and reconnection'],['checkIn','Weekly check-in / date'],['commitment','My commitment and date (including finances if relevant)']].map(([k,label])=><label key={k}><span>{label}</span><input type={k==='acts'?'number':'text'} min={k==='acts'?0:undefined} maxLength={500} value={draft[k]||''} onChange={e=>change(k,e.target.value)}/></label>)}</div></fieldset>
+ <fieldset disabled={busy}><legend>Reflect before discussing</legend>{p.questions.map((q,i)=><label className="pd-answer" key={i}>{q}<textarea maxLength={2000} rows={3} value={draft.answers?.[i]||''} onChange={e=>change('answers',{...draft.answers,[i]:e.target.value})}/></label>)}</fieldset>
+ <div className="pd-controls"><button disabled={busy} onClick={()=>save(false)}>Save private draft</button>{data.shared&&<button disabled={busy} onClick={()=>save(true)}>Share this week</button>}{ownPublished[week]&&<button disabled={busy} onClick={retract}>Unshare this week</button>}<button disabled={busy||dirty} onClick={()=>refresh(true)}>Refresh</button></div>
+ {dirty&&<p role="status">Unsaved changes</p>}<p role="status">{notice}</p>
+ <h3>Weekly comparison</h3><p>Only intentionally shared reflections appear here. Your private draft stays private.</p><div className="pd-comparison">{weeks.map(w=><details key={w} open={w===week?true:undefined}><summary>{w} · {ownPublished[w]?'My shared copy':'Not shared by me'} · {other[w]?'Partner shared':'Partner not shared'}</summary><div className="pd-compare-grid">{[['Me',ownPublished[w]],['Partner',other[w]]].map(([label,record])=><div key={label}><h4>{label}</h4>{record?<><ul>{p.metrics.map((m,i)=><li key={i}>{m}: <strong>{display(record.scores?.[i])}</strong></li>)}</ul><p>Supportive acts: {display(record.acts)}</p><p>Responsibilities: {record.owned||'Not entered'}</p><p>Repair: {record.repair||'Not entered'}</p><p>Check-in: {record.checkIn||'Not entered'}</p><p>Commitment: {record.commitment||'Not entered'}</p>{p.questions.map((q,i)=><div key={i}><strong>{q}</strong><p>{record.answers?.[i]||'Not answered'}</p></div>)}</>:<p>No shared reflection yet.</p>}</div>)}</div></details>)}</div>
+ </div><details className="pd-sources"><summary>References and context</summary><p>{p.note}</p><ul>{p.sources.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details>
+ {own&&<div className="pd-reminder"><h3>After our in-person conversation</h3><p>Reminder: review the presentation together first. Share only if you choose to, so both newspapers can become a common reference. You can revoke access at any time; previously read or copied information cannot be recalled.</p><button disabled={busy} onClick={shareWorkspace}>{data.shared?'Revoke shared access':'Share with partner’s newspaper'}</button><p role="status">{notice}</p></div>}
+ </>}
+ </section>
+}
