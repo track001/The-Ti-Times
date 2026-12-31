@@ -1,11 +1,26 @@
 {
   "discussions": [
     {
-      "title": "Snap Will Pay $350 Million and Change Snapchat App Over Social Media Addiction Claims",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPN3hYTGNlUzA0LU0yODlrVDE1bFdGdUtIV0RPN044Y09oaktValI4UG5BZDZ6dHlRSXRjOVgzM0lVSHlINnl3ZDhKY1E2NkhjdWZYNEJUZ1dpMlkxNFUzVGU3emkyaE83TXVtYlRuUW5jWEZYdTVyU05FeEw5b3BKcEpMbGVZa1pkSHhxamFnNG1FY2M?oc=5",
-      "source": "The New York Times",
+      "title": "Judge rejects Google, Meta and TikTok bid to block California youth social media law",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNb1J2bUc5ZTA5QllZd1E3cTdjTk5sYjJiRnFuNVJJRm1rVVRZdzd3aFg1RE9xMFpseVlUWXJBaVdzak9XU2FZNkZJbzFhSWRTOHJEdTA4MXJIcUlxYW40OVRPcWp1TjVzTENKMU91WjhXSmtFQlhidThndjkydDdpZWRzSG5keTFUR1I3QlZ3SDYzNkNmaldZeEllMk4xUQ?oc=5",
+      "source": "The Guardian",
       "lane": "Technology & AI",
-      "published": "2026-12-30T19:02:34+00:00",
+      "published": "2026-12-31T03:59:00+00:00",
+      "evidence": "Reported online discussion",
+      "related": [
+        {
+          "title": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNDZ4SUZuNVJpdktKR3BHbEFOc3Y4dWFMeGJ4cFFKWVp3dWpVbGdGdlEyenpKSkZleTFMcDBCdWY3REtqNXByMjg4MF9CalAxejYxZUVaV1d2cXQzaVFSeDBFYzJZMy1rc2hhZmNtWDR3bFRkVDduMm11Tmx5TUR1UUpxTGw0SVFfbGJOMnoxb1o1X0FCUGUyZV9KMU8wTWVUbzY3Nm9yRkFveFo1NG5VOEV1LVRvd0VKR2c?oc=5",
+          "source": "Reuters"
+        }
+      ]
+    },
+    {
+      "title": "Social media ban for children under 15 goes into effect in Greece on New Year's Day",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUXIwVkotaVczZXc4X29XY3k3THRFaU85aUVjb20ydW5PekJZSVpRaGhhUkFkd0NQNmlfSk9na3JhcGdxVGJBMXZMcnpVTEs1bFMwTHQwcTRUeWFrd0ZLMS1qNlhYUlBZalVxT3lRVUpyNkwzck90OHFXOUtoM1RNNWhlVzhLd3FfbzNXQ0dwaWstUGhuVmxESGFDNEpPbThPYVdMUE14N19LeU9GdWFodjZOTFRaR2dB?oc=5",
+      "source": "PBS",
+      "lane": "Technology & AI",
+      "published": "2026-12-30T20:48:30+00:00",
       "evidence": "Reported online discussion",
       "related": []
     },
@@ -15,15 +30,6 @@
       "source": "People",
       "lane": "Everyday life",
       "published": "2026-12-30T18:49:43+00:00",
-      "evidence": "Reported online discussion",
-      "related": []
-    },
-    {
-      "title": "How ‘insidious’ nostalgia networks hook UK social media users into disinformation and conspiracy theories",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZzdKbFpHZDlSbzloUUczd3VLSnZzeGVYRkFJN2tUZXBudFpkcklyVy1SR2xhSVEyNEFqS1NYeEVDQ2pFcEhhNld3SEpSNTg3RWdFZENHemJNZFkwQ1BfVGFPNkk0ODlreHRyb1FQbU5SVmVraWRRUzNhZkw4UkRYMDFRUkdpLVRaTlk2U2ZkMF9nQWRIS0p0WUZiU0YtQnpiZV9QbjU2UmZTRGtOa2M5VlVLZ3p0VVVTTDluZzRpajNGR3p3?oc=5",
-      "source": "The Guardian",
-      "lane": "Technology & AI",
-      "published": "2026-12-30T08:00:00+00:00",
       "evidence": "Reported online discussion",
       "related": []
     },
@@ -48,70 +54,37 @@
   ],
   "searches": [
     {
-      "title": "guantánamo",
-      "published": "2026-12-30T19:40:00+00:00",
+      "title": "is today new year's eve",
+      "published": "2026-12-31T05:30:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "What Is the Guantánamo Bay Base in Cuba?",
-          "url": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-guantanamo-bay.html",
-          "source": "The New York Times"
-        }
-      ],
-      "traffic": "200+"
-    },
-    {
-      "title": "jonah jackson",
-      "published": "2026-12-30T19:40:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Ben Johnson shares injury updates on key Bears starters in Week 17",
-          "url": "https://bearswire.usatoday.com/story/sports/nfl/bears/2026/12/30/chicago-bears-injury-updates-kyle-monangai-jonah-jackson/93414662007/",
-          "source": "USA Today"
-        }
-      ],
-      "traffic": "200+"
-    },
-    {
-      "title": "premier league schedule",
-      "published": "2026-12-30T19:30:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Manchester United v Sunderland, Fulham v Arsenal, and more: Premier League – live",
-          "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+          "title": "How to stop New Year’s Eve from being the worst | Dave Schilling",
+          "url": "https://www.theguardian.com/commentisfree/2026/dec/27/new-years-eve-expectations",
           "source": "The Guardian"
-        },
-        {
-          "title": "Premier League live scores: Latest updates with Manchester United, Arsenal and Liverpool in action - The Athletic",
-          "url": "https://www.nytimes.com/athletic/live-blogs/premier-league-live-updates-scores-results-news/n9tzCloE1ny0/",
-          "source": "The New York Times"
         }
       ],
-      "traffic": "2000+"
+      "traffic": "200+"
     },
     {
-      "title": "marcus rashford",
-      "published": "2026-12-30T19:30:00+00:00",
+      "title": "daredevil",
+      "published": "2026-12-31T05:30:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Bayern Munich weighing up move for Marcus Rashford from Manchester United",
-          "url": "https://www.nytimes.com/athletic/7889129/2026/12/26/marcus-rashford-bayern-munich-manchester-united/",
-          "source": "The New York Times"
+          "title": "Marvel Officially Confirms Where ‘Daredevil: Born Again’ Season 3 Fits Into the MCU Timeline",
+          "url": "https://www.polygon.com/daredevil-born-again-season-3-mcu-timeline-avengers-doomsday/",
+          "source": "Polygon"
         }
       ],
-      "traffic": "500+"
+      "traffic": "200+"
     }
   ],
-  "discussionUpdated": "2026-12-30T20:08:33.211683+00:00",
-  "searchUpdated": "2026-12-30T20:08:33.211683+00:00",
+  "discussionUpdated": "2026-12-31T05:43:46.363997+00:00",
+  "searchUpdated": "2026-12-31T05:43:46.363997+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-30T20:08:33.211683+00:00"
+  "attemptedAt": "2026-12-31T05:43:46.363997+00:00"
 }

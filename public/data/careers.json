@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "updated": "2026-12-30T13:08:37.297346-07:00",
-  "checked": 80,
+  "updated": "2026-12-30T22:43:50.606077-07:00",
+  "checked": 95,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -2183,6 +2183,48 @@
       "pathway": "Industry watch",
       "applicationFocus": "",
       "payReference": null
+    },
+    {
+      "title": "Substitute Yoga Instructor",
+      "company": "The Spot",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Louisville, CO, US",
+      "workplace": "",
+      "url": "https://climbingbusinessjournal.com/job/substitute-yoga-instructor/",
+      "track": "Climbing industry",
+      "about": "Description ROLE: Substitute Yoga Instructor REPORTS TO: Gym Director TYPE OF POSITION: Part Time, Hourly, Staff Company Mission: By serving our communities with an open & inclusive environment and remarkable climbing experiences, The Spot provides customers and staff with experiences & opportunities that develop strong bodies, healthy minds, spiritual richness, and friendships for life. Job Description: This is a substitute yoga instructor position responsible for stepping in to lead scheduled sessions on an as-needed basis when the primary instructor is unavailable. Substitute instructors are expected to maintain flexibility in their schedu",
+      "salary": "",
+      "clearance": [],
+      "experience": [
+        "A minimum of 1-2 years of prior experience in yoga"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Qualifications",
+        "Qualifications:",
+        "A minimum of 1-2 years of prior experience in yoga"
+      ],
+      "skills": [],
+      "source": "Climbing jobs \u00b7 Climbing Business Journal",
+      "posted": "2026-12-30",
+      "deadline": "2027-01-18",
+      "checked": "2026-12-30",
+      "requiredYears": 1,
+      "score": 75,
+      "profileScore": 75,
+      "fitBand": "watch",
+      "fitCautions": [],
+      "matchedSkills": [],
+      "professionalMatches": [],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Industry watch",
+      "applicationFocus": "",
+      "payReference": null,
+      "newSince": "2026-12-30"
     },
     {
       "title": "Cybersecurity Engineer II (Clearance Required)",
@@ -4596,7 +4638,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-28",
+      "checked": "2026-12-30",
       "requiredYears": 3,
       "score": 96,
       "profileScore": 97,
@@ -4890,7 +4932,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-20",
+      "checked": "2026-12-30",
       "requiredYears": 2,
       "score": 72,
       "profileScore": 72,
@@ -6029,7 +6071,7 @@
       ],
       "location": "Schaumburg, IL; Schaumburg, IL, More...; Florida, US Offsite; Massachusetts, US Offsite; Texas Remote Work; Utah, US Offsite; Arizona, US Offsite; Tennessee, US Offsite; Illinois Remote Work",
       "workplace": "Remote",
-      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Schaumburg-IL/IT-Business-System-Analyst--US-REMOTE-_R69685",
+      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Schaumburg-IL/IT-Business-System-Analyst--US-REMOTE-_R71966",
       "track": "Systems / Test",
       "about": "Company Overview At Motorola Solutions, we believe that everything starts with our people. We\u2019re a global close-knit community, united by the relentless pursuit to help keep people safer everywhere. We build and connect technologies to help protect people, property and places. Our solutions foster the collaboration that\u2019s critical for safer communities, safer schools, safer hospitals, safer businesses, and ultimately, safer nations. Connect with a career that matters, and help us build a safer future. Department Overview Our organization plays a pivotal role in driving extraordinary business results. Through deep, collaborative partnerships a",
       "salary": "",
@@ -6054,7 +6096,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-28",
+      "checked": "2026-12-30",
       "requiredYears": 4,
       "score": 81,
       "profileScore": 81,
@@ -6076,7 +6118,8 @@
       "growthSkills": [],
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
+      "payReference": null,
+      "newSince": "2026-12-30"
     },
     {
       "title": "Junior Software Engineer",
@@ -7060,6 +7103,14 @@
       "lastSeen": "2026-12-30"
     },
     "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Test-Engineer---Avionics--Instruments---GNC-II_R77304": {
+      "newSince": "2026-12-30",
+      "lastSeen": "2026-12-30"
+    },
+    "thespot|climbingbusinessjournal.com/job/substitute-yoga-instructor": {
+      "newSince": "2026-12-30",
+      "lastSeen": "2026-12-30"
+    },
+    "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/IT-Business-System-Analyst--US-REMOTE-_R71966": {
       "newSince": "2026-12-30",
       "lastSeen": "2026-12-30"
     }

@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "schedule",
+  "collectionTrigger": "push",
   "scheduledRuns": [
     {
       "day": "2026-12-23",
@@ -86,20 +86,20 @@
       "completedAt": "2026-12-30T20:08:27.623397+00:00"
     }
   ],
-  "generatedAt": "2026-12-30T20:08:27.623397+00:00",
-  "collectionStartedAt": "2026-12-30T20:08:14.425108+00:00",
-  "latestArticleAt": "2026-12-30T19:55:00+00:00",
+  "generatedAt": "2026-12-31T05:43:39.925043+00:00",
+  "collectionStartedAt": "2026-12-31T05:43:25.706304+00:00",
+  "latestArticleAt": "2026-12-31T05:00:00+00:00",
   "successfulSources": 94,
   "totalSources": 96,
   "failedSources": [
-    "PC Gamer",
+    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1396,
-  "clusteredStoryCount": 1261,
+  "rawArticleCount": 1419,
+  "clusteredStoryCount": 1293,
   "storyCount": 93,
-  "groupedStories": 34,
-  "duplicatesConsolidated": 135,
+  "groupedStories": 32,
+  "duplicatesConsolidated": 126,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -111,8 +111,8 @@
   },
   "editorialLaneCounts": {
     "AI & Emerging Technology": {
-      "AI safety & governance": 3,
       "Research & evaluations": 5,
+      "AI safety & governance": 3,
       "Industry & tools": 2
     },
     "Cyber & Tech": {
@@ -157,26 +157,285 @@
   "retentionDays": 30,
   "items": [
     {
-      "title": "Rhode Island cancels New Year court dates after cyberattack",
-      "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
-      "source": "The Record",
-      "summary": "The Rhode Island Judiciary said the incident began on Sunday, December 27 and forced the court’s Chief Justice to issue an executive order suspending court…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-30T19:55:00+00:00",
+      "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+      "url": "https://arxiv.org/abs/2612.47202",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.47202v1 Announce Type: new Abstract: Artificial intelligence (AI) agents can now autonomously perform tasks of varying complexity, from advanced software engineering tasks to frontier mathematical…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-31T05:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Rhode Island cancels New Year court dates after cyberattack",
-          "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
-          "source": "The Record",
-          "summary": "The Rhode Island Judiciary said the incident began on Sunday, December 27 and forced the court’s Chief Justice to issue an executive order suspending court…",
+          "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+          "url": "https://arxiv.org/abs/2612.47202",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.47202v1 Announce Type: new Abstract: Artificial intelligence (AI) agents can now autonomously perform tasks of varying complexity, from advanced software engineering tasks to frontier mathematical…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-31T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Executable guideline graphs improve large language model decision making in acute myeloid leukaemia",
+      "url": "https://arxiv.org/abs/2612.47207",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.47207v1 Announce Type: new Abstract: Objective: To evaluate how large language models translate clinical knowledge into case-specific assessments and management recommendations, and whether executable guideline…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-31T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Executable guideline graphs improve large language model decision making in acute myeloid leukaemia",
+          "url": "https://arxiv.org/abs/2612.47207",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.47207v1 Announce Type: new Abstract: Objective: To evaluate how large language models translate clinical knowledge into case-specific assessments and management recommendations, and whether executable guideline…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-31T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
+      "url": "https://arxiv.org/abs/2612.47277",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.47277v1 Announce Type: new Abstract: Language Models have demonstrated capabilities in ontology engineering and related tasks, including ontology exploration, editing, and alignment. In this work,…",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-31T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
+          "url": "https://arxiv.org/abs/2612.47277",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.47277v1 Announce Type: new Abstract: Language Models have demonstrated capabilities in ontology engineering and related tasks, including ontology exploration, editing, and alignment. In this work,…",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-31T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "source": "The Hacker News",
+      "summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T02:17:50+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+          "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+          "source": "The Hacker News",
+          "summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use…",
           "category": "Cyber & Tech",
-          "published": "2026-12-30T19:55:00+00:00",
+          "published": "2026-12-31T02:17:50+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
+    {
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "source": "The Hacker News",
+      "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T01:18:44+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+          "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+          "source": "The Hacker News",
+          "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T01:18:44+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
       "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "source": "The Hacker News",
+      "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa,…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T01:14:13+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+          "source": "The Hacker News",
+          "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa,…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T01:14:13+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "source": "BleepingComputer",
+      "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-30T22:47:28+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+          "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+          "source": "BleepingComputer",
+          "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-30T22:47:28+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
+    {
+      "title": "Woody Allen Rejects Idea He Married His Daughter, Explains His ‘Nastiness’ in Wild Interview: ‘I Have No Excuse Except That I’m a Rotten Human Being’",
+      "url": "https://variety.com/2026/film/news/woody-allen-rejects-married-his-daughter-soon-yi-previn-1236986476/",
+      "source": "Variety",
+      "feedSource": "Variety",
+      "summary": "Woody Allen, during a rare, hour-long interview with “The Moynihan Report,” rejected the sentiment that he “married his daughter” and mused about his behavioral “nastiness.”…",
+      "category": "Entertainment",
+      "published": "2026-12-30T21:01:46+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Woody Allen Rejects Idea He Married His Daughter, Explains His ‘Nastiness’ in Wild Interview: ‘I Have No Excuse Except That I’m a Rotten Human Being’",
+          "url": "https://variety.com/2026/film/news/woody-allen-rejects-married-his-daughter-soon-yi-previn-1236986476/",
+          "source": "Variety",
+          "feedSource": "Variety",
+          "summary": "Woody Allen, during a rare, hour-long interview with “The Moynihan Report,” rejected the sentiment that he “married his daughter” and mused about his behavioral “nastiness.”…",
+          "category": "Entertainment",
+          "published": "2026-12-30T21:01:46+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Woody Allen Rejects Idea He Married His Daughter, Explains His ‘Nastiness’ in Wild Interview: ‘I Have No Excuse Except That I’m a Rotten Human Being’",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMDZ0aXRXVWowWW8tX00xamVIR2hwd2R5eExWT3RlSV9MUXdVVHB1M1ljeUVhbmh3cl9tNUFkRjUyODhwelUwVFRjdFBLQVJrWEhHTFBCa0NpUU81cjR3NE90VXhzdUpFUUlEQTJ1QTF3YVJZal9mdmx4LU82YUQ4TlhGeDI1MGRRdFd1TWZhTVBiVVZMd0JKdjlUNFYzSWtwUjZsRg?oc=5",
+          "source": "Variety",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://variety.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-30T21:01:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "allen being daughter except excuse explains his human idea interview married nastiness rejects rotten wild woody",
+      "culturalCommentary": true
+    },
+    {
+      "title": "Pedro Pascal Claps Back at Haters Mocking His Recent Box Office Flop",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/pedro-pascal-behemoth-box-office-criticism-1236787514/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "The 'Avengers: Doomsday' actor encourages haters to do \"something interesting or useful with your life.\"",
+      "category": "Entertainment",
+      "published": "2026-12-30T20:37:20+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Pedro Pascal Claps Back at Haters Mocking His Recent Box Office Flop",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUzM5U193RkNvUWhhX2FGdjJVQW1ab3hORnBiV3lvSzZ2S0RhT1Frel8xMW1KTzgwVkJRVURma2UwMWNGZWN2cHYyNFAtZDdhMUpTZGx4TmYxem41dnNJQlMxbU9UbjFIM3hsVXZmLUtWX2pCZWM2SHliV2Zqc1BfVGxacHJtUlMza21LZjRkX2ZyNm9aajNsVE9qVGRIeGdUeks4REpEaFh4dw?oc=5",
+          "source": "The Hollywood Reporter",
+          "feedSource": "Film and culture interviews",
+          "publisherUrl": "https://www.hollywoodreporter.com",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-30T20:37:33+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "Pedro Pascal Claps Back at Haters Mocking His Recent Box Office Flop",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/pedro-pascal-behemoth-box-office-criticism-1236787514/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "The 'Avengers: Doomsday' actor encourages haters to do \"something interesting or useful with your life.\"",
+          "category": "Entertainment",
+          "published": "2026-12-30T20:37:20+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "back box claps flop haters his mocking office pascal pedro recent"
+    },
+    {
+      "title": "Original Doctor Doom Actor Calls for Release and Restoration of Shelved 1994 ‘Fantastic Four’ Film",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/original-doctor-doom-actor-shelved-1994-fantastic-four-petition-1236787494/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "Joseph Culp shared a petition for fans to sign amid the success of 'Avengers: Doomsday,' which had nearly 9,300 signatures at the time of publication.",
+      "category": "Entertainment",
+      "published": "2026-12-30T20:34:29+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Original Doctor Doom Actor Calls for Release and Restoration of Shelved 1994 ‘Fantastic Four’ Film",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/original-doctor-doom-actor-shelved-1994-fantastic-four-petition-1236787494/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "Joseph Culp shared a petition for fans to sign amid the success of 'Avengers: Doomsday,' which had nearly 9,300 signatures at the time of publication.",
+          "category": "Entertainment",
+          "published": "2026-12-30T20:34:29+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "film",
+      "entertainmentTopic": "actor calls doctor doom fantastic four original restoration shelved",
+      "culturalCommentary": true
+    },
+    {
+      "title": "2026 NASA Engineering & Safety Center Honor Awards",
+      "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+      "source": "NASA",
+      "summary": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana…",
+      "category": "Space & Aviation",
+      "published": "2026-12-30T20:20:27+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "2026 NASA Engineering & Safety Center Honor Awards",
+          "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+          "source": "NASA",
+          "summary": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana…",
+          "category": "Space & Aviation",
+          "published": "2026-12-30T20:20:27+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
     },
     {
       "title": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
@@ -199,114 +458,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "LGBTQ+ Consultancy Firm The Queer Agenda Launched by Former NewFest Executive Director David Hatkoff (EXCLUSIVE)",
-      "url": "https://variety.com/2026/film/news/lgbtq-consultancy-firm-queer-agenda-newfest-david-hatkoff-1236986078/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Former NewFest executive director David Hatkoff has launched The Queer Agenda. The new consultancy and programming firm works with studios, streamers, brands and nonprofit organizations…",
-      "category": "Entertainment",
-      "published": "2026-12-30T18:53:51+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "LGBTQ+ Consultancy Firm The Queer Agenda Launched by Former NewFest Executive Director David Hatkoff (EXCLUSIVE)",
-          "url": "https://variety.com/2026/film/news/lgbtq-consultancy-firm-queer-agenda-newfest-david-hatkoff-1236986078/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Former NewFest executive director David Hatkoff has launched The Queer Agenda. The new consultancy and programming firm works with studios, streamers, brands and nonprofit organizations…",
-          "category": "Entertainment",
-          "published": "2026-12-30T18:53:51+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "agenda consultancy david director exclusive executive firm former hatkoff lgbtq newfest queer"
-    },
-    {
-      "title": "Pedro Pascal Fires Back at ‘Haters’ Trolling Him Over Box Office Bomb: ‘I Haven’t Heard Anything About You, and I Don’t Think I Ever Will’",
-      "url": "https://variety.com/2026/film/news/pedro-pascal-haters-movie-flop-behemoth-doomsday-1236986083/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Pedro Pascal fired back at haters in his Instagram comments who were trolling him over the box office disappointment of “Behemoth,” Tony Gilroy’s drama film…",
-      "category": "Entertainment",
-      "published": "2026-12-30T18:37:45+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Pedro Pascal Fires Back at ‘Haters’ Trolling Him Over Box Office Bomb: ‘I Haven’t Heard Anything About You, and I Don’t Think I Ever Will’",
-          "url": "https://variety.com/2026/film/news/pedro-pascal-haters-movie-flop-behemoth-doomsday-1236986083/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Pedro Pascal fired back at haters in his Instagram comments who were trolling him over the box office disappointment of “Behemoth,” Tony Gilroy’s drama film…",
-          "category": "Entertainment",
-          "published": "2026-12-30T18:37:45+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Pedro Pascal Fires Back at ‘Haters’ Trolling Him Over Box Office Bomb: ‘I Haven’t Heard Anything About You, and I Don’t Think I Ever Will’",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQekN1eGpjU2l3NURlV3EwTnNZU1BGeTU4RWNhYXVJbWxfSTlDNVBhLV9LUmNJbElzdExjX01qcEx0X0lPXzJuSUNFbmJYaTVIY3NDZ1JZNldDVkNEWGZTWW5MaXNyRlR0SnFqZFNXUEU0eWlrZUl2cWlpRmd3ZjFPa3JIQlFHLTdDcmxJY09XN3puQzZTVmwxNXVhSQ?oc=5",
-          "source": "Variety",
-          "feedSource": "Film and culture interviews",
-          "publisherUrl": "https://variety.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-30T18:37:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "about anything back bomb box don ever fires haters haven heard him office over pascal pedro think trolling"
-    },
-    {
-      "title": "French Box Office Bounces Back in 2026 With 18.9% Rise, Led by ‘Spider-Man: Brand New Day’",
-      "url": "https://variety.com/2026/film/news/french-box-office-2026-1236986030/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "The French box office saw a strong recovery this year with 189.8 million admissions, which represents an 18.9% rise on last year, when the total…",
-      "category": "Entertainment",
-      "published": "2026-12-30T16:54:59+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "French Box Office Bounces Back in 2026 With 18.9% Rise, Led by ‘Spider-Man: Brand New Day’",
-          "url": "https://variety.com/2026/film/news/french-box-office-2026-1236986030/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "The French box office saw a strong recovery this year with 189.8 million admissions, which represents an 18.9% rise on last year, when the total…",
-          "category": "Entertainment",
-          "published": "2026-12-30T16:54:59+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "film",
-      "entertainmentTopic": "spider-man"
-    },
-    {
-      "title": "Princess Cruises phishing emails use real customer booking data",
-      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
-      "source": "BleepingComputer",
-      "summary": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-30T16:31:42+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Princess Cruises phishing emails use real customer booking data",
-          "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
-          "source": "BleepingComputer",
-          "summary": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-30T16:31:42+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "Best spaceflight photos of 2026: 12 unforgettable moments from Artemis II to Mars and beyond",
@@ -382,6 +533,56 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
+    },
+    {
+      "title": "PC Gamer Hardware Awards: The best PC case of 2026 is... the Corsair Air 5400",
+      "url": "https://www.pcgamer.com/hardware/pc-cases/pc-gamer-hardware-awards-the-best-pc-case-of-2026-is-the-corsair-air-5400/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "",
+      "category": "Entertainment",
+      "published": "2026-12-30T14:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "PC Gamer Hardware Awards: The best PC case of 2026 is... the Corsair Air 5400",
+          "url": "https://www.pcgamer.com/hardware/pc-cases/pc-gamer-hardware-awards-the-best-pc-case-of-2026-is-the-corsair-air-5400/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "",
+          "category": "Entertainment",
+          "published": "2026-12-30T14:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "air best case corsair gamer hardware"
+    },
+    {
+      "title": "PC Gamer Hardware Awards: The best webcam of 2026 is... the Yololiv Yolocam S3",
+      "url": "https://www.pcgamer.com/hardware/webcams/pc-gamer-hardware-awards-the-best-webcam-of-2026-is-the-yololiv-yolocam-s3/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "A webcam you could easily shoot a video on.",
+      "category": "Entertainment",
+      "published": "2026-12-30T12:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "PC Gamer Hardware Awards: The best webcam of 2026 is... the Yololiv Yolocam S3",
+          "url": "https://www.pcgamer.com/hardware/webcams/pc-gamer-hardware-awards-the-best-webcam-of-2026-is-the-yololiv-yolocam-s3/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "A webcam you could easily shoot a video on.",
+          "category": "Entertainment",
+          "published": "2026-12-30T12:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "best gamer hardware webcam yolocam yololiv"
     },
     {
       "title": "From Hubble to Roman to Webb, 2026 was the year of the space telescope",
@@ -487,78 +688,6 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
-      "url": "https://arxiv.org/abs/2612.45484",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.45484v1 Announce Type: new Abstract: With the rapid increase in sub-agents (tools, or skills), routing at scale becomes a critical bottleneck in building effective multi-agent…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-30T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
-          "url": "https://arxiv.org/abs/2612.45484",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.45484v1 Announce Type: new Abstract: With the rapid increase in sub-agents (tools, or skills), routing at scale becomes a critical bottleneck in building effective multi-agent…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-30T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
-      "url": "https://arxiv.org/abs/2612.45506",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.45506v1 Announce Type: new Abstract: Reliable LLM judges are potential building blocks for the audit and update-release layers of evolving enterprise agents. We study whether…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-30T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
-          "url": "https://arxiv.org/abs/2612.45506",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.45506v1 Announce Type: new Abstract: Reliable LLM judges are potential building blocks for the audit and update-release layers of evolving enterprise agents. We study whether…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-30T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation",
-      "url": "https://arxiv.org/abs/2612.45560",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.45560v1 Announce Type: new Abstract: Large language models (LLMs) have shown success in data analysis, but causal inference remains difficult to automate, because a correct…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-30T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation",
-          "url": "https://arxiv.org/abs/2612.45560",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.45560v1 Announce Type: new Abstract: Large language models (LLMs) have shown success in data analysis, but causal inference remains difficult to automate, because a correct…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-30T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
       "title": "NASA Awards Program Analysis, Support Services Contract",
       "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
       "source": "NASA",
@@ -639,48 +768,29 @@
       "entertainmentTopic": "controller edition introducing lunar special year"
     },
     {
-      "title": "What has SpaceX become? How Elon Musk's company changed in a transformative 2026",
-      "url": "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026",
-      "source": "Space.com",
-      "summary": "In 2026, SpaceX caught both stages of its Starship megarocket, went public and made more money from AI than from rockets and satellites.",
-      "category": "Space & Aviation",
-      "published": "2026-12-29T13:00:00+00:00",
+      "title": "PC Gamer Hardware Awards: The best VR headset of 2026 is... the Steam Frame",
+      "url": "https://www.pcgamer.com/hardware/vr-hardware/pc-gamer-hardware-awards-the-best-vr-headset-of-2026-is-the-steam-frame/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "Its greatest achievement is taking the hassle out of virtual reality.",
+      "category": "Entertainment",
+      "published": "2026-12-29T14:00:00+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "What has SpaceX become? How Elon Musk's company changed in a transformative 2026",
-          "url": "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026",
-          "source": "Space.com",
-          "summary": "In 2026, SpaceX caught both stages of its Starship megarocket, went public and made more money from AI than from rockets and satellites.",
-          "category": "Space & Aviation",
-          "published": "2026-12-29T13:00:00+00:00",
+          "title": "PC Gamer Hardware Awards: The best VR headset of 2026 is... the Steam Frame",
+          "url": "https://www.pcgamer.com/hardware/vr-hardware/pc-gamer-hardware-awards-the-best-vr-headset-of-2026-is-the-steam-frame/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "Its greatest achievement is taking the hassle out of virtual reality.",
+          "category": "Entertainment",
+          "published": "2026-12-29T14:00:00+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
-      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
-      "source": "The Hacker News",
-      "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-29T12:46:39+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
-          "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
-          "source": "The Hacker News",
-          "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-29T12:46:39+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "best frame gamer hardware headset steam"
     },
     {
       "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
@@ -703,6 +813,31 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Security engineering"
+    },
+    {
+      "title": "PC Gamer Hardware Awards: The best gaming mouse of 2026 is... the Razer Viper V4 Pro",
+      "url": "https://www.pcgamer.com/hardware/gaming-mice/pc-gamer-hardware-awards-the-best-gaming-mouse-of-2026-is-the-razer-viper-v4-pro/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "There are plenty of contenders for the best gaming mouse released this year, but this Razer one is almost flawless.",
+      "category": "Entertainment",
+      "published": "2026-12-29T12:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "PC Gamer Hardware Awards: The best gaming mouse of 2026 is... the Razer Viper V4 Pro",
+          "url": "https://www.pcgamer.com/hardware/gaming-mice/pc-gamer-hardware-awards-the-best-gaming-mouse-of-2026-is-the-razer-viper-v4-pro/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "There are plenty of contenders for the best gaming mouse released this year, but this Razer one is almost flawless.",
+          "category": "Entertainment",
+          "published": "2026-12-29T12:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "best gamer hardware mouse pro razer viper"
     },
     {
       "title": "Utah Climber Alexis Kelner Fought for the State’s First Wilderness Area",
@@ -929,28 +1064,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
-      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-      "source": "The Hacker News",
-      "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification,…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-25T05:46:28+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
-          "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-          "source": "The Hacker News",
-          "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification,…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-25T05:46:28+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
     },
     {
       "title": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
@@ -1350,8 +1463,6 @@
         }
       ],
       "sourceCount": 24,
-      "majorStory": true,
-      "majorKind": "AI safety & oversight",
       "editorialLane": "AI safety & governance"
     },
     {
@@ -1580,6 +1691,28 @@
       "editorialLane": "Economy & employment"
     },
     {
+      "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
+      "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
+      "source": "IEEE Spectrum",
+      "summary": "This article is brought to you by The Lee Company . Cooling accounts for up to 40 percent of a data center’s overall energy consumption…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-23T12:17:45+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
+          "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
+          "source": "IEEE Spectrum",
+          "summary": "This article is brought to you by The Lee Company . Cooling accounts for up to 40 percent of a data center’s overall energy consumption…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-23T12:17:45+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
       "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
       "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -1634,20 +1767,20 @@
       "sources": [
         {
           "title": "The paradox of the CMMC pause",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONWlMbVFvS0dfLVptTkNHMXQzX0pMSF9qY09CVUR2bG0wcTBiSkhRUF80VzZaSkRHanZsRUd5WUtjLXhJQjN1THo0WGVUTndVeFBDU0VTLUxydzNrSDBhWFI2ak5xSnNMalFLdlhaS3NReS1sQS1jVm9VcmdBMHNPTDVlbWY3T1U?oc=5",
-          "source": "Federal News Network",
-          "summary": "",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-23T00:07:56+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "The paradox of the CMMC pause",
           "url": "https://federalnewsnetwork.com/commentary/2026/12/the-paradox-of-the-cmmc-pause/",
           "source": "Federal News Network",
           "summary": "Mike Lipinski, a partner with Plante Moran, explains why the suspension of the DoD’s cyber certification can’t soften vendors’ cybersecurity oversight.",
           "category": "DoD · Space & Cyber",
           "published": "2026-12-23T00:05:29+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "The paradox of the CMMC pause",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONWlMbVFvS0dfLVptTkNHMXQzX0pMSF9qY09CVUR2bG0wcTBiSkhRUF80VzZaSkRHanZsRUd5WUtjLXhJQjN1THo0WGVUTndVeFBDU0VTLUxydzNrSDBhWFI2ak5xSnNMalFLdlhaS3NReS1sQS1jVm9VcmdBMHNPTDVlbWY3T1U?oc=5",
+          "source": "Federal News Network",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-22T08:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -1674,42 +1807,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Coaching & culture"
-    },
-    {
-      "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
-      "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
-      "source": "Xbox Wire",
-      "feedSource": "Xbox Wire",
-      "summary": "Between endless notifications, busy schedules and the constant demands of everyday life, finding a moment of quiet can sometimes feel like a challenge. Even the…",
-      "category": "Entertainment",
-      "published": "2026-12-22T18:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdjZZbHpDOWdrdXBONE9ROU5YelZuUmNfZnN5Nk8zUkVFTmZNSi1LOVZuRG50OTFqbHRRLUViTG56Q3hObUlIR3Jwal94UEFDYkFfcDZlSk1xOExCTEIwemFBLVZHY3lta3Mtamdfbm5tQ1NHYkNpdDNZaC1FZFNXYjV4UjJFWWxKc0HSAY8BQVVfeXFMTU9kZVc5d2pRSmh4ZERORWtuT2pYcVpzd1oxREZ0WFZiWmFodFlXNXVXSHRRSXp3Y3F1Q01vaWhJTXJTXzZGQmxHZTRvUVFmYU0yanY2ZmhzNUxJUUNsaE9jbXNSb3FBU1o2SlhLSkltUTlMWE9pQVJZZGF1bUJoci11bG4wR2xwMGN4UURkVTA?oc=5",
-          "source": "XBOX Wire",
-          "feedSource": "Gaming official announcements",
-          "publisherUrl": "https://news.xbox.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-22T18:52:47+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
-          "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
-          "source": "Xbox Wire",
-          "feedSource": "Xbox Wire",
-          "summary": "Between endless notifications, busy schedules and the constant demands of everyday life, finding a moment of quiet can sometimes feel like a challenge. Even the…",
-          "category": "Entertainment",
-          "published": "2026-12-22T18:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "cast chill fishing hurry out series xbox"
     },
     {
       "title": "This Is Pepa Šindel’s Hardest First Ascent",
@@ -2071,62 +2168,26 @@
       "sourceCount": 2
     },
     {
-      "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
-      "url": "https://blog.playstation.com/2026/12/21/s-t-a-l-k-e-r-2-mods-arrive-on-ps5-ready-to-install-today/",
-      "source": "PlayStation Blog",
-      "feedSource": "PlayStation Blog",
-      "summary": "Today, we’re launching official mod support for S.T.A.L.K.E.R. 2: Heart of Chornobyl on PS5 through the in-game Mod Browser. You can expect: Plus, a first…",
-      "category": "Entertainment",
-      "published": "2026-12-21T15:00:28+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
-          "url": "https://blog.playstation.com/2026/12/21/s-t-a-l-k-e-r-2-mods-arrive-on-ps5-ready-to-install-today/",
-          "source": "PlayStation Blog",
-          "feedSource": "PlayStation Blog",
-          "summary": "Today, we’re launching official mod support for S.T.A.L.K.E.R. 2: Heart of Chornobyl on PS5 through the in-game Mod Browser. You can expect: Plus, a first…",
-          "category": "Entertainment",
-          "published": "2026-12-21T15:00:28+00:00",
-          "priority": "developing"
-        },
-        {
-          "title": "S.T.A.L.K.E.R. 2 mods arrive on PS5, ready to install today",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVnRrRlNxdS1oSTFFSUlvemJSMzRLMnp4MUNDNEpYbGV2dFJMODE3VUpRcy1JZXJZb1VtNDVZZlczZEtKMWlNY1BFT0l6dW5HWUhrRF9oMVpCZkN1eUc4SEp0SzV6cU9WVTAzNlZPZGtIeVVzdnI1WlZQZ2ZvcEJzeEZFbFFOQnZpbmxWaDFqM1ZOcWtiXzFsZzUzT1NzdzQ?oc=5",
-          "source": "PlayStation.Blog",
-          "feedSource": "Gaming official announcements",
-          "publisherUrl": "https://blog.playstation.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-21T08:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "arrive install mods ps5 ready today"
-    },
-    {
-      "title": "Your Post-Quantum Migration Needs Five Deadlines",
-      "url": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
-      "source": "The Hacker News",
-      "summary": "Your post-quantum deadline is not 2030. NIST says it will set an earlier date, and Chrome has already set one for March 15, 2027. Both…",
+      "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
+      "url": "https://spectrum.ieee.org/chinese-memory-industry",
+      "source": "IEEE Spectrum",
+      "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
       "category": "Cyber & Tech",
-      "published": "2026-12-21T11:30:00+00:00",
+      "published": "2026-12-21T15:00:02+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Your Post-Quantum Migration Needs Five Deadlines",
-          "url": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
-          "source": "The Hacker News",
-          "summary": "Your post-quantum deadline is not 2030. NIST says it will set an earlier date, and Chrome has already set one for March 15, 2027. Both…",
+          "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
+          "url": "https://spectrum.ieee.org/chinese-memory-industry",
+          "source": "IEEE Spectrum",
+          "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory…",
           "category": "Cyber & Tech",
-          "published": "2026-12-21T11:30:00+00:00",
+          "published": "2026-12-21T15:00:02+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Security engineering"
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
@@ -2269,28 +2330,6 @@
       "sourceCount": 1
     },
     {
-      "title": "Accelerating the transition to stronger cryptography",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
-      "source": "Microsoft Security",
-      "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-18T17:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Accelerating the transition to stronger cryptography",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
-          "source": "Microsoft Security",
-          "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-18T17:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
-    },
-    {
       "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
       "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
       "source": "NASA",
@@ -2311,31 +2350,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Aviation & safety"
-    },
-    {
-      "title": "Fate/Extra Record demo launches on PS5 today",
-      "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
-      "source": "PlayStation Blog",
-      "feedSource": "PlayStation Blog",
-      "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive…",
-      "category": "Entertainment",
-      "published": "2026-12-18T15:01:06+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Fate/Extra Record demo launches on PS5 today",
-          "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
-          "source": "PlayStation Blog",
-          "feedSource": "PlayStation Blog",
-          "summary": "Today your quest to emerge victorious in the Moon Holy Grail War begins. Available now at PlayStation Store, the Fate/Extra Record demo is an expansive…",
-          "category": "Entertainment",
-          "published": "2026-12-18T15:01:06+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "demo extra fate ps5 today"
     },
     {
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
@@ -2459,42 +2473,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Threat intelligence"
-    },
-    {
-      "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
-      "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-      "source": "Epic Games / Fortnite",
-      "feedSource": "Gaming developer news",
-      "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
-      "category": "Entertainment",
-      "published": "2026-12-17",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeE0zS1cxYjFIOWZuakZ4NDJfVU5TcmRPQ3B6aWhSbXJNbWc3N3ZIdll0VndFQlhKcl9LZFFiZVNQc1gxT3lhTE5RUXhSN1dWQU5acWdBR1JEck9TWlc3VUl2VndxV185bjl3eDBJN0hmenpZTUpkYjdIeW9teE9LVVZXQVM5RzhfMkE?oc=5",
-          "source": "Fortnite",
-          "feedSource": "Gaming developer news",
-          "publisherUrl": "https://www.fortnite.com",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-17T08:00:00+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
-          "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
-          "source": "Epic Games / Fortnite",
-          "feedSource": "Gaming developer news",
-          "summary": "Winterfest runs December 17 through January 8, bringing daily cabin gifts, snowy locations, and seasonal cosmetics.",
-          "category": "Entertainment",
-          "published": "2026-12-17",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "fortnite"
     },
     {
       "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
