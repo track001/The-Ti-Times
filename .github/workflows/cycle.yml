@@ -1,0 +1,45 @@
+name: Private calendar browser checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/Cycle.jsx'
+      - 'src/cycle*'
+      - 'scripts/cycle_smoke.py'
+      - '.github/workflows/cycle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Test fictional records at phone and desktop widths
+        run: |
+          python -m pip install playwright==1.62.0
+          cat > preview.jsx <<'EOF'
+          import React from 'react'
+          import {createRoot} from 'react-dom/client'
+          import Cycle from './src/Cycle.jsx'
+          import {today,shift} from './src/cycleDates.js'
+          let stored=JSON.parse(localStorage.getItem('fixture')||'null')||{revision:1,payload:{days:{[shift(today(),-1)]:{flow:'Period'}},placed:'2024-02-29',visits:[]}}
+          const request=async(op,rev,payload)=>{
+            if(op==='save'){
+              if(rev!==stored.revision)throw Error()
+              stored={revision:rev+1,payload}
+              localStorage.setItem('fixture',JSON.stringify(stored))
+            }
+            return stored
+          }
+          createRoot(document.querySelector('#root')).render(<Cycle request={request}/>)
+          EOF
+          ./node_modules/.bin/esbuild preview.jsx --bundle --outfile=preview.js
+          python scripts/cycle_smoke.py

@@ -1,3 +1,6 @@
+import Cycle from './Cycle.jsx';
+import './cycle.css';
+import {cycleRequest} from './accountStorage.js';
 import PrivateDialogue from './PrivateDialogue.jsx';
 import PrivateRepayment from './PrivateRepayment.jsx';
 import GoogleMark from './GoogleMark.jsx';
@@ -241,9 +244,17 @@ export function UsAndHome({openDesk}){
 
 export default function Wellbeing({saved,onSave,openDesk}){
  const [tab,setTab]=useState('Diary');
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ const uid=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null;
+ const [granted,grant]=useState(null);
+ useEffect(()=>{let active=true;grant(null);setTab('Diary');
+ if(uid)cycleRequest('available').then(ok=>{if(active&&ok===true)grant(uid)}).catch(()=>{});
+ return()=>{active=false}
+ },[uid]);
+ const allowed=uid&&granted===uid;
  return <section className="wellbeing"><header className="wellbeing-heading"><h2>Wellbeing</h2><p>A quiet place for reflection and everyday care.</p></header>
-  <PrivateReading/><nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
-  {tab==='Diary'?<Diary/>:<ADHD saved={saved} onSave={onSave}/>}
+  <nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button>{allowed&&<button type="button" aria-pressed={tab==='Cycle'} onClick={()=>setTab('Cycle')}>Period Tracker</button>}</nav>
+  {tab==='Cycle'&&allowed?<Cycle key={uid} request={cycleRequest}/>:tab==='Diary'?<><PrivateReading/><Diary/></>:<ADHD saved={saved} onSave={onSave}/>}
  </section>
 }
 export function DiaryDesk({openWellbeing}){

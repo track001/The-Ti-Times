@@ -1,0 +1,39 @@
+.wellbeing .wellbeing-nav{display:flex;flex-wrap:wrap;gap:8px}
+.wellbeing .cy{color-scheme:dark;background:#201c27;color:#fff5f1;border:1px solid #795666;border-radius:22px;padding:clamp(12px,3vw,28px);margin:16px auto;max-width:940px;overflow-wrap:anywhere;line-height:1.5}
+.cy *{box-sizing:border-box}
+.cy header,.cy-bar,.cy-options,.cy-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cy header,.cy-bar{justify-content:space-between}
+.cy header{background:radial-gradient(circle at 90% 25%,#794962,transparent 55%),#402c3c;padding:16px;border-radius:16px;flex-wrap:nowrap}
+.cy header svg{width:24%;max-width:100px;flex:none}
+.cy header h2,.cy h3,.cy h4{font-family:inherit;color:#ffcfdf;margin:8px 0}
+.cy h4,.cy label{margin-top:16px;display:block;font-weight:600}
+.cy small,.cy .cy-tip{font-size:.88rem;color:#decbd8}
+.cy p{margin:6px 0 12px;color:#f5ebf0}
+.cy fieldset{padding:0;margin:0;min-width:0;border:0}
+.cy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:24px;align-items:start;margin:18px 0}
+.cy-grid>div{min-width:0}
+.cy button,.cy summary{cursor:pointer;min-height:44px;font:inherit}
+.cy button{background:#302935;color:#ffeef3;border:1px solid #735c70;border-radius:14px;padding:8px 12px;white-space:normal}
+.cy button:disabled{opacity:.52;cursor:default}
+.cy-options button[aria-pressed=true],.cy .cy-save{background:#ffcbdb;color:#382130;font-weight:650}
+.cy :focus-visible{outline:3px solid #fce2a5;outline-offset:2px}
+.cy-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:3px;margin:14px 0}
+.cy .cy-calendar button{min-width:0;min-height:40px;position:relative;border:1px solid transparent;padding:0;border-radius:12px;font-size:.95rem}
+.cy-calendar [data-out=true]{color:#c2acbd;background:transparent}
+.cy-calendar [data-kind=period]{background:#853c59;color:white}
+.cy-calendar [data-kind=spot]{background:#634f2c;color:#ffe0a0}
+.cy-calendar [data-kind=log]{border-color:#927991}
+.cy-calendar [aria-current=date]{text-decoration:underline}
+.cy-calendar button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff0de}
+.cy-calendar i,.cy-key span:before{display:inline-block;content:"";background:#94e1cd;width:7px;height:7px;border-radius:50%;margin:0 4px}
+.cy-calendar i{position:absolute;top:3px;right:0}
+.cy .cy-key{font-size:.84rem;justify-content:center;gap:10px}
+.cy-key span:first-child:before{background:#ef92ae}.cy-key span:nth-child(2):before{background:#ffe0a0}
+.cy input,.cy textarea{display:block;width:100%;min-width:0;padding:10px;margin:6px 0 12px;font:inherit;font-size:16px;color:white;background:#17141e;border:1px solid #91758b;border-radius:10px}
+.cy input[type=range]{accent-color:#faacc6;min-height:36px;padding:0}
+.cy details{border:0;border-top:1px solid #695366;padding:12px 0}
+.cy summary,.cy a,.cy output{color:#abe6d8;font-weight:600}
+.cy summary{padding:10px 0}
+.cy-entry{margin:10px 0 16px;padding:14px;border-radius:14px;background:#2c2735}
+.cy form{margin:14px 0}
+.cy button:hover:not(:disabled){border-color:#ffdfbb}

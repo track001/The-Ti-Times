@@ -524,3 +524,5 @@ export async function dialogueRequest(op,value){
 }
 
 export const repaymentRequest=(op,args={})=>request('/rest/v1/rpc/paper_repayment_action','POST',{op,args});
+
+export const cycleRequest=(operation,expected=null,record_data=null)=>request('/rest/v1/rpc/ti_cycle_record','POST',{operation,expected,record_data});
