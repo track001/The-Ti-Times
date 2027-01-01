@@ -228,11 +228,22 @@ function ReadingCollection({owner,initial}){
 }
 function PrivateReading(){const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);const owner=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null;const records=owner?readReadings():null;return records?<ReadingCollection key={owner} owner={owner} initial={records}/>:null}
 
+export function UsAndHome({openDesk}){
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ if(auth.state!=='signed-in'||auth.diningOnly||!auth.user?.id)return null;
+ return <section className="wellbeing" aria-label="Us & Home">
+  <header className="wellbeing-heading"><h2>Us &amp; Home</h2></header>
+  <PrivateDialogue/>
+  <CheckInLaunch openDesk={openDesk}/>
+  <PrivateRepayment/>
+ </section>
+}
+
 export default function Wellbeing({saved,onSave,openDesk}){
  const [tab,setTab]=useState('Diary');
  return <section className="wellbeing"><header className="wellbeing-heading"><h2>Wellbeing</h2><p>A quiet place for reflection and everyday care.</p></header>
-  <PrivateDialogue/><PrivateRepayment/><PrivateReading/><nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
-  {tab==='Diary'?<><CheckInLaunch openDesk={openDesk}/><Diary/></>:<ADHD saved={saved} onSave={onSave}/>}
+  <PrivateReading/><nav className="wellbeing-nav" aria-label="Wellbeing sections"><button type="button" aria-pressed={tab==='Diary'} onClick={()=>setTab('Diary')}><BookOpen size={17} aria-hidden="true"/> Personal Journal</button><button type="button" aria-pressed={tab==='Neurodiversity'} onClick={()=>setTab('Neurodiversity')}><Brain size={17} aria-hidden="true"/> Neurodiversity</button></nav>
+  {tab==='Diary'?<Diary/>:<ADHD saved={saved} onSave={onSave}/>}
  </section>
 }
 export function DiaryDesk({openWellbeing}){

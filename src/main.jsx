@@ -39,7 +39,7 @@ import EngineeringFlow from './EngineeringFlow.jsx';
 import {DEFAULT_TI_BACKGROUND,savedWallpaperValue} from './artBackgrounds.js';
 import {useWallpaper,WallpaperChooser,WallpaperLayer} from './ArtWallpaper.jsx';
 const FlightTracker=releaseLazy(()=>import('./FlightTracker.jsx'));
-import Wellbeing,{DiaryDesk} from './Wellbeing.jsx';
+import Wellbeing,{DiaryDesk,UsAndHome} from './Wellbeing.jsx';
 const Whiteboard=releaseLazy(()=>import('./Whiteboard.jsx'));
 const PianoStudio=releaseLazy(()=>import('./PianoStudio.jsx'));
 const Toolbelt=releaseLazy(()=>import('./Toolbelt.jsx'));
@@ -1195,7 +1195,7 @@ function App() {
   const [config, setConfig] =
     useState(DEFAULT_CONFIG);
 
-  const [tab, setTab] = useState(['Audit log','Gifts','Address book','MRT-C'].includes(lastTab)||lastTab==='Open Library'&&!readOpenLibrary()?'Feed':lastTab);const audit=useAuditLog();useVisitAnalytics(tab);useEffect(()=>{const openPiano=()=>{if(location.hash.startsWith('#piano='))setTab('Piano')};window.addEventListener('hashchange',openPiano);return()=>window.removeEventListener('hashchange',openPiano)},[]);useEffect(()=>{lastTab=tab;rememberAccountTab(['Audit log','Gifts','Address book','MRT-C'].includes(tab)?'Feed':tab)},[tab]);useEffect(()=>{if(['Audit log','Gifts','Address book','MRT-C'].includes(tab)&&!audit.allowed)setTab('Feed')},[tab,audit.allowed]);
+  const [tab, setTab] = useState(['Audit log','Gifts','Address book','MRT-C','Us & Home'].includes(lastTab)||lastTab==='Open Library'&&!readOpenLibrary()?'Feed':lastTab);const audit=useAuditLog();useVisitAnalytics(tab);useEffect(()=>{const openPiano=()=>{if(location.hash.startsWith('#piano='))setTab('Piano')};window.addEventListener('hashchange',openPiano);return()=>window.removeEventListener('hashchange',openPiano)},[]);useEffect(()=>{lastTab=tab;rememberAccountTab(['Audit log','Gifts','Address book','MRT-C','Us & Home'].includes(tab)?'Feed':tab)},[tab]);useEffect(()=>{if(['Audit log','Gifts','Address book','MRT-C','Us & Home'].includes(tab)&&!audit.allowed)setTab('Feed')},[tab,audit.allowed]);
 
   const [feed, setFeed] = useState([]);
   const [papers, setPapers] = useState([]);
@@ -1436,6 +1436,7 @@ function App() {
 
   function navigate(name) {
     if(name==='Open Library'&&!readOpenLibrary())return;
+    if(name==='Us & Home'&&!audit.allowed)return;
     if(name==='MRT-C'&&!audit.allowed)return;
     if(name!=='Piano'&&location.hash.startsWith('#piano='))history.replaceState(null,'',location.pathname+location.search);
     setTab(name);
@@ -1579,7 +1580,7 @@ function App() {
         </div>
 
       </header>
-      <div className="paper-action-dock"><Help tab={tab}/><TravelLinkReminder/></div><CompactNavigation tabs={(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)?[...TABS,...privateLibraryTabs(),...(audit.allowed?[{name:'MRT-C',icon:Shield}]:[]),...(accountStorage.getItem('ti-pet-howie')?[{name:'Pets',icon:BookOpen}]:[]),{name:'Toolbelt',icon:Music2}]:TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></div>:null} privateMenu={audit.allowed?<><button type="button" onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/> Gifts</button><button type="button" onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/> Address book</button></>:null}/>
+      <div className="paper-action-dock"><Help tab={tab}/><TravelLinkReminder/></div><CompactNavigation tabs={(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)?[...TABS,...privateLibraryTabs(),...(audit.allowed?[{name:'MRT-C',icon:Shield}]:[]),...(accountStorage.getItem('ti-pet-howie')?[{name:'Pets',icon:BookOpen}]:[]),{name:'Toolbelt',icon:Music2}]:TABS} active={tab} navigate={navigate} privateActions={audit.allowed?<div className="private-nav-actions"><AuditTabButton audit={audit} active={tab==='Audit log'} onClick={()=>navigate('Audit log')}/></div>:null} privateMenu={audit.allowed?<><button type="button" aria-current={tab==='Us & Home'?'page':undefined} onClick={()=>navigate('Us & Home')}><BookOpen size={16}/> Us &amp; Home</button><button type="button" onClick={()=>navigate('Gifts')}><GiftNavIcon size={16}/> Gifts</button><button type="button" onClick={()=>navigate('Address book')}><AddressNavIcon size={16}/> Address book</button></>:null}/>
 
       {tab==="Feed"&&<details aria-label="Edition summary" className="edition-summary" style={{border:'1px solid #ef646f45',borderRadius:12,padding:'14px 16px',margin:'8px 0 14px',background:'#141018ce'}}><summary>Edition details · {date}</summary>
         <div className="edition-stat-grid" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,150px),1fr))',gap:'8px 12px'}}>
@@ -1612,6 +1613,7 @@ function App() {
         {tab === 'Ti’s Café' && <TisCafe/>}
         {tab==='Pets'&&getAccountSnapshot().state==='signed-in'&&accountStorage.getItem('ti-pet-howie')&&<Pets key={getAccountSnapshot().user.id} owner={getAccountSnapshot().user.id}/>}
         {tab === 'Flight Tracker' && <React.Suspense fallback={<p role="status">Loading section…</p>}><FlightTracker storageKey="ti-flight-tracker" accent="#e9a8b8"/></React.Suspense>}
+        {tab === 'Us & Home' && audit.allowed && <UsAndHome openDesk={()=>navigate('My Desk')}/>}
         {tab === 'Wellbeing' && <Wellbeing saved={saved} onSave={toggleSaved} openDesk={()=>navigate('My Desk')}/>}
         {tab==='Toolbelt'&&(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)&&<React.Suspense fallback={<p role="status">Loading Toolbelt…</p>}><Toolbelt feed={feed} savedJobs={savedJobs} toggleJob={toggleJob} openStreaming={()=>navigate('Streaming')}/></React.Suspense>}{tab === 'Piano' && <React.Suspense fallback={<p role="status">Loading piano…</p>}><PianoStudio/></React.Suspense>}
         {tab === 'Whiteboard' && <React.Suspense fallback={<p role="status">Loading section…</p>}><Whiteboard storageKey={'ti-whiteboard:'+ (getAccountSnapshot().user?.id||'guest')} accent="#e9a8b8"/></React.Suspense>}
