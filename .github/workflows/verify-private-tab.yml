@@ -1,0 +1,37 @@
+name: Verify live private navigation
+on:
+  push:
+    branches: [qa/private-tab]
+    paths:
+      - 'src/DialoguePair.jsx'
+      - 'scripts/check_private_tab.py'
+      - '.github/workflows/verify-private-tab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Wait for Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..50}; do
+            result=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/53068648202/jobs --jq '.jobs[] | select(.name=="deploy") | .conclusion')
+            if [ "$result" = success ]; then break; fi
+            sleep 10
+          done
+          test "$result" = success
+      - name: Render fictional examples and test live callback
+        run: |
+          python -m pip install playwright==1.62.0
+          python scripts/check_private_tab.py
