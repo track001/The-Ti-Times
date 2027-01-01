@@ -1,4 +1,5 @@
 """Check identical admin filters on each newspaper using isolated fictional records."""
+import re
 import base64
 import copy
 import functools
@@ -78,11 +79,14 @@ def run(browser, origin, width, height, allowed):
         tab=page.get_by_role("button",name="Us & Home",exact=True)
         if allowed:
             tab.click(timeout=10000)
-            page.get_by_role("button",name="Open conversation",exact=True).click(timeout=10000)
+            expect(page.locator("main[data-topic='Us & Home']")).to_be_visible()
+            expect(page.locator(".pd-head")).to_be_visible(timeout=15000)
+            print("Conversation heading actions",page.locator(".pd-head button").all_text_contents(),flush=True)
+            page.get_by_role("button",name=re.compile("^Open conversation$", re.I)).click(timeout=10000)
             expect(page.locator(".pd-role")).to_have_count(2)
-            page.get_by_role("button",name="Next slide",exact=True).click()
+            page.get_by_role("button",name=re.compile("^Next slide$", re.I)).click()
             expect(page.locator(".pd-slide h3")).to_have_text("Example 1")
-            page.get_by_role("button",name="Scroll all slides",exact=True).click()
+            page.get_by_role("button",name=re.compile("^Scroll all slides$", re.I)).click()
             expect(page.locator(".pd-role")).to_have_count(38)
             assert page.locator(".pd-pair").evaluate_all("els=>els.every(e=>e.scrollWidth<=e.clientWidth+1)")
             page.locator(".pd-plan summary").click()
@@ -91,6 +95,9 @@ def run(browser, origin, width, height, allowed):
             expect(page.locator(".nav-drawer-scroll")).to_be_visible()
             expect(tab).to_have_count(0)
         print("PASS",width,"allowed",allowed)
+    except Exception:
+        print("Fixture state",width,page.locator("main[data-topic]").first.get_attribute("data-topic"),page.locator(".pd-shell").count(),page.locator(".wellbeing").count())
+        raise
     finally:
         context.close()
 
