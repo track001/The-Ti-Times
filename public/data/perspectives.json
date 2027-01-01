@@ -1,37 +1,17 @@
 {
   "byUrl": {
-    "http://arxiv.org/abs/2612.48724v1": [
+    "https://arxiv.org/abs/2612.49216": [
       {
-        "author": "",
-        "published": "2026-12-18T13:00:00+00:00",
-        "source": "Infosecurity Magazine Opinion",
-        "subject": "AI oversight",
-        "subtitle": "Passing a regulatory audit confirms legal baseline compliance, but long-term enterprise resilience depends on active data governance",
-        "title": "AI Governance: Why Regulatory Compliance isn’t Enough to Protect Your Enterprise",
-        "url": "https://www.infosecurity-magazine.com/opinions/ai-governance-compliance-isnt/"
-      },
-      {
-        "author": "Kristina Beek",
-        "published": "2026-12-30T02:00:00+00:00",
-        "source": "Dark Reading",
-        "subject": "AI oversight",
+        "author": "Sven Sauleau",
+        "published": "2026-12-11T14:00:00+00:00",
+        "source": "Cloudflare Blog",
+        "subject": "AI inference",
         "subtitle": "",
-        "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
-        "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
+        "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+        "url": "https://blog.cloudflare.com/open-sourcing-infire/"
       }
     ],
-    "http://arxiv.org/abs/2612.49152v1": [
-      {
-        "author": "",
-        "published": "2026-12-23T02:11:00+00:00",
-        "source": "CSO",
-        "subject": "AI coding tools",
-        "subtitle": "",
-        "title": "Your AI coding agent’s next skill could be a malware delivery system",
-        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
-      }
-    ],
-    "https://arxiv.org/abs/2612.47202": [
+    "https://arxiv.org/abs/2612.49247": [
       {
         "author": "Basil Chatha",
         "published": "2026-12-30T22:45:31+00:00",
@@ -151,17 +131,6 @@
         "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
       }
     ],
-    "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling": [
-      {
-        "author": "ash ponders",
-        "published": "2026-12-23T14:41:02+00:00",
-        "source": "404 Media",
-        "subject": "Data centers",
-        "subtitle": "In photos and video: Arizona's Willcox Playa and migrating Sandhill cranes are at the center of a controversy surrounding the newest proposed SpaceX data center project.",
-        "title": "This Is Where Elon Musk Wants To Put the Next SpaceX Data Center",
-        "url": "https://www.404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3/"
-      }
-    ],
     "https://spectrum.ieee.org/analog-ai-chips": [
       {
         "author": "ash ponders",
@@ -173,24 +142,24 @@
         "url": "https://www.404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3/"
       }
     ],
-    "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html": [
+    "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html": [
       {
-        "author": "Jacob Hoffman-Andrews",
-        "published": "2026-12-16T20:20:49+00:00",
-        "source": "EFF Deeplinks",
-        "subject": "OpenAI",
-        "subtitle": "",
-        "title": "Cryptography Research Ban from OpenAI and Anthropic Doesn’t Make Us Safer",
-        "url": "https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer"
+        "author": "Nate Nelson",
+        "published": "2026-12-11T21:13:30+00:00",
+        "source": "Dark Reading",
+        "subject": "Ransomware",
+        "subtitle": "It's the second takedown of the group in two years. This time, authorities seized less money but managed to apprehend a handful of members.",
+        "title": "International Police Take Down Chaos Ransomware, Arrest 4",
+        "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
       },
       {
-        "author": "Dwarkesh Patel",
-        "published": "2026-12-02T19:23:03+00:00",
-        "source": "Dwarkesh Podcast",
-        "subject": "OpenAI",
-        "subtitle": "",
-        "title": "Anthropic & OpenAI should release their secret internal models",
-        "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        "author": "",
+        "published": "2026-12-31T13:00:00+00:00",
+        "source": "Infosecurity Magazine Opinion",
+        "subject": "Ransomware",
+        "subtitle": "Ransomware preparation must now account for possibility that attackers will target not only business systems, but also the people responsible for protecting them",
+        "title": "When Cyber Extortion Becomes Personal",
+        "url": "https://www.infosecurity-magazine.com/opinions/cyber-extortion-becomes-personal/"
       }
     ],
     "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS": [
@@ -328,26 +297,6 @@
         "subtitle": "",
         "title": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration",
         "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/"
-      },
-      {
-        "author": "",
-        "published": "2026-12-18T15:00:00+00:00",
-        "source": "The Planetary Society",
-        "subject": "Lunar exploration",
-        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
-        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
-        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
-      }
-    ],
-    "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/": [
-      {
-        "author": "Chris Bergin",
-        "published": "2026-12-28T04:44:00+00:00",
-        "source": "NASASpaceflight",
-        "subject": "Lunar exploration",
-        "subtitle": "",
-        "title": "SLS Short Stack primed for 39B testing ahead of Artemis III",
-        "url": "https://www.nasaspaceflight.com/2026/12/sls-short-stack-39b-testing-artemis-iii/"
       },
       {
         "author": "",

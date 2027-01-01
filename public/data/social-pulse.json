@@ -21,6 +21,11 @@
           "title": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
           "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNDZ4SUZuNVJpdktKR3BHbEFOc3Y4dWFMeGJ4cFFKWVp3dWpVbGdGdlEyenpKSkZleTFMcDBCdWY3REtqNXByMjg4MF9CalAxejYxZUVaV1d2cXQzaVFSeDBFYzJZMy1rc2hhZmNtWDR3bFRkVDduMm11Tmx5TUR1UUpxTGw0SVFfbGJOMnoxb1o1X0FCUGUyZV9KMU8wTWVUbzY3Nm9yRkFveFo1NG5VOEV1LVRvd0VKR2c?oc=5",
           "source": "Reuters"
+        },
+        {
+          "title": "Judge Rejects Move by Google, Meta and TikTok to Block California Restrictions",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQTUZ2X1FqbDliU0dGZGZ3WmpDR0dpclZ6V1FvbWJFVkZpOHRlcUpCbGkxeFNVb2o5X0F1eE1nWkktS2FVTmo3VXdLN2hXZ3d5SlNrd1BBVVpkU2hJLXpuSV96QnNKUlJYNXQwUmViRDZCUERfWkp1dWtvZ3NUYmMzM3pvWkxLMFpiVVVLSTNlQmtmQzR6?oc=5",
+          "source": "The New York Times"
         }
       ]
     },
@@ -54,51 +59,65 @@
   ],
   "searches": [
     {
-      "title": "nuggets vs timberwolves",
-      "published": "2026-12-31T20:00:00+00:00",
+      "title": "west coast new years countdown",
+      "published": "2027-01-01T07:40:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Rudy Gobert, Jaden McDaniels and the Wolves continue magical hold over the Nuggets - The Athletic",
-          "url": "https://www.nytimes.com/athletic/7895751/2026/12/29/rudy-gobert-jaden-mcdaniels-timberwolves-win-nuggets/",
+          "title": "What Are You Doing New Year’s Eve?",
+          "url": "https://www.nytimes.com/2026/12/31/nyregion/new-years-eve-activities-nyc.html",
           "source": "The New York Times"
-        }
-      ],
-      "traffic": "5000+"
-    },
-    {
-      "title": "sza",
-      "published": "2026-12-31T19:40:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "SZA and Travis Scott Drag Race in New ‘Low’ Music Video: ‘End of the Year, End of an Era’",
-          "url": "https://people.com/sza-travis-scott-drag-race-low-music-video-12431061",
-          "source": "People"
         }
       ],
       "traffic": "200+"
     },
     {
-      "title": "stock market futures",
-      "published": "2026-12-31T19:30:00+00:00",
+      "title": "ryan gosling",
+      "published": "2027-01-01T07:10:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Jump in Oil Prices Serves as Reminder of Iran War’s Economic Toll",
-          "url": "https://www.nytimes.com/2026/12/31/business/oil-prices-iran-war.html",
-          "source": "The New York Times"
+          "title": "Connor Storrie Is Going Evil Mode in Ryan Gosling’s Ghost Rider",
+          "url": "https://www.vulture.com/article/connor-storrie-ghost-rider-villain.html",
+          "source": "Vulture"
         }
       ],
-      "traffic": "1000+"
+      "traffic": "500+"
+    },
+    {
+      "title": "star wars starfighter",
+      "published": "2027-01-01T07:00:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Duelling monsters, tech bros and gory possessions: 30 films to look forward to in 2027",
+          "url": "https://www.theguardian.com/film/2026/dec/29/30-films-to-look-forward-to-in-2027",
+          "source": "The Guardian"
+        }
+      ],
+      "traffic": "200+"
+    },
+    {
+      "title": "willem dafoe",
+      "published": "2027-01-01T07:00:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Conan O’Brien Issues Apology to Willem Dafoe Over Fake Celebrity Feud: “It Was Such a Weird Left Turn”",
+          "url": "https://www.hollywoodreporter.com/lifestyle/lifestyle-news/conan-obrien-apology-willem-dafoe-fake-celebrity-feud-1236786958/",
+          "source": "The Hollywood Reporter"
+        }
+      ],
+      "traffic": "500+"
     }
   ],
-  "discussionUpdated": "2026-12-31T20:28:56.980190+00:00",
-  "searchUpdated": "2026-12-31T20:28:56.980190+00:00",
+  "discussionUpdated": "2027-01-01T07:59:01.165419+00:00",
+  "searchUpdated": "2027-01-01T07:59:01.165419+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2026-12-31T20:28:56.980190+00:00"
+  "attemptedAt": "2027-01-01T07:59:01.165419+00:00"
 }

@@ -2,12 +2,6 @@
   "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
-      "day": "2026-12-24",
-      "run": 2,
-      "scheduledAt": "2026-12-25T01:00:00+00:00",
-      "completedAt": "2026-12-25T07:32:01.294722+00:00"
-    },
-    {
       "day": "2026-12-25",
       "run": 1,
       "scheduledAt": "2026-12-25T13:00:00+00:00",
@@ -84,22 +78,27 @@
       "run": 1,
       "scheduledAt": "2026-12-31T13:00:00+00:00",
       "completedAt": "2026-12-31T20:28:49.149898+00:00"
+    },
+    {
+      "day": "2026-12-31",
+      "run": 2,
+      "scheduledAt": "2027-01-01T01:00:00+00:00",
+      "completedAt": "2027-01-01T07:58:53.109145+00:00"
     }
   ],
-  "generatedAt": "2026-12-31T20:28:49.149898+00:00",
-  "collectionStartedAt": "2026-12-31T20:28:32.709591+00:00",
-  "latestArticleAt": "2026-12-31T20:00:00+00:00",
-  "successfulSources": 94,
+  "generatedAt": "2027-01-01T07:58:53.109145+00:00",
+  "collectionStartedAt": "2027-01-01T07:58:34.900317+00:00",
+  "latestArticleAt": "2027-01-01T07:02:29+00:00",
+  "successfulSources": 95,
   "totalSources": 96,
   "failedSources": [
-    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1409,
-  "clusteredStoryCount": 1277,
+  "rawArticleCount": 1436,
+  "clusteredStoryCount": 1295,
   "storyCount": 93,
-  "groupedStories": 31,
-  "duplicatesConsolidated": 132,
+  "groupedStories": 32,
+  "duplicatesConsolidated": 141,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -157,29 +156,221 @@
   "retentionDays": 30,
   "items": [
     {
-      "title": "Palm Springs Film Awards: Emily Blunt to Present ‘The Odyssey’ Ensemble Performance Award to Elliot Page, Jon Bernthal and More (EXCLUSIVE)",
-      "url": "https://variety.com/2026/film/news/the-odyssey-ensemble-performance-award-palm-springs-1236987060/",
-      "source": "Variety",
-      "feedSource": "Variety",
-      "summary": "Jon Bernthal, Lupita Nyong’o, Elliot Page and Himesh Patel will attend the Palm Springs International Film Awards on Jan. 7 to receive the Ensemble Performance…",
-      "category": "Entertainment",
-      "published": "2026-12-31T20:00:00+00:00",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "source": "The Hacker News",
+      "summary": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass…",
+      "category": "Cyber & Tech",
+      "published": "2027-01-01T07:02:29+00:00",
       "priority": "informational",
       "sources": [
         {
-          "title": "Palm Springs Film Awards: Emily Blunt to Present ‘The Odyssey’ Ensemble Performance Award to Elliot Page, Jon Bernthal and More (EXCLUSIVE)",
-          "url": "https://variety.com/2026/film/news/the-odyssey-ensemble-performance-award-palm-springs-1236987060/",
-          "source": "Variety",
-          "feedSource": "Variety",
-          "summary": "Jon Bernthal, Lupita Nyong’o, Elliot Page and Himesh Patel will attend the Palm Springs International Film Awards on Jan. 7 to receive the Ensemble Performance…",
+          "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+          "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+          "source": "The Hacker News",
+          "summary": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass…",
+          "category": "Cyber & Tech",
+          "published": "2027-01-01T07:02:29+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "source": "The Hacker News",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform.…",
+      "category": "Cyber & Tech",
+      "published": "2027-01-01T05:47:13+00:00",
+      "priority": "critical",
+      "sources": [
+        {
+          "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+          "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+          "source": "The Hacker News",
+          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform.…",
+          "category": "Cyber & Tech",
+          "published": "2027-01-01T05:47:13+00:00",
+          "priority": "critical"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
+    },
+    {
+      "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+      "url": "https://arxiv.org/abs/2612.49216",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM…",
+      "category": "AI & Emerging Technology",
+      "published": "2027-01-01T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+          "url": "https://arxiv.org/abs/2612.49216",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM…",
+          "category": "AI & Emerging Technology",
+          "published": "2027-01-01T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+      "url": "https://arxiv.org/abs/2612.49247",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act…",
+      "category": "AI & Emerging Technology",
+      "published": "2027-01-01T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+          "url": "https://arxiv.org/abs/2612.49247",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act…",
+          "category": "AI & Emerging Technology",
+          "published": "2027-01-01T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+      "url": "https://arxiv.org/abs/2612.49257",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.49257v1 Announce Type: new Abstract: When a language model cannot reproduce a fact, should it search its history or report that the user never supplied…",
+      "category": "AI & Emerging Technology",
+      "published": "2027-01-01T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+          "url": "https://arxiv.org/abs/2612.49257",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.49257v1 Announce Type: new Abstract: When a language model cannot reproduce a fact, should it search its history or report that the user never supplied…",
+          "category": "AI & Emerging Technology",
+          "published": "2027-01-01T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+      "url": "https://www.nasa.gov/news-release/nasa/",
+      "source": "NASA",
+      "summary": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for…",
+      "category": "Space & Aviation",
+      "published": "2027-01-01T03:02:03+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+          "url": "https://www.nasa.gov/news-release/nasa/",
+          "source": "NASA",
+          "summary": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for…",
+          "category": "Space & Aviation",
+          "published": "2027-01-01T03:02:03+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "How a Trailblazing Engineer Built the Red River Gorge’s Most Popular Climbing Spot",
+      "url": "https://www.climbing.com/community/elizabeth-sandifur-weber/",
+      "source": "Rock and Ice",
+      "summary": "A Climber We Lost: Elizabeth \"Liz\" Weber passed away on May 21. The post How a Trailblazing Engineer Built the Red River Gorge’s Most Popular…",
+      "category": "Climbing",
+      "published": "2027-01-01T02:15:56+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "How a Trailblazing Engineer Built the Red River Gorge's Most Popular Climbing Spot",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YRlFtXzladTVpWk9tMzBIRUkwTmFNUWdoSUQxbmxWcWQ2YnpvTVdzQzBfYjNRMUhNTHdoM3I4cnBZcGRPT3ZnRDc4Wk15dEpDc1JhaEZnb0lMbEtmX1Y4emlKMDBCUzQtaE80NQ?oc=5",
+          "source": "Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2027-01-01T05:01:29+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "How a Trailblazing Engineer Built the Red River Gorge’s Most Popular Climbing Spot",
+          "url": "https://www.climbing.com/community/elizabeth-sandifur-weber/",
+          "source": "Rock and Ice",
+          "summary": "A Climber We Lost: Elizabeth \"Liz\" Weber passed away on May 21. The post How a Trailblazing Engineer Built the Red River Gorge’s Most Popular…",
+          "category": "Climbing",
+          "published": "2027-01-01T02:15:56+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Coaching & culture"
+    },
+    {
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "source": "The Hacker News",
+      "summary": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using…",
+      "category": "Cyber & Tech",
+      "published": "2027-01-01T02:03:26+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "source": "The Hacker News",
+          "summary": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using…",
+          "category": "Cyber & Tech",
+          "published": "2027-01-01T02:03:26+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Threat intelligence"
+    },
+    {
+      "title": "Stuart Pollok, Producer on ‘One of the Hollywood Ten’ and ‘A Quiet Passion,’ Dies at 63",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/stuart-pollok-dead-quiet-passion-hollywood-ten-1236788026/",
+      "source": "The Hollywood Reporter",
+      "feedSource": "The Hollywood Reporter",
+      "summary": "A native of Scotland, he worked in film finance and production for more than 30 years.",
+      "category": "Entertainment",
+      "published": "2026-12-31T21:10:32+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Stuart Pollok, Producer on ‘One of the Hollywood Ten’ and ‘A Quiet Passion,’ Dies at 63",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/stuart-pollok-dead-quiet-passion-hollywood-ten-1236788026/",
+          "source": "The Hollywood Reporter",
+          "feedSource": "The Hollywood Reporter",
+          "summary": "A native of Scotland, he worked in film finance and production for more than 30 years.",
           "category": "Entertainment",
-          "published": "2026-12-31T20:00:00+00:00",
+          "published": "2026-12-31T21:10:32+00:00",
           "priority": "informational"
         }
       ],
       "sourceCount": 1,
       "entertainmentLane": "film",
-      "entertainmentTopic": "award bernthal blunt elliot emily ensemble exclusive jon odyssey page palm performance present springs"
+      "entertainmentTopic": "dies hollywood one passion pollok producer quiet stuart ten",
+      "culturalCommentary": true
     },
     {
       "title": "Engineer Turns Basic Computer Science Into a Family Board Game",
@@ -202,28 +393,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-      "source": "BleepingComputer",
-      "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-31T16:14:11+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-          "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-          "source": "BleepingComputer",
-          "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-31T16:14:11+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "NASA's OSIRIS-APEX probe used Earth as a stand-in to practice hunting for habitable planets",
@@ -268,28 +437,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
-      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
-      "source": "BleepingComputer",
-      "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
-      "category": "Cyber & Tech",
-      "published": "2026-12-31T15:49:47+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
-          "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
-          "source": "BleepingComputer",
-          "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
-          "category": "Cyber & Tech",
-          "published": "2026-12-31T15:49:47+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
     },
     {
       "title": "Artemis III SLS Short Stack Rolls Out",
@@ -405,76 +552,26 @@
       "editorialLane": "Security engineering"
     },
     {
-      "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
-      "url": "https://arxiv.org/abs/2612.47202",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.47202v1 Announce Type: new Abstract: Artificial intelligence (AI) agents can now autonomously perform tasks of varying complexity, from advanced software engineering tasks to frontier mathematical…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-31T05:00:00+00:00",
-      "priority": "informational",
+      "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "source": "BleepingComputer",
+      "summary": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-31T08:15:23+00:00",
+      "priority": "developing",
       "sources": [
         {
-          "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
-          "url": "https://arxiv.org/abs/2612.47202",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.47202v1 Announce Type: new Abstract: Artificial intelligence (AI) agents can now autonomously perform tasks of varying complexity, from advanced software engineering tasks to frontier mathematical…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-31T05:00:00+00:00",
-          "priority": "informational"
+          "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+          "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+          "source": "BleepingComputer",
+          "summary": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-31T08:15:23+00:00",
+          "priority": "developing"
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Executable guideline graphs improve large language model decision making in acute myeloid leukaemia",
-      "url": "https://arxiv.org/abs/2612.47207",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.47207v1 Announce Type: new Abstract: Objective: To evaluate how large language models translate clinical knowledge into case-specific assessments and management recommendations, and whether executable guideline…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-31T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Executable guideline graphs improve large language model decision making in acute myeloid leukaemia",
-          "url": "https://arxiv.org/abs/2612.47207",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.47207v1 Announce Type: new Abstract: Objective: To evaluate how large language models translate clinical knowledge into case-specific assessments and management recommendations, and whether executable guideline…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-31T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
-      "url": "https://arxiv.org/abs/2612.47277",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.47277v1 Announce Type: new Abstract: Language Models have demonstrated capabilities in ontology engineering and related tasks, including ontology exploration, editing, and alignment. In this work,…",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-31T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
-          "url": "https://arxiv.org/abs/2612.47277",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.47277v1 Announce Type: new Abstract: Language Models have demonstrated capabilities in ontology engineering and related tasks, including ontology exploration, editing, and alignment. In this work,…",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-31T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
+      "editorialLane": "Computing & systems"
     },
     {
       "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
@@ -610,28 +707,6 @@
           "summary": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana…",
           "category": "Space & Aviation",
           "published": "2026-12-30T20:20:27+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
-      "url": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
-      "source": "NASA",
-      "summary": "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a…",
-      "category": "Space & Aviation",
-      "published": "2026-12-30T19:21:39+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
-          "url": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
-          "source": "NASA",
-          "summary": "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a…",
-          "category": "Space & Aviation",
-          "published": "2026-12-30T19:21:39+00:00",
           "priority": "informational"
         }
       ],
@@ -779,6 +854,28 @@
       "culturalCommentary": true
     },
     {
+      "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+      "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+      "source": "BleepingComputer",
+      "summary": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-30T08:14:11+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+          "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+          "source": "BleepingComputer",
+          "summary": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-30T08:14:11+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Computing & systems"
+    },
+    {
       "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
       "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
       "source": "The Hacker News",
@@ -908,50 +1005,6 @@
       "entertainmentTopic": "best frame gamer hardware headset steam"
     },
     {
-      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
-      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
-      "source": "The Hacker News",
-      "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-29T12:46:39+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
-          "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
-          "source": "The Hacker News",
-          "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-29T12:46:39+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
-      "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
-      "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
-      "source": "The Hacker News",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-29T12:03:05+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
-          "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
-          "source": "The Hacker News",
-          "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-29T12:03:05+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
-    },
-    {
       "title": "Utah Climber Alexis Kelner Fought for the State’s First Wilderness Area",
       "url": "https://www.climbing.com/community/alexis-kelner/",
       "source": "Rock and Ice",
@@ -1055,28 +1108,6 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
-      "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
-      "source": "The Hacker News",
-      "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-28T15:47:05+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
-          "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
-          "source": "The Hacker News",
-          "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-28T15:47:05+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Security engineering"
     },
     {
       "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -1618,20 +1649,20 @@
       "sources": [
         {
           "title": "At the tactical edge, zero trust protects the data that drives the mission",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZ3hOZDhqQXJGaWFJVUNDZjhnaG5nRW9HeF9uUFlMVXpJWHQwbVh5UDhGTGxNcGRPMnRQWEtuX1g1MGNzZ0IxZlFwMkpuRGFSZEFISkJsMG43T1lPNm5kWjloODJyU1F3S2lUS2xrajdiN2ZzQ2Q1ZUdoT0sxNlllX0hnNzJCNzlUby1DS1NTckNKUWVxSm4xZ1psSFBNaGZGc202WUtoWTJtMXFYdEZ1Qm9SN0VWZ0ZRSktFZHNvU3JZQQ?oc=5",
-          "source": "Federal News Network",
-          "summary": "",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-23T22:48:27+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "At the tactical edge, zero trust protects the data that drives the mission",
           "url": "https://federalnewsnetwork.com/commentary/2026/12/at-the-tactical-edge-zero-trust-protects-the-data-that-drives-the-mission/",
           "source": "Federal News Network",
           "summary": "As military operations become more distributed, data-driven and AI-enabled, securing that access is increasingly tied to national security.",
           "category": "DoD · Space & Cyber",
           "published": "2026-12-23T22:40:01+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "At the tactical edge, zero trust protects the data that drives the mission",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZ3hOZDhqQXJGaWFJVUNDZjhnaG5nRW9HeF9uUFlMVXpJWHQwbVh5UDhGTGxNcGRPMnRQWEtuX1g1MGNzZ0IxZlFwMkpuRGFSZEFISkJsMG43T1lPNm5kWjloODJyU1F3S2lUS2xrajdiN2ZzQ2Q1ZUdoT0sxNlllX0hnNzJCNzlUby1DS1NTckNKUWVxSm4xZ1psSFBNaGZGc202WUtoWTJtMXFYdEZ1Qm9SN0VWZ0ZRSktFZHNvU3JZQQ?oc=5",
+          "source": "Federal News Network",
+          "summary": "",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-23T08:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -1665,7 +1696,7 @@
           "publisherUrl": "https://variety.com",
           "summary": "",
           "category": "Entertainment",
-          "published": "2026-12-23T21:49:00+00:00",
+          "published": "2026-12-23T08:00:00+00:00",
           "priority": "informational"
         }
       ],
@@ -1803,28 +1834,6 @@
       "editorialLane": "Economy & employment"
     },
     {
-      "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
-      "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
-      "source": "IEEE Spectrum",
-      "summary": "This article is brought to you by The Lee Company . Cooling accounts for up to 40 percent of a data center’s overall energy consumption…",
-      "category": "Cyber & Tech",
-      "published": "2026-12-23T12:17:45+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
-          "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
-          "source": "IEEE Spectrum",
-          "summary": "This article is brought to you by The Lee Company . Cooling accounts for up to 40 percent of a data center’s overall energy consumption…",
-          "category": "Cyber & Tech",
-          "published": "2026-12-23T12:17:45+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Computing & systems"
-    },
-    {
       "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
       "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -1877,28 +1886,6 @@
       "sourceCount": 2
     },
     {
-      "title": "Movement Gym Harlem workers strike for a fifth day",
-      "url": "https://climbingbusinessjournal.com/movement-gym-harlem-workers-strike-for-a-fifth-day/",
-      "source": "Climbing Business Journal",
-      "summary": "Workers at Harlem, NY climbing gym plan unfair labor practice strike following employee firing that workers allege was racially motivated Movement Gyms workers say firing…",
-      "category": "Climbing",
-      "published": "2026-12-22T21:09:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Movement Gym Harlem workers strike for a fifth day",
-          "url": "https://climbingbusinessjournal.com/movement-gym-harlem-workers-strike-for-a-fifth-day/",
-          "source": "Climbing Business Journal",
-          "summary": "Workers at Harlem, NY climbing gym plan unfair labor practice strike following employee firing that workers allege was racially motivated Movement Gyms workers say firing…",
-          "category": "Climbing",
-          "published": "2026-12-22T21:09:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Coaching & culture"
-    },
-    {
       "title": "This Is Pepa Šindel’s Hardest First Ascent",
       "url": "https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/",
       "source": "Gripped outdoor climbing",
@@ -1928,6 +1915,27 @@
       ],
       "sourceCount": 2,
       "editorialLane": "Elite ascents"
+    },
+    {
+      "title": "Space Force mulls data integration effort worth billions",
+      "url": "https://defensescoop.com/2026/12/22/space-force-mulls-data-integration-effort-worth-billions/",
+      "source": "DefenseScoop",
+      "summary": "The “autonomous tactical fabric” could shape into a multi-billion dollar program through the next five years, according to an RFI. The post Space Force mulls…",
+      "category": "DoD · Space & Cyber",
+      "published": "2026-12-22T18:10:51+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Space Force mulls data integration effort worth billions",
+          "url": "https://defensescoop.com/2026/12/22/space-force-mulls-data-integration-effort-worth-billions/",
+          "source": "DefenseScoop",
+          "summary": "The “autonomous tactical fabric” could shape into a multi-billion dollar program through the next five years, according to an RFI. The post Space Force mulls…",
+          "category": "DoD · Space & Cyber",
+          "published": "2026-12-22T18:10:51+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1
     },
     {
       "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
@@ -2339,6 +2347,28 @@
         }
       ],
       "sourceCount": 1
+    },
+    {
+      "title": "Accelerating the transition to stronger cryptography",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+      "source": "Microsoft Security",
+      "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger…",
+      "category": "Cyber & Tech",
+      "published": "2026-12-18T17:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Accelerating the transition to stronger cryptography",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+          "source": "Microsoft Security",
+          "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger…",
+          "category": "Cyber & Tech",
+          "published": "2026-12-18T17:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Security engineering"
     },
     {
       "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
@@ -2766,27 +2796,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Economy & employment"
-    },
-    {
-      "title": "Pentagon outlines cybersecurity and IT modernization priorities",
-      "url": "https://www.meritalk.com/articles/pentagon-seeks-to-modernize-it-beyond-network-consolidation/",
-      "source": "MeriTalk",
-      "summary": "The Pentagon's enterprise technology leadership wants to reduce technical debt, consolidate fragmented identity systems, and improve real-time asset visibility before expanding automation.",
-      "category": "DoD · Space & Cyber",
-      "published": "2026-12-02T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Pentagon outlines cybersecurity and IT modernization priorities",
-          "url": "https://www.meritalk.com/articles/pentagon-seeks-to-modernize-it-beyond-network-consolidation/",
-          "source": "MeriTalk",
-          "summary": "The Pentagon's enterprise technology leadership wants to reduce technical debt, consolidate fragmented identity systems, and improve real-time asset visibility before expanding automation.",
-          "category": "DoD · Space & Cyber",
-          "published": "2026-12-02T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1
     }
   ]
 }

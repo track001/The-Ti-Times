@@ -1,66 +1,66 @@
 {
-  "generatedAt": "2026-12-31T20:28:50.525892+00:00",
+  "generatedAt": "2027-01-01T07:58:53.479349+00:00",
   "selectionMethod": "Weighted keyword relevance and recency",
   "summaryMethod": "Short extracts from author abstracts",
   "peerReviewStatus": "Preprints; peer review not verified",
   "items": [
     {
-      "title": "AIGENT: AI Governance Enforcement via Non-Invasive Classification of Machine Learning Workloads",
-      "url": "http://arxiv.org/abs/2612.48724v1",
+      "title": "Nearly Linear Deterministic Gossiping in Directed Radio Networks",
+      "url": "http://arxiv.org/abs/2612.51093v1",
       "source": "arXiv preprint",
-      "published": "2026-12-30T16:02:44+00:00",
+      "published": "2026-12-31T18:31:22+00:00",
       "authors": [
-        "Ziji Chen",
-        "Ondrej Bajgar",
-        "Timothy Fist",
-        "Maike Osborne",
-        "Noa Zilberman"
+        "Leszek Gasieniec"
       ],
       "bullets": [
-        "Problem / context: Recent artificial intelligence regulations increasingly set legal obligations on governance-relevant properties of machine learning workloads.",
-        "Method: To address this challenge, we propose AIGENT, a non-invasive, operator-side framework that infers workload phase, type, task, model, and combined model-task categories using only host-level telemetry collected outside the virtualisation...",
-        "Author-reported result: These results demonstrate the feasibility of privacy-preserving, real-time inference of governance-relevant machine learning workload properties, providing a practical foundation for AI governance and workload-aware infrastructure..."
+        "Problem / context: In radio gossiping, each of $n$ stations has a message to deliver to all the others.",
+        "Method: For strongly connected directed networks of unknown topology, Qin Xin gave recently a deterministic $n^{1+o(1)}$-round algorithm for polynomially bounded labels.",
+        "Author-reported result: For distinct labels from a range of size $O(n)$, we improve Xin's explicit upper bound to $O(n\\log^4 n)$ rounds, reducing the overhead over linear time to a polylogarithmic factor."
       ],
-      "summary": "Recent artificial intelligence regulations increasingly set legal obligations on governance-relevant properties of machine learning workloads. Determining these properties is particularly challenging in cloud and high-performance computing infrastructures, where virtual machines and containers conceal workload semantics from the host. To address this...",
+      "summary": "In radio gossiping, each of $n$ stations has a message to deliver to all the others. For strongly connected directed networks of unknown topology, Qin Xin gave recently a deterministic $n^{1+o(1)}$-round algorithm for polynomially bounded labels. For distinct labels from a range of size $O(n)$, we improve Xin's explicit upper bound to $O(n\\log^4 n)$ rounds,...",
       "summaryType": "Extractive abstract highlights",
-      "score": 3
+      "score": 4
     },
     {
-      "title": "Simplicity: A Filtered LFSR Stream Cipher for Hybrid Homomorphic Encryption",
-      "url": "http://arxiv.org/abs/2612.49159v1",
+      "title": "Behavioral Model Disagreement for Black-Box Test Input Prioritization of Deep Neural Networks",
+      "url": "http://arxiv.org/abs/2612.51015v1",
       "source": "arXiv preprint",
-      "published": "2026-12-30T18:59:56+00:00",
+      "published": "2026-12-31T17:59:51+00:00",
       "authors": [
-        "Antonio Guimarães",
-        "Chunlei Li",
-        "Pierrick Méaux"
+        "Tiancheng Ma",
+        "Sheikh Md. Mushfiqur Rahman",
+        "Nasir U. Eisty"
       ],
       "bullets": [
-        "Problem / context: Hybrid Homomorphic Encryption (HHE) combines fully homomorphic encryption with a symmetric primitive to reduce client-side overhead in privacy-preserving computation.",
-        "Method: We introduce Simplicity, a new stream cipher designed specifically for HHE.",
-        "Author-reported result: These results suggest that filtered LFSRs, when carefully dimensioned and analyzed, remain a competitive and principled foundation for HHE-oriented symmetric design."
+        "Problem / context: Testing deep neural networks (DNNs) with label-only access presents a fundamental challenge: the available supervision comes from the potentially faulty model itself.",
+        "Method: We present LBT, a learning-based testing approach that trains two behavioral models using unlabeled seed inputs and predictions of the model under test (MUT), ranking test inputs by their disagreement with the MUT's predicted label.",
+        "Author-reported result: These findings demonstrate the potential and limitations of learning from a black box's own predictions to guide testing without human-labeled training data."
       ],
-      "summary": "Hybrid Homomorphic Encryption (HHE) combines fully homomorphic encryption with a symmetric primitive to reduce client-side overhead in privacy-preserving computation. The homomorphic evaluation of the symmetric primitive is a fundamental cost that directly impacts transciphering latency and throughput. While recent works have revisited standard ciphers such...",
+      "summary": "Testing deep neural networks (DNNs) with label-only access presents a fundamental challenge: the available supervision comes from the potentially faulty model itself. Existing test input prioritization techniques predominantly rely on model internals or softmax probabilities, limiting their applicability under restricted access. We present LBT, a...",
       "summaryType": "Extractive abstract highlights",
-      "score": 2
+      "score": 4
     },
     {
-      "title": "Threat Protection Configuration for AI-Assisted Programming",
-      "url": "http://arxiv.org/abs/2612.49152v1",
+      "title": "EviFix: Strategy-Constrained Evidence Reasoning for Automated Vulnerability Repair",
+      "url": "http://arxiv.org/abs/2612.50929v1",
       "source": "arXiv preprint",
-      "published": "2026-12-30T18:58:26+00:00",
+      "published": "2026-12-31T17:13:44+00:00",
       "authors": [
-        "Chao Zhang",
-        "Abe Davis"
+        "Fujie Zhou",
+        "Yang Wang",
+        "Lyuye Zhang",
+        "Hui Li",
+        "Wei Wang",
+        "Haoye Tian"
       ],
       "bullets": [
-        "Problem / context: AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves.",
-        "Method: Through a three-stage design process involving a survey, co-design sessions, and expert interviews, we developed Threat Protection Configurations (TPCs), a framework in which stakeholders define threat models and connect them with...",
-        "Author-reported result: The results suggest that stakeholders can use TPCs to express context-dependent protections, while also revealing deployment challenges around circumvention and privacy."
+        "Problem / context: In light of automated vulnerability repair (AVR), LLM-based approaches have emerged as a promising direction, yet they remain fundamentally limited: most existing approaches lack structured domain knowledge tailored to security repair, and...",
+        "Method: We present EviFix, a strategy-constrained evidence reasoning framework for AVR that grounds repair decisions in source-anchored facts and a curated strategy space.",
+        "Author-reported result: These results position strategy-constrained evidence reasoning as cost-efficient, targeted repair, and show that it repairs unseen vulnerabilities without relying on memorized patches."
       ],
-      "summary": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. A programmer prompting an AI may reasonably want to finish the task at hand with little effort, even when longer-term goals, such as learning and software...",
+      "summary": "In light of automated vulnerability repair (AVR), LLM-based approaches have emerged as a promising direction, yet they remain fundamentally limited: most existing approaches lack structured domain knowledge tailored to security repair, and rely heavily on statically pre-extracted context, limiting their ability to actively exploit repository-level...",
       "summaryType": "Extractive abstract highlights",
-      "score": 1
+      "score": 4
     }
   ]
 }

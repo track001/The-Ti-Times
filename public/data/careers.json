@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-31",
-  "updated": "2026-12-31T13:29:06.053580-07:00",
-  "checked": 93,
+  "date": "2027-01-01",
+  "updated": "2027-01-01T00:59:04.557353-07:00",
+  "checked": 57,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -26,7 +26,7 @@
       "source": "Employer careers \u00b7 CityROCK",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 75,
       "profileScore": 75,
@@ -38,264 +38,6 @@
       "growthSkills": [],
       "pathway": "Industry watch",
       "applicationFocus": "",
-      "payReference": null
-    },
-    {
-      "title": "Configuration Analyst",
-      "company": "SAIC",
-      "state": "COS",
-      "location": "Colorado Springs, CO \u00b7 Hybrid",
-      "url": "https://jobs.saic.com/jobs/18563338-configuration-analyst",
-      "about": "Space Force radar sustainment program. Maintain technical baselines, contractual deliverables and versioned engineering documentation; coordinate review and acceptance.",
-      "experience": [
-        "Bachelor\u2019s degree + 2 years"
-      ],
-      "skills": [
-        "Technical writing",
-        "CDRLs",
-        "Requirements traceability",
-        "DoD",
-        "Configuration management"
-      ],
-      "verified": "2026-12-17",
-      "source": "Employer careers page",
-      "salary": "$60,001\u2013$100,000",
-      "clearance": [
-        "Active Secret"
-      ],
-      "requiredYears": 2,
-      "workplace": "Hybrid",
-      "posted": "2026-12-10",
-      "companyAbout": "Defense and federal mission integration contractor.",
-      "requirements": [
-        "Technical editing and document creation",
-        "Configuration/data management procedures and CDRL workflows",
-        "Knowledge of military configuration and data-management standards"
-      ],
-      "reviewNote": "Good overlap with technical documentation; review PLM and formal configuration management requirements.",
-      "track": "Technical documentation",
-      "score": 96,
-      "fitBand": "recommended",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "Technical writing",
-        "CDRLs",
-        "Requirements traceability",
-        "DoD",
-        "Configuration management"
-      ],
-      "states": [
-        "COS"
-      ],
-      "profileScore": 103,
-      "professionalMatches": [
-        "Technical writing",
-        "CDRLs",
-        "Requirements traceability",
-        "DoD",
-        "Configuration management"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with technical documentation, procedural guides, CDRLs, requirements traceability and stakeholder review.",
-      "payReference": null
-    },
-    {
-      "title": "Technical Writer / Editor",
-      "company": "NexOne",
-      "location": "Colorado Springs, CO",
-      "url": "https://nexone.applicantpro.com/jobs/4301674.html",
-      "about": "Technical documentation, editing, document control and CDRL delivery for defense work.",
-      "experience": [
-        "Bachelor\u2019s in English or related field and 2+ years, or 4 years without degree"
-      ],
-      "requirements": [
-        "Technical writing / editing",
-        "Configuration management and CDRLs",
-        "Microsoft Word, Adobe Acrobat or Nitro; SharePoint preferred"
-      ],
-      "salary": "$65,000\u201390,000/yr",
-      "clearance": [
-        "Secret or ability to obtain"
-      ],
-      "source": "Individual indexed posting \u00b7 verify employer",
-      "checked": "2026-12-17",
-      "skills": [
-        "Technical writing",
-        "CDRLs",
-        "Configuration management"
-      ],
-      "workplace": "",
-      "posted": "2026-12-09",
-      "reviewNote": "Indexed listing; verify the original requisition is open and whether a CS degree meets the related-field requirement.",
-      "leadType": "indexed",
-      "track": "Technical documentation",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "requiredYears": 2,
-      "score": 96,
-      "profileScore": 97,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "Technical writing",
-        "CDRLs",
-        "Configuration management"
-      ],
-      "professionalMatches": [
-        "Technical writing",
-        "CDRLs",
-        "Configuration management"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with technical documentation, procedural guides, CDRLs, requirements traceability and stakeholder review.",
-      "payReference": null
-    },
-    {
-      "title": "Technical Writer",
-      "company": "SAIC",
-      "location": "Colorado Springs, CO",
-      "url": "https://clearedcolorado.com/jobs/technical-writer-8",
-      "about": "Technical publication development and sustainment documentation for defense systems.",
-      "experience": [
-        "Bachelor\u2019s and 2+ years of experience"
-      ],
-      "requirements": [
-        "Technical writing and editing",
-        "Air Force technical order standards TO 00-5-1 / 00-5-3 / 00-5-15",
-        "Adobe FrameMaker and PDF editing"
-      ],
-      "salary": "",
-      "clearance": [
-        "Active Secret"
-      ],
-      "source": "Individual indexed posting \u00b7 verify employer",
-      "checked": "2026-12-17",
-      "skills": [
-        "Technical writing",
-        "FrameMaker",
-        "Technical orders"
-      ],
-      "workplace": "",
-      "posted": "2026-12-09",
-      "reviewNote": "Strong documentation alignment; verify technical-order and FrameMaker requirements and open status.",
-      "leadType": "indexed",
-      "track": "Technical documentation",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "requiredYears": 2,
-      "score": 91,
-      "profileScore": 91,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "Technical writing"
-      ],
-      "professionalMatches": [
-        "Technical writing"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "FrameMaker",
-        "Technical orders"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with technical documentation, procedural guides, CDRLs, requirements traceability and stakeholder review.",
-      "payReference": {
-        "occupation": "Technical Writers",
-        "range": "$57k\u201371k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/27-3042.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
-      "title": "Junior Cyber Security Engineer",
-      "company": "CACI",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "location": "Colorado Springs, CO, US",
-      "workplace": "Onsite",
-      "url": "https://caci.wd1.myworkdayjobs.com/en-US/External/job/Colorado-Springs-CO-US/Junior-Cyber-Security-Engineer_336420",
-      "track": "Cybersecurity / InfoSec",
-      "about": "Job Title: Junior Cyber Security Engineer Job Category: Information Technology Time Type: Full time Minimum Clearance Required to Start: None Employee Type: Regular Percentage of Travel Required: Up to 25% Type of Travel: Local Anticipated Posting End: 12/31/2026 The Opportunity: Ensures cybersecurity control for state-of-the-art secure operating systems, networks, and database products are applied IAW DoD cyber directives (including DoDI 8510.01 RMF, DoDI8500.01 and NIST SP 800-37). Conducts risk assessment and provides recommendations for application design. Involved in a wide range of security issues including architectures, firewalls, ele",
-      "salary": "$53,100-$106,300",
-      "clearance": [
-        "Security Clearance"
-      ],
-      "experience": [
-        "BS Degree in relevant field and 3 years of related experience or equivalent combination of education / experience"
-      ],
-      "preferredExperience": [],
-      "requirements": [
-        "Minimum Clearance Required to Start: None",
-        "Percentage of Travel Required: Up to 25%",
-        "May be required to travel.",
-        "Qualifications:",
-        "Required:",
-        "BS Degree in relevant field and 3 years of related experience or equivalent combination of education / experience",
-        "Active DoD Secret Security Clearance required or the ability to obtain and maintain one",
-        "SCN and/or DoD experience preferred.",
-        "DoD 8140 Cyber Defense Analyst or Vulnerability Analyst Basic Qualification or certification (e.g., CEH, Security+, or technical BS from an ABET accredited or CAE designated institution [as defined in DoD 8140])",
-        "SCN and/or DoD experience preferred"
-      ],
-      "skills": [
-        "RMF",
-        "Security+",
-        "NIST",
-        "Cyber risk",
-        "Test & evaluation",
-        "DoD",
-        "Incident response"
-      ],
-      "source": "Employer careers \u00b7 Workday",
-      "posted": "",
-      "deadline": "2026-12-31",
-      "checked": "2026-12-24",
-      "requiredYears": 3,
-      "score": 96,
-      "profileScore": 106,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm three-year minimum and which related experience counts",
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "RMF",
-        "Security+",
-        "NIST",
-        "Cyber risk",
-        "Test & evaluation",
-        "DoD"
-      ],
-      "professionalMatches": [
-        "RMF",
-        "Security+",
-        "NIST",
-        "Cyber risk",
-        "Test & evaluation",
-        "DoD"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "Incident response"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
       "payReference": null
     },
     {
@@ -339,7 +81,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 96,
       "profileScore": 105,
@@ -430,7 +172,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-15",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 96,
       "profileScore": 105,
@@ -476,115 +218,6 @@
       }
     },
     {
-      "title": "Junior Cybersecurity Analyst (RMF / Vulnerability / Cloud)",
-      "company": "Systems Security Engineering Group",
-      "location": "Colorado Springs, CO",
-      "url": "https://www.indeed.com/viewjob?jk=6dc1414e51332f18",
-      "about": "Hybrid junior defense cybersecurity work supporting RMF and vulnerability management in a cloud environment.",
-      "experience": [
-        "1\u20133 years of relevant experience"
-      ],
-      "requirements": [
-        "RMF and vulnerability scanning",
-        "Cybersecurity certification",
-        "AWS GovCloud, Kubernetes and GitLab CI/CD familiarity"
-      ],
-      "salary": "$84,507\u2013101,772/yr",
-      "clearance": [
-        "Classified DoD clearance"
-      ],
-      "source": "Individual indexed posting \u00b7 verify employer",
-      "checked": "2026-12-17",
-      "skills": [
-        "RMF",
-        "Cloud",
-        "Vulnerability management",
-        "Kubernetes",
-        "CI/CD"
-      ],
-      "workplace": "Hybrid",
-      "posted": "",
-      "reviewNote": "Direct RMF alignment; cloud and container tooling are development areas. Verify mandatory versus preferred skills.",
-      "leadType": "indexed",
-      "track": "Cybersecurity / InfoSec",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "requiredYears": 1,
-      "score": 96,
-      "profileScore": 100,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "RMF",
-        "Vulnerability management"
-      ],
-      "professionalMatches": [
-        "RMF",
-        "Vulnerability management"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "Cloud",
-        "Kubernetes",
-        "CI/CD"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
-    },
-    {
-      "title": "Cyber Incident Analyst Responder \u2013 Regional CNDA (26-518) AHT",
-      "company": "Northrop Grumman",
-      "location": "Colorado Springs, CO",
-      "url": "https://clearedcolorado.com/jobs/cyber-incident-analyst-responder-regional-cnda-26-518-aht",
-      "about": "Cyber incident response and defense mission monitoring.",
-      "experience": [
-        "Bachelor\u2019s degree and 2 years of experience, or master\u2019s and 0 years"
-      ],
-      "requirements": [
-        "Cyber incident response and incident monitoring",
-        "Review specific certification and shift requirements"
-      ],
-      "salary": "$78,000\u2013117,000/yr",
-      "clearance": [
-        "Active Secret"
-      ],
-      "source": "Individual indexed posting \u00b7 verify employer",
-      "checked": "2026-12-17",
-      "skills": [
-        "Incident response"
-      ],
-      "workplace": "",
-      "posted": "2026-12-10",
-      "reviewNote": "Cyber analysis and reporting overlap; confirm operational incident-response experience, shift and certifications.",
-      "leadType": "indexed",
-      "track": "Cybersecurity / InfoSec",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "requiredYears": 2,
-      "score": 87,
-      "profileScore": 87,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [],
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [
-        "Incident response"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
-    },
-    {
       "title": " Information Systems Security Officer (ISSO)",
       "company": "Accenture Federal Services",
       "state": "COS",
@@ -626,7 +259,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-14",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 96,
       "profileScore": 99,
@@ -713,7 +346,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-14",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 4,
       "score": 96,
       "profileScore": 105,
@@ -757,125 +390,6 @@
       }
     },
     {
-      "title": "Associate Systems Engineer",
-      "company": "Boeing",
-      "state": "COS",
-      "location": "Colorado Springs, CO",
-      "url": "https://jobs.boeing.com/job/colorado-springs/associate-systems-engineer/185/92218285584",
-      "about": "Support MDA systems architecture, requirements, integration and verification. Onsite role; engineering or computer science degree and prior related experience.",
-      "track": "Systems / Test",
-      "source": "Employer careers page",
-      "checked": "2026-12-17",
-      "workplace": "On-site",
-      "salary": "$91,800 \u2013 $124,200",
-      "experience": [
-        "2+ years related engineering experience"
-      ],
-      "requiredYears": 2,
-      "skills": [
-        "Requirements traceability",
-        "Test & evaluation",
-        "Python",
-        "DoD"
-      ],
-      "clearance": [
-        "Active Secret"
-      ],
-      "posted": "2026-10-31",
-      "deadline": "2026-12-31",
-      "requirements": [
-        "STEM bachelor\u2019s degree",
-        "Related system engineering, requirements, integration, or test experience",
-        "Active Secret clearance"
-      ],
-      "score": 96,
-      "fitBand": "recommended",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "Requirements traceability",
-        "Test & evaluation",
-        "Python",
-        "DoD"
-      ],
-      "states": [
-        "COS"
-      ],
-      "profileScore": 97,
-      "professionalMatches": [
-        "Requirements traceability",
-        "Test & evaluation",
-        "Python",
-        "DoD"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
-    },
-    {
-      "title": "Test Engineer",
-      "company": "I2X Technologies",
-      "location": "Colorado Springs, CO",
-      "url": "https://careers-i2xisys.icims.com/jobs/16350/test-engineer/job?in_iframe=1",
-      "about": "Satellite ground-system testing, test plans and integration supporting mission systems.",
-      "experience": [
-        "2 years of relevant experience"
-      ],
-      "requirements": [
-        "Systems test and ground-system integration",
-        "C#, Java or C++",
-        "RHEL/Solaris and Git or ClearCase",
-        "GPS and ground systems knowledge"
-      ],
-      "salary": "$75,000\u201395,000/yr",
-      "clearance": [
-        "TS with SCI eligibility"
-      ],
-      "source": "Employer careers \u00b7 individual posting",
-      "checked": "2026-12-17",
-      "skills": [
-        "Test & evaluation",
-        "Git",
-        "C/C++",
-        "Java / C#"
-      ],
-      "workplace": "",
-      "posted": "",
-      "reviewNote": "Strong test and mission-system overlap; confirm satellite domain and access requirements.",
-      "track": "Systems / Test",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "requiredYears": 2,
-      "score": 93,
-      "profileScore": 93,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Test & evaluation",
-        "Git"
-      ],
-      "professionalMatches": [
-        "Test & evaluation",
-        "Git"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "C/C++",
-        "Java / C#"
-      ],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
-    },
-    {
       "title": "User Interface Automated Test Engineer (26-381)",
       "company": "Trace3",
       "state": "COS",
@@ -911,7 +425,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 93,
       "profileScore": 93,
@@ -1000,60 +514,6 @@
       "growthSkills": [
         "MBSE",
         "Cameo"
-      ],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
-    },
-    {
-      "title": "Systems Engineer Associate",
-      "company": "SAIC",
-      "location": "Colorado Springs, CO",
-      "url": "https://clearedcolorado.com/jobs/systems-engineer-associate-4",
-      "about": "Associate systems engineering supporting legacy systems documentation, requirements and analysis.",
-      "experience": [],
-      "requirements": [
-        "STEM bachelor\u2019s degree",
-        "Requirements analysis and system documentation",
-        "MATLAB / STK and Agile; networking/cloud desired"
-      ],
-      "salary": "$60,001\u2013100,000/yr",
-      "clearance": [
-        "Active Secret"
-      ],
-      "source": "Individual indexed posting \u00b7 verify employer",
-      "checked": "2026-12-17",
-      "skills": [
-        "Requirements traceability",
-        "MATLAB / STK"
-      ],
-      "workplace": "",
-      "posted": "2026-12-01",
-      "reviewNote": "Good transition from defense test and documentation; verify tools and exact experience threshold.",
-      "leadType": "indexed",
-      "track": "Systems / Test",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "requiredYears": null,
-      "score": 82,
-      "profileScore": 82,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Minimum years not extracted; review mandatory qualifications",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Requirements traceability"
-      ],
-      "professionalMatches": [
-        "Requirements traceability"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "MATLAB / STK"
       ],
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
@@ -1350,64 +810,6 @@
       "payReference": null
     },
     {
-      "title": "Systems Engineer",
-      "company": "I2X Technologies",
-      "location": "Colorado Springs, CO",
-      "url": "https://careers-i2xisys.icims.com/jobs/16349/systems-engineer/job?in_iframe=1",
-      "about": "Systems engineering lifecycle support for ground and space mission systems.",
-      "experience": [
-        "2 years of relevant experience"
-      ],
-      "requirements": [
-        "Systems requirements and lifecycle engineering",
-        "DOORS requirements management",
-        "MBSE and Cameo"
-      ],
-      "salary": "$75,000\u201395,000/yr",
-      "clearance": [
-        "TS with SCI eligibility"
-      ],
-      "source": "Employer careers \u00b7 individual posting",
-      "checked": "2026-12-17",
-      "skills": [
-        "Requirements traceability",
-        "MBSE",
-        "DOORS",
-        "Cameo"
-      ],
-      "workplace": "",
-      "posted": "",
-      "reviewNote": "Transition role; DOORS and Cameo are significant gaps to verify before applying.",
-      "track": "Systems / Test",
-      "state": "COS",
-      "states": [
-        "COS"
-      ],
-      "requiredYears": 2,
-      "score": 81,
-      "profileScore": 81,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Requirements traceability"
-      ],
-      "professionalMatches": [
-        "Requirements traceability"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "MBSE",
-        "DOORS",
-        "Cameo"
-      ],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
-    },
-    {
       "title": "Software Engineer (Associate or Experienced)",
       "company": "Boeing",
       "state": "COS",
@@ -1616,7 +1018,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 71,
       "profileScore": 71,
@@ -1765,7 +1167,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 72,
       "profileScore": 72,
@@ -1835,7 +1237,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-14",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 75,
       "profileScore": 75,
@@ -1866,43 +1268,6 @@
       ],
       "pathway": "Adjacent pathway",
       "applicationFocus": "Lead with Windows/Linux, troubleshooting, security configuration and scripting.",
-      "payReference": null
-    },
-    {
-      "title": "Route Setter (Professional)",
-      "company": "\u00dcbergrippen Indoor Climbing Crag",
-      "state": "DEN",
-      "location": "Denver & Castle Rock, CO",
-      "url": "https://climbingbusinessjournal.com/job/route-setter-professional/",
-      "about": "Experienced commercial setting team role split between Denver and Castle Rock.",
-      "track": "Climbing industry",
-      "source": "Climbing Business Journal \u00b7 individual posting",
-      "checked": "2026-12-17",
-      "salary": "$21.75\u2013$24.50/hr",
-      "experience": [
-        "2+ years and about 2,000 commercial setting hours typically required"
-      ],
-      "deadline": "2027-01-12",
-      "requirements": [
-        "Lead climbing 5.13- and bouldering V10",
-        "Work-at-height safety and prior setting",
-        "USAC L1 preferred"
-      ],
-      "requiredYears": 2,
-      "score": 88,
-      "fitBand": "watch",
-      "fitCautions": [],
-      "matchedSkills": [],
-      "states": [
-        "DEN"
-      ],
-      "skills": [],
-      "profileScore": 88,
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Industry watch",
-      "applicationFocus": "",
       "payReference": null
     },
     {
@@ -2024,57 +1389,10 @@
       "source": "Climbing jobs \u00b7 Climbing Business Journal",
       "posted": "2026-12-28",
       "deadline": "2027-01-30",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 2,
       "score": 60,
       "profileScore": 60,
-      "fitBand": "watch",
-      "fitCautions": [],
-      "matchedSkills": [
-        "SOPs"
-      ],
-      "professionalMatches": [
-        "SOPs"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Industry watch",
-      "applicationFocus": "",
-      "payReference": null
-    },
-    {
-      "title": "Customer Service Manager",
-      "company": "Climbing Collective",
-      "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "location": "Longmont, CO, US",
-      "workplace": "",
-      "url": "https://climbingbusinessjournal.com/job/customer-service-manager/",
-      "track": "Climbing industry",
-      "about": "The Customer Service Manager will oversee all front desk operations, ensuring that every visitor receives outstanding customer service. This role involves managing front desk staff, handling member inquiries, and maintaining a positive and organized front desk environment. The ideal candidate will be personable, detail-oriented, and passionate about climbing and community engagement. Key Responsibilities: Operational Management: Assist in managing day-to-day operations of the climbing gym, ensuring a clean, safe, and welcoming environment for all members and guests. Setting up and managing the monthly front desk schedule Develop and/or implem",
-      "salary": "",
-      "clearance": [],
-      "experience": [],
-      "preferredExperience": [],
-      "requirements": [
-        "Promote gym programs, services classes, retail products, engagements and events to enhance member experience and involvement in the community.",
-        "Train front desk staff on operations and day to day tasks required to be exceptional at their role.",
-        "Qualifications:",
-        "Previous experience in a customer service or management role, preferably in a fitness or recreational environment.",
-        "How to Apply: Interested candidates should submit a resume and a cover letter detailing their relevant experience and enthusiasm for the climbing community to bryan@climbingcollective.co with the subject line \u201cFront Desk Manager Application.\u201d"
-      ],
-      "skills": [
-        "SOPs"
-      ],
-      "source": "Climbing jobs \u00b7 Climbing Business Journal",
-      "posted": "2026-12-08",
-      "deadline": "2027-02-06",
-      "checked": "2026-12-17",
-      "requiredYears": null,
-      "score": 55,
-      "profileScore": 55,
       "fitBand": "watch",
       "fitCautions": [],
       "matchedSkills": [
@@ -2124,7 +1442,7 @@
       "source": "Climbing jobs \u00b7 Climbing Business Journal",
       "posted": "2026-12-21",
       "deadline": "2027-01-12",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 2,
       "score": 80,
       "profileScore": 80,
@@ -2305,7 +1623,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 90,
       "profileScore": 90,
@@ -2328,157 +1646,6 @@
       "growthSkills": [
         "Incident response"
       ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
-    },
-    {
-      "title": "Cyber PKI/Post Quantum Cryptography Analyst",
-      "company": "Deloitte",
-      "state": "DEN",
-      "location": "Chicago, IL \u00b7 Seattle, WA \u00b7 Denver, CO (multiple offices)",
-      "url": "https://rolesweep.com/jobs/c337943eac7c54d63940acb31acbff82-cyber-pki-post-quantum-cryptography-analyst",
-      "about": "Support cryptography inventory, migration planning, certificate management and technical assessment reports. Relocation or local commute required; travel is 25\u201350%.",
-      "track": "Cybersecurity / InfoSec",
-      "source": "RoleSweep \u00b7 public indexed listing; open employer application",
-      "checked": "2026-12-17",
-      "states": [
-        "DEN",
-        "WA",
-        "IL"
-      ],
-      "leadType": "indexed",
-      "workplace": "On-site",
-      "salary": "$68,000 \u2013 $133,900",
-      "experience": [
-        "0\u20132+ years cybersecurity experience"
-      ],
-      "requiredYears": 0,
-      "skills": [
-        "Security+",
-        "NIST",
-        "Python",
-        "Git",
-        "Linux",
-        "PowerShell"
-      ],
-      "deadline": "2027-05-31",
-      "requirements": [
-        "Relevant STEM bachelor\u2019s degree",
-        "Cybersecurity or encryption fundamentals",
-        "Commutable to assigned office, substantial travel"
-      ],
-      "reviewNote": "Promising PKI / cyber learning opportunity; original application availability must be checked.",
-      "score": 92,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Specialist cybersecurity skills may exceed current experience; verify hands-on requirements"
-      ],
-      "matchedSkills": [
-        "Security+",
-        "NIST",
-        "Python",
-        "Git",
-        "Linux",
-        "PowerShell"
-      ],
-      "profileScore": 92,
-      "professionalMatches": [
-        "Security+",
-        "NIST",
-        "Python",
-        "Git",
-        "Linux",
-        "PowerShell"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
-    },
-    {
-      "title": "Security Analyst, Information Systems",
-      "company": "National Jewish Health",
-      "location": "Denver, CO",
-      "url": "https://www.indeed.com/viewjob?jk=46fd4e9fe68d20d2",
-      "about": "Security audits, policies, training, access controls and healthcare security compliance.",
-      "experience": [
-        "Minimum 3 years recent related experience"
-      ],
-      "requirements": [
-        "Bachelor\u2019s in CS, information systems or related field",
-        "Security audit and risk mitigation",
-        "DLP, firewalls, identity and systems logs",
-        "CISSP preferred"
-      ],
-      "salary": "$77,573\u2013102,590/yr",
-      "clearance": [],
-      "workplace": "",
-      "source": "Individual indexed posting \u00b7 verify employer",
-      "checked": "2026-12-17",
-      "preferredExperience": [],
-      "reviewNote": "Three-year minimum; confirm related defense security work counts and assess healthcare-specific systems.",
-      "leadType": "indexed",
-      "track": "Cybersecurity / InfoSec",
-      "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "requiredYears": 3,
-      "skills": [],
-      "score": 81,
-      "profileScore": 81,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm three-year minimum and which related experience counts"
-      ],
-      "matchedSkills": [],
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
-    },
-    {
-      "title": "Application Security Analyst - ISO",
-      "company": "Data Theorem",
-      "location": "Denver, CO",
-      "url": "https://www.indeed.com/viewjob?jk=5e8e502984509c3a",
-      "about": "Assist customer application security programs, investigate security issues, and develop analysis skills with guidance.",
-      "experience": [],
-      "requirements": [
-        "Application security and analysis",
-        "Customer-facing communication",
-        "Assess API, mobile and cloud security findings"
-      ],
-      "salary": "$60,000\u201380,000/yr",
-      "clearance": [],
-      "workplace": "On-site",
-      "source": "Individual indexed posting \u00b7 verify employer",
-      "checked": "2026-12-17",
-      "preferredExperience": [],
-      "reviewNote": "An entry-oriented security transition; confirm mandatory application security tools and experience.",
-      "leadType": "indexed",
-      "track": "Cybersecurity / InfoSec",
-      "state": "DEN",
-      "states": [
-        "DEN"
-      ],
-      "requiredYears": null,
-      "skills": [],
-      "score": 68,
-      "profileScore": 68,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Minimum years not extracted; review mandatory qualifications",
-        "Specialist cybersecurity skills may exceed current experience; verify hands-on requirements"
-      ],
-      "matchedSkills": [],
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [],
       "pathway": "Direct experience",
       "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
       "payReference": null
@@ -2586,7 +1753,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 82,
       "profileScore": 82,
@@ -2647,7 +1814,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-08",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 2,
       "score": 91,
       "profileScore": 91,
@@ -2716,7 +1883,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 1,
       "score": 87,
       "profileScore": 87,
@@ -2782,7 +1949,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-10-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 85,
       "profileScore": 85,
@@ -2853,7 +2020,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-10-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 75,
       "profileScore": 75,
@@ -2968,7 +2135,7 @@
       ],
       "location": "Littleton, CO",
       "workplace": "",
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7984938003",
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8238774003",
       "track": "Software / Front-end",
       "about": "ABOUT ROCKET LAB Rocket Lab is the end-to-end space company building rockets, spacecraft, and critical subsystems that keep the world connected, protected, expand humanity\u2019s reach to the Moon, Mars, and beyond. We move fast, build real hardware for meaningful missions, and make the impossible routine. Come shape the future with us. SPACE SYSTEMS At Rocket Lab, we\u2019re not just launching rockets \u2014 we're building the future of space. Our Space Systems team builds everything from complete spacecraft, precision payloads to the components and subsystems that allow them to thrive in space, like solar panels, flight software, star trackers, optical sy",
       "salary": "",
@@ -3004,7 +2171,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-29",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 2,
       "score": 82,
       "profileScore": 82,
@@ -3040,8 +2207,7 @@
         "range": "$82k\u2013105k/yr",
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      },
-      "newSince": "2026-12-31"
+      }
     },
     {
       "title": "Software Engineer, C++",
@@ -3088,7 +2254,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 2,
       "score": 82,
       "profileScore": 82,
@@ -3164,7 +2330,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 80,
       "profileScore": 80,
@@ -3235,7 +2401,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 80,
       "profileScore": 80,
@@ -3316,7 +2482,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-10-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 2,
       "score": 86,
       "profileScore": 86,
@@ -3387,7 +2553,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 70,
       "profileScore": 70,
@@ -3453,7 +2619,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-10",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 1,
       "score": 66,
       "profileScore": 66,
@@ -3480,156 +2646,6 @@
       ],
       "pathway": "Development transition",
       "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
-      "payReference": null
-    },
-    {
-      "title": "Part-time Routesetter",
-      "company": "Seattle Bouldering Project",
-      "state": "WA",
-      "location": "Seattle, WA",
-      "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4692858",
-      "salary": "$25\u2013$32/hour",
-      "about": "Commercial routesetting role; posting asks for two or more years setting, three or more years climbing and V6 proficiency.",
-      "clearance": [],
-      "experience": [
-        "2+ years setting"
-      ],
-      "skills": [
-        "Routesetting"
-      ],
-      "score": 88,
-      "verified": "2026-12-17",
-      "track": "Climbing industry",
-      "source": "Employer careers page",
-      "requiredYears": 2,
-      "fitBand": "watch",
-      "fitCautions": [],
-      "matchedSkills": [],
-      "states": [
-        "WA"
-      ],
-      "profileScore": 88,
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [
-        "Routesetting"
-      ],
-      "pathway": "Industry watch",
-      "applicationFocus": "",
-      "payReference": null
-    },
-    {
-      "title": "Product Data Configuration Management Specialist \u2013 Engineering",
-      "company": "Boeing",
-      "state": "WA",
-      "location": "Tukwila, WA \u00b7 On-site",
-      "url": "https://jobs.boeing.com/en/job/tukwila/product-data-configuration-management-specialist-engineering/185/104487687200",
-      "about": "Maintain engineering system baselines, change histories, and traceable program documentation for the P-8 program.",
-      "experience": [
-        "Level 2: educational qualification and 1+ year related experience"
-      ],
-      "skills": [
-        "CDRLs",
-        "Requirements traceability",
-        "Technical writing",
-        "DoD",
-        "Configuration management"
-      ],
-      "verified": "2026-12-17",
-      "source": "Employer careers page",
-      "salary": "",
-      "clearance": [
-        "Ability to obtain US security clearance after starting"
-      ],
-      "track": "Technical documentation",
-      "requiredYears": 1,
-      "workplace": "On-site",
-      "posted": "2026-12-11",
-      "companyAbout": "Aerospace and defense manufacturer.",
-      "requirements": [
-        "Relevant education or equivalent experience",
-        "Preferred: configuration or data management, CM tools, project coordination and written communication"
-      ],
-      "reviewNote": "A bridge from documentation and traceability into systems engineering; confirm education equivalency and exact level.",
-      "score": 96,
-      "fitBand": "recommended",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "CDRLs",
-        "Requirements traceability",
-        "Technical writing",
-        "DoD",
-        "Configuration management"
-      ],
-      "states": [
-        "WA"
-      ],
-      "profileScore": 103,
-      "professionalMatches": [
-        "CDRLs",
-        "Requirements traceability",
-        "Technical writing",
-        "DoD",
-        "Configuration management"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with technical documentation, procedural guides, CDRLs, requirements traceability and stakeholder review.",
-      "payReference": {
-        "occupation": "Technical Writers",
-        "range": "$57k\u201371k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/27-3042.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
-      "title": "Cyber Cloud DevSecOps Analyst / Security Engineer I",
-      "company": "Deloitte",
-      "state": "WA",
-      "location": "Seattle, WA",
-      "url": "https://www.indeed.com/viewjob?jk=c3bbd27278065efa",
-      "about": "Entry-level analyst position supporting secure software delivery, research, documented controls and evidence collection.",
-      "track": "Cybersecurity / InfoSec",
-      "source": "Indeed \u00b7 indexed posting",
-      "checked": "2026-12-17",
-      "leadType": "indexed",
-      "salary": "$68,000 \u2013 $133,900",
-      "skills": [
-        "Technical writing",
-        "Cyber risk",
-        "Cloud",
-        "Git"
-      ],
-      "reviewNote": "Confirm the requirements and active employer application; the indexed page predates today.",
-      "requiredYears": null,
-      "score": 96,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Minimum years not extracted; review mandatory qualifications"
-      ],
-      "matchedSkills": [
-        "Technical writing",
-        "Cyber risk",
-        "Git"
-      ],
-      "states": [
-        "WA"
-      ],
-      "profileScore": 97,
-      "professionalMatches": [
-        "Technical writing",
-        "Cyber risk",
-        "Git"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "Cloud"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
       "payReference": null
     },
     {
@@ -3665,7 +2681,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2025-02-27",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 80,
       "profileScore": 80,
@@ -3694,63 +2710,6 @@
       ],
       "pathway": "Direct experience",
       "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
-    },
-    {
-      "title": "P-8 Mission Systems Integration and Test Engineer (Associate level)",
-      "company": "Boeing",
-      "state": "WA",
-      "location": "Tukwila, WA \u00b7 On-site",
-      "url": "https://jobs.boeing.com/en/job/tukwila/p8-mission-systems-production-support-integration-and-test-engineer-associate-experienced-or-senior/185/104366587760",
-      "about": "Support aircraft mission-computing hardware and software integration, troubleshooting and production acceptance testing.",
-      "experience": [
-        "Associate level: 2+ years relevant experience"
-      ],
-      "skills": [
-        "Test & evaluation",
-        "Linux",
-        "DoD"
-      ],
-      "verified": "2026-12-17",
-      "source": "Employer careers page",
-      "salary": "",
-      "clearance": [
-        "Ability to obtain US security clearance"
-      ],
-      "requiredYears": 2,
-      "workplace": "On-site",
-      "posted": "2026-12-08",
-      "companyAbout": "Aerospace and defense manufacturer.",
-      "requirements": [
-        "Relevant STEM bachelor\u2019s degree including Computer Science",
-        "2+ years related experience for associate level",
-        "Preferred: electronics, RF test, and lab instrumentation experience"
-      ],
-      "reviewNote": "Apply at associate level only; hardware/RF experience is a gap to review.",
-      "track": "Systems / Test",
-      "score": 96,
-      "fitBand": "recommended",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "Test & evaluation",
-        "Linux",
-        "DoD"
-      ],
-      "states": [
-        "WA"
-      ],
-      "profileScore": 103,
-      "professionalMatches": [
-        "Test & evaluation",
-        "Linux",
-        "DoD"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
       "payReference": null
     },
     {
@@ -3845,7 +2804,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2026-10-20",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 84,
       "profileScore": 84,
@@ -3861,56 +2820,6 @@
       ],
       "projectMatches": [],
       "growthSkills": [],
-      "pathway": "Systems transition",
-      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
-      "payReference": null
-    },
-    {
-      "title": "Systems Engineer",
-      "company": "Leidos",
-      "state": "WA",
-      "location": "Keyport",
-      "url": "https://careers.leidos.com/jobs/18273219-systems-engineer",
-      "salary": "$87,100 to $157,450",
-      "about": "NUWC Keyport secure hardware and software integration.",
-      "clearance": [
-        "Active TS with SCI eligibility or TS/SCI"
-      ],
-      "experience": [
-        "Bachelor\u2019s + 4 years relevant experience",
-        "3 years hardware/software integration",
-        "2 years cloud deployment"
-      ],
-      "skills": [
-        "Security+",
-        "AWS"
-      ],
-      "score": 75,
-      "verified": "2026-12-17",
-      "requiredYears": 4,
-      "source": "Employer careers page",
-      "workplace": "On-site",
-      "track": "Systems / Test",
-      "fitBand": "stretch",
-      "fitCautions": [
-        "4+ years of relevant experience",
-        "Confirm clearance, access and eligibility with the employer",
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Security+"
-      ],
-      "states": [
-        "WA"
-      ],
-      "profileScore": 75,
-      "professionalMatches": [
-        "Security+"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "AWS"
-      ],
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
       "payReference": null
@@ -3958,7 +2867,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2026-10-29",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 81,
       "profileScore": 81,
@@ -4024,7 +2933,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2026-08-25",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 83,
       "profileScore": 83,
@@ -4090,7 +2999,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 80,
       "profileScore": 80,
@@ -4261,7 +3170,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2026-10-28",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 73,
       "profileScore": 73,
@@ -4324,7 +3233,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 70,
       "profileScore": 70,
@@ -4430,49 +3339,6 @@
       "payReference": null
     },
     {
-      "title": "Technical Product Documentation Specialist",
-      "company": "CCC Intelligent Solutions",
-      "state": "IL",
-      "location": "Chicago, IL or New York, NY",
-      "url": "https://notify.careers/postings/54f3421c-e6f9-479c-be37-62922885cf5e",
-      "about": "Documentation for product releases, change tracking, standards, templates and structured product knowledge.",
-      "track": "Technical documentation",
-      "source": "Notify Careers \u00b7 indexed listing",
-      "checked": "2026-12-17",
-      "leadType": "indexed",
-      "workplace": "Hybrid",
-      "salary": "$62,623.97 \u2013 $85,000",
-      "posted": "2026-11-30",
-      "skills": [
-        "Technical writing",
-        "SOPs"
-      ],
-      "reviewNote": "Indexed as mid-level or senior; review required experience and employer application.",
-      "requiredYears": null,
-      "score": 88,
-      "fitBand": "verify",
-      "fitCautions": [
-        "Minimum years not extracted; review mandatory qualifications"
-      ],
-      "matchedSkills": [
-        "Technical writing",
-        "SOPs"
-      ],
-      "states": [
-        "IL"
-      ],
-      "profileScore": 88,
-      "professionalMatches": [
-        "Technical writing",
-        "SOPs"
-      ],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with technical documentation, procedural guides, CDRLs, requirements traceability and stakeholder review.",
-      "payReference": null
-    },
-    {
       "title": "Information Systems Security Officer (ISSO)",
       "company": "Contact Government Services",
       "state": "IL",
@@ -4513,7 +3379,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 96,
       "profileScore": 105,
@@ -4626,51 +3492,6 @@
       "payReference": null
     },
     {
-      "title": "Cyber Defense Analyst",
-      "company": "Motorola Solutions",
-      "state": "IL",
-      "location": "Chicago, IL \u00b7 Hybrid",
-      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565",
-      "salary": "$106,808\u2013$131,800",
-      "about": "Cyber defense role. Listed qualifications include a bachelor\u2019s degree plus 36 months of experience, or a master\u2019s degree plus 12 months. Verify posting availability and full requirements.",
-      "clearance": [],
-      "experience": [
-        "3 years with bachelor\u2019s"
-      ],
-      "skills": [
-        "Cybersecurity"
-      ],
-      "score": 81,
-      "verified": "2026-12-17",
-      "leadType": "indexed",
-      "track": "Cybersecurity / InfoSec",
-      "source": "Employer careers \u00b7 Workday (indexed)",
-      "requiredYears": 3,
-      "companyAbout": "Public safety and critical communications technology.",
-      "requirements": [
-        "Bachelor\u2019s + 36 months of experience or master\u2019s + 12 months",
-        "Enterprise network defense and monitoring"
-      ],
-      "reviewNote": "Verify how relevant cyber and internship experience are counted; this is near the 3-year boundary.",
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm three-year minimum and which related experience counts"
-      ],
-      "matchedSkills": [],
-      "states": [
-        "IL"
-      ],
-      "profileScore": 81,
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [
-        "Cybersecurity"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
-    },
-    {
       "title": "Forward Deployed Software Engineer",
       "company": "Palantir",
       "state": "IL",
@@ -4703,7 +3524,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 1,
       "score": 76,
       "profileScore": 76,
@@ -4724,63 +3545,6 @@
       "growthSkills": [
         "C/C++",
         "Java / C#"
-      ],
-      "pathway": "Development transition",
-      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
-      "payReference": {
-        "occupation": "Software Developers",
-        "range": "$82k\u2013105k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
-      "title": "Entry-level Software Engineer",
-      "company": "Motorola Solutions",
-      "state": "IL",
-      "location": "Chicago metro / Schaumburg, IL",
-      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Entry-level-software-engineer_R70668",
-      "salary": "",
-      "about": "Entry-level telecommunications software engineering, integration and testing. Verify the listed work location and qualifications.",
-      "clearance": [],
-      "experience": [],
-      "skills": [
-        "C/C++",
-        "Linux",
-        "Test & evaluation"
-      ],
-      "score": 80,
-      "verified": "2026-12-17",
-      "leadType": "indexed",
-      "track": "Software / Front-end",
-      "source": "Employer careers \u00b7 Workday (indexed)",
-      "requiredYears": 0,
-      "companyAbout": "Public safety and critical communications technology.",
-      "requirements": [
-        "Early-career telecommunications software development and unit testing",
-        "C/C++ and embedded software; on-premise Linux/virtualization",
-        "Check full degree and eligibility requirements"
-      ],
-      "reviewNote": "Entry-level development pathway; embedded C/C++ rather than front-end.",
-      "fitBand": "verify",
-      "fitCautions": [
-        "Confirm required versus preferred new tools"
-      ],
-      "matchedSkills": [
-        "Linux",
-        "Test & evaluation"
-      ],
-      "states": [
-        "IL"
-      ],
-      "profileScore": 80,
-      "professionalMatches": [
-        "Linux",
-        "Test & evaluation"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "C/C++"
       ],
       "pathway": "Development transition",
       "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
@@ -4818,7 +3582,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 77,
       "profileScore": 77,
@@ -4952,7 +3716,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 3,
       "score": 69,
       "profileScore": 69,
@@ -4976,52 +3740,6 @@
       "growthSkills": [],
       "pathway": "Adjacent pathway",
       "applicationFocus": "Lead with Windows/Linux, troubleshooting, security configuration and scripting.",
-      "payReference": null
-    },
-    {
-      "title": "Head Routesetter",
-      "company": "Session Climbing",
-      "state": "REMOTE",
-      "states": [
-        "REMOTE"
-      ],
-      "location": "United States \u00b7 remote",
-      "workplace": "Remote",
-      "url": "https://climbingbusinessjournal.com/job/head-routesetter-18/",
-      "track": "Climbing industry",
-      "about": "Summary: The Head Routesetter is responsible for the development, implementation, and continuous improvement of Session Climbing's routesetting program. This position oversees the planning, scheduling, and execution of bouldering and roped routes while ensuring climbing experiences are safe, engaging, inclusive, and aligned with Session Climbing's standards and organizational goals. The Head Routesetter provides leadership for the routesetting program by supervising the routesetting team, maintaining quality and consistency across all climbing terrain, developing staff, and fostering a culture of creativity, collaboration, and continuous impr",
-      "salary": "",
-      "clearance": [],
-      "experience": [],
-      "preferredExperience": [],
-      "requirements": [
-        "The Head Routesetter provides leadership for the routesetting program by supervising the routesetting team, maintaining quality and consistency across all climbing terrain, developing staff, and fostering a culture of creativity, collaboration, and continuous improvement. This po",
-        "Lead the development, implementation, and continuous improvement of Session Climbing's routesetting program, including routesetting standards, scheduling, quality, and overall member experience.",
-        "Develop and foster a routesetting culture that emphasizes creativity, inclusivity, collaboration, consistency, and an exceptional climbing experience for members and guests.",
-        "Research and implement industry trends, innovations, and best practices to continually improve routesetting quality, safety, and participant experience.",
-        "Education and/or Experience:",
-        "High school diploma or equivalent required.",
-        "Minimum of three (3) years of indoor climbing routesetting experience required.",
-        "Experience leading, training, and supervising a routesetting team preferred.",
-        "Experience planning and managing routesetting programs, competitions, or climbing events preferred.",
-        "Required Skills and Abilities:"
-      ],
-      "skills": [],
-      "source": "Climbing jobs \u00b7 Climbing Business Journal",
-      "posted": "2026-11-20",
-      "deadline": "2026-12-31",
-      "checked": "2026-12-31",
-      "requiredYears": null,
-      "score": 83,
-      "profileScore": 83,
-      "fitBand": "watch",
-      "fitCautions": [],
-      "matchedSkills": [],
-      "professionalMatches": [],
-      "projectMatches": [],
-      "growthSkills": [],
-      "pathway": "Industry watch",
-      "applicationFocus": "",
       "payReference": null
     },
     {
@@ -5051,7 +3769,7 @@
       "source": "Climbing jobs \u00b7 Climbing Business Journal",
       "posted": "2026-12-30",
       "deadline": "2027-01-18",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 1,
       "score": 75,
       "profileScore": 75,
@@ -5089,7 +3807,7 @@
       "source": "Climbing jobs \u00b7 Climbing Business Journal",
       "posted": "2026-12-09",
       "deadline": "2027-01-05",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 60,
       "profileScore": 60,
@@ -5102,63 +3820,6 @@
       "pathway": "Industry watch",
       "applicationFocus": "",
       "payReference": null
-    },
-    {
-      "title": "Associate Instructional Designer and Technical Writer",
-      "company": "Teaching Strategies",
-      "state": "REMOTE",
-      "location": "United States \u00b7 Fully remote",
-      "url": "https://teaching-strategies.pinpointhq.com/en/postings/13d9a498-c385-4b05-aa80-0d51b608d452",
-      "about": "Create user help, walkthroughs and instructional resources for educational software; improve the product support portal.",
-      "experience": [
-        "1\u20133 years relevant experience; substantial projects may count"
-      ],
-      "skills": [
-        "Technical writing",
-        "SOPs",
-        "HTML/CSS"
-      ],
-      "verified": "2026-12-17",
-      "source": "Employer careers \u00b7 Pinpoint; requirements cross-checked against indexed listing",
-      "salary": "",
-      "clearance": [],
-      "requiredYears": 1,
-      "workplace": "Fully remote",
-      "companyAbout": "Education software and digital learning products.",
-      "requirements": [
-        "Technical writing or customer education experience",
-        "Writing samples; help-center or content-management familiarity",
-        "Basic instructional design and screen-recording skills"
-      ],
-      "reviewNote": "Relevant writing and web-project experience; instructional design and product analytics are growth areas.",
-      "track": "Technical documentation",
-      "score": 96,
-      "fitBand": "recommended",
-      "fitCautions": [],
-      "matchedSkills": [
-        "Technical writing",
-        "SOPs"
-      ],
-      "states": [
-        "REMOTE"
-      ],
-      "profileScore": 104,
-      "professionalMatches": [
-        "Technical writing",
-        "SOPs"
-      ],
-      "projectMatches": [
-        "HTML/CSS"
-      ],
-      "growthSkills": [],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with technical documentation, procedural guides, CDRLs, requirements traceability and stakeholder review.",
-      "payReference": {
-        "occupation": "Technical Writers",
-        "range": "$57k\u201371k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/27-3042.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
     },
     {
       "title": "Technical Author (multiple roles and seniority levels)",
@@ -5191,7 +3852,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 91,
       "profileScore": 91,
@@ -5257,7 +3918,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 91,
       "profileScore": 91,
@@ -5287,79 +3948,6 @@
         "url": "https://www.mynextmove.org/profile/wages/27-3042.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
       }
-    },
-    {
-      "title": "Cybersecurity Analyst",
-      "company": "Amentum",
-      "state": "REMOTE",
-      "location": "United States \u00b7 Fully remote",
-      "url": "https://www.amentumcareers.com/jobs/cybersecurity-analyst-remote-united-states-eedeb109-defc-4d56-bad5-7719d91645ce",
-      "about": "Incident-management and enterprise security operations role involving investigation, detection improvements, documentation and automation.",
-      "experience": [
-        "Bachelor\u2019s + typically 2\u20133 years relevant experience"
-      ],
-      "skills": [
-        "Security+",
-        "Python",
-        "PowerShell",
-        "Linux",
-        "Windows",
-        "NIST",
-        "SIEM",
-        "Cloud",
-        "Incident response"
-      ],
-      "verified": "2026-12-17",
-      "source": "Employer careers page",
-      "salary": "$68,000\u2013$80,000",
-      "clearance": [
-        "None required"
-      ],
-      "requiredYears": 2,
-      "workplace": "Fully remote",
-      "posted": "2026-12-16",
-      "companyAbout": "Government, defense and engineering services contractor.",
-      "requirements": [
-        "Security+ or equivalent",
-        "KQL threat hunting, Azure/M365, incident response and SIEM management",
-        "US citizenship; up to 10% travel"
-      ],
-      "reviewNote": "Good certification/automation overlap; KQL, incident response and SIEM depth are potential gaps.",
-      "track": "Cybersecurity / InfoSec",
-      "score": 96,
-      "fitBand": "recommended",
-      "fitCautions": [
-        "Confirm clearance, access and eligibility with the employer"
-      ],
-      "matchedSkills": [
-        "Security+",
-        "Python",
-        "PowerShell",
-        "Linux",
-        "Windows",
-        "NIST"
-      ],
-      "states": [
-        "REMOTE"
-      ],
-      "profileScore": 105,
-      "professionalMatches": [
-        "Security+",
-        "Python",
-        "PowerShell",
-        "Linux",
-        "Windows",
-        "NIST"
-      ],
-      "projectMatches": [],
-      "growthSkills": [
-        "SIEM",
-        "Cloud",
-        "Incident response"
-      ],
-      "pathway": "Direct experience",
-      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
-      "payReference": null
     },
     {
       "title": "Information Security Compliance Coordinator",
@@ -5394,7 +3982,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 1,
       "score": 90,
       "profileScore": 90,
@@ -5451,7 +4039,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 96,
       "profileScore": 105,
@@ -5523,7 +4111,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 96,
       "profileScore": 96,
@@ -5596,7 +4184,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-22",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 3,
       "score": 90,
       "profileScore": 90,
@@ -5663,7 +4251,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-11",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 2,
       "score": 81,
       "profileScore": 81,
@@ -5719,7 +4307,7 @@
       "source": "Employer careers \u00b7 Ashby",
       "posted": "2025-10-06",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 68,
       "profileScore": 68,
@@ -5776,7 +4364,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 3,
       "score": 94,
       "profileScore": 94,
@@ -5843,7 +4431,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 83,
       "profileScore": 83,
@@ -5921,7 +4509,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 3,
       "score": 80,
       "profileScore": 80,
@@ -5987,7 +4575,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 78,
       "profileScore": 78,
@@ -6123,68 +4711,6 @@
       "newSince": "2026-12-30"
     },
     {
-      "title": "Junior Software Engineer",
-      "company": "CSC Generation / One Kings Lane",
-      "location": "Remote \u00b7 United States or Canada",
-      "workplace": "Remote",
-      "url": "https://jobs.lever.co/cscgeneration-2/61ba3ce6-b92b-45b4-932d-0c66e5e19185",
-      "about": "Build user-facing storefront features in React and TypeScript, with Node services, small pull requests, code review and progressively greater ownership.",
-      "experience": [
-        "0\u20133 years professional work, or coursework, internships, personal projects or bootcamp"
-      ],
-      "requirements": [
-        "React and component-based UI",
-        "JavaScript or TypeScript; personal projects accepted",
-        "HTML/CSS and responsive layouts",
-        "Node, HTTP and REST API exposure",
-        "Basic testing and debugging"
-      ],
-      "skills": [
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "HTML/CSS",
-        "Git",
-        "Test & evaluation"
-      ],
-      "source": "Employer careers \u00b7 Lever",
-      "checked": "2026-12-17",
-      "reviewNote": "A strong development-transition lead: explicitly accepts personal projects in lieu of professional experience. Verify US residency and interview travel requirements.",
-      "track": "Software / Front-end",
-      "state": "REMOTE",
-      "states": [
-        "REMOTE"
-      ],
-      "requiredYears": 0,
-      "score": 96,
-      "profileScore": 102,
-      "fitBand": "recommended",
-      "fitCautions": [],
-      "matchedSkills": [
-        "Git",
-        "Test & evaluation"
-      ],
-      "professionalMatches": [
-        "Git",
-        "Test & evaluation"
-      ],
-      "projectMatches": [
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "HTML/CSS"
-      ],
-      "growthSkills": [],
-      "pathway": "Development transition",
-      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
-      "payReference": {
-        "occupation": "Software Developers",
-        "range": "$82k\u2013105k/yr",
-        "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
-        "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
-    },
-    {
       "title": "Web Developer",
       "company": "Canonical",
       "state": "REMOTE",
@@ -6224,7 +4750,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-15",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 92,
       "profileScore": 92,
@@ -6300,7 +4826,7 @@
       "source": "Employer careers \u00b7 Lever",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 79,
       "profileScore": 79,
@@ -6379,7 +4905,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 79,
       "profileScore": 79,
@@ -6450,7 +4976,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 77,
       "profileScore": 77,
@@ -6516,7 +5042,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-18",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": null,
       "score": 70,
       "profileScore": 70,
@@ -6587,7 +5113,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-08-05",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 2,
       "score": 66,
       "profileScore": 66,
@@ -6656,7 +5182,7 @@
       "source": "Employer careers \u00b7 Greenhouse",
       "posted": "2026-12-21",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "requiredYears": 1,
       "score": 75,
       "profileScore": 75,
@@ -6688,7 +5214,7 @@
   ],
   "discoveryHistory": {
     "cityrock|climbcityrock.com/about-us": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "saic|jobs.saic.com/jobs/18563338-configuration-analyst": {
@@ -6708,15 +5234,15 @@
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/c4594ce4-fe1c-44ab-b39f-768125af3b3c": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4735774006": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4735765006": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "systemssecurityengineeringgroup|www.indeed.com/viewjob?jk=6dc1414e51332f18": {
@@ -6728,7 +5254,7 @@
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4688933006": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "boeing|jobs.boeing.com/job/colorado-springs/associate-systems-engineer/185/92218285584": {
@@ -6740,11 +5266,11 @@
       "newSince": ""
     },
     "trace3|greenhouse:8304291": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "l3harris|jobs.l3harris.com/job/Colorado-Springs-Associate%2C-Systems-Engineering-%28Colorado-Springs%2C-CO%29-CO-80916/1380241100": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "i2xtechnologies|careers-i2xisys.icims.com/jobs/16349/systems-engineer/job?in_iframe=1": {
@@ -6756,43 +5282,43 @@
       "newSince": ""
     },
     "leidos|leidos.wd5.myworkdayjobs.com/External/job/Colorado-Springs-CO/Voice-and-Hardware-Systems-Engineer---TS-SCI-with-Poly_R-00193132": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "gdit|gdit.wd5.myworkdayjobs.com/External_Career_Site/job/USA-MD-Annapolis-Junction/Infoblox-Systems-Engineer---TS-SCI-with-Polygraph_RQ234412-1": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "kbr|kbr.wd5.myworkdayjobs.com/KBR_Careers/job/Colorado-Springs-Colorado/Spacecraft-and-Ground-Systems-Integrations-Engineer_R2125738": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "parsons|parsons.wd5.myworkdayjobs.com/Search/job/US---CO-Colorado-Springs/Systems-Engineer_R189677": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "boeing|boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Colorado-Springs-CO/Software-Engineer--Associate-or-Experienced-_JR2026523054-1": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "parsons|parsons.wd5.myworkdayjobs.com/Search/job/US---CO-Colorado-Springs/Software-Engineer--Junior---TS-SCI_R189570": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "anduril|greenhouse:5162263007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4736930006": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "accenturefederalservices|greenhouse:4688930006": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "trace3|greenhouse:8155504": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "g1climbingfitness|climbingbusinessjournal.com/job/route-setter-15": {
@@ -6804,23 +5330,23 @@
       "newSince": ""
     },
     "movementgyms|climbingbusinessjournal.com/job/competition-team-coach-movement-englewood": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "thespot|climbingbusinessjournal.com/job/speed-team-coach": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "thespot|climbingbusinessjournal.com/job/team-coach-3": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "thespot|climbingbusinessjournal.com/job/youth-programs-supervisor": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "eldoradoclimbing|climbingbusinessjournal.com/job/project-manager": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "climbingcollective|climbingbusinessjournal.com/job/customer-service-manager": {
@@ -6828,11 +5354,11 @@
       "newSince": ""
     },
     "sierraspace|sierraspace.wd1.myworkdayjobs.com/Sierra_Space_External_Career_Site/job/Louisville-CO/Cybersecurity-Engineer-II--Clearance-Required-_R26179-2": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5322304007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "deloitte|rolesweep.com/jobs/c337943eac7c54d63940acb31acbff82-cyber-pki-post-quantum-cryptography-analyst": {
@@ -6848,35 +5374,35 @@
       "newSince": ""
     },
     "trueanomaly|greenhouse:5036658007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5144935007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "anduril|greenhouse:5262340007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "grvty|greenhouse:4540683009": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "grvty|greenhouse:4401868009": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "grvty|greenhouse:4401877009": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "northropgrumman|ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Colorado-Boulder/Algorithms-Software-Engineer---Level-2-or-3----AHT-_R10255362": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "rocketlab|greenhouse:8238774003": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "anduril|greenhouse:5335070007": {
@@ -6884,23 +5410,23 @@
       "newSince": ""
     },
     "trueanomaly|greenhouse:5221555007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/c34b424e-caf2-455a-b104-ae1096ccca29": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5271710007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5252967007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "grvty|greenhouse:4401839009": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "seattleboulderingproject|recruiting.paylocity.com/Recruiting/Jobs/Details/4692858": {
@@ -6916,7 +5442,7 @@
       "newSince": ""
     },
     "openai|jobs.ashbyhq.com/openai/1e110226-448a-4c0b-b0e4-d0f5df579fbf": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "boeing|jobs.boeing.com/en/job/tukwila/p8-mission-systems-production-support-integration-and-test-engineer-associate-experienced-or-senior/185/104366587760": {
@@ -6924,11 +5450,11 @@
       "newSince": ""
     },
     "shieldai|jobs.ashbyhq.com/shield/18739cc7-0b88-462b-baf4-6f282aecccae": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "shieldai|jobs.ashbyhq.com/shield/a8dc283d-389c-47b8-845b-32aef162fbfb": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "leidos|careers.leidos.com/jobs/18273219-systems-engineer": {
@@ -6936,27 +5462,27 @@
       "newSince": ""
     },
     "shieldai|jobs.ashbyhq.com/shield/f4f24ca8-3345-4078-bdfb-f4da4dbd30cc": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "northropgrumman|ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Florida-Orlando/Software-Engineer_R10262581-1": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "shieldai|jobs.ashbyhq.com/shield/fe8d16f9-53a0-49f9-9014-73f0c93253e4": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/a2e9ab0f-4dd1-4744-92b9-edc7ae393c58": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Launch-Communications-IT-Support-Analyst-II_R73236": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "cccintelligentsolutions|notify.careers/postings/54f3421c-e6f9-479c-be37-62922885cf5e": {
@@ -6964,11 +5490,11 @@
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/f8784fe4-9112-46a3-8fa7-24cd7abb0528": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/Security-Operations-Center--SOC--Analyst-I--Night-Shift-_R69918": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Chicago-IL/Cyber-Defense-Analyst_R70565": {
@@ -6976,11 +5502,11 @@
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "palantir|jobs.lever.co/palantir/e500bcf3-19d8-4d3c-b340-4d76e4a55b40": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Entry-level-software-engineer_R70668": {
@@ -6988,11 +5514,11 @@
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/Unix---Linux-Systems-Administrator_R70943": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/a8a0c5c0-987f-4534-a158-cd2fc1b615cf": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "sessionclimbing|climbingbusinessjournal.com/job/head-routesetter-18": {
@@ -7000,7 +5526,7 @@
       "newSince": ""
     },
     "experientialsystemsinc|climbingbusinessjournal.com/job/traveling-challenge-course-climbing-wall-installer": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "teachingstrategies|teaching-strategies.pinpointhq.com/en/postings/13d9a498-c385-4b05-aa80-0d51b608d452": {
@@ -7008,11 +5534,11 @@
       "newSince": ""
     },
     "canonical|greenhouse:3798310": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "trilogyfederal|jobs.lever.co/TrilogyFederal/c41bc865-e114-4a65-9ab4-9aa59c2b0a24": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "amentum|www.amentumcareers.com/jobs/cybersecurity-analyst-remote-united-states-eedeb109-defc-4d56-bad5-7719d91645ce": {
@@ -7020,47 +5546,47 @@
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/980a21b0-8d21-44c6-bc61-c6016e460c39": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "truezerotechnologies|jobs.lever.co/truezerotech/841ec498-68a0-42ac-95e6-abbd5e418b01": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "canonical|greenhouse:2925180": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/74c89386-a4d2-4a09-ae10-d2537a31e054": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "anduril|greenhouse:5298282007": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "canonical|greenhouse:4717512": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "alphasense|greenhouse:8983429002": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "truezerotechnologies|jobs.lever.co/truezerotech/11d5fb81-462f-4ff8-8281-5e300755270d": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "openai|jobs.ashbyhq.com/openai/f51f750f-a737-4441-8f96-30133a2a8049": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "canonical|greenhouse:4581200": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "caci|caci.wd1.myworkdayjobs.com/External/job/Remote-Any-State/Quality-Assurance-Representative-Port-Engineer_336521": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/IT-Business-System-Analyst--US-REMOTE-_R69685": {
@@ -7072,48 +5598,48 @@
       "newSince": ""
     },
     "canonical|greenhouse:2804965": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "trilogyfederal|jobs.lever.co/TrilogyFederal/47d2b901-b9f3-4fb8-989c-21ded1bb862d": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "canonical|greenhouse:5146620": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "canonical|greenhouse:6707669": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "canonical|greenhouse:8456286": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "canonical|greenhouse:6707824": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "tenable|greenhouse:5455233008": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "anduril|greenhouse:5335050007": {
       "newSince": "2026-12-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-01"
     },
     "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Test-Engineer---Avionics--Instruments---GNC-II_R77304": {
       "newSince": "2026-12-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-01"
     },
     "thespot|climbingbusinessjournal.com/job/substitute-yoga-instructor": {
       "newSince": "2026-12-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-01"
     },
     "motorolasolutions|motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Schaumburg-IL/IT-Business-System-Analyst--US-REMOTE-_R71966": {
       "newSince": "2026-12-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-01"
     },
     "rocketlab|greenhouse:7984938003": {
       "newSince": "2026-12-31",
