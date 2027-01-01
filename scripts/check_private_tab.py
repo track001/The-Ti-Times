@@ -64,10 +64,13 @@ def run(browser, origin, width, height, allowed):
                 row.update(data); writes.append((ident,data["done"]))
                 return r.fulfill(status=204,headers=cors)
         if parsed.path.startswith("/rest/v1/") and req.method=="GET": return r.fulfill(json=[],headers=cors)
+        if parsed.path=="/rest/v1/rpc/paper_repayment_action":
+            return r.fulfill(json={"agreements":[],"can_prepare":False},headers=cors)
         if "/rpc/" in parsed.path: return r.fulfill(json=[],headers=cors)
         return r.abort()
     context.route("**/*",route)
     page=context.new_page()
+    page.on("pageerror",lambda e:print("Browser error",str(e)[:120],flush=True))
     try:
         page.goto(url,wait_until="domcontentloaded",timeout=45000)
         for _ in range(50):
@@ -96,7 +99,7 @@ def run(browser, origin, width, height, allowed):
             expect(tab).to_have_count(0)
         print("PASS",width,"allowed",allowed)
     except Exception:
-        print("Fixture state",width,page.locator("main[data-topic]").first.get_attribute("data-topic"),page.locator(".pd-shell").count(),page.locator(".wellbeing").count())
+        print("Fixture state",width,page.locator("main[data-topic]").count(),page.locator(".pd-shell").count(),page.locator(".wellbeing").count())
         raise
     finally:
         context.close()
