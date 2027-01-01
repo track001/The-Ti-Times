@@ -34,12 +34,12 @@
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
       {
         "author": "",
-        "published": "2026-12-23T02:11:00+00:00",
+        "published": "2026-12-24T00:32:02+00:00",
         "source": "CSO",
         "subject": "AI agents",
         "subtitle": "",
-        "title": "Your AI coding agent’s next skill could be a malware delivery system",
-        "url": "https://www.csoonline.com/article/4264682/your-ai-coding-agents-next-skill-could-be-a-malware-delivery-system.html"
+        "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
+        "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
       },
       {
         "author": "Elizabeth Montalbano",
@@ -53,6 +53,15 @@
     ],
     "https://federalnewsnetwork.com/commentary/2026/12/agentic-ais-cybersecurity-wake-up-call-for-government/": [
       {
+        "author": "Jeffrey Burt",
+        "published": "2027-01-01T18:00:00+00:00",
+        "source": "Security Boulevard",
+        "subject": "AI agents",
+        "subtitle": "",
+        "title": "Best of 2026: AI Agents Used by Railway Breach Systems of Rival Primcloud",
+        "url": "https://securityboulevard.com/2027/01/best-of-2026-ai-agents-used-by-railway-breach-systems-of-rival-primcloud/"
+      },
+      {
         "author": "Eshaan Jain",
         "published": "2026-12-31T14:30:54+00:00",
         "source": "Dark Reading",
@@ -60,27 +69,9 @@
         "subtitle": "",
         "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
         "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security"
-      },
-      {
-        "author": "",
-        "published": "2026-12-24T00:32:02+00:00",
-        "source": "CSO",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
-        "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html"
       }
     ],
     "https://federalnewsnetwork.com/federal-newscast/2026/12/a-new-senate-bill-protects-critical-infrastructure-from-ai-powered-cyber-attacks/": [
-      {
-        "author": "Jeffrey Burt",
-        "published": "2026-12-31T17:59:44+00:00",
-        "source": "Security Boulevard",
-        "subject": "Critical infrastructure",
-        "subtitle": "",
-        "title": "NSA, CISA Urge Accelerated Adoption of Post-Quantum Cryptography",
-        "url": "https://securityboulevard.com/2026/12/nsa-cisa-urge-accelerated-adoption-of-post-quantum-cryptography/"
-      },
       {
         "author": "Nate Nelson",
         "published": "2026-12-18T21:36:22+00:00",
@@ -288,27 +279,16 @@
         "url": "https://bankunderground.co.uk/2026/12/18/us-monetary-shocks-and-persistent-losses/"
       }
     ],
-    "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/": [
+    "https://www.space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027": [
       {
-        "author": "Justin Davenport",
-        "published": "2026-12-24T20:30:53+00:00",
-        "source": "NASASpaceflight",
-        "subject": "Lunar exploration",
-        "subtitle": "",
-        "title": "NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration",
-        "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/"
+        "author": "Eric Berger",
+        "published": "2026-12-23T15:34:47+00:00",
+        "source": "Ars Technica Space",
+        "subject": "Starship",
+        "subtitle": "Starship may be an absurd lunar lander, but NASA needs it to succeed.",
+        "title": "Starship’s triumph in Texas this week is a victory for NASA, too",
+        "url": "https://arstechnica.com/space/2026/12/starships-triumph-in-texas-this-week-is-a-victory-for-nasa-too/"
       },
-      {
-        "author": "",
-        "published": "2026-12-18T15:00:00+00:00",
-        "source": "The Planetary Society",
-        "subject": "Lunar exploration",
-        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
-        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
-        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
-      }
-    ],
-    "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026": [
       {
         "author": "Chris Bergin",
         "published": "2026-12-28T04:44:00+00:00",
@@ -317,15 +297,6 @@
         "subtitle": "",
         "title": "SLS Short Stack primed for 39B testing ahead of Artemis III",
         "url": "https://www.nasaspaceflight.com/2026/12/sls-short-stack-39b-testing-artemis-iii/"
-      },
-      {
-        "author": "",
-        "published": "2026-12-18T15:00:00+00:00",
-        "source": "The Planetary Society",
-        "subject": "Lunar exploration",
-        "subtitle": "A conversation between Planetary Society Chief of Space Policy Casey Dreier and former NASA Administrator Jim Bridenstine.",
-        "title": "Jim Bridenstine on Artemis, commercial space and the politics of NASA",
-        "url": "https://www.planetary.org/articles/jim-bridenstine-on-artemis-commercial-space-and-the-politics-of-nasa"
       }
     ]
   }

@@ -1,6 +1,24 @@
 {
   "discussions": [
     {
+      "title": "How to regain control of your feed if you’re sticking with social media",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdHhDTFJHWVNqelV6ZEM2UXVhWFVna1EtLVc5N04talhpTl9IU1dZMjVsR1I3RFo3dWx2TnFfSTBDQjRWbWZXSlhiam1Makd2eU1lRG5TR1dXbEsydTJPM2JGVWhGR19TWjhoSThpdW82M1pEWFVTUmsxVmtZU2xCRjN5UC1KN21LNWdOTUI0bnZFYnNl?oc=5",
+      "source": "TechCrunch",
+      "lane": "Technology & AI",
+      "published": "2027-01-01T18:00:00+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
+      "title": "The Great Authors We’ve Lost to Social Media",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOSTA2RzBId0FQUElqcHk2VENsMHlFa0dGQThqbVVZbnhsWEhDUXY5cjNaU0lRM3A5RGdkc0tiaDcyT2RHYU1oVUNtbEVQOTNJYkkwbWFuUXlCcEUxWm5MYk5fQ3A3a1BpZE5WQTdrM3ZiU2NKY2tqbjZrbV9yY0JZWnMwZ2NSUElFSGtxa1FwOF8yUW1IWWZ4ejRhdzV1YXhDcWFPMUlYQWZmYWpCZHdEdFRqR0NEMlNNQUhaMG1EZ0V2OENm?oc=5",
+      "source": "The Hollywood Reporter",
+      "lane": "Culture & entertainment",
+      "published": "2027-01-01T15:00:42+00:00",
+      "evidence": "Reported online discussion",
+      "related": []
+    },
+    {
       "title": "Police issue warning as viral ‘mog battles’ descend on Britain’s high streets",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUUJzQ1U5RUxmRWdjemFHRGtqZ3RBc1NtLUpHbk9mZFFMQ0dzOXUzM202U2t2RFQxRmpVS3lrNUNaUVU3YzV6QjAzXzJPWHV5WWZtZDBnZVJRdUVEcjl1WWFpV3hENzlveUs4Y3VfWG9EWldCMDN2OEYyb08zYS1xYmlZUmNBVHR2RFlWdjhRTXJ1NUhOejdlekRfNXNfdzVFU1BLeWQ5amNwQkxOTEhYXzQ2VzlIcld6SzhaQ0drUQ?oc=5",
       "source": "The Guardian",
@@ -30,15 +48,6 @@
       ]
     },
     {
-      "title": "Social media ban for children under 15 goes into effect in Greece on New Year's Day",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUXIwVkotaVczZXc4X29XY3k3THRFaU85aUVjb20ydW5PekJZSVpRaGhhUkFkd0NQNmlfSk9na3JhcGdxVGJBMXZMcnpVTEs1bFMwTHQwcTRUeWFrd0ZLMS1qNlhYUlBZalVxT3lRVUpyNkwzck90OHFXOUtoM1RNNWhlVzhLd3FfbzNXQ0dwaWstUGhuVmxESGFDNEpPbThPYVdMUE14N19LeU9GdWFodjZOTFRaR2dB?oc=5",
-      "source": "PBS",
-      "lane": "Technology & AI",
-      "published": "2026-12-30T20:48:30+00:00",
-      "evidence": "Reported online discussion",
-      "related": []
-    },
-    {
       "title": "Alicia Keys Is All Smiles as She Dances with Son Egypt, 16, in Holiday TikTok Video",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUUVtSEVGdE8zMGNMQ3BqZ0I2cVJmdXpKS01OeFdheFlCLWN6LW9sZU91OVBGRWFmRFlOZnpfTE5LNUI5TUdjTHZYVUxLVG5aaEZUdDMwVGk5bVRVMXh6ZzNoM3NaVlFIdUJyZHdPOEVheFRDWUlYQXN1NmQxdnh5U0d4TG5JZDhMVHJn?oc=5",
       "source": "People",
@@ -59,65 +68,28 @@
   ],
   "searches": [
     {
-      "title": "west coast new years countdown",
-      "published": "2027-01-01T07:40:00+00:00",
+      "title": "the debut movie",
+      "published": "2027-01-01T20:10:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "What Are You Doing New Year’s Eve?",
-          "url": "https://www.nytimes.com/2026/12/31/nyregion/new-years-eve-activities-nyc.html",
+          "title": "A Breakout the Very First Time He Stepped on Set",
+          "url": "https://www.nytimes.com/2026/12/30/movies/eldar-isgandarov-the-debut-club-kid.html",
           "source": "The New York Times"
-        }
-      ],
-      "traffic": "200+"
-    },
-    {
-      "title": "ryan gosling",
-      "published": "2027-01-01T07:10:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
+        },
         {
-          "title": "Connor Storrie Is Going Evil Mode in Ryan Gosling’s Ghost Rider",
-          "url": "https://www.vulture.com/article/connor-storrie-ghost-rider-villain.html",
-          "source": "Vulture"
-        }
-      ],
-      "traffic": "500+"
-    },
-    {
-      "title": "star wars starfighter",
-      "published": "2027-01-01T07:00:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Duelling monsters, tech bros and gory possessions: 30 films to look forward to in 2027",
-          "url": "https://www.theguardian.com/film/2026/dec/29/30-films-to-look-forward-to-in-2027",
-          "source": "The Guardian"
-        }
-      ],
-      "traffic": "200+"
-    },
-    {
-      "title": "willem dafoe",
-      "published": "2027-01-01T07:00:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Conan O’Brien Issues Apology to Willem Dafoe Over Fake Celebrity Feud: “It Was Such a Weird Left Turn”",
-          "url": "https://www.hollywoodreporter.com/lifestyle/lifestyle-news/conan-obrien-apology-willem-dafoe-fake-celebrity-feud-1236786958/",
-          "source": "The Hollywood Reporter"
+          "title": "Meet Eldar Isgandarov, Breakout Star of ‘Club Kid’ and ‘The Debut’ (Exclusive)",
+          "url": "https://people.com/meet-eldar-isgandarov-breakout-star-club-kid-the-debut-exclusive-12382935",
+          "source": "People"
         }
       ],
       "traffic": "500+"
     }
   ],
-  "discussionUpdated": "2027-01-01T07:59:01.165419+00:00",
-  "searchUpdated": "2027-01-01T07:59:01.165419+00:00",
+  "discussionUpdated": "2027-01-01T20:44:43.610133+00:00",
+  "searchUpdated": "2027-01-01T20:44:43.610133+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-01T07:59:01.165419+00:00"
+  "attemptedAt": "2027-01-01T20:44:43.610133+00:00"
 }

@@ -3,12 +3,6 @@
   "scheduledRuns": [
     {
       "day": "2026-12-25",
-      "run": 1,
-      "scheduledAt": "2026-12-25T13:00:00+00:00",
-      "completedAt": "2026-12-25T19:15:09.158959+00:00"
-    },
-    {
-      "day": "2026-12-25",
       "run": 2,
       "scheduledAt": "2026-12-26T01:00:00+00:00",
       "completedAt": "2026-12-26T07:05:36.953776+00:00"
@@ -84,21 +78,28 @@
       "run": 2,
       "scheduledAt": "2027-01-01T01:00:00+00:00",
       "completedAt": "2027-01-01T07:58:53.109145+00:00"
+    },
+    {
+      "day": "2027-01-01",
+      "run": 1,
+      "scheduledAt": "2027-01-01T13:00:00+00:00",
+      "completedAt": "2027-01-01T20:44:36.353700+00:00"
     }
   ],
-  "generatedAt": "2027-01-01T07:58:53.109145+00:00",
-  "collectionStartedAt": "2027-01-01T07:58:34.900317+00:00",
-  "latestArticleAt": "2027-01-01T07:02:29+00:00",
-  "successfulSources": 95,
+  "generatedAt": "2027-01-01T20:44:36.353700+00:00",
+  "collectionStartedAt": "2027-01-01T20:44:20.796062+00:00",
+  "latestArticleAt": "2027-01-01T17:50:25+00:00",
+  "successfulSources": 94,
   "totalSources": 96,
   "failedSources": [
+    "Google DeepMind",
     "UKClimbing news"
   ],
-  "rawArticleCount": 1436,
-  "clusteredStoryCount": 1295,
+  "rawArticleCount": 1409,
+  "clusteredStoryCount": 1270,
   "storyCount": 93,
   "groupedStories": 32,
-  "duplicatesConsolidated": 141,
+  "duplicatesConsolidated": 139,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -140,8 +141,8 @@
       "gaming": 5
     },
     "Finance": {
-      "Inflation & rates": 5,
-      "Economy & employment": 5
+      "Inflation & rates": 6,
+      "Economy & employment": 4
     }
   },
   "editorialBudget": {
@@ -155,6 +156,147 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "It's happening! Skyblivion finally has a release date",
+      "url": "https://www.pcgamer.com/games/the-elder-scrolls/its-happening-skyblivion-finally-has-a-release-date/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "And since it's Skyblivion, there's also over 30 minutes of new footage to gawk at.",
+      "category": "Entertainment",
+      "published": "2027-01-01T17:50:25+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "It's happening! Skyblivion finally has a release date",
+          "url": "https://www.pcgamer.com/games/the-elder-scrolls/its-happening-skyblivion-finally-has-a-release-date/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "And since it's Skyblivion, there's also over 30 minutes of new footage to gawk at.",
+          "category": "Entertainment",
+          "published": "2027-01-01T17:50:25+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "finally happening skyblivion"
+    },
+    {
+      "title": "Venus, Mars and Jupiter put on a show this January — here's when to see them",
+      "url": "https://www.space.com/stargazing/venus-mars-and-jupiter-put-on-a-show-this-january-heres-when-to-see-them",
+      "source": "Space.com",
+      "summary": "From a dazzling Venus in the morning sky to Mars and Jupiter brightening ahead of opposition, January is a rewarding month for planet watchers.",
+      "category": "Space & Aviation",
+      "published": "2027-01-01T16:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Venus, Mars and Jupiter put on a show this January — here's when to see them",
+          "url": "https://www.space.com/stargazing/venus-mars-and-jupiter-put-on-a-show-this-january-heres-when-to-see-them",
+          "source": "Space.com",
+          "summary": "From a dazzling Venus in the morning sky to Mars and Jupiter brightening ahead of opposition, January is a rewarding month for planet watchers.",
+          "category": "Space & Aviation",
+          "published": "2027-01-01T16:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "Artemis III, Starship, Blue Moon and more: 12 space missions to watch in 2027",
+      "url": "https://www.space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027",
+      "source": "Space.com",
+      "summary": "From NASA's next Artemis mission and a new generation of lunar landers to Mars exploration and asteroid hunting, 2027 is shaping up to be another…",
+      "category": "Space & Aviation",
+      "published": "2027-01-01T16:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Artemis III, Starship, Blue Moon and more: 12 space missions to watch in 2027",
+          "url": "https://www.space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027",
+          "source": "Space.com",
+          "summary": "From NASA's next Artemis mission and a new generation of lunar landers to Mars exploration and asteroid hunting, 2027 is shaping up to be another…",
+          "category": "Space & Aviation",
+          "published": "2027-01-01T16:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
+    {
+      "title": "The cozy game launches in January are bringing all the flavors of simulation from godly prophecies to animal villages",
+      "url": "https://www.pcgamer.com/games/new-cozy-games-january-2027/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "Run a restaurant, become a priestess, and restore ships from the bottom of the sea. It's sims all the way down this month.",
+      "category": "Entertainment",
+      "published": "2027-01-01T15:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "The cozy game launches in January are bringing all the flavors of simulation from godly prophecies to animal villages",
+          "url": "https://www.pcgamer.com/games/new-cozy-games-january-2027/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "Run a restaurant, become a priestess, and restore ships from the bottom of the sea. It's sims all the way down this month.",
+          "category": "Entertainment",
+          "published": "2027-01-01T15:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "all animal bringing cozy flavors godly january prophecies simulation villages"
+    },
+    {
+      "title": "EverQuest Legends and WoW: Forever won over this MMO hater by recalling the best parts of MUDs",
+      "url": "https://www.pcgamer.com/games/mmo/everquest-legends-and-wow-forever-won-over-this-mmo-hater-by-recalling-the-best-parts-of-muds/",
+      "source": "PC Gamer",
+      "feedSource": "PC Gamer",
+      "summary": "Josh is going off on one about MUDs again, lads.",
+      "category": "Entertainment",
+      "published": "2027-01-01T14:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "EverQuest Legends and WoW: Forever won over this MMO hater by recalling the best parts of MUDs",
+          "url": "https://www.pcgamer.com/games/mmo/everquest-legends-and-wow-forever-won-over-this-mmo-hater-by-recalling-the-best-parts-of-muds/",
+          "source": "PC Gamer",
+          "feedSource": "PC Gamer",
+          "summary": "Josh is going off on one about MUDs again, lads.",
+          "category": "Entertainment",
+          "published": "2027-01-01T14:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "entertainmentLane": "gaming",
+      "entertainmentTopic": "best everquest forever hater legends mmo muds over parts recalling won wow"
+    },
+    {
+      "title": "Full Moon names for 2027 — When to see them and how they got their names",
+      "url": "https://www.space.com/stargazing/full-moon-names-for-2027-when-to-see-them-and-how-they-got-their-names",
+      "source": "Space.com",
+      "summary": "From the Wolf Moon to the Cold Moon, discover the origins of each full moon's name and when to see them in 2027.",
+      "category": "Space & Aviation",
+      "published": "2027-01-01T13:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Full Moon names for 2027 — When to see them and how they got their names",
+          "url": "https://www.space.com/stargazing/full-moon-names-for-2027-when-to-see-them-and-how-they-got-their-names",
+          "source": "Space.com",
+          "summary": "From the Wolf Moon to the Cold Moon, discover the origins of each full moon's name and when to see them in 2027.",
+          "category": "Space & Aviation",
+          "published": "2027-01-01T13:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Missions & launches"
+    },
     {
       "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
       "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
@@ -417,50 +559,6 @@
       "editorialLane": "Missions & launches"
     },
     {
-      "title": "Party at the Artemis launch pad | Space photo of the day for Dec. 31, 2026",
-      "url": "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
-      "source": "Space.com",
-      "summary": "NASA's employees and their families came out to celebrate the Artemis team’s accomplishments in 2026 on Tuesday, Dec. 29 at the Kennedy Space Center Launch…",
-      "category": "Space & Aviation",
-      "published": "2026-12-31T15:52:16+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Party at the Artemis launch pad | Space photo of the day for Dec. 31, 2026",
-          "url": "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
-          "source": "Space.com",
-          "summary": "NASA's employees and their families came out to celebrate the Artemis team’s accomplishments in 2026 on Tuesday, Dec. 29 at the Kennedy Space Center Launch…",
-          "category": "Space & Aviation",
-          "published": "2026-12-31T15:52:16+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
-      "title": "Artemis III SLS Short Stack Rolls Out",
-      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
-      "source": "NASA",
-      "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out…",
-      "category": "Space & Aviation",
-      "published": "2026-12-31T15:38:20+00:00",
-      "priority": "developing",
-      "sources": [
-        {
-          "title": "Artemis III SLS Short Stack Rolls Out",
-          "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
-          "source": "NASA",
-          "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out…",
-          "category": "Space & Aviation",
-          "published": "2026-12-31T15:38:20+00:00",
-          "priority": "developing"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
       "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
       "source": "The Hacker News",
@@ -596,6 +694,30 @@
       "editorialLane": "Security engineering"
     },
     {
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face",
+      "feedSource": "Hugging Face",
+      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "category": "AI & Emerging Technology",
+      "published": "2026-12-31T00:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "source": "Hugging Face",
+          "feedSource": "Hugging Face",
+          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+          "category": "AI & Emerging Technology",
+          "published": "2026-12-31T00:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
       "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
       "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
       "source": "BleepingComputer",
@@ -692,28 +814,6 @@
       "culturalCommentary": true
     },
     {
-      "title": "2026 NASA Engineering & Safety Center Honor Awards",
-      "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
-      "source": "NASA",
-      "summary": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana…",
-      "category": "Space & Aviation",
-      "published": "2026-12-30T20:20:27+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "2026 NASA Engineering & Safety Center Honor Awards",
-          "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
-          "source": "NASA",
-          "summary": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana…",
-          "category": "Space & Aviation",
-          "published": "2026-12-30T20:20:27+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Missions & launches"
-    },
-    {
       "title": "Laura Rogora Climbs Another 5.15 and Sends New 5.14d",
       "url": "https://gripped.com/news/laura-rogora-climbs-another-5-15-and-sends-new-5-14d/",
       "source": "Gripped outdoor climbing",
@@ -765,56 +865,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
-    },
-    {
-      "title": "PC Gamer Hardware Awards: The best PC case of 2026 is... the Corsair Air 5400",
-      "url": "https://www.pcgamer.com/hardware/pc-cases/pc-gamer-hardware-awards-the-best-pc-case-of-2026-is-the-corsair-air-5400/",
-      "source": "PC Gamer",
-      "feedSource": "PC Gamer",
-      "summary": "",
-      "category": "Entertainment",
-      "published": "2026-12-30T14:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "PC Gamer Hardware Awards: The best PC case of 2026 is... the Corsair Air 5400",
-          "url": "https://www.pcgamer.com/hardware/pc-cases/pc-gamer-hardware-awards-the-best-pc-case-of-2026-is-the-corsair-air-5400/",
-          "source": "PC Gamer",
-          "feedSource": "PC Gamer",
-          "summary": "",
-          "category": "Entertainment",
-          "published": "2026-12-30T14:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "air best case corsair gamer hardware"
-    },
-    {
-      "title": "PC Gamer Hardware Awards: The best webcam of 2026 is... the Yololiv Yolocam S3",
-      "url": "https://www.pcgamer.com/hardware/webcams/pc-gamer-hardware-awards-the-best-webcam-of-2026-is-the-yololiv-yolocam-s3/",
-      "source": "PC Gamer",
-      "feedSource": "PC Gamer",
-      "summary": "A webcam you could easily shoot a video on.",
-      "category": "Entertainment",
-      "published": "2026-12-30T12:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "PC Gamer Hardware Awards: The best webcam of 2026 is... the Yololiv Yolocam S3",
-          "url": "https://www.pcgamer.com/hardware/webcams/pc-gamer-hardware-awards-the-best-webcam-of-2026-is-the-yololiv-yolocam-s3/",
-          "source": "PC Gamer",
-          "feedSource": "PC Gamer",
-          "summary": "A webcam you could easily shoot a video on.",
-          "category": "Entertainment",
-          "published": "2026-12-30T12:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "best gamer hardware webcam yolocam yololiv"
     },
     {
       "title": "China’s Film Censors Grant ‘Dune: Part Three’ Last-Minute Reprieve Amid Dalai Lama Controversy",
@@ -898,30 +948,6 @@
       "editorialLane": "Vulnerabilities"
     },
     {
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "source": "Hugging Face",
-      "feedSource": "Hugging Face",
-      "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-      "category": "AI & Emerging Technology",
-      "published": "2026-12-30T00:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-          "url": "https://huggingface.co/blog/agentic-resource-discovery",
-          "source": "Hugging Face",
-          "feedSource": "Hugging Face",
-          "summary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-          "category": "AI & Emerging Technology",
-          "published": "2026-12-30T00:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
       "title": "PaperCut patches seven flaws exploited in zero-day attacks",
       "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
       "source": "BleepingComputer",
@@ -978,31 +1004,6 @@
       "sourceCount": 2,
       "entertainmentLane": "gaming",
       "entertainmentTopic": "controller edition introducing lunar special year"
-    },
-    {
-      "title": "PC Gamer Hardware Awards: The best VR headset of 2026 is... the Steam Frame",
-      "url": "https://www.pcgamer.com/hardware/vr-hardware/pc-gamer-hardware-awards-the-best-vr-headset-of-2026-is-the-steam-frame/",
-      "source": "PC Gamer",
-      "feedSource": "PC Gamer",
-      "summary": "Its greatest achievement is taking the hassle out of virtual reality.",
-      "category": "Entertainment",
-      "published": "2026-12-29T14:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "PC Gamer Hardware Awards: The best VR headset of 2026 is... the Steam Frame",
-          "url": "https://www.pcgamer.com/hardware/vr-hardware/pc-gamer-hardware-awards-the-best-vr-headset-of-2026-is-the-steam-frame/",
-          "source": "PC Gamer",
-          "feedSource": "PC Gamer",
-          "summary": "Its greatest achievement is taking the hassle out of virtual reality.",
-          "category": "Entertainment",
-          "published": "2026-12-29T14:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "entertainmentLane": "gaming",
-      "entertainmentTopic": "best frame gamer hardware headset steam"
     },
     {
       "title": "Utah Climber Alexis Kelner Fought for the State’s First Wilderness Area",
@@ -2153,6 +2154,28 @@
       "sourceCount": 3
     },
     {
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "source": "Federal Reserve",
+      "summary": "",
+      "category": "Finance",
+      "published": "2026-12-21T21:00:00+00:00",
+      "priority": "developing",
+      "sources": [
+        {
+          "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+          "source": "Federal Reserve",
+          "summary": "",
+          "category": "Finance",
+          "published": "2026-12-21T21:00:00+00:00",
+          "priority": "developing"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Inflation & rates"
+    },
+    {
       "title": "Michaela Kiersch Sending Juneru V15",
       "url": "https://gripped.com/news/michaela-kiersch-sending-juneru-v15/",
       "source": "Gripped outdoor climbing",
@@ -2774,28 +2797,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
-    },
-    {
-      "title": "GDP by County and Personal Income by County, 2025",
-      "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-      "source": "Bureau of Economic Analysis",
-      "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from…",
-      "category": "Finance",
-      "published": "2026-12-02T13:30:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "GDP by County and Personal Income by County, 2025",
-          "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-          "source": "Bureau of Economic Analysis",
-          "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from…",
-          "category": "Finance",
-          "published": "2026-12-02T13:30:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Economy & employment"
     }
   ]
 }

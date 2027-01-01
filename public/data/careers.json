@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
-  "updated": "2027-01-01T00:59:04.557353-07:00",
-  "checked": 57,
+  "updated": "2027-01-01T13:44:47.539185-07:00",
+  "checked": 68,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -38,6 +38,83 @@
       "growthSkills": [],
       "pathway": "Industry watch",
       "applicationFocus": "",
+      "payReference": null
+    },
+    {
+      "title": "Junior Cyber Security Engineer",
+      "company": "CACI",
+      "state": "COS",
+      "states": [
+        "COS"
+      ],
+      "location": "Colorado Springs, CO, US",
+      "workplace": "Onsite",
+      "url": "https://caci.wd1.myworkdayjobs.com/en-US/External/job/Colorado-Springs-CO-US/Junior-Cyber-Security-Engineer_336420",
+      "track": "Cybersecurity / InfoSec",
+      "about": "Job Title: Junior Cyber Security Engineer Job Category: Information Technology Time Type: Full time Minimum Clearance Required to Start: None Employee Type: Regular Percentage of Travel Required: Up to 25% Type of Travel: Local Anticipated Posting End: 3/31/2027 The Opportunity: Ensures cybersecurity control for state-of-the-art secure operating systems, networks, and database products are applied IAW DoD cyber directives (including DoDI 8510.01 RMF, DoDI8500.01 and NIST SP 800-37). Conducts risk assessment and provides recommendations for application design. Involved in a wide range of security issues including architectures, firewalls, elec",
+      "salary": "$53,100-$106,300",
+      "clearance": [
+        "Security Clearance"
+      ],
+      "experience": [
+        "BS Degree in relevant field and 3 years of related experience or equivalent combination of education / experience"
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Minimum Clearance Required to Start: None",
+        "Percentage of Travel Required: Up to 25%",
+        "May be required to travel.",
+        "Qualifications:",
+        "Required:",
+        "BS Degree in relevant field and 3 years of related experience or equivalent combination of education / experience",
+        "Active DoD Secret Security Clearance required or the ability to obtain and maintain one",
+        "SCN and/or DoD experience preferred.",
+        "DoD 8140 Cyber Defense Analyst or Vulnerability Analyst Basic Qualification or certification (e.g., CEH, Security+, or technical BS from an ABET accredited or CAE designated institution [as defined in DoD 8140])",
+        "SCN and/or DoD experience preferred"
+      ],
+      "skills": [
+        "RMF",
+        "Security+",
+        "NIST",
+        "Cyber risk",
+        "Test & evaluation",
+        "DoD",
+        "Incident response"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "2027-03-31",
+      "checked": "2027-01-01",
+      "requiredYears": 3,
+      "score": 96,
+      "profileScore": 106,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm three-year minimum and which related experience counts",
+        "Confirm clearance, access and eligibility with the employer"
+      ],
+      "matchedSkills": [
+        "RMF",
+        "Security+",
+        "NIST",
+        "Cyber risk",
+        "Test & evaluation",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "RMF",
+        "Security+",
+        "NIST",
+        "Cyber risk",
+        "Test & evaluation",
+        "DoD"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Incident response"
+      ],
+      "pathway": "Direct experience",
+      "applicationFocus": "Lead with RMF/STIG compliance, vulnerability assessment, security testing and mission-risk reporting.",
       "payReference": null
     },
     {
@@ -2218,7 +2295,7 @@
       ],
       "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
       "workplace": "",
-      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335050007?gh_jid=5335050007",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335070007?gh_jid=5335070007",
       "track": "Software / Front-end",
       "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
       "salary": "",
@@ -2289,8 +2366,7 @@
         "range": "$82k\u2013105k/yr",
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      },
-      "newSince": "2026-12-28"
+      }
     },
     {
       "title": "Software Engineer I, Spacecraft Simulation (New Grad)",
@@ -2896,6 +2972,84 @@
       "payReference": null
     },
     {
+      "title": "Junior C# Software Engineer",
+      "company": "CACI",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "1EW LEMOORE CA; 3 Locations; Seattle, WA, US; Lemoore, CA, US",
+      "workplace": "Hybrid",
+      "url": "https://caci.wd1.myworkdayjobs.com/en-US/External/job/1EW-LEMOORE-CA/Junior-C--Software-Engineer_334764",
+      "track": "Software / Front-end",
+      "about": "Job Title: Junior C# Software Engineer Job Category: Engineering Time Type: Full time Minimum Clearance Required to Start: Secret Employee Type: Regular Percentage of Travel Required: Up to 25% Type of Travel: Local * * * The Opportunity: CACI is looking for a C# software engineer to design, develop, and maintain software tools that keep aircraft safe and operational. Your work will directly impact the Navy\u2019s F/A-18 fleet readiness by enhancing maintenance detection software and anomaly detection algorithms. This role requires travel to NAVAIR Oceana, NAS Whidbey Island, and NAS Lemoore for software deployment and troubleshooting. Candidates ",
+      "salary": "$58,000-$115,900",
+      "clearance": [
+        "Secret Clearance"
+      ],
+      "experience": [
+        "0 \u2013 3 years of job experience."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Minimum Clearance Required to Start: Secret",
+        "Percentage of Travel Required: Up to 25%",
+        "Qualifications:",
+        "Required:",
+        "Bachelor's degree in Computer Science, Software Engineering, Aerospace Engineering, or a related field.",
+        "C#, .NET, and Python experience.",
+        "0 \u2013 3 years of job experience.",
+        "Candidates must be a US Citizen, and able to obtain a DoD Secret Clearance.",
+        "Active DoD Secret Clearance",
+        "Experience with Oracle databases, Linux, and SQL"
+      ],
+      "skills": [
+        "Security+",
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "Linux",
+        "DoD",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2027-01-01",
+      "requiredYears": 0,
+      "score": 92,
+      "profileScore": 92,
+      "fitBand": "recommended",
+      "fitCautions": [
+        "Confirm clearance, access and eligibility with the employer",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Security+",
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "Linux",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "Security+",
+        "Test & evaluation",
+        "Python",
+        "SQL",
+        "Linux",
+        "DoD"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null,
+      "newSince": "2027-01-01"
+    },
+    {
       "title": "Software Engineer I, Hardware Test - 6647",
       "company": "Shield AI",
       "state": "WA",
@@ -3265,6 +3419,75 @@
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
       }
+    },
+    {
+      "title": "C# Software Engineer",
+      "company": "CACI",
+      "state": "WA",
+      "states": [
+        "WA"
+      ],
+      "location": "Everett, WA, US",
+      "workplace": "Hybrid",
+      "url": "https://caci.wd1.myworkdayjobs.com/en-US/External/job/Everett-WA-US/C--Software-Engineer_330694",
+      "track": "Software / Front-end",
+      "about": "Job Title: C# Software Engineer Job Category: Engineering Time Type: Full time Minimum Clearance Required to Start: Secret Employee Type: Regular Percentage of Travel Required: Up to 10% Type of Travel: Continental US * * * The Opportunity: CACI at looking for a C# software engineer to design, develop, and maintain software tools that keep aircraft safe and operational. Your work will directly impact the Navy\u2019s F/A-18 fleet readiness by enhancing maintenance detection software and anomaly detection algorithms. This role requires travel to NAS Whidbey for software deployment and troubleshooting. Candidate must reside in the greater Seattle are",
+      "salary": "$66,700 - $133,300",
+      "clearance": [],
+      "experience": [
+        "0 \u2013 3 years of job experience."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Minimum Clearance Required to Start: Secret",
+        "Percentage of Travel Required: Up to 10%",
+        "Qualifications:",
+        "Required:",
+        "Bachelor's degree in Computer Science, Software Engineering, Aerospace Engineering, or a related field.",
+        "C# and Python experience.",
+        "0 \u2013 3 years of job experience.",
+        "CompTIA Security + Certification.",
+        "There are a host of factors that can influence final salary including, but not limited to, geographic location, Federal Government contract labor categories and contract wage rates, relevant prior work experience, specific skills and competencies, education, and certifications. O"
+      ],
+      "skills": [
+        "Security+",
+        "Test & evaluation",
+        "Python",
+        "DoD",
+        "Java / C#"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2027-01-01",
+      "requiredYears": 0,
+      "score": 69,
+      "profileScore": 69,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm entry-level development requirements and relevant stack",
+        "Confirm required versus preferred new tools"
+      ],
+      "matchedSkills": [
+        "Security+",
+        "Test & evaluation",
+        "Python",
+        "DoD"
+      ],
+      "professionalMatches": [
+        "Security+",
+        "Test & evaluation",
+        "Python",
+        "DoD"
+      ],
+      "projectMatches": [],
+      "growthSkills": [
+        "Java / C#"
+      ],
+      "pathway": "Development transition",
+      "applicationFocus": "Lead with React/TypeScript web projects, Git and scripting; distinguish projects from professional development tenure.",
+      "payReference": null,
+      "newSince": "2027-01-01"
     },
     {
       "title": "Launch Communications IT Support Analyst II",
@@ -5230,7 +5453,7 @@
       "newSince": ""
     },
     "caci|caci.wd1.myworkdayjobs.com/External/job/Colorado-Springs-CO-US/Junior-Cyber-Security-Engineer_336420": {
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "contactgovernmentservices|jobs.lever.co/cgsfederal/c4594ce4-fe1c-44ab-b39f-768125af3b3c": {
@@ -5406,7 +5629,7 @@
       "newSince": ""
     },
     "anduril|greenhouse:5335070007": {
-      "lastSeen": "2026-12-28",
+      "lastSeen": "2027-01-01",
       "newSince": ""
     },
     "trueanomaly|greenhouse:5221555007": {
@@ -5644,6 +5867,14 @@
     "rocketlab|greenhouse:7984938003": {
       "newSince": "2026-12-31",
       "lastSeen": "2026-12-31"
+    },
+    "caci|caci.wd1.myworkdayjobs.com/External/job/1EW-LEMOORE-CA/Junior-C--Software-Engineer_334764": {
+      "newSince": "2027-01-01",
+      "lastSeen": "2027-01-01"
+    },
+    "caci|caci.wd1.myworkdayjobs.com/External/job/Everett-WA-US/C--Software-Engineer_330694": {
+      "newSince": "2027-01-01",
+      "lastSeen": "2027-01-01"
     }
   }
 }

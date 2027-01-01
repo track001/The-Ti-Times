@@ -1,32 +1,59 @@
 {
   "status": "collected",
-  "updated": "2027-01-01T12:48:48.551227+00:00",
+  "updated": "2027-01-01T20:44:38.070724+00:00",
   "stories": [
     {
-      "region": "Africa",
-      "kind": "humanitarian",
-      "title": "Mozambique confirms attacks on religious communities",
-      "summary": "Mozambique’s government confirmed recent attacks against religious communities in the northern provinces of Niassa and Cabo Delgado. Church leaders and a Catholic aid group reported a deadly church attack, but authorities have not confirmed the reported death toll. Some people remain unaccounted for.",
-      "source": "CBS News / AFP",
-      "published": "2026-12-30T13:09:00+00:00",
-      "url": "https://www.cbsnews.com/news/mozambique-confirms-attacks-reported-beheadings-christians/",
-      "editorial": {
-        "why": "The violence is part of a longstanding insurgency in northern Mozambique. For local families, the immediate concerns are safety, access to aid, and the whereabouts of missing loved ones. Official confirmation of the attacks is not confirmation of every claim about them.",
-        "question": "What do we know from authorities, and what still needs independent confirmation?",
-        "answer": "The government confirmed violence against religious communities. Church leaders and aid organizations have reported deaths and missing people, but the government has not confirmed the toll. Watch for updates from local authorities, aid organizations, and independent reporting.",
-        "sources": [
-          {
-            "source": "Reuters",
-            "title": "Reporting on the church attack and the wider insurgency",
-            "url": "https://www.reuters.com/world/africa/gunmen-kill-least-34-people-mozambique-church-attack-catholic-charity-says-2026-12-29/"
-          },
-          {
-            "source": "CBS News",
-            "title": "Earlier reporting from church leaders and the Catholic charity",
-            "url": "https://www.cbsnews.com/news/men-beheaded-kidnapped-catholic-church-mozambique/"
-          }
-        ]
-      }
+      "region": "Americas",
+      "kind": "security",
+      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+      "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
+      "source": "BBC",
+      "published": "2027-01-01T18:18:02+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Cuba says drones built at bombed military site were strictly for defense",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNYUg0MmlMWjBLY0MtRDhvOG0zd3pCMy1kN2Ita0dEQjRsZ3k2M3VEd2VSTkFGeXhQZE1mcjZVX1J5aXlzbkw4UGw0ekJNOS1NQW0tUXZ6eUFwRU1XeWNMLWVWODRYOVBZbzJ4cFIxUndlRGtKaFQ2eFhBNmdjNE1lMlhURHk4UGRRYmlFWWprY2dLTTBXd052R093OWxBM2l0RWg3cFZZWEtGS0hpdVZ3Vk9pZzQyX3QzNWgzVkVGNWZ0UlRBSG5v?oc=5",
+          "source": "Reuters",
+          "published": "2027-01-01T17:51:08+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Americas",
+      "kind": "diplomacy",
+      "title": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-01T16:12:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWjE2YmpnZFBNNVdjX3dtYjU2SVJUUjF0WFJjbHZGMl9LNTEwZkJQMkNkcEFwNUlTSXlXcEhOOU1GWnljMTBFLTV5blhfVGhXd3ptWjJGS3h2bE9vTEV3S2o0NzhpcEdmTVNPUEtMQ3lJM2tsdjBpam9HemNrQlRoVlVIdThqQlZZaUxDTWFVdUd5ZG1PMG5yOURxV0Q2SDQ?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
+          "source": "Reuters",
+          "published": "2027-01-01T03:05:02+00:00"
+        },
+        {
+          "label": "U.S. response",
+          "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-30T10:47:47+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Italian utility A2A says customer data stolen in AI-assisted cyberattack",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-01T14:56:15+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzFhUFNkZlE3clRWVDBFNEs1NFRLaXJlTWhLY0xNYmZybGZFZGFNdzFwVDJOVHp0bVh6Q19lWFAyZmRkdlJ0blFrNzFaRUozX2p3SnRWMkZZMkFLV2hOb0RqNml1VFc3NXVsd2RoWV96cGM3VGpKMS01dHU0d0NuUVd0UWZuUWg5QlNGUzREbWNZdGp6ZDRmTTNkOVdxdGoxejZUc29JcmsxdjlOaXVFUTRmTnc0M0xVaVk2R0VZbw?oc=5",
+      "responses": []
     },
     {
       "region": "Asia & Pacific",
@@ -43,31 +70,6 @@
           "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNUg5LWRvZk1tajhWN3FOblNoTExhVkRkUmwzZE5BeWtoajRMSExUTmlFd01uSy1ZX3hHQl9pQXZBQTdVbnlzaWVWRjBjMEQtbnhMMzFTR1JpbmlEOTRNR2tvUjhPR1F6b1lSemhTU2Z6cG5DcTgxZ0pJaUVHTFh6UTBMWW5Ib2tKTXZoaGdqRVNPbXJmU2tzNF9sTUk4a0dqcUhsNkxEcm9wMDBUTWJJV0xrQmdDcUdK?oc=5",
           "source": "Reuters",
           "published": "2027-01-01T09:34:05+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "diplomacy",
-      "title": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2027-01-01T07:42:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWjE2YmpnZFBNNVdjX3dtYjU2SVJUUjF0WFJjbHZGMl9LNTEwZkJQMkNkcEFwNUlTSXlXcEhOOU1GWnljMTBFLTV5blhfVGhXd3ptWjJGS3h2bE9vTEV3S2o0NzhpcEdmTVNPUEtMQ3lJM2tsdjBpam9HemNrQlRoVlVIdThqQlZZaUxDTWFVdUd5ZG1PMG5yOURxV0Q2SDQ?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T11:56:36+00:00"
-        },
-        {
-          "label": "U.S. response",
-          "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-30T10:47:47+00:00"
         }
       ]
     },
@@ -93,49 +95,6 @@
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5",
           "source": "Reuters",
           "published": "2027-01-01T10:57:43+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Europe",
-      "kind": "security",
-      "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-01T02:59:49+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-01T03:05:02+00:00"
-        },
-        {
-          "label": "Online discussion",
-          "title": "Judge says paid access to Trump's social media posts likely unconstitutional",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQa09WQ0VIbUFmRk5JZUE0VzRGaHNlNDVoU3RvS3NUM1NvY0R5QXRSZXBKcF9wS084NUlWOVNWUzJHeG9mMkdMbXZxTlZ1cVpQMTRERWdNQXR5VUxKT2t4enVEQmUtMC1hRG1PTmQ5TU9zY2w1V1VodzhrYV9nU0dEUkVfdEhQbEIwTmg0eDEyQ1Y3a1ZxdUZWNHdGM0tIbk43cWVmVTJRdGV6SzRmZnhmN2JodThnZVdiUHBlMHBZZHVJOFU?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T23:41:09+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Cuba signals potential for dialogue after US strikes as Havana sees increased military presence",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2027-01-01T02:22:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY084bEZ4R3hsTnpLOHVBZ0RKVV91WHZkYXdkQnVTMjRVZ0lmajFESVJGVlo4SS1ZWTQySmU1LUlxYzdCZ19YMGhJalpEU1d2ZEMyME1XRlNWMFRnRF9lc0xoTWNjQlliYjhQYmxCUEFjRWFlMVdqVUIyR29hUFlEaThBOXNIQ08wNHllbDZ0ZmhpTHhONVE?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "UN experts condemn US military strikes on Cuba",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPanluZFhKcFF1WU5QRXQtNWJWV2lKeXVsRlhLcTZFQXVfUm1lUEhmdkZpZ2NERmFfalMzYTgwWEExTndKWW1mY2RIQ2tTRXVUR2E2cHlyXy1xOFBUWTRwS0czeEZyaElOZVhHWVRpc005algySHV4VkFNdmkwenNRWFcyX1dfTVhaTWhKUDBTYTd4dXVvVkR4YnhB?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-30T12:03:14+00:00"
         }
       ]
     },
@@ -181,9 +140,54 @@
           "published": "2026-12-29T14:25:00+00:00"
         }
       ]
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-31T20:15:31+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5",
+      "responses": [
+        {
+          "label": "U.S. response",
+          "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRnhzWF9PNVRHTnlQeDhIYTU2Q2JKMHVuZDk5WlJmODdJeDBvYWFYeEg4QjF6UjdnamhQNDZXSUlodFk1NFl0WnlTWU1nOThqRTNDYXlhMkVVOEZkSTh4UTJReTZDZEtEUS11QlZNcEJtUHB4ckthOXVZTXhVT3Zzc2xYWDVRYTRRTUZYa0tKN3NXTzRtX3FnU3hJMFpxSUFaY2xDS3lYS1NyNUpqbWNlZE5kNEdLYmhp?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-30T17:11:43+00:00"
+        }
+      ]
     }
   ],
   "history": [
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+      "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
+      "source": "BBC",
+      "published": "2027-01-01T18:18:02+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Americas",
+      "kind": "diplomacy",
+      "title": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-01T16:12:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWjE2YmpnZFBNNVdjX3dtYjU2SVJUUjF0WFJjbHZGMl9LNTEwZkJQMkNkcEFwNUlTSXlXcEhOOU1GWnljMTBFLTV5blhfVGhXd3ptWjJGS3h2bE9vTEV3S2o0NzhpcEdmTVNPUEtMQ3lJM2tsdjBpam9HemNrQlRoVlVIdThqQlZZaUxDTWFVdUd5ZG1PMG5yOURxV0Q2SDQ?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Italian utility A2A says customer data stolen in AI-assisted cyberattack",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-01T14:56:15+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzFhUFNkZlE3clRWVDBFNEs1NFRLaXJlTWhLY0xNYmZybGZFZGFNdzFwVDJOVHp0bVh6Q19lWFAyZmRkdlJ0blFrNzFaRUozX2p3SnRWMkZZMkFLV2hOb0RqNml1VFc3NXVsd2RoWV96cGM3VGpKMS01dHU0d0NuUVd0UWZuUWg5QlNGUzREbWNZdGp6ZDRmTTNkOVdxdGoxejZUc29JcmsxdjlOaXVFUTRmTnc0M0xVaVk2R0VZbw?oc=5"
+    },
     {
       "region": "Asia & Pacific",
       "kind": "security",
@@ -192,15 +196,6 @@
       "source": "Associated Press",
       "published": "2027-01-01T09:14:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5"
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "diplomacy",
-      "title": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2027-01-01T07:42:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWjE2YmpnZFBNNVdjX3dtYjU2SVJUUjF0WFJjbHZGMl9LNTEwZkJQMkNkcEFwNUlTSXlXcEhOOU1GWnljMTBFLTV5blhfVGhXd3ptWjJGS3h2bE9vTEV3S2o0NzhpcEdmTVNPUEtMQ3lJM2tsdjBpam9HemNrQlRoVlVIdThqQlZZaUxDTWFVdUd5ZG1PMG5yOURxV0Q2SDQ?oc=5"
     },
     {
       "region": "United States",
@@ -808,6 +803,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-01T12:48:48.551227+00:00",
-  "attemptedAt": "2027-01-01T12:48:48.551227+00:00"
+  "localCheckedAt": "2027-01-01T20:44:38.070724+00:00",
+  "attemptedAt": "2027-01-01T20:44:38.070724+00:00"
 }
