@@ -1,0 +1,35 @@
+name: Check sign-in section and illustrated slides
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/DialoguePair.jsx'
+      - 'scripts/check_section_ui.py'
+      - '.github/workflows/section-ui.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Render fictional examples and test live callback
+        run: |
+          python -m pip install playwright==1.62.0
+          cat > preview.jsx <<'EOF'
+          import React from 'react'
+          import {createRoot} from 'react-dom/client'
+          import DialoguePair from './src/DialoguePair.jsx'
+          const icons = ["MessageCircle","ShoppingCart","ListChecks","MessageCircle","Calendar","Heart","Users","Wallet","Gift","Calendar","Briefcase","ListChecks","MessageCircle","Clock","RefreshCw","Heart","Search","Calendar","Heart"]
+          createRoot(document.querySelector('#root')).render(<div className="pd-shell">{icons.map((icon,i)=><article key={i} className="pd-slide"><DialoguePair cue={[icon,'A short example.','A longer example of an action that wraps to another line on small screens.']}/></article>)}</div>)
+          EOF
+          ./node_modules/.bin/esbuild preview.jsx --bundle --outfile=preview.js
+          python scripts/check_section_ui.py
