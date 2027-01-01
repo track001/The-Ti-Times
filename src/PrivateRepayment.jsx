@@ -2,6 +2,7 @@ import React,{useEffect,useState,useSyncExternalStore} from 'react';
 import {subscribeAccount,getAccountSnapshot,repaymentRequest} from './accountStorage.js';
 import './privateDialogue.css';
 import './privateRepayment.css';
+import {PuppyScene} from './DialoguePair.jsx';
 const money=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
 const dateLabel=s=>s?new Date(s).toLocaleString('en-US',{timeZone:'America/Denver',dateStyle:'medium',timeStyle:'short'})+' MT':'Not recorded';
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -31,7 +32,13 @@ function Repayment({uid}){
  function save(e){e.preventDefault();if(!draft.items.every(i=>cents(i.amount)>0)){setMessage('Enter a positive dollar amount for every expense.');return}const args={...draft,installments:Number(draft.installments),items:draft.items.map(i=>({description:i.description,date:i.date,cents:cents(i.amount)}))};act('save_draft',args,r=>{setSelected(r.id);setDraft(null)})}
  return <section className="rp-shell">
  <button className="rp-toggle" type="button" aria-expanded={open} onClick={()=>{setOpen(v=>!v);if(!open)refresh().catch(()=>{})}}>Repayment Agreement <span>{open?'−':'+'}</span></button>
- {open&&<div className="rp-body"><h3>Clarity, not punishment</h3><p>I care about us, and I want money to be something we can talk about honestly, without resentment or uncertainty. This is a way to put mutually acknowledged expenses and a realistic plan in writing, rather than relying on promises or making either person guess what is expected.</p>
+ {open&&<div className="rp-body"><h3>What Would Work for Both of Us?</h3>
+ <div className="pair-conversation"><PuppyScene money/>
+ <p><strong>One way to start</strong></p>
+ <p><strong>Ti</strong> “I can be flexible about the timing. I still need to know what’s coming in so I can cover my bills, too. Could we look at the dates together?”</p>
+ <p><strong>Cameron could say</strong> “Can we start with what I’ll have left after essentials? I’d rather pick smaller payments I know I can make. Would those dates work for you?”</p>
+ </div>
+ <p>Let’s put our paydays and bills side by side. If a date looks tight for either of us, we can try another split before we agree. If something changes later, let’s bring it up early and talk through a new date together.</p>
  {data.shared_context&&<p>{data.shared_context}</p>}
  {owner&&<><details><summary>My discussion notes</summary><p>{data.context}</p></details><p className="rp-note">After we talk in person, and only if we both agree on the facts and payment terms, use Offer for Review to make the draft available on the other newspaper. No agreement is shared automatically.</p></>}
  <h4>Why these safeguards are here</h4><ul><li><strong>Separate identities:</strong> we each enter our legal name and sign through our own verified Google account. Neither can sign for the other.</li><li><strong>Mutual agreement:</strong> we both review the same itemized amounts, correct anything we disagree on, and explicitly accept the terms. One signature alone is not enough.</li><li><strong>Clear deadlines:</strong> we choose the first payment date together and see every installment and the final due date before agreeing. Neither of us has to guess what is expected.</li><li><strong>Independent repayment:</strong> money already agreed to be owed stays owed if we separate or change living arrangements. This is not a condition for staying together, or a reason to remain together.</li><li><strong>Shared evidence:</strong> dated signatures, an exact document fingerprint, and payment acknowledgments give both people the same reference. Keep a copy outside the newspapers.</li></ul><p>Either of us can decline an agreement or seek independent advice before signing. The goal is a dependable financial arrangement, not a judgment of either person's character.</p>

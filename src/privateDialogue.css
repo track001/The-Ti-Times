@@ -4,8 +4,6 @@
 .pd-shell .pd-role + .pd-role{--fur:#dfae78;--label:#ffda99}
 .pd-shell .pd-role p{margin:0;line-height:1.45;min-width:0}
 .pd-role strong{display:block;color:var(--label);margin-bottom:3px}
-.pd-pup{position:relative;flex:0 0 64px;display:flex;align-items:center;height:58px}
-.pd-pup svg:last-child{position:absolute;bottom:0;right:0;color:var(--label);background:#22262a;padding:3px;border-radius:50%;width:25px;height:25px}
 .pd-shell .pd-question{border:1px solid #91cbba66;border-radius:12px}
 .pd-shell .pd-question strong,.pd-shell .pd-form>h3:first-child{color:#acf0d7}
 .pd-shell .pd-slide>ul,.pd-shell .pd-plan ul{padding-inline-start:1.25em;max-width:70ch}
@@ -13,8 +11,36 @@
 .pd-shell .pd-form>p,.pd-shell .pd-slide>p{max-width:70ch}
 .pd-shell .pd-plan{margin:15px 0;padding:12px;border:1px solid #b9bda459;border-radius:12px}
 .pd-shell .pd-plan summary{cursor:pointer;color:#ffda99;font-weight:600;padding:6px 0}
+
+.pair-scene{display:block;width:min(100%,310px);height:auto;margin:4px auto;overflow:visible}
+.pair-cuddle{transform:translateX(36px)}
+.pair-cuddle .pair-paw{opacity:0}
+.pair-talk{opacity:0}
+.pair-budget{transform:translate(146px,23px) scale(.82)}
+.pair-conversation{padding:12px;background:#26272c;color:#fff3e3;border-radius:14px;max-width:62ch;margin:auto}
+.pair-conversation p{font-size:1rem;line-height:1.5}
+.pair-conversation p+p{margin-top:10px}
+.pair-conversation strong{color:#ffc2d4}
+.pair-conversation p+p strong{color:#a7e2d5}
 @media(prefers-reduced-motion:no-preference){
-.pd-pup svg:first-child{animation:pd-nod .7s ease-in-out 1;transform-origin:50% 85%}
-.pd-role+.pd-role .pd-pup svg:first-child{animation-delay:.74s}
-@keyframes pd-nod{45%{transform:translateY(3px) rotate(-6deg)}}
+.pair-head{animation:pair-listen .72s .85s both;transform-origin:0 18px}
+.pair-scene>g:nth-of-type(2) .pair-head{animation-delay:.12s}
+.pair-paw{animation:pair-offer .9s .15s both;transform-origin:14px 35px}
+.pair-scene>g:nth-of-type(2) .pair-paw{animation-delay:1.05s}
+.pair-check,.pair-reply{animation:pair-rise .4s 1.25s both}
+.pair-say{animation:pair-rise .4s both}
+.pair-give{animation:pair-pass 1.3s .25s both}
+.pair-cuddle{animation:pair-near .65s .45s both}
+.pair-love{animation:pair-rise .35s 1s both}
+.pair-scene:has(.pair-budget) .pair-cuddle{animation-delay:2.2s}
+.pair-scene:has(.pair-budget) .pair-love{animation-delay:2.75s}
+.pair-budget{animation:pair-side .6s 1.8s both}
+.pair-talk{animation:pair-chat 2.15s both}
+@keyframes pair-chat{0%,75%{opacity:1}100%{opacity:0}}
+@keyframes pair-side{from{transform:none}}
+@keyframes pair-near{from{transform:translateX(0)}}
+@keyframes pair-pass{0%{transform:translate(13px,-6px)}70%{transform:translate(-11px,-4px)}100%{transform:none}}
+@keyframes pair-offer{0%,100%{transform:rotate(32deg)}50%{transform:rotate(-12deg)}}
+@keyframes pair-rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes pair-listen{50%{transform:rotate(8deg) translateY(3px)}}
 }

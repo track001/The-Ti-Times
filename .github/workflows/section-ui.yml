@@ -27,9 +27,9 @@ jobs:
           cat > preview.jsx <<'EOF'
           import React from 'react'
           import {createRoot} from 'react-dom/client'
-          import DialoguePair from './src/DialoguePair.jsx'
+          import DialoguePair,{PuppyScene} from './src/DialoguePair.jsx'
           const icons = ["MessageCircle","ShoppingCart","ListChecks","MessageCircle","Calendar","Heart","Users","Wallet","Gift","Calendar","Briefcase","ListChecks","MessageCircle","Clock","RefreshCw","Heart","Search","Calendar","Heart"]
-          createRoot(document.querySelector('#root')).render(<div className="pd-shell">{icons.map((icon,i)=><article key={i} className="pd-slide"><DialoguePair cue={[icon,'A short example.','A longer example of an action that wraps to another line on small screens.']}/></article>)}</div>)
+          createRoot(document.querySelector('#root')).render(<div className="pd-shell"><div className="pair-conversation"><PuppyScene money/></div>{icons.map((icon,i)=><article key={i} className="pd-slide"><DialoguePair cue={[icon,'A short example.','A longer example of an action that wraps to another line on small screens.']}/></article>)}</div>)
           EOF
           ./node_modules/.bin/esbuild preview.jsx --bundle --outfile=preview.js
           python scripts/check_section_ui.py
