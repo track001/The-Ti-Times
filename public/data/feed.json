@@ -86,17 +86,17 @@
       "completedAt": "2027-01-02T07:38:16.683640+00:00"
     }
   ],
-  "generatedAt": "2027-01-02T11:23:04.109890+00:00",
-  "collectionStartedAt": "2027-01-02T11:21:45.640946+00:00",
+  "generatedAt": "2027-01-02T11:42:35.792666+00:00",
+  "collectionStartedAt": "2027-01-02T11:41:09.295217+00:00",
   "latestArticleAt": "2027-01-02T05:00:00+00:00",
   "successfulSources": 96,
   "totalSources": 96,
   "failedSources": [],
-  "rawArticleCount": 1430,
-  "clusteredStoryCount": 1302,
+  "rawArticleCount": 1422,
+  "clusteredStoryCount": 1289,
   "storyCount": 94,
   "groupedStories": 32,
-  "duplicatesConsolidated": 128,
+  "duplicatesConsolidated": 133,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -175,7 +175,8 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
+      "editorialLane": "Research & evaluations",
+      "abstractText": "Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. Existing vocabulary-reduction methods reduce these costs but typically treat queries independently, overlooking the temporal locality inherent in multi-turn interactions and missing opportunities to reuse LM-head rows across turns. To address this limitation, we formulate the cross-turn LM-head caching problem and introduce SLMCoach, a context-adaptive framework for efficient multi-turn SLM inference. By exploiting contextual continuity across dialogue turns, SLMCoach selectively retains LM-head rows with high reuse potential and incrementally updates a budget-constrained cache, reducing redundant parameter movement across consecutive queries. Empirical evaluations on a multi-turn dialogue benchmark demonstrate that SLMCoach reduces the LM-head footprint by 99.2% and peak GPU memory by 51.5% while maintaining response fidelity relative to full-head inference. At matched response fidelity, SLMCoach further reduces LM-head data movement by 7.5x compared with query-isolated loading. These results highlight the benefit of exploiting cross-turn reuse for resource-constrained SLM inference."
     },
     {
       "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
@@ -199,7 +200,8 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
+      "editorialLane": "Research & evaluations",
+      "abstractText": "Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on request (GDPR Art. 17), keep people in control of the agents (AI Act Art. 14), and report incidents on fixed clocks. This paper evaluates every core feature of ZizkaDB, an agent-native compliance database, against those obligations, with eleven experiments on the released software. Of 17 classes of change by a database writer, the server's own check caught 7, the offline verifier 9, and the offline verifier given an export the auditor kept 15; we state the two attacks no check can catch and why. An erasure removed a person from rows, indexes, vectors, caches, logs and later exports, while their bytes stayed in the database files until VACUUM FULL, in the write-ahead log and in earlier backups; we quantify each. Causal chains and past states were rebuilt exactly in all sampled cases. A suspended agent started no further action in 50 trials and stopped within 5 ms at the median; access ended within 8 ms of an identity provider's deprovisioning call. One agent's record of ten million events was verified offline in 189 s with 58 MB of memory. The experiments found five defects, all fixed before publication, including an incident clock that was late for DORA final reports in 8.2% of cases and a verifier that could not see an event hidden as erased. Arize Phoenix and Langfuse, two widely used observability platforms, reported neither edited nor deleted traces and offer no way to check their records independently. All scripts and raw results are published."
     },
     {
       "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
@@ -223,7 +225,8 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
+      "editorialLane": "Research & evaluations",
+      "abstractText": "When a language model cannot reproduce a fact, should it search its history or report that the user never supplied it? We formalize prior exposure as membership of an address in a context and separate it from exact recall of the associated value. We derive a storage comparison for idealized addresses and a break-even condition for retrieval under false denials. In preliminary experiments on synthetic English facts, linear probes distinguished supplied from absent facts after exact recall failed. With attention restricted in Qwen3.5-0.8B-Base, probe $\\mathrm{AUROC}$ fell from $0.944$ at $500$ filler tokens to $0.802$ at $2{,}000$. In Mamba-370M, it reached $0.956$ at $8{,}000$ tokens, where the true answer's likelihood alone scored $0.952$. These results support a behavioral distinction between exposure and exact recall. They leave open whether a probe can recognize the association independently of residual information about its value."
     },
     {
       "title": "14-Year-Old Leo Cea Kicks Off the New Year with 5.14d",
@@ -1162,7 +1165,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
+      "editorialLane": "Vulnerabilities",
+      "readingParagraphs": [
+        "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available.",
+        "The exploit requires no authentication and can lead to remote code execution with SYSTEM privileges. Vendor Halo is urging customers with self-hosted instances to take them offline and apply the fix.",
+        "The company shut down its hosted platform Sunday to protect customers while it investigated and patched multiple critical vulnerabilities, restoring service Monday."
+      ]
     },
     {
       "title": "15-Year-Old Bayes Wilder Climbs 5.15a in Utah",
@@ -1261,7 +1269,11 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Computing & systems"
+      "editorialLane": "Computing & systems",
+      "readingParagraphs": [
+        "In 2027, chipmaker Mythic AI will launch Vanguard, a data-processing device designed for the hefty workloads of large language models. AI accelerators and related hardware abound these days, but Vanguard’s product isn’t like most others in one crucial regard: It does analog computation.",
+        "Analog AI is not a new idea. It operates right on the computer memory, eliminating the time- and energy-consuming wait for data to move between memory and logic chips. Researchers have explored it for edge devices like wearables and autonomous vehicles, where fast, low-power inference is of the essence."
+      ]
     },
     {
       "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
@@ -1375,7 +1387,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
+      "editorialLane": "Vulnerabilities",
+      "readingParagraphs": [
+        "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers.",
+        "The company says that \"complex AI generated multi-step attacks are currently being developed and used,\" and it is \"aware of targeted exploitation of servers.\"",
+        "The software vendor received private reports from security intelligence groups and Anthropic about the flaws and has developed patches for the issues exploited in attacks."
+      ]
     },
     {
       "title": "The 12 Photos We Loved Most From a Year of Reporting on Climbing",
@@ -1806,7 +1823,12 @@
         }
       ],
       "sourceCount": 2,
-      "editorialLane": "Threat intelligence"
+      "editorialLane": "Threat intelligence",
+      "readingParagraphs": [
+        "The government of Omaha, Nebraska, confirmed it is being extorted by hackers who stole data related to the city’s nearly 500,000 residents.",
+        "Mayor John Ewing Jr. and Douglas County Board Chairman Roger Garcia published a statement on Wednesday confirming the city and county have been facing off against a ransomware gang since the attack emerged on December 13.",
+        "The local government is working with the FBI and other law enforcement agencies to recover from the attack but confirmed that data was stolen. A forensic analysis is still being conducted and they did not disclose what data was taken."
+      ]
     },
     {
       "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
@@ -1933,7 +1955,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
+      "editorialLane": "Vulnerabilities",
+      "readingParagraphs": [
+        "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild.",
+        "Formerly known as the Now Platform, ServiceNow's AI Platform is an enterprise-grade Platform-as-a-Service (PaaS) that embeds generative and agentic AI into core enterprise workflows and powers more than 100,000 enterprise AI apps at 85% of Fortune 500 companies.",
+        "ServiceNow patched a sandbox escape flaw tracked as CVE-2026-138442 that could allow unauthenticated attackers to bypass script sandbox restrictions and execute arbitrary code on unpatched instances."
+      ]
     },
     {
       "title": "The paradox of the CMMC pause",
@@ -2163,7 +2190,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
+      "editorialLane": "Vulnerabilities",
+      "readingParagraphs": [
+        "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices.",
+        "Tracked as CVE-2026-145459, this vulnerability stems from an SQL injection weakness found by Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab in MobileBackup, an internal system framework used to create, manage, and restore device backups across iPhone and iPad devices.",
+        "Successful exploitation of SQL injection vulnerabilities can let attackers read and modify application data, escalate privileges, bypass protection mechanisms, and execute system commands by changing the SQL statement."
+      ]
     },
     {
       "title": "Freddy “Saúl” Mendoza Lizana, a Well-Traveled Peruvian Climber, Made Friends on Mountains Worldwide",
@@ -2615,7 +2647,11 @@
         }
       ],
       "sourceCount": 2,
-      "editorialLane": "Threat intelligence"
+      "editorialLane": "Threat intelligence",
+      "readingParagraphs": [
+        "Ransomware gangs are increasingly exploiting a critical vulnerability in Microsoft’s web server software, with researchers documenting one attack in which hackers went from initial intrusion to deployment in just 57 seconds.",
+        "The findings come from a report published this week from cybersecurity firm ThreatDown that examined how Weaxor ransomware actors are exploiting the bug known colloquially as NemesIIS. Researchers at cybersecurity firm Sophos also reported Weaxor ransomware actors exploiting the bug — tracked as CVE-2026-142748 — with one software company having systems encrypted in less than 24 hours."
+      ]
     },
     {
       "title": "The Space Industry’s Next Giant Leap Starts at Purdue",
@@ -2681,7 +2717,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Threat intelligence"
+      "editorialLane": "Threat intelligence",
+      "readingParagraphs": [
+        "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday.",
+        "Tracked as CVE-2023-20867, this flaw was found in the vgauth module and can be exploited only by attackers with ESXi root access.",
+        "\"A fully compromised ESXi host can force VMware Tools to fail to authenticate host-to-guest operations, impacting the confidentiality and integrity of the guest virtual machine,\" VMware explained in June 2023 when it released patches."
+      ]
     },
     {
       "title": "Connor Herson and James Pearson Establish Bold 5.14c R Trad Route in France",

@@ -68,37 +68,18 @@
   ],
   "searches": [
     {
-      "title": "xbox games",
-      "published": "2027-01-02T11:10:00+00:00",
+      "title": "cagliari vs genoa",
+      "published": "2027-01-02T11:20:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Xbox Ends 2026 with More Changes, More Drama, and Still No Plan",
-          "url": "https://www.polygon.com/xbox-2026-year-in-review/",
-          "source": "Polygon"
+          "title": "Cagliari vs Genoa: Italian Serie A stats & head-to-head",
+          "url": "https://www.bbc.com/sport/football/live/c6vgg10w5wnwt",
+          "source": "BBC"
         }
       ],
       "traffic": "200+"
-    },
-    {
-      "title": "price of oil",
-      "published": "2027-01-02T11:00:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Oil prices could top $100 again, analysts say, amid fresh U.S. strikes on Iran",
-          "url": "https://www.cnbc.com/2027/01/02/oil-prices-could-top-100-analysts-say-amid-new-us-strikes-on-iran.html",
-          "source": "CNBC"
-        },
-        {
-          "title": "Trump says US struck Iran in missile, aerial and drone attack",
-          "url": "https://www.reuters.com/world/middle-east/trump-says-us-struck-iran-missile-aerial-drone-attack-2027-01-01/",
-          "source": "Reuters"
-        }
-      ],
-      "traffic": "1000+"
     },
     {
       "title": "elina svitolina",
@@ -129,9 +110,9 @@
       "traffic": "100+"
     }
   ],
-  "discussionUpdated": "2027-01-02T11:23:11.483347+00:00",
-  "searchUpdated": "2027-01-02T11:23:11.483347+00:00",
+  "discussionUpdated": "2027-01-02T11:42:44.212258+00:00",
+  "searchUpdated": "2027-01-02T11:42:44.212258+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-02T11:23:11.483347+00:00"
+  "attemptedAt": "2027-01-02T11:42:44.212258+00:00"
 }

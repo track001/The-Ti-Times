@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
-  "updated": "2027-01-02T04:23:16.201675-07:00",
-  "checked": 70,
+  "updated": "2027-01-02T04:42:48.967080-07:00",
+  "checked": 77,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -1852,6 +1852,63 @@
       "pathway": "Systems transition",
       "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
       "payReference": null
+    },
+    {
+      "title": "Aerospace Systems Engineer II",
+      "company": "Blue Origin",
+      "state": "DEN",
+      "states": [
+        "DEN"
+      ],
+      "location": "Denver, CO; 2 Locations; Huntsville, AL",
+      "workplace": "",
+      "url": "https://blueorigin.wd5.myworkdayjobs.com/en-US/BlueOrigin/job/Denver-CO/Aerospace-Systems-Engineer-II_R76107-1",
+      "track": "Systems / Test",
+      "about": "Application close date: Applications will be accepted on an ongoing basis until the requisition is closed. At Blue Origin, we envision millions of people living and working in space for the benefit of Earth. We\u2019re working to develop reusable, safe, and low-cost space vehicles and systems within a culture of safety, collaboration, and inclusion. Join our team of problem solvers as we add new chapters to the history of spaceflight! This role is part of Blue National Security (BNS), where our focus is the design, development, and delivery of launch and spacecraft systems for national security missions. Through Blue Ring, our all-in-one, high-pow",
+      "salary": "$90,934.00 - $127,307.25",
+      "clearance": [],
+      "experience": [
+        "At least 3 years of relevant experience in space systems engineering, integration and test, verification and validation."
+      ],
+      "preferredExperience": [],
+      "requirements": [
+        "Minimum Qualifications:",
+        "Minimum of a B.S. degree in Electrical, Mechanical, Aerospace Engineering, or equivalent technical field.",
+        "At least 3 years of relevant experience in space systems engineering, integration and test, verification and validation.",
+        "Experience defining space system requirements, mission concepts, verification approaches, or test objectives that span a broad range of mission needs.",
+        "Experience supporting test planning, test procedure development, test execution, anomaly resolution, or verification closure.",
+        "Experience and familiarity with spacecraft flight and ground software desired.",
+        "Preferred Qualifications:",
+        "Experience supporting NASA, lunar, cislunar, Moon Base Transportation, Commercial Lunar Payload Services (CLPS)-style, or commercial lunar transportation missions.",
+        "Experience with spacecraft system-level integration and test, environmental test, mission simulations, hardware-in-the-loop testing, software-in-the-loop testing, or integrated spacecraft verification campaigns.",
+        "Domain experience with spacecraft system and subsystem functions, interfaces, and communication protocols, such as serial, 1553, Ethernet, embedded software, and related spacecraft avionics interfaces."
+      ],
+      "skills": [
+        "Test & evaluation"
+      ],
+      "source": "Employer careers \u00b7 Workday",
+      "posted": "",
+      "deadline": "",
+      "checked": "2027-01-02",
+      "requiredYears": 3,
+      "score": 75,
+      "profileScore": 75,
+      "fitBand": "verify",
+      "fitCautions": [
+        "Confirm three-year minimum and which related experience counts"
+      ],
+      "matchedSkills": [
+        "Test & evaluation"
+      ],
+      "professionalMatches": [
+        "Test & evaluation"
+      ],
+      "projectMatches": [],
+      "growthSkills": [],
+      "pathway": "Systems transition",
+      "applicationFocus": "Translate cyber test and mission-analysis work into verification, validation, requirements and integration evidence.",
+      "payReference": null,
+      "newSince": "2027-01-02"
     },
     {
       "title": "SIGINT Systems Engineer - Junior",
@@ -4909,7 +4966,7 @@
       "source": "Employer careers \u00b7 Workday",
       "posted": "",
       "deadline": "",
-      "checked": "2026-12-31",
+      "checked": "2027-01-02",
       "requiredYears": 4,
       "score": 81,
       "profileScore": 81,
@@ -5875,6 +5932,10 @@
     },
     "caci|caci.wd1.myworkdayjobs.com/External/job/Everett-WA-US/C--Software-Engineer_330694": {
       "newSince": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Denver-CO/Aerospace-Systems-Engineer-II_R76107-1": {
+      "newSince": "2027-01-02",
       "lastSeen": "2027-01-02"
     }
   }
