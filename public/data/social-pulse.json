@@ -88,17 +88,22 @@
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "Massive Strikes and an Unclear End Game",
+          "title": "Massive Strikes in Iran and Trump’s Unclear End Game",
           "url": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-strikes-end-game.html",
           "source": "The New York Times"
+        },
+        {
+          "title": "Air France halts Middle East flights following new Iran strikes",
+          "url": "https://www.reuters.com/world/middle-east/air-france-halts-middle-east-flights-following-new-iran-strikes-2027-01-02/",
+          "source": "Reuters"
         }
       ],
       "traffic": "5000+"
     }
   ],
-  "discussionUpdated": "2027-01-02T10:52:36.612876+00:00",
-  "searchUpdated": "2027-01-02T10:52:36.612876+00:00",
+  "discussionUpdated": "2027-01-02T11:09:01.600781+00:00",
+  "searchUpdated": "2027-01-02T11:09:01.600781+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-02T10:52:36.612876+00:00"
+  "attemptedAt": "2027-01-02T11:09:01.600781+00:00"
 }

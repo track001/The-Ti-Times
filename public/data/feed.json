@@ -86,14 +86,14 @@
       "completedAt": "2027-01-02T07:38:16.683640+00:00"
     }
   ],
-  "generatedAt": "2027-01-02T10:52:30.018398+00:00",
-  "collectionStartedAt": "2027-01-02T10:51:14.355926+00:00",
+  "generatedAt": "2027-01-02T11:08:54.695491+00:00",
+  "collectionStartedAt": "2027-01-02T11:07:41.253432+00:00",
   "latestArticleAt": "2027-01-02T05:00:00+00:00",
   "successfulSources": 96,
   "totalSources": 96,
   "failedSources": [],
-  "rawArticleCount": 1420,
-  "clusteredStoryCount": 1288,
+  "rawArticleCount": 1419,
+  "clusteredStoryCount": 1287,
   "storyCount": 94,
   "groupedStories": 32,
   "duplicatesConsolidated": 132,
