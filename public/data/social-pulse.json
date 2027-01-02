@@ -68,6 +68,53 @@
   ],
   "searches": [
     {
+      "title": "xbox games",
+      "published": "2027-01-02T11:10:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Xbox Ends 2026 with More Changes, More Drama, and Still No Plan",
+          "url": "https://www.polygon.com/xbox-2026-year-in-review/",
+          "source": "Polygon"
+        }
+      ],
+      "traffic": "200+"
+    },
+    {
+      "title": "price of oil",
+      "published": "2027-01-02T11:00:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Oil prices could top $100 again, analysts say, amid fresh U.S. strikes on Iran",
+          "url": "https://www.cnbc.com/2027/01/02/oil-prices-could-top-100-analysts-say-amid-new-us-strikes-on-iran.html",
+          "source": "CNBC"
+        },
+        {
+          "title": "Trump says US struck Iran in missile, aerial and drone attack",
+          "url": "https://www.reuters.com/world/middle-east/trump-says-us-struck-iran-missile-aerial-drone-attack-2027-01-01/",
+          "source": "Reuters"
+        }
+      ],
+      "traffic": "1000+"
+    },
+    {
+      "title": "elina svitolina",
+      "published": "2027-01-02T10:50:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Elina Svitolina’s disastrous interview was heard around the world. She wants to explain it all",
+          "url": "https://www.nytimes.com/athletic/7870892/2027/01/02/elina-svitolina-interview-monfils-sabalenka-tennis/",
+          "source": "The New York Times"
+        }
+      ],
+      "traffic": "100+"
+    },
+    {
       "title": "sydney fc",
       "published": "2027-01-02T10:30:00+00:00",
       "source": "Google Trends (US)",
@@ -80,30 +127,11 @@
         }
       ],
       "traffic": "100+"
-    },
-    {
-      "title": "chuck schumer",
-      "published": "2027-01-02T09:50:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Massive Strikes in Iran and Trump’s Unclear End Game",
-          "url": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-strikes-end-game.html",
-          "source": "The New York Times"
-        },
-        {
-          "title": "Air France halts Middle East flights following new Iran strikes",
-          "url": "https://www.reuters.com/world/middle-east/air-france-halts-middle-east-flights-following-new-iran-strikes-2027-01-02/",
-          "source": "Reuters"
-        }
-      ],
-      "traffic": "5000+"
     }
   ],
-  "discussionUpdated": "2027-01-02T11:09:01.600781+00:00",
-  "searchUpdated": "2027-01-02T11:09:01.600781+00:00",
+  "discussionUpdated": "2027-01-02T11:23:11.483347+00:00",
+  "searchUpdated": "2027-01-02T11:23:11.483347+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-02T11:09:01.600781+00:00"
+  "attemptedAt": "2027-01-02T11:23:11.483347+00:00"
 }

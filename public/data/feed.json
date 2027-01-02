@@ -86,17 +86,17 @@
       "completedAt": "2027-01-02T07:38:16.683640+00:00"
     }
   ],
-  "generatedAt": "2027-01-02T11:08:54.695491+00:00",
-  "collectionStartedAt": "2027-01-02T11:07:41.253432+00:00",
+  "generatedAt": "2027-01-02T11:23:04.109890+00:00",
+  "collectionStartedAt": "2027-01-02T11:21:45.640946+00:00",
   "latestArticleAt": "2027-01-02T05:00:00+00:00",
   "successfulSources": 96,
   "totalSources": 96,
   "failedSources": [],
-  "rawArticleCount": 1419,
-  "clusteredStoryCount": 1287,
+  "rawArticleCount": 1430,
+  "clusteredStoryCount": 1302,
   "storyCount": 94,
   "groupedStories": 32,
-  "duplicatesConsolidated": 132,
+  "duplicatesConsolidated": 128,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -240,7 +240,7 @@
           "source": "Gripped Climbing Magazine",
           "summary": "",
           "category": "Climbing",
-          "published": "2027-01-02T01:53:36+00:00",
+          "published": "2027-01-02T09:03:52+00:00",
           "priority": "informational"
         },
         {
@@ -586,7 +586,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Computing & systems"
+      "editorialLane": "Computing & systems",
+      "readingParagraphs": [
+        "IEEE Member Allan Pincus shows off Computer Junkyard, the board game he developed that lets players build computers. Players use puzzle pieces that represent components of vintage hardware capable of running the computers.",
+        "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared. The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish.",
+        "“I wish there were a computer-type game that wasn’t on the computer that we could all play around the table,” he recalls saying."
+      ]
     },
     {
       "title": "NASA's OSIRIS-APEX probe used Earth as a stand-in to practice hunting for habitable planets",
@@ -721,7 +726,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Computing & systems"
+      "editorialLane": "Computing & systems",
+      "readingParagraphs": [
+        "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files.",
+        "The editor’s strict modeline protection, which is enabled by default for non-root users, does not prevent exploitation.",
+        "Tracked as CVE-2026-160591, the vulnerability received a high severity score of 8.5 and affects all Vim for terminal versions before 9.2.1608, released on December 27. The graphical version of Vim is not affected."
+      ]
     },
     {
       "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
@@ -767,7 +777,10 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
+      "editorialLane": "Research & evaluations",
+      "readingParagraphs": [
+        "TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan, a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher. The same protocol works across public and private catalogs."
+      ]
     },
     {
       "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
@@ -789,7 +802,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Security engineering"
+      "editorialLane": "Security engineering",
+      "readingParagraphs": [
+        "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins.",
+        "In a joint statement on Wednesday, five U.S. federal agencies responsible for national intelligence, cybersecurity strategy, digital defense, and technical standards said that AI labs shared “novel findings that pose a risk to some traditional public key cryptography.”",
+        "The agencies are calling for an accelerated transition to post-quantum cryptography (PQC), urging organizations to make it a priority and act with greater urgency."
+      ]
     },
     {
       "title": "Woody Allen Rejects Idea He Married His Daughter, Explains His ‘Nastiness’ in Wild Interview: ‘I Have No Excuse Except That I’m a Rotten Human Being’",
@@ -975,7 +993,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Computing & systems"
+      "editorialLane": "Computing & systems",
+      "readingParagraphs": [
+        "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access.",
+        "Tokyo-based cybersecurity firm Ikotas Labs found the vulnerability (tracked as CVE-2026-157642) in the kernel's Netfilter subsystem and submitted a patch last week.",
+        "\"The Linux host firewall checks fields such as the protocol and destination port to decide whether to allow a packet through. When the kernel reassembled an IPv6 packet containing certain extension headers, it could record the wrong position for the transport header, which contains the destination port,\" Ikotas Labs explains."
+      ]
     },
     {
       "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
@@ -1019,7 +1042,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Vulnerabilities"
+      "editorialLane": "Vulnerabilities",
+      "readingParagraphs": [
+        "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers.",
+        "The company alerted users to the patches earlier this month in a pre-release notification, warning that some of the flaws were being exploited in zero-day, AI-assisted attacks.",
+        "At the time, the vendor did not share details about the incidents or the vulnerabilities. In a new security bulletin, PaperCut explains that an attacker chained up to four flaws in multiple steps to achieve remote code execution on target systems."
+      ]
     },
     {
       "title": "Introducing the Lunar New Year Special Edition Controller",
@@ -1107,7 +1135,12 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "readingParagraphs": [
+        "For agencies pursuing AI-enabled mission systems, cyber operations and automation initiatives, the lesson is not that AI has become malicious. The lesson is that agentic AI fundamentally changes the threat model.",
+        "Generative AI produces content. Agentic AI pursues goals.",
+        "Instead of answering a prompt, agents can plan tasks, use tools, access data, make decisions, adapt to obstacles, and retry until objectives are achieved. Those capabilities unlock tremendous opportunities for government operations, but they also introduce risks traditionally associated with human attackers."
+      ]
     },
     {
       "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
@@ -1665,7 +1698,12 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 2,
+      "readingParagraphs": [
+        "The service is turning a 120,000-square-foot building into a secure facility for its Cyber Command.",
+        "The Coast Guard is converting an existing building in Riverdale, Maryland, into a centralized headquarters for its cyber forces in an effort to improve coordination and accelerate decision-making across the service’s cyber operations.",
+        "The service awarded a $200 million contract to the Whiting-Turner Construction Company to turn a 120,000-square-foot building into a secure facility for the U.S. Coast Guard Cyber Command."
+      ]
     },
     {
       "title": "At the tactical edge, zero trust protects the data that drives the mission",
@@ -1695,7 +1733,12 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 2,
+      "readingParagraphs": [
+        "As military operations become more distributed, data-driven and AI-enabled, securing that access is increasingly tied to national security.",
+        "As the Pentagon prepares to release its new cyber strategy, military leaders are increasingly focused on how cyber capabilities can be more closely integrated into operations and better support commanders in the field.",
+        "As that effort moves forward, the tactical edge will continue to be the most critical proving ground. Warfighters operating in degraded, disconnected, intermittent or limited (DDIL) connected areas of operation will need secure access to mission-critical data and applications without exposing them to unauthorized access or unnecessary cyber risk."
+      ]
     },
     {
       "title": "‘Avengers: Doomsday’ Directors Confront Those Deaths and Bad Reviews: ‘People Forget These Are Kids’ Movies’ and Must Appeal to the ‘10-Year-Old in Us’",
@@ -1838,7 +1881,11 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Economy & employment"
+      "editorialLane": "Economy & employment",
+      "readingParagraphs": [
+        "Personal income increased $94.3 billion (0.3 percent at a monthly rate) in November, according to estimates released today by the U.S. Bureau of Economic Analysis (BEA). Disposable personal income (DPI)—personal income less personal current taxes—increased $85.6 billion (0.3 percent), and personal consumption expenditures (PCE) increased $89.2 billion (0.4 percent).",
+        "Personal outlays—the sum of PCE, personal interest payments, and personal current transfer payments—increased $96.0 billion in November. Personal saving was $1.04 trillion, and the personal saving rate—personal saving as a percentage of DPI—was 4.2 percent."
+      ]
     },
     {
       "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
@@ -1860,7 +1907,11 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Economy & employment"
+      "editorialLane": "Economy & employment",
+      "readingParagraphs": [
+        "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the third estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent.",
+        "Real GDP increased at the same rate as in the second estimate. Upward revisions to investment and exports were offset by a downward revision to consumer spending. Imports, which are a subtraction in the calculation of GDP, were revised down. For more information, refer to the \"Technical Notes\" below."
+      ]
     },
     {
       "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
@@ -1912,7 +1963,10 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 2,
+      "readingParagraphs": [
+        "When the Defense Department (DoD) announced on July 13 that it would suspend the Cybersecurity Maturity Model Certification (CMMC) phase II requirements, some in the defense industrial base (DIB) saw it as a reason to pause compliance efforts. But while it may be tempting to view the sidelining of the requirement for a thorough review by a certified third-party assessment organization (C3PAO) as a reprieve, the reality is very different."
+      ]
     },
     {
       "title": "This Is Pepa Šindel’s Hardest First Ascent",
@@ -2179,7 +2233,12 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 3
+      "sourceCount": 3,
+      "readingParagraphs": [
+        "The Senate is leaving town for the year without taking a final vote on Kirsten Davies’ nomination for national cyber director.",
+        "The Senate is set close out the year without confirming Trump administration nominees for two key cybersecurity leadership positions, drastically narrowing their chances of getting confirmed with Democrats taking the majority in 2027.",
+        "The Senate adjourned early Sunday morning without voting on the nomination for Kirsten Davies to be the next national cyber director. She wasn’t included in a final package of Trump administration nominees after the Senate unanimously withdrew cloture on her nomination."
+      ]
     },
     {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
@@ -2201,7 +2260,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Inflation & rates"
+      "editorialLane": "Inflation & rates",
+      "readingParagraphs": [
+        "The Federal Reserve, the central bank of the United States, provides the nation with a safe, flexible, and stable monetary and financial system.",
+        "The Federal Reserve Board on Monday announced that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect. While changes to this additional capital requirement were finalized earlier this month, they will become effective on January 1, 2028. This action will prevent unnecessary volatility in capital requirements.",
+        "For media inquiries, please email [email protected] or call 202-452-2955."
+      ]
     },
     {
       "title": "Michaela Kiersch Sending Juneru V15",
@@ -2262,7 +2326,12 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 2
+      "sourceCount": 2,
+      "readingParagraphs": [
+        "Sen. King’s bill would require AI developers to contribute to a $1 billion recovery fund for AI-powered hacks into critical infrastructure systems.",
+        "Federal employees and contractors trust Federal News Network. Partner with us to reach them.",
+        "Michele Sandiford is a Federal Drive producer at Federal News Network."
+      ]
     },
     {
       "title": "Cyber Force study fails the assignment",
@@ -2366,7 +2435,11 @@
           "priority": "informational"
         }
       ],
-      "sourceCount": 1
+      "sourceCount": 1,
+      "readingParagraphs": [
+        "The federal defenders who come out ahead will be those whose early warning is fast, relevant, and informed enough to act on.",
+        "The FBI’s September 2026 Cyber Strategy reflects a fundamental shift in the cyber threat environment: Nation-state actors are penetrating U.S. networks, including critical infrastructure, while criminal groups target shared services where a single compromise can affect multiple sectors."
+      ]
     },
     {
       "title": "Accelerating the transition to stronger cryptography",
@@ -2652,7 +2725,10 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Inflation & rates"
+      "editorialLane": "Inflation & rates",
+      "readingParagraphs": [
+        "The presence of a predictable seasonal pattern in time series data after seasonal adjustment has been performed is often referred to as \"residual seasonality.\" The monthly index for core PCE prices, which is only available on a seasonally-adjusted basis, is one macroeconomic time series suspected of showing residual seasonality: A number of research notes, including Peneva and Sadée (2019), have documented the tendency for this measure of prices to rise more briskly in the early months of the calendar year and less briskly late in the year."
+      ]
     },
     {
       "title": "FEDS Note: Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
@@ -2674,7 +2750,11 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Inflation & rates"
+      "editorialLane": "Inflation & rates",
+      "readingParagraphs": [
+        "Note: WTI Cushing crude spot price, petroleum refining PPI, and Gulf Coast wholesale spot prices for gasoline, diesel, and jet fuel, each indexed to January 2026 = 100. All series end in September 2026.",
+        "Source: Bureau of Labor Statistics, Energy Information Administration, author’s calculations."
+      ]
     },
     {
       "title": "Bill Atkinson, Gunks Climber and Mentor, Was “A Role Model for All of Us”",
@@ -2749,7 +2829,11 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Economy & employment"
+      "editorialLane": "Economy & employment",
+      "readingParagraphs": [
+        "Today, the U.S. Bureau of Economic Analysis released new annual statistics on real personal consumption expenditures, real personal income, and regional price parities for all 50 states and the District of Columbia for 2025.",
+        "Real PCE by state increased in 47 states and the District of Columbia in 2025. The percent change in real PCE ranged from 5.6 percent in Florida to –0.1 percent in Nebraska and Utah and remained unchanged in South Dakota."
+      ]
     },
     {
       "title": "Federal Reserve issues FOMC statement",
@@ -2771,7 +2855,11 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Inflation & rates"
+      "editorialLane": "Inflation & rates",
+      "readingParagraphs": [
+        "The Federal Reserve, the central bank of the United States, provides the nation with a safe, flexible, and stable monetary and financial system.",
+        "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system."
+      ]
     },
     {
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
@@ -2793,7 +2881,12 @@
         }
       ],
       "sourceCount": 1,
-      "editorialLane": "Inflation & rates"
+      "editorialLane": "Inflation & rates",
+      "readingParagraphs": [
+        "The Federal Reserve, the central bank of the United States, provides the nation with a safe, flexible, and stable monetary and financial system.",
+        "The attached tables and charts released on Wednesday summarize the economic projections made by Federal Open Market Committee participants in conjunction with the December 8-9 meeting.",
+        "For media inquiries, email [email protected] or call 202-452-2955."
+      ]
     },
     {
       "title": "#204 Commercial Routesetter’s Roundtable — The Objective Of A Setter, How Different Countries Set, and What Makes A Climb Great?",

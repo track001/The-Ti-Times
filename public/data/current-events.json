@@ -1,14 +1,32 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T11:08:56.412222+00:00",
+  "updated": "2027-01-02T11:23:05.860607+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
       "kind": "security",
+      "title": "Why have the US and Israel launched fresh strikes on Iran?",
+      "summary": "New US-Israeli strikes on Iran have sparked a new wave of hostilities across the Gulf, as explosions have been in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait also say they are responding to missile threats",
+      "source": "BBC",
+      "published": "2027-01-02T11:15:04+00:00",
+      "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "President Trump says US and Israel have launched joint campaign against Iran",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdlFEWlBBSEZadkJobjZfcXhQRXYwN1RrREQwTU01LVBSWjFsMjVXQWhfUzlIUE5QVE9uaWFRMldlNEw4dV9ISS1rMEI5V1lnNWlvaDF6V0dNNkFiTW82Mkl6cy1hNU9DNTlPdTM4TjROSXZUSS1ZSWhyRC1JVk5Iak5BZjJsaE8wV0hVUjdfanktYTcxTWVDVDBLc3RXakxJd3hLSkRpOUdDaWVfNmZndG1FZlZzakhFNFJ4aFNvVVdFeHpwa2pyQThkRzVUUFU?oc=5",
+          "source": "Associated Press",
+          "published": "2027-01-02T02:24:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "United States",
+      "kind": "security",
       "title": "What we know about US and Israel's latest strikes on Iran",
       "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
       "source": "BBC",
-      "published": "2027-01-02T10:58:36+00:00",
+      "published": "2027-01-02T11:13:58+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
       "responses": []
     },
@@ -18,27 +36,19 @@
       "title": "US, Israel strike Iran in major escalation of 10-month-old war",
       "summary": "",
       "source": "Reuters",
-      "published": "2027-01-02T10:55:45+00:00",
+      "published": "2027-01-02T11:05:23+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
       "responses": []
     },
     {
       "region": "Americas",
       "kind": "security",
-      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-      "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
-      "source": "BBC",
-      "published": "2027-01-02T09:57:02+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-01T03:05:02+00:00"
-        }
-      ]
+      "title": "US and Israel target Iran’s leadership in overnight strikes relaunching unpopular war",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-02T10:41:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5",
+      "responses": []
     },
     {
       "region": "Middle East & Gulf",
@@ -94,41 +104,25 @@
       "published": "2027-01-01T14:56:15+00:00",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzFhUFNkZlE3clRWVDBFNEs1NFRLaXJlTWhLY0xNYmZybGZFZGFNdzFwVDJOVHp0bVh6Q19lWFAyZmRkdlJ0blFrNzFaRUozX2p3SnRWMkZZMkFLV2hOb0RqNml1VFc3NXVsd2RoWV96cGM3VGpKMS01dHU0d0NuUVd0UWZuUWg5QlNGUzREbWNZdGp6ZDRmTTNkOVdxdGoxejZUc29JcmsxdjlOaXVFUTRmTnc0M0xVaVk2R0VZbw?oc=5",
       "responses": []
-    },
-    {
-      "region": "United States",
-      "kind": "diplomacy",
-      "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-01T03:05:02+00:00",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
-      "responses": [
-        {
-          "label": "U.S. response",
-          "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-30T10:16:00+00:00"
-        },
-        {
-          "label": "Reported position",
-          "title": "EU opposes any unilateral change across Taiwan Strait, spokesperson says",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-01T10:57:43+00:00"
-        }
-      ]
     }
   ],
   "history": [
     {
       "region": "Middle East & Gulf",
       "kind": "security",
+      "title": "Why have the US and Israel launched fresh strikes on Iran?",
+      "summary": "New US-Israeli strikes on Iran have sparked a new wave of hostilities across the Gulf, as explosions have been in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait also say they are responding to missile threats",
+      "source": "BBC",
+      "published": "2027-01-02T11:15:04+00:00",
+      "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
       "title": "What we know about US and Israel's latest strikes on Iran",
       "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
       "source": "BBC",
-      "published": "2027-01-02T10:58:36+00:00",
+      "published": "2027-01-02T11:13:58+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss"
     },
     {
@@ -137,8 +131,17 @@
       "title": "US, Israel strike Iran in major escalation of 10-month-old war",
       "summary": "",
       "source": "Reuters",
-      "published": "2027-01-02T10:55:45+00:00",
+      "published": "2027-01-02T11:05:23+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "US and Israel target Iran’s leadership in overnight strikes relaunching unpopular war",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-02T10:41:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5"
     },
     {
       "region": "Americas",
@@ -148,15 +151,6 @@
       "source": "BBC",
       "published": "2027-01-02T09:57:02+00:00",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5"
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "US and Israel target Iran’s leadership in overnight strikes relaunching unpopular war",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2027-01-02T09:44:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5"
     },
     {
       "region": "Middle East & Gulf",
@@ -863,6 +857,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T11:08:56.412222+00:00",
-  "attemptedAt": "2027-01-02T11:08:56.412222+00:00"
+  "localCheckedAt": "2027-01-02T11:23:05.860607+00:00",
+  "attemptedAt": "2027-01-02T11:23:05.860607+00:00"
 }
