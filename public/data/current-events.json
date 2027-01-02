@@ -1,25 +1,43 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T09:30:44.079937+00:00",
+  "updated": "2027-01-02T10:52:31.698042+00:00",
   "stories": [
     {
-      "region": "Middle East & Gulf",
+      "region": "United States",
       "kind": "security",
       "title": "US, Israel strike Iran in major escalation of 10-month-old war",
       "summary": "",
       "source": "Reuters",
-      "published": "2027-01-02T09:13:22+00:00",
+      "published": "2027-01-02T10:09:07+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
       "responses": []
     },
     {
-      "region": "United States",
+      "region": "Americas",
       "kind": "security",
-      "title": "What we know about US and Israel's latest strikes on Iran",
-      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
       "source": "BBC",
-      "published": "2027-01-02T08:23:17+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "published": "2027-01-02T09:57:02+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
+          "source": "Reuters",
+          "published": "2027-01-01T03:05:02+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "US and Israel target Iran’s leadership in overnight strikes relaunching unpopular war",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-02T09:44:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5",
       "responses": []
     },
     {
@@ -31,24 +49,6 @@
       "published": "2027-01-02T07:58:45+00:00",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5",
       "responses": []
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-      "summary": "",
-      "source": "BBC",
-      "published": "2027-01-02T07:31:51+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "UN watchdog IAEA says Iran confirms attacks on Fordow nuclear facility",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-02T07:58:45+00:00"
-        }
-      ]
     },
     {
       "region": "United States",
@@ -123,13 +123,31 @@
   ],
   "history": [
     {
-      "region": "Middle East & Gulf",
+      "region": "United States",
       "kind": "security",
       "title": "US, Israel strike Iran in major escalation of 10-month-old war",
       "summary": "",
       "source": "Reuters",
-      "published": "2027-01-02T09:13:22+00:00",
+      "published": "2027-01-02T10:09:07+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
+      "source": "BBC",
+      "published": "2027-01-02T09:57:02+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "US and Israel target Iran’s leadership in overnight strikes relaunching unpopular war",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-02T09:44:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5"
     },
     {
       "region": "United States",
@@ -148,15 +166,6 @@
       "source": "Reuters",
       "published": "2027-01-02T07:58:45+00:00",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-      "summary": "",
-      "source": "BBC",
-      "published": "2027-01-02T07:31:51+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5"
     },
     {
       "region": "Middle East & Gulf",
@@ -854,6 +863,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T09:30:44.079937+00:00",
-  "attemptedAt": "2027-01-02T09:30:44.079937+00:00"
+  "localCheckedAt": "2027-01-02T10:52:31.698042+00:00",
+  "attemptedAt": "2027-01-02T10:52:31.698042+00:00"
 }

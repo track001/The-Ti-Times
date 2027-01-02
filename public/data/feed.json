@@ -86,17 +86,17 @@
       "completedAt": "2027-01-02T07:38:16.683640+00:00"
     }
   ],
-  "generatedAt": "2027-01-02T09:30:42.680648+00:00",
-  "collectionStartedAt": "2027-01-02T09:29:20.935074+00:00",
+  "generatedAt": "2027-01-02T10:52:30.018398+00:00",
+  "collectionStartedAt": "2027-01-02T10:51:14.355926+00:00",
   "latestArticleAt": "2027-01-02T05:00:00+00:00",
   "successfulSources": 96,
   "totalSources": 96,
   "failedSources": [],
-  "rawArticleCount": 1416,
-  "clusteredStoryCount": 1280,
+  "rawArticleCount": 1420,
+  "clusteredStoryCount": 1288,
   "storyCount": 94,
   "groupedStories": 32,
-  "duplicatesConsolidated": 136,
+  "duplicatesConsolidated": 132,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
