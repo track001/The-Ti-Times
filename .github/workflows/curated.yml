@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'src/FeedStory.jsx'
+      - 'src/PublisherPage.jsx'
       - 'src/ReadingProgress.jsx'
       - 'src/readingQueue.js'
       - 'src/editorialHeaders.css'
@@ -28,7 +29,7 @@ jobs:
         run: |
           python -m pip install playwright==1.62.0
           mkdir stories
-          cp src/{FeedStory.jsx,ReadingProgress.jsx,readingQueue.js,editorialTypography.js} stories/
+          cp src/{PublisherPage.jsx,FeedStory.jsx,ReadingProgress.jsx,readingQueue.js,editorialTypography.js} stories/
           cat > stories/accountStorage.js <<'EOF'
           export const getAccountSnapshot=()=>location.search.includes('guest')?{state:'signed-out'}:{state:'signed-in',user:{id:'fixture'},diningOnly:location.search.includes('limited')}
           export const accountStorage={getItem:()=>localStorage.getItem('sample'),setItem:async(k,v)=>{localStorage.setItem('sample',v);return true}}
