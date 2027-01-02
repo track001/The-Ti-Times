@@ -1265,6 +1265,7 @@ def update_research():
                 "authors": authors,
                 "bullets": bullets,
                 "summary": shorten(abstract, 360),
+                "abstractText": abstract,
                 "summaryType": "Extractive abstract highlights",
                 "score": relevance
             })

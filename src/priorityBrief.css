@@ -41,3 +41,5 @@ body main .story-in-place>summary svg{flex:none}
 body main .story-in-place[open]>summary svg{transform:rotate(180deg)}
 body main .brief-row>div:first-child{min-width:0;flex:1}
 body main section[aria-label="Current events"]{max-width:none!important;width:100%;box-sizing:border-box}
+
+body main.app .page-content > section.news-trends-shell{max-width:none!important;width:100%;min-width:0;box-sizing:border-box}

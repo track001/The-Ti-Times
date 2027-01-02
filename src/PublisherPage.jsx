@@ -6,6 +6,9 @@ export default function PublisherPage({item}){
  let url;
  try { url=new URL(item.url); } catch { return null; }
  if(url.protocol!=='https:'||url.username||url.password||url.port||url.hostname==='news.google.com'||url.hostname===window.location.hostname)return null;
+ if(/(^|\.)arxiv\.org$/i.test(url.hostname)){
+  return item.abstractText?<details className="inline-publisher"><summary>Read the Abstract</summary><p style={{whiteSpace:'normal',lineHeight:1.6}}>{item.abstractText}</p></details>:null;
+ }
  return <details className="inline-publisher" onToggle={e=>setOpened(e.currentTarget.open)}>
   <summary>View Publisher Page Here</summary>
   {opened&&<>
