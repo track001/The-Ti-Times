@@ -50,8 +50,46 @@ export function sameDevelopingStory(a,b){
   const aw=threadWords(at),bw=threadWords(bt);
   return a.region===b.region && [...aw].filter(w=>bw.has(w)).length>=3;
 }
+
+const reportKey = item => [item.source,item.title].join(' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function distinctReports(story,history){
+ const byTitle=new Map();
+ for(const item of history){
+  if(!item?.title||!validLink(item.url)||item.url===story.url||reportKey(item)===reportKey(story))continue;
+  const key=reportKey(item), old=byTitle.get(key);
+  if(!old||(!old.summary&&item.summary))byTitle.set(key,item);
+ }
+ return [...byTitle.values()];
+}
+const readableSummary = item => {
+ const s=String(item.summary||'').trim();
+ return s && !/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(s) && s.toLowerCase()!==item.title?.toLowerCase() ? s : '';
+};
+function InlineBrief({story,stories,data}){
+ const history=[...stories,...(Array.isArray(data?.history)?data.history:[])];
+ const summary=readableSummary(story)||readableSummary(history.find(x=>reportKey(x)===reportKey(story)&&readableSummary(x))||{});
+ const iran=/^2027-01-0[12]/.test(story.published)&&/\b(?:iran|iranian|fordow?)\b/i.test(story.title)&&/\b(?:strikes?|attack[s]?|bombing)\b/i.test(story.title);
+ const related=distinctReports(story,history).find(x=>readableSummary(x)&&sameDevelopingStory(story,x)&&Math.abs(Date.parse(x.published)-Date.parse(story.published))<2*DAY);
+ return <div className="inline-news-brief" style={{color:'#d0cdd4',maxWidth:'72ch',lineHeight:1.55,display:'grid',gap:9,margin:'4px 0 12px',overflowWrap:'anywhere'}}>
+  {summary&&<div>{displayProse(summary)}</div>}
+  {iran ? <>
+   <small>Jan 2, 2027 · Reporting from Reuters and AP</small>
+   <div>After months of stalled talks over Iran’s nuclear program and shipping through the Strait of Hormuz, the U.S. and Israel struck military sites, nuclear facilities, and senior leaders in Iran. Iran fired missiles and drones in response. One person was killed in Dubai, and the U.S. Embassy in Riyadh was hit, according to AP.</div>
+   <div><strong>Two different targets.</strong> The U.S. says it used a large conventional bomb on Farsi Island. Separately, Iran told the UN’s nuclear watchdog that its Fordow facility was hit. The agency said there were no reports of elevated radiation outside the site. How much damage occurred inside was still unclear.</div>
+   <div><strong>Why now?</strong> Trump says he wants to pressure Iran into accepting U.S. demands. Israel’s prime minister warned the fighting could last. Iran’s UN mission accused both countries of violating the UN Charter. Gulf governments that urged restraint now face incoming fire and threats to oil shipments.</div>
+   <div><strong>Could it spread?</strong> The fighting has already crossed borders. A wider war would become more likely if other major powers entered combat directly. These reports don’t establish that a world war is imminent. Watch for attacks on energy facilities, changes to shipping, and whether mediators can restart talks.</div>
+   <div style={{display:'flex',flexWrap:'wrap',gap:'6px 14px'}}>
+    <a target="_blank" rel="noopener noreferrer" href="https://apnews.com/article/3a8d6e7932bd765ac519cd7775c17223">AP on the strikes</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.reuters.com/world/middle-east/un-watchdog-iaea-seeks-nuclear-safety-information-iran-2027-01-02/">Reuters on Fordow</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.axios.com/2027/01/02/trump-iran-strikes-gulf-allies-retaliation">Gulf reactions</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.ft.com/content/01183fa8-c6a2-4106-98cb-d3b879bd9219">FT analysis</a>
+   </div>
+  </> : !summary && (related ? <div><a href={related.url} target="_blank" rel="noopener noreferrer">Related coverage from {related.source}</a> · {displayProse(readableSummary(related))}</div> : <small>{story.source} provided only a headline. No additional details are available in this edition.</small>)}
+ </div>;
+}
+
 function StoryTimeline({story,history=[]}){
- const prior=[...new Map(history.filter(x=>x.url!==story.url&&validLink(x.url)&&Number.isFinite(Date.parse(x.published))&&Date.now()-Date.parse(x.published)<=14*DAY&&Date.parse(x.published)<=Date.now()+DAY&&sameDevelopingStory(story,x)).map(x=>[x.url,x])).values()].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).slice(0,4).reverse();
+ const prior=[...new Map(distinctReports(story,history).filter(x=>x.url!==story.url&&validLink(x.url)&&Number.isFinite(Date.parse(x.published))&&Date.now()-Date.parse(x.published)<=14*DAY&&Date.parse(x.published)<=Date.now()+DAY&&sameDevelopingStory(story,x)).map(x=>[x.url,x])).values()].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).slice(0,4).reverse();
  if(!prior.length)return null;
  return <details className="story-context-related">
   <summary><span>{isChipThread(story)?'More recent reporting':'Related reporting'}<small>{prior.length} {prior.length===1?'report':'reports'} · oldest to newest · publication dates</small></span><ChevronDown size={18} aria-hidden="true"/></summary>
@@ -94,7 +132,7 @@ function BriefStory({entry,data,stories,lead=false}){
   <details className="priority-brief-detail">
    <summary><span>{displayTitle(story.title)}</span><ChevronDown size={17} aria-hidden="true"/></summary>
    <div className="priority-brief-context">
-    {story.summary&&<p>{displayProse(story.summary)}</p>}
+    <InlineBrief story={story} stories={stories} data={data}/>
     <a href={story.url} target="_blank" rel="noopener noreferrer">Read original source</a>
     <ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/><LearningSections><StoryConnections item={story} extra={stories}/><PlainTerms text={story.title+' '+(story.summary||'')}/></LearningSections>
    </div>
@@ -141,7 +179,7 @@ function CurrentEvents({saved=[],onSave}) {
             <span className="muted">{story.region}</span>{onSave&&<button className={'icon-button '+(starred?'starred':'')} style={{marginLeft:'auto'}} aria-label={starred?'Remove saved article':'Save article'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button>}
           </div>
           <h3 className="current-story-title" style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
-          <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/></div><LearningSections><StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections><PlainTerms text={story.title+' '+(story.summary||'')}/></LearningSections><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
+          <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}><InlineBrief story={story} stories={stories} data={data}/><ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/></div><LearningSections><StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections><PlainTerms text={story.title+' '+(story.summary||'')}/></LearningSections><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
           </div><ReadingActions item={story}/>
