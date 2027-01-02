@@ -102,6 +102,26 @@
         "url": "https://www.climbing.com/news/aidan-roberts-first-ascent-mistillery-the-nth-degree/"
       }
     ],
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5": [
+      {
+        "author": "Austin Lyons",
+        "published": "2026-12-15T23:33:44+00:00",
+        "source": "Chipstrat",
+        "subject": "Nvidia",
+        "subtitle": "How much of Nvidia's run came from industry tailwinds, and why those tailwinds are fading",
+        "title": "Peak Nvidia?",
+        "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
+      },
+      {
+        "author": "",
+        "published": "2026-12-09T00:00:00+00:00",
+        "source": "Jane Street Tech Blog",
+        "subject": "AI hardware",
+        "subtitle": "",
+        "title": "We're building a new ML compilers team at Jane Street, and we're hiring!",
+        "url": "https://blog.janestreet.com/ml-compilers-at-js/"
+      }
+    ],
     "https://openai.com/index/human-oversight-of-ai-research": [
       {
         "author": "",

@@ -1,34 +1,14 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T02:41:42.014244+00:00",
+  "updated": "2027-01-02T07:38:19.238013+00:00",
   "stories": [
-    {
-      "region": "United States",
-      "kind": "security",
-      "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-02T00:30:18+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "The US and Israel launch new joint strikes on Iran, Tehran fires missiles, and other Mideast news",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2027-01-01T23:56:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5",
-      "responses": []
-    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
       "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
       "source": "BBC",
-      "published": "2027-01-01T23:42:46+00:00",
+      "published": "2027-01-02T07:31:51+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
@@ -39,6 +19,56 @@
           "published": "2027-01-01T03:05:02+00:00"
         }
       ]
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T07:29:12+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+      "summary": "",
+      "source": "BBC",
+      "published": "2027-01-02T06:53:12+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAzTW1FUUtLVzRwS0xtTmJpWk9qd0FMc21jaVRkcC1ZVl9XXzdxRFFFMEFSR2gwT1hTRThEWnpwU3dOd2hSVmJHRUdKcjdhYjNDaHZqb3JydWY?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "summary": "",
+      "source": "BBC",
+      "published": "2027-01-02T06:21:36+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MZWp6R19CR2NQbG5JbmdIdG01YjZHT196cDRFRjFEMVdKSHV3YzRNZW1SZng5MFFDSEpXU25vMVQwbk5ya1otVFExSmxrQkhiX2hGaElTbkZQNHM?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "UN watchdog IAEA seeks nuclear safety information from Iran",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T06:17:46+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5",
+      "responses": []
+    },
+    {
+      "region": "United States",
+      "kind": "policy",
+      "title": "US restricts China's access to AI chips following Nvidia scandal",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T05:49:06+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5",
+      "responses": []
     },
     {
       "region": "Americas",
@@ -74,77 +104,62 @@
       "published": "2027-01-01T14:56:15+00:00",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzFhUFNkZlE3clRWVDBFNEs1NFRLaXJlTWhLY0xNYmZybGZFZGFNdzFwVDJOVHp0bVh6Q19lWFAyZmRkdlJ0blFrNzFaRUozX2p3SnRWMkZZMkFLV2hOb0RqNml1VFc3NXVsd2RoWV96cGM3VGpKMS01dHU0d0NuUVd0UWZuUWg5QlNGUzREbWNZdGp6ZDRmTTNkOVdxdGoxejZUc29JcmsxdjlOaXVFUTRmTnc0M0xVaVk2R0VZbw?oc=5",
       "responses": []
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "diplomacy",
-      "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2027-01-01T07:13:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5",
-      "responses": []
-    },
-    {
-      "region": "United States",
-      "kind": "diplomacy",
-      "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-01T03:05:02+00:00",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
-      "responses": [
-        {
-          "label": "U.S. response",
-          "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-30T10:16:00+00:00"
-        },
-        {
-          "label": "Reported position",
-          "title": "EU opposes any unilateral change across Taiwan Strait, spokesperson says",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-01T10:57:43+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "diplomacy",
-      "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-01T00:15:14+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-01T03:05:02+00:00"
-        },
-        {
-          "label": "U.S. response",
-          "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-30T10:16:00+00:00"
-        }
-      ]
     }
   ],
   "history": [
     {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
+      "source": "BBC",
+      "published": "2027-01-02T07:31:51+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
+    },
+    {
       "region": "United States",
       "kind": "security",
-      "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
+      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
       "summary": "",
       "source": "Reuters",
-      "published": "2027-01-02T00:30:18+00:00",
+      "published": "2027-01-02T07:29:12+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+      "summary": "",
+      "source": "BBC",
+      "published": "2027-01-02T06:53:12+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAzTW1FUUtLVzRwS0xtTmJpWk9qd0FMc21jaVRkcC1ZVl9XXzdxRFFFMEFSR2gwT1hTRThEWnpwU3dOd2hSVmJHRUdKcjdhYjNDaHZqb3JydWY?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "summary": "",
+      "source": "BBC",
+      "published": "2027-01-02T06:21:36+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MZWp6R19CR2NQbG5JbmdIdG01YjZHT196cDRFRjFEMVdKSHV3YzRNZW1SZng5MFFDSEpXU25vMVQwbk5ya1otVFExSmxrQkhiX2hGaElTbkZQNHM?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "UN watchdog IAEA seeks nuclear safety information from Iran",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T06:17:46+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
+    },
+    {
+      "region": "United States",
+      "kind": "policy",
+      "title": "US restricts China's access to AI chips following Nvidia scandal",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T05:49:06+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5"
     },
     {
       "region": "Americas",
@@ -154,15 +169,6 @@
       "source": "Associated Press",
       "published": "2027-01-01T23:56:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5"
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-      "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
-      "source": "BBC",
-      "published": "2027-01-01T23:42:46+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "Americas",
@@ -806,6 +812,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T02:41:42.014244+00:00",
-  "attemptedAt": "2027-01-02T02:41:42.014244+00:00"
+  "localCheckedAt": "2027-01-02T07:38:19.238013+00:00",
+  "attemptedAt": "2027-01-02T07:38:19.238013+00:00"
 }

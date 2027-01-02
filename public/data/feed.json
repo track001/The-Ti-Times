@@ -2,12 +2,6 @@
   "collectionTrigger": "schedule",
   "scheduledRuns": [
     {
-      "day": "2026-12-25",
-      "run": 2,
-      "scheduledAt": "2026-12-26T01:00:00+00:00",
-      "completedAt": "2026-12-26T07:05:36.953776+00:00"
-    },
-    {
       "day": "2026-12-26",
       "run": 1,
       "scheduledAt": "2026-12-26T13:00:00+00:00",
@@ -84,22 +78,31 @@
       "run": 1,
       "scheduledAt": "2027-01-01T13:00:00+00:00",
       "completedAt": "2027-01-01T20:44:36.353700+00:00"
+    },
+    {
+      "day": "2027-01-01",
+      "run": 2,
+      "scheduledAt": "2027-01-02T01:00:00+00:00",
+      "completedAt": "2027-01-02T07:38:16.683640+00:00"
     }
   ],
-  "generatedAt": "2027-01-01T20:44:36.353700+00:00",
-  "collectionStartedAt": "2027-01-01T20:44:20.796062+00:00",
-  "latestArticleAt": "2027-01-01T17:50:25+00:00",
-  "successfulSources": 94,
+  "generatedAt": "2027-01-02T07:38:16.683640+00:00",
+  "collectionStartedAt": "2027-01-02T07:38:02.152755+00:00",
+  "latestArticleAt": "2027-01-02T05:00:00+00:00",
+  "successfulSources": 91,
   "totalSources": 96,
   "failedSources": [
     "Google DeepMind",
-    "UKClimbing news"
+    "UKClimbing news",
+    "Routesetting education",
+    "AI agent incidents and oversight",
+    "Roblox discovery"
   ],
-  "rawArticleCount": 1409,
-  "clusteredStoryCount": 1270,
+  "rawArticleCount": 1362,
+  "clusteredStoryCount": 1226,
   "storyCount": 93,
   "groupedStories": 32,
-  "duplicatesConsolidated": 139,
+  "duplicatesConsolidated": 136,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
@@ -156,6 +159,109 @@
   },
   "retentionDays": 30,
   "items": [
+    {
+      "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+      "url": "https://arxiv.org/abs/2612.49216",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM…",
+      "category": "AI & Emerging Technology",
+      "published": "2027-01-02T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+          "url": "https://arxiv.org/abs/2612.49216",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM…",
+          "category": "AI & Emerging Technology",
+          "published": "2027-01-02T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+      "url": "https://arxiv.org/abs/2612.49247",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act…",
+      "category": "AI & Emerging Technology",
+      "published": "2027-01-02T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+          "url": "https://arxiv.org/abs/2612.49247",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act…",
+          "category": "AI & Emerging Technology",
+          "published": "2027-01-02T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+      "url": "https://arxiv.org/abs/2612.49257",
+      "source": "arXiv · AI",
+      "feedSource": "arXiv · AI",
+      "summary": "arXiv:2612.49257v1 Announce Type: new Abstract: When a language model cannot reproduce a fact, should it search its history or report that the user never supplied…",
+      "category": "AI & Emerging Technology",
+      "published": "2027-01-02T05:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+          "url": "https://arxiv.org/abs/2612.49257",
+          "source": "arXiv · AI",
+          "feedSource": "arXiv · AI",
+          "summary": "arXiv:2612.49257v1 Announce Type: new Abstract: When a language model cannot reproduce a fact, should it search its history or report that the user never supplied…",
+          "category": "AI & Emerging Technology",
+          "published": "2027-01-02T05:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Research & evaluations"
+    },
+    {
+      "title": "14-Year-Old Leo Cea Kicks Off the New Year with 5.14d",
+      "url": "https://gripped.com/news/14-year-old-leo-cea-kicks-off-the-new-year-with-5-14d-send/",
+      "source": "Gripped outdoor climbing",
+      "summary": "The Chilean just added Stefano Ghisolfi's Omen Nomen to his already stacked resume The post 14-Year-Old Leo Cea Kicks Off the New Year with 5.14d…",
+      "category": "Climbing",
+      "published": "2027-01-02T00:29:30+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "14-Year-Old Leo Cea Kicks Off the New Year with 5.14d Send",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTlE4ckw1TVBZV084TUg4TFBPVTdkWVRGVGhyMndEbDNrRW8zams0d1V3bWZwS2cxY0x6cTVmNHVoQld2MjdyUF84VzE5Um1IOWpDN2tlcWMwbElmSW1SeVRhbTF0RTByNy0yd1FWN0NrY1lPY0xubFNVb0xlRURRbWZLa1d6MF90QXFWWg?oc=5",
+          "source": "Gripped Climbing Magazine",
+          "summary": "",
+          "category": "Climbing",
+          "published": "2027-01-02T01:53:36+00:00",
+          "priority": "informational"
+        },
+        {
+          "title": "14-Year-Old Leo Cea Kicks Off the New Year with 5.14d",
+          "url": "https://gripped.com/news/14-year-old-leo-cea-kicks-off-the-new-year-with-5-14d-send/",
+          "source": "Gripped outdoor climbing",
+          "summary": "The Chilean just added Stefano Ghisolfi's Omen Nomen to his already stacked resume The post 14-Year-Old Leo Cea Kicks Off the New Year with 5.14d…",
+          "category": "Climbing",
+          "published": "2027-01-02T00:29:30+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 2,
+      "editorialLane": "Elite ascents"
+    },
     {
       "title": "It's happening! Skyblivion finally has a release date",
       "url": "https://www.pcgamer.com/games/the-elder-scrolls/its-happening-skyblivion-finally-has-a-release-date/",
@@ -340,78 +446,6 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Security engineering"
-    },
-    {
-      "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
-      "url": "https://arxiv.org/abs/2612.49216",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM…",
-      "category": "AI & Emerging Technology",
-      "published": "2027-01-01T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
-          "url": "https://arxiv.org/abs/2612.49216",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM…",
-          "category": "AI & Emerging Technology",
-          "published": "2027-01-01T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
-      "url": "https://arxiv.org/abs/2612.49247",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act…",
-      "category": "AI & Emerging Technology",
-      "published": "2027-01-01T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
-          "url": "https://arxiv.org/abs/2612.49247",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act…",
-          "category": "AI & Emerging Technology",
-          "published": "2027-01-01T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
-    },
-    {
-      "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
-      "url": "https://arxiv.org/abs/2612.49257",
-      "source": "arXiv · AI",
-      "feedSource": "arXiv · AI",
-      "summary": "arXiv:2612.49257v1 Announce Type: new Abstract: When a language model cannot reproduce a fact, should it search its history or report that the user never supplied…",
-      "category": "AI & Emerging Technology",
-      "published": "2027-01-01T05:00:00+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
-          "url": "https://arxiv.org/abs/2612.49257",
-          "source": "arXiv · AI",
-          "feedSource": "arXiv · AI",
-          "summary": "arXiv:2612.49257v1 Announce Type: new Abstract: When a language model cannot reproduce a fact, should it search its history or report that the user never supplied…",
-          "category": "AI & Emerging Technology",
-          "published": "2027-01-01T05:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 1,
-      "editorialLane": "Research & evaluations"
     },
     {
       "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
@@ -1774,7 +1808,7 @@
           "source": "Climbing Magazine",
           "summary": "",
           "category": "Climbing",
-          "published": "2026-12-23T15:28:20+00:00",
+          "published": "2026-12-24T08:00:00+00:00",
           "priority": "informational"
         },
         {
@@ -2291,37 +2325,6 @@
           "summary": "",
           "category": "Climbing",
           "published": "2026-12-20T08:00:00+00:00",
-          "priority": "informational"
-        }
-      ],
-      "sourceCount": 2,
-      "editorialLane": "Elite ascents"
-    },
-    {
-      "title": "New Utah V15 Has One of the Hardest Moves in the World",
-      "url": "https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/",
-      "source": "Gripped outdoor climbing",
-      "summary": "Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon The post New Utah V15 Has One of the Hardest…",
-      "category": "Climbing",
-      "published": "2026-12-19T20:14:10+00:00",
-      "priority": "informational",
-      "sources": [
-        {
-          "title": "New Utah V15 Has One of the Hardest Moves in the World",
-          "url": "https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/",
-          "source": "Gripped outdoor climbing",
-          "summary": "Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon The post New Utah V15 Has One of the Hardest…",
-          "category": "Climbing",
-          "published": "2026-12-19T20:14:10+00:00",
-          "priority": "informational"
-        },
-        {
-          "title": "New Utah V15 Has One of the Hardest Moves in the World",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPRHpTYS1MdFZGbDZaNHN3VGd2ZjZGdjZud2tyZ3dPelVGckZhejg0MHdrSFpYdFh6cGVQNWlQWjlYOGpYMWNCcV8zYnZIOGJGejNvSUljb1NfdGJ4cnUxZV9zVFBRWVJBUE5xUUw0S09vdlgzTnBfZUVMSHNXRFlZWHZfZGdnUmM?oc=5",
-          "source": "Gripped Climbing Magazine",
-          "summary": "",
-          "category": "Climbing",
-          "published": "2026-12-19T08:00:00+00:00",
           "priority": "informational"
         }
       ],

@@ -1,7 +1,23 @@
 {
-  "checkedAt": "2027-01-01",
+  "checkedAt": "2027-01-02",
   "status": "verified",
   "items": [
+    {
+      "id": "43263944",
+      "title": "Uptake of recommended vaccines in women with mental health conditions: a population-based study covering pregnancy, and older adulthood.",
+      "date": "2027-01-01",
+      "journal": "International journal of epidemiology",
+      "type": "Journal Article",
+      "topic": "Women & autism/ADHD"
+    },
+    {
+      "id": "43263807",
+      "title": "Comorbidity of Attention-Deficit/Hyperactivity Disorder (ADHD) With Bipolar Disorder (BD) and Autism Spectrum Disorder (ASD): Challenges and Importance of Differential Diagnosis.",
+      "date": "2027-01-01",
+      "journal": "Medical science monitor : international medical journal of experimental and clinical research",
+      "type": "Journal Article",
+      "topic": "ADHD & autism"
+    },
     {
       "id": "43258399",
       "title": "Clinical features associated with adult ADHD and co-occurring substance use or substance use disorder: a systematic review and meta-analysis.",
@@ -35,14 +51,6 @@
       "topic": "Women & autism/ADHD"
     },
     {
-      "id": "43226039",
-      "title": "Borderline Personality Traits and Related Clinical Features in Patients with Mood Disorders and Controls.",
-      "date": "2026-12-22",
-      "journal": "Acta neuropsychiatrica",
-      "type": "Journal Article",
-      "topic": "Women & autism/ADHD"
-    },
-    {
       "id": "43236283",
       "title": "Provisional Diagnoses of ADHD, Speech and Language Delay, and Autism Spectrum Disorder Among Children Aged 2-6 Years Attending a Private Child Development Center in Chattogram, Bangladesh: A Cross-Sectional Study.",
       "date": "2026-12-22",
@@ -55,6 +63,14 @@
       "title": "What Sukhareva Saw: Spiky Profiles, False Dichotomies, and the Case for a Regulatory Architecture of Autism.",
       "date": "2026-12-22",
       "journal": "Autism in adulthood",
+      "type": "Journal Article",
+      "topic": "Masking & everyday life"
+    },
+    {
+      "id": "43226039",
+      "title": "Borderline Personality Traits and Related Clinical Features in Patients with Mood Disorders and Controls.",
+      "date": "2026-12-22",
+      "journal": "Acta neuropsychiatrica",
       "type": "Journal Article",
       "topic": "Masking & everyday life"
     },
@@ -81,22 +97,6 @@
       "journal": "Psychiatry research",
       "type": "Journal Article",
       "topic": "ADHD & autism"
-    },
-    {
-      "id": "43211556",
-      "title": "Sensory processing sensitivity and autism spectrum disorder in adult women without intellectual disability: An exploratory pilot study.",
-      "date": "2026-12-18",
-      "journal": "Acta psychologica",
-      "type": "Journal Article",
-      "topic": "Masking & everyday life"
-    },
-    {
-      "id": "43210255",
-      "title": "Clinical characteristics and prenatal factors associated with autism spectrum disorder severity in the United Arab Emirates: a retrospective cohort study.",
-      "date": "2026-12-18",
-      "journal": "Child neuropsychology : a journal on normal and abnormal development in childhood and adolescence",
-      "type": "Journal Article",
-      "topic": "Women & autism/ADHD"
     }
   ]
 }

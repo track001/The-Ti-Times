@@ -68,28 +68,75 @@
   ],
   "searches": [
     {
-      "title": "the debut movie",
-      "published": "2027-01-01T20:10:00+00:00",
+      "title": "cairns taipans",
+      "published": "2027-01-02T07:20:00+00:00",
       "source": "Google Trends (US)",
       "url": "https://trends.google.com/trending?geo=US",
       "related": [
         {
-          "title": "A Breakout the Very First Time He Stepped on Set",
-          "url": "https://www.nytimes.com/2026/12/30/movies/eldar-isgandarov-the-debut-club-kid.html",
-          "source": "The New York Times"
+          "title": "Basketball coach faces lengthy ban after 'impending violence' threat",
+          "url": "https://www.bbc.com/sport/basketball/articles/cm7006wplwjyo",
+          "source": "BBC"
         },
         {
-          "title": "Meet Eldar Isgandarov, Breakout Star of ‘Club Kid’ and ‘The Debut’ (Exclusive)",
-          "url": "https://people.com/meet-eldar-isgandarov-breakout-star-club-kid-the-debut-exclusive-12382935",
+          "title": "‘Completely and totally inappropriate’: Taipans NBL coach facing ban after foul-mouthed rant at official",
+          "url": "https://www.theguardian.com/sport/2027/jan/01/completely-and-totally-inappropriate-taipans-nbl-coach-facing-ban-after-foul-mouthed-rant-at-official",
+          "source": "The Guardian"
+        }
+      ],
+      "traffic": "200+"
+    },
+    {
+      "title": "joseph baena",
+      "published": "2027-01-02T06:40:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Katherine Schwarzenegger Shares Family Christmas Photos With Parents Maria Shriver and Arnold",
+          "url": "https://people.com/katherine-schwarzenegger-shares-family-christmas-photos-with-parents-maria-shriver-arnold-12433033",
           "source": "People"
         }
       ],
-      "traffic": "500+"
+      "traffic": "100+"
+    },
+    {
+      "title": "cuban drones",
+      "published": "2027-01-02T06:30:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Read what intelligence agencies told Congress about Cuba after U.S. strikes",
+          "url": "https://www.pbs.org/newshour/politics/read-what-intelligence-agencies-told-congress-about-cuba-after-u-s-strikes",
+          "source": "PBS"
+        },
+        {
+          "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+          "url": "https://www.bbc.com/news/articles/c94ggked2rzjo",
+          "source": "BBC"
+        }
+      ],
+      "traffic": "5000+"
+    },
+    {
+      "title": "rosario dawson",
+      "published": "2027-01-02T05:30:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Disney rings in the new year with full trailer for Ahsoka S2",
+          "url": "https://arstechnica.com/culture/2027/01/disney-rings-in-the-new-year-with-full-trailer-for-ahsoka-s2/",
+          "source": "Ars Technica"
+        }
+      ],
+      "traffic": "2000+"
     }
   ],
-  "discussionUpdated": "2027-01-01T20:44:43.610133+00:00",
-  "searchUpdated": "2027-01-01T20:44:43.610133+00:00",
+  "discussionUpdated": "2027-01-02T07:38:24.441460+00:00",
+  "searchUpdated": "2027-01-02T07:38:24.441460+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-01T20:44:43.610133+00:00"
+  "attemptedAt": "2027-01-02T07:38:24.441460+00:00"
 }
