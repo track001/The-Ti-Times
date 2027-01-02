@@ -235,7 +235,7 @@ DISCOVERY_FEEDS = [
     ("Elite climbing ascents", "Climbing", google_news_feed("(site:8a.nu OR site:gripped.com OR site:climbing.com OR site:ukclimbing.com) (V18 OR V17 OR V16 OR \"9A\" OR \"8C+\" OR \"9c\" OR \"first ascent\" OR flash) when:30d")),
     ("Competition highlights", "Climbing", google_news_feed("(site:usaclimbing.org OR site:worldclimbing.com OR site:8a.nu OR site:gripped.com) (championship OR \"world cup\" OR finals OR record) when:30d")),
     ("Climbing culture", "Climbing", google_news_feed("(\"Reel Rock\" OR \"Impact Driver\" OR ClimbingNoise OR \"South Platte\" OR \"Front Range\") (climbing OR bouldering) when:30d")),
-    ("Routesetting education", "Climbing", google_news_feed("(routesetting OR \"route setting\") (\"USA Climbing\" OR \"Bold Climbing\" OR \"Impact Routesetting\" OR \"Thread Climbing\") when:180d")),
+    ("Routesetting education", "Climbing", google_news_feed('(routesetting OR "route setting" OR routesetter) (education OR workshop OR training OR course OR clinic OR certification OR "USA Climbing" OR "Bold Climbing" OR "Impact Routesetting" OR "Thread Climbing") climbing when:180d')),
     ("Commercial setting clinics", "Climbing", google_news_feed("(routesetting OR \"route setting\" OR routesetter) (clinic OR workshop OR course OR masterclass OR training) (gym OR climbing OR bouldering) -hiring -jobs when:180d")),
     ("Competition setting", "Climbing", google_news_feed("(IFSC OR \"World Climbing\" OR \"World Cup\" OR \"USA Climbing\") (routesetting OR routesetter OR \"route setting\") when:180d")),
     ("Hold innovation", "Climbing", google_news_feed("(\"climbing holds\" OR \"hold shaping\" OR \"climbing macros\" OR \"climbing volumes\") (polyurethane OR fiberglass OR polyester OR recycled OR texture OR \"new shapes\" OR launch OR design) when:180d")),
@@ -649,6 +649,8 @@ def collect_feed(feed):
     source, category, url = feed
     # Keep real publisher names on direct reports, including when discovery is limited.
     alternatives = {
+        "Climbing Business Journal": ("Climbing Business Journal", google_news_feed("site:climbingbusinessjournal.com when:30d")),
+        "Gripped outdoor climbing": ("Gripped outdoor climbing", google_news_feed("site:gripped.com climbing when:30d")),
         "Google DeepMind": ("Google DeepMind", "https://blog.google/technology/google-deepmind/rss/"),
         "AI agent incidents and oversight": ("AI Incident Database", "https://incidentdatabase.ai/rss.xml"),
         "Roblox discovery": ("Roblox Developer Forum", "https://devforum.roblox.com/c/updates/announcements/36.rss"),
