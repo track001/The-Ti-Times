@@ -12,7 +12,11 @@ with sync_playwright() as pw:
             for name in ['src/style.css','src/editorialHeaders.css']:
                 page.add_style_tag(content=Path(name).read_text())
             page.add_script_tag(content=Path('preview.js').read_text())
-            expect(page.locator('.reading-filter')).to_be_visible()
+            if path in ['?guest','?limited']:
+                expect(page.locator('.curated-row')).to_be_visible()
+                expect(page.locator('.reading-filter,.reading-actions')).to_have_count(0)
+            else:
+                expect(page.locator('.reading-filter')).to_be_visible()
         visit('')
         row=page.locator('.curated-row')
         expect(row).to_be_visible()
@@ -20,7 +24,9 @@ with sync_playwright() as pw:
         assert row.evaluate("e=>e.querySelector('summary').getBoundingClientRect().top-e.querySelector('.article-meta').getBoundingClientRect().bottom<12")
         page.locator('.reading-done').click()
         expect(row).to_have_count(0)
-        page.wait_for_function("localStorage.getItem('ti-reading-progress-v1:guest-browser')!==null")
+        page.wait_for_function("localStorage.getItem('sample')!==null")
+        visit('?guest')
+        visit('?limited')
         visit('?edit')
         expect(row).to_have_count(0)
         page.locator('.reading-filter button').click()

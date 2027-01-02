@@ -29,7 +29,21 @@ jobs:
           python -m pip install playwright==1.62.0
           mkdir stories
           cp src/{FeedStory.jsx,ReadingProgress.jsx,readingQueue.js,editorialTypography.js} stories/
-          echo "export const getAccountSnapshot=()=>({state:'signed-out'}),accountStorage={},readingHistory=()=>{}" > stories/accountStorage.js
+          cat > stories/accountStorage.js <<'EOF'
+          export const getAccountSnapshot=()=>location.search.includes('guest')?{state:'signed-out'}:{state:'signed-in',user:{id:'fixture'},diningOnly:location.search.includes('limited')}
+          export const accountStorage={getItem:()=>localStorage.getItem('sample'),setItem:async(k,v)=>{localStorage.setItem('sample',v);return true}}
+          export async function readingHistory(action){
+            const r=JSON.parse(accountStorage.getItem()||'{}')
+            if(action){
+              const {url,key,value}=action
+              delete r[r['~'+url]]
+              delete r['~'+url]
+              if(value){r[key]=value;r['~'+url]=key}
+              await accountStorage.setItem(null,JSON.stringify(r))
+            }
+            return r
+          }
+          EOF
           echo 'export default function Insight(){return null}' > stories/ArticleInsight.jsx
           cat > preview.jsx <<'EOF'
           import React from 'react'
