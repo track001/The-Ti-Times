@@ -173,3 +173,75 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 #reading-start .daily-brief .curated-row .brief-headline{margin:0!important;padding:6px 0!important;line-height:1.4;min-height:44px}
 #reading-start .curated-row .reading-actions{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0!important;padding:0}
 #reading-start .curated-row .reading-actions button{margin:0;padding:7px 10px;min-height:42px;font-size:14px}
+
+
+/* Keep the reading column independent of the width of the wallpaper and tools. */
+main.app[data-topic="Feed"] {
+  --paper-column: 864px;
+  --paper-space: clamp(10px, 1vw, 14px);
+  --paper-inset: clamp(12px, 1.65vw, 18px);
+  padding-inline: clamp(12px, 3vw, 36px);
+}
+main.app[data-topic="Feed"] > :is(.navigation.compact-navigation,.page-content,.edition-summary,.renewal-banner) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--paper-column);
+  margin-inline: auto !important;
+  min-width: 0;
+}
+main.app[data-topic="Feed"] > .navigation.compact-navigation {
+  margin-block: var(--paper-space);
+  padding-block: 5px;
+}
+@media(min-width:720px) {
+  main.app[data-topic="Feed"] > .navigation.compact-navigation .compact-nav-primary {flex-wrap:wrap;gap:5px}
+  main.app[data-topic="Feed"] > .navigation.compact-navigation :is(.compact-nav-primary,.compact-favorites,.private-nav-actions) > button {
+    padding-inline: 7px;
+    gap: 4px;
+    min-height: 34px;
+  }
+}
+main.app[data-topic="Feed"] :is(.pair-recommendations,.section-guide,.reading-filter,.feature-discovery,.priority-brief) {
+  margin-block: var(--paper-space);
+}
+main.app[data-topic="Feed"] .daily-brief {
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--paper-space);
+  margin-block: var(--paper-space);
+}
+main.app[data-topic="Feed"] .daily-brief > .brief-panel,
+main.app[data-topic="Feed"] .priority-brief {
+  padding: 12px var(--paper-inset) !important;
+  border-radius: 10px;
+}
+main.app[data-topic="Feed"] .daily-brief :is(.brief-top,.brief-heading) {
+  align-items: center;
+  gap: 5px 10px;
+  margin: 0 0 4px;
+}
+main.app[data-topic="Feed"] .daily-brief :is(.brief-top,.brief-heading) h2 {margin:0}
+main.app[data-topic="Feed"] .daily-brief .reading-actions {margin:5px 0 0}
+main.app[data-topic="Feed"] .daily-brief .reading-actions button {margin:0}
+main.app[data-topic="Feed"] .daily-brief .brief-job {padding:10px}
+
+main.app[data-topic="Feed"] > .edition-summary {
+  margin-block: var(--paper-space) !important;
+  padding: 0 var(--paper-inset) !important;
+}
+main.app[data-topic="Feed"] > .edition-summary > summary {padding:11px 0;min-height:44px;box-sizing:border-box}
+main.app[data-topic="Feed"] > .renewal-banner {margin-block:var(--paper-space);padding-inline:var(--paper-inset)}
+main.app[data-topic="Feed"] > #reading-start {padding-top:0}
+main.app[data-topic="Feed"] #reading-start .daily-brief .brief-line:not(.curated-row) {
+  align-items:start;gap:6px;padding:8px 0;margin:0;
+}
+main.app[data-topic="Feed"] #reading-start .daily-brief .brief-line:not(.curated-row) .article-meta {
+  gap:2px 10px;line-height:1.4;margin:0;padding:0;
+}
+main.app[data-topic="Feed"] #reading-start .brief-line:not(.curated-row) .feed-story-content {min-width:0;margin:0;padding:0}
+main.app[data-topic="Feed"] #reading-start .brief-line:not(.curated-row) .brief-headline {margin:0;padding:5px 0}
+main.app[data-topic="Feed"] #reading-start .brief-line:not(.curated-row) > .icon-button {margin:0;align-self:start}
+
+@media(max-width:719px) {
+  main.app[data-topic="Feed"] .daily-brief .reading-actions button {min-height:44px}
+  main.app[data-topic="Feed"] .daily-brief .brief-job {min-width:0;overflow-wrap:anywhere}
+}
