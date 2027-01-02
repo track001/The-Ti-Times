@@ -73,15 +73,18 @@ function InlineBrief({story,stories,data}){
  return <div className="inline-news-brief" style={{color:'#d0cdd4',maxWidth:'72ch',lineHeight:1.55,display:'grid',gap:9,margin:'4px 0 12px',overflowWrap:'anywhere'}}>
   {summary&&<div>{displayProse(summary)}</div>}
   {iran ? <>
-   <small>Jan 2, 2027 · Reporting from Reuters and AP</small>
+   <small>Jan 2, 2027 · Reuters, AP, Axios, and the Financial Times</small>
    <div>After months of stalled talks over Iran’s nuclear program and shipping through the Strait of Hormuz, the U.S. and Israel struck military sites, nuclear facilities, and senior leaders in Iran. Iran fired missiles and drones in response. One person was killed in Dubai, and the U.S. Embassy in Riyadh was hit, according to AP.</div>
    <div><strong>Two different targets.</strong> The U.S. says it used a large conventional bomb on Farsi Island. Separately, Iran told the UN’s nuclear watchdog that its Fordow facility was hit. The agency said there were no reports of elevated radiation outside the site. How much damage occurred inside was still unclear.</div>
-   <div><strong>Why now?</strong> Trump says he wants to pressure Iran into accepting U.S. demands. Israel’s prime minister warned the fighting could last. Iran’s UN mission accused both countries of violating the UN Charter. Gulf governments that urged restraint now face incoming fire and threats to oil shipments.</div>
+   <div><strong>Why now?</strong> Israel says it wants to weaken Iran’s nuclear and military capabilities for years. Trump cited a chemical weapons threat. AP found that the public intelligence report left out the evidence behind that assessment. Iran denies having chemical weapons.</div>
+   <div><strong>Where the disagreement lies.</strong> Washington is betting that military pressure will force concessions. The Financial Times points out that Iran has rebuilt parts of its military and can still retaliate. Iran’s UN mission accused both countries of violating the UN Charter. Gulf governments that urged restraint now face incoming fire and threats to oil shipments.</div>
    <div><strong>Could it spread?</strong> The fighting has already crossed borders. A wider war would become more likely if other major powers entered combat directly. These reports don’t establish that a world war is imminent. Watch for attacks on energy facilities, changes to shipping, and whether mediators can restart talks.</div>
    <div style={{display:'flex',flexWrap:'wrap',gap:'6px 14px'}}>
     <a target="_blank" rel="noopener noreferrer" href="https://apnews.com/article/3a8d6e7932bd765ac519cd7775c17223">AP on the strikes</a>
     <a target="_blank" rel="noopener noreferrer" href="https://www.reuters.com/world/middle-east/un-watchdog-iaea-seeks-nuclear-safety-information-iran-2027-01-02/">Reuters on Fordow</a>
     <a target="_blank" rel="noopener noreferrer" href="https://www.axios.com/2027/01/02/trump-iran-strikes-gulf-allies-retaliation">Gulf reactions</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://apnews.com/article/e9b6d430de47e8f375d2cce86d9e53c9">AP on the evidence</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.reuters.com/business/aerospace-defense/israel-says-iran-assault-will-take-time-2027-01-02/">Israel’s stated goals</a>
     <a target="_blank" rel="noopener noreferrer" href="https://www.ft.com/content/01183fa8-c6a2-4106-98cb-d3b879bd9219">FT analysis</a>
    </div>
   </> : !summary && (related ? <div><a href={related.url} target="_blank" rel="noopener noreferrer">Related coverage from {related.source}</a> · {displayProse(readableSummary(related))}</div> : <small>{story.source} provided only a headline. No additional details are available in this edition.</small>)}
