@@ -1683,7 +1683,8 @@ def main():
                         assert len(feed_edges) >= 2, feed_edges
                         for _, left, span in feed_edges:
                             assert abs(left - feed_edges[0][1]) < 2 and abs(span - feed_edges[0][2]) < 2, feed_edges
-                            assert span <= 865 and left >= 0 and left + span <= width + 1, feed_edges
+                            assert span >= width * 0.90 and left >= 0 and left + span <= width + 1, feed_edges
+                            assert abs(left - (width - left - span)) < 2, feed_edges
                         print(f"PASS {width}px aligned feed {feed_edges}", flush=True)
                         check_nav_disclosure(page)
                         print(f"PASS {width}px intuitive navigation disclosure", flush=True)

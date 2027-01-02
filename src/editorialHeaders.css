@@ -175,17 +175,24 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 #reading-start .curated-row .reading-actions button{margin:0;padding:7px 10px;min-height:42px;font-size:14px}
 
 
-/* Keep the reading column independent of the width of the wallpaper and tools. */
+/* The masthead, bookmarks, and feed share the same outer edges on every screen. */
+main.app[data-topic] {
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  padding-inline:max(12px, min(2.4vw, 40px), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
 main.app[data-topic="Feed"] {
-  --paper-column: 864px;
-  --paper-space: clamp(10px, 1vw, 14px);
-  --paper-inset: clamp(12px, 1.65vw, 18px);
-  padding-inline: clamp(12px, 3vw, 36px);
+
+  --paper-space: clamp(10px, .85vw, 12px);
+  --paper-inset: clamp(12px, 1.3vw, 18px);
+
 }
 main.app[data-topic="Feed"] > :is(.navigation.compact-navigation,.page-content,.edition-summary,.renewal-banner) {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--paper-column);
+  max-width: 100%;
   margin-inline: auto !important;
   min-width: 0;
 }
@@ -245,3 +252,14 @@ main.app[data-topic="Feed"] #reading-start .brief-line:not(.curated-row) > .icon
   main.app[data-topic="Feed"] .daily-brief .reading-actions button {min-height:44px}
   main.app[data-topic="Feed"] .daily-brief .brief-job {min-width:0;overflow-wrap:anywhere}
 }
+
+main.app[data-topic] :is(.daily-brief,.brief-layout) .brief-panel :is(.brief-top,.brief-heading) {
+  margin-block:0 4px;
+}
+main.app[data-topic] :is(.daily-brief,.brief-layout) :is(.feed-story-synopsis,.article-reading-context) p {
+  max-width:78ch;
+  line-height:1.55;
+  margin-block:5px 8px;
+}
+main.app[data-topic] :is(.daily-brief,.brief-layout) .brief-panel > :last-child {margin-bottom:0}
+main.app[data-topic] :is(.daily-brief,.brief-layout) .brief-panel > :first-child {margin-top:0}
