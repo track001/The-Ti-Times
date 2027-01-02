@@ -68,6 +68,20 @@
   ],
   "searches": [
     {
+      "title": "floyd mayweather fight",
+      "published": "2027-01-02T08:40:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Why Floyd Mayweather Jr. can't win with boxing exhibition Saturday",
+          "url": "https://www.usatoday.com/story/sports/boxing/2027/01/01/floyd-mayweather-matty-floyd-fight-boxing-legacy/93420393007/",
+          "source": "USA Today"
+        }
+      ],
+      "traffic": "500+"
+    },
+    {
       "title": "marlon",
       "published": "2027-01-02T08:30:00+00:00",
       "source": "Google Trends (US)",
@@ -82,20 +96,6 @@
       "traffic": "100+"
     },
     {
-      "title": "floyd mayweather",
-      "published": "2027-01-02T08:10:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Why Floyd Mayweather Jr. can't win with boxing exhibition Saturday",
-          "url": "https://www.usatoday.com/story/sports/boxing/2027/01/01/floyd-mayweather-matty-floyd-fight-boxing-legacy/93420393007/",
-          "source": "USA Today"
-        }
-      ],
-      "traffic": "500+"
-    },
-    {
       "title": "tobacco",
       "published": "2027-01-02T08:00:00+00:00",
       "source": "Google Trends (US)",
@@ -107,9 +107,9 @@
           "source": "Reuters"
         },
         {
-          "title": "Britain enacts groundbreaking law to create a smoke-free generation",
-          "url": "https://apnews.com/article/britain-smoking-ban-cigarettes-6822cdaf7dbe5037a5693da2c9b52af3",
-          "source": "Associated Press"
+          "title": "What to Know About the UK’s New Smoking Ban, And Who It Affects",
+          "url": "https://www.nytimes.com/2027/01/01/world/europe/uk-smoking-ban-tobacco.html",
+          "source": "The New York Times"
         }
       ],
       "traffic": "5000+"
@@ -135,8 +135,8 @@
     }
   ],
   "discussionUpdated": "2027-01-02T08:55:15.772936+00:00",
-  "searchUpdated": "2027-01-02T08:55:15.772936+00:00",
-  "discussionStatus": "collected",
+  "searchUpdated": "2027-01-02T09:04:35.599564+00:00",
+  "discussionStatus": "retained",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-02T08:55:15.772936+00:00"
+  "attemptedAt": "2027-01-02T09:04:35.599564+00:00"
 }
