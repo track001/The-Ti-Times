@@ -1,12 +1,12 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T11:23:05.860607+00:00",
+  "updated": "2027-01-02T11:29:27.330730+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Why have the US and Israel launched fresh strikes on Iran?",
-      "summary": "New US-Israeli strikes on Iran have sparked a new wave of hostilities across the Gulf, as explosions have been in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait also say they are responding to missile threats",
+      "summary": "The attacks have sparked a new wave of hostilities across the Gulf, as explosions are heard in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait say they are responding to missile threats.",
       "source": "BBC",
       "published": "2027-01-02T11:15:04+00:00",
       "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
@@ -111,7 +111,7 @@
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Why have the US and Israel launched fresh strikes on Iran?",
-      "summary": "New US-Israeli strikes on Iran have sparked a new wave of hostilities across the Gulf, as explosions have been in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait also say they are responding to missile threats",
+      "summary": "The attacks have sparked a new wave of hostilities across the Gulf, as explosions are heard in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait say they are responding to missile threats.",
       "source": "BBC",
       "published": "2027-01-02T11:15:04+00:00",
       "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss"
@@ -857,6 +857,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T11:23:05.860607+00:00",
-  "attemptedAt": "2027-01-02T11:23:05.860607+00:00"
+  "localCheckedAt": "2027-01-02T11:29:27.330730+00:00",
+  "attemptedAt": "2027-01-02T11:29:27.330730+00:00"
 }
