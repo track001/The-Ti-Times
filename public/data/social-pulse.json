@@ -82,20 +82,6 @@
       "traffic": "100+"
     },
     {
-      "title": "floyd mayweather fight",
-      "published": "2027-01-02T08:40:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Why Floyd Mayweather Jr. can't win with boxing exhibition Saturday",
-          "url": "https://www.usatoday.com/story/sports/boxing/2027/01/01/floyd-mayweather-matty-floyd-fight-boxing-legacy/93420393007/",
-          "source": "USA Today"
-        }
-      ],
-      "traffic": "500+"
-    },
-    {
       "title": "marlon",
       "published": "2027-01-02T08:30:00+00:00",
       "source": "Google Trends (US)",
@@ -129,9 +115,9 @@
       "traffic": "5000+"
     }
   ],
-  "discussionUpdated": "2027-01-02T09:16:10.688310+00:00",
-  "searchUpdated": "2027-01-02T09:16:10.688310+00:00",
+  "discussionUpdated": "2027-01-02T09:30:48.881078+00:00",
+  "searchUpdated": "2027-01-02T09:30:48.881078+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-02T09:16:10.688310+00:00"
+  "attemptedAt": "2027-01-02T09:30:48.881078+00:00"
 }

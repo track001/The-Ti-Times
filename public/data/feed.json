@@ -86,15 +86,15 @@
       "completedAt": "2027-01-02T07:38:16.683640+00:00"
     }
   ],
-  "generatedAt": "2027-01-02T09:16:04.849374+00:00",
-  "collectionStartedAt": "2027-01-02T09:14:52.137134+00:00",
+  "generatedAt": "2027-01-02T09:30:42.680648+00:00",
+  "collectionStartedAt": "2027-01-02T09:29:20.935074+00:00",
   "latestArticleAt": "2027-01-02T05:00:00+00:00",
   "successfulSources": 96,
   "totalSources": 96,
   "failedSources": [],
   "rawArticleCount": 1416,
   "clusteredStoryCount": 1280,
-  "storyCount": 93,
+  "storyCount": 94,
   "groupedStories": 32,
   "duplicatesConsolidated": 136,
   "categoryCounts": {
@@ -102,7 +102,7 @@
     "Cyber & Tech": 24,
     "DoD · Space & Cyber": 10,
     "Space & Aviation": 10,
-    "Climbing": 19,
+    "Climbing": 20,
     "Entertainment": 10,
     "Finance": 10
   },
@@ -129,7 +129,7 @@
     "Climbing": {
       "Elite ascents": 11,
       "Competitions": 1,
-      "Routesetting": 1,
+      "Routesetting": 2,
       "Access & local": 1,
       "Coaching & culture": 5
     },
@@ -2794,6 +2794,28 @@
       ],
       "sourceCount": 1,
       "editorialLane": "Inflation & rates"
+    },
+    {
+      "title": "#204 Commercial Routesetter’s Roundtable — The Objective Of A Setter, How Different Countries Set, and What Makes A Climb Great?",
+      "url": "https://podcast.testpiececlimbing.com/197-routesetters-roundtable/",
+      "source": "Testpiece Climbing Podcast",
+      "summary": "Ryan Sewell and Mike Bockino are two of the best routesetters in the world. Together they have almost 50 years of routesetting experience for countless…",
+      "category": "Climbing",
+      "published": "2026-12-07T13:00:00+00:00",
+      "priority": "informational",
+      "sources": [
+        {
+          "title": "#204 Commercial Routesetter’s Roundtable — The Objective Of A Setter, How Different Countries Set, and What Makes A Climb Great?",
+          "url": "https://podcast.testpiececlimbing.com/197-routesetters-roundtable/",
+          "source": "Testpiece Climbing Podcast",
+          "summary": "Ryan Sewell and Mike Bockino are two of the best routesetters in the world. Together they have almost 50 years of routesetting experience for countless…",
+          "category": "Climbing",
+          "published": "2026-12-07T13:00:00+00:00",
+          "priority": "informational"
+        }
+      ],
+      "sourceCount": 1,
+      "editorialLane": "Routesetting"
     }
   ]
 }
