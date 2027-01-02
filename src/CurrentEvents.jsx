@@ -107,7 +107,9 @@ export function CurrentEventsBrief({onOpen}) {
  const {data,stories,fresh}=useCurrentEvents();
  const reading=useReadingProgress();
  const entries=priorityBriefing(stories.filter(reading.visible));
- if(!entries.length)return <LocalNews data={data}/>;
+ if(!entries.length)return <><section className="panel priority-brief" aria-label="Current events briefing">
+  <header className="priority-brief-header"><h2>Current Events</h2><button type="button" onClick={onOpen}>All Current Events</button></header>
+ </section><LocalNews data={data}/></>;
  const [lead,...remaining]=entries;
  return <><section className="panel priority-brief" aria-label="Current events briefing">
   <header className="priority-brief-header"><h2>Current Events</h2><button type="button" onClick={onOpen}>All current events</button></header>

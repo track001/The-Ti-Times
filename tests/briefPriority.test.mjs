@@ -32,3 +32,9 @@ test('confirmed violence against religious communities is urgent but expires',()
  assert.equal(frontPagePriority({...a,published:new Date(now-49*3600000).toISOString()},now),0);
  assert.equal(frontPagePriority(story('Commentary: faith and religious communities','humanitarian'),now),0);
 });
+
+test('report a strike or export restriction without promoting commentary',()=>{
+ assert.equal(frontPagePriority(story('US, Israel strike Iran in major escalation','security'),now),3);
+ assert.equal(frontPagePriority(story('US restricts access to AI chips','policy'),now),2);
+ assert.equal(frontPagePriority(story('What we know about the latest strikes on Iran','security'),now),0);
+});

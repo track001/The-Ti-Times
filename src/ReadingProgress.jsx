@@ -37,9 +37,12 @@ function ReadingProgressScope({children,scope,owner}){
  React.useEffect(()=>{
   if(!enabled)return;
   const refresh=()=>{if(document.visibilityState!=='hidden')queue.current.sync(()=>readingHistory())};
+  refresh();
+  const timer=window.setInterval(refresh,60000);
+  window.addEventListener('pageshow',refresh);
   window.addEventListener('focus',refresh);
   document.addEventListener('visibilitychange',refresh);
-  return()=>{window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh)}
+  return()=>{window.clearInterval(timer);window.removeEventListener('pageshow',refresh);window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh)}
  },[scope,enabled]);
  const status=item=>{const url=articleKey(item);return records[readingKey(item)]||records[url]||records[records['~'+url]]||''};
  const visible=item=>!enabled||showHandled||!status(item);

@@ -230,7 +230,7 @@ DISCOVERY_FEEDS = [
     ("Chicago gym news", "Climbing", google_news_feed("(site:faclimbing.com OR site:movementgyms.com OR site:climbingbusinessjournal.com) (Chicago OR Illinois) (climbing OR bouldering OR competition OR routesetting) -jobs -hiring when:30d")),
     ("Climbing magazine and 8a.nu", "Climbing", google_news_feed("(site:climbing.com OR site:8a.nu) (climbing OR bouldering OR ascent OR routesetting) -jobs when:30d")),
     ("Gripped outdoor climbing", "Climbing", "https://gripped.com/feed/"),
-    ("UKClimbing news", "Climbing", "https://www.ukclimbing.com/news/rss.php"),
+    ("UKClimbing news", "Climbing", google_news_feed("site:ukclimbing.com/news/ when:30d")),
     ("Outdoor climbing discovery", "Climbing", google_news_feed("(site:8a.nu OR site:gripped.com OR site:climbing.com OR site:ukclimbing.com) (V14 OR V15 OR V16 OR V17 OR V18 OR 5.14 OR 5.15 OR trad OR repeat OR send OR ascent) when:30d")),
     ("Elite climbing ascents", "Climbing", google_news_feed("(site:8a.nu OR site:gripped.com OR site:climbing.com OR site:ukclimbing.com) (V18 OR V17 OR V16 OR \"9A\" OR \"8C+\" OR \"9c\" OR \"first ascent\" OR flash) when:30d")),
     ("Competition highlights", "Climbing", google_news_feed("(site:usaclimbing.org OR site:worldclimbing.com OR site:8a.nu OR site:gripped.com) (championship OR \"world cup\" OR finals OR record) when:30d")),
@@ -607,11 +607,62 @@ def canonical_url(url):
 # ============================================================
 
 
+import threading
+import time
+import urllib.error
+
+_search_lock = threading.Lock()
+_next_search = 0.0
+
+
+def feed_xml(url):
+    global _next_search
+    search = urllib.parse.urlsplit(url).hostname == 'news.google.com'
+    for attempt in range(2):
+        if search:
+            with _search_lock:
+                delay = _next_search - time.monotonic()
+                if delay > 0:
+                    time.sleep(delay)
+                _next_search = time.monotonic() + 1.1
+        try:
+            raw = fetch(url)
+            if raw.startswith(b'\x1f\x8b'):
+                import gzip
+                import io
+                with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+                    raw = stream.read(5_000_000)
+            root = ET.fromstring(raw)
+            if root.tag.split('}')[-1].lower() not in ('rss', 'feed', 'rdf'):
+                raise ValueError('Expected RSS or Atom')
+            return root
+        except urllib.error.HTTPError as error:
+            if attempt or error.code not in (429, 502, 503, 504):
+                raise
+            delay = (error.headers or {}).get('Retry-After', '10')
+            if not delay.isdigit() or int(delay) > 45:
+                raise
+            time.sleep(max(5, int(delay)))
+
+
 def collect_feed(feed):
     source, category, url = feed
-
+    # Keep real publisher names on direct reports, including when discovery is limited.
+    alternatives = {
+        "Google DeepMind": ("Google DeepMind", "https://blog.google/technology/google-deepmind/rss/"),
+        "AI agent incidents and oversight": ("AI Incident Database", "https://incidentdatabase.ai/rss.xml"),
+        "Roblox discovery": ("Roblox Developer Forum", "https://devforum.roblox.com/c/updates/announcements/36.rss"),
+    }
     try:
-        root = ET.fromstring(fetch(url))
+        try:
+            root = feed_xml(url)
+        except (ValueError, ET.ParseError, OSError) as error:
+            if source not in alternatives:
+                raise
+            publisher, alternate = alternatives[source]
+            print(f"Fallback for {source} ({type(error).__name__}): {publisher}")
+            root = feed_xml(alternate)
+            source = publisher
         items = []
 
         atom = {
