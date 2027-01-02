@@ -32,6 +32,9 @@ with sync_playwright() as pw:
             expect(page.locator(sel).first).to_have_css('color','rgb(255, 243, 223)')
         fits()
         tap('Menu')
+        assert page.locator('.tc-menu-card strong').evaluate_all('(els)=>new Set(els.map(e=>Math.round(e.getBoundingClientRect().left))).size') == 1
+        page.locator('.tc-menu-card').filter(has_text='Maple Brown Sugar').click()
+        expect(page.locator('.lost-sheep')).to_be_visible()
         tap('Make My Own Version')
         page.get_by_label('Drink Name').fill('Fixture brew')
         fits()

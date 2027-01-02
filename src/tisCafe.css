@@ -52,3 +52,26 @@ background:linear-gradient(0deg,#472618 0 5px,#8e5433 5px 9px,#b97847 9px 12px,#
  #ti-coffee .tc-detail-head .tc-pixel{--px:4px}
 }
 @media(max-width:380px){#ti-coffee .tc-tabs{grid-template-columns:1fr 1fr}#ti-coffee .tc-tabs button:last-child{grid-column:1/-1}}
+
+#ti-coffee .tc-menu-list{gap:0;grid-template-columns:minmax(0,1fr)}
+#ti-coffee .tc-menu-list button.tc-menu-card{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;justify-items:start;text-align:left;gap:12px;background:none;border:none;border-bottom:1px solid #594638;border-radius:0;padding:11px 7px;line-height:1.35;margin:0}
+#ti-coffee .tc-menu-card .tc-pixel{--px:3px;justify-self:center}
+#ti-coffee .tc-menu-list button.tc-menu-card:is([aria-pressed=true],:hover){background:#35281e}
+#ti-coffee .tc-menu-card strong{font-size:15px;font-weight:600}
+#ti-coffee .tc-pantry{display:block;margin:0;padding:0 6px;border:none;background:none}
+#ti-coffee .tc-pantry summary{cursor:pointer;padding:10px 0;font-size:14px}
+#ti-coffee .tc-pantry label{display:inline-flex;margin-right:14px}
+#ti-coffee .tc-filters,#ti-coffee .tc-tabs{gap:4px;margin:8px 0}
+#ti-coffee .tc-filters button,#ti-coffee .tc-tabs button{background:none;border:none;border-radius:6px;padding:5px 8px;min-height:44px;font-size:14px}
+#ti-coffee :is(.tc-filters,.tc-tabs) button[aria-pressed=true]{background:#493427;color:#ffdda7!important}
+#ti-coffee .tc-detail{background:none;border:none;padding:12px 6px}
+#ti-coffee .lost-lane{height:44px;position:relative;overflow:hidden;margin-top:4px}
+#ti-coffee .lost-sheep{width:38px;position:absolute;bottom:2px;left:10%;animation:wander-wool 19s steps(55) infinite}
+#ti-coffee .tc-sheep{--px:3px;animation:wool-step 560ms steps(2) infinite,wool-turn 19s steps(1) infinite}
+#ti-coffee .lost-sheep b{position:absolute;top:-12px;right:2px;color:#ffd093;animation:wool-ask 4s steps(1) infinite}
+#ti-coffee .lost-sheep b+b{font-size:11px;right:14px;animation-delay:.36s}
+@keyframes wander-wool{0%,100%{left:10%}23%,30%{left:54%}42%,49%{left:27%}73%,80%{left:calc(100% - 40px)}}
+@keyframes wool-turn{0%,48%{transform:scaleX(1)}28%,78%{transform:scaleX(-1)}}
+@keyframes wool-step{50%{translate:0 -2px}}
+@keyframes wool-ask{0%,64%{opacity:1}38%,84%{opacity:0}}
+@media(max-width:680px){#ti-coffee .tc-tabs{grid-template-columns:1fr 1.6fr 1.4fr}#ti-coffee .tc-tabs button:last-child{grid-column:auto}#ti-coffee .tc-tabs button{padding:3px;font-size:13px}#ti-coffee .tc-filters{gap:1px}#ti-coffee .tc-filters button{padding:4px 6px;font-size:13px}}

@@ -17,7 +17,7 @@ function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}
 function persist(){if(session&&!session.paperStart)session.paperStart=Date.now();try{if(session)sessionStorage.setItem(STORE,JSON.stringify(session));else sessionStorage.removeItem(STORE)}catch{}}
 function expiry(token){try{const part=token.split('.')[1];return Number(JSON.parse(atob(part.replace(/-/g,'+').replace(/_/g,'/'))).exp)*1000}catch{return 0}}
 function schedule(delay){clearTimeout(timer);if(session)timer=setTimeout(()=>{ensureSession().catch(()=>{})},Math.max(1000,delay??(expiry(session.access_token)-Date.now()-60000)))}
-function clearAccount(message=''){epoch++;clearTimeout(timer);session=null;cache.clear();persist();publish('signed-out',message)}
+function clearAccount(message=''){forgetDevice(session);epoch++;clearTimeout(timer);session=null;cache.clear();persist();publish('signed-out',message)}
 // Supabase OAuth code flow with PKCE S256; never accept bearer tokens from the URL.
 const PKCE=STORE+':pkce',WHITEBOARD_RETURN=STORE+':whiteboard-return';
 const GOOGLE_CONNECT=STORE+':google-connect-intent',ACCOUNT_RETURN=STORE+':account-return';
@@ -84,7 +84,7 @@ async function verifyAccountMember(token){
  }
 }
 async function hydrate(s,generation){
- if(s.paperStart&&Date.now()-s.paperStart>=43200000){const e=Error('Sign in again after 12 hours.');e.status=403;e.accountDenied=true;throw e}
+ if(paperExpired(s)){const e=Error('Session expired. Sign in again.');e.status=403;e.accountDenied=true;throw e}
  await verifyAccountMember(s.access_token);
  if(generation!==epoch)throw Error('Session changed');
  // The server records only newly created verified sessions and deduplicates by session ID.
@@ -98,7 +98,7 @@ async function hydrate(s,generation){
 }
 
 async function ensureSession(force=false){
- if(session?.paperStart&&Date.now()-session.paperStart>=43200000){void signOut();throw Error('Sign in again after 12 hours.')}
+ if(paperExpired(session)){void signOut();throw Error('Session expired. Sign in again.')}
  if(!session)throw Error('Sign in to continue.');
  if(refreshJob)return refreshJob;
  if(!force&&snapshot.state==='signed-in'&&expiry(session.access_token)>Date.now()+60000)return session;
@@ -111,11 +111,11 @@ async function ensureSession(force=false){
  if(!force&&expiry(prior.access_token)>Date.now()){schedule(expiry(prior.access_token)-Date.now());return prior}
  clearAccount('Your session expired. Sign in once to enable automatic renewal.');throw Error('Session expired');
  }
- const data=await raw('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:prior.refresh_token});
+ const data=await rotateDevice(prior,saved=>raw('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:saved.refresh_token}));
  if(generation!==epoch)throw Error('Session changed');
  if(!data?.access_token||!data?.refresh_token||!data?.user?.id){clearAccount('Session could not be renewed. Sign in again.');throw Error('Invalid refresh response')}
  if(prior.user?.id&&prior.user.id!==data.user.id){clearAccount('Account changed. Sign in again.');throw Error('Account changed')}
- next={paperStart:prior.paperStart||Date.now(),access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,google_services:session?.google_services===true,user:data.user};
+ next={deviceId:prior.deviceId,deviceUntil:prior.deviceUntil,paperStart:prior.paperStart||Date.now(),access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,google_services:session?.google_services===true,user:data.user};
  session=next;persist();
  }
  if(snapshot.state==='signed-in')await verifyAccountMember(next.access_token);
@@ -213,6 +213,7 @@ export async function initializeAccount(){
   else notice='Sign-in could not be resumed in this browser tab. Open the newspaper in Safari or Chrome and start sign-in there. Your private data is unchanged.';
  }
  try{
+ if(!callback&&!session&&!notice)session=await restoreDevice().catch(()=>null);
  if(!session?.access_token){clearAccount(notice);return}
  if(expiry(session.access_token)<=Date.now()+60000&&session.refresh_token){await ensureSession();return}
  const generation=epoch;
@@ -457,7 +458,7 @@ export async function sharedLink(kind){
 let lastAction=Date.now(),idleLocked=false
 function deadline(){
  const now=Date.now()
- if(session&&snapshot.user&&now-(session.paperStart||now)>=43200000){void signOut();return}
+ if(session&&snapshot.user&&paperExpired(session)){void signOut();return}
  if(!idleLocked&&now-lastAction>=900000){idleLocked=true;window.dispatchEvent(new Event('paper-lock'))}
 }
 for(const kind of ['pointerdown','keydown','wheel','touchstart','pointermove']){
@@ -526,3 +527,96 @@ export async function dialogueRequest(op,value){
 export const repaymentRequest=(op,args={})=>request('/rest/v1/rpc/paper_repayment_action','POST',{op,args});
 
 export const cycleRequest=(operation,expected=null,record_data=null)=>request('/rest/v1/rpc/ti_cycle_record','POST',{operation,expected,record_data});
+
+// Only the rotating newspaper refresh credential is retained across browser sessions.
+// The non-exportable key is local to this browser profile, not a biometric lock.
+const deviceStore=STORE+':remember-v1';
+const deviceLock=fn=>navigator.locks.request(deviceStore,fn);
+function deviceData(op,value){
+ return new Promise((resolve,reject)=>{
+ const open=indexedDB.open(deviceStore,1);
+ open.onupgradeneeded=()=>open.result.createObjectStore('device');
+ open.onerror=()=>reject(open.error);
+ open.onsuccess=()=>{
+  const db=open.result,tx=db.transaction('device',op==='get'?'readonly':'readwrite'),table=tx.objectStore('device');
+  const result=op==='put'?table.put(value,'active'):table[op]('active');
+  tx.oncomplete=()=>{db.close();resolve(result.result)};
+  tx.onabort=()=>{db.close();reject(tx.error)};
+ };
+ })
+}
+async function sealDevice(info,s){
+ const key=info.key||await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=new TextEncoder().encode(JSON.stringify({refresh_token:s.refresh_token,user:{id:s.user.id},paperStart:s.paperStart,deviceId:info.sid,deviceUntil:info.until}));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);
+ await deviceData('put',{key,iv,cipher,sid:info.sid,until:info.until});
+}
+async function openDevice(info){
+ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:info.iv},info.key,info.cipher);
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function restoreDevice(){
+ if(!globalThis.indexedDB||!navigator.locks||!crypto.subtle)return null;
+ return deviceLock(async()=>{
+ const info=await deviceData('get');
+ if(!info)return null;
+ if(info.until<=Date.now()){await deviceData('delete');return null}
+ return {...await openDevice(info),access_token:'expired'};
+ });
+}
+function forgetDevice(s){
+ if(s?.deviceId)void deviceLock(async()=>{if((await deviceData('get'))?.sid===s.deviceId)await deviceData('delete')}).catch(()=>{});
+}
+async function rotateDevice(prior,renew){
+ if(!prior.deviceId)return renew(prior);
+ return deviceLock(async()=>{
+ const info=await deviceData('get');
+ if(info?.sid!==prior.deviceId||info.until<=Date.now())throw Object.assign(Error('Device removed'),{status:401});
+ const saved=await openDevice(info);
+ if(saved.user.id!==prior.user.id)throw Object.assign(Error('Account changed'),{status:401});
+ const result=await renew(saved);
+ if(result?.user?.id===saved.user.id&&result.refresh_token)await sealDevice(info,{...saved,refresh_token:result.refresh_token});
+ return result;
+ });
+}
+export function deviceOptions(){
+ const standalone=!!navigator.standalone||window.matchMedia?.('(display-mode: standalone)')?.matches;
+ return {kind:standalone?'Home Screen':/iPhone|iPad|Android/.test(navigator.userAgent)?'Mobile browser':'Desktop browser',
+ days:standalone?30:14,start:session?.paperStart,available:!!(globalThis.indexedDB&&navigator.locks&&crypto.subtle),active:!!session?.deviceId};
+}
+export async function readerDevices(op='list',target=null){
+ const s=await ensureSession(),generation=epoch;
+ if(diningOnly||!accountReady())throw Error('Sign in first');
+ const {kind,available}=deviceOptions();
+ if(op==='remember'&&(!available||!s.refresh_token||s.deviceId))throw Error('Unavailable');
+ const result=await request('/rest/v1/rpc/paper_reader_devices','POST',{op,paper_name:SITE,kind,target});
+ if(generation!==epoch)throw Error('Account changed');
+ if(op==='remember'){
+  try{
+   await deviceLock(async()=>{
+    if(generation!==epoch||!result?.sid||!Number.isFinite(result.until))throw Error('Unavailable');
+    const existing=await deviceData('get');
+    if(existing&&existing.until>Date.now()&&existing.sid!==result.sid)throw Error('Already remembered');
+    await sealDevice(result,session);
+    if(generation!==epoch){await deviceData('delete');throw Error('Session ended')}
+    session={...session,deviceId:result.sid,deviceUntil:result.until};persist();
+   })
+  }catch(e){await signOut();throw e}
+ }
+ if(op==='remove'&&target===session?.deviceId)await signOut();
+ return result;
+}
+function paperExpired(s){return s?.deviceUntil?Date.now()>=s.deviceUntil:s?.paperStart&&Date.now()-s.paperStart>=43200000}
+function verifyRemembered(){
+ const current=session;
+ if(current?.deviceId&&document.visibilityState==='visible'&&snapshot.state==='signed-in'){
+  raw('/rest/v1/rpc/newspaper_account_access','POST',{},current.access_token).then(ok=>{
+   if(session===current&&ok===false)clearAccount('Device access ended. Please sign in again.')
+  }).catch(()=>{});
+ }
+}
+if(typeof document!=='undefined'&&typeof window!=='undefined'&&window.setInterval){
+ window.setInterval(verifyRemembered,60000);
+ document.addEventListener('visibilitychange',verifyRemembered);
+}
