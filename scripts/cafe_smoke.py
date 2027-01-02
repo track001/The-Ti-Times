@@ -5,10 +5,10 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
     for width in [320, 390, 1440]:
         page = browser.new_page(viewport={"width":width,"height":844},has_touch=width<600,is_mobile=width<600)
-        page.route("**/*",lambda r:r.fulfill(content_type="text/html",body='<meta name="viewport" content="width=device-width"><div id="root"></div>'))
+        page.route("**/*",lambda r:r.fulfill(content_type="text/html",body='<meta name="viewport" content="width=device-width"><main class="app" data-topic="Ti’s Café"><div class="page-content" id="reading-start"><div id="root"></div></div></main>'))
         def start():
             page.goto('https://example.test/')
-            for file in ['src/style.css','src/editorialHeaders.css','preview.css']:
+            for file in ['preview.css','src/style.css','src/editorialHeaders.css']:
                 page.add_style_tag(content=Path(file).read_text())
             page.add_script_tag(content=Path('preview.js').read_text())
             expect(page.locator(".tc-counter button")).to_have_count(6)
@@ -17,14 +17,19 @@ with sync_playwright() as pw:
         def fits():
             assert page.evaluate('document.querySelector(".tc-cafe").scrollWidth<=document.querySelector(".tc-cafe").clientWidth+1')
         start()
+        assert page.locator('.tc-menu-card .tc-pixel').evaluate_all('(els)=>new Set(els.map(e=>e.className)).size') == 7
+        assert page.locator('.tc-counter .tc-pixel').evaluate_all('(els)=>new Set(els.map(e=>Math.round(e.getBoundingClientRect().bottom))).size') == 1
+        for sel in ['.tc-detail h3','.tc-detail h4','.tc-detail li']:
+            expect(page.locator(sel).first).to_have_css('color','rgb(255, 243, 223)')
         for name in ['100% Arabica','Half & Half','Torani Vanilla']:
             tap(name)
             expect(page.locator(".tc-hero .tc-tip")).to_be_visible()
+            expect(page.locator(".tc-hero .tc-tip strong")).to_be_visible()
             fits()
         tap('Barista Academy')
         page.locator('.tc-learning summary').first.click()
         for sel in ['.tc-hero h2','.tc-learning h3','.tc-learning details p']:
-            expect(page.locator(sel).first).to_have_css('color','rgb(56, 35, 31)')
+            expect(page.locator(sel).first).to_have_css('color','rgb(255, 243, 223)')
         fits()
         tap('Menu')
         tap('Make My Own Version')
