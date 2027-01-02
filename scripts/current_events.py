@@ -325,6 +325,12 @@ def main():
         print("Local news unavailable:", type(exc).__name__)
         result["localStories"] = previous.get("localStories", [])
         result["localStatus"] = "retained"
+    if __package__:
+        from .inline_reading import enrich
+    else:
+        from inline_reading import enrich
+    if candidates:
+        enrich([result["stories"], result.get("localStories") or []], limit=12)
     result["attemptedAt"] = now.isoformat()
     DEST.parent.mkdir(parents=True, exist_ok=True)
     temp = DEST.with_suffix(".tmp")

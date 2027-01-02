@@ -83,7 +83,7 @@ function InlineBrief({story,stories,data}){
  const iran=/^2027-01-0[12]/.test(story.published)&&/\b(?:iran|iranian|fordow?)\b/i.test(story.title)&&/\b(?:strikes?|attack[s]?|bombing)\b/i.test(story.title);
  const related=distinctReports(story,history).find(x=>readableSummary(x)&&sameDevelopingStory(story,x)&&Math.abs(Date.parse(x.published)-Date.parse(story.published))<2*DAY);
  return <div className="inline-news-brief" style={{color:'#d0cdd4',width:'100%',minWidth:0,gridTemplateColumns:'minmax(0,1fr)',lineHeight:1.55,display:'grid',gap:9,margin:'4px 0 12px',overflowWrap:'anywhere'}}>
-  {note?<div>{note[0]} <a href={note[2]} target="_blank" rel="noopener noreferrer">{note[1]}</a></div>:summary&&<div>{displayProse(summary)}</div>}
+  {note?<div>{note[0]} <a href={note[2]} target="_blank" rel="noopener noreferrer">{note[1]}</a></div>:!iran&&<PublisherPage item={story} fallback={summary&&displayProse(summary)}/>}
   {iran ? <>
    <small>Jan 2, 2027 · Reuters, AP, Axios, and the Financial Times</small>
    <div>After months of stalled talks over Iran’s nuclear program and shipping through the Strait of Hormuz, the U.S. and Israel struck military sites, nuclear facilities, and senior leaders in Iran. Iran fired missiles and drones in response. One person was killed in Dubai, and the U.S. Embassy in Riyadh was hit, according to AP.</div>
@@ -99,8 +99,8 @@ function InlineBrief({story,stories,data}){
     <a target="_blank" rel="noopener noreferrer" href="https://www.reuters.com/business/aerospace-defense/israel-says-iran-assault-will-take-time-2027-01-02/">Israel’s stated goals</a>
     <a target="_blank" rel="noopener noreferrer" href="https://www.ft.com/content/01183fa8-c6a2-4106-98cb-d3b879bd9219">FT analysis</a>
    </div>
-  </> : !note && !summary && (related ? <div><a href={related.url} target="_blank" rel="noopener noreferrer">Related coverage from {related.source}</a> · {displayProse(readableSummary(related))}</div> : <small>{story.source} provided only a headline. No additional details are available in this edition.</small>)}
-  <PublisherPage item={note?{...story,url:note[2],source:note[1]}:story}/>
+  </> : !note && !summary && !story.readingParagraphs?.length && (related ? <div><a href={related.url} target="_blank" rel="noopener noreferrer">Related coverage from {related.source}</a> · {displayProse(readableSummary(related))}</div> : <small>{story.source} provided only a headline. No additional details are available in this edition.</small>)}
+
  </div>;
 }
 
@@ -109,7 +109,7 @@ function StoryTimeline({story,history=[]}){
  if(!prior.length)return null;
  return <details className="story-context-related">
   <summary><span>{isChipThread(story)?'More recent reporting':'Related reporting'}<small>{prior.length} {prior.length===1?'report':'reports'} · oldest to newest · publication dates</small></span><ChevronDown size={18} aria-hidden="true"/></summary>
-  <ol className="story-context-timeline">{prior.map(x=><li key={x.url}><div className="story-context-date"><strong>{new Date(x.published).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</strong><small>{elapsedLabel(x.published)}</small></div><div className="story-context-event"><a href={x.url} target="_blank" rel="noopener noreferrer">{displayTitle(x.title)}</a><small>{x.source}</small>{x.summary&&<p>{displayProse(x.summary)}</p>}<PublisherPage item={x}/></div></li>)}</ol>
+  <ol className="story-context-timeline">{prior.map(x=><li key={x.url}><div className="story-context-date"><strong>{new Date(x.published).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</strong><small>{elapsedLabel(x.published)}</small></div><div className="story-context-event"><a href={x.url} target="_blank" rel="noopener noreferrer">{displayTitle(x.title)}</a><small>{x.source}</small><PublisherPage item={x} fallback={x.summary&&displayProse(x.summary)}/></div></li>)}</ol>
  </details>
 }
 function useCurrentEvents() {

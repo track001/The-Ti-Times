@@ -30,9 +30,9 @@ export default function LocalNews({data,full=false}){
    <details className="priority-brief-detail" open={full||undefined}><summary><span>{story.title}</span><ChevronDown size={17} aria-hidden="true"/></summary>
     <div className="priority-brief-context">
      {story.eventDate&&<small className="muted">Event: {story.eventDate}</small>}
-     {story.summary&&<p>{story.summary}</p>}
+     <PublisherPage item={story} fallback={story.summary}/>
      {Array.isArray(story.details)&&story.details.map(p=><p key={p}>{p}</p>)}
-     <PublisherPage item={story}/><a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
+     <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
      {(story.sources||[]).filter(x=>safe(x.url)).map(x=><p key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a></p>)}
     </div>
    </details>

@@ -1011,6 +1011,17 @@ def update_news():
         if item.get("sourceCount", 1) > 1
     )
 
+    if __package__:
+        from .inline_reading import enrich
+    else:
+        from inline_reading import enrich
+    by_topic = {}
+    prior = {a["url"]:a["readingParagraphs"] for a in previous_feed.get("items",[]) if a.get("url") and a.get("readingParagraphs")}
+    for row in selected:
+        if row["url"] in prior:
+            row["readingParagraphs"] = prior[row["url"]]
+        by_topic.setdefault(row.get("category"), []).append(row)
+    enrich(by_topic.values(),limit=60)
     finished = dt.datetime.now(dt.timezone.utc)
     write_json(path, {
         **edition_run_metadata(previous_feed, NOW, finished, os.environ.get("GITHUB_EVENT_NAME", "unknown")),
