@@ -1,0 +1,41 @@
+from playwright.sync_api import sync_playwright, expect
+from pathlib import Path
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel="chrome")
+    for width in [320, 390, 1440]:
+        page = browser.new_page(viewport={"width":width,"height":844},has_touch=width<600,is_mobile=width<600)
+        page.route("**/*",lambda r:r.fulfill(content_type="text/html",body='<meta name="viewport" content="width=device-width"><div id="root"></div>'))
+        def start():
+            page.goto('https://example.test/')
+            for file in ['src/style.css','src/editorialHeaders.css','preview.css']:
+                page.add_style_tag(content=Path(file).read_text())
+            page.add_script_tag(content=Path('preview.js').read_text())
+            expect(page.locator(".tc-counter button")).to_have_count(6)
+        def tap(name):
+            page.get_by_role("button",name=name,exact=True).click()
+        def fits():
+            assert page.evaluate('document.querySelector(".tc-cafe").scrollWidth<=document.querySelector(".tc-cafe").clientWidth+1')
+        start()
+        for name in ['100% Arabica','Half & Half','Torani Vanilla']:
+            tap(name)
+            expect(page.locator(".tc-hero .tc-tip")).to_be_visible()
+            fits()
+        tap('Barista Academy')
+        page.locator('.tc-learning summary').first.click()
+        for sel in ['.tc-hero h2','.tc-learning h3','.tc-learning details p']:
+            expect(page.locator(sel).first).to_have_css('color','rgb(56, 35, 31)')
+        fits()
+        tap('Menu')
+        tap('Make My Own Version')
+        page.get_by_label('Drink Name').fill('Fixture brew')
+        fits()
+        tap('Save Recipe')
+        expect(page.locator('.tc-detail h3')).to_have_text('Fixture brew')
+        start()
+        tap('My Recipes')
+        expect(page.locator('.tc-detail h3')).to_have_text('Fixture brew')
+        fits()
+        print('PASS',width)
+        page.close()
+    browser.close()

@@ -20,7 +20,12 @@ const lessons=[
 ['Clean & reset','After extraction, wait for flow to stop before removing the portafilter. Discard grounds in trash/compost, rinse basket, flush briefly, empty tray as needed. Cool the wand before removing its sleeve and cleaning it. Keep coffee grounds away from Howie.']
 ];
 const palette={k:'#302821',s:'#a59e90',w:'#f5e7d2',c:'#9a6749',b:'#5f3a29',p:'#d49aaa',g:'#879b76',l:'#e6c089',d:'#4a4741',a:'#b9d5cb'};
+Object.assign(palette,{r:'#b44754',n:'#305377'})
 const sprites={
+ heart:['.pp.pp.','prrprrp','prrrrrp','.prrrp.','..prp..','...p...'],
+ cream:['..kkkkkk..','..kwwwwk..','.kssssssk.','kwwwwwwwsk','kaaaaaaask','kwwwwwwwsk','kwppwppwsk','kwpppppwsk','kwwpppwwsk','kwwwpwwwsk','kaaaaaaask','kkkkkkkkkk'],
+ vanilla:['...kkkkkkk','...kks...k','....k.....','...kkk....','...kck....','...klk....','...klk....','..kwlck...','.kwlllck..','.knnnnnk..','.knrrrnk..','.knwwwnk..','.knnnnnk..','.kwlllck..','.kccccck..','.kkkkkkk..'],
+
  grinder:['....kkkkkk....','...kwssswk...','...kwcccwk...','....kccck....','...kkkkkk....','..kssssssk...','..kskksssk...','..kkkkkkkk...','..kwbbbbwk...','..kwbbbbwk...','..kwbbbbwk...','..kkkkkkkk...'],
  machine:['.kkkkkkkkkkkk.','kddddddddddddk','kdssdsdsdsdddk','kddddddddddddk','kkkkkkkkkkkkkk','..k..ssss..k.s','..k..kkkk..k.s','..k...bb...k.s','..k..wwww..k.s','..k..cccc..k..','..k..wwww..k..','.kssssssssssk.','kkkkkkkkkkkkkk'],
  scale:['..kkkkkkkkkk..','.kssssssssssk.','.kddddddddddk.','.kddddddddddk.','.kkkkkkkkkkkk.','.kdaaaaadssdk.','.kkkkkkkkkkkk.'],
@@ -31,16 +36,46 @@ const sprites={
 function Pixel({name}){return <span aria-hidden="true" className={'tc-pixel tc-'+name}>{sprites[name].map((line,y)=><span className="tc-pixel-row" key={y}>{[...line].map((ch,x)=><i key={x} style={{background:palette[ch]||'transparent'}}/>)}</span>)}</span>}
 function read(key,fallback){try{return JSON.parse(accountStorage.getItem(key))??fallback}catch{return fallback}}
 const keyFor=id=>'ti-cafe-recipe-'+id;
-function Recipe({recipe,owner,canSave,ready}){
+const station=[
+ ['grinder','Cuisinart','A little finer?','If your shot runs fast and tastes thin, try one notch finer. Keep the coffee weight the same so you can taste what changed.'],
+ ['machine','De’Longhi','Pull a double','Warm your cup, then start with 14 g of grounds and aim for 28 g of espresso. Taste a sip before adding cream.'],
+ ['scale','BAGAIL','Weigh as you go','Set your cup down and press tare to make the scale read zero. Tare again before each ingredient so you can skip the math.'],
+ ['beans','100% Arabica','Lavazza Espresso · 100% Arabica','Arabica is the coffee species. Try smelling the beans before and after grinding. What do you notice once you break them open?'],
+ ['cream','Half & Half','A creamier breve','I like a strong espresso flavor. Start with 120 g of half-and-half, take a sip, then add another 30 g if you’d like it softer.'],
+ ['vanilla','Torani Vanilla','One pump, measured your way','Weigh three pumps of Torani vanilla syrup and divide by three. Enter that number in Measurements to see how much your pump dispenses.']
+];
+function Counter(){
+ const [pick,choose]=useState(null)
+ return <header className="tc-hero"><div><p className="tc-overline">Fresh from my kitchen</p><h2>Ti’s Café <Pixel name="heart"/></h2><p>What can I make you today?</p><small>Tap something on the counter for a little coffee tip.</small></div>
+ <div className="tc-counter">{station.map(([sprite,label],i)=><button type="button" className="tc-tool" key={sprite} aria-pressed={pick===i} onClick={()=>choose(i===pick?null:i)}><Pixel name={sprite}/>{i===1&&<span aria-hidden="true" className="tc-steam">▪<br/>▪</span>}<small>{label}</small></button>)}</div>
+ {pick!==null&&<div className="tc-tip" role="status"><strong>{station[pick][2]}</strong><p>{station[pick][3]}</p></div>}</header>
+}
+const bookKey='ti-cafe-book-v1'
+const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
+function Editor({draft,setDraft,save,busy}){
+ const field=k=>({value:draft[k],onChange:e=>setDraft({...draft,[k]:e.target.value})})
+ return <form className="tc-learning" onSubmit={e=>{e.preventDefault();save()}}>
+ <h3>{draft.id?'Edit My Recipe':'New Recipe'}</h3>
+ <fieldset disabled={busy}>
+ <label>Drink Name<input required maxLength={80} placeholder="Sunday morning breve" {...field('name')}/></label>
+ <label>Serve It<select {...field('type')}><option>Hot</option><option>Iced</option><option>Prep</option></select></label>
+ <label>Ingredients · One Per Line<textarea rows={5} required maxLength={2500} {...field('items')}/></label>
+ <label>Steps · One Per Line<textarea rows={4} required maxLength={3000} {...field('steps')}/></label>
+ <label>Little Things to Remember<textarea rows={2} maxLength={500} placeholder="How sweet? Whose favorite?" {...field('tip')}/></label>
+ <button className="tc-action" disabled={['name','items','steps'].some(k=>!draft[k].trim())}>{busy?'Saving…':'Save Recipe'}</button>
+ <button type="button" className="tc-secondary" onClick={()=>setDraft(null)}>Cancel</button>
+ </fieldset></form>
+}
+function Recipe({recipe,owner,canSave,ready,write,onRate}){
  const [data,setData]=useState(()=>read(keyFor(recipe.id),{rating:0,notes:'',dose:'14',yield:'28',seconds:'',grind:'3'}));
  const [status,setStatus]=useState('');
  const [saving,setSaving]=useState(false);
  const update=(key,value)=>{setData(d=>({...d,[key]:value}));setStatus('Unsaved changes')};
- async function save(){setSaving(true);const ok=await accountStorage.setItem(keyFor(recipe.id),JSON.stringify(data));setSaving(false);setStatus(ok?'Saved to your account.':'Unable to save. Your notes are still here; try again.')}
+ async function save(){setSaving(true);const ok=await accountStorage.setItem(keyFor(recipe.id),JSON.stringify(data));setSaving(false);if(ok)onRate(data.rating);setStatus(ok?'Saved to your account.':'Unable to save. Your notes are still here; try again.')}
  return <article className="tc-detail"><div className="tc-detail-head"><Pixel name={recipe.type==='Iced'?'iced':'hot'}/><div><h3>{recipe.name}</h3><p>{recipe.inspo}</p></div></div>
  {!ready&&<p className="tc-notice">You’re missing an ingredient; check your pantry before making this.</p>}
- <h4>Ingredients</h4><ul>{recipe.items.map(v=><li key={v}>{v}</li>)}{recipe.milk&&<li><strong>{recipe.grams} g {recipe.milk.toLowerCase()}</strong> (about {Math.round(recipe.grams/30*10)/10} fl oz)</li>}</ul>
- {recipe.items.some(v=>v.includes('Torani'))&&<p><small>Pump estimates assume 7.5 mL per full pump. Your custom pump may vary.</small></p>}<h4>How to Make It</h4><ol>{recipe.steps.map(v=><li key={v}>{v}</li>)}</ol><p className="tc-tip">{recipe.tip}</p>
+ {canSave&&<button className="tc-secondary" onClick={()=>write(recipe)}>{recipe.custom?'Edit Recipe':'Make My Own Version'}</button>}<h4>Ingredients</h4><ul>{recipe.items.map(v=><li key={v}>{v}</li>)}{recipe.milk&&<li><strong>{recipe.grams} g {recipe.milk.toLowerCase()}</strong> (about {Math.round(recipe.grams/30*10)/10} fl oz)</li>}</ul>
+ {recipe.items.some(v=>v.includes('Torani'))&&<p><small>Pump estimates assume 7.5 mL per full pump. Your custom pump may vary.</small></p>}<h4>How to Make It</h4><ol>{recipe.steps.map(v=><li key={v}>{v}</li>)}</ol>{recipe.tip&&<p className="tc-tip">{recipe.tip}</p>}
  <div className="tc-journal"><h4>My Tasting Notes</h4>{canSave?<><div className="tc-stars" role="group" aria-label="Rate this recipe out of five">{[1,2,3,4,5].map(n=><button key={n} type="button" aria-label={'Rate '+n+' of 5'} aria-pressed={data.rating===n} onClick={()=>update('rating',n)}>{n<=data.rating?'★':'☆'}</button>)}<span>{data.rating?data.rating+'/5':'Not rated'}</span></div>
  {recipe.type!=='Prep'&&<div className="tc-fields">{[['dose','Ground coffee (g)'],['yield','Espresso out (g)'],['seconds','Time (s)'],['grind','Grind dot (from fine)']].map(([k,label])=><label key={k}>{label}<input inputMode="decimal" type="text" maxLength={12} value={data[k]??''} onChange={e=>update(k,e.target.value)}/></label>)}</div>}
  <label>What worked? What should I change next time?<textarea rows="4" maxLength={5000} value={data.notes||''} placeholder="More caramel? Finer grind? Less cream?" onChange={e=>update('notes',e.target.value)}/></label><button className="tc-action" onClick={save} disabled={saving}>{saving?'Saving…':'Save Tasting Notes'}</button><small role="status">{status}</small></>:<><p>Sign in to keep your ratings and notes private and available across devices.</p><button className="tc-action" onClick={()=>signIn(false,{returnToTab:true})}>Sign In</button></>}</div></article>
@@ -50,22 +85,40 @@ export default function TisCafe(){
  return <CafeBody key={owner+':'+canSave} owner={owner} canSave={canSave}/>;
 }
 function CafeBody({owner,canSave}){
+ const [book,keep]=useState(()=>canSave?read(bookKey,[]):[]),[draft,setDraft]=useState(null),[busy,lock]=useState(false)
+ const recipesHere=[...book,...recipes]
+ function write(r){
+  setMessage('')
+  setDraft({id:r?.custom?r.id:null,name:r?r.name+(r.custom?'':' (My Version)'):'',type:r?.type||'Hot',items:r?[...r.items,...(r.milk?[r.grams+' g '+r.milk]:[])].join('\n'):'',steps:r?.steps.join('\n')||'',tip:r?.tip||''})
+  requestAnimationFrame(()=>document.querySelector('.tc-cafe form')?.scrollIntoView({block:'start'}))
+ }
+ async function saveRecipe(){
+  if(busy)return
+  const r={...draft,name:draft.name.trim(),custom:true,id:draft.id||'mine-'+crypto.randomUUID(),inspo:'From my recipe book',items:lines(draft.items),steps:lines(draft.steps)}
+  const next=[r,...book.filter(x=>x.id!==r.id)]
+  lock(true)
+  try{
+   if(!await accountStorage.setItem(bookKey,JSON.stringify(next)))throw Error()
+   keep(next);setDraft(null);setFilter('Mine');setSelected(r.id);setMessage('Saved to My Recipes.');setPage('Menu')
+  }catch{setMessage('Couldn’t save. Your draft is still here. Please try again.')}
+  finally{lock(false)}
+ }
  const [page,setPage]=useState('Menu'),[filter,setFilter]=useState('All'),[selected,setSelected]=useState('vanilla-caramel');
  const [pantry,setPantry]=useState(()=>read('ti-cafe-pantry',{ice:false,oat:false}));
  const [done,setDone]=useState(()=>read('ti-cafe-lessons',[]));
  const [message,setMessage]=useState(''),[amount,setAmount]=useState('5'),[unit,setUnit]=useState('oz'),[density,setDensity]=useState('1.02'),[pump,setPump]=useState('');
- const [ratings,setRatings]=useState(()=>Object.fromEntries(recipes.map(r=>[r.id,read(keyFor(r.id),{}).rating||0])));
+ const [ratings,setRatings]=useState(()=>Object.fromEntries(recipesHere.map(r=>[r.id,read(keyFor(r.id),{}).rating||0])));
  const ready=r=>(r.needs||[]).every(k=>pantry[k]);
- const chosen=recipes.find(r=>r.id===selected)||recipes[0];
- const filtered=recipes.filter(r=>filter==='All'||filter==='Ready Now'&&ready(r)||filter===r.type);
+ const chosen=recipesHere.find(r=>r.id===selected)||recipes[0];
+ const filtered=recipesHere.filter(r=>filter==='All'||filter==='Mine'&&r.custom||filter==='Ready Now'&&ready(r)||filter===r.type);
  const changePantry=async k=>{const next={...pantry,[k]:!pantry[k]};setPantry(next);if(canSave)setMessage(await accountStorage.setItem('ti-cafe-pantry',JSON.stringify(next))?'Pantry saved.':'Could not sync pantry. Try again.');};
  const toggleLesson=async n=>{const next=done.includes(n)?done.filter(x=>x!==n):[...done,n];setDone(next);if(canSave)setMessage(await accountStorage.setItem('ti-cafe-lessons',JSON.stringify(next))?'Progress saved.':'Could not sync progress. Try again.');};
  const ml=Number(amount)*({oz:29.5735,tsp:5,tbsp:15,ml:1}[unit]||1);
- return <section className="tc-cafe" aria-label="Ti’s Café"><header className="tc-hero"><div><p className="tc-overline">A little coffee corner</p><h2>Ti’s Café</h2><p>Pull a shot, try a drink, and keep the recipe you love.</p></div><div className="tc-counter" aria-label="Pixel art coffee station"><div className="tc-tool"><Pixel name="grinder"/><small>Cuisinart</small></div><div className="tc-tool tc-machine"><Pixel name="machine"/><span className="tc-steam">▪<br/>▪</span><small>De’Longhi</small></div><div className="tc-tool"><Pixel name="scale"/><small>BAGAIL</small></div><div className="tc-tool"><Pixel name="beans"/><small>Lavazza</small></div></div></header>
- <nav className="tc-tabs" aria-label="Café sections">{['Menu','Measurements','Barista Academy'].map(p=><button key={p} aria-pressed={p===page} onClick={()=>{setPage(p);setMessage('');setRatings(Object.fromEntries(recipes.map(r=>[r.id,read(keyFor(r.id),{}).rating||0])))}}>{p}</button>)}</nav>
- {page==='Menu'&&<><div className="tc-pantry"><strong>In My Kitchen</strong><label><input type="checkbox" checked={pantry.ice} onChange={()=>changePantry('ice')}/> Ice</label><label><input type="checkbox" checked={pantry.oat} onChange={()=>changePantry('oat')}/> Oat milk</label><small role="status">{message}</small></div><div className="tc-filters">{['All','Ready Now','Hot','Iced','Prep'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);const next=recipes.filter(r=>f==='All'||f==='Ready Now'&&ready(r)||f===r.type);if(next.length&&!next.some(r=>r.id===selected))setSelected(next[0].id);setRatings(Object.fromEntries(recipes.map(r=>[r.id,read(keyFor(r.id),{}).rating||0])))}}>{f}</button>)}</div>
- <div className="tc-menu"><div className="tc-menu-list">{filtered.map(r=><button key={r.id} className="tc-menu-card" aria-pressed={r.id===selected} onClick={()=>{setSelected(r.id);setRatings(Object.fromEntries(recipes.map(v=>[v.id,read(keyFor(v.id),{}).rating||0])))}}><Pixel name={r.type==='Iced'?'iced':'hot'}/><span><strong>{r.name}</strong><small>{r.type} · {ready(r)?'Ready if pantry is stocked':'To Try'}</small>{ratings[r.id]>0&&<small>{'★'.repeat(ratings[r.id])} {ratings[r.id]}/5</small>}</span></button>)}</div><Recipe key={chosen.id+owner} recipe={chosen} owner={owner} canSave={canSave} ready={ready(chosen)}/></div></>}
+ return <section className="tc-cafe" aria-label="Ti’s Café"><Counter/>
+ <nav className="tc-tabs" aria-label="Café sections">{['Menu','Measurements','Barista Academy'].map(p=><button key={p} aria-pressed={p===page} onClick={()=>{if(busy)return;setPage(p);setMessage('');setRatings(Object.fromEntries(recipesHere.map(r=>[r.id,read(keyFor(r.id),{}).rating||0])))}}>{p}</button>)}</nav>
+ {page==='Menu'&&<><div className="tc-pantry"><strong>In My Kitchen</strong><label><input type="checkbox" checked={pantry.ice} onChange={()=>changePantry('ice')}/> Ice</label><label><input type="checkbox" checked={pantry.oat} onChange={()=>changePantry('oat')}/> Oat milk</label><small role="status">{message}</small></div><div className="tc-filters">{['All','Ready Now','Hot','Iced','Prep',...(canSave?['Mine']:[])].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);const next=recipesHere.filter(r=>f==='All'||f==='Mine'&&r.custom||f==='Ready Now'&&ready(r)||f===r.type);if(next.length&&!next.some(r=>r.id===selected))setSelected(next[0].id);setRatings(Object.fromEntries(recipesHere.map(r=>[r.id,read(keyFor(r.id),{}).rating||0])))}}>{f==='Mine'?'My Recipes':f}</button>)}{canSave&&<button disabled={!!draft} className="tc-new" onClick={()=>write(null)}>+ New Recipe</button>}</div>
+ {draft?<Editor {...{draft,setDraft,busy}} save={saveRecipe}/>:filtered.length===0?<p className="tc-learning">Your recipe book is ready. Start with New Recipe or make your own version of a drink on the menu.</p>:<div className="tc-menu"><div className="tc-menu-list">{filtered.map(r=><button key={r.id} className="tc-menu-card" aria-pressed={r.id===selected} onClick={()=>{setSelected(r.id);if(window.innerWidth<=680)requestAnimationFrame(()=>document.querySelector(".tc-detail")?.scrollIntoView({block:"start"}));setRatings(Object.fromEntries(recipesHere.map(v=>[v.id,read(keyFor(v.id),{}).rating||0])))}}><Pixel name={r.type==='Iced'?'iced':'hot'}/><span><strong>{r.name}</strong><small>{r.type} · {r.custom?'My Recipes':ready(r)?'Ready':'To Try'}</small>{ratings[r.id]>0&&<small>{'★'.repeat(ratings[r.id])} {ratings[r.id]}/5</small>}</span></button>)}</div><Recipe key={chosen.id+owner} recipe={chosen} owner={owner} canSave={canSave} ready={ready(chosen)} write={write} onRate={rating=>setRatings({...ratings,[chosen.id]:rating})}/></div>}</>}
  {page==='Measurements'&&<div className="tc-learning"><h3>Measure With Your Scale</h3><p>Put your empty mug on the scale and press T (tare). Pour until you reach the target grams. These are approximate weights; different brands vary.</p><div className="tc-fields"><label>Amount<input type="number" min="0" step=".5" value={amount} onChange={e=>setAmount(e.target.value)}/></label><label>Unit<select value={unit} onChange={e=>setUnit(e.target.value)}><option value="oz">US fl oz</option><option value="tsp">Teaspoon</option><option value="tbsp">Tablespoon</option><option value="ml">mL</option></select></label><label>Ingredient<select value={density} onChange={e=>setDensity(e.target.value)}><option value="1.02">Half-and-half</option><option value="1.03">Oat milk (approx.)</option><option value="1">Water</option><option value="1.3">Syrup (approx.)</option></select></label></div><p className="tc-result">{Number.isFinite(ml)&&ml>=0?(ml*Number(density)).toFixed(1):'0'} g <small>approximately</small></p><h4>Torani Syrup Pump Calibration</h4><p>Standard Torani pump: 7.5 mL / 1½ tsp / 1 pump. 5 mL / 1 tsp / ~⅔ pump. 15 mL / 1 tbsp / ~2 pumps. Your custom pump may differ; the menu uses this estimate until you measure it.</p><p>Weigh one pump in your tared cup. Enter the grams to estimate teaspoons and repeat for consistency.</p><label>Grams per pump<input type="number" min="0" step=".1" value={pump} onChange={e=>setPump(e.target.value)}/></label>{Number(pump)>0&&<p>One pump ≈ {(Number(pump)/6.5).toFixed(2)} tsp (assuming typical syrup density).</p>}<h4>Quick Reference</h4><ul><li>1 tsp = 5 mL; 1 tbsp = 15 mL.</li><li>4 fl oz cream ≈ 120 g; 5 fl oz ≈ 150 g; 6 fl oz ≈ 180 g.</li><li>14 g grounds to 28 g espresso is a 1:2 ratio.</li></ul></div>}
- {page==='Barista Academy'&&<div className="tc-learning"><h3>My Barista Academy</h3><p>{done.length} of {lessons.length} lessons complete</p><progress value={done.length} max={lessons.length}/>{lessons.map(([title,body],i)=><details key={title}><summary>{title}{done.includes(i)?' ✓':''}</summary><p>{body}</p><label><input type="checkbox" checked={done.includes(i)} onChange={()=>toggleLesson(i)}/> Mark as practiced</label></details>)}<small role="status">{message}</small><p>Equipment: De’Longhi Classic Black Edition EM350BK · Cuisinart Supreme Grind · BAGAIL scale · Lavazza Espresso 100% Arabica.</p>{!canSave&&<p>Sign in to save academy progress across devices.</p>}</div>}
+ {page==='Barista Academy'&&<div className="tc-learning"><h3>My Barista Academy</h3><p>{done.length===lessons.length?'All six practiced. Which drink would you make for someone you love?':'Try one little experiment with your next cup.'}</p><p>{done.length} of {lessons.length} lessons complete</p><progress value={done.length} max={lessons.length}/>{lessons.map(([title,body],i)=><details key={title}><summary>{title}{done.includes(i)?' ✓':''}</summary><p>{body}</p><p className="tc-tip">{['Weigh the grounds that came out. Did you get back what you put in?','Stop at 28 g. How much more drips into the cup?','Make the same drink one notch finer tomorrow. Which cup did you prefer?','Swirl the pitcher. Does the cream look glossy or bubbly?','Taste your drink before and after half a pump. Which would you make again?','Leave a clean cup on the counter for tomorrow morning.'][i]}</p><label><input type="checkbox" checked={done.includes(i)} onChange={()=>toggleLesson(i)}/> Mark as practiced</label></details>)}<small role="status">{message}</small><p>Equipment: De’Longhi Classic Black Edition EM350BK · Cuisinart Supreme Grind · BAGAIL scale · Lavazza Espresso 100% Arabica.</p>{!canSave&&<p>Sign in to save academy progress across devices.</p>}</div>}
  </section>
 }

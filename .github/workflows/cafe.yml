@@ -1,0 +1,42 @@
+name: Coffee counter browser checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/TisCafe.jsx'
+      - 'src/tisCafe.css'
+      - 'scripts/cafe_smoke.py'
+      - '.github/workflows/cafe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Test fictional records at phone and desktop widths
+        run: |
+          python -m pip install playwright==1.62.0
+          mkdir fixture
+          cp src/{TisCafe.jsx,tisCafe.css} fixture/
+          cat > fixture/accountStorage.js <<'EOF'
+          const user={user:{id:'fixture'},state:'signed-in'}
+          export const subscribeAccount=()=>()=>{},getAccountSnapshot=()=>user,signIn=()=>{}
+          export const accountStorage={getItem:k=>localStorage.getItem(k),setItem:async(k,v)=>{localStorage.setItem(k,v);return true}}
+          EOF
+          cat > preview.jsx <<'EOF'
+          import React from 'react'
+          import {createRoot} from 'react-dom/client'
+          import Cafe from './fixture/TisCafe.jsx'
+          createRoot(document.querySelector('#root')).render(<Cafe/>)
+          EOF
+          ./node_modules/.bin/esbuild preview.jsx --bundle --outfile=preview.js
+          python scripts/cafe_smoke.py
