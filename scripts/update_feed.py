@@ -778,12 +778,14 @@ def collect_feed(feed):
                 title = title[:-len(suffix)].strip()
 
             # Use short publisher-provided excerpts.
+            description = summary
             summary = excerpt({"title": title, "source": publisher}, summary)
 
             items.append({
                 "title": title,
                 "url": canonical_url(link),
                 "summary": summary,
+                **({"readingText": description} if summary and len(description.split()) <= 105 and "news.google.com" not in link else {}),
                 "source": publisher,
                 **({"feedSource": source} if category in ("Entertainment", "AI & Emerging Technology") else {}),
                 **({"publisherUrl": entry["publisherUrl"]} if category in ("AI & Emerging Technology", "Entertainment") and entry.get("publisherUrl") else {}),

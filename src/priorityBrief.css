@@ -22,3 +22,22 @@
 .priority-brief-context p{margin:0;line-height:1.55;font-size:13px}
 .priority-brief-context a{font-size:13px}
 @media(max-width:600px){.priority-brief.panel{padding:11px 13px;gap:5px}.priority-brief-header button{min-height:44px}.priority-brief :is(.priority-brief-detail,.priority-brief-more)>summary{min-height:44px}.priority-brief-meta{font-size:11px}.priority-brief-detail>summary{font-size:14px}}
+
+/* Keep the reading surface aligned with the section heading at every density. */
+body main :is(.priority-brief-context,.inline-news-brief,.current-events-context,.feed-story-content,.feed-story-synopsis,.ti-article-insight,.article-reading-context,.ti-insight-content,.story-context-box,.reading-brief,.feed-story-detail,.inline-publisher),
+body main :is(.priority-brief-context,.current-events-context,.ti-reading-card,.brief-row,.brief-line,.reading-brief,.article-reading-context,.ti-article-insight,.story-context-event,.ti-insight-content,.study-fold) :is(p,ul,ol,.ti-insight-preview,.reading-excerpt,.brief-title,.brief-headline,.reading-label+span){
+ max-width:none!important;max-inline-size:none!important;min-width:0;overflow-wrap:anywhere;box-sizing:border-box
+}
+body main :is(.feed-story-synopsis,.inline-news-brief,.current-events-context,.priority-brief-context,.article-reading-context,.ti-article-insight,.inline-publisher){width:100%}
+body main :is(.ti-insight-preview,.reading-excerpt,.inline-news-brief){display:block;-webkit-line-clamp:unset;white-space:normal}
+body main .inline-news-brief{display:grid}
+body main .inline-publisher{padding:0;margin:6px 0;background:none;border:0}
+body main .inline-publisher>summary{font-size:.9rem;cursor:pointer;padding:8px 0;color:inherit}
+body main .inline-publisher small{display:block;line-height:1.5}
+body main .story-in-place{padding:0;border:0;background:transparent;margin:0;min-width:0}
+body main .story-in-place>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;min-height:44px;padding:4px 0}
+body main .story-in-place>summary::-webkit-details-marker{display:none}
+body main .story-in-place>summary svg{flex:none}
+body main .story-in-place[open]>summary svg{transform:rotate(180deg)}
+body main .brief-row>div:first-child{min-width:0;flex:1}
+body main section[aria-label="Current events"]{max-width:none!important;width:100%;box-sizing:border-box}

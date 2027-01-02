@@ -108,7 +108,7 @@ def parse_feed(raw, region, now, direct_source=None):
         if len(description.split()) < 8 or len(novel) < 5 or EXCLUDE.search(description) or SENSITIVE.search(description) or re.search(r"subscribe|cookie policy|read more|all rights reserved", description, re.I):
             description = ""
         words = [] if civilian_protection else description.split()
-        summary = " ".join(words[:25]) + ("…" if len(words) > 25 else "")
+        summary = " ".join(words[:100]) + ("…" if len(words) > 100 else "")
         rows.append({"region": region, "kind": kind, "title": title, "summary": summary,
                      "source": source, "published": date.isoformat(), "url": link})
     return rows
@@ -294,7 +294,20 @@ def main():
             except (KeyError, ValueError, TypeError):
                 continue
         # Freshly retrieved copies of the same article come first; no duplicates.
-        stories = select(candidates + recent)
+        # Match the same publisher and headline before ranking discards the direct RSS copy.
+        rows = candidates + recent
+        def identity(row):
+            return (row["source"], re.sub(r"\W+", " ", row["title"].casefold()).strip())
+        descriptions = {}
+        for row in rows:
+            if row.get("summary") and not row.get("editorial"):
+                key = identity(row)
+                if len(row["summary"]) > len(descriptions.get(key, "")):
+                    descriptions[key] = row["summary"]
+        for row in rows:
+            if not row.get("summary") and identity(row) in descriptions:
+                row["summary"] = descriptions[identity(row)]
+        stories = select(rows)
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as workers:
             for row, replies in zip(stories,workers.map(lambda row:responses(row,now,candidates),stories)):
                 row["responses"]=list({x["url"]: x for x in (row.get("responses", []) + replies)}.values())[:3]

@@ -1,3 +1,4 @@
+import PublisherPage from './PublisherPage.jsx';
 import LocalNews from './LocalNews.jsx';
 import {LearningSections} from './LearningSections.jsx';
 import {useReadingProgress,ReadingFilter,ReadingActions} from './ReadingProgress.jsx';
@@ -65,13 +66,24 @@ const readableSummary = item => {
  const s=String(item.summary||'').trim();
  return s && !/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(s) && s.toLowerCase()!==item.title?.toLowerCase() ? s : '';
 };
+// Dated notes stay attached to these specific headlines, even when a feed URL changes.
+function editionNote(story){
+ if(!/^(?:2026-12-3[01]|2027-01-0[12])/.test(story.published))return null;
+ const t=story.title;
+ if(/^Italian utility A2A says customer data stolen/i.test(t))return ['A2A said the Dec. 24 breach exposed names, tax IDs, and contact details that could make a scam look convincing. Its website, app, and customer portal went offline. The company hadn’t said how many people were affected or how the attackers used AI.','Reuters','https://www.reuters.com/legal/litigation/italian-utility-a2a-says-customer-data-stolen-ai-assisted-cyberattack-2027-01-01/'];
+ if(/^US restricts China.s access to AI chips following Nvidia/i.test(t))return ['The bill became law Jan. 1 without Trump’s signature. Congress wants companies to track where chips go after a sale, since shipments can pass through intermediaries. The new restrictions also reach equipment used to make chips. That puts suppliers such as ASML in the picture alongside chip designers.','Reuters','https://www.reuters.com/legal/government/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-2027-01-01/'];
+ if(/^Taiwan.s Lai calls for peace with China/i.test(t))return ['Both leaders spoke about peace over New Year’s, but they described different outcomes. Xi called for reunification. Lai wants Taiwan to keep governing itself and strengthen its defenses while leaving room for dialogue.','AP','https://apnews.com/article/fa20009cd3acf4046fdb10996effae67'];
+ if(/^Taiwan president says .Taiwan is Taiwan/i.test(t))return ['Trump referred to Taiwan as part of China in a post about chip production. In his New Year’s address, Lai used manufacturing labels to explain why he objects. Taiwan runs its own government, while Beijing claims the island. A presidential comment alone doesn’t establish a formal change in U.S. policy.','The Times','https://www.thetimes.com/us/american-politics/article/trump-taiwan-part-of-china-6n6bh83vr'];
+ return null;
+}
 function InlineBrief({story,stories,data}){
  const history=[...stories,...(Array.isArray(data?.history)?data.history:[])];
+ const note=editionNote(story);
  const summary=readableSummary(story)||readableSummary(history.find(x=>reportKey(x)===reportKey(story)&&readableSummary(x))||{});
  const iran=/^2027-01-0[12]/.test(story.published)&&/\b(?:iran|iranian|fordow?)\b/i.test(story.title)&&/\b(?:strikes?|attack[s]?|bombing)\b/i.test(story.title);
  const related=distinctReports(story,history).find(x=>readableSummary(x)&&sameDevelopingStory(story,x)&&Math.abs(Date.parse(x.published)-Date.parse(story.published))<2*DAY);
- return <div className="inline-news-brief" style={{color:'#d0cdd4',maxWidth:'72ch',lineHeight:1.55,display:'grid',gap:9,margin:'4px 0 12px',overflowWrap:'anywhere'}}>
-  {summary&&<div>{displayProse(summary)}</div>}
+ return <div className="inline-news-brief" style={{color:'#d0cdd4',width:'100%',minWidth:0,gridTemplateColumns:'minmax(0,1fr)',lineHeight:1.55,display:'grid',gap:9,margin:'4px 0 12px',overflowWrap:'anywhere'}}>
+  {note?<div>{note[0]} <a href={note[2]} target="_blank" rel="noopener noreferrer">{note[1]}</a></div>:summary&&<div>{displayProse(summary)}</div>}
   {iran ? <>
    <small>Jan 2, 2027 · Reuters, AP, Axios, and the Financial Times</small>
    <div>After months of stalled talks over Iran’s nuclear program and shipping through the Strait of Hormuz, the U.S. and Israel struck military sites, nuclear facilities, and senior leaders in Iran. Iran fired missiles and drones in response. One person was killed in Dubai, and the U.S. Embassy in Riyadh was hit, according to AP.</div>
@@ -87,7 +99,8 @@ function InlineBrief({story,stories,data}){
     <a target="_blank" rel="noopener noreferrer" href="https://www.reuters.com/business/aerospace-defense/israel-says-iran-assault-will-take-time-2027-01-02/">Israel’s stated goals</a>
     <a target="_blank" rel="noopener noreferrer" href="https://www.ft.com/content/01183fa8-c6a2-4106-98cb-d3b879bd9219">FT analysis</a>
    </div>
-  </> : !summary && (related ? <div><a href={related.url} target="_blank" rel="noopener noreferrer">Related coverage from {related.source}</a> · {displayProse(readableSummary(related))}</div> : <small>{story.source} provided only a headline. No additional details are available in this edition.</small>)}
+  </> : !note && !summary && (related ? <div><a href={related.url} target="_blank" rel="noopener noreferrer">Related coverage from {related.source}</a> · {displayProse(readableSummary(related))}</div> : <small>{story.source} provided only a headline. No additional details are available in this edition.</small>)}
+  <PublisherPage item={note?{...story,url:note[2],source:note[1]}:story}/>
  </div>;
 }
 
@@ -96,7 +109,7 @@ function StoryTimeline({story,history=[]}){
  if(!prior.length)return null;
  return <details className="story-context-related">
   <summary><span>{isChipThread(story)?'More recent reporting':'Related reporting'}<small>{prior.length} {prior.length===1?'report':'reports'} · oldest to newest · publication dates</small></span><ChevronDown size={18} aria-hidden="true"/></summary>
-  <ol className="story-context-timeline">{prior.map(x=><li key={x.url}><div className="story-context-date"><strong>{new Date(x.published).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</strong><small>{elapsedLabel(x.published)}</small></div><div className="story-context-event"><a href={x.url} target="_blank" rel="noopener noreferrer">{displayTitle(x.title)}</a><small>{x.source}</small>{x.summary&&<p>{displayProse(x.summary)}</p>}</div></li>)}</ol>
+  <ol className="story-context-timeline">{prior.map(x=><li key={x.url}><div className="story-context-date"><strong>{new Date(x.published).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</strong><small>{elapsedLabel(x.published)}</small></div><div className="story-context-event"><a href={x.url} target="_blank" rel="noopener noreferrer">{displayTitle(x.title)}</a><small>{x.source}</small>{x.summary&&<p>{displayProse(x.summary)}</p>}<PublisherPage item={x}/></div></li>)}</ol>
  </details>
 }
 function useCurrentEvents() {
@@ -164,7 +177,7 @@ export function CurrentEventsBrief({onOpen}) {
 function CurrentEvents({saved=[],onSave}) {
   const {data,failed,stories,fresh} = useCurrentEvents();
  const reading=useReadingProgress(),visibleStories=stories.filter(reading.visible);
-  return <section aria-label="Current events" style={{maxWidth:1000,margin:'16px auto 28px'}}>
+  return <section aria-label="Current events" style={{width:'100%',minWidth:0,margin:'16px auto 28px'}}>
     <header style={{marginBottom:16}}>
       <h2 style={{margin:'0 0 6px'}}>Current Events</h2>
       <p style={{margin:'0 0 8px',opacity:.85}}>Major developments in international security, government policy, technology, and critical infrastructure. Ranked by significance and recency, not speculation.</p>
@@ -181,11 +194,11 @@ function CurrentEvents({saved=[],onSave}) {
             <strong style={{color:tone.color}}>{tone.label}</strong>
             <span className="muted">{story.region}</span>{onSave&&<button className={'icon-button '+(starred?'starred':'')} style={{marginLeft:'auto'}} aria-label={starred?'Remove saved article':'Save article'} aria-pressed={starred} onClick={()=>onSave(item)}><Star size={17} fill={starred?'currentColor':'none'}/></button>}
           </div>
-          <h3 className="current-story-title" style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
+          <details className="story-in-place"><summary><h3 className="current-story-title" style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3><ChevronDown size={17} aria-hidden="true"/></summary>
           <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}><InlineBrief story={story} stories={stories} data={data}/><ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/></div><LearningSections><StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections><PlainTerms text={story.title+' '+(story.summary||'')}/></LearningSections><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
-          </div><ReadingActions item={story}/>
+          </div></details><ReadingActions item={story}/>
         </article>;
       })}
     </div>}

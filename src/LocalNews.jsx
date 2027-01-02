@@ -1,3 +1,4 @@
+import PublisherPage from './PublisherPage.jsx';
 import React from 'react';
 import {ChevronDown} from 'lucide-react';
 import {ReadingActions,useReadingProgress} from './ReadingProgress.jsx';
@@ -31,7 +32,7 @@ export default function LocalNews({data,full=false}){
      {story.eventDate&&<small className="muted">Event: {story.eventDate}</small>}
      {story.summary&&<p>{story.summary}</p>}
      {Array.isArray(story.details)&&story.details.map(p=><p key={p}>{p}</p>)}
-     <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
+     <PublisherPage item={story}/><a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
      {(story.sources||[]).filter(x=>safe(x.url)).map(x=><p key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a></p>)}
     </div>
    </details>
