@@ -613,14 +613,17 @@ import urllib.error
 
 _search_lock = threading.Lock()
 _next_search = 0.0
+_search_failures = 0
 
 
 def feed_xml(url):
-    global _next_search
+    global _next_search, _search_failures
     search = urllib.parse.urlsplit(url).hostname == 'news.google.com'
     for attempt in range(2):
         if search:
             with _search_lock:
+                if _search_failures >= 8:
+                    raise OSError('Google News paused after repeated outages')
                 delay = _next_search - time.monotonic()
                 if delay > 0:
                     time.sleep(delay)
@@ -635,8 +638,17 @@ def feed_xml(url):
             root = ET.fromstring(raw)
             if root.tag.split('}')[-1].lower() not in ('rss', 'feed', 'rdf'):
                 raise ValueError('Expected RSS or Atom')
+            if search:
+                with _search_lock:
+                    _search_failures = 0
             return root
         except urllib.error.HTTPError as error:
+            if search and error.code in (429, 503):
+                with _search_lock:
+                    _search_failures += 1
+                    if _search_failures in (2, 5):
+                        _next_search = max(_next_search, time.monotonic() + 20)
+
             if attempt or error.code not in (429, 502, 503, 504):
                 raise
             delay = (error.headers or {}).get('Retry-After', '10')
@@ -649,7 +661,8 @@ def collect_feed(feed):
     source, category, url = feed
     # Keep real publisher names on direct reports, including when discovery is limited.
     alternatives = {
-        "Climbing Business Journal": ("Climbing Business Journal", google_news_feed("site:climbingbusinessjournal.com when:30d")),
+        "Climbing Business Journal": ("Climbing Business Journal Podcast", "https://feed.podbean.com/climbingbiz/feed.xml"),
+        "Routesetting education": ("Testpiece Climbing Podcast", "https://rss.buzzsprout.com/1933599.rss"),
         "Gripped outdoor climbing": ("Gripped outdoor climbing", google_news_feed("site:gripped.com climbing when:30d")),
         "Google DeepMind": ("Google DeepMind", "https://blog.google/technology/google-deepmind/rss/"),
         "AI agent incidents and oversight": ("AI Incident Database", "https://incidentdatabase.ai/rss.xml"),
@@ -726,6 +739,9 @@ def collect_feed(feed):
             title = clean_text(entry.get("title"))
             summary = clean_text(entry.get("summary"))
             link = (entry.get("url") or "").strip()
+
+            if source == "Testpiece Climbing Podcast" and not re.search(r"route.?sett|setting team|setter", title, re.I):
+                continue
 
             publisher = (
                 clean_text(entry.get("source"))
