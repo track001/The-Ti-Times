@@ -796,6 +796,11 @@ def collect_feed(feed):
                 )
             })
 
+        if not items and source == "Routesetting education":
+            print("No eligible routesetting news. Checking direct routesetter interviews.")
+            publisher, alternate = alternatives[source]
+            return collect_feed((publisher, category, alternate))
+
         print(
             f"OK: {source}: {len(items)} articles"
         )
