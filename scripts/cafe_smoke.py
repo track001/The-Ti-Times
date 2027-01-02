@@ -27,6 +27,18 @@ with sync_playwright() as pw:
             expect(page.locator(".tc-hero .tc-tip strong")).to_be_visible()
             fits()
         assert page.locator('.tc-cream').bounding_box()['height'] < page.locator('.tc-pixel.tc-machine').bounding_box()['height'] * .45
+        for item in ['Cuisinart','De’Longhi','BAGAIL','100% Arabica','Half & Half','Torani Vanilla']:
+            titles = []
+            heading = page.locator('.tc-hero .tc-tip strong')
+            for _ in range(4):
+                tap(item)
+                titles.append(heading.inner_text())
+                fits()
+            assert len(set(titles)) == 4
+            tap('Next Note')
+            expect(heading).to_have_text(titles[0])
+            page.locator('.tc-note-buttons').get_by_text('Close', exact=True).click()
+            expect(heading).to_have_count(0)
         tap('De’Longhi')
         page.locator('.tc-hero .tc-guide > details').last.locator('summary').first.click()
         page.locator('.tc-hero .tc-guide').get_by_text('Portafilter',exact=True).click()
