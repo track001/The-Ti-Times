@@ -1,6 +1,6 @@
 # Newspaper writing and design: never list
 
-These rules apply to AI-assisted edits, generated editorial copy, and interface design.
+Apply these rules to all edits, editorial copy, and interface design.
 
 - Never omit the Oxford (serial) comma in a list of three or more items. Write “news, research, and topics.” Do not automatically insert commas into quotations or user-authored notes.
 - Never use em dashes (U+2014) in original interface text, descriptions, summaries, labels, or titles. Prefer periods, commas, colons, semicolons, or short separate sentences. Present third-party headlines and summaries with display-only punctuation cleanup; keep original source links and records intact. Do not rewrite exact quotations, code, or personal notes.
@@ -12,6 +12,6 @@ These rules apply to AI-assisted edits, generated editorial copy, and interface 
 
 - Write original newspaper copy in Ti’s voice: direct, warm, curious, and practical. Use first person for the purpose of a section or a genuine author note, and second person when showing readers how to use something.
 - Keep the technical knowledge. Introduce an unfamiliar term with what it means, why it matters, and a concrete example where helpful. Start with the reader’s question instead of an inventory of implementation terms.
-- Prefer short sentences, natural contractions, and specific verbs. Avoid marketing language, stiff academic phrasing, generic praise, needless caveats, and repeated descriptions of what a button already says. Do not use AI-related terminology as filler; retain it when it names the actual subject, tool, or factual disclosure.
+- Prefer short sentences, natural contractions, and specific verbs. Avoid marketing language, stiff academic phrasing, generic praise, needless caveats, and repeated descriptions of what a button already says. Name tools and technologies when relevant to the subject or required for a factual disclosure.
 - Explain a story’s real significance, how events connect, and what is known or still uncertain. Do not invent evidence, claim verification that did not occur, or editorialize third-party source excerpts as if they were Ti’s words. Preserve attribution, security limitations, and access notices.
 - Review public-facing text, learning prompts, tooltips, technical overviews, feature guides, development notes, and README introductions for this voice whenever editing either newspaper. Keep exact source quotations, technical identifiers, and personal entries intact.
