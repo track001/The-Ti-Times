@@ -68,6 +68,20 @@
   ],
   "searches": [
     {
+      "title": "blade",
+      "published": "2027-01-02T09:00:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Ryan Gosling’s R-Rated 164-Minute Sci-Fi Flop Officially Lands on Netflix",
+          "url": "https://www.polygon.com/blade-runner-2049-streaming-netflix-january-2027/",
+          "source": "Polygon"
+        }
+      ],
+      "traffic": "100+"
+    },
+    {
       "title": "floyd mayweather fight",
       "published": "2027-01-02T08:40:00+00:00",
       "source": "Google Trends (US)",
@@ -107,36 +121,17 @@
           "source": "Reuters"
         },
         {
-          "title": "What to Know About the UK’s New Smoking Ban, And Who It Affects",
-          "url": "https://www.nytimes.com/2027/01/01/world/europe/uk-smoking-ban-tobacco.html",
-          "source": "The New York Times"
+          "title": "Britain enacts groundbreaking law to create a smoke-free generation",
+          "url": "https://apnews.com/article/britain-smoking-ban-cigarettes-6822cdaf7dbe5037a5693da2c9b52af3",
+          "source": "Associated Press"
         }
       ],
       "traffic": "5000+"
-    },
-    {
-      "title": "cairns taipans",
-      "published": "2027-01-02T07:20:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Basketball coach faces lengthy ban after 'impending violence' threat",
-          "url": "https://www.bbc.com/sport/basketball/articles/cm7006wplwjyo",
-          "source": "BBC"
-        },
-        {
-          "title": "‘Completely and totally inappropriate’: Taipans NBL coach facing ban after foul-mouthed rant at official",
-          "url": "https://www.theguardian.com/sport/2027/jan/01/completely-and-totally-inappropriate-taipans-nbl-coach-facing-ban-after-foul-mouthed-rant-at-official",
-          "source": "The Guardian"
-        }
-      ],
-      "traffic": "200+"
     }
   ],
-  "discussionUpdated": "2027-01-02T08:55:15.772936+00:00",
-  "searchUpdated": "2027-01-02T09:04:35.599564+00:00",
-  "discussionStatus": "retained",
+  "discussionUpdated": "2027-01-02T09:16:10.688310+00:00",
+  "searchUpdated": "2027-01-02T09:16:10.688310+00:00",
+  "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-02T09:04:35.599564+00:00"
+  "attemptedAt": "2027-01-02T09:16:10.688310+00:00"
 }
