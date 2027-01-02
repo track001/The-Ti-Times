@@ -1,15 +1,35 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T07:38:19.238013+00:00",
+  "updated": "2027-01-02T08:55:11.363113+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
       "kind": "security",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "source": "BBC",
+      "published": "2027-01-02T08:23:17+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T07:58:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+      "responses": []
+    },
+    {
+      "region": "United States",
+      "kind": "security",
       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-      "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
+      "summary": "",
       "source": "BBC",
       "published": "2027-01-02T07:31:51+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5",
       "responses": [
         {
           "label": "Reported position",
@@ -21,37 +41,7 @@
       ]
     },
     {
-      "region": "United States",
-      "kind": "security",
-      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-02T07:29:12+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Europe",
-      "kind": "security",
-      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
-      "summary": "",
-      "source": "BBC",
-      "published": "2027-01-02T06:53:12+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAzTW1FUUtLVzRwS0xtTmJpWk9qd0FMc21jaVRkcC1ZVl9XXzdxRFFFMEFSR2gwT1hTRThEWnpwU3dOd2hSVmJHRUdKcjdhYjNDaHZqb3JydWY?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "What we know about US and Israel's latest strikes on Iran",
-      "summary": "",
-      "source": "BBC",
-      "published": "2027-01-02T06:21:36+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MZWp6R19CR2NQbG5JbmdIdG01YjZHT196cDRFRjFEMVdKSHV3YzRNZW1SZng5MFFDSEpXU25vMVQwbk5ya1otVFExSmxrQkhiX2hGaElTbkZQNHM?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Americas",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "UN watchdog IAEA seeks nuclear safety information from Iran",
       "summary": "",
@@ -68,6 +58,16 @@
       "source": "Reuters",
       "published": "2027-01-02T05:49:06+00:00",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "US, Israel launch fresh strikes on Iran, Axios reporter says",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-01T22:48:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSUZ1d09FUDZCTFVfNzUyaTFoTkZNeWVoQ0Rhd1pjVE1Gc2dLbXBlOWlmb0VwcU9ic254TXkzaWpvTUJHYURNYzF5ZUtSbUlzVnZ0Y0N2bk1kRG5oajJtMlNnUk1xSnFYLTdhc0Y2RVdKMnlVcEhzdXVLdC1yS21DLWRQWEpISkdEZkNrU2w5cGs0eEt3Ym85TTRGa0k3djNVeHlmcnpiUy1rbS1HSXc?oc=5",
       "responses": []
     },
     {
@@ -110,20 +110,38 @@
     {
       "region": "Middle East & Gulf",
       "kind": "security",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "source": "BBC",
+      "published": "2027-01-02T08:23:17+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T07:58:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "summary": "",
+      "source": "BBC",
+      "published": "2027-01-02T07:31:51+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
       "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
       "source": "BBC",
       "published": "2027-01-02T07:31:51+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "region": "United States",
-      "kind": "security",
-      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-02T07:29:12+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
     },
     {
       "region": "Europe",
@@ -144,7 +162,7 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MZWp6R19CR2NQbG5JbmdIdG01YjZHT196cDRFRjFEMVdKSHV3YzRNZW1SZng5MFFDSEpXU25vMVQwbk5ya1otVFExSmxrQkhiX2hGaElTbkZQNHM?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "UN watchdog IAEA seeks nuclear safety information from Iran",
       "summary": "",
@@ -169,6 +187,15 @@
       "source": "Associated Press",
       "published": "2027-01-01T23:56:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "US, Israel launch fresh strikes on Iran, Axios reporter says",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-01T22:48:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSUZ1d09FUDZCTFVfNzUyaTFoTkZNeWVoQ0Rhd1pjVE1Gc2dLbXBlOWlmb0VwcU9ic254TXkzaWpvTUJHYURNYzF5ZUtSbUlzVnZ0Y0N2bk1kRG5oajJtMlNnUk1xSnFYLTdhc0Y2RVdKMnlVcEhzdXVLdC1yS21DLWRQWEpISkdEZkNrU2w5cGs0eEt3Ym85TTRGa0k3djNVeHlmcnpiUy1rbS1HSXc?oc=5"
     },
     {
       "region": "Americas",
@@ -812,6 +839,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T07:38:19.238013+00:00",
-  "attemptedAt": "2027-01-02T07:38:19.238013+00:00"
+  "localCheckedAt": "2027-01-02T08:55:11.363113+00:00",
+  "attemptedAt": "2027-01-02T08:55:11.363113+00:00"
 }

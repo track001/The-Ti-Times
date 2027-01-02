@@ -255,17 +255,6 @@
         "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html"
       }
     ],
-    "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/": [
-      {
-        "author": "Holly Yu Tung Chen",
-        "published": "2026-12-03T08:11:31+00:00",
-        "source": "CBJ Routesetting",
-        "subject": "Route setting",
-        "subtitle": "",
-        "title": "The Top CBJ Podcast of 2026 for Routesetters",
-        "url": "https://climbingbusinessjournal.com/doors-not-walls-rethinking-routesetting-pathways-cbj-podcast-with-sierra-mcmurry/"
-      }
-    ],
     "https://www.climbing.com/news/connor-herson-makes-first-ascent-5-14c-r-france/": [
       {
         "author": "Denis Lejeune",
@@ -310,13 +299,13 @@
         "url": "https://arstechnica.com/space/2026/12/starships-triumph-in-texas-this-week-is-a-victory-for-nasa-too/"
       },
       {
-        "author": "Chris Bergin",
-        "published": "2026-12-28T04:44:00+00:00",
-        "source": "NASASpaceflight",
-        "subject": "Lunar exploration",
+        "author": "Douglas Gorman",
+        "published": "2026-12-22T19:58:01+00:00",
+        "source": "Payload",
+        "subject": "Starship",
         "subtitle": "",
-        "title": "SLS Short Stack primed for 39B testing ahead of Artemis III",
-        "url": "https://www.nasaspaceflight.com/2026/12/sls-short-stack-39b-testing-artemis-iii/"
+        "title": "SpaceX Starship’s First Double Catch Marks Start of Full Reusability",
+        "url": "https://payloadspace.com/spacex-starships-first-double-catch-marks-start-of-full-reusability/"
       }
     ]
   }

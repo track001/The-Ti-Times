@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
-  "updated": "2027-01-02T00:38:29.500489-07:00",
-  "checked": 57,
+  "updated": "2027-01-02T01:55:18.281722-07:00",
+  "checked": 71,
   "total": 189,
   "collectionNote": "Public employer postings, climbing industry boards and remote listings. Additional job-board searches are available separately. Unfilled top-ten slots mean no suitable individual posting was collected.",
   "jobs": [
@@ -2212,7 +2212,7 @@
       ],
       "location": "Littleton, CO",
       "workplace": "",
-      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7984938003",
+      "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8238774003",
       "track": "Software / Front-end",
       "about": "ABOUT ROCKET LAB Rocket Lab is the end-to-end space company building rockets, spacecraft, and critical subsystems that keep the world connected, protected, expand humanity\u2019s reach to the Moon, Mars, and beyond. We move fast, build real hardware for meaningful missions, and make the impossible routine. Come shape the future with us. SPACE SYSTEMS At Rocket Lab, we\u2019re not just launching rockets \u2014 we're building the future of space. Our Space Systems team builds everything from complete spacecraft, precision payloads to the components and subsystems that allow them to thrive in space, like solar panels, flight software, star trackers, optical sy",
       "salary": "",
@@ -2284,8 +2284,7 @@
         "range": "$82k\u2013105k/yr",
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      },
-      "newSince": "2026-12-31"
+      }
     },
     {
       "title": "Software Engineer, C++",
@@ -2296,7 +2295,7 @@
       ],
       "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
       "workplace": "",
-      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335070007?gh_jid=5335070007",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5335050007?gh_jid=5335050007",
       "track": "Software / Front-end",
       "about": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century\u2019s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril\u2019s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, senso",
       "salary": "",
@@ -2367,7 +2366,8 @@
         "range": "$82k\u2013105k/yr",
         "url": "https://www.mynextmove.org/profile/wages/15-1252.00",
         "note": "U.S. 10th\u201325th percentile occupational wages, 2025 BLS data; a broad reference, not an employer estimate or location-specific offer."
-      }
+      },
+      "newSince": "2026-12-28"
     },
     {
       "title": "Software Engineer I, Spacecraft Simulation (New Grad)",
@@ -5626,7 +5626,7 @@
       "newSince": ""
     },
     "rocketlab|greenhouse:8238774003": {
-      "lastSeen": "2027-01-01",
+      "lastSeen": "2027-01-02",
       "newSince": ""
     },
     "anduril|greenhouse:5335070007": {
@@ -5851,7 +5851,7 @@
     },
     "anduril|greenhouse:5335050007": {
       "newSince": "2026-12-28",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Test-Engineer---Avionics--Instruments---GNC-II_R77304": {
       "newSince": "2026-12-30",

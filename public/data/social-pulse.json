@@ -68,6 +68,53 @@
   ],
   "searches": [
     {
+      "title": "marlon",
+      "published": "2027-01-02T08:30:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "From Marlon Brando to Cliff Booth, Casa Vega Remains Hollywood’s Favorite Hideaway",
+          "url": "https://www.hollywoodreporter.com/lifestyle/lifestyle-news/casa-vega-marlon-brando-cliff-booth-70th-anniversary-1236787358/",
+          "source": "The Hollywood Reporter"
+        }
+      ],
+      "traffic": "100+"
+    },
+    {
+      "title": "floyd mayweather",
+      "published": "2027-01-02T08:10:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Why Floyd Mayweather Jr. can't win with boxing exhibition Saturday",
+          "url": "https://www.usatoday.com/story/sports/boxing/2027/01/01/floyd-mayweather-matty-floyd-fight-boxing-legacy/93420393007/",
+          "source": "USA Today"
+        }
+      ],
+      "traffic": "500+"
+    },
+    {
+      "title": "tobacco",
+      "published": "2027-01-02T08:00:00+00:00",
+      "source": "Google Trends (US)",
+      "url": "https://trends.google.com/trending?geo=US",
+      "related": [
+        {
+          "title": "Britain becomes first in Europe to enforce generational tobacco sales ban",
+          "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/britain-becomes-first-europe-enforce-generational-tobacco-sales-ban-2027-01-01/",
+          "source": "Reuters"
+        },
+        {
+          "title": "Britain enacts groundbreaking law to create a smoke-free generation",
+          "url": "https://apnews.com/article/britain-smoking-ban-cigarettes-6822cdaf7dbe5037a5693da2c9b52af3",
+          "source": "Associated Press"
+        }
+      ],
+      "traffic": "5000+"
+    },
+    {
       "title": "cairns taipans",
       "published": "2027-01-02T07:20:00+00:00",
       "source": "Google Trends (US)",
@@ -85,58 +132,11 @@
         }
       ],
       "traffic": "200+"
-    },
-    {
-      "title": "joseph baena",
-      "published": "2027-01-02T06:40:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Katherine Schwarzenegger Shares Family Christmas Photos With Parents Maria Shriver and Arnold",
-          "url": "https://people.com/katherine-schwarzenegger-shares-family-christmas-photos-with-parents-maria-shriver-arnold-12433033",
-          "source": "People"
-        }
-      ],
-      "traffic": "100+"
-    },
-    {
-      "title": "cuban drones",
-      "published": "2027-01-02T06:30:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Read what intelligence agencies told Congress about Cuba after U.S. strikes",
-          "url": "https://www.pbs.org/newshour/politics/read-what-intelligence-agencies-told-congress-about-cuba-after-u-s-strikes",
-          "source": "PBS"
-        },
-        {
-          "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
-          "url": "https://www.bbc.com/news/articles/c94ggked2rzjo",
-          "source": "BBC"
-        }
-      ],
-      "traffic": "5000+"
-    },
-    {
-      "title": "rosario dawson",
-      "published": "2027-01-02T05:30:00+00:00",
-      "source": "Google Trends (US)",
-      "url": "https://trends.google.com/trending?geo=US",
-      "related": [
-        {
-          "title": "Disney rings in the new year with full trailer for Ahsoka S2",
-          "url": "https://arstechnica.com/culture/2027/01/disney-rings-in-the-new-year-with-full-trailer-for-ahsoka-s2/",
-          "source": "Ars Technica"
-        }
-      ],
-      "traffic": "2000+"
     }
   ],
-  "discussionUpdated": "2027-01-02T07:38:24.441460+00:00",
-  "searchUpdated": "2027-01-02T07:38:24.441460+00:00",
+  "discussionUpdated": "2027-01-02T08:55:15.772936+00:00",
+  "searchUpdated": "2027-01-02T08:55:15.772936+00:00",
   "discussionStatus": "collected",
   "searchStatus": "collected",
-  "attemptedAt": "2027-01-02T07:38:24.441460+00:00"
+  "attemptedAt": "2027-01-02T08:55:15.772936+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "collectionTrigger": "schedule",
+  "collectionTrigger": "push",
   "scheduledRuns": [
     {
       "day": "2026-12-26",
@@ -86,23 +86,20 @@
       "completedAt": "2027-01-02T07:38:16.683640+00:00"
     }
   ],
-  "generatedAt": "2027-01-02T07:38:16.683640+00:00",
-  "collectionStartedAt": "2027-01-02T07:38:02.152755+00:00",
+  "generatedAt": "2027-01-02T08:55:09.910924+00:00",
+  "collectionStartedAt": "2027-01-02T08:53:58.518019+00:00",
   "latestArticleAt": "2027-01-02T05:00:00+00:00",
-  "successfulSources": 91,
+  "successfulSources": 94,
   "totalSources": 96,
   "failedSources": [
-    "Google DeepMind",
-    "UKClimbing news",
-    "Routesetting education",
-    "AI agent incidents and oversight",
-    "Roblox discovery"
+    "Climbing Business Journal",
+    "Gripped outdoor climbing"
   ],
-  "rawArticleCount": 1362,
-  "clusteredStoryCount": 1226,
+  "rawArticleCount": 1398,
+  "clusteredStoryCount": 1268,
   "storyCount": 93,
   "groupedStories": 32,
-  "duplicatesConsolidated": 136,
+  "duplicatesConsolidated": 130,
   "categoryCounts": {
     "AI & Emerging Technology": 10,
     "Cyber & Tech": 24,
