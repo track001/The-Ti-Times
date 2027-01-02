@@ -1021,7 +1021,7 @@ def update_news():
         if row["url"] in prior:
             row["readingParagraphs"] = prior[row["url"]]
         by_topic.setdefault(row.get("category"), []).append(row)
-    enrich(by_topic.values(),limit=60)
+    enrich(by_topic.values(), limit=60)
     finished = dt.datetime.now(dt.timezone.utc)
     write_json(path, {
         **edition_run_metadata(previous_feed, NOW, finished, os.environ.get("GITHUB_EVENT_NAME", "unknown")),

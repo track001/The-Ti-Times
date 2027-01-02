@@ -5,7 +5,7 @@ import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
-HOSTS = set("""pcgamer.com thehackernews.com bleepingcomputer.com gripped.com climbing.com
+HOSTS = set("""www.embedded.com embedded.com arxiv.org pcgamer.com thehackernews.com bleepingcomputer.com gripped.com climbing.com
 climbingbusinessjournal.com federalnewsnetwork.com federalreserve.gov nasa.gov bea.gov
 defensescoop.com spacenews.com space.com securityweek.com therecord.media cisa.gov
 npr.org bbc.co.uk bbc.com apnews.com en.chessbase.com chess.com fortnite.com
@@ -101,6 +101,14 @@ def fetch(url,title):
             if not allowed(res.geturl()) or res.headers.get_content_type()!="text/html" or res.headers.get("X-Robots-Tag"):
                 return []
             raw=res.read(800000).decode("utf-8","replace")
+        if url.startswith("https://arxiv.org/abs/"):
+            block = re.search(r'<blockquote class="abstract[^"]*">(.*?)</blockquote>', raw, re.S)
+            if block:
+                from html import unescape
+                abstract = " ".join(unescape(re.sub(r"<[^>]+>", " ", block.group(1))).split()).removeprefix("Abstract:").strip()
+                if 120 <= len(abstract) <= 8000:
+                    return [abstract]
+            return []
         return extract(raw,title)
     except Exception:
         return []
@@ -114,7 +122,7 @@ def enrich(groups,limit=36):
                 continue
             item=group[i]
             url=item.get("url","")
-            if item.get("readingParagraphs") or item.get("editorial") or not allowed(url) or not item.get("title"):
+            if item.get("abstractText") or item.get("readingParagraphs") or item.get("editorial") or not allowed(url) or not item.get("title"):
                 continue
             if len(work)<limit:
                 work.setdefault(url,item)
@@ -127,6 +135,9 @@ def enrich(groups,limit=36):
             item=jobs[job]
             lines=job.result()
             if lines and len(" ".join(lines))>len(item.get("summary") or ""):
-                item["readingParagraphs"]=lines
+                if item["url"].startswith("https://arxiv.org/abs/"):
+                    item["abstractText"]=lines[0]
+                else:
+                    item["readingParagraphs"]=lines
                 count+=1
     print("Inline article excerpts:",count,"of",len(work),"direct reports")
