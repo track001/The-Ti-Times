@@ -156,3 +156,20 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .reading-actions button.reading-done:is(:hover,:focus-visible){color:#e1ffee;border-color:#a9e5c5;background:#315b49}
 @media(max-width:719px){.app[data-topic="Feed"] .daily-brief .feed-story-detail>summary{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.app[data-topic="Feed"] .daily-brief .feed-story-detail>summary svg{transition:none}}
+
+/* One compact byline per pick, with space for the save control. */
+#reading-start .daily-brief .feed-compact-more[open]>.curated-row{
+ position:relative;display:block;min-width:0;margin:0!important;padding:12px 0!important;border:0;border-top:1px solid #ffffff24
+}
+#reading-start .daily-brief .curated-row .feed-story-content{display:block;margin:0;padding:0}
+#reading-start .daily-brief .curated-row .article-meta{
+ display:flex;align-items:center;flex-wrap:wrap;gap:2px 9px;margin:0 42px 0 0!important;padding:0!important;min-height:0;font-size:13px;line-height:1.35
+}
+#reading-start .curated-row .article-meta span{margin:0;padding:0}
+#reading-start .curated-row .curated-topic{min-height:32px;margin:0;padding:2px 0;background:none;border:0;box-shadow:none;color:#f2bfd2;font:inherit;font-weight:650}
+#reading-start .curated-row .curated-topic:hover{text-decoration:underline}
+#reading-start .curated-row>.icon-button{position:absolute;right:0;top:8px;margin:0;width:40px;height:40px}
+#reading-start .daily-brief .curated-row .feed-story-detail{margin:0!important;padding:0!important}
+#reading-start .daily-brief .curated-row .brief-headline{margin:0!important;padding:6px 0!important;line-height:1.4;min-height:44px}
+#reading-start .curated-row .reading-actions{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0!important;padding:0}
+#reading-start .curated-row .reading-actions button{margin:0;padding:7px 10px;min-height:42px;font-size:14px}

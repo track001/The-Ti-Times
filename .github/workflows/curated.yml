@@ -1,0 +1,47 @@
+name: Curated reading checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/FeedStory.jsx'
+      - 'src/ReadingProgress.jsx'
+      - 'src/readingQueue.js'
+      - 'src/editorialHeaders.css'
+      - 'scripts/curated_smoke.py'
+      - '.github/workflows/curated.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Test fictional records at phone and desktop widths
+        run: |
+          python -m pip install playwright==1.62.0
+          mkdir stories
+          cp src/{FeedStory.jsx,ReadingProgress.jsx,readingQueue.js,editorialTypography.js} stories/
+          echo "export const getAccountSnapshot=()=>({state:'signed-out'}),accountStorage={},readingHistory=()=>{}" > stories/accountStorage.js
+          echo 'export default function Insight(){return null}' > stories/ArticleInsight.jsx
+          cat > preview.jsx <<'EOF'
+          import React from 'react'
+          import {createRoot} from 'react-dom/client'
+          import FeedStory from './stories/FeedStory.jsx'
+          import {ReadingProgressProvider,ReadingFilter,useReadingProgress} from './stories/ReadingProgress.jsx'
+          function Stories(){
+            const r=useReadingProgress()
+            const item={title:location.search?'A changed title for this sample story':'A sample story with a long enough headline',source:'Sample',category:'Entertainment',url:'https://example.test/story?utm_source=a'}
+            return <><ReadingFilter/>{r.visible(item)&&<FeedStory item={item} date="Jan 1, 2027" openCategory={()=>{}}/>}</>
+          }
+          createRoot(document.getElementById('root')).render(<ReadingProgressProvider><Stories/></ReadingProgressProvider>)
+          EOF
+          ./node_modules/.bin/esbuild preview.jsx --bundle --outfile=preview.js
+          python scripts/curated_smoke.py

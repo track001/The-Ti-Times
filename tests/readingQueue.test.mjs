@@ -40,3 +40,20 @@ test('failed restore returns the confirmed read status',async()=>{
  const f=fixture({a:'read'});mark(f,'a','');assert.deepEqual(f.view(),{});
  f.writes[0].resolve(false);await settle();assert.deepEqual(f.view(),{a:'read'});
 });
+
+test('edited title at the same address stays hidden and can be restored',async()=>{
+ const f=fixture(),url='https://example.test/one';
+ mark(f,'headline:source|before','read',url);
+ f.writes[0].resolve(true);await settle();
+ assert.equal(f.view()[f.view()['~'+url]],'read');
+ mark(f,'headline:source|after','',url);
+ assert.deepEqual(f.view(),{});
+});
+test('a save includes changes from another tab and beats a stale fetch',async()=>{
+ let view,release;
+ const queue=createReadingQueue({changed:v=>{view=v},save:async next=>({...next,b:'dismissed'}),failed:assert.fail});
+ const refresh=queue.sync(()=>new Promise(resolve=>{release=resolve}));
+ queue.mark({key:'a',url:'a',value:'read'});
+ await settle();release({});await refresh;
+ assert.deepEqual(view,{a:'read',b:'dismissed'});
+});

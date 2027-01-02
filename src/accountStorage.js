@@ -620,3 +620,18 @@ if(typeof document!=='undefined'&&typeof window!=='undefined'&&window.setInterva
  window.setInterval(verifyRemembered,60000);
  document.addEventListener('visibilitychange',verifyRemembered);
 }
+
+export async function readingHistory(action){
+ const key='ti-reading-progress-v1',owner=snapshot.user?.id,generation=epoch;
+ if(!owner||!accountReady()||diningOnly)throw Error('Sign in first');
+ let rows;
+ if(action){
+  rows=await request('/rest/v1/rpc/ti_reading_change','POST',{story:action.key,link:action.url,choice:action.value});
+ }else{
+  const result=await request('/rest/v1/newspaper_desk?newspaper=eq.ti&user_id=eq.'+encodeURIComponent(owner)+'&item_key=eq.'+key+'&select=payload');
+  rows=JSON.parse(result[0]?.payload?.value||'{}');
+ }
+ if(epoch!==generation||owner!==snapshot.user?.id||!rows||typeof rows!=='object'||Array.isArray(rows))throw Error('Unable to confirm history');
+ cache.set(key,JSON.stringify(rows));
+ return rows;
+}
